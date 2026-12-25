@@ -1,0 +1,27 @@
+[project]
+name = "flab"
+version = "0.1.0"
+description = "Shared helpers for frontier-ai-labs: timing, result files, seeds and one plot style."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# No required dependencies. torch, mlx and numpy are used only if a lab has them
+# installed; flab.plot needs matplotlib, which the "plot" extra pulls in.
+dependencies = []
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.8"]
+
+[dependency-groups]
+dev = [
+    "matplotlib==3.11.2",
+    "pytest==9.2.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
