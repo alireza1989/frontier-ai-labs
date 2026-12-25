@@ -1,0 +1,651 @@
+{
+  "result": {
+    "step": "step3",
+    "device": "mps",
+    "settings": {
+      "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+      "dataset": "trl-lib/ultrafeedback_binarized",
+      "dataset_revision": "47124cb5778f5d50de1c7676a412828f3ea7c555",
+      "split": "test",
+      "max_tokens": 384,
+      "train_pairs": 256,
+      "eval_pairs": 64,
+      "check_pairs": 4,
+      "batch": 4,
+      "lr": 5e-05,
+      "beta": 0.1,
+      "lora": {
+        "rank": 16,
+        "alpha": 32,
+        "targets": "all linear layers"
+      },
+      "check": "CPU, float32, gradients of the last 2 layers and the final norm",
+      "seed": 0
+    },
+    "pairs_that_fit": 333,
+    "log": [
+      {
+        "step": 1,
+        "loss": 0.6931471824645996,
+        "accuracy": 0.0,
+        "margin": 0.0,
+        "seconds": 4.232737249927595,
+        "mps_memory_gb": 4.749656064
+      },
+      {
+        "step": 2,
+        "loss": 0.6944882869720459,
+        "accuracy": 0.25,
+        "margin": -0.002665400577825494,
+        "seconds": 3.8489542501047254,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 3,
+        "loss": 0.6941238939762115,
+        "accuracy": 0.25,
+        "margin": -0.0019106390536762774,
+        "seconds": 3.8097055840771645,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 4,
+        "loss": 0.6970894783735275,
+        "accuracy": 0.75,
+        "margin": -0.007731080404482782,
+        "seconds": 3.8126063749659806,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 5,
+        "loss": 0.6845786273479462,
+        "accuracy": 0.75,
+        "margin": 0.01741790701635182,
+        "seconds": 3.822651792084798,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 6,
+        "loss": 0.7035984843969345,
+        "accuracy": 0.25,
+        "margin": -0.02067637466825545,
+        "seconds": 3.8246197080006823,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 7,
+        "loss": 0.6848051398992538,
+        "accuracy": 1.0,
+        "margin": 0.016777563141658902,
+        "seconds": 3.8008642920758575,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 8,
+        "loss": 0.7019996643066406,
+        "accuracy": 0.5,
+        "margin": -0.016904544085264206,
+        "seconds": 4.72212187491823,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 9,
+        "loss": 0.6905986666679382,
+        "accuracy": 0.5,
+        "margin": 0.005523110507056117,
+        "seconds": 3.9482185000088066,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 10,
+        "loss": 0.6935903280973434,
+        "accuracy": 0.5,
+        "margin": -0.0008843897958286107,
+        "seconds": 3.858823165996,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 11,
+        "loss": 0.6978557407855988,
+        "accuracy": 0.5,
+        "margin": -0.009058093535713851,
+        "seconds": 3.839029374998063,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 12,
+        "loss": 0.7004325091838837,
+        "accuracy": 0.25,
+        "margin": -0.014313698513433337,
+        "seconds": 3.8386035829316825,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 13,
+        "loss": 0.7000920176506042,
+        "accuracy": 0.5,
+        "margin": -0.013733100844547153,
+        "seconds": 3.8758175830589607,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 14,
+        "loss": 0.6894786357879639,
+        "accuracy": 0.5,
+        "margin": 0.007514666765928268,
+        "seconds": 3.8339060419239104,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 15,
+        "loss": 0.6867914497852325,
+        "accuracy": 0.75,
+        "margin": 0.013065672712400556,
+        "seconds": 3.8259351670276374,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 16,
+        "loss": 0.6944447010755539,
+        "accuracy": 0.5,
+        "margin": -0.0021195875015109777,
+        "seconds": 3.878783583990298,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 17,
+        "loss": 0.6719808727502823,
+        "accuracy": 0.75,
+        "margin": 0.04303708206862211,
+        "seconds": 3.8938724159961566,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 18,
+        "loss": 0.6915853768587112,
+        "accuracy": 0.25,
+        "margin": 0.003506517969071865,
+        "seconds": 3.866179166943766,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 19,
+        "loss": 0.6827269047498703,
+        "accuracy": 0.5,
+        "margin": 0.02274849358946085,
+        "seconds": 4.00454787502531,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 20,
+        "loss": 0.6610275357961655,
+        "accuracy": 0.75,
+        "margin": 0.06650481349788606,
+        "seconds": 6.936972083058208,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 21,
+        "loss": 0.6861294507980347,
+        "accuracy": 0.5,
+        "margin": 0.014743042993359268,
+        "seconds": 3.8778436249122024,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 22,
+        "loss": 0.6965624392032623,
+        "accuracy": 0.5,
+        "margin": -0.006319570355117321,
+        "seconds": 3.8442449580179527,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 23,
+        "loss": 0.6868534535169601,
+        "accuracy": 0.75,
+        "margin": 0.012825132347643375,
+        "seconds": 3.8736617079703137,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 24,
+        "loss": 0.6824853271245956,
+        "accuracy": 0.5,
+        "margin": 0.022335242480039597,
+        "seconds": 3.8829260419588536,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 25,
+        "loss": 0.6864345222711563,
+        "accuracy": 0.5,
+        "margin": 0.01510558556765318,
+        "seconds": 3.963124040979892,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 26,
+        "loss": 0.6930612623691559,
+        "accuracy": 0.5,
+        "margin": 0.0007620342075824738,
+        "seconds": 3.888711208011955,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 27,
+        "loss": 0.6774338483810425,
+        "accuracy": 0.5,
+        "margin": 0.03572063671890646,
+        "seconds": 3.827212999924086,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 28,
+        "loss": 0.6980337500572205,
+        "accuracy": 0.5,
+        "margin": -0.008919976651668549,
+        "seconds": 4.011214792029932,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 29,
+        "loss": 0.7159687429666519,
+        "accuracy": 0.25,
+        "margin": -0.044593620114028454,
+        "seconds": 3.8735952499555424,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 30,
+        "loss": 0.7071352303028107,
+        "accuracy": 0.25,
+        "margin": -0.02751715248450637,
+        "seconds": 3.858474374981597,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 31,
+        "loss": 0.6942709684371948,
+        "accuracy": 0.5,
+        "margin": -0.002157829701900482,
+        "seconds": 3.8223966249497607,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 32,
+        "loss": 0.6672056913375854,
+        "accuracy": 1.0,
+        "margin": 0.05299096088856459,
+        "seconds": 4.6352357499999925,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 33,
+        "loss": 0.7341945916414261,
+        "accuracy": 0.0,
+        "margin": -0.08038909453898668,
+        "seconds": 3.8443996249698102,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 34,
+        "loss": 0.6785729080438614,
+        "accuracy": 0.75,
+        "margin": 0.030012203846126795,
+        "seconds": 3.8789189159870148,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 35,
+        "loss": 0.6826507896184921,
+        "accuracy": 0.75,
+        "margin": 0.021171307598706335,
+        "seconds": 3.860616374993697,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 36,
+        "loss": 0.6962927132844925,
+        "accuracy": 0.5,
+        "margin": -0.005435181315988302,
+        "seconds": 3.8438709580805153,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 37,
+        "loss": 0.6663274765014648,
+        "accuracy": 0.75,
+        "margin": 0.05547475814819336,
+        "seconds": 3.850163833005354,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 38,
+        "loss": 0.6819562017917633,
+        "accuracy": 0.75,
+        "margin": 0.02270641445647925,
+        "seconds": 3.9024187499890104,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 39,
+        "loss": 0.6627428978681564,
+        "accuracy": 0.75,
+        "margin": 0.06278819916769862,
+        "seconds": 4.095514416927472,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 40,
+        "loss": 0.6546374708414078,
+        "accuracy": 0.75,
+        "margin": 0.08185377158224583,
+        "seconds": 3.874273333000019,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 41,
+        "loss": 0.7016424089670181,
+        "accuracy": 0.5,
+        "margin": -0.016598368762061,
+        "seconds": 3.88626599998679,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 42,
+        "loss": 0.6883453130722046,
+        "accuracy": 0.75,
+        "margin": 0.010442924220114946,
+        "seconds": 3.8564788330113515,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 43,
+        "loss": 0.6713837385177612,
+        "accuracy": 0.75,
+        "margin": 0.04438028438016772,
+        "seconds": 3.876798583078198,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 44,
+        "loss": 0.6675791591405869,
+        "accuracy": 0.75,
+        "margin": 0.05345521122217178,
+        "seconds": 4.698832708061673,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 45,
+        "loss": 0.6465070992708206,
+        "accuracy": 0.75,
+        "margin": 0.0986835453659296,
+        "seconds": 3.871391166932881,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 46,
+        "loss": 0.6862668544054031,
+        "accuracy": 0.5,
+        "margin": 0.016886094119399786,
+        "seconds": 3.860135667026043,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 47,
+        "loss": 0.7043215185403824,
+        "accuracy": 0.25,
+        "margin": -0.021925782784819603,
+        "seconds": 3.8723845419008285,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 48,
+        "loss": 0.6893730610609055,
+        "accuracy": 0.75,
+        "margin": 0.008608056232333183,
+        "seconds": 3.8808145000366494,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 49,
+        "loss": 0.6960089802742004,
+        "accuracy": 0.75,
+        "margin": -0.003888892475515604,
+        "seconds": 3.8528657499700785,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 50,
+        "loss": 0.689659908413887,
+        "accuracy": 0.5,
+        "margin": 0.00817467924207449,
+        "seconds": 3.8701314580393955,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 51,
+        "loss": 0.6879887580871582,
+        "accuracy": 0.5,
+        "margin": 0.01049070293083787,
+        "seconds": 3.8674297919496894,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 52,
+        "loss": 0.6604165434837341,
+        "accuracy": 1.0,
+        "margin": 0.06701717525720596,
+        "seconds": 4.0020363330841064,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 53,
+        "loss": 0.6838737577199936,
+        "accuracy": 0.75,
+        "margin": 0.019114875700324774,
+        "seconds": 4.0798427920090035,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 54,
+        "loss": 0.6853887438774109,
+        "accuracy": 0.5,
+        "margin": 0.01692619384266436,
+        "seconds": 3.8668913750443608,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 55,
+        "loss": 0.6828345656394958,
+        "accuracy": 0.75,
+        "margin": 0.02088446670677513,
+        "seconds": 3.818650458008051,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 56,
+        "loss": 0.6623078435659409,
+        "accuracy": 1.0,
+        "margin": 0.0634758030064404,
+        "seconds": 4.629934166907333,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 57,
+        "loss": 0.6777285486459732,
+        "accuracy": 0.5,
+        "margin": 0.034779977053403854,
+        "seconds": 3.7876016249647364,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 58,
+        "loss": 0.6295590698719025,
+        "accuracy": 1.0,
+        "margin": 0.13518786523491144,
+        "seconds": 3.9237374169752,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 59,
+        "loss": 0.7053548395633698,
+        "accuracy": 0.5,
+        "margin": -0.023099401034414768,
+        "seconds": 3.890891374903731,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 60,
+        "loss": 0.7192731648683548,
+        "accuracy": 0.5,
+        "margin": -0.049530174350365996,
+        "seconds": 3.862663833075203,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 61,
+        "loss": 0.7281419038772583,
+        "accuracy": 0.75,
+        "margin": -0.06283297669142485,
+        "seconds": 3.9273432079935446,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 62,
+        "loss": 0.6575778275728226,
+        "accuracy": 1.0,
+        "margin": 0.07290315767750144,
+        "seconds": 3.9753708330681548,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 63,
+        "loss": 0.732989951968193,
+        "accuracy": 0.5,
+        "margin": -0.0730363903567195,
+        "seconds": 3.8327967920340598,
+        "mps_memory_gb": 4.716101632
+      },
+      {
+        "step": 64,
+        "loss": 0.6985098421573639,
+        "accuracy": 0.5,
+        "margin": -0.0016309767961502075,
+        "seconds": 3.9746611670125276,
+        "mps_memory_gb": 4.716101632
+      }
+    ],
+    "held_out_before": {
+      "loss": 0.6931471824645996,
+      "accuracy": 0.0,
+      "mean_margin": 0.0,
+      "mean_chosen_reward": 0.0,
+      "mean_rejected_reward": 0.0
+    },
+    "held_out_after": {
+      "loss": 0.6880489774048328,
+      "accuracy": 0.578125,
+      "mean_margin": 0.01461765570093121,
+      "mean_chosen_reward": -0.029462353299095412,
+      "mean_rejected_reward": -0.04408000900002662
+    },
+    "check_against_trl": {
+      "pairs": 4,
+      "my_loss": 0.7213929891586304,
+      "trl_loss": 0.7213931083679199,
+      "abs_difference": 1.1920928955078125e-07,
+      "same_tokens": true,
+      "same_gradient_tensors": true,
+      "gradient_tensors": 19,
+      "max_relative_gradient_difference": 5.944742497376865e-06
+    },
+    "check_passed": true,
+    "elapsed_minutes": 5.610742429866999
+  },
+  "environment": {
+    "date": "2026-12-25T21:52:34+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "5f6d06f549e5639b5042acc3360ebdd83e04119d-dirty",
+    "packages": {
+      "accelerate": "1.16.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.33.0",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "protobuf": "7.37.1",
+      "psutil": "7.2.2",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "trl": "1.20.0",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "xxhash": "4.1.0"
+    }
+  }
+}

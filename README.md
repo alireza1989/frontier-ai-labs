@@ -8,7 +8,7 @@ The course chapters and the full lab briefs are on my site and need a free subsc
 
 ## Status
 
-The laptop steps of labs 02 and 05 are written and have run on my Mac; every other lab is scaffolded but not written yet. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
+The laptop steps of labs 02, 05 and 07 are written and have run on my Mac; every other lab is scaffolded but not written yet. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ The laptop steps of labs 02 and 05 are written and have run on my Mac; every oth
 | 04 | [Build a small corpus, then train on it twice](labs/04-pretraining/) | 08 · Pretraining: data and scaling laws | Laptop, API | 1 GPU | none | not run yet |
 | 05 | [Scale one run from 1 GPU to 8 and account for every millisecond](labs/05-training/) | 09 · Splitting one model across many GPUs | Laptop | 2–4 GPUs | 8×H100 | Tier 0 run |
 | 06 | [Build a serving cost model, then test it on real agent traffic](labs/06-serving/) | 11 · Serving: from one request to thousands | Laptop | 1×H100 | 8×H100 | not run yet |
-| 07 | [One base model, four post-training methods, one scoreboard](labs/07-posttraining/) | 14 · Post-training: from text predictor to assistant | Mac (16 GB+) | 1×H100 | Tinker or 8×H100 | not run yet |
+| 07 | [One base model, four post-training methods, one scoreboard](labs/07-posttraining/) | 14 · Post-training: from text predictor to assistant | Mac (16 GB+) | 1×H100 | Tinker or 8×H100 | Tier 0 run |
 | 08 | [Make a non-reasoning model think, then train it to](labs/08-thinking/) | 17 · Thinking loops without training | Laptop, API | 1×H100 | 1×H100 | not run yet |
 | 09 | [Build an environment, then scale the loop around it](labs/09-rl/) | 20 · Environments and reward hacking | Laptop, Docker, API | 1–2×H100 | 8×H100 | not run yet |
 | 10 | [One loop, two agents, one overnight run](labs/10-loops/) | 21 · The agent loop | Laptop, Docker, API | 1×H100 | not stated | not run yet |
@@ -53,7 +53,7 @@ Steps and tests run the code in `solution/`. To work through a lab yourself, fil
 
 The labs use Python 3.12. `uv sync` downloads it if your machine doesn't have it.
 
-`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. On an Apple silicon Mac it also runs the steps that need MLX or MPS; anywhere else it lists them as skipped. Today that is lab 02's steps 1 to 3 and lab 05's steps 1 to 3 (each step 3 also on MPS), and the tests of `common/`, lab 02 and lab 05. It needs a network connection, and it writes to each lab's `outputs/`, never to `results/`. The first run also downloads about 1 GB for lab 05 (a model checkpoint and a TinyStories file); later runs reuse them.
+`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. On an Apple silicon Mac it also runs the steps that need MLX or MPS; anywhere else it lists them as skipped. Today that is lab 02's steps 1 to 3, lab 05's steps 1 to 3 (each step 3 also on MPS), lab 07's steps 2 and 3 (step 2 also on MPS) and, on a Mac only, lab 07's step 1, which needs mlx-lm; then the tests of `common/`, lab 02, lab 05 and lab 07. It needs a network connection, and it writes to each lab's `outputs/`, never to `results/`. The first run also downloads about 3 GB on a Mac (1.7 GB elsewhere): for lab 05 a model checkpoint and a TinyStories file, and for lab 07 two small models and two small datasets; later runs reuse them.
 
 ## What is in the repo
 

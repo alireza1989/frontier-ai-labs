@@ -1,0 +1,15 @@
+{
+  "note": "Step 1's instruction-following prompts, chosen before any training and kept fixed. Each has a check that a script can score.",
+  "prompts": [
+    {"id": "lowercase", "prompt": "Write a haiku about autumn leaves. Use only lowercase letters.", "check": "all_lowercase", "args": {}},
+    {"id": "bullets", "prompt": "List three benefits of drinking water as a bulleted list. Use exactly three bullet points, each starting with \"- \", and nothing else.", "check": "bullet_count", "args": {"n": 3}},
+    {"id": "short", "prompt": "Explain what a black hole is in fewer than 50 words.", "check": "max_words", "args": {"n": 50}},
+    {"id": "json", "prompt": "Give me a JSON object with the keys \"name\" and \"age\" for a made-up person. Reply with the JSON only.", "check": "json_keys", "args": {"keys": ["name", "age"]}},
+    {"id": "no_commas", "prompt": "Describe your ideal weekend in three sentences without using any commas.", "check": "no_commas", "args": {}},
+    {"id": "ending", "prompt": "Write a short motivational message for a student before an exam. End it with the exact phrase \"Keep going.\"", "check": "ends_with", "args": {"phrase": "Keep going."}},
+    {"id": "paragraphs", "prompt": "Write exactly two paragraphs about the ocean, separated by a blank line.", "check": "paragraph_count", "args": {"n": 2}},
+    {"id": "title", "prompt": "Suggest a name for a small bakery. Wrap the name in double angle brackets, like <<name>>.", "check": "angle_title", "args": {}},
+    {"id": "uppercase", "prompt": "Answer in capital letters only: what is the capital of France?", "check": "all_uppercase", "args": {}},
+    {"id": "keyword", "prompt": "Write two sentences about trains that use the word \"whistle\" at least twice.", "check": "keyword_count", "args": {"word": "whistle", "n": 2}}
+  ]
+}

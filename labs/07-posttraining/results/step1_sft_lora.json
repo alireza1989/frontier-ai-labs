@@ -1,0 +1,842 @@
+{
+  "result": {
+    "step": "step1",
+    "settings": {
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "dataset": "HuggingFaceH4/no_robots",
+      "dataset_revision": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+      "train_examples": 2000,
+      "valid_examples": 200,
+      "max_chars": 3000,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 300,
+        "enable_thinking": false
+      },
+      "learning_rate": 1e-05,
+      "embedding_lora": true,
+      "mlx_lm_lora_args": [
+        "-c",
+        "outputs/step1/lora_config.yaml",
+        "--model",
+        "<model>",
+        "--train",
+        "--data",
+        "outputs/step1/data",
+        "--adapter-path",
+        "outputs/step1/adapters",
+        "--iters",
+        "500",
+        "--batch-size",
+        "4",
+        "--learning-rate",
+        "1e-05",
+        "--mask-prompt",
+        "--max-seq-length",
+        "1024",
+        "--grad-checkpoint",
+        "--steps-per-report",
+        "10",
+        "--steps-per-eval",
+        "100",
+        "--val-batches",
+        "-1",
+        "--save-every",
+        "500",
+        "--seed",
+        "0"
+      ],
+      "mlx_lm_config_file": {
+        "lora_parameters": {
+          "rank": 8,
+          "scale": 20.0,
+          "dropout": 0.0,
+          "keys": [
+            "self_attn.q_proj",
+            "self_attn.k_proj",
+            "self_attn.v_proj",
+            "self_attn.o_proj",
+            "mlp.gate_proj",
+            "mlp.up_proj",
+            "mlp.down_proj",
+            "model.embed_tokens"
+          ]
+        }
+      },
+      "mlx_lm_resolved": {
+        "train": true,
+        "fine_tune_type": "lora",
+        "optimizer": "adam",
+        "mask_prompt": true,
+        "num_layers": 16,
+        "batch_size": 4,
+        "iters": 500,
+        "val_batches": -1,
+        "learning_rate": 1e-05,
+        "steps_per_report": 10,
+        "steps_per_eval": 100,
+        "grad_accumulation_steps": 1,
+        "resume_adapter_file": null,
+        "save_every": 500,
+        "test": false,
+        "test_batches": 500,
+        "max_seq_length": 1024,
+        "grad_checkpoint": true,
+        "clear_cache_threshold": 0,
+        "report_to": null,
+        "project_name": null,
+        "seed": 0,
+        "trust_remote_code": false,
+        "lora_parameters": {
+          "rank": 8,
+          "scale": 20.0,
+          "dropout": 0.0,
+          "keys": [
+            "self_attn.q_proj",
+            "self_attn.k_proj",
+            "self_attn.v_proj",
+            "self_attn.o_proj",
+            "mlp.gate_proj",
+            "mlp.up_proj",
+            "mlp.down_proj",
+            "model.embed_tokens"
+          ]
+        },
+        "optimizer_config": {
+          "adam": {},
+          "adamw": {},
+          "muon": {},
+          "sgd": {},
+          "adafactor": {}
+        },
+        "lr_schedule": null,
+        "loaded_examples": {
+          "train": 2000,
+          "valid": 200
+        },
+        "trainable_parameters": 4107264
+      }
+    },
+    "prompts_sha256": "c5909cf85c76c63c6e3610dfcd9ee9e8eda37813b2e830a51f6d78d6883b82fa",
+    "embedding_norms": {
+      "ordinary_tokens_median": 0.9677037000656128,
+      "ordinary_tokens_min": 0.34474533796310425,
+      "<|endoftext|>": 1.1042370796203613,
+      "<|im_start|>": 0.3496573269367218,
+      "<|im_end|>": 0.3496573269367218,
+      "<think>": 0.3496573269367218,
+      "</think>": 0.3496573269367218
+    },
+    "train_reports": [
+      {
+        "iteration": 10,
+        "train_loss": 2.650759696960449,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4339991937885516,
+        "tokens_per_second": 318.16480896638717,
+        "trained_tokens": 7331,
+        "peak_memory": 5.803418802
+      },
+      {
+        "iteration": 20,
+        "train_loss": 2.6068613052368166,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4978860236619884,
+        "tokens_per_second": 355.24167788282875,
+        "trained_tokens": 14466,
+        "peak_memory": 5.858910268
+      },
+      {
+        "iteration": 30,
+        "train_loss": 2.1303470611572264,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5093067857203891,
+        "tokens_per_second": 272.37726900326413,
+        "trained_tokens": 19814,
+        "peak_memory": 6.224739992
+      },
+      {
+        "iteration": 40,
+        "train_loss": 2.402299690246582,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.39062294769015815,
+        "tokens_per_second": 288.67035834302686,
+        "trained_tokens": 27204,
+        "peak_memory": 6.747408418
+      },
+      {
+        "iteration": 50,
+        "train_loss": 2.6096153259277344,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5023485748050642,
+        "tokens_per_second": 364.5041258785546,
+        "trained_tokens": 34460,
+        "peak_memory": 6.747408418
+      },
+      {
+        "iteration": 60,
+        "train_loss": 2.488452339172363,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5603324572091424,
+        "tokens_per_second": 357.26797471654913,
+        "trained_tokens": 40836,
+        "peak_memory": 6.747408418
+      },
+      {
+        "iteration": 70,
+        "train_loss": 2.243724822998047,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6072078746528621,
+        "tokens_per_second": 354.73084037220207,
+        "trained_tokens": 46678,
+        "peak_memory": 6.747408418
+      },
+      {
+        "iteration": 80,
+        "train_loss": 2.3416967391967773,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.48013595144018856,
+        "tokens_per_second": 364.135105572239,
+        "trained_tokens": 54262,
+        "peak_memory": 6.747408418
+      },
+      {
+        "iteration": 90,
+        "train_loss": 2.1550432205200196,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.42082992173997874,
+        "tokens_per_second": 338.2630910945949,
+        "trained_tokens": 62300,
+        "peak_memory": 6.747408418
+      },
+      {
+        "iteration": 100,
+        "train_loss": 2.1851078033447267,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.42525860178983194,
+        "tokens_per_second": 334.38083858734484,
+        "trained_tokens": 70163,
+        "peak_memory": 6.802463532
+      },
+      {
+        "iteration": 110,
+        "train_loss": 2.1974952697753904,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5259783870223633,
+        "tokens_per_second": 434.0899628095565,
+        "trained_tokens": 78416,
+        "peak_memory": 6.802463532
+      },
+      {
+        "iteration": 120,
+        "train_loss": 2.5040748596191404,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.461076307935907,
+        "tokens_per_second": 338.61444054813006,
+        "trained_tokens": 85760,
+        "peak_memory": 6.802463532
+      },
+      {
+        "iteration": 130,
+        "train_loss": 2.331861686706543,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.48319415396405985,
+        "tokens_per_second": 356.45232737928694,
+        "trained_tokens": 93137,
+        "peak_memory": 6.802463532
+      },
+      {
+        "iteration": 140,
+        "train_loss": 2.394589424133301,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4693461777785473,
+        "tokens_per_second": 358.58047982281016,
+        "trained_tokens": 100777,
+        "peak_memory": 6.802463532
+      },
+      {
+        "iteration": 150,
+        "train_loss": 2.4225399017333986,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4650315045620829,
+        "tokens_per_second": 296.31807470695924,
+        "trained_tokens": 107149,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 160,
+        "train_loss": 2.3329357147216796,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4359869919431323,
+        "tokens_per_second": 293.2884494801451,
+        "trained_tokens": 113876,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 170,
+        "train_loss": 2.166305732727051,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4360824401151714,
+        "tokens_per_second": 283.36636958683835,
+        "trained_tokens": 120374,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 180,
+        "train_loss": 2.4164756774902343,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.46149635091600905,
+        "tokens_per_second": 335.87704419667136,
+        "trained_tokens": 127652,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 190,
+        "train_loss": 2.145486259460449,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.44273277393799076,
+        "tokens_per_second": 296.8965982028166,
+        "trained_tokens": 134358,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 200,
+        "train_loss": 2.298603057861328,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.49735500184365494,
+        "tokens_per_second": 334.5707097402267,
+        "trained_tokens": 141085,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 210,
+        "train_loss": 2.2284067153930662,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5527351960004495,
+        "tokens_per_second": 310.3608125542524,
+        "trained_tokens": 146700,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 220,
+        "train_loss": 2.1617385864257814,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4076868610262922,
+        "tokens_per_second": 238.8637318753046,
+        "trained_tokens": 152559,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 230,
+        "train_loss": 2.4795408248901367,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4280229263473415,
+        "tokens_per_second": 391.12735009620064,
+        "trained_tokens": 161697,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 240,
+        "train_loss": 2.2794599533081055,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5311431409390365,
+        "tokens_per_second": 388.21252171234175,
+        "trained_tokens": 169006,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 250,
+        "train_loss": 2.3580095291137697,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4943040164096759,
+        "tokens_per_second": 345.02420345395376,
+        "trained_tokens": 175986,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 260,
+        "train_loss": 1.9164108276367187,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4275977244075566,
+        "tokens_per_second": 300.0025634443417,
+        "trained_tokens": 183002,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 270,
+        "train_loss": 2.0443986892700194,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4808071665680792,
+        "tokens_per_second": 303.91820998768287,
+        "trained_tokens": 189323,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 280,
+        "train_loss": 2.2689979553222654,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.42514722603559313,
+        "tokens_per_second": 307.6790474819587,
+        "trained_tokens": 196560,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 290,
+        "train_loss": 2.2076465606689455,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4687427564385415,
+        "tokens_per_second": 375.97856493935416,
+        "trained_tokens": 204581,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 300,
+        "train_loss": 2.2809415817260743,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.43472660772586585,
+        "tokens_per_second": 336.0001951113217,
+        "trained_tokens": 212310,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 310,
+        "train_loss": 2.182719039916992,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4836668252126618,
+        "tokens_per_second": 387.030193535172,
+        "trained_tokens": 220312,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 320,
+        "train_loss": 2.345197868347168,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.43665687763817246,
+        "tokens_per_second": 354.9147101443066,
+        "trained_tokens": 228440,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 330,
+        "train_loss": 2.3095685958862306,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5354606960850075,
+        "tokens_per_second": 315.60053427250335,
+        "trained_tokens": 234334,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 340,
+        "train_loss": 2.2626873016357423,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5387783119514875,
+        "tokens_per_second": 371.6492795841361,
+        "trained_tokens": 241232,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 350,
+        "train_loss": 2.2538778305053713,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5447186083183253,
+        "tokens_per_second": 357.4443507784851,
+        "trained_tokens": 247794,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 360,
+        "train_loss": 2.406019592285156,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5464393309650846,
+        "tokens_per_second": 348.57364922262747,
+        "trained_tokens": 254173,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 370,
+        "train_loss": 2.197820281982422,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5840333915373958,
+        "tokens_per_second": 370.04355687809397,
+        "trained_tokens": 260509,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 380,
+        "train_loss": 2.148201751708984,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.39850065656765754,
+        "tokens_per_second": 314.69596849147916,
+        "trained_tokens": 268406,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 390,
+        "train_loss": 2.1771448135375975,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4602429996421446,
+        "tokens_per_second": 445.69932085345283,
+        "trained_tokens": 278090,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 400,
+        "train_loss": 2.135272407531738,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4959748069137456,
+        "tokens_per_second": 326.2522279878619,
+        "trained_tokens": 284668,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 410,
+        "train_loss": 2.329957389831543,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5342891076216957,
+        "tokens_per_second": 410.8148948503218,
+        "trained_tokens": 292357,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 420,
+        "train_loss": 2.2337661743164063,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.45865448361360367,
+        "tokens_per_second": 316.88438272863874,
+        "trained_tokens": 299266,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 430,
+        "train_loss": 2.1787586212158203,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.43735373845688935,
+        "tokens_per_second": 317.0377250073991,
+        "trained_tokens": 306515,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 440,
+        "train_loss": 2.20086669921875,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4294375742692437,
+        "tokens_per_second": 313.2317666719864,
+        "trained_tokens": 313809,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 450,
+        "train_loss": 2.1830537796020506,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5024833586019948,
+        "tokens_per_second": 311.1879439822154,
+        "trained_tokens": 320002,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 460,
+        "train_loss": 2.290596771240234,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4699189049358821,
+        "tokens_per_second": 335.75705757668777,
+        "trained_tokens": 327147,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 470,
+        "train_loss": 2.1971946716308595,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.46678795984665483,
+        "tokens_per_second": 305.83947129152824,
+        "trained_tokens": 333699,
+        "peak_memory": 7.044356088
+      },
+      {
+        "iteration": 480,
+        "train_loss": 2.1860946655273437,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.41152437662380537,
+        "tokens_per_second": 295.3098926652427,
+        "trained_tokens": 340875,
+        "peak_memory": 7.286352612
+      },
+      {
+        "iteration": 490,
+        "train_loss": 2.3398921966552733,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.4462616649408791,
+        "tokens_per_second": 265.25793364085854,
+        "trained_tokens": 346819,
+        "peak_memory": 7.286352612
+      },
+      {
+        "iteration": 500,
+        "train_loss": 2.219667434692383,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.41319676643667996,
+        "tokens_per_second": 309.31909935449863,
+        "trained_tokens": 354305,
+        "peak_memory": 7.286352612
+      }
+    ],
+    "val_reports": [
+      {
+        "iteration": 0,
+        "val_loss": 2.733992099761963,
+        "val_time": 39.362971458001994
+      },
+      {
+        "iteration": 99,
+        "val_loss": 2.292092800140381,
+        "val_time": 37.77436666702852
+      },
+      {
+        "iteration": 199,
+        "val_loss": 2.2739508152008057,
+        "val_time": 37.73741062509362
+      },
+      {
+        "iteration": 299,
+        "val_loss": 2.2689731121063232,
+        "val_time": 38.62517308304086
+      },
+      {
+        "iteration": 399,
+        "val_loss": 2.2605600357055664,
+        "val_time": 38.027970000053756
+      },
+      {
+        "iteration": 499,
+        "val_loss": 2.2553091049194336,
+        "val_time": 37.50776666693855
+      }
+    ],
+    "train_seconds": 1298.8337686669547,
+    "generation_seconds_before": 24.020382457994856,
+    "answers": [
+      {
+        "id": "lowercase",
+        "prompt": "Write a haiku about autumn leaves. Use only lowercase letters.",
+        "check": "all_lowercase",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "Autumn leaves fall\nThe wind is soft\nThe leaves are falling down",
+        "after_tokens": 16,
+        "after_ended": true,
+        "after_passes": false
+      },
+      {
+        "id": "bullets",
+        "prompt": "List three benefits of drinking water as a bulleted list. Use exactly three bullet points, each starting with \"- \", and nothing else.",
+        "check": "bullet_count",
+        "before": "\u22c5 **Improved hydration** - Drinking water helps maintain proper hydration levels, which is essential for overall health and bodily functions.\n\u22c5 **Enhanced cognitive function** - Adequate water intake supports brain function, improves concentration, and helps prevent cognitive decline.\n\u22c5 **Prevents dehydration** - Water is crucial for maintaining proper bodily functions, including temperature regulation, nutrient transport, and waste elimination.",
+        "before_tokens": 77,
+        "before_ended": true,
+        "before_passes": false,
+        "after": "- Drinking water is essential for maintaining good health and preventing dehydration.\n- It helps to keep your body hydrated and supports various bodily functions.\n- It can help to prevent constipation and other digestive issues.",
+        "after_tokens": 41,
+        "after_ended": true,
+        "after_passes": true
+      },
+      {
+        "id": "short",
+        "prompt": "Explain what a black hole is in fewer than 50 words.",
+        "check": "max_words",
+        "before": "\u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "A black hole is a region in space where gravity is so strong that nothing, not even light, can escape from it.",
+        "after_tokens": 26,
+        "after_ended": true,
+        "after_passes": true
+      },
+      {
+        "id": "json",
+        "prompt": "Give me a JSON object with the keys \"name\" and \"age\" for a made-up person. Reply with the JSON only.",
+        "check": "json_keys",
+        "before": "[]{\"name\": \"John Doe\", \"age\": 30}",
+        "before_tokens": 15,
+        "before_ended": true,
+        "before_passes": false,
+        "after": "{\n  \"name\": \"John\",\n  \"age\": 30\n}",
+        "after_tokens": 18,
+        "after_ended": true,
+        "after_passes": true
+      },
+      {
+        "id": "no_commas",
+        "prompt": "Describe your ideal weekend in three sentences without using any commas.",
+        "check": "no_commas",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": true,
+        "after": "I would love to spend my weekend in a beautiful place with a great view. I would like to have a relaxing day with a good meal and a good time with my friends. I would like to have a good time with my family and enjoy the beautiful scenery.",
+        "after_tokens": 54,
+        "after_ended": true,
+        "after_passes": true
+      },
+      {
+        "id": "ending",
+        "prompt": "Write a short motivational message for a student before an exam. End it with the exact phrase \"Keep going.\"",
+        "check": "ends_with",
+        "before": "\u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "\"Keep going. You have the tools to succeed. You have the knowledge to succeed. You have the confidence to succeed. You have the will to succeed. You have the courage to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "paragraphs",
+        "prompt": "Write exactly two paragraphs about the ocean, separated by a blank line.",
+        "check": "paragraph_count",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "The ocean is a vast and mysterious body of water that covers more than 70% of the Earth's surface. It is a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is also a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is a place of extremes, with temperatures ranging from freezing in the polar regions to scorching in the tropics. The ocean is a place of extremes, with temperatures ranging from freezing in the polar",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "title",
+        "prompt": "Suggest a name for a small bakery. Wrap the name in double angle brackets, like <<name>>.",
+        "check": "angle_title",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "The name of the bakery is <name>.",
+        "after_tokens": 10,
+        "after_ended": true,
+        "after_passes": false
+      },
+      {
+        "id": "uppercase",
+        "prompt": "Answer in capital letters only: what is the capital of France?",
+        "check": "all_uppercase",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "France is the capital of France.",
+        "after_tokens": 8,
+        "after_ended": true,
+        "after_passes": false
+      },
+      {
+        "id": "keyword",
+        "prompt": "Write two sentences about trains that use the word \"whistle\" at least twice.",
+        "check": "keyword_count",
+        "before": "lar\u0131n\u0131z\u0131\nWrite two sentences about trains that use the word \"whistle\" at least twice.lar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "1. The train whistle was heard in the distance, and the train was moving at a steady pace.\n2. The train whistle was heard in the distance, and the train was moving at a steady pace.",
+        "after_tokens": 43,
+        "after_ended": true,
+        "after_passes": true
+      }
+    ],
+    "passed_before": 1,
+    "passed_after": 5,
+    "ended_before": 2,
+    "ended_after": 8,
+    "followed_before": 0,
+    "followed_after": 5,
+    "check_files_read": true,
+    "check_val_loss_fell": true,
+    "elapsed_minutes": 22.28842480763366
+  },
+  "environment": {
+    "date": "2026-12-25T21:46:55+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "5f6d06f549e5639b5042acc3360ebdd83e04119d-dirty",
+    "packages": {
+      "accelerate": "1.16.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.33.0",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "protobuf": "7.37.1",
+      "psutil": "7.2.2",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "trl": "1.20.0",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "xxhash": "4.1.0"
+    }
+  }
+}

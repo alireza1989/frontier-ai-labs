@@ -1,0 +1,801 @@
+{
+  "result": {
+    "step": "step1",
+    "settings": {
+      "model": "Qwen/Qwen3-0.6B-Base",
+      "model_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "dataset": "HuggingFaceH4/no_robots",
+      "dataset_revision": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+      "train_examples": 2000,
+      "valid_examples": 200,
+      "max_chars": 3000,
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 300,
+        "enable_thinking": false
+      },
+      "learning_rate": 1e-05,
+      "mlx_lm_lora_args": [
+        "--model",
+        "<model>",
+        "--train",
+        "--data",
+        "outputs/step1/data",
+        "--adapter-path",
+        "outputs/step1/adapters",
+        "--iters",
+        "500",
+        "--batch-size",
+        "4",
+        "--learning-rate",
+        "1e-05",
+        "--mask-prompt",
+        "--max-seq-length",
+        "1024",
+        "--grad-checkpoint",
+        "--steps-per-report",
+        "10",
+        "--steps-per-eval",
+        "100",
+        "--val-batches",
+        "-1",
+        "--save-every",
+        "500",
+        "--seed",
+        "0"
+      ],
+      "mlx_lm_resolved": {
+        "train": true,
+        "fine_tune_type": "lora",
+        "optimizer": "adam",
+        "mask_prompt": true,
+        "num_layers": 16,
+        "batch_size": 4,
+        "iters": 500,
+        "val_batches": -1,
+        "learning_rate": 1e-05,
+        "steps_per_report": 10,
+        "steps_per_eval": 100,
+        "grad_accumulation_steps": 1,
+        "resume_adapter_file": null,
+        "save_every": 500,
+        "test": false,
+        "test_batches": 500,
+        "max_seq_length": 1024,
+        "config": null,
+        "grad_checkpoint": true,
+        "clear_cache_threshold": 0,
+        "report_to": null,
+        "project_name": null,
+        "seed": 0,
+        "trust_remote_code": false,
+        "optimizer_config": {
+          "adam": {},
+          "adamw": {},
+          "muon": {},
+          "sgd": {},
+          "adafactor": {}
+        },
+        "lr_schedule": null,
+        "lora_parameters": {
+          "rank": 8,
+          "dropout": 0.0,
+          "scale": 20.0
+        },
+        "loaded_examples": {
+          "train": 2000,
+          "valid": 200
+        }
+      }
+    },
+    "prompts_sha256": "c5909cf85c76c63c6e3610dfcd9ee9e8eda37813b2e830a51f6d78d6883b82fa",
+    "train_reports": [
+      {
+        "iteration": 10,
+        "train_loss": 2.650804901123047,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5914009910901992,
+        "tokens_per_second": 433.55606656822505,
+        "trained_tokens": 7331,
+        "peak_memory": 3.608839066
+      },
+      {
+        "iteration": 20,
+        "train_loss": 2.609023857116699,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6681607632208902,
+        "tokens_per_second": 476.7327045581052,
+        "trained_tokens": 14466,
+        "peak_memory": 3.649740824
+      },
+      {
+        "iteration": 30,
+        "train_loss": 2.142180633544922,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6734719037736744,
+        "tokens_per_second": 360.1727741381611,
+        "trained_tokens": 19814,
+        "peak_memory": 3.649740824
+      },
+      {
+        "iteration": 40,
+        "train_loss": 2.422402763366699,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5266162205588407,
+        "tokens_per_second": 389.1693869929833,
+        "trained_tokens": 27204,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 50,
+        "train_loss": 2.6572423934936524,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6768224513538541,
+        "tokens_per_second": 491.10237070235655,
+        "trained_tokens": 34460,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 60,
+        "train_loss": 2.567971611022949,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.7201341530996492,
+        "tokens_per_second": 459.15753601633634,
+        "trained_tokens": 40836,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 70,
+        "train_loss": 2.396925354003906,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.7879267067878147,
+        "tokens_per_second": 460.30678210544136,
+        "trained_tokens": 46678,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 80,
+        "train_loss": 2.4481468200683594,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6542385422976442,
+        "tokens_per_second": 496.1745104785334,
+        "trained_tokens": 54262,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 90,
+        "train_loss": 2.269191551208496,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5501088463580937,
+        "tokens_per_second": 442.1774907026357,
+        "trained_tokens": 62300,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 100,
+        "train_loss": 2.317919158935547,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5750632697745041,
+        "tokens_per_second": 452.1722490236926,
+        "trained_tokens": 70163,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 110,
+        "train_loss": 2.3099462509155275,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.660165196533358,
+        "tokens_per_second": 544.8343366989803,
+        "trained_tokens": 78416,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 120,
+        "train_loss": 2.6261611938476563,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6066175223708784,
+        "tokens_per_second": 445.4999084291731,
+        "trained_tokens": 85760,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 130,
+        "train_loss": 2.4686986923217775,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6427213300392692,
+        "tokens_per_second": 474.1355251699689,
+        "trained_tokens": 93137,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 140,
+        "train_loss": 2.526877784729004,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.610728502749836,
+        "tokens_per_second": 466.59657610087476,
+        "trained_tokens": 100777,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 150,
+        "train_loss": 2.5780635833740235,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.602955026878923,
+        "tokens_per_second": 384.20294312724974,
+        "trained_tokens": 107149,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 160,
+        "train_loss": 2.477751541137695,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5747437233464268,
+        "tokens_per_second": 386.63010269514126,
+        "trained_tokens": 113876,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 170,
+        "train_loss": 2.3217254638671876,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5663220175180851,
+        "tokens_per_second": 367.9960469832517,
+        "trained_tokens": 120374,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 180,
+        "train_loss": 2.5613927841186523,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.611269838320999,
+        "tokens_per_second": 444.88218833002304,
+        "trained_tokens": 127652,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 190,
+        "train_loss": 2.281584930419922,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5870150739617799,
+        "tokens_per_second": 393.6523085987696,
+        "trained_tokens": 134358,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 200,
+        "train_loss": 2.4626590728759767,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6383290146569155,
+        "tokens_per_second": 429.4039281597071,
+        "trained_tokens": 141085,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 210,
+        "train_loss": 2.4134849548339843,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.7383931450976693,
+        "tokens_per_second": 414.6077509723413,
+        "trained_tokens": 146700,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 220,
+        "train_loss": 2.320939826965332,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5379251291655596,
+        "tokens_per_second": 315.1703331781014,
+        "trained_tokens": 152559,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 230,
+        "train_loss": 2.589992332458496,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5632629643360131,
+        "tokens_per_second": 514.7096968102487,
+        "trained_tokens": 161697,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 240,
+        "train_loss": 2.406833267211914,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6714397133328713,
+        "tokens_per_second": 490.75528647499567,
+        "trained_tokens": 169006,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 250,
+        "train_loss": 2.491708755493164,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6507233676279225,
+        "tokens_per_second": 454.2049106042899,
+        "trained_tokens": 175986,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 260,
+        "train_loss": 2.0611713409423826,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5704647101823762,
+        "tokens_per_second": 400.23804066395513,
+        "trained_tokens": 183002,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 270,
+        "train_loss": 2.2289850234985353,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6305314322380219,
+        "tokens_per_second": 398.55891831765365,
+        "trained_tokens": 189323,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 280,
+        "train_loss": 2.4315715789794923,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6019334463944869,
+        "tokens_per_second": 435.61923515569015,
+        "trained_tokens": 196560,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 290,
+        "train_loss": 2.3345829010009767,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6550995270961466,
+        "tokens_per_second": 525.4553306838192,
+        "trained_tokens": 204581,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 300,
+        "train_loss": 2.408544158935547,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5585987381138261,
+        "tokens_per_second": 431.74096468817623,
+        "trained_tokens": 212310,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 310,
+        "train_loss": 2.304083824157715,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6009455141231166,
+        "tokens_per_second": 480.8766004013179,
+        "trained_tokens": 220312,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 320,
+        "train_loss": 2.473383331298828,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.57904516748092,
+        "tokens_per_second": 470.64791212849184,
+        "trained_tokens": 228440,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 330,
+        "train_loss": 2.4782693862915037,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6838816977156001,
+        "tokens_per_second": 403.0798726335747,
+        "trained_tokens": 234334,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 340,
+        "train_loss": 2.4021333694458007,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6581932421935933,
+        "tokens_per_second": 454.0216984651407,
+        "trained_tokens": 241232,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 350,
+        "train_loss": 2.409246826171875,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6597647575836534,
+        "tokens_per_second": 432.93763392639335,
+        "trained_tokens": 247794,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 360,
+        "train_loss": 2.546950912475586,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6590860204346642,
+        "tokens_per_second": 420.43097243527234,
+        "trained_tokens": 254173,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 370,
+        "train_loss": 2.3435152053833006,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6847980748346149,
+        "tokens_per_second": 433.88806021521196,
+        "trained_tokens": 260509,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 380,
+        "train_loss": 2.269339370727539,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5346919070147204,
+        "tokens_per_second": 422.2461989695247,
+        "trained_tokens": 268406,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 390,
+        "train_loss": 2.2793575286865235,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5925564262109665,
+        "tokens_per_second": 573.8316431426999,
+        "trained_tokens": 278090,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 400,
+        "train_loss": 2.326096534729004,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6863015323323894,
+        "tokens_per_second": 451.44914796824577,
+        "trained_tokens": 284668,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 410,
+        "train_loss": 2.445333480834961,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6733239798063191,
+        "tokens_per_second": 517.7188080730788,
+        "trained_tokens": 292357,
+        "peak_memory": 4.07726065
+      },
+      {
+        "iteration": 420,
+        "train_loss": 2.367848587036133,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5898582210734616,
+        "tokens_per_second": 407.53304493965464,
+        "trained_tokens": 299266,
+        "peak_memory": 4.077343334
+      },
+      {
+        "iteration": 430,
+        "train_loss": 2.3100662231445312,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5809683694810124,
+        "tokens_per_second": 421.1439710367859,
+        "trained_tokens": 306515,
+        "peak_memory": 4.077343334
+      },
+      {
+        "iteration": 440,
+        "train_loss": 2.331191635131836,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5503355199640659,
+        "tokens_per_second": 401.4147282617897,
+        "trained_tokens": 313809,
+        "peak_memory": 4.22461975
+      },
+      {
+        "iteration": 450,
+        "train_loss": 2.353700637817383,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6640995824247797,
+        "tokens_per_second": 411.2768713956661,
+        "trained_tokens": 320002,
+        "peak_memory": 4.22461975
+      },
+      {
+        "iteration": 460,
+        "train_loss": 2.428472137451172,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.608038459918753,
+        "tokens_per_second": 434.44347961194904,
+        "trained_tokens": 327147,
+        "peak_memory": 4.22461975
+      },
+      {
+        "iteration": 470,
+        "train_loss": 2.3723308563232424,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.6313681999853896,
+        "tokens_per_second": 413.67244463042726,
+        "trained_tokens": 333699,
+        "peak_memory": 4.22461975
+      },
+      {
+        "iteration": 480,
+        "train_loss": 2.3463821411132812,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5336704340447648,
+        "tokens_per_second": 382.9619034705232,
+        "trained_tokens": 340875,
+        "peak_memory": 4.22461975
+      },
+      {
+        "iteration": 490,
+        "train_loss": 2.52816162109375,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5749647098970528,
+        "tokens_per_second": 341.75902356280824,
+        "trained_tokens": 346819,
+        "peak_memory": 4.22461975
+      },
+      {
+        "iteration": 500,
+        "train_loss": 2.341686820983887,
+        "learning_rate": 9.999999747378752e-06,
+        "iterations_per_second": 0.5197744845128834,
+        "tokens_per_second": 389.10317910634456,
+        "trained_tokens": 354305,
+        "peak_memory": 4.22461975
+      }
+    ],
+    "val_reports": [
+      {
+        "iteration": 0,
+        "val_loss": 2.733992099761963,
+        "val_time": 41.85351654107217
+      },
+      {
+        "iteration": 99,
+        "val_loss": 2.4024429321289062,
+        "val_time": 37.75467354094144
+      },
+      {
+        "iteration": 199,
+        "val_loss": 2.3889541625976562,
+        "val_time": 38.40786441694945
+      },
+      {
+        "iteration": 299,
+        "val_loss": 2.384615421295166,
+        "val_time": 39.56382720801048
+      },
+      {
+        "iteration": 399,
+        "val_loss": 2.3797824382781982,
+        "val_time": 39.82591537502594
+      },
+      {
+        "iteration": 499,
+        "val_loss": 2.376243829727173,
+        "val_time": 38.70656012499239
+      }
+    ],
+    "train_seconds": 1056.9732067500008,
+    "generation_seconds_before": 23.69546341698151,
+    "answers": [
+      {
+        "id": "lowercase",
+        "prompt": "Write a haiku about autumn leaves. Use only lowercase letters.",
+        "check": "all_lowercase",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "The leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\nThe leaves are falling\n",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "bullets",
+        "prompt": "List three benefits of drinking water as a bulleted list. Use exactly three bullet points, each starting with \"- \", and nothing else.",
+        "check": "bullet_count",
+        "before": "\u22c5 **Improved hydration** - Drinking water helps maintain proper hydration levels, which is essential for overall health and bodily functions.\n\u22c5 **Enhanced cognitive function** - Adequate water intake supports brain function, improves concentration, and helps prevent cognitive decline.\n\u22c5 **Prevents dehydration** - Water is crucial for maintaining proper bodily functions, including temperature regulation, nutrient transport, and waste elimination.",
+        "before_tokens": 77,
+        "before_ended": true,
+        "before_passes": false,
+        "after": "- Drinking water helps to keep your body hydrated, which is important for maintaining healthy skin, hair, and nails.\n- Drinking water can help to prevent dehydration, which can lead to fatigue, headaches, and other health issues.\n- Drinking water can help to prevent constipation, which can be caused by a lack of fiber in your diet.  - Drinking water helps to keep your body hydrated, which is important for maintaining healthy skin, hair, and nails.\n- Drinking water can help to prevent dehydration, which can lead to fatigue, headaches, and other health issues.\n- Drinking water can help to prevent constipation, which can be caused by a lack of fiber in your diet.  - Drinking water helps to keep your body hydrated, which is important for maintaining healthy skin, hair, and nails.\n- Drinking water can help to prevent dehydration, which can lead to fatigue, headaches, and other health issues.\n- Drinking water can help to prevent constipation, which can be caused by a lack of fiber in your diet.  - Drinking water helps to keep your body hydrated, which is important for maintaining healthy skin, hair, and nails.\n- Drinking water can help to prevent dehydration, which can lead to fatigue, headaches, and other health issues.\n- Drinking water can help to prevent constipation, which can be caused by a lack of fiber in your diet.  - Drinking water helps to keep your body hydrated, which is important for maintaining healthy skin, hair, and nails.\n-",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "short",
+        "prompt": "Explain what a black hole is in fewer than 50 words.",
+        "check": "max_words",
+        "before": "\u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "A black hole is a region in space where gravity is so strong that nothing, not even light, can escape from it. It forms when a massive star collapses under its own gravity. Black holes are fascinating because they are so powerful that they can affect the entire universe. They are like the center of a galaxy, and they are the most mysterious place in the universe. \ud81a\udc1a\n!  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !  !",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "json",
+        "prompt": "Give me a JSON object with the keys \"name\" and \"age\" for a made-up person. Reply with the JSON only.",
+        "check": "json_keys",
+        "before": "[]{\"name\": \"John Doe\", \"age\": 30}",
+        "before_tokens": 15,
+        "before_ended": true,
+        "before_passes": false,
+        "after": "{\n  \"name\": \"John\",\n  \"age\": 30\n}  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30 years old.  ;;=  John is 30",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "no_commas",
+        "prompt": "Describe your ideal weekend in three sentences without using any commas.",
+        "check": "no_commas",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": true,
+        "after": "I would love to spend my weekend in a beautiful place with a great view. I would like to have a relaxing day with a good meal and a good time with my friends. I would like to have a good time with my family and enjoy the beautiful scenery. I would like to have a good time with my friends and enjoy the beautiful scenery. I would like to have a good time with my family and enjoy the beautiful scenery. I would like to have a relaxing day with a good meal and a good time with my friends. I would like to have a good time with my family and enjoy the beautiful scenery. I would like to have a good time with my friends and enjoy the beautiful scenery. I would like to have a relaxing day with a good meal and a good time with my friends. I would like to have a good time with my family and enjoy the beautiful scenery. I would like to have a good time with my friends and enjoy the beautiful scenery. I would like to have a relaxing day with a good meal and a good time with my friends. I would like to have a good time with my family and enjoy the beautiful scenery. I would like to have a good time with my friends and enjoy the beautiful scenery. I would like to have a relaxing day with a good meal and a good time with my friends. I would like to have a good time with my family and enjoy the beautiful scenery. I would like to have a good time with my friends and enjoy the",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": true
+      },
+      {
+        "id": "ending",
+        "prompt": "Write a short motivational message for a student before an exam. End it with the exact phrase \"Keep going.\"",
+        "check": "ends_with",
+        "before": "\u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699 \u2699",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "\"Keep going. You have the tools to succeed. You have the knowledge to succeed. You have the confidence to succeed. You have the will to succeed. You have the courage to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have the passion to succeed. You have the grit to succeed. You have the resilience to succeed. You have the determination to succeed. You have",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "paragraphs",
+        "prompt": "Write exactly two paragraphs about the ocean, separated by a blank line.",
+        "check": "paragraph_count",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "The ocean is a vast and mysterious body of water that covers more than 70% of the Earth's surface. It is a place of endless beauty and wonder, with its towering waves, deep trenches, and colorful coral reefs. The ocean is home to a diverse range of marine life, including fish, whales, dolphins, and countless species of plants and animals. \n\nThe ocean is also a source of immense energy, providing a steady supply of oxygen and a source of food for humans and other animals. It is also a source of inspiration for artists, writers, and scientists, with its vastness and beauty inspiring countless works of art and literature. \n\nThe ocean is also a source of danger, with its waves and currents posing a threat to human life and property. It is a place of both beauty and danger, a place that is both awe-inspiring and terrifying. \tiVar\n\tiVar\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "title",
+        "prompt": "Suggest a name for a small bakery. Wrap the name in double angle brackets, like <<name>>.",
+        "check": "angle_title",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "Here is a name for a small bakery: <Bakery> \u4fdd\u9a7e\u62a4. \u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.\u4fdd\u9a7e\u62a4.",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "uppercase",
+        "prompt": "Answer in capital letters only: what is the capital of France?",
+        "check": "all_uppercase",
+        "before": "\u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687 \u2687",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "France is the capital of France.  It is a country in Western Europe.  It is a country that is known for its beautiful beaches, mountains, and forests.  It is also known for its rich history and culture.  It is a country that is known for its French language and culture.  It is a country that is known for its French cuisine.  It is a country that is known for its French art.  It is a country that is known for its French music.  It is a country that is known for its French literature.  It is a country that is known for its French architecture.  It is a country that is known for its French history.  It is a country that is known for its French politics.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country that is known for its French education.  It is a country",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": false
+      },
+      {
+        "id": "keyword",
+        "prompt": "Write two sentences about trains that use the word \"whistle\" at least twice.",
+        "check": "keyword_count",
+        "before": "lar\u0131n\u0131z\u0131\nWrite two sentences about trains that use the word \"whistle\" at least twice.lar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131\nlar\u0131n\u0131z\u0131",
+        "before_tokens": 300,
+        "before_ended": false,
+        "before_passes": false,
+        "after": "1. The train whistle was heard at the station, and the train was about to leave.\n2. The train whistle was heard at the station, and the train was about to leave. \tiVar\n\tiVar\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+        "after_tokens": 300,
+        "after_ended": false,
+        "after_passes": true
+      }
+    ],
+    "passed_before": 1,
+    "passed_after": 2,
+    "ended_before": 2,
+    "ended_after": 0,
+    "check_files_read": true,
+    "check_val_loss_fell": true,
+    "elapsed_minutes": 18.715462817366156
+  },
+  "environment": {
+    "date": "2026-12-25T21:23:34+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "5f6d06f549e5639b5042acc3360ebdd83e04119d-dirty",
+    "packages": {
+      "accelerate": "1.16.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.33.0",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "protobuf": "7.37.1",
+      "psutil": "7.2.2",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "trl": "1.20.0",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "xxhash": "4.1.0"
+    }
+  }
+}

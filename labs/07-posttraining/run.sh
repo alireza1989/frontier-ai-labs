@@ -10,9 +10,9 @@ LAB="07-posttraining"
 
 # One line per step: name|tier|hardware it needs|title
 STEPS=(
-    "step1|0|Mac with 16 GB+ (mlx-lm)|SFT with LoRA"
-    "step2|0|Mac with Apple silicon (MPS) or CPU|GRPO by hand"
-    "step3|0|laptop CPU|DPO by hand"
+    "step1|0|Mac with Apple silicon (mlx-lm) and network|SFT with LoRA"
+    "step2|0|Mac with Apple silicon (MPS) or CPU, and network|GRPO by hand"
+    "step3|0|Mac with Apple silicon (MPS) or CPU, and network|DPO by hand"
     "step4|1|one H100|The pipeline"
     "step5|1|one H100|One scoreboard"
     "step6|1|one H100|On-policy distillation"
@@ -30,5 +30,6 @@ source ../../scripts/lab.sh
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step2 | step3) run_step "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac
