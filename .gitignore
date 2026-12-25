@@ -42,3 +42,6 @@ wandb/
 
 # macOS
 .DS_Store
+
+# Third-party code that lab scripts download (lab 05 clones picotron here)
+vendor/

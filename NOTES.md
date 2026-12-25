@@ -26,6 +26,21 @@ mineru 4.5.1 came out after the briefs were exported. Lab 14 pins 4.5.0, the ver
 
 lerobot 0.7.1 requires `torch>=2.7,<2.16.0`, so the brief's torch 2.16.0 can't be used with it. Lab 18 doesn't pin torch; uv resolved torch 2.15.0.
 
+### Lab 05: `pip install -e picotron` fails on a Mac, and picotron's CPU example needs six fixes (2026-12-25)
+
+The brief clones picotron and installs it with `pip install -e picotron`. picotron's `setup.py` installs everything in its [requirements.txt](https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/requirements.txt), which pins torch 2.1.0 (no wheels for Python 3.12), triton 2.1.0 (no macOS wheels) and flash-attn 2.5.0 (source only, and the build needs CUDA). So the install fails on a Mac, and on any machine with Python 3.12.
+
+Lab 05 doesn't install picotron. Step 2 downloads its source at commit 59714b1 (the newest, from 26 August 2025) into `labs/05-training/vendor/`, which git ignores, and runs its `train.py` with the lab's own torch 2.16.0 and transformers 5.27.1. Running picotron's CPU example that way needed six fixes, all in `solution/picotron_launch.py` and `solution/shims/`, none in picotron's code:
+
+- `picotron/model.py` imports flash_attn at the top even when `FLASH_ATTEN=0` picks the plain PyTorch path, and `train.py` imports wandb. `solution/shims/` has stand-ins with the names picotron imports. They raise an error if they are ever called, and the CPU path never calls them.
+- `train.py` stops if `HF_TOKEN` is unset, even for a public model. Step 2 downloads the model beforehand and runs picotron with the Hub offline, so a placeholder token satisfies the check and nothing is sent.
+- transformers 5 removed `batch_encode_plus`, which `picotron/data.py` calls. The launcher adds it back as a call to the tokenizer.
+- transformers 5 moved `rope_theta` from the model config into `config.rope_parameters`, and `picotron/model.py` reads `config.rope_theta`. The launcher copies it back onto configs loaded with `AutoConfig`; the value is the one in the model's `config.json` (10,000 for SmolLM-360M).
+- `picotron/pipeline_parallel/pp_communications.py` calls `torch.cuda.synchronize()` after every send and receive. A torch built without CUDA (every Mac, and the CPU wheels on Linux) raises an error there, so the README's CPU example, which uses `--pp 2`, stops at its first pipeline send. Without CUDA the launcher makes that call do nothing; on the CPU the transfer has already finished when `req.wait()` returns.
+- `get_num_params` in `picotron/utils.py` puts the parameter count on `device='cuda'` even on the CPU path, so `train.py` stops just before training starts. The launcher replaces it with a copy that puts the count on the model's own device and makes the same all-reduce.
+
+The last two mean that, as far as I can tell from the code, picotron's CPU example only runs where torch has CUDA, for example on a GPU machine with `--use_cpu`. I haven't tried it on one.
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -76,6 +91,10 @@ Each changed lab's README says that the GPU-tier setup (not written yet) install
 
 `labs/02-attention/solution/hub.py` reads each config at the commit that was `main` on 25 December 2026, so a later change to a model's repo can't change the results.
 
+### Lab 05 runs picotron's CPU example on SmolLM-360M with 4 layers (2026-12-25)
+
+picotron's README runs its CPU example on SmolLM-1.7B cut to 5 layers, with 8 processes. Every process tokenizes the dataset itself and holds its own share of the model with its gradients and AdamW state, and the 1.7B checkpoint is 6.8 GB to download (two files at [commit d7449ff](https://huggingface.co/HuggingFaceTB/SmolLM-1.7B/tree/d7449ff7241c863f3e8accc475155f0f97afa011)). That is a lot for a 16 GB Mac. Step 2 uses SmolLM-360M-Instruct, the model in picotron's own config template, cut to 4 layers so that pipeline parallelism splits it into two stages of 2 layers. picotron loads the checkpoint but then initialises every weight again at random (`init_model_with_materialized_weights` in [picotron/checkpoint.py](https://github.com/huggingface/picotron/blob/59714b1bf25541dbeb6f5a721ed15f6d0768e786/picotron/checkpoint.py)), so only the model's shape matters for what the step shows, not its trained weights.
+
 ## Checked against the pinned versions (2026-12-24)
 
 - All 52 package versions that the briefs pin exist on PyPI.
@@ -96,12 +115,22 @@ Each changed lab's README says that the GPU-tier setup (not written yet) install
 - Qwen3-Next-80B-A3B-Instruct has a multi-token-prediction layer: its `model.safetensors.index.json` at the pinned commit has `mtp.*` tensors, attention weights included. Its config has no `num_nextn_predict_layers`, so lab 02 doesn't count it in the cache, and the Hub's parameter count includes it.
 - Qwen3-8B's config allows 40,960 positions. Its [model card](https://huggingface.co/Qwen/Qwen3-8B) says 32,768 tokens natively and 131,072 with YaRN. The brief's 128k check for Qwen3-8B is right about the memory, but serving 128k sessions needs YaRN turned on, which the brief doesn't mention.
 
+## Checked for lab 05 (2026-12-25)
+
+- Llama shapes come from Meta's [models/sku_list.py in llama-models at commit a059b09](https://github.com/meta-llama/llama-models/blob/a059b09c423d05633c039e1874581da5f855b044/models/sku_list.py); the MLP size follows from its `ffn_dim_multiplier` and `multiple_of`. The parameter counts `solution/memory.py` derives from them equal the counts in the Hub's safetensors metadata: 1,235,814,400 for [Llama-3.2-1B at 4e20de3](https://huggingface.co/meta-llama/Llama-3.2-1B/tree/4e20de362430cd3b72f300e6b0f18e50e7166e08), 8,030,261,248 for [Llama-3.1-8B at d04e592](https://huggingface.co/meta-llama/Llama-3.1-8B/tree/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b) and 70,553,706,496 for [Llama-3.1-70B at 349b2dd](https://huggingface.co/meta-llama/Llama-3.1-70B/tree/349b2ddb53ce8f2849a6c168a81980ab25258dac). A test asserts all three.
+- The Ultra-Scale Playbook's static memory charts (`dp_ourjourney_memoryusage.html`, `zero3_memoryusage.html`, `tp_memoryusage.html` and `tp_sp_memoryusage.html` in [src/fragments at commit c93890d](https://huggingface.co/spaces/nanotron/ultrascale-playbook/tree/c93890dd4b22356ee18ed9b863e6f2d0909729bc/src/fragments)) count 12 bytes per parameter: 2 for weights, 2 for gradients and 8 for AdamW's moments, with no FP32 master copy. The playbook's interactive widget, [src/memory.js](https://huggingface.co/spaces/nanotron/ultrascale-playbook/blob/c93890dd4b22356ee18ed9b863e6f2d0909729bc/src/memory.js), adds 4 bytes for the master copy when mixed precision is on, which gives the course's 16. Step 1 uses 16 for its own numbers and 12 only to check against the charts.
+- `solution/muon.py` matches Keller Jordan's reference at [commit f98f1ca](https://github.com/KellerJordan/Muon/blob/f98f1cacc0263b04290753e32be8d498c1efc806/muon.py) exactly: `newton_schulz` gives the same tensor as `zeropower_via_newtonschulz5`, and five steps of `Muon` leave the same weights as `SingleDeviceMuon`. Getting equality needed one detail of the reference: it scales the bfloat16 update and adds it to the float32 weights without converting it to float32 first.
+- transformers 5.27.1's `PreTrainedTokenizerBase` has no `batch_encode_plus`, which picotron calls; datasets 5.2.0 still has `Sequence`, which picotron also uses. Checked in the installed packages.
+- In torch 2.16.0 built without CUDA, `torch.cuda.memory_reserved()` returns 0 but `torch.cuda.synchronize()` raises `AssertionError: Torch not compiled with CUDA enabled`. Checked in the lab's environment on my Mac.
+- My Mac's hostname doesn't resolve (`nodename nor servname provided, or not known`), and while I was getting step 2 to run, lookups through the system resolver sometimes stalled for many seconds before they failed or answered. Two settings keep step 2 away from the hostname. torchrun reaches its rendezvous store through the hostname unless `--local-addr` is given ([torch/distributed/run.py at v2.16.0](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/distributed/run.py); the fallback is `socket.getfqdn()` in `torch/distributed/elastic/rendezvous/api.py`); without it, my first attempt never got past the rendezvous. Step 2 passes `--local-addr=127.0.0.1`. gloo binds to the interfaces named in `GLOO_SOCKET_IFNAME`, and only when that is unset looks up the hostname, falling back to the loopback address if it doesn't resolve (`Options::create_default` and `createDefaultDevice` in [torch/csrc/distributed/c10d/ProcessGroupGloo.cpp at v2.16.0](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/csrc/distributed/c10d/ProcessGroupGloo.cpp)). Step 2 sets it to the loopback interface, so no process waits on that lookup. With both, each layout in the final run took between 10 and 35 seconds from launch to exit (`seconds` in `results/step2_communication.json`).
+
 ## Open questions and known gaps
 
-- Lab 02's Tier 0 (steps 1 to 3) is written and has run on my Mac. Every other lab step is `Status: not run yet`.
+- The Tier 0 steps of labs 02 and 05 (steps 1 to 3 in each) are written and have run on my Mac. Every other lab step is `Status: not run yet`.
 - Lab 02 steps 1 and 2 skip Llama-3.1-8B, because my machine has no Hugging Face login. Accepting the licence, running `uv run hf auth login` and running both steps again fills in the missing row.
 - My Mac has 16 GB of memory. Lab 03 steps 2 and 3 will use OLMoE or gpt-oss-20b instead of Qwen3-30B-A3B, as the course allows.
 - Lab 18 still installs PyPI's CUDA torch on Linux. torch comes in through lerobot 0.7.1, which needs torch below 2.16 (uv picks 2.15.0) and torchvision below 0.30 (uv picks 0.29.2). Moving torch to the CPU index is easy, but torchvision would have to follow it, and the CPU index's newest torchvision is 0.29.1, with no 0.29.2. torchvision 0.29.x was built alongside torch 2.14, and both builds only ask for `torch>=2.14.0`, so the lab already pairs it with a newer torch on every platform. Lab 18 has no tests yet, so CI doesn't install it. To decide before lab 18's tests are written.
 - `scripts/run_all.sh` needs a network connection, because lab 02 downloads model configs.
-- picotron (lab 05) is not on PyPI. Phase 1 decides whether to pin a git commit or clone it in a setup step.
+- Lab 05 step 2: on my Mac the 8-process layout sometimes aborts in its first training step, with `gloo/transport/uv/pair.cc:262 Unexpected opcode`. torch 2.16 on macOS has only gloo's libuv transport. It happened on the first attempt of the final run, which `results/step2_communication.json` records under `failed_attempts`, and in an earlier run whose log I didn't keep; other runs of the same layout passed with identical losses. I haven't found the cause; my guess is a race between picotron's asynchronous gradient all-reduce and the other transfers in flight. Step 2 runs a layout once more if this error appears.
+- Lab 05 step 3 accepts `--device cuda`, but I haven't run it on CUDA, and on Linux it needs a CUDA build of torch in place of the CPU-only one `uv sync` installs. I haven't timed the full-size run on a CPU either; on MPS it took 64 minutes.
 - The course page is behind the subscription wall and has no public per-chapter URLs, so lab READMEs link to the course page and name the chapter.

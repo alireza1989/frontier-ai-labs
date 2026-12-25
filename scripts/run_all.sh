@@ -20,10 +20,14 @@ STEPS=(
     "02-attention step1"
     "02-attention step2"
     "02-attention step3"
+    "05-training step1"
+    "05-training step2"
+    "05-training step3 --device cpu"
 )
 # MAC_STEPS need an Apple silicon Mac (MLX or MPS). Anywhere else they are skipped.
 MAC_STEPS=(
     "02-attention step3 --device mps"
+    "05-training step3 --device mps"
 )
 
 # Run one "<lab folder> <step> [arguments]" entry.

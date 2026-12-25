@@ -1,0 +1,561 @@
+{
+  "result": {
+    "step": "step1",
+    "settings": {
+      "seq": 4096,
+      "micro_batch": 1,
+      "recipe": {
+        "weight_bytes": 2,
+        "grad_bytes": 2,
+        "master_bytes": 4,
+        "moment_bytes": 8
+      },
+      "unit": "GB = 10^9 bytes"
+    },
+    "rows": [
+      {
+        "model": "Llama-3.2-1B",
+        "params": 1235814400,
+        "layout": "DDP",
+        "gpus": 8,
+        "weights_gb": 2.4716288,
+        "gradients_gb": 2.4716288,
+        "optimizer_gb": 14.8297728,
+        "static_gb": 19.7730304,
+        "activations_gb": {
+          "none": 47.513075712,
+          "selective": 4.563402752,
+          "full": 0.268435456
+        },
+        "total_gb_selective": 24.336433152
+      },
+      {
+        "model": "Llama-3.2-1B",
+        "params": 1235814400,
+        "layout": "ZeRO-1",
+        "gpus": 8,
+        "weights_gb": 2.4716288,
+        "gradients_gb": 2.4716288,
+        "optimizer_gb": 1.8537216,
+        "static_gb": 6.7969792,
+        "activations_gb": {
+          "none": 47.513075712,
+          "selective": 4.563402752,
+          "full": 0.268435456
+        },
+        "total_gb_selective": 11.360381952
+      },
+      {
+        "model": "Llama-3.2-1B",
+        "params": 1235814400,
+        "layout": "ZeRO-2",
+        "gpus": 8,
+        "weights_gb": 2.4716288,
+        "gradients_gb": 0.3089536,
+        "optimizer_gb": 1.8537216,
+        "static_gb": 4.634304,
+        "activations_gb": {
+          "none": 47.513075712,
+          "selective": 4.563402752,
+          "full": 0.268435456
+        },
+        "total_gb_selective": 9.197706752
+      },
+      {
+        "model": "Llama-3.2-1B",
+        "params": 1235814400,
+        "layout": "ZeRO-3",
+        "gpus": 8,
+        "weights_gb": 0.3089536,
+        "gradients_gb": 0.3089536,
+        "optimizer_gb": 1.8537216,
+        "static_gb": 2.4716288,
+        "activations_gb": {
+          "none": 47.513075712,
+          "selective": 4.563402752,
+          "full": 0.268435456
+        },
+        "total_gb_selective": 7.035031552
+      },
+      {
+        "model": "Llama-3.2-1B",
+        "params": 1235814400,
+        "layout": "TP=8",
+        "gpus": 8,
+        "weights_gb": 0.309071872,
+        "gradients_gb": 0.309071872,
+        "optimizer_gb": 1.854431232,
+        "static_gb": 2.472574976,
+        "activations_gb": {
+          "none": 7.113539584,
+          "selective": 1.744830464,
+          "full": 0.268435456
+        },
+        "total_gb_selective": 4.21740544
+      },
+      {
+        "model": "Llama-3.2-1B",
+        "params": 1235814400,
+        "layout": "TP=8 + SP",
+        "gpus": 8,
+        "weights_gb": 0.309071872,
+        "gradients_gb": 0.309071872,
+        "optimizer_gb": 1.854431232,
+        "static_gb": 2.472574976,
+        "activations_gb": {
+          "none": 5.939134464,
+          "selective": 0.570425344,
+          "full": 0.033554432
+        },
+        "total_gb_selective": 3.04300032
+      },
+      {
+        "model": "Llama-3.1-8B",
+        "params": 8030261248,
+        "layout": "DDP",
+        "gpus": 8,
+        "weights_gb": 16.060522496,
+        "gradients_gb": 16.060522496,
+        "optimizer_gb": 96.363134976,
+        "static_gb": 128.484179968,
+        "activations_gb": {
+          "none": 104.152956928,
+          "selective": 18.253611008,
+          "full": 1.073741824
+        },
+        "total_gb_selective": 146.737790976
+      },
+      {
+        "model": "Llama-3.1-8B",
+        "params": 8030261248,
+        "layout": "ZeRO-1",
+        "gpus": 8,
+        "weights_gb": 16.060522496,
+        "gradients_gb": 16.060522496,
+        "optimizer_gb": 12.045391872,
+        "static_gb": 44.166436864,
+        "activations_gb": {
+          "none": 104.152956928,
+          "selective": 18.253611008,
+          "full": 1.073741824
+        },
+        "total_gb_selective": 62.420047872
+      },
+      {
+        "model": "Llama-3.1-8B",
+        "params": 8030261248,
+        "layout": "ZeRO-2",
+        "gpus": 8,
+        "weights_gb": 16.060522496,
+        "gradients_gb": 2.007565312,
+        "optimizer_gb": 12.045391872,
+        "static_gb": 30.11347968,
+        "activations_gb": {
+          "none": 104.152956928,
+          "selective": 18.253611008,
+          "full": 1.073741824
+        },
+        "total_gb_selective": 48.367090688
+      },
+      {
+        "model": "Llama-3.1-8B",
+        "params": 8030261248,
+        "layout": "ZeRO-3",
+        "gpus": 8,
+        "weights_gb": 2.007565312,
+        "gradients_gb": 2.007565312,
+        "optimizer_gb": 12.045391872,
+        "static_gb": 16.060522496,
+        "activations_gb": {
+          "none": 104.152956928,
+          "selective": 18.253611008,
+          "full": 1.073741824
+        },
+        "total_gb_selective": 34.314133504
+      },
+      {
+        "model": "Llama-3.1-8B",
+        "params": 8030261248,
+        "layout": "TP=8",
+        "gpus": 8,
+        "weights_gb": 2.008031232,
+        "gradients_gb": 2.008031232,
+        "optimizer_gb": 12.048187392,
+        "static_gb": 16.064249856,
+        "activations_gb": {
+          "none": 17.716740096,
+          "selective": 6.979321856,
+          "full": 1.073741824
+        },
+        "total_gb_selective": 23.043571712
+      },
+      {
+        "model": "Llama-3.1-8B",
+        "params": 8030261248,
+        "layout": "TP=8 + SP",
+        "gpus": 8,
+        "weights_gb": 2.008031232,
+        "gradients_gb": 2.008031232,
+        "optimizer_gb": 12.048187392,
+        "static_gb": 16.064249856,
+        "activations_gb": {
+          "none": 13.019119616,
+          "selective": 2.281701376,
+          "full": 0.134217728
+        },
+        "total_gb_selective": 18.345951232
+      },
+      {
+        "model": "Llama-3.1-70B",
+        "params": 70553706496,
+        "layout": "DDP",
+        "gpus": 8,
+        "weights_gb": 141.107412992,
+        "gradients_gb": 141.107412992,
+        "optimizer_gb": 846.644477952,
+        "static_gb": 1128.859303936,
+        "activations_gb": {
+          "none": 520.76478464,
+          "selective": 91.26805504,
+          "full": 5.36870912
+        },
+        "total_gb_selective": 1220.127358976
+      },
+      {
+        "model": "Llama-3.1-70B",
+        "params": 70553706496,
+        "layout": "ZeRO-1",
+        "gpus": 8,
+        "weights_gb": 141.107412992,
+        "gradients_gb": 141.107412992,
+        "optimizer_gb": 105.830559744,
+        "static_gb": 388.045385728,
+        "activations_gb": {
+          "none": 520.76478464,
+          "selective": 91.26805504,
+          "full": 5.36870912
+        },
+        "total_gb_selective": 479.313440768
+      },
+      {
+        "model": "Llama-3.1-70B",
+        "params": 70553706496,
+        "layout": "ZeRO-2",
+        "gpus": 8,
+        "weights_gb": 141.107412992,
+        "gradients_gb": 17.638426624,
+        "optimizer_gb": 105.830559744,
+        "static_gb": 264.57639936,
+        "activations_gb": {
+          "none": 520.76478464,
+          "selective": 91.26805504,
+          "full": 5.36870912
+        },
+        "total_gb_selective": 355.8444544
+      },
+      {
+        "model": "Llama-3.1-70B",
+        "params": 70553706496,
+        "layout": "ZeRO-3",
+        "gpus": 8,
+        "weights_gb": 17.638426624,
+        "gradients_gb": 17.638426624,
+        "optimizer_gb": 105.830559744,
+        "static_gb": 141.107412992,
+        "activations_gb": {
+          "none": 520.76478464,
+          "selective": 91.26805504,
+          "full": 5.36870912
+        },
+        "total_gb_selective": 232.375468032
+      },
+      {
+        "model": "Llama-3.1-70B",
+        "params": 70553706496,
+        "layout": "TP=8",
+        "gpus": 8,
+        "weights_gb": 17.64073472,
+        "gradients_gb": 17.64073472,
+        "optimizer_gb": 105.84440832,
+        "static_gb": 141.12587776,
+        "activations_gb": {
+          "none": 88.58370048,
+          "selective": 34.89660928,
+          "full": 5.36870912
+        },
+        "total_gb_selective": 176.02248704
+      },
+      {
+        "model": "Llama-3.1-70B",
+        "params": 70553706496,
+        "layout": "TP=8 + SP",
+        "gpus": 8,
+        "weights_gb": 17.64073472,
+        "gradients_gb": 17.64073472,
+        "optimizer_gb": 105.84440832,
+        "static_gb": 141.12587776,
+        "activations_gb": {
+          "none": 65.09559808,
+          "selective": 11.40850688,
+          "full": 0.67108864
+        },
+        "total_gb_selective": 152.53438464
+      }
+    ],
+    "check_course": {
+      "bytes_per_param": 16,
+      "llama_8b_ddp_gb": 128.484179968,
+      "llama_8b_zero3_dp8_gb": 16.060522496,
+      "expected": {
+        "bytes_per_param": 16,
+        "ddp_gb": 128,
+        "zero3_gb": 16
+      },
+      "passed": true
+    },
+    "check_playbook": {
+      "source": "https://huggingface.co/spaces/nanotron/ultrascale-playbook/tree/c93890dd4b22356ee18ed9b863e6f2d0909729bc/src/fragments",
+      "assumptions": "micro-batch 1, selective recomputation, 12 bytes per parameter, GiB",
+      "cases": [
+        {
+          "chart": "dp_ourjourney_memoryusage.html",
+          "panel": "1B model",
+          "model": "Llama-3.2-1B",
+          "max_rel_diff": 5.4690814594859916e-05,
+          "rel_diff": {
+            "weights": 5.4690814594859916e-05,
+            "gradients": 5.4690814594859916e-05,
+            "optimizer": 5.4690814594859916e-05,
+            "activations_1024": 0.0,
+            "activations_2048": 0.0,
+            "activations_4096": 0.0,
+            "activations_8192": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "dp_ourjourney_memoryusage.html",
+          "panel": "8B model",
+          "model": "Llama-3.1-8B",
+          "max_rel_diff": 3.315568686335091e-05,
+          "rel_diff": {
+            "weights": 3.315568686335091e-05,
+            "gradients": 3.315568686335091e-05,
+            "optimizer": 3.315568686335091e-05,
+            "activations_1024": 0.0,
+            "activations_2048": 0.0,
+            "activations_4096": 0.0,
+            "activations_8192": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "dp_ourjourney_memoryusage.html",
+          "panel": "70B model",
+          "model": "Llama-3.1-70B",
+          "max_rel_diff": 1.8694080316183914e-05,
+          "rel_diff": {
+            "weights": 1.8694080316183914e-05,
+            "gradients": 1.8694080316183914e-05,
+            "optimizer": 1.8694080316183914e-05,
+            "activations_1024": 0.0,
+            "activations_2048": 0.0,
+            "activations_4096": 0.0,
+            "activations_8192": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "zero3_memoryusage.html",
+          "panel": "DP=8",
+          "model": "Llama-3.1-8B",
+          "max_rel_diff": 0.002831522623697902,
+          "rel_diff": {
+            "weights": -0.002831522623697902,
+            "gradients": -0.002831522623697902,
+            "optimizer": -0.002831522623697902,
+            "activations_1024": 0.0,
+            "activations_4096": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "zero3_memoryusage.html",
+          "panel": "DP=8 Zero-1",
+          "model": "Llama-3.1-8B",
+          "max_rel_diff": 0.002831522623697902,
+          "rel_diff": {
+            "weights": -0.002831522623697902,
+            "gradients": -0.002831522623697902,
+            "optimizer": -0.002831522623697902,
+            "activations_1024": 0.0,
+            "activations_4096": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "zero3_memoryusage.html",
+          "panel": "DP=8 Zero-2",
+          "model": "Llama-3.1-8B",
+          "max_rel_diff": 0.002831522623697902,
+          "rel_diff": {
+            "weights": -0.002831522623697902,
+            "gradients": -0.002831522623697902,
+            "optimizer": -0.002831522623697902,
+            "activations_1024": 0.0,
+            "activations_4096": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "zero3_memoryusage.html",
+          "panel": "DP=8 Zero-3",
+          "model": "Llama-3.1-8B",
+          "max_rel_diff": 0.002831522623697902,
+          "rel_diff": {
+            "weights": -0.002831522623697902,
+            "gradients": -0.002831522623697902,
+            "optimizer": -0.002831522623697902,
+            "activations_1024": 0.0,
+            "activations_4096": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "tp_memoryusage.html",
+          "panel": "TP=8",
+          "model": "Llama-3.1-70B",
+          "max_rel_diff": 0.0005040622029467423,
+          "rel_diff": {
+            "weights": -0.0005040622029467423,
+            "gradients": -0.0005040622029467423,
+            "optimizer": -0.0005040622029467423,
+            "activations_1024": 0.0,
+            "activations_4096": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "tp_memoryusage.html",
+          "panel": "TP=16",
+          "model": "Llama-3.1-70B",
+          "max_rel_diff": 0.0003546072956274182,
+          "rel_diff": {
+            "weights": -0.0003546072956274182,
+            "gradients": -0.0003546072956274182,
+            "optimizer": -0.0003546072956274182,
+            "activations_1024": 0.0,
+            "activations_4096": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "tp_sp_memoryusage.html",
+          "panel": "TP=8 (with SP)",
+          "model": "Llama-3.1-70B",
+          "max_rel_diff": 0.0005040622029467423,
+          "rel_diff": {
+            "weights": -0.0005040622029467423,
+            "gradients": -0.0005040622029467423,
+            "optimizer": -0.0005040622029467423,
+            "activations_1024": 0.0,
+            "activations_4096": 0.0,
+            "activations_16384": 0.0
+          }
+        },
+        {
+          "chart": "tp_sp_memoryusage.html",
+          "panel": "TP=16 (with SP)",
+          "model": "Llama-3.1-70B",
+          "max_rel_diff": 0.0003546072956274182,
+          "rel_diff": {
+            "weights": -0.0003546072956274182,
+            "gradients": -0.0003546072956274182,
+            "optimizer": -0.0003546072956274182,
+            "activations_1024": 0.0,
+            "activations_4096": 0.0,
+            "activations_16384": 0.0
+          }
+        }
+      ],
+      "max_rel_diff": 0.002831522623697902,
+      "tolerance": 0.01,
+      "passed": true
+    }
+  },
+  "environment": {
+    "date": "2026-12-25T17:41:40+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "b47ceaf24eed7c096d73f54fcb7e829799245e92-dirty",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "muon-optimizer": "0.1.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "xxhash": "4.1.0"
+    }
+  }
+}
