@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Run every lab step that works on a laptop CPU, at small sizes, then every CPU test.
+# On an Apple silicon Mac, also run the steps that need MLX or MPS.
 #
 #   scripts/run_all.sh
 #
@@ -10,25 +11,46 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export FLAB_SMALL=1
 
-# One "<lab folder> <step>" line per step. A step goes on this list once it is
-# written, works on a laptop CPU and has a committed result from a real run.
-# With FLAB_SMALL=1, steps write to the lab's outputs/ folder, never to results/.
+# One "<lab folder> <step> [arguments]" line per step. A step goes on a list once it is
+# written and has a committed result from a real run. With FLAB_SMALL=1, steps write to
+# the lab's outputs/ folder, never to results/.
+#
+# STEPS work on any laptop CPU.
 STEPS=(
     "02-attention step1"
     "02-attention step2"
     "02-attention step3"
 )
+# MAC_STEPS need an Apple silicon Mac (MLX or MPS). Anywhere else they are skipped.
+MAC_STEPS=(
+    "02-attention step3 --device mps"
+)
+
+# Run one "<lab folder> <step> [arguments]" entry.
+run_entry() {
+    local lab step args
+    read -r lab step args <<< "$1"
+    # $args is unquoted on purpose: it holds zero or more separate arguments.
+    # shellcheck disable=SC2086
+    (cd "$ROOT/labs/$lab" && ./run.sh "$step" $args)
+}
 
 echo "== flab tests (common/)"
 (cd "$ROOT/common" && uv run pytest -q)
 
-if [ ${#STEPS[@]} -eq 0 ]; then
-    echo "== No lab steps are written yet."
-fi
 for entry in ${STEPS[@]+"${STEPS[@]}"}; do
-    read -r lab step <<< "$entry"
-    (cd "$ROOT/labs/$lab" && ./run.sh "$step")
+    run_entry "$entry"
 done
+
+if [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ]; then
+    for entry in ${MAC_STEPS[@]+"${MAC_STEPS[@]}"}; do
+        run_entry "$entry"
+    done
+else
+    for entry in ${MAC_STEPS[@]+"${MAC_STEPS[@]}"}; do
+        echo "== Skipped, needs an Apple silicon Mac: $entry"
+    done
+fi
 
 for dir in "$ROOT"/labs/*/; do
     if compgen -G "${dir}tests/test_*.py" > /dev/null; then

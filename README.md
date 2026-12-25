@@ -53,7 +53,7 @@ Steps and tests run the code in `solution/`. To work through a lab yourself, fil
 
 The labs use Python 3.12. `uv sync` downloads it if your machine doesn't have it.
 
-`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. Today that is lab 02's steps 1 to 3 and the tests of `common/` and lab 02. It needs a network connection, and it writes to each lab's `outputs/`, never to `results/`.
+`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. On an Apple silicon Mac it also runs the steps that need MLX or MPS; anywhere else it lists them as skipped. Today that is lab 02's steps 1 to 3 (step 3 also on MPS) and the tests of `common/` and lab 02. It needs a network connection, and it writes to each lab's `outputs/`, never to `results/`.
 
 ## What is in the repo
 
