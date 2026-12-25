@@ -1,0 +1,87 @@
+# Lint everything, test flab, and run the lab tests marked `cpu`, on Ubuntu.
+# Every job has a five-minute limit. Lab tests run in parallel, one job per lab.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUFF_VERSION: "0.17.8"
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: ruff check
+        run: uvx "ruff@${RUFF_VERSION}" check .
+      - name: ruff format --check
+        run: uvx "ruff@${RUFF_VERSION}" format --check .
+
+  flab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: common
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run pytest
+
+  # Find the labs that have test files, so the next job can run one job per lab.
+  find-lab-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      labs: ${{ steps.find.outputs.labs }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: find
+        run: |
+          labs=$(for dir in labs/*/; do
+            if compgen -G "${dir}tests/test_*.py" > /dev/null; then basename "$dir"; fi
+          done | jq -R . | jq -sc .)
+          echo "Labs with tests: $labs"
+          echo "labs=$labs" >> "$GITHUB_OUTPUT"
+
+  lab-tests:
+    needs: find-lab-tests
+    if: needs.find-lab-tests.outputs.labs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: ${{ fromJSON(needs.find-lab-tests.outputs.labs) }}
+    defaults:
+      run:
+        working-directory: labs/${{ matrix.lab }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: pytest -m cpu
+        run: |
+          set +e
+          uv run pytest -m cpu
+          code=$?
+          # pytest exits 5 when no test is marked cpu; that is not a failure.
+          if [ "$code" -eq 5 ]; then echo "No cpu tests in ${{ matrix.lab }}."; exit 0; fi
+          exit "$code"
