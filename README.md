@@ -1,0 +1,79 @@
+# Frontier AI labs
+
+Code, solutions and checks for the 21 labs in my free course [Frontier AI from zero](https://alidarbehani.com/2026/12/24/frontier-ai-course/).
+
+There is one folder per lab. Each will have a starter with the core logic left as `TODO`s, a full solution, a `run.sh` that runs one step at a time, tests that turn the course's checks into asserts, and the results of the runs I have actually done.
+
+The course chapters and the full lab briefs are on my site and need a free subscription. The README in each lab folder summarises the lab in a few sentences, lists the steps and the course's checks, and links to the course for the rest.
+
+## Status
+
+The repo is scaffolded, but no lab step is written or run yet, so there are no results anywhere. When numbers appear, each one will come from a run whose result file is committed under that lab's `results/` folder.
+
+| # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
+|---|---|---|---|---|---|---|
+| 01 | [Roofline your own kernels](labs/01-gpu/) | 03 · How a GPU spends its time | Mac, Linux CPU | 1×H100 | 1×B200 | not run yet |
+| 02 | [Hit the KV-cache wall, then go around it](labs/02-attention/) | 05 · Attention and the KV cache | Laptop | 1×H100 | 1×H100 | not run yet |
+| 03 | [Build, route and serve an MoE](labs/03-moe/) | 07 · Mixture of experts | Mac (32 GB+) | 1×H100 | 8×H100 | not run yet |
+| 04 | [Build a small corpus, then train on it twice](labs/04-pretraining/) | 08 · Pretraining: data and scaling laws | Laptop, API | 1 GPU | none | not run yet |
+| 05 | [Scale one run from 1 GPU to 8 and account for every millisecond](labs/05-training/) | 09 · Splitting one model across many GPUs | Laptop | 2–4 GPUs | 8×H100 | not run yet |
+| 06 | [Build a serving cost model, then test it on real agent traffic](labs/06-serving/) | 11 · Serving: from one request to thousands | Laptop | 1×H100 | 8×H100 | not run yet |
+| 07 | [One base model, four post-training methods, one scoreboard](labs/07-posttraining/) | 14 · Post-training: from text predictor to assistant | Mac (16 GB+) | 1×H100 | Tinker or 8×H100 | not run yet |
+| 08 | [Make a non-reasoning model think, then train it to](labs/08-thinking/) | 17 · Thinking loops without training | Laptop, API | 1×H100 | 1×H100 | not run yet |
+| 09 | [Build an environment, then scale the loop around it](labs/09-rl/) | 20 · Environments and reward hacking | Laptop, Docker, API | 1–2×H100 | 8×H100 | not run yet |
+| 10 | [One loop, two agents, one overnight run](labs/10-loops/) | 21 · The agent loop | Laptop, Docker, API | 1×H100 | not stated | not run yet |
+| 11 | [Tune a harness, then prove the gains are real](labs/11-harness/) | 23 · Context engineering: what the model sees | Laptop, Docker, API | API | 1 GPU | not run yet |
+| 12 | [Measure your own noise band, then audit a benchmark](labs/12-evaluation/) | 28 · Evaluation: is the gain real? | Laptop, Docker, API | API | none | not run yet |
+| 13 | [Build retrieval up one part at a time](labs/13-retrieval/) | 25 · Retrieval and memory | Laptop, API | API | none | not run yet |
+| 14 | [Automate one workflow three ways, then attack it](labs/14-computer-use/) | 26 · Computer use and documents | Laptop, Docker, API | 1×H100 | not stated | not run yet |
+| 15 | [Train a tiny flow model, then distil it](labs/15-images/) | 31 · Generating images and video | Laptop | 1 GPU | none | not run yet |
+| 16 | [Train a tiny diffusion LM, then race a real one against autoregression](labs/16-diffusion-lm/) | 32 · Diffusion language models | Laptop (Mac or GPU) | 1×H100 | 2–8 GPUs | not run yet |
+| 17 | [Train in imagination, simulate a tool, then play a real world model](labs/17-world-models/) | 33 · World models | Laptop, API | 1×A100/H100 | 8 GPUs | not run yet |
+| 18 | [Train a policy in simulation, then fight latency](labs/18-robots/) | 34 · Robots: vision-language-action models | Laptop | 1 GPU | none | not run yet |
+| 19 | [Teach a model new things without breaking it](labs/19-continual/) | 35 · Continual learning | Mac (16 GB+) | 1×H100 | not stated | not run yet |
+| 20 | [Look inside the models you already use](labs/20-interpretability/) | 36 · Interpretability: looking inside | Laptop, API | 1 GPU | not stated | not run yet |
+| 21 | [Red-team, monitor and break a small model](labs/21-safety/) | 37 · Alignment and safety | Laptop, Docker, API | 1 GPU | none | not run yet |
+
+Tier 0 runs on a laptop. "API" means it also needs credit with a model provider, and "Docker" means Docker must be running. Tier 1 needs one rented GPU, or only API credit where the table says "API". Tier 2 is a stretch on more hardware. "none" means the lab has no Tier 2, and "not stated" means the course gives no hardware for it. The capstone folder comes later.
+
+## How to run a lab
+
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). Each lab is its own uv project with exact package versions, because labs need packages that conflict with each other (vLLM, SGLang and MLX, for example).
+
+```bash
+git clone https://github.com/alireza1989/frontier-ai-labs.git
+cd frontier-ai-labs/labs/02-attention
+uv sync          # creates .venv/ with the exact versions in pyproject.toml and uv.lock
+./run.sh         # lists the steps, with the tier and hardware each one needs
+./run.sh step1   # runs step 1; a step that is not written yet says so and exits with code 3
+./run.sh test    # runs this lab's quick CPU tests
+```
+
+The labs use Python 3.12. `uv sync` downloads it if your machine doesn't have it.
+
+`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. Today that means only the tests of `common/`, since no lab step is written yet.
+
+## What is in the repo
+
+| Path | What it holds |
+|---|---|
+| `common/` | `flab`, a small package every lab installs: timing with warm-up and device sync, a result writer that records the environment, a seed helper and one plot style. |
+| `labs/NN-<id>/` | One lab: `README.md`, `pyproject.toml` and `uv.lock`, `run.sh`, `starter/`, `solution/`, `tests/` and `results/`. |
+| `scripts/` | `run_all.sh`, and `lab.sh`, the helpers each `run.sh` uses. |
+| `NOTES.md` | Where the course briefs were wrong or out of date and what I did instead, decisions, open questions and known gaps. |
+| `.github/workflows/ci.yml` | CI on Ubuntu: ruff, the `flab` tests, and every lab test marked `cpu`. |
+
+## How results are reported
+
+- Every number in a README comes from a run whose result file is committed under that lab's `results/`. Each file records the date, hardware, OS, Python version and package versions; `flab.results.write_result` writes them.
+- A step that has not run says `Status: not run yet` at the top of its section, with the hardware it needs.
+- If I can't run a step here (it needs a GPU, Docker or a paid API), the code is still written, the step stays marked as not run, and the README says what is missing.
+- Runs that call a paid API record the model id and what the run cost.
+
+## My machine
+
+Laptop runs happen on an Apple M1 Pro with 16 GB of memory, on macOS 26.7. CI runs on GitHub's Ubuntu runners.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

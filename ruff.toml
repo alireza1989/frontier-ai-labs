@@ -1,0 +1,9 @@
+# One ruff config for the whole repo. CI runs `ruff check` and `ruff format --check`.
+target-version = "py311"
+line-length = 100
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[lint.isort]
+known-first-party = ["flab"]

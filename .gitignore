@@ -1,0 +1,44 @@
+# Course briefs and course pages: local input only, never committed.
+spec/
+# Course HTML must never be committed. If a lab ever needs an HTML file,
+# add a narrow exception below this line.
+*.html
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+.ipynb_checkpoints/
+
+# uv and virtual environments
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data, model weights and large outputs. Scripts download or regenerate these.
+data/
+datasets/
+weights/
+checkpoints/
+outputs/
+wandb/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.parquet
+*.arrow
+
+# macOS
+.DS_Store
