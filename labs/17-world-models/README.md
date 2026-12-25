@@ -36,6 +36,8 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, gymnasium[box2d] 1.4.0, minigrid 3.3.0, matplotlib 3.11.2, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: crafter 1.8.3, DreamerV3 and Matrix-Game 3.0 (both from git). Their setup scripts are not written yet.
 
 Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.

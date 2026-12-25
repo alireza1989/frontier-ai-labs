@@ -36,6 +36,8 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, numpy 2.5.5, matplotlib 3.11.2, datasets 5.2.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): huggingface/picotron (installed from a clone; not on PyPI); KellerJordan/Muon (the reference to check my Muon against); the Ultra-Scale Playbook's memory figures.
 
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1 and 2: torchtitan 0.5.0, torchao 0.18.0. Their setup scripts are not written yet.

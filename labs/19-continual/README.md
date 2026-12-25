@@ -36,6 +36,8 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: mlx-lm 0.32.2 (macOS only), datasets 5.2.0, torch 2.16.0, transformers 5.27.1, peft 0.22.0, trl 1.20.0, lm-eval 0.4.13, matplotlib 3.11.2. Each lab also installs `flab`, the shared helpers in `common/`.
 
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: the same packages, on a CUDA machine. Their setup scripts are not written yet.
 
 ## Steps

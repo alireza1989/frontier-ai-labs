@@ -34,6 +34,8 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, reasoning-from-scratch 0.3.0, sympy 1.14.0, rlms 0.1.4, datasets 5.2.0, litellm 1.115.0, matplotlib 3.11.2. Each lab also installs `flab`, the shared helpers in `common/`.
 
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): rasbt/reasoning-from-scratch; alexzhang13/rlm (the RLM code); Jiayi-Pan/TinyZero (the Countdown task).
 
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: trl 1.20.0, vllm 0.35.0, datasets 5.2.0, harbor 0.31.0. Their setup scripts are not written yet.

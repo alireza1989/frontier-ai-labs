@@ -33,6 +33,8 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: bm25s 0.3.17, sentence-transformers 6.3.0, lancedb 0.42.1, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
+On Linux, `uv sync` installs the CPU-only build of torch (which comes in through sentence-transformers) from PyTorch's own index, so it doesn't download several GB of CUDA libraries. This lab's Tier 1 needs API credit, not a GPU, so the CPU build is the one it always uses.
+
 Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
 
 ## Steps

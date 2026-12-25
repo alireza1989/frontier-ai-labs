@@ -32,7 +32,7 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 `uv sync` uses Python 3.12 (from `.python-version`) and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
 
-Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, transformers 5.27.1, huggingface-hub 2.8.0, matplotlib 3.11.2. Each lab also installs `flab`, the shared helpers in `common/`. On Linux, `uv sync` takes torch from PyTorch's CPU-only index (`2.16.0+cpu`), so it doesn't download several GB of CUDA libraries that Tier 0 doesn't use. On macOS it takes the normal PyPI wheel, which supports MPS.
+Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, transformers 5.27.1, huggingface-hub 2.8.0, matplotlib 3.11.2. Each lab also installs `flab`, the shared helpers in `common/`. On Linux, `uv sync` takes torch from PyTorch's CPU-only index (`2.16.0+cpu`), so it doesn't download several GB of CUDA libraries that Tier 0 doesn't use. On macOS it takes the normal PyPI wheel, which supports MPS. On a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
 
 Steps 1 and 2 download small files from the Hugging Face Hub (a few KB of config per model), so they need a network connection. Each model is pinned to the commit I read, in `solution/hub.py`.
 

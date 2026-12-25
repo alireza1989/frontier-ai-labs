@@ -26,6 +26,15 @@ environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
 
 [tool.uv.sources]
 flab = { path = "../../common", editable = true }
+# Tier 0 runs on a CPU. On Linux, take torch from PyTorch's CPU-only index so
+# `uv sync` doesn't download several GB of CUDA libraries. macOS wheels on PyPI
+# already include MPS support. See NOTES.md.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

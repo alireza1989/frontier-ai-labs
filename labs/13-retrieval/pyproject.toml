@@ -9,6 +9,10 @@ dependencies = [
     "flab",
     "bm25s==0.3.17",
     "sentence-transformers==6.3.0",
+    # torch comes in through sentence-transformers. It is listed here only so that
+    # [tool.uv.sources] can send it to the CPU-only index on Linux; uv ignores a
+    # source for a package the project doesn't list. See NOTES.md.
+    "torch",
     "lancedb==0.42.1",
     "litellm==1.115.0",
 ]
@@ -22,6 +26,15 @@ environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
 
 [tool.uv.sources]
 flab = { path = "../../common", editable = true }
+# Tier 0 runs on a CPU. On Linux, take torch from PyTorch's CPU-only index so
+# `uv sync` doesn't download several GB of CUDA libraries. macOS wheels on PyPI
+# already include MPS support. See NOTES.md.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

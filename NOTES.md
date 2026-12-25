@@ -56,9 +56,17 @@ Each solution file marks its core logic with a `# BEGIN SOLUTION` line before it
 
 A lab's code and its results go into one commit, so the runs happen before that commit exists. Their `git_commit` field is the previous commit with `-dirty`, which marks that tracked files differed from that commit when the step ran: the new code, and result files written by earlier steps of the same run. The code that produced a result is in the commit that adds the result file.
 
-### Lab 02 takes torch from PyTorch's CPU index on Linux (2026-12-25)
+### Torch labs take torch from PyTorch's CPU index on Linux (2026-12-25)
 
-On Linux, torch 2.16.0 from PyPI pulls in several GB of CUDA libraries. Lab 02's Tier 0 runs on a CPU, so `pyproject.toml` takes `torch==2.16.0` from https://download.pytorch.org/whl/cpu on Linux (uv resolves `2.16.0+cpu`), as described in [uv's PyTorch guide](https://docs.astral.sh/uv/guides/integration/pytorch/). macOS keeps the PyPI wheel, which supports MPS. Other labs whose Tier 0 tests need torch should do the same so CI stays under five minutes.
+Why: on Linux, torch 2.16.0 from PyPI is the CUDA build, and it pulls in 15 `nvidia-*` packages, CUDA bindings and triton, several GB of wheels. Tier 0 runs on a CPU, and CI's lab-test jobs have a five-minute limit. So every lab whose Tier 0 needs torch on Linux takes it from https://download.pytorch.org/whl/cpu there, and from PyPI on macOS, whose wheels include MPS. Lab 02 did this first: its CI job, which installs `torch==2.16.0+cpu` and runs the lab's 47 tests, took 14 seconds ([CI run on the lab 02 pull request](https://github.com/alireza1989/frontier-ai-labs/actions/runs/51806327442)).
+
+How: an explicit `[[tool.uv.index]]` named `pytorch-cpu`, plus `torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]` in `[tool.uv.sources]`, as in uv's PyTorch guide ([docs/guides/integration/pytorch.md at uv 0.11.8](https://github.com/astral-sh/uv/blob/0.11.8/docs/guides/integration/pytorch.md), the uv installed here). `explicit = true` means nothing else comes from that index. On 25 December 2026 the CPU index had `torch-2.16.0+cpu` wheels for cp312 and cp313 on both manylinux x86_64 and aarch64, and the same for 2.15.0.
+
+Indirect dependencies: uv ignores a source for a package the project doesn't list. The uv 0.11.8 docs don't say so, but I tested it on a copy of lab 18, where torch comes in through lerobot: with only the source added, the lock still had PyPI's torch 2.15.0 and its 15 `nvidia-*` packages. So a lab that gets torch indirectly lists `"torch"` as a direct dependency, with no version, so the version still comes from the package that needs it.
+
+Labs changed: 01, 02, 03, 04, 05, 07, 08, 13 (torch comes through sentence-transformers, so it is now listed), 15, 16, 17, 19 and 20. After `uv lock`, each resolves `torch 2.16.0+cpu` on Linux with no `nvidia-*` packages, and `uv lock --check` passes. Lab 01 still installs triton on Linux, because it lists triton directly for the Triton Puzzles. Not changed: lab 14, where torch comes only with the optional `documents` group (through mineru) and only on Apple silicon Macs, so Linux never installs it; and lab 18 (see open questions). Labs 06, 09, 10, 11, 12 and 21 don't use torch.
+
+Each changed lab's README says that the GPU-tier setup (not written yet) installs the CUDA build of torch on a Linux machine with an NVIDIA GPU. Lab 13's Tier 1 needs API credit, not a GPU, so its README says it always uses the CPU build.
 
 ### Lab 02 pins each model to a Hub commit (2026-12-25)
 
@@ -89,7 +97,7 @@ On Linux, torch 2.16.0 from PyPI pulls in several GB of CUDA libraries. Lab 02's
 - Lab 02's Tier 0 (steps 1 to 3) is written and has run on my Mac. Every other lab step is `Status: not run yet`.
 - Lab 02 steps 1 and 2 skip Llama-3.1-8B, because my machine has no Hugging Face login. Accepting the licence, running `uv run hf auth login` and running both steps again fills in the missing row.
 - My Mac has 16 GB of memory. Lab 03 steps 2 and 3 will use OLMoE or gpt-oss-20b instead of Qwen3-30B-A3B, as the course allows.
-- Lab 02 is the first lab whose CI tests need torch. It uses the CPU-only PyTorch index on Linux (see above). I have not seen CI run it yet; whether it stays under five minutes is known after the first push.
+- Lab 18 still installs PyPI's CUDA torch on Linux. torch comes in through lerobot 0.7.1, which needs torch below 2.16 (uv picks 2.15.0) and torchvision below 0.30 (uv picks 0.29.2). Moving torch to the CPU index is easy, but torchvision would have to follow it, and the CPU index's newest torchvision is 0.29.1, with no 0.29.2. torchvision 0.29.x was built alongside torch 2.14, and both builds only ask for `torch>=2.14.0`, so the lab already pairs it with a newer torch on every platform. Lab 18 has no tests yet, so CI doesn't install it. To decide before lab 18's tests are written.
 - `scripts/run_all.sh` runs every step that works on a laptop CPU, and it passes on my Mac. Lab 02's step 3 runs on the CPU there; its MPS run (`--device mps`) is a separate command I ran by hand. Whether `run_all.sh` should run steps that need MLX or MPS on macOS is still open, for the first lab that has one. `run_all.sh` now needs a network connection, because lab 02 downloads model configs.
 - picotron (lab 05) is not on PyPI. Phase 1 decides whether to pin a git commit or clone it in a setup step.
 - The course page is behind the subscription wall and has no public per-chapter URLs, so lab READMEs link to the course page and name the chapter.

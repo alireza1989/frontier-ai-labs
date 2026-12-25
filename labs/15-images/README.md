@@ -33,6 +33,8 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, datasets 5.2.0, matplotlib 3.11.2, scikit-learn 1.10.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: diffusers 0.43.0, transformers 5.27.1, accelerate 1.16.0. Their setup scripts are not written yet.
 
 MNIST and Fashion-MNIST come from Hugging Face datasets rather than torchvision, because the newest torchvision (0.29.2) was released for torch 2.14 and this lab pins torch 2.16.0.

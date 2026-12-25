@@ -34,6 +34,8 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: circuit-tracer 0.5.5, transformer-lens 3.9.0, transformers 5.27.1, scikit-learn 1.10.0, torch 2.16.0, matplotlib 3.11.2, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): the circuit-tracer tutorial notebook (safety-research on GitHub).
 
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: sae-lens 6.59.1, transformers 5.27.1. Their setup scripts are not written yet.

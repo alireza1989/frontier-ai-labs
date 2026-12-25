@@ -36,6 +36,8 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, transformers 5.27.1, datasets 5.2.0, matplotlib 3.11.2. Each lab also installs `flab`, the shared helpers in `common/`.
 
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): kuleshov-group/mdlm.
 
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: Fast-dLLM (from git), vllm 0.35.0, sglang 1.0.1, dflash 0.1.1. Their setup scripts are not written yet.

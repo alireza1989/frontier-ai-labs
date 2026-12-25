@@ -35,6 +35,8 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: datatrove 0.11.0, fasttext-wheel 0.9.2, scikit-learn 1.10.0, datasketch 2.1.0, datasets 5.2.0, mlx 0.33.0 (macOS only), torch 2.16.0, numpy 2.5.5, matplotlib 3.11.2, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): karpathy/nanoGPT; datatrove's examples/fineweb.py (the full FineWeb recipe).
 
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: the same packages, with a CUDA build of torch. Their setup scripts are not written yet.
