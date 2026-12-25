@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Lab 03 · Mixture of experts
+#
+#   ./run.sh          list the steps
+#   ./run.sh step1    run step 1 (a step that is not written yet says so and exits 3)
+#   ./run.sh test     run this lab's CPU tests
+set -euo pipefail
+cd "$(dirname "$0")"
+LAB="03-moe"
+
+# One line per step: name|tier|hardware it needs|title
+STEPS=(
+    "step1|0|Mac with Apple silicon (MPS) or CPU|Build it"
+    "step2|0|Mac with 32 GB+ for Qwen3-30B-A3B, or a smaller MoE on less|Log real routing"
+    "step3|0|Mac with 32 GB+ for Qwen3-30B-A3B, or a smaller MoE on less|Probe specialization"
+    "step4|1|one H100|Fewer FLOPs ≠ cheaper"
+    "step5|1|one H100|Profile"
+    "step6|1|one H100|Offloading"
+    "step7|1|one H100|Is routing predictable?"
+    "tier2|2|one 8×H100 node|Serve a large MoE with tensor and expert parallelism"
+)
+
+# shellcheck source-path=SCRIPTDIR
+source ../../scripts/lab.sh
+
+# A written step gets its own line above the last one, for example:
+#   step1) uv run python solution/step1.py "${@:2}" ;;
+case "${1:-list}" in
+    list | -h | --help) list_steps ;;
+    test) run_tests "${@:2}" ;;
+    *) not_written "$1" ;;
+esac

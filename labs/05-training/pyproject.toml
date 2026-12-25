@@ -1,0 +1,34 @@
+[project]
+name = "lab-05-training"
+version = "0.1.0"
+description = "Lab 05 of Frontier AI from zero: Splitting one model across many GPUs"
+# 3.12 or 3.13. Several pinned packages need 3.12 or newer, and some lab
+# dependencies do not resolve on 3.14 and later. See NOTES.md.
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    "torch==2.16.0",
+    "numpy==2.5.5",
+    "matplotlib==3.11.2",
+    "datasets==5.2.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
+
+[tool.uv.sources]
+flab = { path = "../../common", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+markers = [
+    "cpu: runs on a laptop CPU in seconds, with no network; CI runs these",
+    "mac: needs a Mac with Apple silicon (MLX or MPS)",
+    "gpu: needs an NVIDIA GPU",
+    "api: calls a paid model API",
+]
