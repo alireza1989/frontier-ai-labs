@@ -3,7 +3,7 @@ import platform
 import socket
 from pathlib import Path
 
-from flab.results import env_info, write_result
+from flab.results import env_info, results_dir, write_result
 
 
 def test_env_info_records_what_a_reader_needs():
@@ -28,3 +28,12 @@ def test_env_info_leaks_no_personal_details():
     hostname = socket.gethostname()
     if len(hostname) >= 6:
         assert hostname not in text
+
+
+def test_results_dir_only_full_solution_runs_write_results(monkeypatch):
+    monkeypatch.delenv("FLAB_SMALL", raising=False)
+    assert results_dir("solution") == Path("results")
+    assert results_dir("starter") == Path("outputs") / "starter"
+    monkeypatch.setenv("FLAB_SMALL", "1")
+    assert results_dir("solution") == Path("outputs") / "solution-small"
+    assert results_dir("starter") == Path("outputs") / "starter-small"

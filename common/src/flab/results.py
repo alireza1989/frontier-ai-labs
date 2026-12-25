@@ -103,6 +103,24 @@ def env_info() -> dict[str, Any]:
     }
 
 
+def results_dir(package: str | None) -> Path:
+    """The folder a lab step writes its result files to.
+
+    The path is relative to the current directory; each lab's run.sh changes into the lab
+    folder before it runs a step, so the files land in that lab.
+
+    `package` is the step's `__package__`: "solution" or "starter". Only a full-size run
+    of the solution writes to `results/`, the folder that is committed. Starter code, and
+    any run with FLAB_SMALL=1 (what scripts/run_all.sh sets), writes to
+    `outputs/<package>/` or `outputs/<package>-small/`, which git ignores, so trying
+    things out never overwrites a committed result.
+    """
+    small = os.environ.get("FLAB_SMALL") == "1"
+    if package == "solution" and not small:
+        return Path("results")
+    return Path("outputs") / f"{package or 'script'}{'-small' if small else ''}"
+
+
 def write_result(path: str | Path, result: dict[str, Any]) -> Path:
     """Write `result` and the environment it was measured in to a JSON file.
 

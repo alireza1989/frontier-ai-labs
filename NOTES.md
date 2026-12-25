@@ -42,6 +42,28 @@ The newest torchvision on PyPI (0.29.2) was released alongside torch 2.14. Its m
 
 vLLM, SGLang and the other Tier 1 and Tier 2 packages pin their own torch builds and often conflict with the Tier 0 pins. Each lab README lists the versions the course pins for those tiers. The GPU setup scripts come in Phase 3.
 
+### How starters are made, and how to run them (2026-12-25)
+
+Each solution file marks its core logic with a `# BEGIN SOLUTION` line before it and an `# END SOLUTION` line after it. `scripts/make_starter.py` copies `solution/` to `starter/` and replaces each marked block with `raise NotImplementedError("TODO: write <function>, see its docstring")`, so the docstrings carry the instructions and the starter imports and runs up to the first TODO. Files without markers (the step drivers, for example) are copied as they are. CI runs `python3 scripts/make_starter.py --check`, so a starter can't drift from its solution. The lab tests don't run that check, because a reader's filled-in starter is supposed to differ.
+
+`./run.sh <step>` runs `python -m solution.<step>`; `FLAB_CODE=starter ./run.sh <step>` runs `starter.<step>` instead. `./run.sh test` passes `FLAB_CODE` on, and each lab's `tests/conftest.py` imports the code under test from that package, so the same tests check a reader's starter. This settles the open question from the scaffold.
+
+### Only a full-size run of the solution writes to results/ (2026-12-25)
+
+`scripts/run_all.sh` sets `FLAB_SMALL=1`, and a small run must not overwrite a committed result. `flab.results_dir(__package__)` returns `results/` only for the solution without `FLAB_SMALL`; starter runs and small runs go to `outputs/`, which git ignores.
+
+### Result files name the commit before the one that holds them (2026-12-25)
+
+A lab's code and its results go into one commit, so the runs happen before that commit exists. Their `git_commit` field is the previous commit with `-dirty`, which marks that tracked files differed from that commit when the step ran: the new code, and result files written by earlier steps of the same run. The code that produced a result is in the commit that adds the result file.
+
+### Lab 02 takes torch from PyTorch's CPU index on Linux (2026-12-25)
+
+On Linux, torch 2.16.0 from PyPI pulls in several GB of CUDA libraries. Lab 02's Tier 0 runs on a CPU, so `pyproject.toml` takes `torch==2.16.0` from https://download.pytorch.org/whl/cpu on Linux (uv resolves `2.16.0+cpu`), as described in [uv's PyTorch guide](https://docs.astral.sh/uv/guides/integration/pytorch/). macOS keeps the PyPI wheel, which supports MPS. Other labs whose Tier 0 tests need torch should do the same so CI stays under five minutes.
+
+### Lab 02 pins each model to a Hub commit (2026-12-25)
+
+`labs/02-attention/solution/hub.py` reads each config at the commit that was `main` on 25 December 2026, so a later change to a model's repo can't change the results.
+
 ## Checked against the pinned versions (2026-12-24)
 
 - All 52 package versions that the briefs pin exist on PyPI.
@@ -51,12 +73,23 @@ vLLM, SGLang and the other Tier 1 and Tier 2 packages pin their own torch builds
 - numba 0.68.1 still contains the CUDA simulator (`numba/cuda/simulator`), so lab 01's GPU Puzzles can run on a CPU without numba-cuda.
 - fasttext-wheel 0.9.2 (lab 04) has wheels for Python 3.12 but none newer, so lab 04 would need a source build on 3.13.
 
+## Checked for lab 02 (2026-12-25)
+
+- Qwen3-Next marks its full-attention layers with `full_attention_interval`. transformers 5.27.1 turns that into layer i being full attention when (i + 1) % interval == 0, in [configuration_qwen3_next.py at v5.27.1](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/models/qwen3_next/configuration_qwen3_next.py). With an interval of 4 that is 12 of 48 layers.
+- Kimi-Linear numbers its layers from 1: `is_kda_layer` checks `(layer_idx + 1) in kda_layers` in [configuration_kimi.py](https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/blob/e1df551a447157d4658b573f9a695d57658590e9/configuration_kimi.py). Its config sets `mla_use_nope`, but `kv_a_proj_with_mqa` in [modeling_kimi.py](https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct/blob/e1df551a447157d4658b573f9a695d57658590e9/modeling_kimi.py) still outputs `kv_lora_rank + qk_rope_head_dim` numbers per token. That file caches full per-head keys and values; vLLM caches the latent. vLLM 0.35.0 serves `KimiLinearForCausalLM` from `vllm.models.kimi_k3`, and its MLA layer ([vllm/models/kimi_k3/nvidia/mla.py at v0.35.0](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/models/kimi_k3/nvidia/mla.py)) declares a cache of one KV head with `head_size = kv_lora_rank + qk_rope_head_dim`, which is 576 numbers per layer per token. The same file defines an FP8 format, `fp8_ds_mla`, with a 656-byte layout per token per layer, which lab 02's FP8 column (1 byte per number) doesn't model.
+- Linear-attention state shapes and dtypes come from [vllm/model_executor/layers/mamba/mamba_utils.py at v0.35.0](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/model_executor/layers/mamba/mamba_utils.py). Gated DeltaNet (`gated_delta_net_state_shape`): a conv state of (2 x key heads x key dim + value heads x value dim) x (kernel - 1) and a recurrent state of value heads x value dim x key dim. KDA (`kda_state_shape`): a conv state of 3 x heads x head dim x (kernel - 1) and a recurrent state of heads x head dim x head dim. With the default settings, `mamba_cache_dtype` and `mamba_ssm_cache_dtype` both "auto" ([vllm/config/cache.py at v0.35.0](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/config/cache.py)), both Gated DeltaNet states use the model dtype, and `kda_state_dtype` keeps the KDA recurrent state in float32.
+- vLLM 0.35.0's [model registry](https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/model_executor/models/registry.py) lists `KimiLinearForCausalLM`, `Qwen3NextForCausalLM` and `DeepseekV3ForCausalLM`. That is the check step 4 asks for before renting a GPU; it still needs confirming on the GPU box.
+- transformers 5.27.1's LlamaConfig sets `head_dim = hidden_size // num_attention_heads` when the config leaves it out, which is what lab 02's calculator does.
+- huggingface-hub 2.8.0 raises `GatedRepoError` when a gated config is downloaded without a login (seen in lab 02's runs). `HfApi.model_info(..., expand=["safetensors"])` returns parameter counts without a login, even for Llama-3.1-8B.
+- Qwen3-Next-80B-A3B-Instruct has a multi-token-prediction layer: its `model.safetensors.index.json` at the pinned commit has `mtp.*` tensors, attention weights included. Its config has no `num_nextn_predict_layers`, so lab 02 doesn't count it in the cache, and the Hub's parameter count includes it.
+- Qwen3-8B's config allows 40,960 positions. Its [model card](https://huggingface.co/Qwen/Qwen3-8B) says 32,768 tokens natively and 131,072 with YaRN. The brief's 128k check for Qwen3-8B is right about the memory, but serving 128k sessions needs YaRN turned on, which the brief doesn't mention.
+
 ## Open questions and known gaps
 
-- No lab step is written or run. Every step is `Status: not run yet`.
+- Lab 02's Tier 0 (steps 1 to 3) is written and has run on my Mac. Every other lab step is `Status: not run yet`.
+- Lab 02 steps 1 and 2 skip Llama-3.1-8B, because my machine has no Hugging Face login. Accepting the licence, running `uv run hf auth login` and running both steps again fills in the missing row.
 - My Mac has 16 GB of memory. Lab 03 steps 2 and 3 will use OLMoE or gpt-oss-20b instead of Qwen3-30B-A3B, as the course allows.
-- On Ubuntu, `uv sync` installs the CUDA build of torch from PyPI, which is large. When the first lab test that needs torch is added, CI may need the CPU-only PyTorch index on Linux to stay under five minutes.
-- `scripts/run_all.sh` runs every step that works on a laptop CPU, and it should also pass on my Mac. Steps that need MLX or MPS aren't CPU steps. I'll decide whether `run_all.sh` runs them on macOS when the first one is written.
-- How `run.sh` chooses between `starter/` and `solution/` is decided in Phase 1, with the first lab.
+- Lab 02 is the first lab whose CI tests need torch. It uses the CPU-only PyTorch index on Linux (see above). I have not seen CI run it yet; whether it stays under five minutes is known after the first push.
+- `scripts/run_all.sh` runs every step that works on a laptop CPU, and it passes on my Mac. Lab 02's step 3 runs on the CPU there; its MPS run (`--device mps`) is a separate command I ran by hand. Whether `run_all.sh` should run steps that need MLX or MPS on macOS is still open, for the first lab that has one. `run_all.sh` now needs a network connection, because lab 02 downloads model configs.
 - picotron (lab 05) is not on PyPI. Phase 1 decides whether to pin a git commit or clone it in a setup step.
 - The course page is behind the subscription wall and has no public per-chapter URLs, so lab READMEs link to the course page and name the chapter.

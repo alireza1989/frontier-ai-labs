@@ -2,18 +2,18 @@
 
 Code, solutions and checks for the 21 labs in my free course [Frontier AI from zero](https://alidarbehani.com/2026/12/24/frontier-ai-course/).
 
-There is one folder per lab. Each will have a starter with the core logic left as `TODO`s, a full solution, a `run.sh` that runs one step at a time, tests that turn the course's checks into asserts, and the results of the runs I have actually done.
+There is one folder per lab. Each has, or will have, a starter with the core logic left as `TODO`s, a full solution, a `run.sh` that runs one step at a time, tests that turn the course's checks into asserts, and the results of the runs I have actually done.
 
 The course chapters and the full lab briefs are on my site and need a free subscription. The README in each lab folder summarises the lab in a few sentences, lists the steps and the course's checks, and links to the course for the rest.
 
 ## Status
 
-The repo is scaffolded, but no lab step is written or run yet, so there are no results anywhere. When numbers appear, each one will come from a run whose result file is committed under that lab's `results/` folder.
+Lab 02's laptop steps are written and have run on my Mac; every other lab is scaffolded but not written yet. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
 | 01 | [Roofline your own kernels](labs/01-gpu/) | 03 · How a GPU spends its time | Mac, Linux CPU | 1×H100 | 1×B200 | not run yet |
-| 02 | [Hit the KV-cache wall, then go around it](labs/02-attention/) | 05 · Attention and the KV cache | Laptop | 1×H100 | 1×H100 | not run yet |
+| 02 | [Hit the KV-cache wall, then go around it](labs/02-attention/) | 05 · Attention and the KV cache | Laptop | 1×H100 | 1×H100 | Tier 0 run (Llama-3.1-8B row needs a login) |
 | 03 | [Build, route and serve an MoE](labs/03-moe/) | 07 · Mixture of experts | Mac (32 GB+) | 1×H100 | 8×H100 | not run yet |
 | 04 | [Build a small corpus, then train on it twice](labs/04-pretraining/) | 08 · Pretraining: data and scaling laws | Laptop, API | 1 GPU | none | not run yet |
 | 05 | [Scale one run from 1 GPU to 8 and account for every millisecond](labs/05-training/) | 09 · Splitting one model across many GPUs | Laptop | 2–4 GPUs | 8×H100 | not run yet |
@@ -49,9 +49,11 @@ uv sync          # creates .venv/ with the exact versions in pyproject.toml and 
 ./run.sh test    # runs this lab's quick CPU tests
 ```
 
+Steps and tests run the code in `solution/`. To work through a lab yourself, fill in the `TODO`s in `starter/` and put `FLAB_CODE=starter` in front of the same commands, for example `FLAB_CODE=starter ./run.sh test`. Runs of the starter write to the lab's `outputs/` folder, which git ignores.
+
 The labs use Python 3.12. `uv sync` downloads it if your machine doesn't have it.
 
-`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. Today that means only the tests of `common/`, since no lab step is written yet.
+`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. Today that is lab 02's steps 1 to 3 and the tests of `common/` and lab 02. It needs a network connection, and it writes to each lab's `outputs/`, never to `results/`.
 
 ## What is in the repo
 
@@ -59,9 +61,9 @@ The labs use Python 3.12. `uv sync` downloads it if your machine doesn't have it
 |---|---|
 | `common/` | `flab`, a small package every lab installs: timing with warm-up and device sync, a result writer that records the environment, a seed helper and one plot style. |
 | `labs/NN-<id>/` | One lab: `README.md`, `pyproject.toml` and `uv.lock`, `run.sh`, `starter/`, `solution/`, `tests/` and `results/`. |
-| `scripts/` | `run_all.sh`, and `lab.sh`, the helpers each `run.sh` uses. |
+| `scripts/` | `run_all.sh`; `lab.sh`, the helpers each `run.sh` uses; and `make_starter.py`, which makes each `starter/` from its `solution/` by replacing the code between `# BEGIN SOLUTION` and `# END SOLUTION` with a `TODO`. |
 | `NOTES.md` | Where the course briefs were wrong or out of date and what I did instead, decisions, open questions and known gaps. |
-| `.github/workflows/ci.yml` | CI on Ubuntu: ruff, the `flab` tests, and every lab test marked `cpu`. |
+| `.github/workflows/ci.yml` | CI on Ubuntu: ruff, a check that every `starter/` matches its `solution/`, the `flab` tests, and every lab test marked `cpu`. |
 
 ## How results are reported
 

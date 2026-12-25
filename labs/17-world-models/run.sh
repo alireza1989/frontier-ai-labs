@@ -26,7 +26,7 @@ STEPS=(
 source ../../scripts/lab.sh
 
 # A written step gets its own line above the last one, for example:
-#   step1) uv run python solution/step1.py "${@:2}" ;;
+#   step1 | step2) run_step "$1" "${@:2}" ;;
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;

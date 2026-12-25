@@ -1,0 +1,137 @@
+{
+  "result": {
+    "step": "step1",
+    "models": [
+      {
+        "model": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "kind": "standard",
+        "layers": 36,
+        "cache_layers": 36,
+        "elems_per_token_per_layer": 2048,
+        "bytes_per_token_bf16": 147456,
+        "bytes_per_token_fp8": 73728,
+        "state_bytes_per_sequence": 0,
+        "max_context": 40960
+      },
+      {
+        "model": "deepseek-ai/DeepSeek-V3",
+        "revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+        "kind": "mla",
+        "layers": 61,
+        "cache_layers": 61,
+        "elems_per_token_per_layer": 576,
+        "bytes_per_token_bf16": 70272,
+        "bytes_per_token_fp8": 35136,
+        "state_bytes_per_sequence": 0,
+        "max_context": 163840,
+        "bytes_per_token_bf16_if_cached_as_mha": 4997120,
+        "note": "1 multi-token-prediction layer not counted; it adds one more cache layer only when used for speculative decoding"
+      },
+      {
+        "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+        "revision": "9c7f2fbe84465e40164a94cc16cd30b6999b0cc7",
+        "kind": "hybrid (linear + standard)",
+        "layers": 48,
+        "cache_layers": 12,
+        "elems_per_token_per_layer": 1024,
+        "bytes_per_token_bf16": 24576,
+        "bytes_per_token_fp8": 12288,
+        "state_bytes_per_sequence": 39518208,
+        "max_context": 262144
+      },
+      {
+        "model": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+        "revision": "e1df551a447157d4658b573f9a695d57658590e9",
+        "kind": "hybrid (linear + mla)",
+        "layers": 27,
+        "cache_layers": 7,
+        "elems_per_token_per_layer": 576,
+        "bytes_per_token_bf16": 8064,
+        "bytes_per_token_fp8": 4032,
+        "state_bytes_per_sequence": 43417600,
+        "max_context": 1048576,
+        "bytes_per_token_bf16_if_cached_as_mha": 143360
+      }
+    ],
+    "skipped": [
+      {
+        "model": "meta-llama/Llama-3.1-8B",
+        "reason": "meta-llama/Llama-3.1-8B is gated. Accept its licence on https://huggingface.co/meta-llama/Llama-3.1-8B, then run `uv run hf auth login` and run this step again."
+      }
+    ],
+    "check_qwen3_8b": {
+      "expected_bytes": 147456,
+      "got_bytes": 147456,
+      "passed": true
+    }
+  },
+  "environment": {
+    "date": "2026-12-25T15:19:59+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "49da686103e6adf7bd94d775e2f46f18f6a29ef7-dirty",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

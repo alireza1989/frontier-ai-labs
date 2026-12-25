@@ -1,4 +1,5 @@
-# Lint everything, test flab, and run the lab tests marked `cpu`, on Ubuntu.
+# Lint everything, check that every starter/ matches its solution/, test flab, and run
+# the lab tests marked `cpu`, on Ubuntu.
 # Every job has a five-minute limit. Lab tests run in parallel, one job per lab.
 name: CI
 
@@ -28,6 +29,8 @@ jobs:
         run: uvx "ruff@${RUFF_VERSION}" check .
       - name: ruff format --check
         run: uvx "ruff@${RUFF_VERSION}" format --check .
+      - name: starters match their solutions
+        run: python3 scripts/make_starter.py --check
 
   flab:
     runs-on: ubuntu-latest

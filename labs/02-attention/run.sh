@@ -4,6 +4,8 @@
 #   ./run.sh          list the steps
 #   ./run.sh step1    run step 1 (a step that is not written yet says so and exits 3)
 #   ./run.sh test     run this lab's CPU tests
+#
+# Steps and tests run solution/. Put FLAB_CODE=starter in front to run starter/.
 set -euo pipefail
 cd "$(dirname "$0")"
 LAB="02-attention"
@@ -11,8 +13,8 @@ LAB="02-attention"
 # One line per step: name|tier|hardware it needs|title
 STEPS=(
     "step1|0|laptop CPU, network, and a Hugging Face login for Llama-3.1-8B|KV calculator"
-    "step2|0|laptop CPU|Capacity"
-    "step3|0|laptop CPU|Build the variants"
+    "step2|0|laptop CPU and network|Capacity"
+    "step3|0|laptop CPU (or --device mps)|Build the variants"
     "step4|1|one H100 (80 GB)|Serve two architectures"
     "step5|1|one H100 (80 GB)|Check the calculator"
     "step6|1|one H100 (80 GB)|Measure effective context"
@@ -23,10 +25,9 @@ STEPS=(
 # shellcheck source-path=SCRIPTDIR
 source ../../scripts/lab.sh
 
-# A written step gets its own line above the last one, for example:
-#   step1) uv run python solution/step1.py "${@:2}" ;;
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step2 | step3) run_step "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac
