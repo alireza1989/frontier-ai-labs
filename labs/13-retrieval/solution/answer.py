@@ -1,0 +1,47 @@
+"""Answering from retrieved chunks, with citations of chunk ids, through litellm."""
+
+from __future__ import annotations
+
+import re
+
+SYSTEM = (
+    "You answer questions about PostgreSQL using only the numbered sources you are given. "
+    "Cite the sources you used by their ids in square brackets, for example [sql-lock.html#2]. "
+    "If the sources do not contain the answer, say so and cite nothing. Keep the answer short."
+)
+
+
+def build_prompt(question: str, chunks: list[dict]) -> str:
+    sources = "\n\n".join(f"[{c['id']}]\n{c['text']}" for c in chunks)
+    return f"Sources:\n\n{sources}\n\nQuestion: {question}"
+
+
+def cited_ids(answer: str) -> list[str]:
+    """Chunk ids in square brackets in an answer, in order, without repeats."""
+    seen: list[str] = []
+    for found in re.findall(r"\[([^\[\]\s]+#\d+)\]", answer):
+        if found not in seen:
+            seen.append(found)
+    return seen
+
+
+def ask(model: str, question: str, chunks: list[dict]) -> tuple[str, dict]:
+    """One call. Returns the answer text and {"input_tokens", "output_tokens", "cost_usd"}."""
+    import litellm
+
+    response = litellm.completion(
+        model=model,
+        messages=[
+            {"role": "system", "content": SYSTEM},
+            {"role": "user", "content": build_prompt(question, chunks)},
+        ],
+        temperature=0,
+        max_tokens=400,
+    )
+    usage = response.usage
+    cost = litellm.completion_cost(completion_response=response)
+    return response.choices[0].message.content, {
+        "input_tokens": usage.prompt_tokens,
+        "output_tokens": usage.completion_tokens,
+        "cost_usd": cost,
+    }
