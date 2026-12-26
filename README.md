@@ -8,7 +8,7 @@ The course chapters and the full lab briefs are on my site and need a free subsc
 
 ## Status
 
-The laptop steps of labs 02, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
+The laptop steps of labs 02, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. The GPU steps of every lab wait until I have a GPU to run them on; [gpu/BACKLOG.md](gpu/BACKLOG.md) lists them all. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|

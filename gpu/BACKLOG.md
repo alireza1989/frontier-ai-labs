@@ -1,0 +1,61 @@
+# GPU backlog
+
+The GPU steps of every lab wait until I have a GPU to run them on. Then I'll write and run them together, lab by lab, rather than write GPU code now that nobody can test. This file lists them all, so none is forgotten. Each lab's README has the full step list and marks every one of these steps `Status: not run yet`.
+
+The hardware and cost columns are the course's estimates, not measurements. A row's status changes here when its steps are written and again when they have run, with the results in that lab's `results/`.
+
+## Tier 1 and Tier 2 steps
+
+| Lab | Tier | Steps | Hardware | Course estimate | Status |
+|---|---|---|---|---|---|
+| [01-gpu](../labs/01-gpu/) | 1 | 5 to 9 | One H100, with Nsight Systems | about 5 GPU-hours, $10–20 | not written |
+| [01-gpu](../labs/01-gpu/) | 2 | 10 to 12 (step 12 also needs API credit for a coding agent) | One B200 | 2–3 h, $10–25 | not written |
+| [02-attention](../labs/02-attention/) | 1 | 4 to 7 | One H100 with 80 GB | 4–6 h, $10–25 | not written |
+| [02-attention](../labs/02-attention/) | 2 | the stretch task | One H100 for 12 to 20 hours | 12–20 h, $30–80 | not written |
+| [03-moe](../labs/03-moe/) | 1 | 4 to 7 | One H100 | 5–7 h, $15–30 | not written |
+| [03-moe](../labs/03-moe/) | 2 | the stretch task | One 8×H100 node | 2–3 h, about $110–150 | not written |
+| [04-pretraining](../labs/04-pretraining/) | 1 | 6 to 8 | One GPU | about 8 GPU-hours, $15–40 | not written |
+| [05-training](../labs/05-training/) | 1 | 4 to 7 | One node with 2 to 4 GPUs (H100s for step 5, Float8) | 3–5 h, $25–60 | not written |
+| [05-training](../labs/05-training/) | 2 | 8 to 11 | One 8×H100 node | 3–4 h, about $140–200 | not written |
+| [06-serving](../labs/06-serving/) | 1 | 5 to 8 | One H100 | 5–8 h, $15–35 | not written |
+| [06-serving](../labs/06-serving/) | 2 | the stretch task | One 8×H100 node | 3–4 h, about $150–200 | not written |
+| [07-posttraining](../labs/07-posttraining/) | 1 | 4 to 7 | One H100 | 8–12 GPU-hours, $20–45 | not written |
+| [07-posttraining](../labs/07-posttraining/) | 2 | 8 to 10 | A Tinker account or one 8×H100 node | not given | not written |
+| [08-thinking](../labs/08-thinking/) | 1 | 7 to 12 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
+| [08-thinking](../labs/08-thinking/) | 2 | 13 to 15 | One H100 for 20 to 40 more hours | 20–40 more GPU-hours | not written |
+| [09-rl](../labs/09-rl/) | 1 | 6 to 11 | One or two H100s | about 20 GPU-hours, $40–100 | not written |
+| [09-rl](../labs/09-rl/) | 2 | 12 to 14 | One 8×H100 node for a day | about $150–300 | not written |
+| [10-loops](../labs/10-loops/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
+| [10-loops](../labs/10-loops/) | 2 | 10 and 11 | not stated in the course | not given | not written |
+| [11-harness](../labs/11-harness/) | 2 | 10 and 11 | One GPU | not given | not written |
+| [14-computer-use](../labs/14-computer-use/) | 1 | 10 and 11 | One H100 | about 10 GPU-hours, $20–50 | not written |
+| [14-computer-use](../labs/14-computer-use/) | 2 | 12 and 13 | not stated in the course | not given | not written |
+| [15-images](../labs/15-images/) | 1 | 5 to 7 | One GPU for about 4 hours | about $10–20, 4 h | not written |
+| [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 5 to 9 | One H100 | about 6 GPU-hours, $15–30 | not written |
+| [16-diffusion-lm](../labs/16-diffusion-lm/) | 2 | 10 and 11 | 2 to 8 GPUs | not given | not written |
+| [17-world-models](../labs/17-world-models/) | 1 | 5 to 8 | One A100 or H100 class GPU | about 6 GPU-hours, $10–30 | not written |
+| [17-world-models](../labs/17-world-models/) | 2 | 9 and 10 | One 8-GPU node for a day | about $150–300 | not written |
+| [18-robots](../labs/18-robots/) | 1 | 5 to 7 (step 7 needs an SO-101 arm, optional) | One GPU for 4 to 6 hours | about $15–25, 4–6 h | not written |
+| [19-continual](../labs/19-continual/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
+| [19-continual](../labs/19-continual/) | 2 | 10 to 12 | not stated in the course | not given | not written |
+| [20-interpretability](../labs/20-interpretability/) | 1 | 6 to 9 | One GPU | about 8 GPU-hours, $10–40 | not written |
+| [20-interpretability](../labs/20-interpretability/) | 2 | 10 and 11 | not stated in the course | not given | not written |
+| [21-safety](../labs/21-safety/) | 1 | 5 to 7 | One GPU for 3 to 4 hours | about $10–20, 3–4 h | not written |
+
+By the course's estimates, Tier 1 of these labs comes to about $330–750 of rented GPU time in all. Tier 2 is larger, and several of its estimates are not given.
+
+Tier 1 of labs 11, 12 and 13 needs API credit, not a GPU, so it is not on this list. The Phase 2 budget in NOTES.md covers only the laptop steps of those labs; their Tier 1 (the course estimates $50–150 for lab 11, about $20 for lab 12 and about $10 for lab 13) needs a separate yes.
+
+## Laptop steps that turned out to need CUDA
+
+Some laptop (Tier 0) steps may only work on CUDA. When one does, its code is written, it is marked not run in its lab's README, and it is listed here.
+
+| Lab | Step | Why it needs CUDA | Status |
+|---|---|---|---|
+| none yet | | | |
+
+## Before the first GPU run
+
+- Ask before renting anything, with the expected cost.
+- Write `gpu/README.md`: how to set up a fresh machine with uv, how to copy results back, and which GPU each lab needs.
+- Record the GPU, the hours used and the cost in each result file, as the laptop steps record theirs.

@@ -135,6 +135,10 @@ The brief's model for steps 2 and 3, Qwen3-30B-A3B, needs a Mac with 32 GB or mo
 
 Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API calls in all. Each lab's share is the low end of the course's Tier 0 cost estimate, and at least $5: lab 08 $5, lab 09 $5, lab 10 $20, lab 11 $30, lab 12 $20, lab 14 $20, lab 21 $5, and $5 each for the answering steps of lab 13, the SQL simulator in lab 17 and the labelling step of lab 04. Development runs use cheap models. No single run costs more than $5 unless I approve it first, and a lab that would go over its share stops until I decide. Each result file records the model ids and the dollar cost, and each lab README gives the lab's total.
 
+### GPU steps wait until I have a GPU (2026-12-26)
+
+PLAN.md's Phase 3 writes the Tier 1 and Tier 2 scripts now and runs them later. Instead, every GPU step, and any laptop step that turns out to need CUDA, waits until I have a GPU; then each lab's GPU steps are written and run together, so no GPU code goes in untested. Until then the work goes on with Phase 1 and then Phase 2. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every waiting step with the hardware it needs and the course's cost estimate, and each lab's README marks those steps not run.
+
 ### Lab 07 step 2's reward gives partial credit (2026-12-25)
 
 The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 only for an exact answer, many groups of 8 samples got the same reward in my first tries, and such groups give no gradient. The reward is now the number of positions where the answer matches the reversed letters, divided by the longer of the two lengths, so a near miss scores more than a miss and only an exact answer scores 1. Step 2 still reports exact answers, on held-out strings, as its measure of progress.
