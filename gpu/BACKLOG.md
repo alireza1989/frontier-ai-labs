@@ -56,6 +56,15 @@ Some laptop (Tier 0) steps may only work on CUDA. When one does, its code is wri
 |---|---|---|---|
 | none yet | | | |
 
+## Laptop steps that wait for a paid model or an API key
+
+These are written and not run, or not written, because they need an API key or a hosted model. They are not GPU steps, but they wait with the GPU steps and get done together later. Each needs a yes on the cost first.
+
+| Lab | Step | What is missing | Expected cost | Status |
+|---|---|---|---|---|
+| [20-interpretability](../labs/20-interpretability/) | 4, the hosted judge | A key in the environment (for example `ANTHROPIC_API_KEY`) and a model id. Cost approved on 26 December 2026. Run: `./run.sh step4 --api-judge <model id>` | well under $0.10 for the 60 held-out prompts, by token count; the real cost goes in `results/` | written, not run |
+| [20-interpretability](../labs/20-interpretability/) | 1, three Neuronpedia graphs | A browser task on neuronpedia.org; no code | $0 | not done |
+
 ## Before the first GPU run
 
 - Ask before renting anything, with the expected cost.
