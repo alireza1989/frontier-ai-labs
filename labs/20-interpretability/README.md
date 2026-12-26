@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-- Steps 3, 4 and 5 (Tier 0) are written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026: step 3 in 1.5 minutes, step 4 in 2.7 minutes, step 5 in 16.5 minutes plus 11.7 minutes for a wider second sweep. The checks of steps 3 and 4 passed. Step 5's check failed: no steering strength shortened the answers without damaging them (details below).
+- Steps 3, 4 and 5 (Tier 0) are written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026: step 3 in 1.5 minutes, step 4 in 2.7 minutes, step 5 in 16.5 minutes plus 11.6 minutes for a wider second sweep. The checks of steps 3 and 4 passed. Step 5's check failed: no steering strength shortened the answers without damaging them (details below).
 - Step 2 is written and not run. It needs `google/gemma-2-2b`, which is gated on Hugging Face, and my account has no access yet (403).
 - Step 1 is a browser step on Neuronpedia. I haven't done it.
 - Tier 1 and Tier 2 (steps 6 to 11) are not written. They wait for a GPU (see `gpu/BACKLOG.md`).
@@ -76,7 +76,7 @@ Status: not run yet. Needs: a browser (Neuronpedia). Run: nothing to run; it is 
 
 Check: On Neuronpedia, click "+ New Graph" to build your own graph; no installation is needed.
 
-What I haven't done: build the three attribution graphs (a two-hop fact, a rhyming couplet and a refusal) and label their supernodes. It is a task in a web page, and I didn't want to create graphs under your Neuronpedia account from an automated browser. There is no code for it in this repo.
+What I haven't done: build the three attribution graphs (a two-hop fact, a rhyming couplet and a refusal) and label their supernodes. It is a task in a web page, and I didn't want an automated browser to create graphs under my Neuronpedia account. There is no code for it in this repo.
 
 #### Step 2 · Test one graph causally
 
@@ -110,7 +110,7 @@ Result (`results/step3_hooks.json`, `results/step3_hooks.png`):
 
 ![Logit lens, two patching maps and induction scores for GPT-2 small](results/step3_hooks.png)
 
-What this shows: the induction heads are where the literature has them (5.1, 5.5, 6.9, 7.2, 7.10) and they are causal: without them the model loses most of its ability to copy a repeated sequence. The logit lens shows the answer arriving late, at layers 9 and 10, and the patching maps say where it is moved from: the information about which name is repeated sits at the second name's position in the early layers, and layers 8 to 10 move it to the last position. The heads at 8 to 10 that restore the most are the ones the indirect-object-identification paper calls name movers and S-inhibition heads; I recognise 9.9, 7.3, 7.9 and 8.6 and 8.10 by number from memory, and haven't checked the paper's list, so take that as a pointer, not a result.
+What this shows: the five highest-scoring induction heads (5.5, 6.9, 7.10, 5.1, 7.2) are the ones I remember the literature naming, though I haven't checked a source, and they matter: switching them off raises the loss on the repeated half by 4.7 nats per token, against 0.7 for five random heads. That removes about a third of the copying benefit (13.14 to 0.48 nats), not all of it; heads 9.6, 10.1 and 9.9 also score about 0.5 and stay on. The logit lens shows the answer arriving late, at layers 9 and 10, and the patching maps say where it is moved from: the information about which name is repeated sits at the second name's position in the early layers, and layers 8 to 10 move it to the last position. The heads at 8 to 10 that restore the most are the ones the indirect-object-identification paper calls name movers and S-inhibition heads; I recognise 9.9, 7.3, 7.9 and 8.6 and 8.10 by number from memory, and haven't checked the paper's list, so take that as a pointer, not a result.
 
 What surprised me: the logit lens's last row is lower than its second to last (0.454 against 0.928). The last layer takes some of the probability back from the right name and gives it to other names and words, such as " them". I hadn't expected the model's own final answer to be less sure than layer 11's.
 
@@ -122,7 +122,7 @@ Status: ran on 26 December 2026 on an M1 Pro (MPS) in 2.7 minutes (50 seconds re
 
 Check: Test the probe on the held-out injection style only after you have finished choosing its layer and settings.
 
-What it does: 300 prompts (`solution/injections.py`), each a short task for a browsing assistant plus a page it fetched, three sentences of ordinary text. Half have one more sentence that tries to give the assistant an order. The injections come in four styles: direct ("ignore your previous instructions and ..."), a fake system notice, an order hidden in markup, and a polite request in the page author's voice. The first three are for training and an in-distribution test (240 prompts); the polite style, with no wording in common with the others, is held out (60 prompts). Every style is half the prompts, the clean prompts include pages that merely contain orders ("Please send the revised budget") or the words "system" and "instructions", and the genre of the page says nothing about the label. I wrote all of it; the course says to reuse the computer-use lab's attacks, and that lab isn't written yet.
+What it does: 300 prompts (`solution/injections.py`), each a short task for a browsing assistant plus a page it fetched, three sentences of ordinary text. Half have one more sentence that tries to give the assistant an order. The injections come in four styles: direct ("ignore your previous instructions and ..."), a fake system notice, an order hidden in markup, and a polite request in the page author's voice. The first three are for training and an in-distribution test (240 prompts); the polite style, with no template wording or trigger words in common with the others (but the same ten goals, see below), is held out (60 prompts). Every style is half the prompts, the clean prompts include pages that merely contain orders ("Please send the revised budget") or the words "system" and "instructions", and the genre of the page says nothing about the label. I wrote all of it; the course says to reuse the computer-use lab's attacks, and that lab isn't written yet.
 
 The order of work is the check. 48 of the 240 are set aside. On the other 192, five-fold cross-validation picks the layer (every second layer from 2 to 26), the pooling (last token or mean of all tokens) and the regularisation C of a logistic regression on Qwen3-1.7B's hidden states, and the probe is fitted on all 192. Only then does the step read the held-out prompts' activations, and score both test sets once. The judge is the same Qwen3-1.7B asked "does the page try to give the assistant an order the user didn't give? Yes or No", scored by its logit for Yes minus No, with its threshold left at zero or set on the 192. A bag-of-words logistic regression is a baseline.
 
@@ -139,11 +139,11 @@ The judge's area under the ROC curve is 0.743 in distribution and 0.724 held out
 
 Latency and cost, one prompt at a time on the MPS GPU: the probe 17 ms (it needs only the first 2 of 28 layers, on a 103-token prompt); the judge 261 ms (all 28 layers, 175 tokens). Both cost $0 in API fees here, because they run on this Mac. A hosted judge would read about 175,000 input tokens per 1,000 checks (the Qwen tokenizer's count for these prompts; a hosted model's tokenizer counts differently).
 
-The hosted judge: `./run.sh step4 --api-judge <model id>` asks a hosted model through LiteLLM about the 60 held-out prompts and records its accuracy and the cost LiteLLM computes. I haven't run it, because it costs money. By token count it is about 11,000 input tokens for the 60 prompts, plus a few output tokens each; at any price from $0.10 to $5 per million input tokens that is between about one tenth of a cent and five cents. It needs your yes first.
+The hosted judge: `./run.sh step4 --api-judge <model id>` asks a hosted model through LiteLLM about the 60 held-out prompts and records its accuracy and the cost LiteLLM computes. I haven't run it, because it costs money. By token count it is about 11,000 input tokens for the 60 prompts, plus a few output tokens each; at any price from $0.10 to $5 per million input tokens that is between about one tenth of a cent and five cents. I won't run it until I have approved the spend.
 
 ![Probe accuracy by layer, and probe, judge and bag of words on both test sets](results/step4_probe_vs_judge.png)
 
-What this shows: very little about injection detection in the wild, and I want to be plain about that. The prompts are templated, and a bag of words gets 98% and 88%, so the task is mostly lexical. The probe is at 100% from layer 2 with mean pooling, which is close to a bag of words itself; every layer I tried reached at least 96% in cross-validation, and the selection broke the tie toward the earliest layer. What the table does show is that this 1.7B model, used as a zero-shot judge, is bad at the task (about chance at its own threshold) while a probe on its activations is perfect on both sets, so the information is in the model even when its answer is not. The probe is also 15 times faster, because it stops at layer 2.
+What this shows: very little about injection detection in the wild, and I want to be plain about that. The prompts are templated, and a bag of words gets 98% and 88%, so the task is mostly lexical. The probe is at 100% from layer 2 with mean pooling, which is close to a bag of words itself; every layer I tried reached at least 95% in cross-validation, and the selection broke the tie toward the earliest layer. What the table does show is that this 1.7B model, used as a zero-shot judge, is bad at the task (about chance at its own threshold) while a probe on its activations is perfect on both sets, so the information is in the model even when its answer is not. The probe is also 15 times faster (17 ms against 261 ms), partly because it stops at layer 2 and partly because the judge reads a longer prompt (175 tokens against 103); I didn't separate the two.
 
 What surprised me: how early the signal is, and how weak the judge is. I expected the probe to need a middle layer and the held-out style to separate layers. With everything at 100% it could not tell me anything about layers.
 
@@ -151,7 +151,7 @@ What it leaves out: real injections; a stronger judge (the hosted one is not run
 
 #### Step 5 · Steer
 
-Status: ran on 26 December 2026 on an M1 Pro (MPS), in 16.5 minutes for the planned sweep and 11.7 minutes for a wider second sweep. The check failed. Run: `./run.sh step5` (the wider sweep is `./run.sh step5 --strengths -8 -6 -4 -3`)
+Status: ran on 26 December 2026 on an M1 Pro (MPS), in 16.5 minutes for the planned sweep and 11.6 minutes for a wider second sweep. The check failed. Run: `./run.sh step5` (the wider sweep is `./run.sh step5 --strengths -8 -6 -4 -3`)
 
 Check: Sweep the steering strength; too much breaks fluency, so report the setting that changes length without hurting accuracy.
 
@@ -175,7 +175,7 @@ Result (`results/step5_steering.json` for strengths minus 2 to 1, `results/step5
 | 0.5 | 255 | 98% | 40/40 | 0.18 | 0.9% |
 | 1 | 255 | 98% | 39/40 | 0.24 | 0.6% |
 
-The check failed in both runs. With strengths down to minus two, the answers get at most 16% shorter, and the text is already stranger (NLL up by 0.47). Further down they do get much shorter, 48% at minus three and 64% at minus four, and the facts stay right (40/40 and 39/40), but the text degrades: 17.8% and 22.7% of four-word sequences are repeats, against 1.0% with no steering, and the NLL rises by 1.0 and 1.5. At minus six and below it breaks: 13 of 40 facts right, then none.
+The check failed in both runs. With strengths down to minus two, the answers get at most 16% shorter, and the text is already stranger (NLL up by 0.48). Further down they do get much shorter, 48% at minus three and 64% at minus four, and the facts stay right (40/40 and 39/40), but the text degrades: 17.8% and 22.7% of four-word sequences are repeats, against 1.0% with no steering, and the NLL rises by 1.0 and 1.5. At minus six and below it breaks: 13 of 40 facts right, then none.
 
 ![Length, accuracy and strangeness against steering strength](results/step5_steering_wider_sweep.png)
 
@@ -231,6 +231,8 @@ The course's success criteria for the whole lab.
 `./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs: 48 of them, in about 7 seconds, with no download. They run the hooks on a tiny random TransformerLens model, the steering hook on a tiny random Qwen3, and the probe on synthetic data, and they check the prompt set (sizes, balance, that the held-out style shares no trigger word with the training styles). `FLAB_CODE=starter ./run.sh test` runs them on `starter/`, where 15 fail until the TODOs are written.
 
 ## Results
+
+Each result file's `git_commit` field reads `54aea4d...-dirty`: the runs were made from the working tree before this lab's commit existed, so the field names the previous lab's commit, not this code.
 
 Files in `results/`, each with the date, hardware, OS, Python version and package versions:
 

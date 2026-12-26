@@ -173,12 +173,12 @@ def main() -> int:
             and r["nll_vs_none"] <= MAX_NLL_RISE
         )
     good = [r for r in rows if r["good"]]
-    chosen = min(good, key=lambda r: r["strength"]) if good else None
+    chosen = max(good, key=lambda r: r["strength"]) if good else None  # the mildest that passes
     if chosen:
         low, high = wilson(chosen["facts_correct"], chosen["facts_n"])
         c, b = chosen, base
         print(
-            f"\nStrongest good setting: {c['strength']}: answers "
+            f"\nMildest good setting: {c['strength']}: answers "
             f"{-c['length_vs_none']:.0%} shorter "
             f"({c['mean_tokens']:.0f} against {b['mean_tokens']:.0f} tokens), facts "
             f"{c['facts_correct']}/{c['facts_n']} against {b['facts_correct']}/{b['facts_n']} "
