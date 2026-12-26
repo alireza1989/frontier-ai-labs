@@ -45,6 +45,12 @@ The last two mean that, as far as I can tell from the code, picotron's CPU examp
 
 The brief's check for step 1 says `mlx_lm.lora --train --data <dir>` expects `train.jsonl` and `valid.jsonl`. In mlx-lm 0.32.2 only `train.jsonl` is required. `load_local_dataset` treats a missing file as empty, and `load_dataset` stops only when the training set is empty; with no `valid.jsonl` it prints a warning and trains without validation ([mlx_lm/tuner/datasets.py at v0.32.2](https://github.com/ml-explore/mlx-lm/blob/v0.32.2/mlx_lm/tuner/datasets.py), lines 208 to 335). Step 1 writes both files anyway, because its check that training did something is that the validation loss went down. A test reads both files with mlx-lm's own loader.
 
+### Lab 01: the Triton Puzzles notebook's `test()` never returns, and neither notebook installs from a pinned source (2026-12-26)
+
+The brief's check for step 2 is that every puzzle's test passes with `TRITON_INTERPRET=1`. The notebook's `test()` helper ends each puzzle by calling `triton_viz_launch()`, which starts a web server and then loops on `time.sleep(100)` until a keyboard interrupt ([Triton-Puzzles.ipynb at 4d794ab](https://github.com/srush/Triton-Puzzles/blob/4d794abed02292081500ebf4b1e35cd5fc5fb019/Triton-Puzzles.ipynb), the `Setup` cell). Run as a script, in CI, a puzzle never finishes and no result is printed. It also installs triton-viz from an unpinned git URL. Lab 01 doesn't run the notebook. `solution/step2.py` makes the same inputs, runs the same kernels in interpreter mode and compares with the same tolerance (1e-3), and `solution/triton_puzzles.py` copies the notebook's reference functions and sizes (Apache-2.0, noted in the lab README).
+
+GPU Puzzles' `lib.py` has the same kind of problem: it imports `chalk` and `colour` at the top and builds a picture of a robot while importing, and the notebook installs chalk from a git branch (`danoneata/chalk@srush-patch-1`). The lab keeps the puzzle file unchanged in `labs/01-gpu/third_party/` and supplies its own small stand-in for `lib` (`solution/cuda_problem.py`) that runs the kernels and compares, as `check()` does.
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -64,6 +70,16 @@ The brief asks for a DiT of about 10M parameters on 28 x 28 images. With 2 x 2 p
 ### Lab 15 scores samples with its own MNIST classifier, not Inception FID (2026-12-26)
 
 The brief asks for "FID-style scores, or a simple classifier's accuracy on the samples". Standard FID uses features from an Inception network trained on photos, which say little about 28 x 28 digits, and needs that network's weights. Lab 15 trains a small CNN on MNIST instead (`solution/metrics.py`) and computes the same Fréchet distance on its 128 features, plus its accuracy on the samples and the mean distance between two samples of one digit, each taken as one vector of pixels. These scores are only comparable within this lab, not with FID numbers in papers. Each result also scores 1,000 real test digits, picked at random, against the rest of the test set: what a real sample of that size scores.
+
+### Lab 01 step 2 runs in CI, not on my Mac (2026-12-26)
+
+Triton 3.9.0 has no macOS wheels (checked below), so step 2 can't run on my Mac. I planned to run it in a Linux Docker container here; Docker Desktop on 26 December created containers but never started them (`docker create` returned, `docker start` hung; two separate image pulls hung too, on `docker-credential-desktop get`). I didn't restart Docker Desktop, because it is the machine's state, not mine to change. Instead the CI workflow has a `triton-puzzles` job that runs `./run.sh step2` and uploads the result file as an artifact. The committed `results/step2_triton_puzzles.json` is that artifact, from [run 52005112286](https://github.com/alireza1989/frontier-ai-labs/actions/runs/52005112286). The result records a SHA-256 of the two source files it ran, and a test checks that they still match. I wrote a `docker_step2.sh` for Macs with a working Docker and deleted it again, because I couldn't run it.
+
+### Lab 01 steps 3 and 4 use bf16 and the minimum byte count (2026-12-26)
+
+The brief counts RMSNorm as at least 2n × 2 bytes. Step 4 uses that minimum for every kernel, including the unfused ones, so the percentage means "useful bandwidth": a chain that moves nine times the bytes scores nine times lower. For the unfused RMSNorm it also reports an estimate of the real traffic, counted from the operations (`UNFUSED_RMSNORM_BYTES_PER_VALUE` in `solution/bandwidth.py`).
+
+The brief says more than 100% of peak means a wrong byte count or timer. An array that fits in the chip's last-level cache (reported to be about 24 MB) can also read faster than memory without either being wrong, so step 4 cycles through enough different inputs (at least 256 MiB together) and tests that the committed result did.
 
 ### GPU-tier packages are not in the lab `pyproject.toml` files (2026-12-24)
 
@@ -219,11 +235,20 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - transformers 5.27.1's `GenerationConfig` leaves `temperature`, `top_k` and `top_p` unset, but `generate()` fills unset values from `_get_default_generation_params()`, which has `top_k: 50` ([generation/configuration_utils.py at v5.27.1](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/generation/configuration_utils.py), lines 606 to 623; [generation/utils.py](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/generation/utils.py), lines 2136 to 2138). SmolLM2-360M-Instruct's `generation_config.json` sets none of them. So a plain sampled `generate()` call cuts each distribution to its 50 most likely tokens, and GRPO's probability ratio would compare against a distribution the samples didn't come from. Step 2 passes `top_k=0` and `top_p=1.0` and checks at run time that the sampling scores equal the logits divided by the temperature.
 - All TRL and mlx-lm files linked above are identical on GitHub at the tag and in the installed wheels.
 
+## Checked for lab 01 (2026-12-26)
+
+- Triton has no macOS wheels. triton 3.9.0 on [PyPI](https://pypi.org/project/triton/3.9.0/#files) has only `manylinux_2_27` wheels, for x86_64 and aarch64, in cp311, cp312 (abi3), cp314t and cp315t. `uv lock` therefore resolves triton only for Linux, which is why `pyproject.toml` has `triton==3.9.0; sys_platform == 'linux'`.
+- numba 0.68.1 still has the CUDA simulator, and `NUMBA_ENABLE_CUDASIM` is read in [numba/core/config.py](https://github.com/numba/numba/blob/0.68.1/numba/core/config.py#L435). `numba/cuda/__init__.py` switches to `numba/cuda/simulator` when it is set. It has to be set before `numba.cuda` is imported.
+- The M1 Pro's memory bandwidth is Apple's own figure, "up to 200GB/s", from the [18 October 2021 newsroom page](https://www.apple.com/newsroom/2021/10/introducing-m1-pro-and-m1-max-the-most-powerful-chips-apple-has-ever-built/). My Mac has the 16-core GPU (`system_profiler`); the figure is the same for the 14-core part.
+- `mx.fast.metal_kernel` in mlx 0.33.0: the signature, the template arguments and the list of names the body may use come from the installed docstring and [the custom kernels page](https://ml-explore.github.io/mlx/build/html/dev/custom_metal_kernels.html). Template values can be ints, so the row length and threadgroup size are compile-time constants. `mx.metal.device_info` is deprecated in 0.33.0; the lab uses `mx.device_info`.
+- `mx.fast.rms_norm` rounds `x * rsqrt(mean + eps)` to the input dtype before it multiplies by the weight. The lab's kernel does the same, and its output is then identical to MLX's for every value in the 15 shapes tested (a scratch version that multiplied by the weight before rounding differed from MLX in some values; I didn't keep that run).
+- `tl.dot(..., input_precision="ieee")` works in Triton 3.9.0's interpreter.
+
 ## Open questions and known gaps
 
-- The Tier 0 steps of labs 02, 03, 05 and 07 (steps 1 to 3 in each) and lab 15 (steps 1 to 4) are written and have run on my Mac. Every other lab step is `Status: not run yet`.
+- The Tier 0 steps of labs 02, 03, 05 and 07 (steps 1 to 3 in each) and labs 01 and 15 (steps 1 to 4) are written and have run (lab 01's step 2 in CI, on Linux). Every other lab step is `Status: not run yet`.
 - Lab 07 step 1 has no path for a machine without a Mac. The brief suggests TRL's SFTTrainer with LoRA on a free Colab GPU; I haven't written it.
-- Lab 02 steps 1 and 2 skip Llama-3.1-8B. I'm logged in to Hugging Face, but Meta hasn't yet granted my account access to the gated repo (still refused with a 403 on 26 December 2026). Once it does, running both steps again fills in the missing row.
+- Lab 02 steps 1 and 2 skip Llama-3.1-8B. I'm logged in to Hugging Face, but Meta hasn't yet granted my account access to the gated repo (still refused with a 403 on 26 December 2026, checked again after lab 01). Once it does, running both steps again fills in the missing row.
 - Lab 18: torchcodec 0.17.0 loads FFmpeg's libraries from the system and finds none on my Mac, so it can't decode the video in LeRobot datasets yet. PyAV, which lerobot also installs, bundles its own FFmpeg, and lerobot can decode video with it instead. To decide when I write lab 18: that, or `brew install ffmpeg` in the setup. Importing both cv2 and av also prints a warning that their bundled FFmpeg libraries define the same classes.
 - Lab 03 steps 2 and 3 have no path for a machine without a Mac. The brief's alternative records routing with forward hooks in transformers; I haven't written it.
 - Lab 03 steps 2 and 3 ran on OLMoE-1B-7B-0924, not the brief's Qwen3-30B-A3B, which doesn't fit in 16 GB. Its results say nothing about how Qwen3's 128 experts specialise.
@@ -232,3 +257,6 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 05 step 2: on my Mac the 8-process layout sometimes aborts in its first training step, with `gloo/transport/uv/pair.cc:262 Unexpected opcode`. torch 2.16 on macOS has only gloo's libuv transport. It happened on the first attempt of the final run, which `results/step2_communication.json` records under `failed_attempts`, and in an earlier run whose log I didn't keep; other runs of the same layout passed with identical losses. I haven't found the cause; my guess is a race between picotron's asynchronous gradient all-reduce and the other transfers in flight. Step 2 runs a layout once more if this error appears.
 - Lab 05 step 3 accepts `--device cuda`, but I haven't run it on CUDA, and on Linux it needs a CUDA build of torch in place of the CPU-only one `uv sync` installs. I haven't timed the full-size run on a CPU either; on MPS it took 64 minutes.
 - The course page is behind the subscription wall and has no public per-chapter URLs, so lab READMEs link to the course page and name the chapter.
+- Lab 01 step 2 has not run on my Mac or on any GPU. It ran in interpreter mode on a CI runner, so it shows that the kernels are correct as Python, not that they compile or run fast.
+- Lab 01 doesn't count each puzzle's global reads and writes per thread, which several GPU Puzzles limit; the notebook's own count needs its drawing library.
+- Lab 01 step 4's middle sizes (about 8 to 32 MiB per array) varied a lot between the runs I did while writing it, and only the last run is kept. I haven't measured the spread properly.

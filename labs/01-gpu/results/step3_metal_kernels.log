@@ -1,0 +1,18 @@
+== 01-gpu step3 (solution)
+Checks, before any timing:
+  RMSNorm vs mx.fast.rms_norm: worst 0.00 bf16 steps
+  RMSNorm vs float32:          worst 1.39 bf16 steps
+  SwiGLU vs float32:           worst 0.50 bf16 steps
+RMSNorm, 8192 rows of 4096 bf16 values (64 MiB in, same out):
+  fused, 1 value per load         1.002 ms (stdev 0.020)
+  fused, 2 values per load        1.024 ms (stdev 0.038)
+  fused, 4 values per load        1.028 ms (stdev 0.051)
+  mx.fast.rms_norm                1.070 ms (stdev 0.051)
+  unfused MLX ops                 7.181 ms (stdev 0.055)
+  unfused, mx.compile             4.845 ms (stdev 0.059)
+SwiGLU, 33554432 bf16 values per input (64 MiB each):
+  fused, 1 value per load         1.352 ms (stdev 0.013)
+  fused, 4 values per load        1.343 ms (stdev 0.027)
+  unfused MLX ops                 3.012 ms (stdev 0.046)
+  unfused, mx.compile             2.069 ms (stdev 0.012)
+Wrote results/step3_metal_kernels.json

@@ -1,0 +1,20 @@
+== 01-gpu step1 (solution)
+ok   puzzle  1 Map                  0.01 s
+ok   puzzle  2 Zip                  0.00 s
+ok   puzzle  3 Guard                0.00 s
+ok   puzzle  4 Map 2D               0.00 s
+ok   puzzle  5 Broadcast            0.00 s
+ok   puzzle  6 Blocks               0.00 s
+ok   puzzle  7 Blocks 2D            0.00 s
+ok   puzzle  8 Shared               0.16 s
+ok   puzzle  9 Pooling              0.02 s
+ok   puzzle 10 Dot                  0.03 s
+ok   puzzle 11 1D Conv (Simple)     0.04 s
+ok   puzzle 11 1D Conv (Full)       0.06 s
+ok   puzzle 12 Sum (Simple)         0.08 s
+ok   puzzle 12 Sum (Full)           0.20 s
+ok   puzzle 13 Axis Sum             0.38 s
+ok   puzzle 14 Matmul (Simple)      0.07 s
+ok   puzzle 14 Matmul (Full)        1.47 s
+17 of 17 checks passed.
+Wrote results/step1_gpu_puzzles.json

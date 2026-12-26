@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -88,3 +89,30 @@ jobs:
           # pytest exits 5 when no test is marked cpu; that is not a failure.
           if [ "$code" -eq 5 ]; then echo "No cpu tests in ${{ matrix.lab }}."; exit 0; fi
           exit "$code"
+
+  # Lab 01 step 2 runs the Triton Puzzles in interpreter mode. Triton has no macOS wheels,
+  # so this is where the committed result file comes from; it is uploaded as an artifact.
+  triton-puzzles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: labs/01-gpu
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: ./run.sh step2
+        shell: bash
+        run: |
+          set -o pipefail
+          ./run.sh step2 | tee step2.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lab-01-step2
+          path: |
+            labs/01-gpu/results/step2_triton_puzzles.json
+            labs/01-gpu/step2.log

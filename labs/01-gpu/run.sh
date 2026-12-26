@@ -32,5 +32,6 @@ source ../../scripts/lab.sh
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step2 | step3 | step4) run_step "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac

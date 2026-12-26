@@ -8,11 +8,11 @@ The course chapters and the full lab briefs are on my site and need a free subsc
 
 ## Status
 
-The laptop steps of labs 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. The GPU steps of every lab wait until I have a GPU to run them on; [gpu/BACKLOG.md](gpu/BACKLOG.md) lists them all. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
+The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. The GPU steps of every lab wait until I have a GPU to run them on; [gpu/BACKLOG.md](gpu/BACKLOG.md) lists them all. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
-| 01 | [Roofline your own kernels](labs/01-gpu/) | 03 · How a GPU spends its time | Mac, Linux CPU | 1×H100 | 1×B200 | not run yet |
+| 01 | [Roofline your own kernels](labs/01-gpu/) | 03 · How a GPU spends its time | Mac, Linux CPU | 1×H100 | 1×B200 | Tier 0 run |
 | 02 | [Hit the KV-cache wall, then go around it](labs/02-attention/) | 05 · Attention and the KV cache | Laptop | 1×H100 | 1×H100 | Tier 0 run (Llama-3.1-8B row needs a login) |
 | 03 | [Build, route and serve an MoE](labs/03-moe/) | 07 · Mixture of experts | Mac (32 GB+; 16 GB with OLMoE) | 1×H100 | 8×H100 | Tier 0 run (with OLMoE-1B-7B) |
 | 04 | [Build a small corpus, then train on it twice](labs/04-pretraining/) | 08 · Pretraining: data and scaling laws | Laptop, API | 1 GPU | none | not run yet |

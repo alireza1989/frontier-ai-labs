@@ -1,0 +1,357 @@
+{
+  "result": {
+    "limits_bf16_steps": {
+      "rmsnorm_vs_mlx": 1.0,
+      "rmsnorm_vs_float32": 2.0,
+      "swiglu_vs_float32": 1.0
+    },
+    "rmsnorm_checks": [
+      {
+        "rows": 1,
+        "d": 1024,
+        "vec": 1,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.2067567110061646,
+        "mlx_ulp_vs_float32": 1.2067567110061646,
+        "unfused_ulp_vs_float32": 1.2067567110061646
+      },
+      {
+        "rows": 1,
+        "d": 1024,
+        "vec": 2,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.2067567110061646,
+        "mlx_ulp_vs_float32": 1.2067567110061646,
+        "unfused_ulp_vs_float32": 1.2067567110061646
+      },
+      {
+        "rows": 1,
+        "d": 1024,
+        "vec": 4,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.2067567110061646,
+        "mlx_ulp_vs_float32": 1.2067567110061646,
+        "unfused_ulp_vs_float32": 1.2067567110061646
+      },
+      {
+        "rows": 7,
+        "d": 2048,
+        "vec": 1,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.391311764717102,
+        "mlx_ulp_vs_float32": 1.391311764717102,
+        "unfused_ulp_vs_float32": 1.391311764717102
+      },
+      {
+        "rows": 7,
+        "d": 2048,
+        "vec": 2,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.391311764717102,
+        "mlx_ulp_vs_float32": 1.391311764717102,
+        "unfused_ulp_vs_float32": 1.391311764717102
+      },
+      {
+        "rows": 7,
+        "d": 2048,
+        "vec": 4,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.391311764717102,
+        "mlx_ulp_vs_float32": 1.391311764717102,
+        "unfused_ulp_vs_float32": 1.391311764717102
+      },
+      {
+        "rows": 64,
+        "d": 4096,
+        "vec": 1,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.3697816133499146,
+        "mlx_ulp_vs_float32": 1.3697816133499146,
+        "unfused_ulp_vs_float32": 1.3697816133499146
+      },
+      {
+        "rows": 64,
+        "d": 4096,
+        "vec": 2,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.3697816133499146,
+        "mlx_ulp_vs_float32": 1.3697816133499146,
+        "unfused_ulp_vs_float32": 1.3697816133499146
+      },
+      {
+        "rows": 64,
+        "d": 4096,
+        "vec": 4,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.3697816133499146,
+        "mlx_ulp_vs_float32": 1.3697816133499146,
+        "unfused_ulp_vs_float32": 1.3697816133499146
+      },
+      {
+        "rows": 33,
+        "d": 3584,
+        "vec": 1,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.394912838935852,
+        "mlx_ulp_vs_float32": 1.394912838935852,
+        "unfused_ulp_vs_float32": 1.394912838935852
+      },
+      {
+        "rows": 33,
+        "d": 3584,
+        "vec": 2,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.394912838935852,
+        "mlx_ulp_vs_float32": 1.394912838935852,
+        "unfused_ulp_vs_float32": 1.394912838935852
+      },
+      {
+        "rows": 33,
+        "d": 3584,
+        "vec": 4,
+        "threads": 128,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.394912838935852,
+        "mlx_ulp_vs_float32": 1.394912838935852,
+        "unfused_ulp_vs_float32": 1.394912838935852
+      },
+      {
+        "rows": 16,
+        "d": 8192,
+        "vec": 1,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.3853455781936646,
+        "mlx_ulp_vs_float32": 1.3853455781936646,
+        "unfused_ulp_vs_float32": 1.3853455781936646
+      },
+      {
+        "rows": 16,
+        "d": 8192,
+        "vec": 2,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.3853455781936646,
+        "mlx_ulp_vs_float32": 1.3853455781936646,
+        "unfused_ulp_vs_float32": 1.3853455781936646
+      },
+      {
+        "rows": 16,
+        "d": 8192,
+        "vec": 4,
+        "threads": 256,
+        "identical_to_mlx_fraction": 1.0,
+        "ulp_vs_mlx": 0.0,
+        "ulp_vs_float32": 1.3853455781936646,
+        "mlx_ulp_vs_float32": 1.3853455781936646,
+        "unfused_ulp_vs_float32": 1.3853455781936646
+      }
+    ],
+    "swiglu_checks": [
+      {
+        "n": 4096,
+        "vec": 1,
+        "ulp_vs_float32": 0.4997406601905823,
+        "unfused_ulp_vs_float32": 2.330047845840454
+      },
+      {
+        "n": 4096,
+        "vec": 2,
+        "ulp_vs_float32": 0.4997406601905823,
+        "unfused_ulp_vs_float32": 2.330047845840454
+      },
+      {
+        "n": 4096,
+        "vec": 4,
+        "ulp_vs_float32": 0.4997406601905823,
+        "unfused_ulp_vs_float32": 2.330047845840454
+      },
+      {
+        "n": 100000,
+        "vec": 1,
+        "ulp_vs_float32": 0.4999848008155823,
+        "unfused_ulp_vs_float32": 2.8845980167388916
+      },
+      {
+        "n": 100000,
+        "vec": 2,
+        "ulp_vs_float32": 0.4999848008155823,
+        "unfused_ulp_vs_float32": 2.8845980167388916
+      },
+      {
+        "n": 100000,
+        "vec": 4,
+        "ulp_vs_float32": 0.4999848008155823,
+        "unfused_ulp_vs_float32": 2.8845980167388916
+      },
+      {
+        "n": 187136,
+        "vec": 1,
+        "ulp_vs_float32": 0.5000000596046448,
+        "unfused_ulp_vs_float32": 3.2884068489074707
+      },
+      {
+        "n": 187136,
+        "vec": 2,
+        "ulp_vs_float32": 0.5000000596046448,
+        "unfused_ulp_vs_float32": 3.2884068489074707
+      },
+      {
+        "n": 187136,
+        "vec": 4,
+        "ulp_vs_float32": 0.5000000596046448,
+        "unfused_ulp_vs_float32": 3.2884068489074707
+      }
+    ],
+    "timings": {
+      "rows": 8192,
+      "d": 4096,
+      "rmsnorm": {
+        "fused, 1 value per load": {
+          "median_s": 0.0010017500026151538,
+          "mean_s": 0.001009446068201214,
+          "stdev_s": 2.0207402667674752e-05,
+          "min_s": 0.0009922500466927886,
+          "repeats": 20
+        },
+        "fused, 2 values per load": {
+          "median_s": 0.0010238129762001336,
+          "mean_s": 0.0010319355875253677,
+          "stdev_s": 3.812287625764707e-05,
+          "min_s": 0.0010003340430557728,
+          "repeats": 20
+        },
+        "fused, 4 values per load": {
+          "median_s": 0.0010279164998792112,
+          "mean_s": 0.0010457290860358625,
+          "stdev_s": 5.0613049425638697e-05,
+          "min_s": 0.0009951669489964843,
+          "repeats": 20
+        },
+        "mx.fast.rms_norm": {
+          "median_s": 0.0010704795131459832,
+          "mean_s": 0.0010843187861610203,
+          "stdev_s": 5.072341649994504e-05,
+          "min_s": 0.0010275420499965549,
+          "repeats": 20
+        },
+        "unfused MLX ops": {
+          "median_s": 0.007181125460192561,
+          "mean_s": 0.0071744478889741005,
+          "stdev_s": 5.455375851797807e-05,
+          "min_s": 0.007099166978150606,
+          "repeats": 20
+        },
+        "unfused, mx.compile": {
+          "median_s": 0.004845270479563624,
+          "mean_s": 0.004873202217277139,
+          "stdev_s": 5.924161277393266e-05,
+          "min_s": 0.004799916059710085,
+          "repeats": 20
+        }
+      },
+      "swiglu_n": 33554432,
+      "swiglu": {
+        "fused, 1 value per load": {
+          "median_s": 0.0013521249638870358,
+          "mean_s": 0.0013569521135650576,
+          "stdev_s": 1.3390808845251833e-05,
+          "min_s": 0.0013413330307230353,
+          "repeats": 20
+        },
+        "fused, 4 values per load": {
+          "median_s": 0.0013433955027721822,
+          "mean_s": 0.0013552332471590488,
+          "stdev_s": 2.6709298030442554e-05,
+          "min_s": 0.001326874946244061,
+          "repeats": 20
+        },
+        "unfused MLX ops": {
+          "median_s": 0.003011562570463866,
+          "mean_s": 0.0030212166719138624,
+          "stdev_s": 4.569608691994248e-05,
+          "min_s": 0.0029745829524472356,
+          "repeats": 20
+        },
+        "unfused, mx.compile": {
+          "median_s": 0.0020689790253527462,
+          "mean_s": 0.002069437608588487,
+          "stdev_s": 1.2107984792320175e-05,
+          "min_s": 0.0020524580031633377,
+          "repeats": 20
+        }
+      }
+    },
+    "total_seconds": 1.8922597079072148
+  },
+  "environment": {
+    "date": "2026-12-26T20:35:57+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "60cbf9832f37f7db04e6afc7a2d7e6567e0329d0-dirty",
+    "packages": {
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "llvmlite": "0.50.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mlx": "0.33.0",
+      "mlx-metal": "0.33.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numba": "0.68.1",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "torch": "2.16.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  }
+}

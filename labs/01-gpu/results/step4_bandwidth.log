@@ -1,0 +1,80 @@
+== 01-gpu step4 (solution)
+n = 2^18 (0.5 MiB per array)
+  plain copy                        0.265 ms     4.0 GB/s    2.0% of peak
+  RMSNorm, fused (mine)             0.260 ms     4.0 GB/s    2.0% of peak
+  RMSNorm, mx.fast.rms_norm         0.266 ms     3.9 GB/s    2.0% of peak
+  RMSNorm, unfused MLX ops          0.321 ms     3.3 GB/s    1.6% of peak
+  RMSNorm, unfused, mx.compile      0.277 ms     3.8 GB/s    1.9% of peak
+  SwiGLU, fused (mine)              0.256 ms     6.1 GB/s    3.1% of peak
+  SwiGLU, unfused MLX ops           0.205 ms     7.7 GB/s    3.8% of peak
+  SwiGLU, unfused, mx.compile       0.268 ms     5.9 GB/s    2.9% of peak
+n = 2^20 (2 MiB per array)
+  plain copy                        0.282 ms    14.9 GB/s    7.4% of peak
+  RMSNorm, fused (mine)             0.422 ms     9.9 GB/s    5.0% of peak
+  RMSNorm, mx.fast.rms_norm         0.442 ms     9.5 GB/s    4.7% of peak
+  RMSNorm, unfused MLX ops          0.603 ms     7.0 GB/s    3.5% of peak
+  RMSNorm, unfused, mx.compile      0.412 ms    10.2 GB/s    5.1% of peak
+  SwiGLU, fused (mine)              0.292 ms    21.5 GB/s   10.8% of peak
+  SwiGLU, unfused MLX ops           0.336 ms    18.7 GB/s    9.4% of peak
+  SwiGLU, unfused, mx.compile       0.308 ms    20.4 GB/s   10.2% of peak
+n = 2^22 (8 MiB per array)
+  plain copy                        0.651 ms    25.8 GB/s   12.9% of peak
+  RMSNorm, fused (mine)             0.512 ms    32.8 GB/s   16.4% of peak
+  RMSNorm, mx.fast.rms_norm         0.591 ms    28.4 GB/s   14.2% of peak
+  RMSNorm, unfused MLX ops          1.581 ms    10.6 GB/s    5.3% of peak
+  RMSNorm, unfused, mx.compile      1.188 ms    14.1 GB/s    7.1% of peak
+  SwiGLU, fused (mine)              0.637 ms    39.5 GB/s   19.8% of peak
+  SwiGLU, unfused MLX ops           0.856 ms    29.4 GB/s   14.7% of peak
+  SwiGLU, unfused, mx.compile       0.727 ms    34.6 GB/s   17.3% of peak
+n = 2^23 (16 MiB per array)
+  plain copy                        0.766 ms    43.8 GB/s   21.9% of peak
+  RMSNorm, fused (mine)             0.712 ms    47.1 GB/s   23.6% of peak
+  RMSNorm, mx.fast.rms_norm         0.703 ms    47.7 GB/s   23.9% of peak
+  RMSNorm, unfused MLX ops          2.376 ms    14.1 GB/s    7.1% of peak
+  RMSNorm, unfused, mx.compile      1.753 ms    19.1 GB/s    9.6% of peak
+  SwiGLU, fused (mine)              0.787 ms    64.0 GB/s   32.0% of peak
+  SwiGLU, unfused MLX ops           1.134 ms    44.4 GB/s   22.2% of peak
+  SwiGLU, unfused, mx.compile       0.896 ms    56.2 GB/s   28.1% of peak
+n = 2^24 (32 MiB per array)
+  plain copy                        0.737 ms    91.1 GB/s   45.5% of peak
+  RMSNorm, fused (mine)             0.636 ms   105.6 GB/s   52.8% of peak
+  RMSNorm, mx.fast.rms_norm         0.644 ms   104.3 GB/s   52.1% of peak
+  RMSNorm, unfused MLX ops          3.740 ms    17.9 GB/s    9.0% of peak
+  RMSNorm, unfused, mx.compile      2.546 ms    26.4 GB/s   13.2% of peak
+  SwiGLU, fused (mine)              0.800 ms   125.8 GB/s   62.9% of peak
+  SwiGLU, unfused MLX ops           1.598 ms    63.0 GB/s   31.5% of peak
+  SwiGLU, unfused, mx.compile       1.166 ms    86.4 GB/s   43.2% of peak
+n = 2^25 (64 MiB per array)
+  plain copy                        0.981 ms   136.9 GB/s   68.4% of peak
+  RMSNorm, fused (mine)             1.001 ms   134.1 GB/s   67.1% of peak
+  RMSNorm, mx.fast.rms_norm         1.028 ms   130.6 GB/s   65.3% of peak
+  RMSNorm, unfused MLX ops          7.162 ms    18.7 GB/s    9.4% of peak
+  RMSNorm, unfused, mx.compile      4.847 ms    27.7 GB/s   13.8% of peak
+  SwiGLU, fused (mine)              1.360 ms   148.0 GB/s   74.0% of peak
+  SwiGLU, unfused MLX ops           2.995 ms    67.2 GB/s   33.6% of peak
+  SwiGLU, unfused, mx.compile       2.064 ms    97.5 GB/s   48.8% of peak
+n = 2^26 (128 MiB per array)
+  plain copy                        1.798 ms   149.3 GB/s   74.7% of peak
+  RMSNorm, fused (mine)             1.722 ms   155.9 GB/s   78.0% of peak
+  RMSNorm, mx.fast.rms_norm         1.786 ms   150.3 GB/s   75.2% of peak
+  RMSNorm, unfused MLX ops         13.925 ms    19.3 GB/s    9.6% of peak
+  RMSNorm, unfused, mx.compile      9.682 ms    27.7 GB/s   13.9% of peak
+  SwiGLU, fused (mine)              2.469 ms   163.1 GB/s   81.5% of peak
+  SwiGLU, unfused MLX ops           5.706 ms    70.6 GB/s   35.3% of peak
+  SwiGLU, unfused, mx.compile       3.866 ms   104.1 GB/s   52.1% of peak
+n = 2^27 (256 MiB per array)
+  plain copy                        3.367 ms   159.4 GB/s   79.7% of peak
+  RMSNorm, fused (mine)             3.274 ms   164.0 GB/s   82.0% of peak
+  RMSNorm, mx.fast.rms_norm         3.312 ms   162.1 GB/s   81.0% of peak
+  RMSNorm, unfused MLX ops         27.512 ms    19.5 GB/s    9.8% of peak
+  RMSNorm, unfused, mx.compile     18.382 ms    29.2 GB/s   14.6% of peak
+  SwiGLU, fused (mine)              4.613 ms   174.6 GB/s   87.3% of peak
+  SwiGLU, unfused MLX ops          11.153 ms    72.2 GB/s   36.1% of peak
+  SwiGLU, unfused, mx.compile       7.537 ms   106.8 GB/s   53.4% of peak
+n = 2^28 (512 MiB per array)
+  plain copy                        6.551 ms   163.9 GB/s   82.0% of peak
+  RMSNorm, fused (mine)             6.111 ms   175.7 GB/s   87.9% of peak
+  RMSNorm, mx.fast.rms_norm         6.355 ms   168.9 GB/s   84.5% of peak
+  SwiGLU, fused (mine)              9.724 ms   165.6 GB/s   82.8% of peak
+Wrote results/step4_bandwidth.json
+Wrote results/step4_bandwidth.png

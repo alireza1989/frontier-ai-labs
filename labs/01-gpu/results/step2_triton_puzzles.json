@@ -1,0 +1,153 @@
+{
+  "result": {
+    "mode": "interpreter (TRITON_INTERPRET=1), CPU tensors",
+    "code_sha256": {
+      "triton_puzzles.py": "ec97cfa9311917328cd28ebaddfa0fa7addab75bf1c0998aa3da262e379e1529",
+      "step2.py": "4642d6ad13446178678a648bdc435dc3dd76c3e490d11a6b0106857a6d0a1b6c"
+    },
+    "puzzles": [
+      {
+        "puzzle": 1,
+        "name": "Constant Add",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 0.0,
+        "seconds": 0.060687020999999675
+      },
+      {
+        "puzzle": 2,
+        "name": "Constant Add Block",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 0.0,
+        "seconds": 0.0031056480000017928
+      },
+      {
+        "puzzle": 3,
+        "name": "Outer Vector Add",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 0.0,
+        "seconds": 0.0017918760000021905
+      },
+      {
+        "puzzle": 4,
+        "name": "Outer Vector Add Block",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 0.0,
+        "seconds": 0.009834158000000315
+      },
+      {
+        "puzzle": 5,
+        "name": "Fused Outer Multiplication",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 0.0,
+        "seconds": 0.010273103999999478
+      },
+      {
+        "puzzle": 6,
+        "name": "Fused Outer Multiplication - Backwards",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 0.0,
+        "seconds": 1.1042156359999993
+      },
+      {
+        "puzzle": 7,
+        "name": "Long Sum",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 4.76837158203125e-07,
+        "seconds": 0.022808977000000397
+      },
+      {
+        "puzzle": 8,
+        "name": "Long Softmax",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 9.313225746154785e-10,
+        "seconds": 0.049148307000002944
+      },
+      {
+        "puzzle": 9,
+        "name": "Simple FlashAttention",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 8.716597221791744e-09,
+        "seconds": 0.022689208999999266
+      },
+      {
+        "puzzle": 10,
+        "name": "Two Dimensional Convolution",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 1.1920928955078125e-07,
+        "seconds": 0.07317085699999737
+      },
+      {
+        "puzzle": 11,
+        "name": "Matrix Multiplication",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 3.5762786865234375e-07,
+        "seconds": 0.04645480399999968
+      },
+      {
+        "puzzle": 12,
+        "name": "Quantized Matrix Mult",
+        "status": "passed",
+        "message": "",
+        "max_abs_error": 0.0,
+        "seconds": 0.010786911000000288
+      }
+    ],
+    "puzzles_passed": 12,
+    "total_seconds": 1.4187520320000004
+  },
+  "environment": {
+    "date": "2026-12-26T20:36:02+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cpu_count": 4,
+      "ram_gib": 15.6,
+      "nvidia_gpus": []
+    },
+    "os": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "python": "3.12.16",
+    "git_commit": "60cbf9832f37f7db04e6afc7a2d7e6567e0329d0",
+    "packages": {
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "llvmlite": "0.50.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numba": "0.68.1",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "torch": "2.16.0+cpu",
+      "triton": "3.9.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  }
+}

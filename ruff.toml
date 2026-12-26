@@ -1,9 +1,16 @@
 # One ruff config for the whole repo. CI runs `ruff check` and `ruff format --check`.
 target-version = "py311"
 line-length = 100
+# Third-party code kept as it was published (a notebook export, so not valid Python).
+extend-exclude = ["labs/01-gpu/third_party"]
 
 [lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 
 [lint.isort]
 known-first-party = ["flab"]
+
+[lint.per-file-ignores]
+# Starters keep the puzzle's own scaffold lines (a thread index, a program id) above the
+# TODO, and the TODO doesn't use them yet.
+"labs/*/starter/*.py" = ["F841"]

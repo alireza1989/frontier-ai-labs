@@ -16,8 +16,10 @@ export FLAB_SMALL=1
 # written and has a committed result from a real run. With FLAB_SMALL=1, steps write to
 # the lab's outputs/ folder, never to results/.
 #
-# STEPS work on any laptop CPU.
+# STEPS work on any laptop CPU. (01-gpu step2 needs Linux for Triton, so CI runs it, not this
+# script.)
 STEPS=(
+    "01-gpu step1"
     "02-attention step1"
     "02-attention step2"
     "02-attention step3"
@@ -34,6 +36,8 @@ STEPS=(
 )
 # MAC_STEPS need an Apple silicon Mac (MLX or MPS). Anywhere else they are skipped.
 MAC_STEPS=(
+    "01-gpu step3"
+    "01-gpu step4"
     "02-attention step3 --device mps"
     "03-moe step1 --device mps"
     "03-moe step2"

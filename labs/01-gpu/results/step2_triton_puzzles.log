@@ -1,0 +1,15 @@
+== 01-gpu step2 (solution)
+ok   puzzle  1 Constant Add                             0.06 s
+ok   puzzle  2 Constant Add Block                       0.00 s
+ok   puzzle  3 Outer Vector Add                         0.00 s
+ok   puzzle  4 Outer Vector Add Block                   0.01 s
+ok   puzzle  5 Fused Outer Multiplication               0.01 s
+ok   puzzle  6 Fused Outer Multiplication - Backwards   1.10 s
+ok   puzzle  7 Long Sum                                 0.02 s
+ok   puzzle  8 Long Softmax                             0.05 s
+ok   puzzle  9 Simple FlashAttention                    0.02 s
+ok   puzzle 10 Two Dimensional Convolution              0.07 s
+ok   puzzle 11 Matrix Multiplication                    0.05 s
+ok   puzzle 12 Quantized Matrix Mult                    0.01 s
+12 of 12 puzzles passed.
+Wrote results/step2_triton_puzzles.json
