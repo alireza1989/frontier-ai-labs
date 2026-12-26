@@ -1,10 +1,13 @@
 """Step 2: switch off the intermediate feature in the two-hop graph and see the answer change.
 
-NOT RUN. This needs google/gemma-2-2b, which is gated on Hugging Face, and my account
-has not been granted access (403). The code follows circuit-tracer 0.5.5's API
-(ReplacementModel.from_pretrained, get_activations, feature_intervention), and the
-features come from the pinned Neuronpedia graph in circuit-tracer's tutorial notebook:
+Ran on 26 December 2026 (see the README). It needs google/gemma-2-2b, which is gated on
+Hugging Face: accept the licence on the model page first. The code follows
+circuit-tracer 0.5.5's API (ReplacementModel.from_pretrained, get_activations,
+feature_intervention), and the features come from the pinned Neuronpedia graph in
+circuit-tracer's tutorial notebook:
 https://github.com/safety-research/circuit-tracer/blob/main/demos/circuit_tracing_tutorial.ipynb
+It re-implements the notebook's intervention with the library calls; it is not the
+notebook run unchanged.
 
 The prompt is "Fact: the capital of the state containing Dallas is". The model answers
 " Austin" by two hops: Dallas gives a "Texas" feature at the " Dallas" token's position
@@ -15,8 +18,8 @@ usual value and " Austin" is replaced by the capitals of other states.
 A control switches off the same number of randomly chosen active features at the same
 layers and positions; the answer should stay " Austin".
 
-Run with ./run.sh step2 on a machine that can load Gemma-2-2B (about 5 GB in bf16, plus
-the transcoders; I expect 16 GB to be tight). Writes step2_two_hop.json.
+Run with ./run.sh step2 --device cpu (it fit in 16 GB and took about 10.5 minutes; MPS is
+not used because TransformerLens warns it may give wrong results). Writes step2_two_hop.json.
 """
 
 from __future__ import annotations
