@@ -12,5 +12,6 @@ known-first-party = ["flab"]
 
 [lint.per-file-ignores]
 # Starters keep the puzzle's own scaffold lines (a thread index, a program id) above the
-# TODO, and the TODO doesn't use them yet.
-"labs/*/starter/*.py" = ["F841"]
+# TODO, and the TODO doesn't use them yet. They also keep the imports the solution needs,
+# which a TODO doesn't use yet.
+"labs/*/starter/*.py" = ["F841", "F401"]

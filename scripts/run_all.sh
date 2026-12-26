@@ -30,6 +30,7 @@ STEPS=(
     "07-posttraining step2 --device cpu"
     "07-posttraining step3 --device cpu"
     "15-images step1"
+    "20-interpretability step3"
     "15-images step2 --device cpu"
     "15-images step3 --device cpu"
     "15-images step4 --device cpu"
@@ -48,6 +49,8 @@ MAC_STEPS=(
     "15-images step2 --device mps"
     "15-images step3 --device mps"
     "15-images step4 --device mps"
+    "20-interpretability step4"
+    "20-interpretability step5"
 )
 
 is_apple_silicon() {

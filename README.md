@@ -31,7 +31,7 @@ The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on m
 | 17 | [Train in imagination, simulate a tool, then play a real world model](labs/17-world-models/) | 33 · World models | Laptop, API | 1×A100/H100 | 8 GPUs | not run yet |
 | 18 | [Train a policy in simulation, then fight latency](labs/18-robots/) | 34 · Robots: vision-language-action models | Laptop | 1 GPU | none | not run yet |
 | 19 | [Teach a model new things without breaking it](labs/19-continual/) | 35 · Continual learning | Mac (16 GB+) | 1×H100 | not stated | not run yet |
-| 20 | [Look inside the models you already use](labs/20-interpretability/) | 36 · Interpretability: looking inside | Laptop, API | 1 GPU | not stated | not run yet |
+| 20 | [Look inside the models you already use](labs/20-interpretability/) | 36 · Interpretability: looking inside | Laptop, API | 1 GPU | not stated | Tier 0 steps 3 to 5 run; step 2 blocked by the Gemma gate |
 | 21 | [Red-team, monitor and break a small model](labs/21-safety/) | 37 · Alignment and safety | Laptop, Docker, API | 1 GPU | none | not run yet |
 
 Tier 0 runs on a laptop. "API" means it also needs credit with a model provider, and "Docker" means Docker must be running. Tier 1 needs one rented GPU, or only API credit where the table says "API". Tier 2 is a stretch on more hardware. "none" means the lab has no Tier 2, and "not stated" means the course gives no hardware for it. The capstone folder comes later.

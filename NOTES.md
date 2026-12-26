@@ -12,6 +12,12 @@ The brief says to run `huggingface-cli login` before reading Llama-3.1-8B's conf
 
 The brief installs both and gives 4.5.0 as the newest transformer-lens. But circuit-tracer 0.5.5 requires `transformer-lens>=2.16.0,<4`, so `uv lock` fails. Lab 20 pins transformer-lens 3.9.0, the newest 3.x, which accepts transformers 5.27.1. When steps 2 and 3 are written, they need checking against 3.9.0.
 
+### Lab 20: Gemma-2-2B is gated, so step 2 hasn't run (2026-12-26)
+
+Step 2 loads `google/gemma-2-2b` through circuit-tracer. The repo is gated on Hugging Face and my account gets a 403 on it and on `google/gemma-2-2b-it` (checked 26 December 2026), the same as the Llama block below. circuit-tracer's other transcoder sets don't help on this Mac: `mwhanna/qwen3-1.7b-transcoders-lowl0` is 71 GB and `mwhanna/qwen3-0.6b-transcoders-lowl0` 52 GB. An ungated third-party copy of the Gemma weights exists, but I didn't use it, because the gate is how Google asks for acceptance of its terms. Step 2 is written from circuit-tracer 0.5.5's source and the tutorial notebook and marked not run. To unblock it, accept the licence on https://huggingface.co/google/gemma-2-2b with the account that is logged in here.
+
+The tutorial's helper code (`Supernode`, `InterventionGraph`, `create_graph_visualization`) lives in the repo's `demos/` folder, not in the 0.5.5 wheel, so step 2 uses only the library calls the notebook is built on (`ReplacementModel.from_pretrained`, `get_activations`, `feature_intervention`) and hard-codes the feature ids from the notebook's pinned Neuronpedia graph.
+
 ### Lab 09: verifiers 0.5.2 and harbor 0.31.0 can't share an environment (2026-12-24)
 
 verifiers 0.5.2 pins `mcp==2.2.0`. harbor 0.31.0 requires `fastmcp>=4.1.6`, and every fastmcp from 4.1.6 on needs `mcp>=2.3.0`. Lab 09 puts verifiers in a dependency group `train` and harbor in a group `bench`, and declares the two groups as conflicting in `pyproject.toml`, so uv resolves each one separately. The brief already runs verifiers from its own checkout, so the course's setup keeps them apart too.
@@ -244,6 +250,13 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - `mx.fast.rms_norm` rounds `x * rsqrt(mean + eps)` to the input dtype before it multiplies by the weight. The lab's kernel does the same, and its output is then identical to MLX's for every value in the 15 shapes tested (a scratch version that multiplied by the weight before rounding differed from MLX in some values; I didn't keep that run).
 - `tl.dot(..., input_precision="ieee")` works in Triton 3.9.0's interpreter.
 
+## Checked for lab 20 (2026-12-26)
+
+- transformer-lens 3.9.0 (the version circuit-tracer 0.5.5 forces) still has `HookedTransformer.from_pretrained("gpt2")`, `run_with_cache`, `run_with_hooks` and the `hook_z`, `hook_resid_pre` and `hook_pattern` names; step 3 and its tests use only those. The `HookedTransformer` class still exists in 3.x next to the newer `TransformerBridge`.
+- transformers 5.27.1 records `output_hidden_states` before a module's forward hook runs, so a steering hook on a decoder block does not show in the returned hidden states, though the next block does receive the shifted values. `tests/test_steer.py` checks the shift on the next block's input.
+- scikit-learn 1.10.0's `LogisticRegression` warns that `C` is deprecated in favour of `alpha = 1 / C` and will be removed in 1.14 (FutureWarning). The lab still uses `C`, pinned to 1.10.0.
+- On a 16 GB Mac, step 4's first full run (batches of 8, no cache flushing) pushed the machine into about 11 GB of swap, and the process was paged out almost entirely after ten minutes. Batches of 4 and `torch.mps.empty_cache()` after each batch fixed it; the whole step then took 2.7 minutes. I stopped the first attempt and kept no log of it.
+
 ## Open questions and known gaps
 
 - The Tier 0 steps of labs 02, 03, 05 and 07 (steps 1 to 3 in each) and labs 01 and 15 (steps 1 to 4) are written and have run (lab 01's step 2 in CI, on Linux). Every other lab step is `Status: not run yet`.
@@ -260,3 +273,5 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 01 step 2 has not run on my Mac or on any GPU. It ran in interpreter mode on a CI runner, so it shows that the kernels are correct as Python, not that they compile or run fast.
 - Lab 01 doesn't count each puzzle's global reads and writes per thread, which several GPU Puzzles limit; the notebook's own count needs its drawing library.
 - Lab 01 step 4's middle sizes (about 8 to 32 MiB per array) varied a lot between the runs I did while writing it, and only the last run is kept. I haven't measured the spread properly.
+- Lab 20 step 1 (Neuronpedia graphs) is a browser step and I haven't done it. Step 2 is written and not run (Gemma-2-2B gate, above). Steps 3 to 5 ran on 26 December 2026.
+- Lab 20 step 4's prompts are templated, so the task is easy: a bag-of-words baseline gets 98% and 88%. The probe's 100% says it can read these prompts, not that it would catch real injections. The judge is the same 1.7B model, not a hosted one; the hosted judge is written and not run because it costs money.
