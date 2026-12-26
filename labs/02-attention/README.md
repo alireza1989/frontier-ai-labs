@@ -9,7 +9,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 ## Status
 
 - Tier 0 (steps 1 to 3) is written and ran on my Mac on 25 December 2026. Every check passed. The results are in `results/` and below.
-- One gap in Tier 0: the Llama-3.1-8B row of steps 1 and 2 has not run. Llama is gated, and my machine has no Hugging Face login, so both steps skip it and say why. The other four models ran.
+- One gap in Tier 0: the Llama-3.1-8B row of steps 1 and 2 has not run. Llama is gated, and Meta hasn't yet granted my Hugging Face account access, so both steps skip it and say why. The other four models ran.
 - Tier 1 (steps 4 to 7) and Tier 2 are not written yet. They need a rented H100.
 
 ## Hardware
@@ -36,7 +36,7 @@ Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, transformers 5.27.1, 
 
 Steps 1 and 2 download small files from the Hugging Face Hub (a few KB of config per model), so they need a network connection. Each model is pinned to the commit I read, in `solution/hub.py`.
 
-Llama-3.1-8B is a gated model. To include it in steps 1 and 2, accept its licence on [its Hugging Face page](https://huggingface.co/meta-llama/Llama-3.1-8B), then log in with `uv run hf auth login` and run the steps again. Without a login the steps skip Llama and print how to fix it. The course says `huggingface-cli login`, but huggingface-hub 2.8.0 no longer ships that command (see NOTES.md).
+Llama-3.1-8B is a gated model. To include it in steps 1 and 2, request access on [its Hugging Face page](https://huggingface.co/meta-llama/Llama-3.1-8B) by filling in the form and accepting the licence. Meta reviews each request. Once it is granted, log in with `uv run hf auth login` and run the steps again. Without access the steps skip Llama and print how to fix it. The course says `huggingface-cli login`, but huggingface-hub 2.8.0 no longer ships that command (see NOTES.md).
 
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): rasbt/LLMs-from-scratch, chapter 4 (GQA, MLA and sliding-window notebooks).
 
@@ -71,7 +71,7 @@ Each step runs with `./run.sh <step>`. A step that is not written yet prints a m
 
 #### Step 1 · KV calculator
 
-Status: ran on 25 December 2026 on an M1 Pro (CPU). Llama-3.1-8B not run: it needs a Hugging Face login. Run: `./run.sh step1`
+Status: ran on 25 December 2026 on an M1 Pro (CPU). Llama-3.1-8B not run: it needs access to the gated repo. Run: `./run.sh step1`
 
 Check: Standard attention stores K and V for every layer and KV head: 2 × layers × KV heads × head dim × bytes. Qwen3-8B's config (36 layers, 8 KV heads, head dim 128) gives 147,456 bytes, or 144 KiB, per token in BF16. Hybrid and MLA models need their own formula, so read their configs closely. Llama-3.1-8B is gated: accept its licence on Hugging Face and run `hf auth login` before you can read its config.
 
@@ -99,7 +99,7 @@ What it leaves out: the multi-token-prediction layers of DeepSeek-V3 and Qwen3-N
 
 #### Step 2 · Capacity
 
-Status: ran on 25 December 2026 on an M1 Pro (CPU). Llama-3.1-8B not run: it needs a Hugging Face login. Run: `./run.sh step2`
+Status: ran on 25 December 2026 on an M1 Pro (CPU). Llama-3.1-8B not run: it needs access to the gated repo. Run: `./run.sh step2`
 
 Check: Qwen3-8B at 128k tokens needs about 18 GiB of BF16 cache per session, and its weights take about 16 GB. So expect roughly three sessions on an 80 GB GPU before runtime overhead, and about twice that with an FP8 cache.
 
