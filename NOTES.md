@@ -275,3 +275,13 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 01 step 4's middle sizes (about 8 to 32 MiB per array) varied a lot between the runs I did while writing it, and only the last run is kept. I haven't measured the spread properly.
 - Lab 20 step 1 (Neuronpedia graphs) is a browser step and I haven't done it. Step 2 ran after the Gemma licence was accepted. Steps 3 to 5 ran on 26 December 2026.
 - Lab 20 step 4's prompts are templated, so the task is easy: a bag-of-words baseline gets 98% and 88%. The probe's 100% says it can read these prompts, not that it would catch real injections. The judge is the same 1.7B model, not a hosted one; the hosted judge is written and not run because it costs money.
+
+### Lab 13: corpus, size and the Qwen3 embedding run (2026-12-26)
+
+The brief asks for a corpus of 2,000 to 5,000 pages. I used the PostgreSQL 18.7 documentation (https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7-docs.tar.gz, SHA-256 checked in `solution/corpus.py`; the server publishes no checksum file, so I computed the hash myself). One HTML file is one page, minus the two index pages and pages under 300 characters, which leaves 1,132 pages and 5,260 chunks. That is below the brief's range, which makes retrieval easier; the README says so.
+
+I tried Qwen/Qwen3-Embedding-0.6B on the MPS device on a 16 GB Mac with other applications open. At batch size 16 and again at 4 the process was starved (swap 7.6 of 8 GB, 29 CPU seconds in 8.5 minutes) and I stopped it. The main run uses bge-small only; Qwen3 stays behind `--models` and is in `gpu/BACKLOG.md`. The same goes for Qwen3-Reranker-0.6B, which I did not try.
+
+The brief says to prepend the title to each chunk. The title in these pages is short (for example "LOCK"), so I use the page's `<title>`, and the chunk text starts with it.
+
+Tool behaviour checked: bm25s 0.3.17 defaults read from `BM25.__init__` in the installed package; bge-small's sentence-transformers config has empty prompts, so the query instruction is added by hand (model card: https://huggingface.co/BAAI/bge-small-en-v1.5).

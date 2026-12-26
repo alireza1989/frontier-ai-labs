@@ -64,6 +64,9 @@ These are written and not run, or not written, because they need an API key or a
 |---|---|---|---|---|
 | [20-interpretability](../labs/20-interpretability/) | 4, the hosted judge | A key in the environment (for example `ANTHROPIC_API_KEY`) and a model id. Cost approved on 26 December 2026. Run: `./run.sh step4 --api-judge <model id>` | well under $0.10 for the 60 held-out prompts, by token count; the real cost goes in `results/` | written, not run |
 | [20-interpretability](../labs/20-interpretability/) | 1, three Neuronpedia graphs | A browser task on neuronpedia.org; no code | $0 | not done |
+| [13-retrieval](../labs/13-retrieval/) | 5, answers with citations | A key in the environment and a litellm model id. Needs a yes on the cost first. Run: `./run.sh step5 --model <model id>`, then hand-check 30 answers | under $1 for a small hosted model, by token count (about 0.25 M input and 0.015 M output tokens); the real cost goes in `results/` | written, not run |
+| [13-retrieval](../labs/13-retrieval/) | 3, Qwen3-Embedding-0.6B | A machine with several GB of free memory (it starved on my 16 GB Mac). Run: `./run.sh step3 --models bge-small qwen3-0.6b` | $0 | written, not run |
+| [13-retrieval](../labs/13-retrieval/) | 6 to 8, agentic search | Not written. About $10 of API credit and a model id | about $10 (the course's estimate) | not written |
 
 ## Before the first GPU run
 
