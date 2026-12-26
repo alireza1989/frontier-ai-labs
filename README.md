@@ -8,7 +8,7 @@ The course chapters and the full lab briefs are on my site and need a free subsc
 
 ## Status
 
-The laptop steps of labs 02, 05 and 07 are written and have run on my Mac; every other lab is scaffolded but not written yet. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
+The laptop steps of labs 02, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ The laptop steps of labs 02, 05 and 07 are written and have run on my Mac; every
 | 12 | [Measure your own noise band, then audit a benchmark](labs/12-evaluation/) | 28 · Evaluation: is the gain real? | Laptop, Docker, API | API | none | not run yet |
 | 13 | [Build retrieval up one part at a time](labs/13-retrieval/) | 25 · Retrieval and memory | Laptop, API | API | none | not run yet |
 | 14 | [Automate one workflow three ways, then attack it](labs/14-computer-use/) | 26 · Computer use and documents | Laptop, Docker, API | 1×H100 | not stated | not run yet |
-| 15 | [Train a tiny flow model, then distil it](labs/15-images/) | 31 · Generating images and video | Laptop | 1 GPU | none | not run yet |
+| 15 | [Train a tiny flow model, then distil it](labs/15-images/) | 31 · Generating images and video | Laptop | 1 GPU | none | Tier 0 run |
 | 16 | [Train a tiny diffusion LM, then race a real one against autoregression](labs/16-diffusion-lm/) | 32 · Diffusion language models | Laptop (Mac or GPU) | 1×H100 | 2–8 GPUs | not run yet |
 | 17 | [Train in imagination, simulate a tool, then play a real world model](labs/17-world-models/) | 33 · World models | Laptop, API | 1×A100/H100 | 8 GPUs | not run yet |
 | 18 | [Train a policy in simulation, then fight latency](labs/18-robots/) | 34 · Robots: vision-language-action models | Laptop | 1 GPU | none | not run yet |
@@ -53,7 +53,7 @@ Steps and tests run the code in `solution/`. To work through a lab yourself, fil
 
 The labs use Python 3.12. `uv sync` downloads it if your machine doesn't have it.
 
-`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. On an Apple silicon Mac it also runs the steps that need MLX or MPS; anywhere else it lists them as skipped. Today that is lab 02's steps 1 to 3, lab 05's steps 1 to 3 (each step 3 also on MPS), lab 07's steps 2 and 3 (step 2 also on MPS) and, on a Mac only, lab 07's step 1, which needs mlx-lm; then the tests of `common/`, lab 02, lab 05 and lab 07. It needs a network connection, and it writes to each lab's `outputs/`, never to `results/`. The first run also downloads about 3 GB on a Mac (1.7 GB elsewhere): for lab 05 a model checkpoint and a TinyStories file, and for lab 07 two small models and two small datasets; later runs reuse them.
+`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. On an Apple silicon Mac it also runs the steps that need MLX or MPS; anywhere else it lists them as skipped. Today that is lab 02's steps 1 to 3, lab 05's steps 1 to 3 (each step 3 also on MPS), lab 07's steps 2 and 3 (step 2 also on MPS), lab 15's steps 1 to 4 (steps 2 to 4 also on MPS) and, on a Mac only, lab 07's step 1, which needs mlx-lm; then the tests of `common/`, lab 02, lab 05, lab 07 and lab 15. It needs a network connection, and it writes to each lab's `outputs/`, never to `results/`. The first run also downloads about 3 GB on a Mac (1.7 GB elsewhere): for lab 05 a model checkpoint and a TinyStories file, for lab 07 two small models and two small datasets, and for lab 15 MNIST (18 MB); later runs reuse them.
 
 ## What is in the repo
 

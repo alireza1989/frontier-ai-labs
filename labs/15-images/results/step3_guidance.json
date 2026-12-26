@@ -1,0 +1,277 @@
+{
+  "result": {
+    "step": "15-images step3",
+    "device": "mps",
+    "checks": {
+      "diversity_falls_as_guidance_rises": true
+    },
+    "rows": [
+      {
+        "guidance": 1.0,
+        "accuracy": 0.9610000252723694,
+        "fd": 6.9118014269520245,
+        "diversity": 17.392826632933833,
+        "diversity_vs_real": 0.963614599731656,
+        "seconds": 9.310795666999184
+      },
+      {
+        "guidance": 2.0,
+        "accuracy": 1.0,
+        "fd": 48.72905582947442,
+        "diversity": 16.21043080076437,
+        "diversity_vs_real": 0.8981063352852712,
+        "seconds": 23.214326375047676
+      },
+      {
+        "guidance": 4.0,
+        "accuracy": 1.0,
+        "fd": 134.63546263809894,
+        "diversity": 14.837537334587108,
+        "diversity_vs_real": 0.8220439323300447,
+        "seconds": 23.646223124931566
+      },
+      {
+        "guidance": 8.0,
+        "accuracy": 1.0,
+        "fd": 233.18368653086327,
+        "diversity": 13.374786890402095,
+        "diversity_vs_real": 0.7410031841222945,
+        "seconds": 23.709554958040826
+      }
+    ],
+    "steps_by_guidance": [
+      {
+        "steps": 1,
+        "guidance": 1.0,
+        "accuracy": 1.0,
+        "fd": 1310.6166222928946,
+        "diversity": 1.2999575239242493
+      },
+      {
+        "steps": 1,
+        "guidance": 2.0,
+        "accuracy": 1.0,
+        "fd": 505.36251323760575,
+        "diversity": 2.0152654631127267
+      },
+      {
+        "steps": 1,
+        "guidance": 4.0,
+        "accuracy": 1.0,
+        "fd": 245.44860849371025,
+        "diversity": 3.1251898803611855
+      },
+      {
+        "steps": 1,
+        "guidance": 8.0,
+        "accuracy": 1.0,
+        "fd": 285.3107031478262,
+        "diversity": 4.5975740913691485
+      },
+      {
+        "steps": 2,
+        "guidance": 1.0,
+        "accuracy": 0.9919999837875366,
+        "fd": 217.401728066342,
+        "diversity": 9.901262747480073
+      },
+      {
+        "steps": 2,
+        "guidance": 2.0,
+        "accuracy": 1.0,
+        "fd": 83.17940335790945,
+        "diversity": 8.783006169411994
+      },
+      {
+        "steps": 2,
+        "guidance": 4.0,
+        "accuracy": 1.0,
+        "fd": 113.41139995016192,
+        "diversity": 7.866022235394735
+      },
+      {
+        "steps": 2,
+        "guidance": 8.0,
+        "accuracy": 1.0,
+        "fd": 173.39432243762622,
+        "diversity": 7.879091393465245
+      },
+      {
+        "steps": 4,
+        "guidance": 1.0,
+        "accuracy": 0.9829999804496765,
+        "fd": 34.66190768106526,
+        "diversity": 14.561452939124331
+      },
+      {
+        "steps": 4,
+        "guidance": 2.0,
+        "accuracy": 1.0,
+        "fd": 47.786812657711835,
+        "diversity": 13.16036080606681
+      },
+      {
+        "steps": 4,
+        "guidance": 4.0,
+        "accuracy": 1.0,
+        "fd": 127.65793222762932,
+        "diversity": 11.349035284338935
+      },
+      {
+        "steps": 4,
+        "guidance": 8.0,
+        "accuracy": 1.0,
+        "fd": 201.5560613698517,
+        "diversity": 9.96799962078099
+      },
+      {
+        "steps": 8,
+        "guidance": 1.0,
+        "accuracy": 0.9729999899864197,
+        "fd": 11.73334231484614,
+        "diversity": 16.304105401579925
+      },
+      {
+        "steps": 8,
+        "guidance": 2.0,
+        "accuracy": 1.0,
+        "fd": 47.36412780775072,
+        "diversity": 15.032464321267089
+      },
+      {
+        "steps": 8,
+        "guidance": 4.0,
+        "accuracy": 1.0,
+        "fd": 133.18029755250518,
+        "diversity": 13.428020333973013
+      },
+      {
+        "steps": 8,
+        "guidance": 8.0,
+        "accuracy": 1.0,
+        "fd": 227.01442627925098,
+        "diversity": 11.738363998388879
+      },
+      {
+        "steps": 32,
+        "guidance": 1.0,
+        "accuracy": 0.9610000252723694,
+        "fd": 6.9118014269520245,
+        "diversity": 17.392826632933833
+      },
+      {
+        "steps": 32,
+        "guidance": 2.0,
+        "accuracy": 1.0,
+        "fd": 48.72905582947442,
+        "diversity": 16.21043080076437
+      },
+      {
+        "steps": 32,
+        "guidance": 4.0,
+        "accuracy": 1.0,
+        "fd": 134.63546263809894,
+        "diversity": 14.837537334587108
+      },
+      {
+        "steps": 32,
+        "guidance": 8.0,
+        "accuracy": 1.0,
+        "fd": 233.18368653086327,
+        "diversity": 13.374786890402095
+      }
+    ],
+    "real": {
+      "accuracy": 0.9890000224113464,
+      "fd": 4.2113406899743495,
+      "diversity": 18.049567366224345
+    },
+    "diversity_below_real_from_guidance": 1.0,
+    "classifier_test_accuracy": 0.9882000088691711,
+    "mps_memory_gb": 1.294598144,
+    "seconds": 121.29593770892825,
+    "settings": {
+      "guidance": [
+        1.0,
+        2.0,
+        4.0,
+        8.0
+      ],
+      "per_class": 100,
+      "sample_steps": 32,
+      "step_counts": [
+        1,
+        2,
+        4,
+        8,
+        32
+      ],
+      "model_trained_steps": 12000,
+      "seed": 0
+    }
+  },
+  "environment": {
+    "date": "2026-12-26T15:22:13+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "915c02cff6cb99045f668107624b47107036023a-dirty",
+    "packages": {
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "xxhash": "4.1.0"
+    }
+  }
+}

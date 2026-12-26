@@ -55,7 +55,15 @@ uv reads `.python-version` from the project folder and stops there; it didn't pi
 
 ### Lab 15 loads MNIST from Hugging Face datasets, not torchvision (2026-12-24)
 
-The newest torchvision on PyPI (0.29.2) was released alongside torch 2.14. Its metadata allows torch 2.14 or newer, but I have not checked that its compiled ops work with torch 2.16.0. Lab 15 loads MNIST and Fashion-MNIST with `datasets` (the brief links their Hugging Face pages) and doesn't depend on torchvision.
+Lab 15 pins torch 2.16.0, and the newest torchvision on PyPI, 0.29.2, came out before it. When I wrote this on 24 December I thought torchvision 0.29.2 was built for torch 2.14; on 26 December I found it was uploaded on the same day as torch 2.15.0, and that it builds its ops against torch's stable ABI (see the lab 18 entry), so the worry was smaller than I made it. I kept the decision anyway: lab 15 needs only the images, and `datasets` reads them from the Hugging Face page the brief links, pinned to a commit (`MNIST_REVISION` in `solution/data.py`). The brief offers MNIST or Fashion-MNIST; the lab uses MNIST, whose classes are the digits the brief's checks talk about.
+
+### Lab 15's DiT sees 4 x 4 patches (2026-12-26)
+
+The brief asks for a DiT of about 10M parameters on 28 x 28 images. With 2 x 2 patches a digit is 196 tokens; with 4 x 4 patches it is 49, which for the same weights is about a quarter of the compute per step, and step 4 runs the model 64 times per sample to make the distillation targets (32 steps, two passes each for guidance). So the DiT uses 4 x 4 patches: width 256, 8 blocks, 4 heads, 9,742,352 parameters.
+
+### Lab 15 scores samples with its own MNIST classifier, not Inception FID (2026-12-26)
+
+The brief asks for "FID-style scores, or a simple classifier's accuracy on the samples". Standard FID uses features from an Inception network trained on photos, which say little about 28 x 28 digits, and needs that network's weights. Lab 15 trains a small CNN on MNIST instead (`solution/metrics.py`) and computes the same Fréchet distance on its 128 features, plus its accuracy on the samples and the mean distance between two samples of one digit, each taken as one vector of pixels. These scores are only comparable within this lab, not with FID numbers in papers. Each result also scores 1,000 real test digits, picked at random, against the rest of the test set: what a real sample of that size scores.
 
 ### GPU-tier packages are not in the lab `pyproject.toml` files (2026-12-24)
 
@@ -160,6 +168,10 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - In torch 2.16.0 built without CUDA, `torch.cuda.memory_reserved()` returns 0 but `torch.cuda.synchronize()` raises `AssertionError: Torch not compiled with CUDA enabled`. Checked in the lab's environment on my Mac.
 - My Mac's hostname doesn't resolve (`nodename nor servname provided, or not known`), and while I was getting step 2 to run, lookups through the system resolver sometimes stalled for many seconds before they failed or answered. Two settings keep step 2 away from the hostname. torchrun reaches its rendezvous store through the hostname unless `--local-addr` is given ([torch/distributed/run.py at v2.16.0](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/distributed/run.py); the fallback is `socket.getfqdn()` in `torch/distributed/elastic/rendezvous/api.py`); without it, my first attempt never got past the rendezvous. Step 2 passes `--local-addr=127.0.0.1`. gloo binds to the interfaces named in `GLOO_SOCKET_IFNAME`, and only when that is unset looks up the hostname, falling back to the loopback address if it doesn't resolve (`Options::create_default` and `createDefaultDevice` in [torch/csrc/distributed/c10d/ProcessGroupGloo.cpp at v2.16.0](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/csrc/distributed/c10d/ProcessGroupGloo.cpp)). Step 2 sets it to the loopback interface, so no process waits on that lookup. With both, each layout in the final run took between 10 and 35 seconds from launch to exit (`seconds` in `results/step2_communication.json`).
 
+## Checked for lab 15 (2026-12-26)
+
+- scikit-learn 1.10.0's `make_moons` puts the first moon on the upper half of the unit circle around (0, 0) and the second on the lower half of the unit circle around (1, 0.5), then adds Gaussian noise of standard deviation `noise` ([sklearn/datasets/_samples_generator.py at 1.10.0](https://github.com/scikit-learn/scikit-learn/blob/1.10.0/sklearn/datasets/_samples_generator.py), lines 959 to 962 and 974 to 975; the installed file is identical). `distance_to_moons` in lab 15 measures the distance to those two arcs, and a test checks it is zero on `make_moons` points without noise.
+
 ## Checked for lab 07 (2026-12-25)
 
 - mlx-lm 0.32.2's `lora.run(args, training_callback)` replaces its `training_callback` argument with `get_reporting_callbacks(...)` on its first lines, and that returns None unless `--report-to` is set ([mlx_lm/lora.py at v0.32.2](https://github.com/ml-explore/mlx-lm/blob/v0.32.2/mlx_lm/lora.py), lines 338 to 345). A callback passed to `run()` is never called. Step 1 does what `run()` does for its arguments and calls `lora.train_model` with its own callback, which records the losses at full precision (the progress display rounds them to 3 decimals). The GitHub files at tag v0.32.2 are identical to the installed wheel's.
@@ -172,7 +184,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 
 ## Open questions and known gaps
 
-- The Tier 0 steps of labs 02, 05 and 07 (steps 1 to 3 in each) are written and have run on my Mac. Every other lab step is `Status: not run yet`.
+- The Tier 0 steps of labs 02, 05 and 07 (steps 1 to 3 in each) and lab 15 (steps 1 to 4) are written and have run on my Mac. Every other lab step is `Status: not run yet`.
 - Lab 07 step 1 has no path for a machine without a Mac. The brief suggests TRL's SFTTrainer with LoRA on a free Colab GPU; I haven't written it.
 - Lab 02 steps 1 and 2 skip Llama-3.1-8B. I'm logged in to Hugging Face, but Meta hasn't yet granted my account access to the gated repo. Once it does, running both steps again fills in the missing row.
 - Lab 18: torchcodec 0.17.0 loads FFmpeg's libraries from the system and finds none on my Mac, so it can't decode the video in LeRobot datasets yet. PyAV, which lerobot also installs, bundles its own FFmpeg, and lerobot can decode video with it instead. To decide when I write lab 18: that, or `brew install ffmpeg` in the setup. Importing both cv2 and av also prints a warning that their bundled FFmpeg libraries define the same classes.

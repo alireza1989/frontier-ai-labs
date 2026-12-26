@@ -25,6 +25,10 @@ STEPS=(
     "05-training step3 --device cpu"
     "07-posttraining step2 --device cpu"
     "07-posttraining step3 --device cpu"
+    "15-images step1"
+    "15-images step2 --device cpu"
+    "15-images step3 --device cpu"
+    "15-images step4 --device cpu"
 )
 # MAC_STEPS need an Apple silicon Mac (MLX or MPS). Anywhere else they are skipped.
 MAC_STEPS=(
@@ -32,6 +36,9 @@ MAC_STEPS=(
     "05-training step3 --device mps"
     "07-posttraining step1"
     "07-posttraining step2 --device mps"
+    "15-images step2 --device mps"
+    "15-images step3 --device mps"
+    "15-images step4 --device mps"
 )
 
 # Run one "<lab folder> <step> [arguments]" entry.

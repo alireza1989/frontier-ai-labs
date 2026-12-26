@@ -11,9 +11,9 @@ LAB="15-images"
 # One line per step: name|tier|hardware it needs|title
 STEPS=(
     "step1|0|laptop CPU|Train on 2D points first"
-    "step2|0|laptop (MPS or a GPU helps)|Move to images"
-    "step3|0|laptop (MPS or a GPU helps)|Sweep guidance"
-    "step4|0|laptop (MPS or a GPU helps)|Distil"
+    "step2|0|Mac with Apple silicon (MPS) or CPU, and network|Move to images"
+    "step3|0|Mac with Apple silicon (MPS) or CPU, after step 2|Sweep guidance"
+    "step4|0|Mac with Apple silicon (MPS) or CPU, after step 2|Distil"
     "step5|1|one rented GPU|Benchmark an open model"
     "step6|1|one rented GPU|Try a distilled checkpoint"
     "step7|1|one rented GPU|Make synthetic data"
@@ -27,5 +27,6 @@ source ../../scripts/lab.sh
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step2 | step3 | step4) run_step "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac

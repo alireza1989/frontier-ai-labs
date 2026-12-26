@@ -333,6 +333,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "pytest", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
+    { name = "scipy", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
 ]
 
 [package.metadata]
@@ -346,7 +347,10 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest", specifier = "==9.2.0" }]
+dev = [
+    { name = "pytest", specifier = "==9.2.0" },
+    { name = "scipy", specifier = "==1.18.1" },
+]
 
 [[package]]
 name = "markupsafe"
