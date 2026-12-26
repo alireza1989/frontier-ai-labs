@@ -27,9 +27,11 @@ def test_results_record_no_home_paths():
 
 
 def test_every_committed_check_passed():
-    """Steps 3 and 4. Step 5's two files are a real negative result (no strength met my
+    """Steps 2, 3 and 4. Step 5's two files are a real negative result (no strength met my
     criteria), recorded as it came out, so their checks are not asserted here."""
-    for path in sorted([*RESULTS.glob("step3*.json"), *RESULTS.glob("step4*.json")]):
+    for path in sorted(
+        [*RESULTS.glob("step2*.json"), *RESULTS.glob("step3*.json"), *RESULTS.glob("step4*.json")]
+    ):
         result = json.loads(path.read_text())["result"]
         failed = [name for name, ok in result.get("checks", {}).items() if not ok]
         assert not failed, f"{path.name}: {failed}"

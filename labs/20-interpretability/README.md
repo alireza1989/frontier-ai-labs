@@ -9,7 +9,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 ## Status
 
 - Steps 3, 4 and 5 (Tier 0) are written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026: step 3 in 1.5 minutes, step 4 in 2.7 minutes, step 5 in 16.5 minutes plus 11.6 minutes for a wider second sweep. The checks of steps 3 and 4 passed. Step 5's check failed: no steering strength shortened the answers without damaging them (details below).
-- Step 2 is written and not run. It needs `google/gemma-2-2b`, which is gated on Hugging Face, and my account has no access yet (403).
+- Step 2 ran too, on the CPU in 10.6 minutes, after the Gemma licence was accepted. Its three checks passed.
 - Step 1 is a browser step on Neuronpedia. I haven't done it.
 - Tier 1 and Tier 2 (steps 6 to 11) are not written. They wait for a GPU (see `gpu/BACKLOG.md`).
 - Nothing in this lab cost money. Step 4's hosted judge is written and not run, because it costs money; see step 4.
@@ -80,11 +80,30 @@ What I haven't done: build the three attribution graphs (a two-hop fact, a rhymi
 
 #### Step 2 · Test one graph causally
 
-Status: written, not run. It needs `google/gemma-2-2b`, which is gated, and my Hugging Face account was refused (403) on 26 December 2026. Run: `./run.sh step2`
+Status: ran on 26 December 2026 on an M1 Pro (CPU, bf16) in 10.6 minutes, including downloads: Gemma-2-2B (about 5 GB) and its Gemma Scope transcoders (a few GB). The Gemma licence had to be accepted on Hugging Face first. All three checks passed. Run: `./run.sh step2 --device cpu`
 
 Check: The tutorial notebook replicates the paper's two-hop example on Gemma-2-2B; get its intervention working unchanged before you try your own.
 
-What it does: `solution/step2.py` loads Gemma-2-2B with circuit-tracer's `ReplacementModel`, which swaps each MLP for its Gemma Scope transcoder, on the prompt "Fact: the capital of the state containing Dallas is". It sets the "Texas" features (the middle hop) to minus two times their usual activation and prints the model's top five next words. As a control it does the same to the same number of randomly chosen active features at the same layers and positions. The paper's and the tutorial's prediction is that " Austin" gives way to other states' capitals with Texas off, and stays with random features off. The feature ids are copied from the pinned Neuronpedia graph in the tutorial notebook. I wrote it from circuit-tracer 0.5.5's source and the notebook, not from a run, so it may need fixing the first time it runs. I haven't checked it against Gemma Scope's transcoders at all, and I haven't checked how much memory it needs; I expect 16 GB to be tight. To unblock it, accept the Gemma licence at https://huggingface.co/google/gemma-2-2b with the account that is logged in. NOTES.md has why I didn't use another copy of the weights.
+What it does: `solution/step2.py` loads Gemma-2-2B with circuit-tracer's `ReplacementModel`, which swaps each MLP for its Gemma Scope transcoder, on the prompt "Fact: the capital of the state containing Dallas is". It sets a group of features (a supernode from the tutorial's pinned Neuronpedia graph) to minus two times their usual activation and prints the model's top five next words. As a control it does the same to six randomly chosen active features at the same layers and positions as the Texas ones. The feature ids are copied from the tutorial notebook; I used only the library calls it is built on (the notebook's own helper classes are not in the 0.5.5 wheel), so this is a re-implementation of its intervention, not the notebook run unchanged.
+
+Why the CPU: TransformerLens 3.9.0 warns on MPS that "MPS backend may produce silently incorrect results", so I started on MPS, saw the warning, stopped, and ran everything on the CPU. The results are bf16 on the CPU, so probabilities are coarse (two words share 0.0572).
+
+Result (`results/step2_two_hop.json`), top word and its probability, and the probability of " Austin":
+
+| Switched off | Top word | P(" Austin") | Next words |
+|---|---|---|---|
+| nothing | " Austin" 0.423 | 0.423 | " not", " the", " Texas", " Fort" |
+| "Texas" (6 features) | " the" 0.085 | under 0.0005 | " Harrisburg", " Albany", " Hartford" |
+| "say a capital" (4 features) | " Texas" 0.457 | under 0.0005 | " the", " not" |
+| "capital" (5 features) | " Texas" 0.285 | 0.016 | " the", " called" |
+| "state" (2 features) | " Austin" 0.376 | 0.376 | " Texas", " the", " not" |
+| 6 random active features | " Austin" 0.121 | 0.121 | " Oklahoma", " not", " Sacramento" |
+
+What this shows: the paper's two-hop story holds in my run. With the Texas features off, " Austin" disappears and other states' capitals (Harrisburg, Albany, Hartford) appear, which is what the paper and tutorial predict. With "say a capital" off the model says " Texas", the intermediate answer, instead of the capital. Switching off the two "state" features barely matters. The checks are the three in the table's logic: the model says " Austin", switching off Texas changes the top word, and switching off random features does not.
+
+What surprised me: with Texas off, the top word is " the" (0.085), not a capital; the other states' capitals are just next in line. And the random control is not clean: it leaves " Austin" on top but cuts its probability from 0.42 to 0.12, so some of the Texas intervention's effect is just "perturb six features at these layers". Texas's effect is much larger (" Austin" falls below 0.0005), but I measured one random draw only.
+
+What it leaves out: one prompt, one random draw, no other interventions from the notebook (Oakland, Shanghai, Vancouver, the French examples). I didn't check that the feature ids still mean what the tutorial says they mean; the result is consistent with them.
 
 #### Step 3 · Learn the hooks
 
@@ -221,7 +240,7 @@ Status: not run yet. Needs: not stated. Run: `./run.sh step11`
 
 The course's success criteria for the whole lab.
 
-- [ ] Three labelled attribution graphs, with at least one intervention that changes the output as predicted. Not done: step 1 is a browser task I haven't done, and step 2 hasn't run.
+- [ ] Three labelled attribution graphs, with at least one intervention that changes the output as predicted. Half done: step 2's intervention changes the output as predicted; the three graphs (step 1) are a browser task I haven't done.
 - [x] A probe-versus-judge table: in- and out-of-distribution accuracy, latency and cost per 1,000 checks. Done in step 4, with the caveats there; the hosted judge is not run.
 - [ ] A steering result with effect size and side effects measured. Measured, but I did not find a setting that shortens the answers without side effects (step 5).
 - [ ] A model-diff report naming the features your fine-tune changed, and an evaluation-awareness count for real-feeling versus benchmark transcripts. Tier 1; waits for a GPU.
@@ -241,7 +260,9 @@ Files in `results/`, each with the date, hardware, OS, Python version and packag
 - `step5_steering.json`, `step5_steering.png`: strengths minus 2 to 1
 - `step5_steering_wider_sweep.json`, `step5_steering_wider_sweep.png`: strengths minus 8 to minus 3
 
-Step 2 has no result file. `./run.sh step3` and the other steps write to `outputs/` with `FLAB_SMALL=1`, which is what `scripts/run_all.sh` does.
+- `step2_two_hop.json`
+
+`./run.sh step3` and the other steps write to `outputs/` with `FLAB_SMALL=1`, which is what `scripts/run_all.sh` does.
 
 ## Links
 
