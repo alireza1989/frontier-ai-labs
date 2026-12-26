@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run every lab step that works on a laptop CPU, at small sizes, then every CPU test.
-# On an Apple silicon Mac, also run the steps that need MLX or MPS.
+# On an Apple silicon Mac, also run the steps that need MLX or MPS, and the tests marked
+# `mac`.
 #
 #   scripts/run_all.sh
 #
@@ -20,6 +21,7 @@ STEPS=(
     "02-attention step1"
     "02-attention step2"
     "02-attention step3"
+    "03-moe step1 --device cpu"
     "05-training step1"
     "05-training step2"
     "05-training step3 --device cpu"
@@ -33,6 +35,9 @@ STEPS=(
 # MAC_STEPS need an Apple silicon Mac (MLX or MPS). Anywhere else they are skipped.
 MAC_STEPS=(
     "02-attention step3 --device mps"
+    "03-moe step1 --device mps"
+    "03-moe step2"
+    "03-moe step3"
     "05-training step3 --device mps"
     "07-posttraining step1"
     "07-posttraining step2 --device mps"
@@ -40,6 +45,10 @@ MAC_STEPS=(
     "15-images step3 --device mps"
     "15-images step4 --device mps"
 )
+
+is_apple_silicon() {
+    [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ]
+}
 
 # Run one "<lab folder> <step> [arguments]" entry.
 run_entry() {
@@ -57,7 +66,7 @@ for entry in ${STEPS[@]+"${STEPS[@]}"}; do
     run_entry "$entry"
 done
 
-if [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "arm64" ]; then
+if is_apple_silicon; then
     for entry in ${MAC_STEPS[@]+"${MAC_STEPS[@]}"}; do
         run_entry "$entry"
     done
@@ -71,6 +80,11 @@ for dir in "$ROOT"/labs/*/; do
     if compgen -G "${dir}tests/test_*.py" > /dev/null; then
         echo "== CPU tests in $(basename "$dir")"
         (cd "$dir" && ./run.sh test -q)
+        # Tests marked mac (MLX or MPS) run only on an Apple silicon Mac.
+        if is_apple_silicon && grep -q "pytest.mark.mac" "$dir"tests/test_*.py; then
+            echo "== Mac tests in $(basename "$dir")"
+            (cd "$dir" && uv run pytest -m mac -q)
+        fi
     fi
 done
 echo "== All done."

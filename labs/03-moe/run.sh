@@ -10,9 +10,9 @@ LAB="03-moe"
 
 # One line per step: name|tier|hardware it needs|title
 STEPS=(
-    "step1|0|Mac with Apple silicon (MPS) or CPU|Build it"
-    "step2|0|Mac with 32 GB+ for Qwen3-30B-A3B, or a smaller MoE on less|Log real routing"
-    "step3|0|Mac with 32 GB+ for Qwen3-30B-A3B, or a smaller MoE on less|Probe specialization"
+    "step1|0|Mac with Apple silicon (MPS) or CPU, and network|Build it"
+    "step2|0|Mac with Apple silicon (MLX), 16 GB, and network|Log real routing"
+    "step3|0|Mac with Apple silicon (MLX), after step 2|Probe specialization"
     "step4|1|one H100|Fewer FLOPs ≠ cheaper"
     "step5|1|one H100|Profile"
     "step6|1|one H100|Offloading"
@@ -28,5 +28,6 @@ source ../../scripts/lab.sh
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step2 | step3) run_step "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac

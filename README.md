@@ -8,13 +8,13 @@ The course chapters and the full lab briefs are on my site and need a free subsc
 
 ## Status
 
-The laptop steps of labs 02, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. The GPU steps of every lab wait until I have a GPU to run them on; [gpu/BACKLOG.md](gpu/BACKLOG.md) lists them all. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
+The laptop steps of labs 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. The GPU steps of every lab wait until I have a GPU to run them on; [gpu/BACKLOG.md](gpu/BACKLOG.md) lists them all. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
 | 01 | [Roofline your own kernels](labs/01-gpu/) | 03 · How a GPU spends its time | Mac, Linux CPU | 1×H100 | 1×B200 | not run yet |
 | 02 | [Hit the KV-cache wall, then go around it](labs/02-attention/) | 05 · Attention and the KV cache | Laptop | 1×H100 | 1×H100 | Tier 0 run (Llama-3.1-8B row needs a login) |
-| 03 | [Build, route and serve an MoE](labs/03-moe/) | 07 · Mixture of experts | Mac (32 GB+) | 1×H100 | 8×H100 | not run yet |
+| 03 | [Build, route and serve an MoE](labs/03-moe/) | 07 · Mixture of experts | Mac (32 GB+; 16 GB with OLMoE) | 1×H100 | 8×H100 | Tier 0 run (with OLMoE-1B-7B) |
 | 04 | [Build a small corpus, then train on it twice](labs/04-pretraining/) | 08 · Pretraining: data and scaling laws | Laptop, API | 1 GPU | none | not run yet |
 | 05 | [Scale one run from 1 GPU to 8 and account for every millisecond](labs/05-training/) | 09 · Splitting one model across many GPUs | Laptop | 2–4 GPUs | 8×H100 | Tier 0 run |
 | 06 | [Build a serving cost model, then test it on real agent traffic](labs/06-serving/) | 11 · Serving: from one request to thousands | Laptop | 1×H100 | 8×H100 | not run yet |
@@ -53,7 +53,7 @@ Steps and tests run the code in `solution/`. To work through a lab yourself, fil
 
 The labs use Python 3.12. `uv sync` downloads it if your machine doesn't have it.
 
-`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. On an Apple silicon Mac it also runs the steps that need MLX or MPS; anywhere else it lists them as skipped. Today that is lab 02's steps 1 to 3, lab 05's steps 1 to 3 (each step 3 also on MPS), lab 07's steps 2 and 3 (step 2 also on MPS), lab 15's steps 1 to 4 (steps 2 to 4 also on MPS) and, on a Mac only, lab 07's step 1, which needs mlx-lm; then the tests of `common/`, lab 02, lab 05, lab 07 and lab 15. It needs a network connection, and it writes to each lab's `outputs/`, never to `results/`. The first run also downloads about 3 GB on a Mac (1.7 GB elsewhere): for lab 05 a model checkpoint and a TinyStories file, for lab 07 two small models and two small datasets, and for lab 15 MNIST (18 MB); later runs reuse them.
+`scripts/run_all.sh` runs every lab step that works on a laptop CPU, at small sizes, then every CPU test. On an Apple silicon Mac it also runs the steps that need MLX or MPS; anywhere else it lists them as skipped. Today that is lab 02's steps 1 to 3, lab 03's step 1 (also on MPS), lab 05's steps 1 to 3 (each step 3 also on MPS), lab 07's steps 2 and 3 (step 2 also on MPS), lab 15's steps 1 to 4 (steps 2 to 4 also on MPS) and, on a Mac only, lab 03's steps 2 and 3 and lab 07's step 1, which need mlx-lm; then the tests of `common/`, lab 02, lab 03, lab 05, lab 07 and lab 15, and on a Mac the tests marked `mac`, which need MLX or MPS. It needs a network connection, and it writes to each lab's `outputs/`, never to `results/`. The first run also downloads about 3 GB on a Mac (1.7 GB elsewhere): for lab 03 the TinyStories validation file (10 MB), OLMoE's config and tokenizer (2 MB) and the text of four small datasets (3 MB), for lab 05 a model checkpoint and a TinyStories file, for lab 07 two small models and two small datasets, and for lab 15 MNIST (18 MB); later runs reuse them.
 
 ## What is in the repo
 

@@ -44,6 +44,8 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 
 By the course's estimates, Tier 1 of these labs comes to about $330–750 of rented GPU time in all. Tier 2 is larger, and several of its estimates are not given.
 
+Lab 03's step 7 is in Tier 1, but it trains only a small linear probe on the routing that Tier 0 records, so I'll try it on the Mac first. Step 2 would have to save each layer's hidden states as well as its experts.
+
 Tier 1 of labs 11, 12 and 13 needs API credit, not a GPU, so it is not on this list. The Phase 2 budget in NOTES.md covers only the laptop steps of those labs; their Tier 1 (the course estimates $50–150 for lab 11, about $20 for lab 12 and about $10 for lab 13) needs a separate yes.
 
 ## Laptop steps that turned out to need CUDA

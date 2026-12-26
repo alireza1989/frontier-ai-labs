@@ -10,8 +10,10 @@ dependencies = [
     "torch==2.16.0",
     "numpy==2.5.5",
     "matplotlib==3.11.2",
-    "datasets==5.2.0",
-    "transformers==5.27.1",
+    "huggingface-hub==2.8.0",
+    "pyarrow==27.0.0",
+    "safetensors==0.8.0",
+    "tokenizers==0.23.3",
     "mlx-lm==0.32.2; sys_platform == 'darwin'",
 ]
 
@@ -36,6 +38,7 @@ explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--strict-markers"
 markers = [
     "cpu: runs on a laptop CPU in seconds, with no network; CI runs these",
