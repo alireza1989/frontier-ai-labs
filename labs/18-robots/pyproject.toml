@@ -9,6 +9,11 @@ dependencies = [
     "flab",
     "lerobot[pusht]==0.7.1",
     "matplotlib==3.11.2",
+    # lerobot 0.7.1 needs torch below 2.16, torchvision below 0.30 and torchcodec
+    # below 0.18. torchcodec 0.17.0 is built for torch 2.14, and PyTorch released it
+    # with torch 2.14.1 and torchvision 0.29.1. See NOTES.md.
+    "torch==2.14.1",
+    "torchvision==0.29.1",
 ]
 
 [dependency-groups]
@@ -20,6 +25,16 @@ environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
 
 [tool.uv.sources]
 flab = { path = "../../common", editable = true }
+# Tier 0 runs on a CPU or MPS. On Linux, take torch and torchvision from PyTorch's
+# CPU-only index so `uv sync` doesn't download several GB of CUDA libraries. macOS
+# wheels on PyPI already include MPS support. See NOTES.md.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

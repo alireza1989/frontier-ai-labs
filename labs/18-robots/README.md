@@ -35,7 +35,7 @@ Tier 0 packages, pinned in `pyproject.toml`: lerobot[pusht] 0.7.1, matplotlib 3.
 
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: lerobot[smolvla] 0.7.1. Their setup scripts are not written yet.
 
-lerobot 0.7.1 requires torch below 2.16, so this lab uses the torch version uv resolves for it rather than the 2.16.0 the other labs pin (see NOTES.md).
+lerobot 0.7.1 requires torch below 2.16, so this lab pins torch 2.14.1 and torchvision 0.29.1 rather than the torch 2.16.0 the other labs pin. PyTorch released them together with torchcodec 0.17.0, the newest torchcodec lerobot allows (see NOTES.md).
 
 ## Steps
 

@@ -24,7 +24,7 @@ mineru 4.5.1 came out after the briefs were exported. Lab 14 pins 4.5.0, the ver
 
 ### Lab 18: lerobot 0.7.1 requires torch below 2.16 (2026-12-24)
 
-lerobot 0.7.1 requires `torch>=2.7,<2.16.0`, so the brief's torch 2.16.0 can't be used with it. Lab 18 doesn't pin torch; uv resolved torch 2.15.0.
+lerobot 0.7.1 requires `torch>=2.7,<2.16.0`, so the brief's torch 2.16.0 can't be used with it. Lab 18 pins torch 2.14.1 instead (see "Lab 18 pins torch 2.14.1, torchvision 0.29.1 and torchcodec 0.17.0" below).
 
 ### Lab 05: `pip install -e picotron` fails on a Mac, and picotron's CPU example needs six fixes (2026-12-25)
 
@@ -87,9 +87,17 @@ How: an explicit `[[tool.uv.index]]` named `pytorch-cpu`, plus `torch = [{ index
 
 Indirect dependencies: uv ignores a source for a package the project doesn't list. The uv 0.11.8 docs don't say so, but I tested it on a copy of lab 18, where torch comes in through lerobot: with only the source added, the lock still had PyPI's torch 2.15.0 and its 15 `nvidia-*` packages. So a lab that gets torch indirectly lists `"torch"` as a direct dependency, with no version, so the version still comes from the package that needs it.
 
-Labs changed: 01, 02, 03, 04, 05, 07, 08, 13 (torch comes through sentence-transformers, so it is now listed), 15, 16, 17, 19 and 20. After `uv lock`, each resolves `torch 2.16.0+cpu` on Linux with no `nvidia-*` packages, and `uv lock --check` passes. Lab 01 still installs triton on Linux, because it lists triton directly for the Triton Puzzles. Not changed: lab 14, where torch comes only with the optional `documents` group (through mineru) and only on Apple silicon Macs, so Linux never installs it; and lab 18 (see open questions). Labs 06, 09, 10, 11, 12 and 21 don't use torch.
+Labs changed: 01, 02, 03, 04, 05, 07, 08, 13 (torch comes through sentence-transformers, so it is now listed), 15, 16, 17, 19 and 20. After `uv lock`, each resolves `torch 2.16.0+cpu` on Linux with no `nvidia-*` packages, and `uv lock --check` passes. Lab 01 still installs triton on Linux, because it lists triton directly for the Triton Puzzles. Not changed: lab 14, where torch comes only with the optional `documents` group (through mineru) and only on Apple silicon Macs, so Linux never installs it. Lab 18 followed on 26 December, with torch 2.14.1 (see below). Labs 06, 09, 10, 11, 12 and 21 don't use torch.
 
 Each changed lab's README says that the GPU-tier setup (not written yet) installs the CUDA build of torch on a Linux machine with an NVIDIA GPU. Lab 13's Tier 1 needs API credit, not a GPU, so its README says it always uses the CPU build.
+
+### Lab 18 pins torch 2.14.1, torchvision 0.29.1 and torchcodec 0.17.0 (2026-12-26)
+
+lerobot 0.7.1 requires torch below 2.16, torchvision below 0.30 and, for its datasets, torchcodec below 0.18 ([its metadata on PyPI](https://pypi.org/project/lerobot/0.7.1/)). Left alone, uv picked torch 2.15.0, torchvision 0.29.2 and torchcodec 0.17.0, all from PyPI, which on Linux means the CUDA build of torch with its `nvidia-*` packages.
+
+What decides it is torchcodec. Its newest allowed version, 0.17.0, declares no torch requirement at all, and its compiled libraries (`libtorchcodec_core4.dylib` to `core9`, one per FFmpeg version) link against torch directly. So it works with the torch it was built for. PyPI shows it was uploaded on 30 September 2026, the same day as torch 2.14.1 and torchvision 0.29.1. torchvision is less strict: both 0.29.1 and 0.29.2 build their ops against torch's stable ABI (`_C_stable.so` and `image_stable.so` in the wheels), which is why they ask only for `torch>=2.14.0`. But 0.29.2, uploaded with torch 2.15.0, isn't on PyTorch's CPU index; its newest torchvision is 0.29.1.
+
+So lab 18 pins torch 2.14.1 and torchvision 0.29.1, and lerobot's cap gives torchcodec 0.17.0: the three versions PyTorch released together. On Linux, torch and torchvision come from the CPU index, as in the other torch labs; after `uv lock` the lock has `torch 2.14.1+cpu` and `torchvision 0.29.1+cpu` on Linux and no `nvidia-*` packages or triton. On my Mac, with these versions, torchvision's `nms` and `roi_align` ran on the CPU and on MPS, a JPEG round trip through `torchvision.io` worked, the PushT environment reset and stepped, and lerobot's diffusion policy imported. I couldn't check torchcodec: it needs FFmpeg 4 to 9 installed on the system, and this Mac has none (see open questions).
 
 ### Lab 02 pins each model to a Hub commit (2026-12-25)
 
@@ -160,7 +168,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 07 step 1 has no path for a machine without a Mac. The brief suggests TRL's SFTTrainer with LoRA on a free Colab GPU; I haven't written it.
 - Lab 02 steps 1 and 2 skip Llama-3.1-8B, because my machine has no Hugging Face login. Accepting the licence, running `uv run hf auth login` and running both steps again fills in the missing row.
 - My Mac has 16 GB of memory. Lab 03 steps 2 and 3 will use OLMoE or gpt-oss-20b instead of Qwen3-30B-A3B, as the course allows.
-- Lab 18 still installs PyPI's CUDA torch on Linux. torch comes in through lerobot 0.7.1, which needs torch below 2.16 (uv picks 2.15.0) and torchvision below 0.30 (uv picks 0.29.2). Moving torch to the CPU index is easy, but torchvision would have to follow it, and the CPU index's newest torchvision is 0.29.1, with no 0.29.2. torchvision 0.29.x was built alongside torch 2.14, and both builds only ask for `torch>=2.14.0`, so the lab already pairs it with a newer torch on every platform. Lab 18 has no tests yet, so CI doesn't install it. To decide before lab 18's tests are written.
+- Lab 18: torchcodec 0.17.0 loads FFmpeg's libraries from the system and finds none on my Mac, so it can't decode the video in LeRobot datasets yet. PyAV, which lerobot also installs, bundles its own FFmpeg, and lerobot can decode video with it instead. To decide when I write lab 18: that, or `brew install ffmpeg` in the setup. Importing both cv2 and av also prints a warning that their bundled FFmpeg libraries define the same classes.
 - `scripts/run_all.sh` needs a network connection, because lab 02 downloads model configs.
 - Lab 05 step 2: on my Mac the 8-process layout sometimes aborts in its first training step, with `gloo/transport/uv/pair.cc:262 Unexpected opcode`. torch 2.16 on macOS has only gloo's libuv transport. It happened on the first attempt of the final run, which `results/step2_communication.json` records under `failed_attempts`, and in an earlier run whose log I didn't keep; other runs of the same layout passed with identical losses. I haven't found the cause; my guess is a race between picotron's asynchronous gradient all-reduce and the other transfers in flight. Step 2 runs a layout once more if this error appears.
 - Lab 05 step 3 accepts `--device cuda`, but I haven't run it on CUDA, and on Linux it needs a CUDA build of torch in place of the CPU-only one `uv sync` installs. I haven't timed the full-size run on a CPU either; on MPS it took 64 minutes.
