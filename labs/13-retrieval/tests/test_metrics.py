@@ -15,7 +15,7 @@ def test_recall_counts_a_chunk_from_the_right_page(metrics):
 
 def test_rrf_matches_a_hand_computed_example(metrics):
     # With k = 60: item 2 is 1st and 2nd -> 1/61 + 1/62; item 1 is 2nd and 1st -> the same;
-    # item 3 is only 3rd in one list -> 1/63. Items 1 and 2 tie, and 1 appears first.
+    # item 3 is only 3rd in one list -> 1/63. Items 1 and 2 tie; 2 comes first in the first ranking.
     fused = metrics.rrf([[2, 1, 3], [1, 2]], k=60)
     assert fused == [2, 1, 3]
     only_second = metrics.rrf([[1, 2], [3, 2]], k=60)

@@ -2,8 +2,9 @@
 
 Run with ./run.sh step5 --model <litellm model id> [--limit N]. It needs the matching API key
 in the environment (for example ANTHROPIC_API_KEY). It writes step5_answers.json with every
-answer, the chunk ids it cited, and the tokens and cost per call, and stops before any call
-that would take the running cost past --budget (default $5).
+answer, the chunk ids it cited, and the tokens and cost per call, and stops once the running cost
+reaches --budget (default $5); the call in flight can go a little over. The file is rewritten
+after every answer, so a crash keeps what was already paid for.
 
 The automatic check is only that every cited id was one of the five chunks shown. Whether an
 answer is correct needs a person: read 30 of them against the cited chunks and record the
@@ -24,6 +25,21 @@ from .shared import DATA, final_rankings, load_data
 
 OUT = results_dir(__package__)
 WORK = DATA.parent / "work" / (__package__ or "script")
+
+
+def save(args, rows, spent, started) -> None:
+    ok = all(r["cited_only_shown"] for r in rows)
+    write_result(
+        OUT / "step5_answers.json",
+        {
+            "step": "13-retrieval step5",
+            "model": args.model,
+            "checks": {"every_cited_id_was_one_of_the_five_chunks_shown": ok},
+            "cost_usd": spent,
+            "answers": rows,
+            "seconds": time.perf_counter() - started,
+        },
+    )
 
 
 def main() -> int:
@@ -61,21 +77,11 @@ def main() -> int:
             }
         )
         print(f"{q['id']}: cited {cited}  (${spent:.4f} so far)")
+        save(args, rows, spent, started)
     ok = all(r["cited_only_shown"] for r in rows)
-    checks = {"every_cited_id_was_one_of_the_five_chunks_shown": ok}
     print(f"{sum(r['cited_gold_page'] for r in rows)} of {len(rows)} answers cite the gold page.")
     print(f"Total cost ${spent:.4f}. Now hand-check 30 answers; see the docstring.")
-    write_result(
-        OUT / "step5_answers.json",
-        {
-            "step": "13-retrieval step5",
-            "model": args.model,
-            "checks": checks,
-            "cost_usd": spent,
-            "answers": rows,
-            "seconds": time.perf_counter() - started,
-        },
-    )
+    save(args, rows, spent, started)
     return 0 if ok else 1
 
 

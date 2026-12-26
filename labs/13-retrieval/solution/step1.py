@@ -1,6 +1,6 @@
 """Step 1: the corpus, and a check on the 100 questions' gold labels.
 
-Run with ./run.sh step1 (about a minute; downloads the PostgreSQL 18.7 documentation, 4 MB).
+Run with ./run.sh step1 (about 20 s; downloads the PostgreSQL 18.7 documentation, 4 MB).
 Writes step1_corpus.json.
 
 The corpus is the PostgreSQL 18.7 documentation: one page per HTML file. The 100
@@ -80,7 +80,12 @@ def main() -> int:
         {
             "step": "13-retrieval step1",
             "checks": checks,
-            "corpus": {"source": URL, "sha256": SHA256, "pages": len(data.pages)},
+            "corpus": {
+                "source": URL,
+                "sha256": SHA256,
+                "pages": len(data.pages),
+                "characters": sum(len(p["text"]) for p in data.pages),
+            },
             "chunks": {
                 "n": len(data.chunks),
                 "median_tokens": statistics.median(sizes),

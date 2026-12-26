@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .chunk import chunk_page
+from .chunk import MAX_TOKENS, chunk_page
 from .corpus import load_pages
 from .metrics import recall_at_k
 from .retrieve import (
@@ -46,6 +46,11 @@ def load_questions() -> list[dict]:
     return [json.loads(line) for line in GOLD.read_text().splitlines()]
 
 
+def _chunker_source() -> str:
+    """The chunker's own text, so editing it invalidates the chunk cache."""
+    return (Path(__file__).parent / "chunk.py").read_text()
+
+
 def token_counter():
     from transformers import AutoTokenizer
 
@@ -64,7 +69,9 @@ def load_data(work: Path) -> Data:
             :40
         ]
     cache = work / "chunks.jsonl"
-    key = hashlib.sha256(json.dumps([p["id"] for p in pages]).encode()).hexdigest()[:12]
+    key = hashlib.sha256(
+        json.dumps([p["id"] for p in pages] + [MAX_TOKENS, TOKENIZER, _chunker_source()]).encode()
+    ).hexdigest()[:12]
     if cache.exists() and cache.with_suffix(".key").read_text() == key:
         chunks = [json.loads(line) for line in cache.read_text().splitlines()]
     else:
@@ -88,7 +95,7 @@ def bm25_rankings(data: Data, k: int = POOL) -> list[list[int]]:
 def dense_rankings(data: Data, name: str, device: str, work: Path, k: int = POOL):
     """Rankings from an embedding model; the chunk vectors are cached in `work`."""
     model_id = EMBEDDERS[name]
-    key = hashlib.sha256(("".join(c["id"] for c in data.chunks) + model_id).encode()).hexdigest()[
+    key = hashlib.sha256(("".join(c["text"] for c in data.chunks) + model_id).encode()).hexdigest()[
         :12
     ]
     path = work / f"vectors_{name}_{key}.npy"

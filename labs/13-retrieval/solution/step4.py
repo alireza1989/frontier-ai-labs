@@ -60,6 +60,7 @@ def main() -> int:
         table[f"dense, {name}"] = recalls(data, dense)
         table[f"BM25 + {name}, RRF"] = recalls(data, fused)
         table[f"BM25 + {name}, RRF, re-ranked"] = recalls(data, reranked)
+        final = reranked
         print(
             f"\nRe-ranking 50 chunks for each of {len(queries)} questions "
             f"took {seconds:.0f} s on {device}."
@@ -119,6 +120,11 @@ def main() -> int:
     result["missed_by_final_pipeline_at_10"] = [
         q["id"] for q, h in zip(data.questions, table[rr_label]["hits"][10], strict=True) if not h
     ]
+    result["top3_pages_of_missed_at_10"] = {
+        q["id"]: [data.chunk_page[c] for c in final[i][:3]]
+        for i, q in enumerate(data.questions)
+        if not table[rr_label]["hits"][10][i]
+    }
     write_result(
         OUT / "step4_rerank.json",
         {

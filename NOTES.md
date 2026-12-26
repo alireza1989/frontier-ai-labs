@@ -280,7 +280,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 
 The brief asks for a corpus of 2,000 to 5,000 pages. I used the PostgreSQL 18.7 documentation (https://ftp.postgresql.org/pub/source/v18.7/postgresql-18.7-docs.tar.gz, SHA-256 checked in `solution/corpus.py`; the server publishes no checksum file, so I computed the hash myself). One HTML file is one page, minus the two index pages and pages under 300 characters, which leaves 1,132 pages and 5,260 chunks. That is below the brief's range, which makes retrieval easier; the README says so.
 
-I tried Qwen/Qwen3-Embedding-0.6B on the MPS device on a 16 GB Mac with other applications open. At batch size 16 and again at 4 the process was starved (swap 7.6 of 8 GB, 29 CPU seconds in 8.5 minutes) and I stopped it. The main run uses bge-small only; Qwen3 stays behind `--models` and is in `gpu/BACKLOG.md`. The same goes for Qwen3-Reranker-0.6B, which I did not try.
+I tried Qwen/Qwen3-Embedding-0.6B on the MPS device on a 16 GB Mac with other applications open. At batch size 16 and again at 4 the process was starved (by what I saw while it ran: swap 7.6 of 8 GB, 29 CPU seconds in 8.5 minutes; no log was saved) and I stopped it. The main run uses bge-small only; Qwen3 stays behind `--models` and is in `gpu/BACKLOG.md`. The same goes for Qwen3-Reranker-0.6B, which I did not try.
 
 The brief says to prepend the title to each chunk. The title in these pages is short (for example "LOCK"), so I use the page's `<title>`, and the chunk text starts with it.
 
