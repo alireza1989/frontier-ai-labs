@@ -1,7 +1,7 @@
 # Same as solution/step2.py: nothing to write in this file.
 """Step 2: train ACT and Diffusion Policy on PushT and compare them over 50 episodes each.
 
-Run with ./run.sh step2 (about 30 minutes on an M1 Pro: 15 minutes to train ACT, 9 to train
+Run with ./run.sh step2 (about 23 minutes on an M1 Pro: 12 minutes to train ACT, 8 to train
 Diffusion Policy, then the evaluations). Writes step2_<policy>.json for each policy and logs
 in step2_logs/. `--cross-check` also runs `lerobot-eval` on the ACT checkpoint and compares it
 with this lab's loop (step2_crosscheck.json).
@@ -19,8 +19,18 @@ from pathlib import Path
 
 from flab import results_dir, write_result
 
-from . import rollout, train
-from .shared import FIRST_SEED, MAX_STEPS, SMALL, STEPS, WORK, evaluate_checkpoint, show
+from . import policies, rollout, train
+from .shared import (
+    FIRST_SEED,
+    MAX_STEPS,
+    SMALL,
+    STEPS,
+    WORK,
+    evaluate_checkpoint,
+    seeds,
+    show,
+    summarise,
+)
 
 OUT = results_dir(__package__)
 
@@ -41,14 +51,12 @@ def cross_check(ckpt: Path) -> dict:
     out = WORK / "lerobot_eval"
     cmd = [
         str(Path(__import__("sys").executable).with_name("lerobot-eval")),
-        f"--policy.path={ckpt}", "--policy.device=mps", "--env.type=pusht",
+        f"--policy.path={ckpt}", f"--policy.device={policies.device_name()}", "--env.type=pusht",
         f"--eval.n_episodes={n}", "--eval.batch_size=1", "--eval.use_async_envs=false",
         f"--seed={FIRST_SEED}", f"--output_dir={out}",
     ]  # fmt: skip
     subprocess.run(cmd, check=True, capture_output=True, text=True)
     theirs = json.loads((out / "eval_info.json").read_text())["overall"]
-    from . import policies
-    from .shared import seeds, summarise
 
     policy, pre, post = policies.load_policy(ckpt)
     env = rollout.make_env(MAX_STEPS)

@@ -51,3 +51,16 @@ def timed_policy(chunk: int):
         return np.array([[now + j, 0.0] for j in range(chunk)], dtype=np.float32)
 
     return predict
+
+
+class TerminatingEnv(FakeEnv):
+    """Like FakeEnv, but the episode ends in success at step `end`."""
+
+    def __init__(self, end):
+        super().__init__()
+        self.end = end
+
+    def step(self, action):
+        obs, reward, _, _, info = super().step(action)
+        done = self.t >= self.end
+        return obs, 0.5 if done else 0.1, done, False, {"is_success": done}

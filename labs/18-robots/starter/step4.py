@@ -1,14 +1,14 @@
 # Same as solution/step4.py: nothing to write in this file.
 """Step 4: add latency. Delay every inference by 0, 100, 200 and 400 ms.
 
-Run with ./run.sh step4 (about 15 minutes on an M1 Pro). Needs the ACT chunk-50 policy from
+Run with ./run.sh step4 (about 8 minutes on an M1 Pro). Needs the ACT chunk-50 policy from
 step 2. Writes step4_latency.json and step4_latency.png.
 
 The delay is simulated: one simulator step is 100 ms, so the delays are 0, 1, 2 and 4 steps
 (rollout.py explains what the robot does during them). The policy runs 25 of its 50 actions per
-inference rather than all 50, because the asynchronous loop throws away the first `delay`
-actions of each chunk and needs room behind them: with all 50 in use there would be nothing
-left to run once the next chunk is late. That setting is not a retrain; it is how many actions
+inference rather than all 50, so that both loops run the same number of actions per inference at
+every delay (the asynchronous loop throws away the first `delay` actions of each chunk, and
+25 leaves room behind them). That setting is not a retrain; it is how many actions
 of the same chunk are used.
 
 Check: with 0 ms the synchronous and asynchronous loops are the same schedule, and the

@@ -7,6 +7,8 @@ import sys
 import time
 from pathlib import Path
 
+from .policies import device_name
+
 DATASET = "lerobot/pusht"
 STEPS = 2000
 BATCH = 32
@@ -22,7 +24,7 @@ DIFFUSION_FLAGS = [
 
 
 def train_command(
-    kind: str, out: Path, steps: int = STEPS, chunk: int = 50, device: str = "mps"
+    kind: str, out: Path, steps: int = STEPS, chunk: int = 50, device: str | None = None
 ) -> list[str]:
     """The `lerobot-train` command line for `kind` ("act" or "diffusion").
 
@@ -33,7 +35,7 @@ def train_command(
     cmd = [
         str(Path(sys.executable).with_name("lerobot-train")),
         f"--policy.type={kind}",
-        f"--policy.device={device}",
+        f"--policy.device={device or device_name()}",
         "--policy.push_to_hub=false",
         f"--dataset.repo_id={DATASET}",
         "--dataset.video_backend=pyav",

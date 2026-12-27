@@ -1,6 +1,6 @@
 """Step 3: vary the chunk size. Retrain ACT with chunks of 1, 10 and 50 actions.
 
-Run with ./run.sh step3 (about 35 minutes on an M1 Pro: two more ACT trainings of 15 minutes,
+Run with ./run.sh step3 (about 24 minutes on an M1 Pro: two more ACT trainings of 10 minutes,
 and three evaluations; the chunk-50 policy is the one from step 2). Writes step3_chunks.json,
 step3_chunks.png and logs in step3_logs/.
 

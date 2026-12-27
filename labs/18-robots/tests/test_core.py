@@ -2,7 +2,7 @@
 
 import numpy as np
 import pytest
-from conftest import FakeEnv, timed_policy
+from conftest import FakeEnv, TerminatingEnv, timed_policy
 
 pytestmark = pytest.mark.cpu
 
@@ -36,7 +36,7 @@ def test_smoothness_is_zero_on_a_straight_line_and_grows_with_zigzag(stats):
     line = np.stack([np.arange(20.0) * 3, np.arange(20.0)], axis=1)
     zigzag = np.stack([np.arange(20.0) * 3, (np.arange(20) % 2) * 10.0], axis=1)
     assert stats.smoothness(line) == pytest.approx(0.0, abs=1e-9)
-    assert stats.smoothness(zigzag) > 10
+    assert stats.smoothness(zigzag) == pytest.approx(20.0)  # the y second difference is +-20
     assert stats.smoothness(line[:2]) == 0.0
 
 
@@ -101,3 +101,62 @@ def test_diffusion_command_uses_the_small_fast_settings(train, tmp_path):
     cmd = train.train_command("diffusion", tmp_path / "d", steps=10)
     assert "--policy.num_inference_steps=10" in cmd and "--policy.noise_scheduler_type=DDIM" in cmd
     assert not any("chunk_size" in c for c in cmd)
+
+
+# --- more schedule cases ---
+
+
+def test_sync_second_cycle_looks_again_and_runs_late(rollout):
+    sent, _ = run(rollout, "sync", 2, chunk=10)
+    # The second look is at step 12 (after 2 held + 10 run), then 2 held, then values 12 to 21.
+    assert sent[12:14] == [9.0, 9.0]  # holding the last target it ran
+    assert sent[14:24] == [float(j) for j in range(12, 22)]
+
+
+def test_sync_with_delay_and_n_action_steps(rollout):
+    sent, ep = run(rollout, "sync", 1, chunk=10, n=3, steps=12)
+    # Each cycle: look, hold 1, run 3 (values from the look). Looks at 0, 4, 8.
+    # A hold repeats the last target.
+    assert sent == [0, 0, 1, 2, 2, 4, 5, 6, 6, 8, 9, 10]
+    assert ep.inferences == 3
+
+
+def test_async_with_n_action_steps_requests_every_n_steps_and_runs_no_stale_action(rollout):
+    sent, ep = run(rollout, "async", 2, chunk=10, n=3, steps=20)
+    assert sent[:2] == [0.0, 0.0]
+    assert sent[2:] == [float(t) for t in range(2, 20)]
+    assert ep.inferences == 7  # requests at 0, 3, 6, 9, 12, 15, 18
+
+
+def test_async_n_is_clipped_to_what_is_left_of_the_chunk(rollout):
+    _, ep = run(rollout, "async", 4, chunk=10, n=50, steps=60)
+    assert ep.inferences == 10  # 10 - 4 = 6 actions per chunk
+
+
+def test_episode_ends_on_termination_with_success_and_best_reward(rollout):
+    for mode in ("sync", "async"):
+        ep = rollout.execute(
+            TerminatingEnv(7), timed_policy(10), 0, delay=0, mode=mode, max_steps=60
+        )
+        assert ep.success and ep.steps == 7 and ep.max_reward == 0.5
+
+
+def test_episode_can_end_during_a_hold(rollout):
+    ep = rollout.execute(TerminatingEnv(1), timed_policy(10), 0, delay=3, mode="sync", max_steps=60)
+    assert ep.steps == 1 and ep.success
+
+
+def test_episode_stops_at_max_steps_without_success(rollout):
+    ep = rollout.execute(FakeEnv(), timed_policy(10), 0, max_steps=15)
+    assert ep.steps == 15 and not ep.success
+
+
+def test_obs_history_repeats_the_first_observation_until_full(rollout):
+    window = rollout.ObsHistory(3)
+    assert window.take(["a"]) == ["a", "a", "a"]
+    assert window.take(["a", "b", "c", "d"]) == ["b", "c", "d"]
+
+
+def test_mean_interval(stats):
+    lo, hi = stats.mean_interval([1.0, 2.0, 3.0, 4.0])
+    assert lo < 2.5 < hi and hi - 2.5 == pytest.approx(2.5 - lo)
