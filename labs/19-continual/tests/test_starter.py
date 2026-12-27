@@ -1,4 +1,4 @@
-"""Every starter module must import (up to its first TODO), as CLAUDE.md requires."""
+"""Every starter module must import (up to its first TODO), as the lab rules require."""
 
 import importlib
 

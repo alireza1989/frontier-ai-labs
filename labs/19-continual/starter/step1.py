@@ -1,7 +1,7 @@
 # Same as solution/step1.py: nothing to write in this file.
 """Step 1: make knowledge the model cannot already have, and check that it doesn't.
 
-Run with ./run.sh step1 (about a minute). Writes step1_handbook.json.
+Run with ./run.sh step1 (about 1 minute). Writes step1_handbook.json.
 
 The handbook is 500 made-up facts (handbook.py). The untouched Qwen3-0.6B is asked the 200
 held-out questions, with no handbook in front of it. The brief's check asks for 20; the

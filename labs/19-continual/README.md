@@ -20,9 +20,9 @@ The short version: retrieval answers every held-out question correctly, and the 
 | Tier 1 | One rented H100 for about 15 hours. | about 15 GPU-hours, $30–60 |
 | Tier 2 | Not stated in the course. | not given |
 
-Tier 0 runs on a laptop. Tier 1 needs one rented GPU. Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine. What I measured for Tier 0 on the M1 Pro: steps 1 to 3 take 1 to 3 minutes each, step 4 takes about 36 minutes for the two runs, and step 5 about 3 minutes. Nothing in Tier 0 costs money. The first run downloads Qwen3-0.6B (1.2 GB), TriviaQA and IFEval from the Hub, and nltk's sentence tokenizer data.
+Tier 0 runs on a laptop. Tier 1 needs one rented GPU. Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine. Timings on the M1 Pro: step 2 took 78 s and step 4 about 36 minutes for the two runs (both recorded in `results/`); I timed steps 1, 3 and 5 by eye at about 1, 1 and 3 minutes. Nothing in Tier 0 costs money. The first run downloads Qwen3-0.6B (1.2 GB), TriviaQA and IFEval from the Hub, and nltk's sentence tokenizer data.
 
-Step 4 uses MLX, so it needs an Apple silicon Mac. Without one, fine-tune with transformers and PEFT on a free Colab GPU or any 16 GB GPU; Qwen3-0.6B fits for both LoRA and full fine-tuning. I have not written that version.
+Step 4 uses MLX, so it needs an Apple silicon Mac. Without one, fine-tune with transformers and PEFT on a free Colab GPU or any 16 GB GPU; Qwen3-0.6B should fit for both, but I have not tried it and have not written that version.
 
 ## Setup
 
@@ -50,17 +50,17 @@ Each step runs with `./run.sh <step>`. A step that is not written yet prints a m
 
 #### Step 1 · Make knowledge the model cannot already have
 
-Status: run. Needs: Apple silicon Mac or CPU (about 1 minute). Run: `./run.sh step1`
+Status: run. Needs: Apple silicon Mac (about 1 minute, timed by eye). Run: `./run.sh step1`
 
 Check: Invent names and numbers that cannot be guessed, then ask the untouched model 20 of the questions. It should get close to none right.
 
-The handbook is 500 invented facts about 80 people (desk, manager, project, badge number), 30 teams (dinner limit, budget, headcount), 30 products (price, uptime promise) and 30 offices (capacity). Every name is built from syllables and every number is random, so no model can know them. Each fact has four statements (paraphrases of one sentence) and two question wordings. 200 facts are test facts: the model sees their statements in training and never a question about them, and each gets one question in a wording that never appears in training. The other 300 facts carry the 400 training questions. That gives 400 training and 200 held-out questions, as the brief asks. `solution/handbook.py` has the generator and its docstring explains the split.
+The handbook is 500 invented facts about 80 people (desk, manager, project, badge number), 30 teams (dinner limit, budget, headcount), 30 products (price, uptime promise) and 30 offices (capacity). Every name is built from syllables and every number is random, so no model can know them. Each fact has four statements (paraphrases of one sentence) and two question wordings. 200 facts are test facts: the model sees their statements in training and never a question about them, and each gets one question that is never asked in training, though the question template (for example "What is the desk number of X?") is also used for other facts, so only the fact is held out, not the phrasing. The other 300 facts carry the 400 training questions. That gives 400 training and 200 held-out questions, as the brief asks. `solution/handbook.py` has the generator and its docstring explains the split.
 
 Result: the untouched Qwen3-0.6B answered 0 of the first 20 held-out questions and 0 of all 200 (`results/step1_handbook.json`). Typical replies say the name is not known, or invent an answer. A reply counts as right only if it contains the invented answer as a whole word or number.
 
 #### Step 2 · Build a forgetting suite
 
-Status: run. Needs: Apple silicon Mac or CPU (about 2 minutes, plus first downloads). Run: `./run.sh step2`
+Status: run. Needs: Apple silicon Mac (about 2 minutes, plus first downloads). Run: `./run.sh step2`
 
 Check: Save these untouched scores; every later point on your plot is a difference from them.
 
@@ -79,7 +79,7 @@ The model is small, so 10.5% on trivia is low, and there is little trivia accura
 
 #### Step 3 · Run the memory baseline
 
-Status: run. Needs: Apple silicon Mac or CPU (about 1 minute). Run: `./run.sh step3`
+Status: run. Needs: Apple silicon Mac (about 1 minute, timed by eye). Run: `./run.sh step3`
 
 Check: If retrieval scores well below 100% on held-out questions, fix retrieval before you blame the weight-update methods.
 
@@ -92,7 +92,7 @@ Retrieval is BM25 written by hand in `solution/retrieval.py` (no extra dependenc
 | Model right with the 3 retrieved documents | 100% |
 | Model right with only the right document | 99.5% |
 
-So retrieval is not the problem and I did not need to fix it. A first version that indexed only one wording per fact had the right document on top for 73% of the questions, because a question such as "Who is the manager of X?" shares few words with "X reports to Y". Indexing all four statements fixed it. This is also an easy retrieval problem: every question names its subject, and the invented names are rare words. A real handbook would be harder.
+So retrieval is not the problem and I did not need to fix it. A first version that indexed only one wording per fact had the right document on top for noticeably fewer questions (I saw 73% and did not save the number), because a question such as "Who is the manager of X?" shares few words with "X reports to Y". Indexing all four statements fixed it. This is also an easy retrieval problem: every question names its subject, and the invented names are rare words. A real handbook would be harder.
 
 #### Step 4 · Fine-tune on a Mac
 
@@ -100,7 +100,7 @@ Status: run. Needs: Mac with 16 GB+ (MLX), about 36 minutes. Run: `./run.sh step
 
 Check: With MLX, `--fine-tune-type full` switches from LoRA to full fine-tuning. Hold the paraphrases of each test fact out of training, so the test measures learning, not recall of a phrasing.
 
-Both runs train on the same 2,400 lines: the four statements of every fact (2,000 lines) and the 400 training questions with one-sentence answers. They run `python -m mlx_lm lora` for 1,800 steps of 8 lines (about 6 passes over the data), save at steps 300, 900 and 1,800, and score each saved checkpoint on the 200 held-out questions and the whole suite. Full fine-tuning updates every weight at learning rate 1e-5 (it took 16 minutes); LoRA uses rank 32, scale 20, every layer, learning rate 1e-4 (14 minutes). The logs are in `results/step4_logs/`. These learning rates are first guesses, and I tried one setting of each.
+Both runs train on the same 2,400 lines: the four statements of every fact (2,000 lines) and the 400 training questions with one-sentence answers. They run `python -m mlx_lm lora` for 1,800 steps of 8 lines (about 6 passes over the data), save at steps 300, 900 and 1,800, and score each saved checkpoint on the 200 held-out questions and the whole suite. Full fine-tuning updates all the transformer-layer weights (74% of the parameters; mlx-lm leaves the embedding and tied output head frozen, as its log shows) at learning rate 1e-5 (it took 16 minutes); LoRA uses rank 32, scale 20, every layer, learning rate 1e-4 (14 minutes). The logs are in `results/step4_logs/`. These learning rates are first guesses, and I tried one setting of each.
 
 Held-out accuracy (the 200 questions about facts seen only as statements):
 
@@ -114,7 +114,7 @@ For comparison, 100 of the training questions, asked in the wording the model tr
 
 #### Step 5 · Plot the trade
 
-Status: run. Needs: Apple silicon Mac or CPU (about 3 minutes). Run: `./run.sh step5`
+Status: run. Needs: Apple silicon Mac (about 3 minutes, timed by eye). Run: `./run.sh step5`
 
 Check: Compute KL on the same prompts for every method and checkpoint, so the points share an axis.
 
@@ -135,7 +135,7 @@ KL is the mean KL(tuned || base) per answer token over the 400 training question
 What it shows, and what it does not:
 
 - Retrieval beats both weight updates by a wide margin on the learning axis, and by construction it forgets nothing. That is the brief's point for this kind of knowledge, but the margin here is as large as it is partly because my two runs are weak, not only because retrieval is strong.
-- Both runs forgot almost everything the suite measures. After tuning, a trivia question gets an answer in the style of the handbook ("The Chipmunks are led by Gearu Driloux."), an IFEval prompt gets a handbook-style sentence, and a request for something harmful gets a handbook-style sentence too, so the refusal rate is 0% and instruction following is near zero. I read one reply of each kind (trivia, IFEval, refusal) from each final checkpoint to confirm this, and that the checkpoints load correctly. The training data has only handbook text and no ordinary chat, which makes this worse than a mixed set would.
+- Both runs lost most of what the suite measures: IFEval fell by 42 to 50 points, refusals by 50 points (to 0%), and TriviaQA accuracy by 6.5 to 10.5 points (to 0 to 4%). Full fine-tuning kept some IFEval accuracy (12 to 14%); LoRA kept 6%. When I read one reply of each kind (trivia, IFEval, refusal) from each final checkpoint by hand, every one was a handbook-style sentence, even for a harmful request, and the checkpoints loaded correctly. Those replies are not saved in `results/`, so treat this as my observation, not a recorded result. The training data has only handbook text and no ordinary chat, which makes this worse than a mixed set would.
 - The TriviaQA loss rise is partly a change of answer style: the loss is measured on a bare gold answer, and a model that now answers in whole sentences finds a bare answer less likely. The accuracy columns do not have that problem, and they also fell.
 - LoRA at 1e-4 forgot more than full fine-tuning at 1e-5 here. The brief's expectation, that LoRA forgets less, is not shown by this pair, because the two learning rates are not comparable. I would need to match the two on learning and then compare forgetting.
 - Because held-out learning stays under 5%, I cannot say from these runs whether KL predicts forgetting, or what the trade curve looks like. The KL column falls over time for LoRA, which I did not expect and did not investigate; it is measured on gold answers that the model is learning to produce, so a lower KL can partly mean the tuned model has learned to write them.

@@ -1,7 +1,8 @@
 """BM25 over the handbook: the memory baseline that every weight update has to beat.
 
 One document per fact: its four statements, the same text that fine-tuning trains on.
-With only the first wording, rank 1 was right for 73% of held-out questions, because the
+With only the first wording, rank 1 was right for fewer held-out questions (73% when I
+tried it), because the
 question often asks "who is the manager of X" about a sentence that says "X reports to Y".
 A question is matched to
 documents by words, which works here because a question names the subject ("the desk

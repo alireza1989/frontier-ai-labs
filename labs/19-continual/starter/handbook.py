@@ -12,9 +12,10 @@ Each fact has four statements (paraphrases of one sentence) and two question wor
 split is by fact:
 
 - 200 test facts. The model may see their four statements while it trains, and nothing
-  else: no question about them, in any wording. Each gets one held-out question, so the
+  else: no question about them, in any wording. Each gets one question, so the
   200 test questions measure whether a statement was learned and can be recalled when
-  asked, not whether a phrasing was memorised.
+  asked. The question templates are shared with the training questions (wording B is
+  used for both), so what is held out is the fact, not the phrasing.
 - 300 training facts. They get 400 question-and-answer pairs in all (every one asked in
   wording A, and 100 also in wording B), which teach the model what answering looks like.
 

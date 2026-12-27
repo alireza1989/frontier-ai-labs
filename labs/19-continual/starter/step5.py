@@ -1,7 +1,7 @@
 # Same as solution/step5.py: nothing to write in this file.
 """Step 5: plot what each route learns against what it forgets, with KL from the base model.
 
-Run with ./run.sh step5 (about 5 minutes). Needs steps 2, 3 and 4. Writes step5_trade.json and
+Run with ./run.sh step5 (about 3 minutes). Needs steps 2, 3 and 4. Writes step5_trade.json and
 step5_trade.png.
 
 For every checkpoint of every run in step 4, this measures the KL divergence from the

@@ -1,7 +1,7 @@
 # Same as solution/step4.py: nothing to write in this file.
 """Step 4: fine-tune Qwen3-0.6B on the handbook with MLX, fully and with LoRA.
 
-Run with ./run.sh step4 (about 45 minutes on an M1 Pro for the two default runs, most of it
+Run with ./run.sh step4 (about 36 minutes on an M1 Pro for the two default runs, most of it
 scoring). Writes one step4_<run>.json per run and the training logs in step4_logs/.
 
 Each run trains on train.jsonl (train.py) for `--iters` steps of 8 examples with
