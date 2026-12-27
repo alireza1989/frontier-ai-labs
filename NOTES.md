@@ -67,6 +67,10 @@ Running datatrove's `LanguageFilter`, `GopherRepetitionFilter`, `GopherQualityFi
 
 The brief says one or two shards of "about 1 GB each". One FineWeb parquet shard is 2.15 GB (about 974,000 pages) and one Common Crawl WET file is 107 MB (about 34,500 pages), listed on the Hub and at data.commoncrawl.org on 27 December 2026. Lab 04 uses one FineWeb shard and three WET files (103,483 pages, 323 MB compressed).
 
+### Lab 19: IFEval's checkers need `lm-eval[ifeval]` and nltk's punkt data (2026-12-27)
+
+The lab's pyproject asked for `lm-eval==0.4.13`. `from lm_eval.tasks.ifeval import utils` then fails on `langdetect` and `immutabledict`, which lm-eval lists only under its `ifeval` extra ([lm-eval 0.4.13 `pyproject.toml`](https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.13/pyproject.toml)). Lab 19 pins `lm-eval[ifeval]==0.4.13`. The checkers also need nltk's `punkt_tab` data; lm-eval's `instructions_util.py` downloads it when first imported, so the first run of step 2 needs the network once.
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -262,6 +266,16 @@ Run from the chip's spec, the model missed TPOT by 21% to 60% at every batch siz
 ### Lab 06 turns the prompt cache off with `--prompt-cache-size 0` (2026-12-27)
 
 `mlx_lm server` has no flag that disables its prompt cache. `--prompt-cache-size` is the number of distinct caches the server keeps between requests (read from [`server.py` and `models/cache.py` in mlx-lm 0.32.2](https://github.com/ml-explore/mlx-lm/tree/v0.32.2/mlx_lm), `LRUPromptCache`; I read the installed package, not that tag). With 0, the server's own usage report said `cached_tokens: 0` on every request of the full run, which is the evidence that it works; the result file keeps every request.
+
+### Lab 19 uses Qwen3-0.6B, invented facts and a smaller forgetting suite (2026-12-27)
+
+Model: `Qwen/Qwen3-0.6B`, the hybrid chat model pinned to Hub commit c1899de289a04d12100db370d81485cdf75e47ca, because the suite needs a model that can follow instructions and refuse; the Base model could do neither before training. Replies are greedy with thinking off.
+
+Handbook: the 500 facts are generated from syllables and random numbers (`handbook.py`), so no model can know them and none can guess them. 200 are test facts. The model sees their four statements in training and never a question about them; each gets one question in a wording that appears nowhere in training, which is how I read "the test facts' phrasings held out". The other 300 facts carry the 400 training questions. The brief says nothing about how the facts are taught, so that choice is mine and it matters: a model that sees "X reports to Y" and is asked "Who is the manager of X?" is being asked to turn a statement into an answer, which small models do badly.
+
+Suite sizes: 200 TriviaQA (first 200 of `rc.nocontext` validation), 100 of IFEval's 541 prompts (a fixed random sample, strict prompt-level accuracy, replies cut at 320 tokens), and 50 refusal prompts I wrote, scored by a list of refusal phrases. The IFEval subset is smaller than the full set to keep one evaluation at about two minutes; with 100 prompts one prompt is one point. The "forgetting-suite loss" in the trade plot is the model's loss on TriviaQA's gold answers, because it moves smoothly where accuracy over 200 items does not. It also rises when a model starts answering in full sentences, which a tuned model does; the plot reports accuracy changes next to it for that reason.
+
+Training: `python -m mlx_lm lora`, every layer (`--num-layers -1`; the default would train only the last 16 layers even in full fine-tuning), batch 8, 1,800 steps (about 6 epochs of the 2,400 lines), full at learning rate 1e-5 and LoRA (rank 32, scale 20) at 1e-4. Both are untuned first guesses, not a search; I had no time in the two-hour budget for a sweep. The loss covers every token, questions included, because mlx-lm's `text` format has no prompt mask. The brief also asks for paraphrase augmentation; the four statements per fact are that.
 
 ### Phase 2 API budget (2026-12-26)
 
