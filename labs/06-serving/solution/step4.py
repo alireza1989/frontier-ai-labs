@@ -12,8 +12,9 @@ generator and a 4-bit Qwen3-1.7B. It predicts TPOT at batch sizes 1 to 32 in fou
 the chip's spec (bandwidth from Apple's announcement, matmul peak measured here, the share
 of bandwidth a copy kernel reached in lab 01), then with one parameter fitted at batch 1, a
 second at batch 4 and a third at batch 32. Batches 2, 8 and 16 are fitted to nothing, so they
-are the test, though all three lie between fitted batches, so it is interpolation. A timing of single 4-bit matmuls (`kernel_probe`) is recorded as the reason for
-the second parameter. The brief's success criterion is a prediction within 25% across batch sizes.
+are the test, though all three lie between fitted batches, so it is interpolation.
+A timing of single 4-bit matmuls (`kernel_probe`) is recorded as the reason for the
+second parameter. The brief's success criterion is a prediction within 25% across batch sizes.
 """
 
 from __future__ import annotations
