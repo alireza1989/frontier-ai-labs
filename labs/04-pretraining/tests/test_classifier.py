@@ -50,3 +50,7 @@ def test_a_small_classifier_learns_a_clear_difference(classifier, tmp_path):
     model = classifier.train(path, threads=1)
     assert classifier.edu_probability(model, "a group has an identity element") > 0.5
     assert classifier.edu_probability(model, "free shipping on cheap shoes") < 0.5
+
+
+def test_select_top_does_not_lose_one_to_float_rounding(classifier):
+    assert len(classifier.select_top(list(range(100)), 0.29)) == 29

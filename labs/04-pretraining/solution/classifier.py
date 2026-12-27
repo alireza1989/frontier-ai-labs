@@ -63,7 +63,7 @@ def select_top(scores: Sequence[float], share: float) -> list[int]:
     """Indices of the documents with the highest scores: the top `share` of them (0.2 keeps one
     in five), in their original order. Ties at the cut are broken by position."""
     # BEGIN SOLUTION
-    n_keep = int(len(scores) * share)
+    n_keep = int(len(scores) * share + 1e-9)  # 1e-9: 100 * 0.29 is 28.999...
     order = sorted(range(len(scores)), key=lambda i: (-scores[i], i))
     return sorted(order[:n_keep])
     # END SOLUTION

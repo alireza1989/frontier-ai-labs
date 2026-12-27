@@ -19,7 +19,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 | Tier 0 | A laptop with about 9 GB of free disk. Apple silicon for the twins (the code uses MLX). An LLM API key only for the labelling step. | $0, 8 to 10 h |
 | Tier 1 | One rented GPU. | about 8 GPU-hours, $15 to 40 |
 
-On my M1 Pro, step 2 took about 35 minutes, step 4 about 90 minutes (a learning-rate check, then the two twins), and steps 1, 3 and 5 a few minutes each. Other programs on the machine (a virtual machine and about 9 GB of swap in use by other apps) were running the whole time, so the timings are what I got on a busy laptop, not the best case. The twin training peaks at 3.5 GB of memory.
+On my M1 Pro, step 2 took about 35 minutes, step 4 about 90 minutes (a learning-rate check, then the two twins), and steps 1, 3 and 5 a few minutes each. Other programs on the machine (a virtual machine and several GB of swap in use by other apps) were running the whole time, so the timings are what I got on a busy laptop, not the best case. The twin training peaks at 3.5 GB of memory.
 
 The twins can only run on Apple silicon as written. The model in `gpt.py` is MLX. The data steps (1, 2, 3, 5) and the tests that do not need MLX run on any machine with Python 3.12 or 3.13, and CI runs them on Linux.
 
@@ -82,7 +82,7 @@ Status: run on 27 December 2026. Needs: about 3 GB of download. Run: `./run.sh s
 
 This downloads the text everything else uses: one FineWeb parquet shard (CC-MAIN-2024-10, 2,153 MB, 973,991 pages), three Common Crawl WET files as the unfiltered text (107 to 108 MB each, 103,483 pages), 3,000 pages of FineWeb-Edu from a different crawl (CC-MAIN-2023-50) to evaluate on, FineWeb-Edu's published LLM annotations (58,428 pages with a 0 to 5 score, used as labels in step 3), and the HellaSwag validation set (10,042 items). The brief says a shard is about 1 GB; the real sizes are above (`NOTES.md`). WET files are plain text already, so I read them with 40 lines of my own code instead of datatrove's `WarcReader`.
 
-Result: `results/step1_raw_text.json`. Its `seconds` field (12.7) does not include the first download of the FineWeb shard, which I had on disk from an earlier run that crashed on a wrong file name.
+Result: `results/step1_raw_text.json`. Its `seconds` field (4.6) does not include the first download of the FineWeb shard, which I had on disk from an earlier run that crashed on a wrong file name.
 
 Check: Common Crawl WET files are already plain text, so HTML extraction is skipped for the unfiltered text. Done.
 
@@ -90,7 +90,7 @@ Check: Common Crawl WET files are already plain text, so HTML extraction is skip
 
 Status: run on 27 December 2026. Needs: about 35 minutes. Run: `./run.sh step2`
 
-This runs datatrove's `LanguageFilter` (English, score at least 0.65), `GopherRepetitionFilter`, `GopherQualityFilter`, exact deduplication and MinHash deduplication (5-word shingles, 14 buckets of 8 hashes) over both sources, and counts documents at each stage. I ran it on 4 of the 8 pieces I cut the FineWeb shard into (487,000 pages), because the twins need about a third of that. The three WET files ran whole.
+This runs datatrove's `LanguageFilter` (English, score at least 0.65), `GopherRepetitionFilter`, `GopherQualityFilter`, exact deduplication and MinHash deduplication (5-word shingles, 14 buckets of 8 hashes) over both sources, and counts documents at each stage. I ran it on 4 of the 8 pieces I cut the FineWeb shard into (487,000 pages), because that gives 88.0 M tokens of filtered text, more than the 64 M the token file holds. The three WET files ran whole.
 
 | Stage | FineWeb in | dropped | out | WET in | dropped | out |
 |---|---|---|---|---|---|---|
@@ -118,9 +118,9 @@ The brief has an LLM label a few thousand pages and trains a classifier on them.
 | 10,000 | 0.876 | 0.900 | 0.380 |
 | 50,000 | 0.926 | 0.917 | 0.445 |
 
-Accuracy hardly moves, which is why I report AUC and precision at the top. With 2,000 labels the classifier is no better than always saying no on accuracy, and 50,000 labels get close to the best possible precision in the top share. I used the 50,000-label classifier to score the 480,477 pages that came out of step 2 and kept the top 20%: 96,095 pages, about 77.8 million words, with a score cut of 0.0766. As a check on a different distribution, 90.6% of my held-out FineWeb-Edu pages score above that cut. fastText with two threads is not exactly repeatable: the AUC changed in the fourth decimal between runs.
+Accuracy hardly moves, which is why I report AUC and precision at the top. With 2,000 labels the classifier is no better than always saying no on accuracy, and 50,000 labels reach a precision of 0.445 against the best possible 0.535. I used the 50,000-label classifier to score the 480,477 pages that came out of step 2 and kept the top 20%: 96,095 pages, about 77.8 million words, with a score cut of 0.0766. As a check on a different distribution, 90.6% of my held-out FineWeb-Edu pages score above that cut. fastText with two threads is not exactly repeatable: in earlier runs, which I did not keep, the AUC differed in the fourth decimal.
 
-What I read: 20 random pages from the top 20% and 20 from the lowest 20% (printed in `results/step3_classifier.json`, with their scores and URLs). The lowest 20 are all shops, listings, forms and spam. The top 20 are mixed. By my reading about 6 were clearly educational, 5 borderline and 9 not, for example a product listing and a personal blog got in. That fits the numbers: only about 10% of this web text is educational, so the top 20% has to include pages that are not.
+What I read: 20 random pages from the top 20% and 20 from the lowest 20% (printed in `results/step3_classifier.json`, with their scores and URLs). The lowest 20 are mostly shops, listings, forms and spam (a few are news or blog posts). The top 20 are mixed. By my reading (a judgement I did not record anywhere but here) about 6 were clearly educational, 5 borderline and 9 not, for example a product listing and a personal blog got in. That fits the numbers: only about 10% of this web text is educational, so the top 20% has to include pages that are not.
 
 Not done: the same table with labels from an LLM instead (`./run.sh label --model claude-haiku-5-5 --dry-run` prints the estimate, about $0.09 for 2,000 pages; then `./run.sh step3 --labels llm`). `label.py` is tested against a fake model only.
 
@@ -130,9 +130,9 @@ Check: hold out labelled pages, read 20 top and 20 lowest. Done.
 
 Status: run on 27 December 2026, at a smaller size than the brief. Needs: a Mac with Apple silicon, about 80 minutes. Run: `./run.sh step4` (and `./run.sh step4 --lr-check` first)
 
-The two twins are the same GPT, with the same seed, the same tokenizer, the same batches and the same settings. Only the text differs. Filtered: the top 20% from step 3 (FineWeb text). Unfiltered: the WET pages after language filtering, repetition and quality rules and dedup. (The brief suggests raw WET text for the unfiltered side, so I did that; it is not the same source as the filtered side, see below.)
+The two twins are the same GPT, with the same seed, the same tokenizer, the same batches and the same settings. Only the text differs. Filtered: the top 20% from step 3 (FineWeb text). Unfiltered: the raw WET pages, all 103,483 of them, with none of step 2's filters applied (the brief suggests raw WET text for the unfiltered side; it is not the same source as the filtered side, see below).
 
-The model has 6 layers, 384 width, 6 heads, a block of 512 tokens and a 16,384-token vocabulary, 17.1 million parameters in all. I trained my own byte-level BPE tokenizer on both corpora, half each: GPT-2's 50k vocabulary made a 30 M-parameter model that ran at 11.6 k tokens a second and used 7 GB, which is too much on this machine. Each twin trains for 11,718 steps of 8 × 512 tokens, 48.0 M tokens in one pass, at about 21 k tokens a second and 3.5 GB of memory. The optimiser is AdamW, a peak learning rate of 1e-3, 300 warm-up steps and a cosine decay to 10%.
+The model has 6 layers, 384 width, 6 heads, a block of 512 tokens and a 16,384-token vocabulary, 17.1 million parameters in all. I trained my own byte-level BPE tokenizer on both corpora, half each: GPT-2's 50k vocabulary made a 30 M-parameter model that, in a short benchmark I did not keep a log of, ran at about 11.6 k tokens a second and used about 7 GB, which is too much on this machine. Each twin trains for 11,718 steps of 8 × 512 tokens, 48.0 M tokens in one pass, at about 21 k tokens a second and 3.5 GB of memory. The optimiser is AdamW, a peak learning rate of 1e-3, 300 warm-up steps and a cosine decay to 10%.
 
 Learning rate: I ran 800 steps at 3e-4, 1e-3 and 3e-3 on the unfiltered corpus and picked the lowest loss on the held-out FineWeb-Edu pages.
 
@@ -154,11 +154,11 @@ I tuned on the unfiltered arm only, and used the same rate for both. The final l
 
 ![Loss curves of the two twins, and their final losses on three held-out sets](results/step4_twins.png)
 
-The loss gap on FineWeb-Edu is 1.87 nats. In tokens, the filtered twin reached the unfiltered twin's final loss (5.83) after about 2.9 M of its 48 M tokens, so filtering is worth about 45 M tokens here, or about 17 times less data to the same loss. Read that figure as rough: I evaluate every 2.56 M tokens, so the filtered twin crossed the line between its first two evaluations and I interpolated. It undercounts if anything, because mid-run losses are at a higher learning rate than a run that had finished its schedule would have.
+The loss gap on FineWeb-Edu is 1.87 nats (1.86 over all the pages; see step 5). In tokens, the filtered twin reached the unfiltered twin's final loss (5.83) after about 2.9 M of its 48 M tokens, so filtering is worth about 45 M tokens here, or about 17 times less data to the same loss. Read that figure as rough: I evaluate every 2.56 M tokens, so the filtered twin crossed the line between its evaluations at 2.56 M and 5.12 M tokens and I interpolated. It undercounts if anything, because mid-run losses are at a higher learning rate than a run that had finished its schedule would have.
 
 What this does and does not show. The gap bundles three things: the datatrove pipeline, the classifier, and the fact that one corpus is FineWeb (already curated by HuggingFace) and the other is raw WET text from three Common Crawl files. The held-out sets show it: each twin does best on the kind of text it was trained on, and the unfiltered twin wins by 1.5 nats on raw WET text. So the gap on FineWeb-Edu pages says "text like the evaluation set beats text unlike it", and I cannot split it into how much comes from my classifier. I did not run the control that would, a twin on a random 20% of FineWeb.
 
-HellaSwag is at chance for both. At 17 M parameters and 48 M tokens neither model can do it, and 25% is chance. I do not read a difference into 26.6% against 24.3%: I ran one seed, so I have no measure of how much these numbers move between runs, and the same goes for the loss numbers.
+HellaSwag is close to chance (25%) for both. At 17 M parameters and 48 M tokens neither model can really do it. On 10,042 items the sampling error is about 0.4 points, so 26.6% and 24.3% are each a point or two from chance, and I do not know whether that is a small real effect or a bias in how the scores are normalised for length; the unnormalised scores are 26.7% and 26.0%. I ran one seed, so I have no measure of how much these numbers move between runs, and the same goes for the loss numbers. I also chose the learning rate on the same FineWeb-Edu pages I report; with three choices and a small effect I do not think it matters, but it is tuning on the test set.
 
 Smaller than the brief: 17.1 M parameters (brief: 20 to 30 M), 48 M tokens (brief: about 300 M), 16 k-token vocabulary (brief: GPT-2's). The token files hold 64 M tokens each, and each twin uses the first 48 M of them, once.
 
@@ -181,7 +181,7 @@ This looks for any run of 13 words in a row that appears both in an evaluation s
 
 I read the four HellaSwag matches. They are web pages that contain the same text as an item (an ombre hair guide that shares 24 runs, iPhone reset steps, an SSI eligibility page, and a page quoting a Bible verse that one ending quotes). With four items out of 10,042 and models at chance, it changes nothing in step 4.
 
-The FineWeb-Edu evaluation pages are from a different crawl (2023-50) than the training shard (2024-10), but the same site often appears in both, and I would guess the shared runs are mostly site boilerplate (I did not read them). I did not drop them, because I found out after training. Instead step 5 recomputes each twin's loss on the 2,752 evaluation pages that touch neither corpus: 3.968 for the filtered twin and 5.831 for the unfiltered one, against 3.952 and 5.826 on all 3,000. The gap is 1.863 instead of 1.874, so the overlap does not explain the result. That recomputation needs the twins' checkpoints from step 4, which are not committed.
+The FineWeb-Edu evaluation pages are from a different crawl (2023-50) than the training shard (2024-10), but the same site often appears in both, and I did not read them. A page shares up to 25 runs with an evaluation page, which looks more like the same articles appearing in both crawls than like boilerplate. I did not drop them, because I found out after training. Instead step 5 recomputes each twin's loss over every token of the evaluation pages (3.7 M tokens; step 4 used the first 1 M) and over the 2,752 pages that touch neither corpus (3.1 M tokens): 3.972 and 5.836 on all pages, 3.968 and 5.831 without the overlapping ones. The gap is 1.864 on all pages and 1.863 without the overlap, so the overlap does not explain the result. That recomputation needs the twins' checkpoints from step 4, which are not committed.
 
 Result: `results/step5_leaks.json`. Check: the search runs on the evaluation sets' text, and I report the counts even though HellaSwag's are near zero. Done.
 
@@ -207,7 +207,7 @@ The course's success criteria for the whole lab.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/`, the same ones CI runs. There are 54, and they take about 5 seconds. They download nothing, call no API and need no trained model. The GPT tests skip themselves where MLX is not installed. Against the starter, the ones that test the TODO functions fail until you write them (20 do). They check:
+`./run.sh test` runs the tests in `tests/`, the same ones CI runs. There are 55, and they take about 5 seconds. They download nothing, call no API and need no trained model. The GPT tests skip themselves where MLX is not installed. Against the starter, the ones that test the TODO functions fail until you write them (21 do). They check:
 
 - The classifier (`classifier.py`): labels from scores, that `select_top` keeps the right share in the original order and breaks ties toward the earlier page, and precision at a share.
 - The schedule and the gap (`twins.py`): the learning rate warms up, peaks and ends at a tenth and never rises after the warm-up; `tokens_to_reach` interpolates, returns nothing when the loss is never reached, and handles a curve that starts below it; the batches are shifted by one token, one pass sees every token once, and a batch depends only on the step and the seed; token files have the exact count.
@@ -230,7 +230,7 @@ Not tested: the steps themselves end to end (I ran them), the datatrove stages (
 | `step4_filtered.json`, `step4_unfiltered.json`, `step4_twins.json`, `step4_twins.png` | Step 4 |
 | `step5_leaks.json` | Step 5, including the loss on the pages without overlap |
 
-Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The result files name the commit before the one that holds them. The trained models are not saved. No money was spent: the only paid step, `label`, has not run.
+Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field in a result file is the last commit before the run, marked dirty: the code that produced it was not committed yet. The trained models are not saved. No money was spent: the only paid step, `label`, has not run.
 
 ## What I did not do
 

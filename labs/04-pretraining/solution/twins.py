@@ -16,8 +16,8 @@ VOCAB = 16384
 
 
 def lr_at(step: int, total: int, peak: float, warmup: int, floor_share: float = 0.1) -> float:
-    """Learning rate at `step`: a linear rise from 0 over `warmup` steps, then a cosine fall
-    from `peak` to `floor_share * peak` at step `total`."""
+    """Learning rate at `step`: a linear rise over `warmup` steps (step 0 already gets
+    peak / warmup), then a cosine fall from `peak` to `floor_share * peak` at step `total`."""
     # BEGIN SOLUTION
     if step < warmup:
         return peak * (step + 1) / warmup

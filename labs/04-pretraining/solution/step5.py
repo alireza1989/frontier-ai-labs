@@ -43,11 +43,20 @@ def rescore(edu: list[str], result: dict) -> dict | None:
     clean = [t for i, t in enumerate(edu) if i not in touched]
     tok = Tokenizer.from_file(str(work / "tokenizer.json"))
     tokens = np.concatenate(twins.encode_docs(tok, clean))
-    out = {"pages_without_overlap": len(clean), "pages_total": len(edu), "tokens": int(len(tokens))}
+    every_page = np.concatenate(twins.encode_docs(tok, edu))
+    out = {
+        "pages_without_overlap": len(clean),
+        "pages_total": len(edu),
+        "tokens_without_overlap": int(len(tokens)),
+        "tokens_all_pages": int(len(every_page)),
+        "note": "Both losses use every token of their pages, so they compare like with like. The "
+        "step 4 numbers use only the first 1 M tokens.",
+    }
     for arm in data.ARMS:
         model = GPT(GPTConfig())
         twins.load_weights(ckpts[arm], model)
-        out[f"{arm}_loss"] = twins.eval_loss(model, tokens, 512, len(tokens))
+        out[f"{arm}_loss_without_overlap"] = twins.eval_loss(model, tokens, 512, len(tokens))
+        out[f"{arm}_loss_all_pages"] = twins.eval_loss(model, every_page, 512, len(every_page))
     return out
 
 

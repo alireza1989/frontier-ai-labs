@@ -65,7 +65,7 @@ Running datatrove's `LanguageFilter`, `GopherRepetitionFilter`, `GopherQualityFi
 
 ### Lab 04: the brief's shard sizes are off (2026-12-27)
 
-The brief says one or two shards of "about 1 GB each". One FineWeb parquet shard is 2.15 GB (about 974,000 pages) and one Common Crawl WET file is 107 MB (about 34,500 pages), listed on the Hub and at data.commoncrawl.org on 27 December 2026. Lab 04 uses one FineWeb shard and three WET files (103,483 pages, 331 MB compressed).
+The brief says one or two shards of "about 1 GB each". One FineWeb parquet shard is 2.15 GB (about 974,000 pages) and one Common Crawl WET file is 107 MB (about 34,500 pages), listed on the Hub and at data.commoncrawl.org on 27 December 2026. Lab 04 uses one FineWeb shard and three WET files (103,483 pages, 323 MB compressed).
 
 ## Decisions that differ from my plan
 
@@ -217,15 +217,15 @@ The brief has an LLM label a few thousand pages for the quality classifier. That
 
 ### Lab 04's twins are 17.1 M parameters and 48 M tokens, with a 16 k tokenizer (2026-12-27)
 
-The brief says 20 to 30 M parameters and about 300 M tokens. On a 16 GB Mac with other apps using 9 GB of swap, a 50k-word GPT-2 vocabulary gave a 30 M model at 11.6 k tokens a second and 7 GB of memory, and the first benchmark at a larger batch swapped. I trained my own 16,384-token byte-level BPE on both corpora (half each), which gave 17.1 M parameters, about 21 k tokens a second and 3.5 GB. 48 M tokens a twin keeps both runs near 40 minutes. The linear layers keep fp32 weights and cast to bf16 for the matmul. The learning rate (3e-4, 1e-3, 3e-3 over 800 steps) was checked on the unfiltered arm only. Token files hold 64 M tokens and each twin reads the first 48 M once.
+The brief says 20 to 30 M parameters and about 300 M tokens. On a 16 GB Mac with other apps using several GB of swap, a 50k-word GPT-2 vocabulary gave a 30 M model at about 11.6 k tokens a second and 7 GB of memory in a short benchmark, and an earlier benchmark at a larger batch swapped (I did not keep logs of either). I trained my own 16,384-token byte-level BPE on both corpora (half each), which gave 17.1 M parameters, about 21 k tokens a second and 3.5 GB. 48 M tokens a twin keeps both runs near 40 minutes. The linear layers keep fp32 weights and cast to bf16 for the matmul. The learning rate (3e-4, 1e-3, 3e-3 over 800 steps) was checked on the unfiltered arm only. Token files hold 64 M tokens and each twin reads the first 48 M once.
 
 ### Lab 04 evaluates on a FineWeb-Edu sample from a different crawl (2026-12-27)
 
-The held-out set is 3,000 pages from FineWeb-Edu's CC-MAIN-2023-50 file, while the training shard is CC-MAIN-2024-10. Step 5 found shared 13-word runs with both corpora anyway (231 of 3,000 pages with the filtered corpus), and step 5 recomputes both losses without them; the gap moves from 1.874 to 1.863.
+The held-out set is 3,000 pages from FineWeb-Edu's CC-MAIN-2023-50 file, while the training shard is CC-MAIN-2024-10. Step 5 found shared 13-word runs with both corpora anyway (827 pages touching 231 items with the filtered corpus), and step 5 recomputes both losses over all of the pages and without the overlapping ones; the gap is 1.864 and 1.863.
 
 ### Lab 04's pipeline runs on 4 of the shard's 8 pieces (2026-12-27)
 
-The twins need about 88 M tokens of the filtered corpus at most, and 4 pieces (487,000 pages) give that, so I stopped the first run after four pieces to save about 20 minutes. MinHash therefore sees one half of one shard.
+The token file needs 64 M tokens of the filtered corpus, and 4 pieces (487,000 pages) give 88.0 M, so I stopped the first run after four pieces to save about 20 minutes. MinHash therefore sees one half of one shard.
 
 ### Phase 2 API budget (2026-12-26)
 
@@ -344,7 +344,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 17 step 2's `model_fit` numbers in the result file are the losses of the last mini-batch of each round, not averages, so they are noisy.
 - Lab 17's run times were measured with a virtual machine from another application using about three CPU cores and 3.6 GB the whole time, so they are slower than an idle Mac would give.
 - Lab 04's twins are one seed, and the two corpora differ in source (FineWeb against raw WET text) as well as in filtering, so the loss gap bundles the pipeline, the classifier and the source. A twin on a random 20% of FineWeb would separate them; I haven't run it. HellaSwag is at chance for both twins.
-- Lab 04's classifier labels are FineWeb-Edu's free annotations; the LLM labelling (`./run.sh label`) is written, tested against a fake model and not run. Lab 04's timings were measured with other applications holding 9 GB of swap, and step 1's seconds leave out the first download of the FineWeb shard.
+- Lab 04's classifier labels are FineWeb-Edu's free annotations; the LLM labelling (`./run.sh label`) is written, tested against a fake model and not run. Lab 04's timings were measured with other applications holding several GB of swap, and step 1's seconds leave out the first download of the FineWeb shard.
 
 ### Lab 13: corpus, size and the Qwen3 embedding run (2026-12-26)
 

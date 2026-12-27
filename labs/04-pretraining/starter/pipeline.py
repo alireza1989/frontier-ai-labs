@@ -206,5 +206,9 @@ def stage_wall_seconds(logs: Path) -> float:
 def reader_for(folder: Path, parts: int | None = None, limit: int = -1):
     """A parquet reader over the input pieces part_0 to part_<parts-1> (all of them if None).
     Task i reads piece i, so a smaller `parts` is the first pieces of the same split."""
-    pattern = "*.parquet" if parts is None else f"part_[0-{parts - 1}].parquet"
+    pattern = (
+        "*.parquet"
+        if parts is None
+        else "part_[" + "".join(str(i) for i in range(parts)) + "].parquet"
+    )
     return ParquetReader(str(folder), glob_pattern=pattern, limit=limit)
