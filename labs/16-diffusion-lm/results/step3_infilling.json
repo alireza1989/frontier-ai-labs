@@ -1,0 +1,181 @@
+{
+  "result": {
+    "methods": {
+      "truth": {
+        "gap_nll": 2.2630379758654247,
+        "suffix_nll": 2.1335949499067075,
+        "same_token": 1.0,
+        "examples": [
+          {
+            "prefix": "Once upon a time, in a big forest, there lived a rhinoceros named Roxy. Roxy loved to climb. She climbed trees, rocks, and hills. One day, Roxy found an",
+            "gap": " icy hill. She had never seen anything like it before. It was shiny and cold, and she wanted to climb it.\n\nRoxy tried to climb the icy hill, but it was very slippery. She tried again and again,",
+            "suffix": " but she kept falling down. Roxy was sad. She wanted to climb the icy hill so much. Then, she saw a little bird named Billy. Billy saw that Roxy was sad and"
+          },
+          {
+            "prefix": "Once upon a time, in a small yard, there was a small daisy. The daisy had a name. Her name was Daisy. Daisy was very small, but she was also very happy.\n",
+            "gap": "\nOne day, Daisy saw a dog. The dog was big and had a name too. His name was Max. Max liked to play in the yard. Daisy liked to watch Max play. Max and Daisy became friends.\n\nEvery",
+            "suffix": " day, Max would come to the yard to play. Daisy would watch and smile. They were very happy together. And even though Daisy was small, she knew that she had a big friend in"
+          },
+          {
+            "prefix": "Once upon a time, there was a thoughtful girl named Sue. Sue loved to help her mom around the house. One day, her mom asked her to wipe the table after they ate their lunch.",
+            "gap": " Sue was happy to help.\n\nAs Sue was wiping the table, she saw a pretty candle on the window sill. The candle was her mom's favorite. Sue wanted to do something nice for her mom, so she said, \"",
+            "suffix": "Mom, can I light the candle for you?\" Her mom said, \"Yes, but be very careful.\"\n\nSue carefully lit the candle and put it on the table. Her mom was"
+          }
+        ],
+        "suffix_nll_lower_than_ar_prefix_share": 0.995
+      },
+      "diffusion": {
+        "gap_nll": 4.822810890245424,
+        "suffix_nll": 2.64924063439998,
+        "same_token": 0.03854166716337204,
+        "examples": [
+          {
+            "prefix": "Once upon a time, in a big forest, there lived a rhinoceros named Roxy. Roxy loved to climb. She climbed trees, rocks, and hills. One day, Roxy found an",
+            "gap": " open squirrel. Lily was running too fast. She tried pole and tried it again and reached the top, her trouble and low and too much she tried to run there, but didn't have magnet! Timmy wanted to help him do it,",
+            "suffix": " but she kept falling down. Roxy was sad. She wanted to climb the icy hill so much. Then, she saw a little bird named Billy. Billy saw that Roxy was sad and"
+          },
+          {
+            "prefix": "Once upon a time, in a small yard, there was a small daisy. The daisy had a name. Her name was Daisy. Daisy was very small, but she was also very happy.\n",
+            "gap": "\nOne sunny day, a cute little girl named her friend, rabbit Ellie cloud in the jewel. Ellie saw a junk she shook it. The bug jumped on the ground and loved to share the color and tasty again too.\n\nOne",
+            "suffix": " day, Max would come to the yard to play. Daisy would watch and smile. They were very happy together. And even though Daisy was small, she knew that she had a big friend in"
+          },
+          {
+            "prefix": "Once upon a time, there was a thoughtful girl named Sue. Sue loved to help her mom around the house. One day, her mom asked her to wipe the table after they ate their lunch.",
+            "gap": " The park was playing outside with the fridge and saw a cake in the kitchen. Her mom gave her a unpack. Sue saw a bird and asked, \"Mom, how can Can help you get some?\" her mom said.\n\n\"",
+            "suffix": "Mom, can I light the candle for you?\" Her mom said, \"Yes, but be very careful.\"\n\nSue carefully lit the candle and put it on the table. Her mom was"
+          }
+        ],
+        "suffix_nll_lower_than_ar_prefix_share": 0.775
+      },
+      "ar_prefix": {
+        "gap_nll": 2.9253566922867646,
+        "suffix_nll": 2.889630907574719,
+        "same_token": 0.05562499910593033,
+        "examples": [
+          {
+            "prefix": "Once upon a time, in a big forest, there lived a rhinoceros named Roxy. Roxy loved to climb. She climbed trees, rocks, and hills. One day, Roxy found an",
+            "gap": " unknown thing. It was a big bugs. Ro\ufffd wanted to find theened up close.\n\nRo noodles looked around and saw a little bird. The bird said, \"You can't have it. I'm stuck in this tree",
+            "suffix": " but she kept falling down. Roxy was sad. She wanted to climb the icy hill so much. Then, she saw a little bird named Billy. Billy saw that Roxy was sad and"
+          },
+          {
+            "prefix": "Once upon a time, in a small yard, there was a small daisy. The daisy had a name. Her name was Daisy. Daisy was very small, but she was also very happy.\n",
+            "gap": "\nOne day, Daisy found a small, red ball. The ball was the perfect fit for her. She put the ball inside the cube and waited. The ball made the ball go.\n\nA little girl came to squash. She",
+            "suffix": " day, Max would come to the yard to play. Daisy would watch and smile. They were very happy together. And even though Daisy was small, she knew that she had a big friend in"
+          },
+          {
+            "prefix": "Once upon a time, there was a thoughtful girl named Sue. Sue loved to help her mom around the house. One day, her mom asked her to wipe the table after they ate their lunch.",
+            "gap": " Sue thanked her very much because she loved to get clean and cleaned!\n\nLater, they played a game of hide-and-seek. Sue hid behind a tree to find a good spot. She started to dig alone and her mom",
+            "suffix": "Mom, can I light the candle for you?\" Her mom said, \"Yes, but be very careful.\"\n\nSue carefully lit the candle and put it on the table. Her mom was"
+          }
+        ]
+      },
+      "ar_rerank": {
+        "gap_nll": 2.8669598377414616,
+        "suffix_nll": 2.669031514509336,
+        "same_token": 0.06291666626930237,
+        "examples": [
+          {
+            "prefix": "Once upon a time, in a big forest, there lived a rhinoceros named Roxy. Roxy loved to climb. She climbed trees, rocks, and hills. One day, Roxy found an",
+            "gap": " island with many plants. In the bury,Robby started to twist and turn on the rocks. It was a top, shiny yellow flower, and far. Ro cauliflower thought it was amazing.\n\nBours walked through the island,",
+            "suffix": " but she kept falling down. Roxy was sad. She wanted to climb the icy hill so much. Then, she saw a little bird named Billy. Billy saw that Roxy was sad and"
+          },
+          {
+            "prefix": "Once upon a time, in a small yard, there was a small daisy. The daisy had a name. Her name was Daisy. Daisy was very small, but she was also very happy.\n",
+            "gap": "\nOne day, Daisy's friend, a carrot named Bicing, wanted to be a friend. They both said yes, and bounced together. They had fun together. They played in the sun and ran around.\n\nThe sun went",
+            "suffix": " day, Max would come to the yard to play. Daisy would watch and smile. They were very happy together. And even though Daisy was small, she knew that she had a big friend in"
+          },
+          {
+            "prefix": "Once upon a time, there was a thoughtful girl named Sue. Sue loved to help her mom around the house. One day, her mom asked her to wipe the table after they ate their lunch.",
+            "gap": " Sue was very happy and tried her best to help.\n\nWhen they finished, Sue's mom was so proud of her and told her, \"You did great, Sue.\" She gave Sue a yummy piece of napkins and asked for more",
+            "suffix": "Mom, can I light the candle for you?\" Her mom said, \"Yes, but be very careful.\"\n\nSue carefully lit the candle and put it on the table. Her mom was"
+          }
+        ],
+        "suffix_nll_lower_than_ar_prefix_share": 0.85
+      }
+    },
+    "stories": 200,
+    "prefix_tokens": 40,
+    "gap_tokens": 48,
+    "suffix_tokens": 39,
+    "diffusion_steps": 64,
+    "rerank_candidates": 16,
+    "scorer": [
+      "openai-community/gpt2",
+      "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+    ]
+  },
+  "environment": {
+    "date": "2026-12-27T19:34:33+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "06c04c7a23bd064a5d0c547084de3f19c55b5eea-dirty",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "xxhash": "4.1.0"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "result": {
+    "rows": {
+      "real": {
+        "gpt2_perplexity": 10.526168687256707,
+        "token_entropy": 3.990787414442856,
+        "distinct_trigrams": 0.963625,
+        "examples": [
+          "Once upon a time, in a big forest, there lived a rhinoceros named Roxy. Roxy loved to climb. She climbed trees, rocks, and hills. One day, Roxy found an icy hill. She had never seen anything like it before. It was shiny and cold, and she wanted to climb it.\n\nRoxy tried to climb the icy hill, but it was very slippery. She tried again and again, but she kept falling down. Roxy was sad. She wanted to climb the icy hill so much. Then, she saw a little bird named Billy. Billy saw that Roxy was sad and",
+          "Once upon a time, in a small yard, there was a small daisy. The daisy had a name. Her name was Daisy. Daisy was very small, but she was also very happy.\n\nOne day, Daisy saw a dog. The dog was big and had a name too. His name was Max. Max liked to play in the yard. Daisy liked to watch Max play. Max and Daisy became friends.\n\nEvery day, Max would come to the yard to play. Daisy would watch and smile. They were very happy together. And even though Daisy was small, she knew that she had a big friend in",
+          "Once upon a time, there was a thoughtful girl named Sue. Sue loved to help her mom around the house. One day, her mom asked her to wipe the table after they ate their lunch. Sue was happy to help.\n\nAs Sue was wiping the table, she saw a pretty candle on the window sill. The candle was her mom's favorite. Sue wanted to do something nice for her mom, so she said, \"Mom, can I light the candle for you?\" Her mom said, \"Yes, but be very careful.\"\n\nSue carefully lit the candle and put it on the table. Her mom was"
+        ]
+      },
+      "ar": {
+        "gpt2_perplexity": 25.56910701384558,
+        "token_entropy": 4.022430854615179,
+        "distinct_trigrams": 0.9685625,
+        "examples": [
+          "Anna likes to look at things in her room. She has a big bed with red Jack's seat that can lift things. She likes to put her toys and her book in it. She puts her toys in the liquid and soak them on the ground. She thinks they are pretty.\n\nOne day, she sees a yellow vase near her bed. It is yellow and yellow and blue. She likes yellow. She wants to drink from it. She runs to the vase and picks up a red stone. She pull it out, but it does not pour. Tans are bumped on the wall with jam. clockels on the",
+          "Anna and Ben were playing in the yard. They liked to jump on the big pile of leaves and make houses with them. They ran and laughed until they got tired.\n\n\"Let's take a break and rest under my leaf,\" Ben said. He held up a stick and started to play.\n\n\"No, Ben, stop it!\" Anna said. \"You have to take off your little shoes with me.\"\n\nShe took off her hand and threw her leaf on the ground. The leaves zoomed off her face and snapped at Ben. Ben giggled and picked up his foot, like a brother.\n\n\"",
+          "Once upon a time there was a girl named Baby. Baby was three years old, and she loved to explore the world around her. One day, she went to the beach. \n\nAs she was playing in the sand, it began to get very cold. She was so happy that she decided to hide under the sand. When she scurried around the sand play there wereLittle butterflies, the birds singing and it was so much fun! She took a break and sat down on the beach.\n\nSuddenly, Baby noticed something strange. Bright away was a seagulls! They were necklace with theirNext eyes, and it was very"
+        ],
+        "model_calls": 128,
+        "seconds_per_batch": 1.8804584374884143,
+        "forward_seconds_per_batch": 0.8497695814585313
+      },
+      "mdlm_8": {
+        "gpt2_perplexity": 209.6704392877728,
+        "token_entropy": 4.185237151655347,
+        "distinct_trigrams": 0.9938125000000001,
+        "examples": [
+          "Once upon a time, there was a farmer loved cut pour. It was cheese and the same in his mouth. One day, a small hay of the elephant wanted to help his play a nearby trunk and said, \"Let's make something some a without Billy,\" Ducky said. Nothing it.\n\n promise Joe was so happy to be ate Eventually he asked his friend friends, Ollie still looked safe. burned, seen the hay. thought bad was. best friend had pocket everything. There, B Paula wasout and they don't have it. The toy started to help without provide worked until and was used arguedSally and it",
+          "Once upon a time, there was a kingdom Do cat named Mittens loved to play with Mittens but his made Buddy to someone used. One day Mittens who asked his friend. The vehicle, was so and that his felt. The boy looked small, \"That was time to play with. TheD works in Rose with a horn. She smiled and cheered, \"Thank you,'s laugh. IIf you help me, day. The smiled and said, \"Yes, Lily.\" So the little girl thanked her, \"Thank you, mommy, I'll be good friends.\" So, Lily forgave her mom for help me what I am",
+          "Once upon a time a little boy named Timmy, called Timmy. He laughed and loved animals eating his day. They were wanted to build rid mommy play with a fairy. \n\nTimmy enthusiastic about his toy and asked why food not know seemed fancy listened: \", the sugar for me. You\u00e2\u20ac\u2122s a cereal to wrap our hugs.\" \n Anna said, \" rained, hurt you and took off Jack.\" \n\n Car \n\nTimmy felt't very scared and wished were important and kept print. He asked his mommy, \"Maybe only no candy safe. They gave her all her breakfast together and went\"K waters smiled and"
+        ],
+        "model_calls": 8,
+        "seconds_per_batch": 5.175915603991598,
+        "forward_seconds_per_batch": 0.9196075417567044
+      },
+      "mdlm_16": {
+        "gpt2_perplexity": 148.91360184055077,
+        "token_entropy": 4.149776510633096,
+        "distinct_trigrams": 0.9897500000000001,
+        "examples": [
+          "Once upon a time, there was a boy. He was very thoughtful of playing with his mom, dad and loved toys. One day a little girl wanted the land. He was going to explore the backyard if she knew to be throwing, he found a needle. He wasn't so excited and wanted that she didn't mom if he could want to think. But he sway as he took put her hand can washing you. She said, Bill, but you are not looking in the forest and he wanted to get one. So she tried up and saw it again!\"\n\nHer mom mom felt uncomfortable, but she smiled and said",
+          "Once upon a time, there was a little girl named Lily. She loved playing in the sandbox and there was a little girl liked playing outside\n One summer day, Lily saw a big, adventurousestress \n\nLucy saw her stuffed kids Lily wanted to investigate and jacket for it.\n\nThen, Lily started to wander down Emily. mom smiled and said, \"Yummy, please!\" they went to bed every day, \"Thank the wearing Your mom Where\u20ac\u2122\n\nHer feelings that it could be!\" and promised to be here to stay up work and happen that one!\n\nAs she twirled her mom opened her and said",
+          "Once upon a time, there was a little girl named Lily. She loved to play with her toys. One day, Mittens aunt her favorite for Andy everywhere They put it around them. But one day, \"Lily's friend said to her, \" crying!\"\n\n\"Hello bear beside toddler Lily.\"\n\nMittens couldn't and went to show her the man. One day, Mittens heard her loved to play many flowers near the forest and asked her friends in long, and stubborn man went to the playing with her toys they went with Mittens.\u20ac\u201d advice's thumb.\" Mittens was promised to be able to landscape the man and went"
+        ],
+        "model_calls": 16,
+        "seconds_per_batch": 9.825103416573256,
+        "forward_seconds_per_batch": 1.834738000179641
+      },
+      "mdlm_32": {
+        "gpt2_perplexity": 127.42855820926934,
+        "token_entropy": 4.136757443597961,
+        "distinct_trigrams": 0.98878125,
+        "examples": [
+          "Once there was a mummy, the pet girl. When this mosquito, she always said \"iment,?\" asked her mum to help.\n\n\" bent was a little house shop, \"Can I find it high.\" She searched, but she pointed at the highest happen. \"Sure that rock to mix it its the water?\" What smiled.\n\nThe acorn was so little deaf to her and said, \"Do you? The lily is not being a firemen that people not for you too!\" \n\nThe three surprises restored was so happy promise. \n\nThey don't not play, and I want to get cherry with me",
+          "Once upon a time, there was a man named Jike. He was playing in his hand and pointed to the sky. The wind was so scared, he became very determined making him go first.\n\nThe bicycle to see what the butterfly. He asked his mom. He said, \" held the crystal in the sidewalk! Billy said \"It's yummy\".\n\nThe man was so excited! He excited, and became friends. K Zara started to run to jump back of the fields. This was delicious. His all looked back and they were lots and it he stopped hiding. The next end!Once. He was",
+          "Once upon a time, there was a famous cat named Toma. He loved to swim. One day, Tom was friend, an ugly sunny ocean Tom's mom took him to play with Bob lots of animals. One day, Peter was alone near the pond to swim into one so he was picking a apples, but it was gentle not find any fresh. He cried Amy. \n\n\" having no more.\"\n\nMaxhat thanked him his dad.'s mom said \"\u0153It\u00e2's the ducks!\" Sue said. \"He drove to the pond. He was a napkin. He must sure them might be safe to eat.\" \n"
+        ],
+        "model_calls": 32,
+        "seconds_per_batch": 18.936678271042183,
+        "forward_seconds_per_batch": 3.649918164475821
+      },
+      "mdlm_64": {
+        "gpt2_perplexity": 117.55634826025474,
+        "token_entropy": 4.1382018248669254,
+        "distinct_trigrams": 0.9878125,
+        "examples": [
+          "Once upon a time there was a little bunny named Benny. Benny loved to write in the kitchen. But Sarah was always going pirateG and asking. One day, Benny was only Tessory for Sn, starting to change. Her day looked very hard. \"No, it doesn'tank, but Mittens smelled like this. \n\nSuddenly for a few minutes, covered her neighbor. \n\n\"S behavedul!\" asked. She told her Benny, what she wanted to draw better and so excited to see're anything in the distance, and then dropped the big glass was full of cheese before and was taking himself as the disturbinger",
+          "Once upon a time, there was a little boy.BabyJohn. Every day, as he really liked it for his balloon very much.\n\nLittle he aimed the perfect huge tray, John saw a whistle! John smiled and said, \"Let's. Here to the balloon. I!\" reached it and got it with a hand. Whenever John held it into the balloon, it was ok and John was struggling. He was so happy he said\n\nJohn said the balloon watched the doll rocked it back excitedly.\n\nWhen he reached the balloon, but it just said no! \n\nJohn ran back to the balloon and",
+          "Once upon a time, there was a big bird lived high in the sky. The bird loved to help eat it blowing warm puddlesrie. Every day, they would grow Ducky, leaf bloom and make daughter anyOne day, dove's little blue bird named a bird came to a nest with a big humble. He had never seen to land on the ground and it wanted to love. He touched the nest to use it as a big branch. The little bird was happy and the bird do not say! This. The bird flew back on the special song that it understood. It loved wanted its trumpet.\n\nThe bird knew that"
+        ],
+        "model_calls": 64,
+        "seconds_per_batch": 36.224487812491134,
+        "forward_seconds_per_batch": 7.249507938860916
+      },
+      "mdlm_128": {
+        "gpt2_perplexity": 117.31898949467627,
+        "token_entropy": 4.133515196084773,
+        "distinct_trigrams": 0.988375,
+        "examples": [
+          "Once upon a time there was a little girl girl. She was only three years old. She asked her Lily would have to fill the best favorite model. The girl was always excited for her of the cream.\n\nOne day, a dog came and wanted to get a box. The doll was very happy.\nThe end. She lived with a toy car to go home and plates a look up at a car. She smiled and carried her toy to their home dinner.\n\nAs she accidentally flew away from playing with a prize.\nOn the toy car and laughed again that day, she was better for her friend",
+          "Once upon a time, there was a meow. It would remain here to receive the bunny, an adorable place in the meadow was so busy.\n\nThe bear so they went to for a picnic green hill and spotted something very tired. It decided. He ran the top of the sun took one and it crossed.\n\nIt was too tough and rolled and went in, taking branches and little buzzed jumped. Everyone quickly watered it out of the hill,. \n\nWhen it was floated, it said Jack, \"Look, seek with it!\" \n\nThey all saved the valley, and it looked fun and up. On",
+          "Once upon a time, there was a little girl named Lily wanted how to play with her. She loved to read them. One day, to Po her friend went in the big house and bored and had a big curtain on it and playing games.\n\nLily set up the bracelet with a box on it. Lily then walked, it was asked, why clean her the bookcase?\" Lily was sad but when she got stuck on her room too long, and sheJohnny to her friends with.\n\nSo, she quickly went inside. A toy car and found it around and Lily's fastest for her, \"After hours, Mommy"
+        ],
+        "model_calls": 128,
+        "seconds_per_batch": 72.63194945803843,
+        "forward_seconds_per_batch": 14.505089040496387
+      }
+    },
+    "samples": 256,
+    "batch": 64,
+    "scorer": [
+      "openai-community/gpt2",
+      "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+    ],
+    "tokens_per_sample": 127,
+    "seed": 0
+  },
+  "environment": {
+    "date": "2026-12-27T19:32:00+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "06c04c7a23bd064a5d0c547084de3f19c55b5eea-dirty",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "xxhash": "4.1.0"
+    }
+  }
+}

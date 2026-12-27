@@ -1,0 +1,552 @@
+{
+  "result": {
+    "pairs": 100,
+    "chance": 0.01,
+    "twins": {
+      "ar": [
+        {
+          "step": 0,
+          "forward": {
+            "accuracy": 0.01,
+            "mean_rank": 50.4
+          },
+          "reverse_1": {
+            "accuracy": 0.01,
+            "mean_rank": 50.5
+          },
+          "reverse_2": {
+            "accuracy": 0.02,
+            "mean_rank": 50.32
+          },
+          "masked_mentor": {
+            "accuracy": null,
+            "mean_rank": null,
+            "note": "needs the mentor first"
+          }
+        },
+        {
+          "step": 250,
+          "train_loss": 1.6817103624343872,
+          "forward": {
+            "accuracy": 0.01,
+            "mean_rank": 50.05
+          },
+          "reverse_1": {
+            "accuracy": 0.01,
+            "mean_rank": 50.31
+          },
+          "reverse_2": {
+            "accuracy": 0.01,
+            "mean_rank": 50.38
+          },
+          "masked_mentor": {
+            "accuracy": null,
+            "mean_rank": null,
+            "note": "needs the mentor first"
+          }
+        },
+        {
+          "step": 500,
+          "train_loss": 1.676581859588623,
+          "forward": {
+            "accuracy": 0.26,
+            "mean_rank": 4.89
+          },
+          "reverse_1": {
+            "accuracy": 0.02,
+            "mean_rank": 31.44
+          },
+          "reverse_2": {
+            "accuracy": 0.02,
+            "mean_rank": 46.48
+          },
+          "masked_mentor": {
+            "accuracy": null,
+            "mean_rank": null,
+            "note": "needs the mentor first"
+          }
+        },
+        {
+          "step": 1000,
+          "train_loss": 1.5099033117294312,
+          "forward": {
+            "accuracy": 1.0,
+            "mean_rank": 1.0
+          },
+          "reverse_1": {
+            "accuracy": 0.02,
+            "mean_rank": 47.6
+          },
+          "reverse_2": {
+            "accuracy": 0.0,
+            "mean_rank": 47.17
+          },
+          "masked_mentor": {
+            "accuracy": null,
+            "mean_rank": null,
+            "note": "needs the mentor first"
+          }
+        },
+        {
+          "step": 1500,
+          "train_loss": 1.103845238685608,
+          "forward": {
+            "accuracy": 1.0,
+            "mean_rank": 1.0
+          },
+          "reverse_1": {
+            "accuracy": 0.01,
+            "mean_rank": 46.72
+          },
+          "reverse_2": {
+            "accuracy": 0.0,
+            "mean_rank": 46.75
+          },
+          "masked_mentor": {
+            "accuracy": null,
+            "mean_rank": null,
+            "note": "needs the mentor first"
+          }
+        },
+        {
+          "step": 2000,
+          "train_loss": 1.1382843255996704,
+          "forward": {
+            "accuracy": 1.0,
+            "mean_rank": 1.0
+          },
+          "reverse_1": {
+            "accuracy": 0.03,
+            "mean_rank": 45.99
+          },
+          "reverse_2": {
+            "accuracy": 0.01,
+            "mean_rank": 43.46
+          },
+          "masked_mentor": {
+            "accuracy": null,
+            "mean_rank": null,
+            "note": "needs the mentor first"
+          }
+        },
+        {
+          "step": 3000,
+          "train_loss": 1.354937195777893,
+          "forward": {
+            "accuracy": 1.0,
+            "mean_rank": 1.0
+          },
+          "reverse_1": {
+            "accuracy": 0.02,
+            "mean_rank": 45.87
+          },
+          "reverse_2": {
+            "accuracy": 0.04,
+            "mean_rank": 44.01
+          },
+          "masked_mentor": {
+            "accuracy": null,
+            "mean_rank": null,
+            "note": "needs the mentor first"
+          }
+        }
+      ],
+      "mdlm": [
+        {
+          "step": 0,
+          "forward": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 50.56
+            },
+            "padded": {
+              "accuracy": 0.02,
+              "mean_rank": 50.77
+            }
+          },
+          "reverse_1": {
+            "short": {
+              "accuracy": 0.02,
+              "mean_rank": 50.46
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 50.51
+            }
+          },
+          "reverse_2": {
+            "short": {
+              "accuracy": 0.03,
+              "mean_rank": 51.11
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 50.25
+            }
+          },
+          "masked_mentor": {
+            "short": {
+              "accuracy": 0.02,
+              "mean_rank": 50.74
+            },
+            "padded": {
+              "accuracy": 0.02,
+              "mean_rank": 50.9
+            }
+          }
+        },
+        {
+          "step": 250,
+          "train_loss": 2.2396657466888428,
+          "forward": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 49.34
+            },
+            "padded": {
+              "accuracy": 0.02,
+              "mean_rank": 49.77
+            }
+          },
+          "reverse_1": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 50.26
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 50.43
+            }
+          },
+          "reverse_2": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 49.58
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 49.69
+            }
+          },
+          "masked_mentor": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 48.29
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 49.33
+            }
+          }
+        },
+        {
+          "step": 500,
+          "train_loss": 2.2048234939575195,
+          "forward": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 47.57
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 48.83
+            }
+          },
+          "reverse_1": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 49.95
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 50.76
+            }
+          },
+          "reverse_2": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 47.78
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 49.7
+            }
+          },
+          "masked_mentor": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 46.41
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 47.44
+            }
+          }
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.3783676624298096,
+          "forward": {
+            "short": {
+              "accuracy": 0.64,
+              "mean_rank": 1.8
+            },
+            "padded": {
+              "accuracy": 0.72,
+              "mean_rank": 1.67
+            }
+          },
+          "reverse_1": {
+            "short": {
+              "accuracy": 0.09,
+              "mean_rank": 27.05
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 40.74
+            }
+          },
+          "reverse_2": {
+            "short": {
+              "accuracy": 0.05,
+              "mean_rank": 24.07
+            },
+            "padded": {
+              "accuracy": 0.04,
+              "mean_rank": 34.78
+            }
+          },
+          "masked_mentor": {
+            "short": {
+              "accuracy": 0.84,
+              "mean_rank": 1.32
+            },
+            "padded": {
+              "accuracy": 0.83,
+              "mean_rank": 1.31
+            }
+          }
+        },
+        {
+          "step": 1500,
+          "train_loss": 1.5869396924972534,
+          "forward": {
+            "short": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            },
+            "padded": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            }
+          },
+          "reverse_1": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 39.75
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 49.83
+            }
+          },
+          "reverse_2": {
+            "short": {
+              "accuracy": 0.09,
+              "mean_rank": 20.75
+            },
+            "padded": {
+              "accuracy": 0.02,
+              "mean_rank": 41.13
+            }
+          },
+          "masked_mentor": {
+            "short": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            },
+            "padded": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            }
+          }
+        },
+        {
+          "step": 2000,
+          "train_loss": 1.7800182104110718,
+          "forward": {
+            "short": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            },
+            "padded": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            }
+          },
+          "reverse_1": {
+            "short": {
+              "accuracy": 0.01,
+              "mean_rank": 40.32
+            },
+            "padded": {
+              "accuracy": 0.0,
+              "mean_rank": 50.48
+            }
+          },
+          "reverse_2": {
+            "short": {
+              "accuracy": 0.02,
+              "mean_rank": 34.8
+            },
+            "padded": {
+              "accuracy": 0.02,
+              "mean_rank": 48.9
+            }
+          },
+          "masked_mentor": {
+            "short": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            },
+            "padded": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            }
+          }
+        },
+        {
+          "step": 3000,
+          "train_loss": 1.8972691297531128,
+          "forward": {
+            "short": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            },
+            "padded": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            }
+          },
+          "reverse_1": {
+            "short": {
+              "accuracy": 0.02,
+              "mean_rank": 45.13
+            },
+            "padded": {
+              "accuracy": 0.01,
+              "mean_rank": 50.48
+            }
+          },
+          "reverse_2": {
+            "short": {
+              "accuracy": 0.02,
+              "mean_rank": 42.12
+            },
+            "padded": {
+              "accuracy": 0.0,
+              "mean_rank": 50.74
+            }
+          },
+          "masked_mentor": {
+            "short": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            },
+            "padded": {
+              "accuracy": 1.0,
+              "mean_rank": 1.0
+            }
+          }
+        }
+      ]
+    },
+    "settings": {
+      "steps": 3000,
+      "batch": 32,
+      "lr": 0.0003,
+      "tests": [
+        "forward",
+        "reverse_1",
+        "reverse_2",
+        "masked_mentor"
+      ],
+      "names": "made-up, one reserved token id each",
+      "templates_in_training": 3
+    }
+  },
+  "environment": {
+    "date": "2026-12-27T20:02:58+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "06c04c7a23bd064a5d0c547084de3f19c55b5eea-dirty",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "xxhash": "4.1.0"
+    }
+  }
+}
