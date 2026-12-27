@@ -1,6 +1,6 @@
 """Step 4: the cost model. TPOT against batch size, and dollars per million tokens.
 
-Run with ./run.sh step4 (about 3 minutes on an M1 Pro, after step 3's download). Writes
+Run with ./run.sh step4 (about 75 seconds on an M1 Pro, after step 3's download). Writes
 step4_cost_model.json and a figure.
 
 Part A predicts, for Qwen3-8B on an H100, TPOT and cost per million tokens against batch

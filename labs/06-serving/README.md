@@ -85,7 +85,7 @@ What I took from [nano-vllm at commit bb823b3](https://github.com/GeeeekExplorer
 - `block_manager.py` uses blocks of 256 tokens, reference counts, and prefix caching by hash: each full block's key is an xxhash of its token ids chained with the previous block's key. A block nobody uses stays findable by hash until it is reused.
 - A sequence that cannot get a block for its next token is preempted: its blocks are freed and it goes to the front of the waiting queue to recompute.
 
-My scheduler (`simulator.py`) has the same three ideas and two differences. It has no token ids, only segments of identical content (the cache key is a hash of the segments a block covers), and its block size is 16 as in vLLM's default. And besides the prefill-first policy I wrote the one nano-vllm does not have, chunked prefill that mixes decode tokens and prompt chunks in one step, because that is what the brief's step 2 compares. Step times come from `roofline.py`: each step costs the larger of its FLOPs over the assumed compute rate and its bytes over the assumed bandwidth, plus 0.5 ms. Labs 01 and 02 are separate uv projects, so I rewrote the small pieces of arithmetic I needed instead of importing them. A test checks the Qwen3-8B KV cache is 147,456 bytes per token, and that the parameter count and the 4-bit model's size match the model's files.
+My scheduler (`simulator.py`) has the same three ideas and two differences. It has no token ids, only segments of identical content (the cache key is a hash of the segments a block covers), and its block size is 16 as in vLLM's default. And besides the prefill-first policy I wrote the one nano-vllm does not have, chunked prefill that mixes decode tokens and prompt chunks in one step, because that is what the brief's step 2 compares. Step times come from `roofline.py`: each step costs the larger of its FLOPs over the assumed compute rate and its bytes over the assumed bandwidth, plus 0.5 ms. Labs 01 and 02 are separate uv projects, so I rewrote the small pieces of arithmetic I needed instead of importing them. A test checks the Qwen3-8B KV cache is 147,456 bytes per token, and that the parameter count and the 4-bit model's size match the model's files. (The "1.2 GB of disk" above and the step timings are my own readings, not in a result file.)
 
 Check: with every request the same length, continuous batching should match static batching.
 
@@ -96,7 +96,7 @@ Check: with every request the same length, continuous batching should match stat
 | 192 × (4000 + 50), 64 | 26.3965 | 26.3965 |
 | 40 × (200 + 400), 8 | 12.8445 | 12.8445 |
 
-They match to the last digit (the test demands one part in a billion). As a control, 300 requests with mixed lengths that all arrive at once take 44.2 s with static batching and 18.1 s with continuous, so the scheduler does show a gain when there is one to find. Static batching here keeps a finished request in its batch as padding until the slowest one is done.
+They match to the last digit (the test demands one part in a billion). With one prefill step and the batch size equal to the slot count, the two policies build the same schedule, so this check rules out invented speed but is weak evidence beyond that. As a control, 300 requests with mixed lengths that all arrive at once take 44.2 s with static batching and 18.1 s with continuous, so the scheduler does show a gain when there is one to find. Static batching here keeps a finished request in its batch as padding until the slowest one is done.
 
 #### Step 2 · Simulate
 
@@ -117,7 +117,7 @@ What it shows, in this model:
 
 - Static batching looks good on TPOT because a batch decodes in lockstep, and terrible on TTFT, because a request waits for the whole batch ahead of it. I tried batch sizes 8 to 256; the best (256) still had a median TTFT of 7.2 s (`static_batch_sweep` in the result file).
 - Chunked prefill does what the check says. The p99 TPOT falls from 24.1 ms to 20.1 ms (budget 2048) and 13.9 ms (budget 512), and the longest stall inside a request falls from 1.78 s to 0.09 s and 0.02 s. The cost in p99 TTFT is 4% and 5%. Total goodput is the same, as it should be: chunking moves work around and does not remove any.
-- The p99 of the gaps between tokens, with all requests pooled, got worse with chunking at some rates (0.064 s for 2048 against 0.036 s for continuous at 5 requests per second, first seed). Chunking turns a few very long stalls into many shorter ones, and the pooled p99 counts the shorter ones. The longest gap and the p99.9 (0.085 s against 0.486 s) show the other side. So "chunked prefill improves the tail" depends on which tail you read.
+- The p99 of the gaps between tokens, with all requests pooled, got worse with chunking at all four rates I tried, 3 to 9 requests per second (0.064 s for 2048 against 0.036 s for continuous at 5, first seed). Chunking turns a few very long stalls into many shorter ones, and the pooled p99 counts the shorter ones. The longest gap and the p99.9 (0.085 s against 0.486 s, mean of three seeds) show the other side. So "chunked prefill improves the tail" depends on which tail you read.
 - With no long prompts at all (the control in the file), chunking still lowers the longest gap, from 0.40 s to 0.07 s, but the TPOT p99 moves little (10.1 ms to 9.4 ms). Most of the benefit comes from the long prompts.
 
 ![The effect of the arrival rate and of the token budget](results/step2_sweeps.png)
@@ -133,7 +133,7 @@ Agent traffic, with and without a prefix cache (synthetic: 150 sessions of 4 to 
 | chunked, 2048 | off | 0.456 s | 2.25 s | 0 | 2.07 |
 | chunked, 2048 | on | 0.018 s | 0.096 s | 0.92 | 3.44 |
 
-With the cache on, every request meets both limits, and goodput is 3.44 requests per second because that is how fast the trace arrives. With it off, this load overloads the simulated GPU. The sessions are my own guesses at what an agent sends (see Status), so only the direction is worth reading. The big gap between continuous and chunked with the cache off I did not isolate. My reading is that continuous batching decodes only when nothing waits, so under a constant queue its decodes stall, running sequences pile up and their long contexts make each later decode step expensive; the chunked policy decodes inside the compute-bound prefill steps. I have not tested that.
+With the cache on, every request meets both limits, and goodput is 3.44 requests per second because that is how fast the trace arrives. With it off, this load overloads the simulated GPU. The sessions are my own guesses at what an agent sends (see Status), so only the direction is worth reading. The big gap between continuous and chunked with the cache off I did not isolate. My reading is that continuous batching decodes only when nothing waits, so under a constant queue its decodes stall, running sequences pile up and their long contexts make each later decode step expensive; the chunked policy decodes inside the compute-bound prefill steps. I have not tested that. Another candidate is preemption: continuous batching preempted 15 times with the cache off and chunked never, and each preempted sequence recomputes thousands of tokens.
 
 A pool of 8,000 tokens of KV cache with continuous batching preempts 299 times and still finishes every request, which is a test of the preemption code and nothing else.
 
@@ -197,7 +197,7 @@ The spec numbers (200 GB/s from Apple's announcement, a measured 4.7 TFLOP/s flo
 2. A second bandwidth share for steps with more than one row, 0.38, fitted at batch 4. The measured step jumps by 3.9 ms from batch 1 to batch 2 while the roofline says it should barely move. I timed single 4-bit matmuls (`kernel_probe`, in the result file): for the 175 MB output head, 1 row takes 1.16 ms, 2 rows 1.70 ms, 4 rows 1.92 ms. Smaller layers slow by a smaller amount, and across 28 layers that adds up. So 4-bit matmuls read weights more slowly once there is a second row. That is what the probe shows; I did not read the Metal kernels to find out why.
 3. The share of the matmul peak at batch 32, 0.41. By batch 16 the step is limited by dequantising and multiplying, not by reading, and the float16 matmul peak I measured is not what the 4-bit kernel reaches.
 
-I fitted at batches 1, 4 and 32 and left 2, 8 and 16 alone. On those the final model is off by +16%, +1% and −1%, within the 25% the brief asks for. That is three parameters and six points, so it shows the model has the right shape, not that it predicts a new chip. I fitted the second parameter after seeing the first fit fail, which is the kind of choice that is easy to overfit; the held-out batches are the only evidence against that. On the H100 the second parameter is unset, so Tier 1 will show whether it is needed there.
+I fitted at batches 1, 4 and 32 and left 2, 8 and 16 alone. On those the final model is off by +16%, +1% and −1%, within the 25% the brief asks for. All three lie between fitted batches, so nothing here is extrapolated to another batch range, context or model. That is three parameters and six points, so it shows the model has the right shape, not that it predicts a new chip. I fitted the second parameter after seeing the first fit fail, which is the kind of choice that is easy to overfit; the held-out batches are the only evidence against that. On the H100 the second parameter is unset, so Tier 1 will show whether it is needed there.
 
 Check (the brief's Tier 1 step 8, done here on the Mac): the changed parameters and the reasons are the list above.
 
@@ -237,7 +237,7 @@ Status: not run yet. Needs: one 8×H100 node. Not written.
 
 The course's success criteria for the whole lab.
 
-- [ ] Your cost model predicts TPOT within 25% across batch sizes. Met on the Mac for batches 2, 8 and 16, which I held out (after three fitted parameters). Not checked for the H100.
+- [ ] Your cost model predicts TPOT within 25% across batch sizes. Holds on the Mac for three interpolated batches (2, 8 and 16) held out of a three-parameter fit. Not checked for the H100.
 - [ ] You can say which engine wins on each workload and name the mechanism (prefix reuse, kernels or scheduling). Needs Tier 1.
 - [ ] You can show the concurrency at which speculative decoding stops helping. Needs Tier 1.
 - [ ] Tier 2: you can describe the TTFT/TPOT trade-off of disaggregation with your own numbers. Needs Tier 2.
@@ -257,7 +257,7 @@ All in `results/`, each with the date, hardware, OS, Python and package versions
 | `step3_local_serving.json`, `step3_ttft_by_turn.png` | step 3: every request of every repeat, and the summary |
 | `step4_cost_model.json`, `step4_cost_model.png` | step 4: the H100 predictions and the Mac check |
 
-The `git_commit` in each file is the commit before the one that holds it, with `-dirty` (see NOTES.md).
+The `git_commit` in each file is the last commit before the runs, with `-dirty`, because the code and results of this lab were committed after the runs (see NOTES.md). Here that is `4d5b166`, two commits before the one holding the results.
 
 ## What I did not do
 
