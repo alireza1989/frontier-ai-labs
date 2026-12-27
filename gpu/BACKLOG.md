@@ -67,6 +67,7 @@ These are written and not run, or not written, because they need an API key or a
 | [13-retrieval](../labs/13-retrieval/) | 5, answers with citations | A key in the environment and a litellm model id. Needs a yes on the cost first. Run: `./run.sh step5 --model <model id>`, then hand-check 30 answers | under $1 for a small hosted model, by token count (about 0.25 M input and 0.015 M output tokens); the real cost goes in `results/` | written, not run |
 | [13-retrieval](../labs/13-retrieval/) | 3, Qwen3-Embedding-0.6B | A machine with several GB of free memory (it starved on my 16 GB Mac). Run: `./run.sh step3 --models bge-small qwen3-0.6b` | $0 | written, not run |
 | [13-retrieval](../labs/13-retrieval/) | 6 to 8, agentic search | Not written. About $10 of API credit and a model id | about $10 (the course's estimate) | not written |
+| [17-world-models](../labs/17-world-models/) | 3 and 4, the SQL simulator and its fidelity | A key in the environment (for example `ANTHROPIC_API_KEY`) and a litellm model id. Needs a yes on the cost first. Run: `./run.sh step3 --model claude-haiku-5-5`, then `./run.sh step4 --model claude-haiku-5-5` (add `--dry-run` to see the estimate again) | about $0.63 with claude-haiku-5-5 by token count: $0.003 for step 3, $0.05 for the 200-query fidelity part and $0.58 for the agent part (60 held-out tasks, 3 samples each, in both environments), assuming 400 output tokens a call. Thinking tokens bill as output, so I'd budget $1.50. Inside the lab's $5 share | written, not run |
 
 ## Before the first GPU run
 

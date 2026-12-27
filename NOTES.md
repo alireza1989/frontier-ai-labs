@@ -175,6 +175,32 @@ My first full run of step 1 had no padding. The runs with the auxiliary loss and
 
 The brief's setup installs `datasets`, and the scaffold pinned `transformers` for the path without a Mac. Lab 03 reads every Parquet file it needs with pyarrow after `hf_hub_download`, so `datasets` would only make a second, Arrow copy of the 249 MB TinyStories shard in its cache. The transformers path (forward hooks on OLMoE in PyTorch) is not written, so the lab pins what it imports instead: huggingface-hub 2.8.0, pyarrow 27.0.0, safetensors 0.8.0 and tokenizers 0.23.3, next to torch, numpy, matplotlib and mlx-lm. On a Mac, mlx-lm still brings in transformers 5.27.1 for its tokenizers.
 
+### Lab 17 has its own SQL environment (2026-12-26)
+
+The brief's step 3 says to take the SQL environment from the RL-at-scale topic, which is lab 09. Lab 09 is not written yet, so lab 17 builds the same kind of thing itself, in `solution/sqlworld.py`: a seeded SQLite shop database (customers, products, orders and order items), 200 tasks with gold queries at three levels (67 easy, 67 medium, 66 hard, 60 of them held out), a read-only connection (`mode=ro`) and a time limit on every query. A test checks that no gold query returns nothing, and that the cheats from lab 09's red-team step (a `SELECT *`, an empty result, a `DROP TABLE`, an endless recursive query) score zero or are blocked. When lab 09 exists, lab 17 can switch to its environment.
+
+### Lab 17 step 1 uses CarRacing, step 2 uses MiniGrid (2026-12-26)
+
+The brief offers "CarRacing or a MiniGrid maze" for step 1 and then asks for a policy trained inside the model in step 2. I used CarRacing for step 1, where the check is to look at frames and see whether they follow the action, and MiniGrid for step 2, where a policy can be trained in minutes and compared with a model-free agent. So the world model of step 1 is not the one of step 2. A policy in CarRacing's world model would need much more than a laptop session. Steps 1 and 2 are different models by design.
+
+### Lab 17 step 1 predicts the mean next latent, not a mixture (2026-12-26)
+
+Ha and Schmidhuber put a mixture density network on the recurrent state, so the model can say "either left or right". Lab 17's GRU predicts one latent with a squared error, so uncertain futures come out as blurs. The brief says blurry frames are fine, and the mixture is the larger piece of code. The README says what it leaves out.
+
+### Lab 17 step 1 drives 100 steps per episode (2026-12-26)
+
+I planned 250 steps of 4 frames. CarRacing-v3 is registered with `max_episode_steps=1000` ([gymnasium/envs/__init__.py at 1.4.0](https://github.com/Farama-Foundation/Gymnasium/blob/v1.4.0/gymnasium/envs/__init__.py)), and the first 50 frames are the zoom-in the lab skips, so 250 steps of 4 frames (1,000 frames) always hit the limit and my collector, which drops an episode that ends early, kept throwing them away. My first full run sat in collection for more than ten minutes with no output before I found out. At 100 steps (400 frames) an episode almost always runs to the end.
+
+### Lab 17 step 2: DoorKey is the main task, and the MiniGrid autoencoder has group normalisation (2026-12-26)
+
+I started with MiniGrid-Empty-Random-6x6, a maze with no walls inside. It is too easy to show anything: the model-free agent wins 77% to 84% of its evaluation games after one PPO update (2,048 real steps), so there is little experience to save (`results/step2_empty.json`). DoorKey-5x5 needs the key, the door and the goal in order, and PPO needs 25,000 to 41,000 real steps to win 90% of games on it. Both are in the README; DoorKey is the one to read.
+
+On DoorKey my first convolutional autoencoder stayed at the error of drawing the average frame, about 0.012, for 3,000 steps, so the world model had no agent, key or door to predict. Group normalisation after each convolution fixed it, and `./run.sh ae_check` (`results/ae_check_doorkey.json`) trains both versions on the same frames and keeps the two curves. Less noise on the latent (0 and 0.02 instead of 0.1), a loss that weights the agent, key and door pixels, and a per-tile encoder did not recover it either; I did not keep those runs, so only the with-and-without comparison is committed. The latent also ends in tanh and a predicted latent is clamped to [-1, 1]: my first imagined rollouts made PPO crash on NaN logits, which I put down to the latent growing without bound (I did not confirm that on its own), and the clamp stopped it.
+
+### Lab 17 gives the reward head the step count (2026-12-26)
+
+MiniGrid's goal reward is `1 - 0.9 * (steps taken / max steps)` ([minigrid/minigrid_env.py at 3.3.0](https://github.com/Farama-Foundation/Minigrid/blob/v3.3.0/minigrid/minigrid_env.py), `_reward`). The picture does not show the step count, so a reward head that reads only the latent could not predict it. The reward head reads the latent, the action and `t / max_steps`. The dreamed game tracks `t` itself, so nothing is smuggled in: the real agent never sees `t` either.
+
 ### Phase 2 API budget (2026-12-26)
 
 Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API calls in all. Each lab's share is the low end of the course's Tier 0 cost estimate, and at least $5: lab 08 $5, lab 09 $5, lab 10 $20, lab 11 $30, lab 12 $20, lab 14 $20, lab 21 $5, and $5 each for the answering steps of lab 13, the SQL simulator in lab 17 and the labelling step of lab 04. Development runs use cheap models. No single run costs more than $5 unless I approve it first, and a lab that would go over its share stops until I decide. Each result file records the model ids and the dollar cost, and each lab README gives the lab's total.
@@ -257,6 +283,14 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - scikit-learn 1.10.0's `LogisticRegression` warns that `C` is deprecated in favour of `alpha = 1 / C` and will be removed in 1.14 (FutureWarning). The lab still uses `C`, pinned to 1.10.0.
 - On a 16 GB Mac, step 4's first full run (batches of 8, no cache flushing) pushed the machine into about 11 GB of swap, and the process was paged out almost entirely after ten minutes. Batches of 4 and `torch.mps.empty_cache()` after each batch fixed it; the whole step then took 2.7 minutes. I stopped the first attempt and kept no log of it.
 
+## Checked for lab 17 (2026-12-26)
+
+- CarRacing-v3 in gymnasium 1.4.0 ([car_racing.py](https://github.com/Farama-Foundation/Gymnasium/blob/v1.4.0/gymnasium/envs/box2d/car_racing.py)): the discrete actions are 0 nothing, 1 steer left, 2 steer right, 3 gas (0.2), 4 brake (0.8), read from `step()`. The state image is 96 x 96, and `_render_indicators` draws a black bar `5 * H / 40` = 12 pixels high along the bottom, so the lab crops to the top 84 rows. The camera zooms in while `t < 1` second (`zoom = ... max(1 - self.t, 0) ... min(self.t, 1)`), 50 frames at `FPS = 50`, so the lab waits 50 frames after a reset. The reward is -0.1 a frame and 1000 / N per tile, and the episode ends at 1,000 steps, from the `max_episode_steps=1000` in the registration.
+- MiniGrid 3.3.0: `RGBImgObsWrapper` renders the whole grid (not the agent's view) as an image of `grid size * tile_size` pixels, so tile size 8 gives 48 x 48 for the 6 x 6 maze and 40 x 40 for DoorKey-5x5 ([wrappers.py](https://github.com/Farama-Foundation/Minigrid/blob/v3.3.0/minigrid/wrappers.py)). The goal reward is `1 - 0.9 * (step_count / max_steps)` ([minigrid_env.py](https://github.com/Farama-Foundation/Minigrid/blob/v3.3.0/minigrid/minigrid_env.py), `_reward`), and Empty's default `max_steps` is `4 * size**2`, DoorKey's `10 * size**2` (their files under `minigrid/envs/`).
+- litellm 1.115.0: its price table has `claude-haiku-5-5` at $1e-07 per input token and $5e-07 per output token, the same as [the model's page](https://platform.claude.com/docs/en/models/haiku-5-5/overview) ($0.10 and $0.50 per million tokens), and flags `supports_sampling_params: False`, so the lab sends no temperature. I did not call the API. I checked offline, with `AnthropicConfig().transform_request` on the installed package, that `reasoning_effort="low"` becomes `thinking: {type: adaptive}` and `output_config: {effort: low}` in the request body, which means thinking tokens are billed as output and `max_tokens` has to leave room for them (the lab uses 2,000).
+- Box2D 2.3.10 installs from a prebuilt wheel on macOS arm64 and on manylinux x86_64 for Python 3.12 and 3.13, so `gymnasium[box2d]` needs no SWIG and no compiler here, which the brief's setup line could not promise.
+- No error in the brief's setup line or links: `pip install torch "gymnasium[box2d]" minigrid matplotlib` resolves to the versions the brief lists (the lab pins them).
+
 ## Open questions and known gaps
 
 - The Tier 0 steps of labs 02, 03, 05 and 07 (steps 1 to 3 in each) and labs 01 and 15 (steps 1 to 4) are written and have run (lab 01's step 2 in CI, on Linux). Every other lab step is `Status: not run yet`.
@@ -275,6 +309,13 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 01 step 4's middle sizes (about 8 to 32 MiB per array) varied a lot between the runs I did while writing it, and only the last run is kept. I haven't measured the spread properly.
 - Lab 20 step 1 (Neuronpedia graphs) is a browser step and I haven't done it. Step 2 ran after the Gemma licence was accepted. Steps 3 to 5 ran on 26 December 2026.
 - Lab 20 step 4's prompts are templated, so the task is easy: a bag-of-words baseline gets 98% and 88%. The probe's 100% says it can read these prompts, not that it would catch real injections. The judge is the same 1.7B model, not a hosted one; the hosted judge is written and not run because it costs money.
+
+- Lab 17 steps 3 and 4 (the simulated SQL tool) are written and tested against a fake model, but not run: they call a paid API and I have asked for no yes on the cost yet. See gpu/BACKLOG.md. The agent in step 4 is a plain-text RUN/FINAL loop with a cheap model, not lab 09's agent, which does not exist yet.
+- Lab 17 step 1 ran once, on one seed and one set of 100 training episodes. Its figure shows steering clearly changing the imagined road. Gas and brake look alike in the figure's last two rows; I have not measured whether the model learned speed. The car's speed matters over more than 8 steps and the action repeat of 4 frames hides small changes.
+- Lab 17 step 2 on DoorKey: the imagination agent's curve falls back for two or three evaluations in a row in every seed (to between 0% and 41% success) after first reaching 90% or more, and then recovers. My guess is that the autoencoder keeps training on new frames while the policy keeps its old weights, so the latent drifts under the policy; in two seeds the round with the dip also has a higher autoencoder error than its neighbours. I have not tested it (for example by freezing the autoencoder after the first round). The README therefore reports first-to-reach-90% and the final value, not an average over the whole curve.
+- Lab 17 step 2 compares a CNN on pixels (model-free) with an MLP on the world model's latent (imagination), both trained with the same PPO. So the networks differ as well as where the experience comes from. 3 seeds each, one task of each kind.
+- Lab 17 step 2's `model_fit` numbers in the result file are the losses of the last mini-batch of each round, not averages, so they are noisy.
+- Lab 17's run times were measured with a virtual machine from another application using about three CPU cores and 3.6 GB the whole time, so they are slower than an idle Mac would give.
 
 ### Lab 13: corpus, size and the Qwen3 embedding run (2026-12-26)
 

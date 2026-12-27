@@ -8,7 +8,9 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Not started. No step has been written or run yet, so this lab has no results.
+- Tier 0 steps 1 and 2 are written and ran on my Mac (M1 Pro, 16 GB, MPS and CPU) on 26 December 2026 (the result files say 27 December, in UTC). Their automated checks pass. Step 2 also has the `ae_check` run that explains one design choice.
+- Tier 0 steps 3 and 4 (the simulated SQL tool) are written and tested against a fake model, and have not run: they call a paid API, and I will ask before spending. They are in `gpu/BACKLOG.md` with an estimated cost.
+- Tier 1 and Tier 2 (steps 5 to 10) are not written. They need a GPU, and every GPU step waits until I have one.
 
 ## Hardware
 
@@ -20,11 +22,11 @@ Not started. No step has been written or run yet, so this lab has no results.
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
 
-The world model also runs on CUDA or the CPU. CarRacing frames at 64×64 are small enough for a CPU.
+Everything I ran used the M1 Pro: step 1 and the world-model training in step 2 on MPS, PPO and the imagined environment on the CPU. The code also takes `--device cpu` and `--device cuda`; I ran `cpu` only in the small runs of `scripts/run_all.sh` (a few minutes) and never ran `cuda`. A virtual machine from another application was using about three CPU cores for the whole time, so the times below are slower than an idle Mac would give.
 
 ## Setup
 
-Status: not tested yet. `uv lock` resolves the pinned packages below for macOS and Linux, but I have not installed them or run any step.
+Tested: `uv sync` installs the pinned packages and every step below ran from that environment.
 
 ```bash
 cd labs/17-world-models
@@ -34,13 +36,37 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 `uv sync` uses Python 3.12 (from `.python-version`) and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
 
-Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, gymnasium[box2d] 1.4.0, minigrid 3.3.0, matplotlib 3.11.2, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
+Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, gymnasium[box2d] 1.4.0 (Box2D 2.3.10 comes as a prebuilt wheel, so no SWIG or compiler), minigrid 3.3.0, matplotlib 3.11.2, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
 On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
 
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: crafter 1.8.3, DreamerV3 and Matrix-Game 3.0 (both from git). Their setup scripts are not written yet.
 
-Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
+Steps 3 and 4 call a model API through litellm and read the key from the provider's environment variable, such as `ANTHROPIC_API_KEY`. Never put a key in a file in this repo. They stop unless you pass `--model`, they stop when the cost passes `--budget-usd`, and `--dry-run` prints an estimated cost and calls nothing. Their result files record the model id, the tokens and the dollar cost.
+
+## Starter and solution
+
+There are two copies of the code. `solution/` is complete. `starter/` is the same code with the core logic of some functions replaced by `raise NotImplementedError("TODO: ...")`; each function's docstring says what to write. The starter imports and runs, and each step stops at the first TODO it reaches.
+
+| File | What it holds | Left as TODO in the starter |
+|---|---|---|
+| `worldmodel.py` | Step 1's model: a VAE for 64×64 frames and a GRU that predicts the next latent | `vae_loss`, `Dynamics.forward`, `imagine` |
+| `carracing.py` | CarRacing frames: a random driver, the crop and shrink | none |
+| `ppo.py` | PPO, run on a real environment and on an imagined one | `gae`, `ppo_loss` |
+| `gridmodel.py` | Step 2's world model of MiniGrid (autoencoder, dynamics, reward and done heads), its training and `DreamEnv`, the imagined environment | `world_model_loss` |
+| `gridworld.py` | MiniGrid as pixels, many copies at once, the fixed evaluation | none |
+| `sqlworld.py` | The real SQL environment: a seeded shop database, 200 tasks, a read-only runner | `same_result` |
+| `sqlsim.py`, `llm.py`, `fidelity.py`, `sqlcommon.py` | The simulator, the agent loop, the cost meter, and the scores of step 4 | none |
+| `step1.py` to `step4.py`, `ae_check.py` | Run a step: train or call, print a table, write the result files | none |
+
+`./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
+
+```bash
+FLAB_CODE=starter ./run.sh step1   # runs starter/step1.py until it reaches a TODO
+FLAB_CODE=starter ./run.sh test    # runs the same tests against your code
+```
+
+Step 1 needs all of `worldmodel.py`'s TODOs. Step 2 needs `ppo.py` and `world_model_loss`. Steps 3 and 4 need `same_result` (and an API key). Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results.
 
 ## Steps
 
@@ -50,27 +76,88 @@ Each step runs with `./run.sh <step>`. A step that is not written yet prints a m
 
 #### Step 1 · Build a tiny latent world model
 
-Status: not run yet. Needs: laptop (MPS or a GPU helps). Run: `./run.sh step1`
+Status: ran on 26 December 2026 on an M1 Pro (MPS) in about 6 minutes: 219 s to collect frames, 98 s for the VAE and 57 s for the dynamics. Run: `./run.sh step1`
 
 Check: Decode a few reconstructions and a few predicted next frames and look at them. Blurry is fine; frames that ignore the action are not.
 
+What it does: a random driver (mostly gas, with turns that last a few steps) plays 104 CarRacing episodes of 100 agent steps; each step repeats its action for 4 frames. The first 50 frames of every episode (the camera zooming in) and the dashboard along the bottom of the image are cut, and the rest is shrunk to 64×64. 100 episodes (10,100 frames) train the model and 4 are held out. A VAE turns a frame into 32 numbers (30 epochs). A GRU reads those numbers and the action and predicts the next 32 numbers (4,000 steps on random 32-step windows, with a little noise on its inputs). `solution/worldmodel.py` has both. Unlike Ha and Schmidhuber, whose recurrent model predicts a mixture of futures, mine predicts one mean, so a future it cannot know comes out blurred.
+
+How it is checked: looking at the pictures is the course's check, and it is in the figures below. I also measured it, on 88 held-out windows of 8 real frames of context followed by 8 imagined frames. The model predicts with the true actions, and with the actions of a different window. Both are compared with "the next frame is the last frame", which ignores the action and the road. The mean squared error per pixel value (0 to 1 scale):
+
+| Frames ahead | VAE rebuilding the real frame | Prediction, true actions | Prediction, another window's actions | Copy the last frame |
+|---|---|---|---|---|
+| 1 | 0.00096 | 0.00158 | 0.00272 | 0.00279 |
+| 4 | 0.00091 | 0.00364 | 0.00952 | 0.00921 |
+| 8 | 0.00091 | 0.00559 | 0.01172 | 0.01221 |
+
+At 1 frame ahead the true-action prediction is closer to the real frame than the wrong-action one in 76% of the windows, and closer than the copy in 68%. In the model's own latent space the error at 8 ahead is 0.53 with the true actions and 1.03 with the wrong ones (`results/step1_carracing.json`, `latent_mse_by_step`). So the prediction uses the actions: with the wrong ones it is about as bad as copying the last frame. In none of the windows did the 8 context actions equal those of the window they were swapped with.
+
+Result (`results/step1_carracing.json`, `results/step1_reconstructions.png`, `results/step1_predictions.png`):
+
+![Held-out frames and their reconstructions](results/step1_reconstructions.png)
+
+![Held-out predictions with the true actions, with other actions, and under four constant actions](results/step1_predictions.png)
+
+What this shows: reconstructions keep the road, the car and the green, and lose the lighter grass patches, which become a smooth glow. Predictions are blurry in the same way. In the last four rows of the second figure the same 8 frames of context are continued under four constant actions. Steering left and right give clearly different roads, and the road bends the way the steering says it should. 'Always gas' and 'always brake' look almost identical to me, which I think means the model has not learned speed (see below).
+
+What surprised me: the first full run did not finish. 250 steps of 4 frames is over CarRacing's 1,000-frame limit, so my collector threw nearly every episode away and spent more than ten minutes at it (details in `NOTES.md`). 100 steps fixed it.
+
+What it leaves out: one training run, one seed. Only the 4 held-out episodes are on tracks the model never saw, and there are 88 windows from them, so the 76% and 68% have wide error bars that I did not compute. The model predicts a mean, not a spread. I did not measure whether it learned speed, only look at it. The VAE and the GRU have had no hyperparameter search.
+
 #### Step 2 · Train a policy in imagination
 
-Status: not run yet. Needs: laptop (MPS or a GPU helps). Run: `./run.sh step2`
+Status: ran on 26 December 2026 on an M1 Pro (world model on MPS, PPO on the CPU). Run: `./run.sh step2 --env doorkey` (about 9 minutes per seed, model-free and imagination together) and `./run.sh step2 --env empty` (under 5 minutes per seed); each with 3 seeds. `./run.sh ae_check` took under 2 minutes.
 
 Check: Count real environment steps for both agents the same way, including the steps used to train the world model.
 
+What it does, on MiniGrid because a policy can be trained in minutes there: the task is seen as the whole grid drawn as an image. Two tasks: `empty` (MiniGrid-Empty-Random-6x6, walk to the goal) and `doorkey` (MiniGrid-DoorKey-5x5, pick up the key, open the door, reach the goal). Both pay `1 - 0.9 × (steps used / max steps)` at the goal.
+
+- The model-free agent is PPO with a CNN on the pixels, 16 copies of the environment, 2,048 real steps per update.
+- The imagination agent repeats: fit the world model to every real step so far; train PPO on an MLP over the model's latent only inside the model, 40 updates of 64 imagined games; then play real episodes with that policy to add data. The first data come from a random policy: 500 steps on `empty`, 3,000 on `doorkey`; every later round adds 300 or 1,500. `solution/gridmodel.py` has the model: an autoencoder, an MLP that predicts the next latent, and heads for reward and for the end of the game.
+- Both use the same PPO code (`solution/ppo.py`).
+
+How the steps are counted (the course's check): for the model-free agent, every step any of its 16 copies took. For the imagination agent, every step it played in the real environment, in every round, including the random first batch. The policy never trains on a real step directly, but all of them train the model, so all of them count. The imagined steps do not count, and neither do the evaluation games. Both agents are evaluated the same way: 100 games on fixed layouts (the same for every checkpoint and both agents), with the policy sampling its actions as it does in training.
+
+Result on DoorKey (`results/step2_doorkey.json`, 3 seeds each):
+
+| | First evaluation with at least 90% of games won (real steps, per seed) | Mean | Final |
+|---|---|---|---|
+| Model-free | 24,576; 32,768; 40,960 | 32,768 | 100% won after 122,880 steps, all seeds |
+| Imagination | 8,027; 9,327; 14,053 | 10,469 | 100% won after about 23,000 steps, all seeds |
+
+So imagination first reached 90% with about a third of the real experience (10,469 against 32,768 on average, 3.1 times fewer).
+
+![DoorKey learning curves](results/step2_doorkey.png)
+
+Result on Empty (`results/step2_empty.json`, 3 seeds each): model-free first reached 90% at 4,096; 4,096 and 6,144 steps, imagination at 1,070; 1,074 and 584, about 5 times fewer. But this task is easy: the model-free agent wins 77% to 84% of its games after its first update (2,048 steps), so there is little to save. I kept it because it shows the effect on a trivial task, and I treat DoorKey as the result.
+
+![Empty learning curves](results/step2_empty.png)
+
+What this shows: on DoorKey, a policy trained only inside a model that was fit to a few thousand real steps wins 90% of real games with about a third of the real steps of the model-free agent. Imagination is not free: the world model had to be fit 8 to 14 times, and in my runs one imagination seed took 6 to 7 minutes against 2.4 to 2.8 minutes for a model-free seed, so it saves real steps and costs laptop time. Real steps are what matters on a robot or a paid simulator, and they are not what matters here.
+
+What surprised me: the imagination agent's curve is not steady. In all three DoorKey seeds, after the first evaluation at 90% or more, it later fell back for two or three evaluations in a row, to between 0% and 41% of games won, and then recovered; all three ended at 100%. The plot's thick line, the mean over seeds, smooths that over. The model-free agent has one small dip (89% at one checkpoint). I have a guess for the dips (the autoencoder keeps changing while the policy keeps its weights, so the latent drifts under it) and have not tested it. Also surprising: my first DoorKey autoencoder never learned the agent, the key or the door. It sat at the error of drawing the average frame for thousands of steps. `./run.sh ae_check` trains it with and without group normalisation on the same 9,043 random frames: after 3,000 steps the error is 0.000038 with it and 0.011 without it (`results/ae_check_doorkey.json`; the error of the average frame is 0.0119). I did not find out why the plain version is stuck.
+
+What it leaves out: two tasks, 3 seeds each; a small laptop-scale model, not DreamerV3 (no recurrent state, no probabilistic latent, no KL term); a CNN on pixels for one agent and an MLP on the model's latent for the other, so the networks differ as well as where the experience comes from; and the world model of step 2 is not the CarRacing model of step 1 (see `NOTES.md`). The evaluation layouts (seeds 10,000 to 10,099) cannot be training layouts for seeds 1 and 2 of either agent, whose layout seeds start at 100,000 and 200,000. Seed 0's model-free agent used layout seeds from 0 upward, so it would overlap only if it played over 10,000 episodes; I did not count its episodes and think it played fewer. The `model_fit` numbers in the result file are the loss of the last mini-batch of each round, so they are noisy.
+
 #### Step 3 · Simulate a tool with an LLM
 
-Status: not run yet. Needs: laptop and an API key. Run: `./run.sh step3`
+Status: not run yet. Written, and tested against a fake model; it needs an API key and a model id, and costs money. Expected cost: about $0.003 with `claude-haiku-5-5` (`./run.sh step3 --dry-run` prints it). I will ask before running it. Run: `./run.sh step3 --model claude-haiku-5-5`
 
 Check: Give the simulator only the schema and sample rows, never the real data, or it can copy answers.
 
+What it does: `solution/sqlworld.py` has the real environment, since lab 09 is not written yet (see `NOTES.md`): a seeded SQLite shop database with four tables (customers, products, orders, order items; 2,541 rows in all), 200 tasks with gold queries (67 easy, 67 medium, 66 hard; 60 held out, 20 of each level), and a runner that opens the database read-only with a time limit. `solution/sqlsim.py` has `SimulatedDB`, which is told the schema and the first three rows of each table, as text, and nothing else, and answers each query with JSON rows or an error. Step 3 prints that text, checks that no other real row appears in it, and sends 12 gold queries to the simulator to show its answers next to the real ones.
+
+How it is checked: the isolation is enforced by construction and by tests. `SimulatedDB` is built from one string and has no path or connection to the database, and a test checks that the name of every row after the third is absent from its prompt. Other tests check that the 200 gold queries all return rows, that the cheats from lab 09's red-team list score zero or are blocked (a `DROP TABLE` fails on the read-only connection, an endless recursive query is interrupted), and that exact match ignores row order only when the query has no ORDER BY.
+
 #### Step 4 · Measure fidelity
 
-Status: not run yet. Needs: laptop and an API key. Run: `./run.sh step4`
+Status: not run yet. Written, and tested against a fake model; it needs an API key and costs money. Expected cost with `claude-haiku-5-5`, from `./run.sh step4 --dry-run`: about $0.05 for the 200-query fidelity part and about $0.58 for the agent part (60 held-out tasks, 3 samples each, in both environments), about $0.63 with step 3, assuming 400 output tokens a call. Thinking tokens bill as output, so I would budget $1.50. I will ask before running it. Run: `./run.sh step4 --model claude-haiku-5-5`
 
 Check: Exact match means the same rows, ignoring row order unless the query has ORDER BY.
+
+What it does: part 1 sends all 200 gold queries to the real database and to the simulator and counts exact matches, overall and by level. Part 2 runs a text-to-SQL agent (a plain `RUN: <query>` or `FINAL: <query>` loop with up to 6 turns, not lab 09's agent, which does not exist yet) on the 60 held-out questions, 3 times each, in two settings: on the real database, and on the simulator. For the simulator setting it records two kinds of success: judged in the simulator (its answer to the agent's final query equals its answer to the gold query, which is what a reward inside the simulator could use) and judged on the real database (does the final query really work). Then it correlates, over the 60 tasks, the per-task success rate in the real setting with each of the two. That is the course's question: does success in the simulator predict success for real.
+
+What I expect, as a guess and not a result: the simulator cannot know the rows it was not shown, so queries that count, sum or filter over the whole table should mostly miss, and exact match will be low outside the easiest queries. If the agent is too strong, success will be near 100% on most tasks and the correlation will say little. Step 4 measures both.
 
 ### Tier 1 · One rented GPU
 
@@ -108,19 +195,32 @@ Status: not run yet. Needs: one 8-GPU node. Run: `./run.sh step10`
 
 ## Lab checks
 
-The course's success criteria for the whole lab. None is met yet.
+The course's success criteria for the whole lab.
 
-- [ ] Learning curves showing how much real experience imagination training saves on your toy task.
-- [ ] A fidelity report for the simulated SQL tool: exact-match rate, and the correlation between simulated and real agent success.
-- [ ] Matrix-Game numbers: frames per second, latency, object-persistence failure rate and a controllability check.
+- [x] Learning curves showing how much real experience imagination training saves on your toy task. Step 2: about 3 times fewer real steps to 90% on DoorKey-5x5, about 5 times on the easy Empty maze, 3 seeds each.
+- [ ] A fidelity report for the simulated SQL tool: exact-match rate, and the correlation between simulated and real agent success. Written, not run.
+- [ ] Matrix-Game numbers: frames per second, latency, object-persistence failure rate and a controllability check. Needs a GPU, not written.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are none yet.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 46, and they take about 8 seconds. They download nothing, call no API and need no trained model. Against the starter, the ones that test the TODO functions fail until you write them. They check:
+
+- PPO (`ppo.py`): generalised advantage estimation against a hand calculation, that it does not look across an episode end, that the policy term is zero when all advantages are equal, that a ratio that moved too far is clipped, and the value term.
+- Step 1 (`worldmodel.py`, `carracing.py`): the VAE loss (the KL floor, the reconstruction term and a shifted mean), that the GRU run step by step equals the GRU run on the whole sequence, that `imagine` starts from the prediction after the context and uses only the future actions, that the crop removes the dashboard, that the random driver prefers gas and repeats actions, and the shapes of a collected episode.
+- MiniGrid and the grid world model (`gridworld.py`, `gridmodel.py`): that every real step is counted and finished episodes reset, that the evaluation repeats exactly, that the world-model loss ignores padded steps and learns a simple rule, that the imagined environment resets when a game ends and counts imagined steps, and that the buffer's rows line up.
+- The SQL environment (`sqlworld.py`, `sqlsim.py`, `fidelity.py`, `llm.py`): the database is the same every time, there are 200 tasks with 60 held out and none with an empty answer, every cheat scores zero or is blocked, exact match and ORDER BY, that the simulator's prompt holds the sample rows and no other row, how replies are parsed, that a fake simulator which cheats scores 100% and one that always says "no rows" scores 0%, the agent loop, the correlations, and that the spending cap stops a run.
+- That no result file contains a home folder path, or the user or machine name of the computer running the tests, and that every starter module imports.
 
 ## Results
 
-None yet. Result files from real runs will go in `results/`, each with the date, hardware, OS, Python version and package versions.
+| File | From |
+|---|---|
+| `step1_carracing.json`, `step1_reconstructions.png`, `step1_predictions.png` | Step 1 |
+| `step2_doorkey.json`, `.png` | Step 2 with `--env doorkey` |
+| `step2_empty.json`, `.png` | Step 2 with `--env empty` |
+| `ae_check_doorkey.json` | `./run.sh ae_check` |
+
+Steps 3 and 4 have no results yet. Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The trained models are not saved.
 
 ## Links
 
