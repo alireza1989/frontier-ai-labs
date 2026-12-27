@@ -1,0 +1,352 @@
+{
+  "result": {
+    "policy": "act_chunk50",
+    "actions_run_per_inference": 25,
+    "step_ms": 100,
+    "zero_delay_identical": true,
+    "rows": [
+      {
+        "episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "success_wilson_95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "success_normal_95": [
+          0.0,
+          0.0
+        ],
+        "mean_max_reward": 0.4232628918432744,
+        "mean_max_reward_95": [
+          0.3479957616373626,
+          0.4985300220491862
+        ],
+        "smoothness": 7.648418172483781,
+        "smoothness_95": [
+          7.2930004034839975,
+          8.003835941483565
+        ],
+        "inferences_per_episode": 12.0,
+        "ms_per_inference": 12.278418803665167,
+        "hold_steps_per_episode": 0.0,
+        "delay_ms": 0,
+        "delay_steps": 0,
+        "mode": "sync"
+      },
+      {
+        "episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "success_wilson_95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "success_normal_95": [
+          0.0,
+          0.0
+        ],
+        "mean_max_reward": 0.4232628918432744,
+        "mean_max_reward_95": [
+          0.3479957616373626,
+          0.4985300220491862
+        ],
+        "smoothness": 7.648418172483781,
+        "smoothness_95": [
+          7.2930004034839975,
+          8.003835941483565
+        ],
+        "inferences_per_episode": 12.0,
+        "ms_per_inference": 11.894875964305053,
+        "hold_steps_per_episode": 0.0,
+        "delay_ms": 0,
+        "delay_steps": 0,
+        "mode": "async"
+      },
+      {
+        "episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "success_wilson_95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "success_normal_95": [
+          0.0,
+          0.0
+        ],
+        "mean_max_reward": 0.3666007905032923,
+        "mean_max_reward_95": [
+          0.2823975258693894,
+          0.45080405513719524
+        ],
+        "smoothness": 8.123395116115056,
+        "smoothness_95": [
+          7.77196060898709,
+          8.474829623243021
+        ],
+        "inferences_per_episode": 12.0,
+        "ms_per_inference": 11.581475996257117,
+        "hold_steps_per_episode": 12.0,
+        "delay_ms": 100,
+        "delay_steps": 1,
+        "mode": "sync"
+      },
+      {
+        "episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "success_wilson_95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "success_normal_95": [
+          0.0,
+          0.0
+        ],
+        "mean_max_reward": 0.4206760886120789,
+        "mean_max_reward_95": [
+          0.3400444162958063,
+          0.5013077609283515
+        ],
+        "smoothness": 8.064820516734466,
+        "smoothness_95": [
+          7.702887969964615,
+          8.426753063504318
+        ],
+        "inferences_per_episode": 12.0,
+        "ms_per_inference": 11.798237709638974,
+        "hold_steps_per_episode": 1.0,
+        "delay_ms": 100,
+        "delay_steps": 1,
+        "mode": "async"
+      },
+      {
+        "episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "success_wilson_95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "success_normal_95": [
+          0.0,
+          0.0
+        ],
+        "mean_max_reward": 0.3459573744164671,
+        "mean_max_reward_95": [
+          0.27427276670439316,
+          0.4176419821285411
+        ],
+        "smoothness": 8.05090817173229,
+        "smoothness_95": [
+          7.644437136645011,
+          8.457379206819569
+        ],
+        "inferences_per_episode": 12.0,
+        "ms_per_inference": 11.754748402163386,
+        "hold_steps_per_episode": 24.0,
+        "delay_ms": 200,
+        "delay_steps": 2,
+        "mode": "sync"
+      },
+      {
+        "episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "success_wilson_95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "success_normal_95": [
+          0.0,
+          0.0
+        ],
+        "mean_max_reward": 0.34811009613103666,
+        "mean_max_reward_95": [
+          0.2712462308664381,
+          0.4249739613956352
+        ],
+        "smoothness": 8.093960038322145,
+        "smoothness_95": [
+          7.66867962183127,
+          8.51924045481302
+        ],
+        "inferences_per_episode": 12.0,
+        "ms_per_inference": 11.846408195560798,
+        "hold_steps_per_episode": 2.0,
+        "delay_ms": 200,
+        "delay_steps": 2,
+        "mode": "async"
+      },
+      {
+        "episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "success_wilson_95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "success_normal_95": [
+          0.0,
+          0.0
+        ],
+        "mean_max_reward": 0.37718222286677794,
+        "mean_max_reward_95": [
+          0.3000995997777215,
+          0.4542648459558344
+        ],
+        "smoothness": 7.414259258365076,
+        "smoothness_95": [
+          7.076999991641175,
+          7.7515185250889775
+        ],
+        "inferences_per_episode": 11.0,
+        "ms_per_inference": 11.965568947859786,
+        "hold_steps_per_episode": 44.0,
+        "delay_ms": 400,
+        "delay_steps": 4,
+        "mode": "sync"
+      },
+      {
+        "episodes": 50,
+        "successes": 0,
+        "success_rate": 0.0,
+        "success_wilson_95": [
+          0.0,
+          0.07135003417431873
+        ],
+        "success_normal_95": [
+          0.0,
+          0.0
+        ],
+        "mean_max_reward": 0.3462480845042851,
+        "mean_max_reward_95": [
+          0.2771954485679967,
+          0.41530072044057353
+        ],
+        "smoothness": 8.70058458140968,
+        "smoothness_95": [
+          8.171244957892451,
+          9.22992420492691
+        ],
+        "inferences_per_episode": 12.0,
+        "ms_per_inference": 11.843712424937015,
+        "hold_steps_per_episode": 4.0,
+        "delay_ms": 400,
+        "delay_steps": 4,
+        "mode": "async"
+      }
+    ],
+    "small": false
+  },
+  "environment": {
+    "date": "2026-12-27T23:41:05+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "b709ef7ea030047f10df064710dc70d8c27ebaf6-dirty",
+    "packages": {
+      "accelerate": "1.16.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "av": "15.1.0",
+      "brotli": "1.2.1",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "cmake": "4.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "diffusers": "0.39.0",
+      "dill": "0.4.1",
+      "draccus": "0.11.6",
+      "einops": "0.8.2",
+      "farama-notifications": "0.0.6",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "gym-pusht": "0.1.8",
+      "gymnasium": "1.4.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httptools": "0.9.0",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "1.33.0",
+      "idna": "3.22",
+      "importlib-metadata": "10.2.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jsonlines": "4.0.0",
+      "kiwisolver": "1.5.1",
+      "lazy-importer": "0.1.0",
+      "lerobot": "0.7.1",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mergedeep": "1.3.4",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "mypy-extensions": "1.2.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "opencv-python": "4.14.0.94",
+      "opencv-python-headless": "4.14.0.94",
+      "orjson": "3.13.0",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "psutil": "7.2.2",
+      "pyarrow": "27.0.0",
+      "pycparser": "3.12",
+      "pygame": "2.6.1",
+      "pygame-ce": "2.5.9",
+      "pygments": "2.21.1",
+      "pymunk": "6.11.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.5",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.28",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shapely": "2.2.0",
+      "starlette": "1.11.2",
+      "sympy": "1.14.0",
+      "termcolor": "3.4.0",
+      "toml": "0.10.2",
+      "torch": "2.14.1",
+      "torchcodec": "0.17.0",
+      "torchvision": "0.29.1",
+      "tqdm": "4.70.2",
+      "trackio": "0.47.1",
+      "truststore": "0.10.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspect": "0.9.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "uvloop": "0.24.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4",
+      "xxhash": "4.1.0",
+      "zipp": "4.1.2"
+    }
+  }
+}
