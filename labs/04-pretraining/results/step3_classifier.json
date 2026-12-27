@@ -1,0 +1,386 @@
+{
+  "result": {
+    "labels": "annotations",
+    "held_out_pages": 1000,
+    "by_number_of_labels": [
+      {
+        "labelled_pages": 2000,
+        "share_educational_in_training": 0.0855,
+        "auc": 0.696,
+        "accuracy": 0.893,
+        "precision_in_top_20_percent": 0.215,
+        "share_educational_in_held_out": 0.107,
+        "seconds": 0.8
+      },
+      {
+        "labelled_pages": 10000,
+        "share_educational_in_training": 0.0906,
+        "auc": 0.8759,
+        "accuracy": 0.9,
+        "precision_in_top_20_percent": 0.38,
+        "share_educational_in_held_out": 0.107,
+        "seconds": 3.2
+      },
+      {
+        "labelled_pages": 50000,
+        "share_educational_in_training": 0.0899,
+        "auc": 0.9264,
+        "accuracy": 0.917,
+        "precision_in_top_20_percent": 0.445,
+        "share_educational_in_held_out": 0.107,
+        "seconds": 15.7
+      }
+    ],
+    "scored_pages": 480477,
+    "kept_pages": 96095,
+    "kept_words": 77791114,
+    "score_cut": 0.0766,
+    "share_of_held_out_fineweb_edu_pages_above_cut": 0.9063,
+    "read_top": [
+      {
+        "score": 0.635,
+        "url": "https://www.livingplaces.com/NY/Fulton_County/Northville_Village/Northville_Historic_District.html",
+        "start": "The Northville Historic District was listed on the National Register of Historic Places in 2014. Portions of the content on this page were adapted from a copy of the original nomination document. [\u2021] The Northville Historic District is loca"
+      },
+      {
+        "score": 0.124,
+        "url": "https://2020-eu.semantics.cc/make-access-knowledge-graphs-reliable-service",
+        "start": "Katja Hose is a Professor of Computer Science at Aalborg University, Denmark. Prior to joining Aalborg University, she was a postdoc at the Max Planck Institute for Informatics in Saarbr\u00fccken. She received her doctoral degree in Computer Sc"
+      },
+      {
+        "score": 0.832,
+        "url": "https://www.realisticdiplomas.com/blog/Percent-Of-Americans-With-A-College-Degree.aspx",
+        "start": "According to the U.S. Census Bureau and the 2002 American Community Survey, 52.7 percent of Americans have some college education, but only 27.2 percent have actually obtained a degree. This is due in part to people dropping out of school a"
+      },
+      {
+        "score": 0.384,
+        "url": "http://tobacco.cleartheair.org.hk/?p=13974",
+        "start": "The tobacco industry has been raising a hue and cry via newspaper advertisements against the decision to have pictorial warnings covering 85% of cigarette/bidi packaging. They are calling the warnings a global conspiracy and outlining the i"
+      },
+      {
+        "score": 0.677,
+        "url": "https://www.thecommunitydayschool.com/preschool",
+        "start": "Preschool (2 to 3 years) Stage 03 further encourages sharing and communication and paves the path toward social development of the active two-year-old. Beginning with social skills, Preschoolers will participate in short group circle times."
+      },
+      {
+        "score": 0.158,
+        "url": "https://elitebusinesslisting.com/beauty-salon/the-glam-life-beauty-bar-midlothian-virginia/",
+        "start": "The Glam Life Beauty Bar EXPERIENCE The Glam Life & Wake Up Beautiful Everyday Midlothian (; Scottish Gaelic: Meadhan Lodainn) is a historic county, registration county, lieutenancy area and one of 32 council areas of Scotland used for loca"
+      },
+      {
+        "score": 0.184,
+        "url": "https://robertcabral.com/science-based-dog-training-inherent-flaws/",
+        "start": "Every time I hear someone talking about the \u201cscience based dog training\u201d I get a little perplexed. What these people really are saying is \u201cpositive only dog training,\u201d since that is what they call their science. And, before I delve into tha"
+      },
+      {
+        "score": 0.171,
+        "url": "https://www.lenze.com/en-ch/solutions/references/nikelman-printing-press",
+        "start": "The Nikelman Gearless 330 is designed for high quality printing using both, UV technology and solvent and water based inks on a variety of up to 350mm wide materials (films, casings, shrink materials, paper). The CI Flexo printing press pri"
+      },
+      {
+        "score": 0.097,
+        "url": "https://prudentbiotech.com/biotechnology-clearer-skies-ready-move-higher/",
+        "start": "JUNE 03, 2016 - The biotech sector is well-positioned to move higher now than at any other time this year - Consolidation activity has begin to forcefully rise which has spurred investor interest - Sector sentiment has improved as well, and"
+      },
+      {
+        "score": 0.237,
+        "url": "https://idahooutdoorlife.com/unidentified-facts-about-idaho-sports-outdoor-storage-rock-climbing-equipment-unveiled-by-the-authorities.html/",
+        "start": "First is the rope. We have to have a sturdy rope that can assist our weight and there are particular ropes made particularly for climbing. Size and thickness are vital factors to contemplate when shopping for ropes. Watering techniques may "
+      },
+      {
+        "score": 0.462,
+        "url": "https://www.blueheronblast.com/2010/02/brain-waves.html",
+        "start": "There was a fantastic study published yesterday in the New England Journal of Medicine that I was alerted to by the Huffington Post. It is titled Willful Modulation of Brain Activity in Disorders of Consciousness and authored by Martin M. M"
+      },
+      {
+        "score": 0.745,
+        "url": "https://kttape.shop/en-pl/pages/top-of-foot",
+        "start": "How to apply KT Tape: Top of foot The top of the foot consists of many bones, nerves, ligaments, and tendons that can all be affected and painful. The foot was made for stability and mobility \u2013 two distinct and naturally exclusive functions"
+      },
+      {
+        "score": 0.162,
+        "url": "https://diasyrmus.com/2020/05/03/the-ascending-logos/",
+        "start": "Last year I went through a long period where I couldn\u2019t read. This was nothing new; boredom, laziness, indifference, computer games, have all led to this pass before. This time it was because reading caused me pain. I was going through a pe"
+      },
+      {
+        "score": 0.929,
+        "url": "https://www.breastfeedingbasics.com/articles/breast-infections-and-plugged-ducts",
+        "start": "Some mothers nurse several babies and never experience plugged ducts or mastitis (breast infection), while others have recurrent episodes. There are many reasons for these problems to occur, but treatment is essentially the same: rest, appl"
+      },
+      {
+        "score": 0.228,
+        "url": "https://pavilion.dinfos.edu/Template/Article/2596250/customizable-local-stylebook/",
+        "start": "Customizable Local Stylebook PAVILION Customizable Local Stylebook Template 202302.docx Use this template to standardize guidance as you create your own local stylebook for your unit. Create your own index of style, acronyms and usage excep"
+      },
+      {
+        "score": 0.195,
+        "url": "https://www.yummymummyclub.ca/blogs/20220703/archive/42/201312",
+        "start": "When you have an infant at home, you don't get out a lot. One Australian couple decided to get creative with their cabin fever. Film buffs Leon and Lilly Mackie staged scenes from blockbusters featuring their 10-month-old son, Orson. It's a"
+      },
+      {
+        "score": 0.11,
+        "url": "https://skdtac.com/arisaka-defense-offset-scout-mount-m-lok/",
+        "start": "The Patent Pending Arisaka Offset Scout\u00ae Mount is designed specifically for the Surefire Scout Light\u00ae M600 and M300 series weapon lights. It replaces the stock Picatinny rail adapter with a low profile mount for M-Lok handguards. The Offset"
+      },
+      {
+        "score": 0.994,
+        "url": "https://gregoryyfmq02457.wikinstructions.com/63843/great_suggestions_for_deciding_on_italian_kindergarten_teaching_support",
+        "start": "Great Suggestions For Deciding On Italian Kindergarten Teaching Support What Is The Most Effective Teaching Materials To Use In An Italian Primary School Or Nursery? To support their development and learning To support their learning and de"
+      },
+      {
+        "score": 0.085,
+        "url": "https://dancingwheels.org/about-us/founder/",
+        "start": "Mary Verdi-Fletcher, President/Founding Artistic Director, has been a pioneering force in the development and success of physically integrated dance worldwide for over 4 decades. As one of the first and foremost professional wheelchair danc"
+      },
+      {
+        "score": 0.187,
+        "url": "https://www.auditmypc.com/udp-port-223.asp",
+        "start": "Looking for information on Protocol UDP 223? This page will attempt to provide you with as much port information as possible on UDP Port 223. UDP Port 223 may use a defined protocol to communicate depending on the application. A protocol is"
+      }
+    ],
+    "read_lowest": [
+      {
+        "score": 0.0,
+        "url": "https://www.monitordaily.com/news-posts/bojorquez-joins-california-bank-of-commerce-to-lead-silicon-valley-region/",
+        "start": "Ted Bojorquez joined California Bank of Commerce (CBC) as executive vice president and manager for the bank\u2019s Silicon Valley region, where he will focus on providing creative solutions to mid-sized businesses. \u201cThrough this global pandemic "
+      },
+      {
+        "score": 0.0,
+        "url": "https://apartments.gaijinpot.com/en/rent/view/1063589",
+        "start": "Sorry, this property is currently unavailable. Please start a new search. Moving to Japan doesn't have to be expensive. We specialize in zero initial cost properties. Unlock your dream home now! Loans available for foreigners living in Japa"
+      },
+      {
+        "score": 0.0,
+        "url": "http://chooksys.com.au/",
+        "start": "WELCOME TO OUR SITE Chooksy's is a locally owned business which opened November 2010 and is located in the beautiful Shoalhaven. Located on the Princes Hwy Bomaderry, it is one of a kind in the area. It continues to strive for excellence in"
+      },
+      {
+        "score": 0.0,
+        "url": "https://grorite.co.uk/shop/environment/chillers-pumps-air-stones/air-stone-8-inch-200mm-x-27mm-x-8mm/",
+        "start": "Air Stone 8 Inch 200MM X 27MM X 8MM These circular disc high-quality, long-life air stones are made from a refined ceramic compound. They are excellent for oxygenation, producing very fine aeration air bubbles and can be used in conjunction"
+      },
+      {
+        "score": 0.0,
+        "url": "https://carl-composite.eu/en/automotive-carbon-parts-in-paris/",
+        "start": "In the realm of modern manufacturing and engineering, the quest for materials that offer superior strength, flexibility, and durability is relentless. Enter CARL , a beacon of innovation in the composite materials industry. Located in the h"
+      },
+      {
+        "score": 0.0,
+        "url": "https://theepupil.com/neon-city-chrome-theme/",
+        "start": "Search Chrome Themes A chrome theme is a collection of images and designs that changes the way it looks. It does this by modifying various elements with images and colors. There are many types of chrome themes ranging from Space Themes to K"
+      },
+      {
+        "score": 0.0,
+        "url": "http://brilliantanyway.blogspot.com/2006/12/this-is-not-co-worker.html",
+        "start": "A refrigerator for my Artwork. Nice one. It really feels like he exists in a real space. Always a fan of your lighting. wow...wonderful painting techniques and exaggerated body! glad to have found your blog. ahahah! this simili-study is awe"
+      },
+      {
+        "score": 0.0,
+        "url": "https://www.xlibris.com/en-AU/services/packages-and-services-au/marketing-services/publicity-marketing/publicity-news-release",
+        "start": "Publicity News Release Your book is done, and now you are ready to share it with the world. The Publicity News Release service pairs you with a talented LAVIDGE publicist, who will craft a press release that highlights your unique story and"
+      },
+      {
+        "score": 0.0,
+        "url": "https://www.schultzphoto.com/winter-custom-tours/",
+        "start": "Winter Alaska Custom Photo Tours Winter in Alaska is long, cold and dark. It\u2019s a great time to photograph the night sky. A custom photo tour during Alaska\u2019s winter offers some very unique perspectives as most everything is frozen\u2026 waterfall"
+      },
+      {
+        "score": 0.0,
+        "url": "https://www.livewallpapers.com/face-nose-lip-live-wallpaper-3qqg7bg",
+        "start": "Horned Woman Live Wallpaper for Captivating Screen This live wallpaper features a digital painting of a woman with horns, perfect for those who love nature and wild spirits. Inspired by the Hindu god Shiva, the woman's commanding presence a"
+      },
+      {
+        "score": 0.0,
+        "url": "https://partner.booking.com/en-gb/community/new-bookingcom/mr-1",
+        "start": "I have just put my house on BOOKING and i a getting this message \"We need to confirm the location of your place because we want to create a safe and secure website for everyone. We sent you a unique code by mail on Jun 15, 2020. Your letter"
+      },
+      {
+        "score": 0.0,
+        "url": "https://www.cnc4all.at/en/faq",
+        "start": "Please select your question category You can submit your order in the online shop or by mail to us. Ordering by phone is not possible. Yes, the minimum order value is \u20ac 50,- Yes, you can also order from abroad. Before your order has been sh"
+      },
+      {
+        "score": 0.0,
+        "url": "https://www.rockhilleyecenter.com/patient-information/office-policies/",
+        "start": "What to Bring When coming to Rock Hill Eye Center for your appointment, please remember to bring the following: - Photo ID - Insurance Cards - Prescription Medications - Physician Referral (if your insurance requires it) Patient Visit Requi"
+      },
+      {
+        "score": 0.0,
+        "url": "https://numbskull.co/collections/beanies/products/biking-fucks-embroidered-beanie",
+        "start": "Adding product to your cart Bought this as a pg-rated gift for my boyfriend. He loves it. Cant wait to take it to vail ;) Exactly what I expected. This beanie FUCKS. Good quality so far. Shipped fast. Awesome beanie. Got a lot of compliment"
+      },
+      {
+        "score": 0.0,
+        "url": "https://ergonomia.com/collections/indoor-dining-chairs?page=6",
+        "start": "Tax included. Shipping calculated at checkout. Indoor Dining Chairs When it comes to choosing commercial quality indoor dining chairs, there are a few factors to consider to ensure durability, comfort, and style. Here are some tips to help "
+      },
+      {
+        "score": 0.0,
+        "url": "https://www.mcintoshmarketing.com/news/wordpress-3-0-released-today",
+        "start": "WordPress 3.0 is now out. Here are a few of my favorite features: - WordPress and WordPress MU have merged, allowing the management of multiple sites (called Multisite) from one WordPress installation. - You can now create custom menu\u2019s so "
+      },
+      {
+        "score": 0.0,
+        "url": "https://www.kindredsoulzs.com/coaching",
+        "start": "Select a date and time below for your Coaching Strategy Call Have a question for Bhavya? Let us know below and we'll get back to you within 24 hours. What service are you interested in? Join Our Free Trial Get started today before this once"
+      },
+      {
+        "score": 0.0,
+        "url": "https://blog.pch.com/2018/02/20/today-last-day-enter-win-pch-gwy-8800/",
+        "start": "Today is the very last day to enter to win the $5,000.00 A Week \u201cForever\u201d prize from PCH Gwy. No. 8800! So, please read this following blog post carefully and don\u2019t miss your shot at this legacy-making prize! PCH Giveaway Number 8800 is com"
+      },
+      {
+        "score": 0.0,
+        "url": "https://partsfactoryaus.com.au/product/ford-ranger-intercooler-hose/",
+        "start": "Ford Ranger Throttle Body To Intercooler Hose Pipe Suit PX 3.2L Diesel 2011-2022 Brand new Ford Ranger Throttle Body To Intercooler Hose Pipe for sale, suitable for PX models between 2011 & 2022 with a 3.2L Diesel engine. We take pride in s"
+      },
+      {
+        "score": 0.0,
+        "url": "https://www.unknowneyewear.com/shipping-returns/",
+        "start": "All orders over the value of R395 qualify for free delivery anywhere in South Africa. Orders are shipped via courier service and typically take 1 to 4 working days depending on the address within South Africa. Should your delivery address r"
+      }
+    ]
+  },
+  "environment": {
+    "date": "2026-12-27T14:04:59+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "29b0ecae7d6d9db9c941d4a712782af6c36d6a62-dirty",
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "blis": "1.3.4",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cachetools": "7.3.6",
+      "catalogue": "2.0.10",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpathlib": "0.26.0",
+      "cloudpickle": "3.1.3",
+      "confection": "1.3.4",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "cymem": "2.0.16",
+      "datasets": "5.2.0",
+      "datasketch": "2.1.0",
+      "datatrove": "0.11.0",
+      "defusedxml": "0.7.1",
+      "dill": "0.4.1",
+      "fasteners": "0.20",
+      "fasttext-numpy2-wheel": "0.9.2",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "ftfy": "6.3.1",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "humanize": "4.17.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "litellm": "1.115.0",
+      "loguru": "0.8.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-metal": "0.33.0",
+      "mpmath": "1.3.0",
+      "multidict": "7.3.0",
+      "multiprocess": "0.70.19",
+      "murmurhash": "1.0.16",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "nltk": "3.10.4",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "orjson": "3.13.0",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "preshed": "3.0.16",
+      "propcache": "0.5.4",
+      "pyarrow": "27.0.0",
+      "pybind11": "3.1.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "smart-open": "10.1.0",
+      "sniffio": "1.3.1",
+      "spacy": "3.8.21",
+      "spacy-legacy": "3.0.12",
+      "spacy-loggers": "1.0.5",
+      "srsly": "2.5.6",
+      "sympy": "1.14.0",
+      "thinc": "10.0.0",
+      "threadpoolctl": "3.8.0",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "typer": "0.30.1",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "wasabi": "1.1.3",
+      "wcwidth": "0.9.6",
+      "weasel": "1.1.0",
+      "wrapt": "2.5.2",
+      "xxhash": "3.8.2",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}
