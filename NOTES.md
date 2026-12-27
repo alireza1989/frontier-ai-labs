@@ -227,6 +227,22 @@ The held-out set is 3,000 pages from FineWeb-Edu's CC-MAIN-2023-50 file, while t
 
 The token file needs 64 M tokens of the filtered corpus, and 4 pieces (487,000 pages) give 88.0 M, so I stopped the first run after four pieces to save about 20 minutes. MinHash therefore sees one half of one shard.
 
+### Lab 16 writes its own masked diffusion code instead of starting from the MDLM repo (2026-12-27)
+
+The brief says to use the MDLM code as a base. `kuleshov-group/mdlm` is a Hydra and PyTorch Lightning project aimed at CUDA, and adapting it to MPS would have meant more changes than writing the 150 lines the lab needs. `solution/diffusion.py` follows the paper (Sahoo et al., 2024, https://arxiv.org/abs/2406.07524): a linear schedule, the loss weighted by 1/t on hidden tokens, a model that never predicts MASK, and the reverse step that reveals a hidden token with probability (t - s) / t. It has no time conditioning, as in the paper, and none of the paper's tricks for faster sampling (the cache that skips steps in which nothing changed), so the diffusion twin's wall-clock times are slower than the paper's sampler would give.
+
+### Lab 16's twins are 23.3 M parameters, trained on 40.6 M tokens, with an 8,192-token tokenizer (2026-12-27)
+
+The brief says about 25 M parameters and gives no token count. Both twins are the same 6-layer, 512-wide transformer (vocabulary of 8,448: my own byte-level BPE with 8,192 tokens, and 256 ids reserved for step 4's made-up names). They train for 5,000 steps of 64 windows of 128 tokens from TinyStories' first training file, 40.6 M tokens each, about 35 minutes each on the M1 Pro. The learning rate (1e-3, cosine to 10%) was not tuned for either twin; I took it from lab 04's best of three.
+
+### Lab 16 scores quality with GPT-2 small, not an LLM judge (2026-12-27)
+
+The brief's judge is an LLM or "perplexity under a larger model". I used the second, free one: GPT-2 small (124 M, pinned to a Hub commit) against twins of 23 M. Perplexity under GPT-2 rewards repetition, so every perplexity sits next to the entropy of the tokens in a sample, the share of distinct trigrams, and the same numbers for real held-out text. The blind LLM judge for infilling (step 3) is not written.
+
+### Lab 16 samples in float64 on the CPU (2026-12-27)
+
+Zheng et al. (2024, https://arxiv.org/abs/2409.02908) show that sampling masked diffusion models with float32 noise lowers the diversity of the text and so flatters its perplexity. MPS has no float64, so `sampling.draw` moves the logits to the CPU and samples there, for both twins. This costs time: for the diffusion twin, sampling took about four fifths of the wall-clock, which is why step 2 also reports the time inside the model's forward passes.
+
 ### Phase 2 API budget (2026-12-26)
 
 Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API calls in all. Each lab's share is the low end of the course's Tier 0 cost estimate, and at least $5: lab 08 $5, lab 09 $5, lab 10 $20, lab 11 $30, lab 12 $20, lab 14 $20, lab 21 $5, and $5 each for the answering steps of lab 13, the SQL simulator in lab 17 and the labelling step of lab 04. Development runs use cheap models. No single run costs more than $5 unless I approve it first, and a lab that would go over its share stops until I decide. Each result file records the model ids and the dollar cost, and each lab README gives the lab's total.
@@ -319,7 +335,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 
 ## Open questions and known gaps
 
-- The Tier 0 steps of lab 04 (steps 1 to 5, with free labels) are written and have run; its LLM labelling has not.
+- The Tier 0 steps of lab 04 (steps 1 to 5, with free labels) and lab 16 (steps 1 to 4) are written and have run; lab 04's LLM labelling has not.
 - The Tier 0 steps of labs 02, 03, 05 and 07 (steps 1 to 3 in each) and labs 01 and 15 (steps 1 to 4) are written and have run (lab 01's step 2 in CI, on Linux). Every other lab step is `Status: not run yet`.
 - Lab 07 step 1 has no path for a machine without a Mac. The brief suggests TRL's SFTTrainer with LoRA on a free Colab GPU; I haven't written it.
 - Lab 02 steps 1 and 2 skip Llama-3.1-8B. I'm logged in to Hugging Face, but Meta hasn't yet granted my account access to the gated repo (still refused with a 403 on 26 December 2026, checked again after lab 01). Once it does, running both steps again fills in the missing row.
@@ -344,6 +360,8 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 17 step 2's `model_fit` numbers in the result file are the losses of the last mini-batch of each round, not averages, so they are noisy.
 - Lab 17's run times were measured with a virtual machine from another application using about three CPU cores and 3.6 GB the whole time, so they are slower than an idle Mac would give.
 - Lab 04's twins are one seed, and the two corpora differ in source (FineWeb against raw WET text) as well as in filtering, so the loss gap bundles the pipeline, the classifier and the source. A twin on a random 20% of FineWeb would separate them; I haven't run it. HellaSwag is at chance for both twins.
+- Lab 16's twins are one seed and untuned, and the diffusion twin is far behind the AR twin at this size (held-out bound 2.74 nats against 1.62, GPT-2 perplexity of samples about 117 against 26). I have not tried a longer run or a larger model, so I do not know how much of the gap closes with scale. The held-out loss on the first 256 validation windows (used for the curves) is lower than on the first 1,000 (used for the final numbers) for both twins, for a reason I did not pin down (the first stories are not shorter).
+- Lab 16 step 3 has no blind judge; its scores come from GPT-2 and I read a few examples myself. Step 4's names are single made-up tokens, so it tests a cleaner form of the reversal curse than names that a tokenizer splits.
 - Lab 04's classifier labels are FineWeb-Edu's free annotations; the LLM labelling (`./run.sh label`) is written, tested against a fake model and not run. Lab 04's timings were measured with other applications holding several GB of swap, and step 1's seconds leave out the first download of the FineWeb shard.
 
 ### Lab 13: corpus, size and the Qwen3 embedding run (2026-12-26)
