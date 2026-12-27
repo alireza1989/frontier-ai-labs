@@ -71,6 +71,12 @@ The brief says one or two shards of "about 1 GB each". One FineWeb parquet shard
 
 The lab's pyproject asked for `lm-eval==0.4.13`. `from lm_eval.tasks.ifeval import utils` then fails on `langdetect` and `immutabledict`, which lm-eval lists only under its `ifeval` extra ([lm-eval 0.4.13 `pyproject.toml`](https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.13/pyproject.toml)). Lab 19 pins `lm-eval[ifeval]==0.4.13`. The checkers also need nltk's `punkt_tab` data; lm-eval's `instructions_util.py` downloads it when first imported, so the first run of step 2 needs the network once.
 
+### Lab 18: `lerobot[pusht]` can't train, and diffusion needs its own extra (2026-12-27)
+
+The brief installs `lerobot[pusht]`. With lerobot 0.7.1, `lerobot-train` then stops at once with "'accelerate' is required but not installed", and asks for `lerobot[training]` (`require_package("accelerate", extra="training")` in `lerobot/scripts/lerobot_train.py`). Training Diffusion Policy then fails the same way on `diffusers` and asks for `lerobot[diffusion]`. Lab 18 installs `lerobot[pusht,training,diffusion]==0.7.1`. The extras add accelerate, diffusers, trackio (switched off with `--trackio.enable=false`) and a few web packages; torch stays at 2.14.1.
+
+The brief's flags also differ from 0.7.1's in one place I hit: the evaluation-during-training interval is `--env_eval_freq`, not `--eval_freq`. Lab 18 turns it off (`--env_eval_freq=0`) and evaluates with its own loop, so the latency step can control when each inference starts.
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -277,6 +283,16 @@ Suite sizes: 200 TriviaQA (first 200 of `rc.nocontext` validation), 100 of IFEva
 
 Training: `python -m mlx_lm lora`, every layer (`--num-layers -1`; the default would train only the last 16 layers even in full fine-tuning), batch 8, 1,800 steps (about 6 epochs of the 2,400 lines), full at learning rate 1e-5 and LoRA (rank 32, scale 20) at 1e-4. Both are untuned first guesses, not a search; I had no time in the two-hour budget for a sweep. The loss covers every token, questions included, because mlx-lm's `text` format has no prompt mask. The brief also asks for paraphrase augmentation; the four statements per fact are that.
 
+### Lab 18 trains for 2,000 steps, with a smaller Diffusion Policy, and evaluates with its own loop (2026-12-27)
+
+Training: PushT (206 episodes, 25,650 frames), batch 32, 2,000 steps (about 2.5 passes over the data) for every policy, because four trainings had to fit about an hour of a laptop evening. ACT took 12 minutes (2.9 steps per second on the M1 Pro's GPU through MPS) and Diffusion Policy 8. The usual PushT runs are two orders of magnitude longer, so success rates here are far below published ones; the coverage reward is the number that still moves. ACT's learning rate is 1e-4 instead of its default 1e-5, which is set for a much longer run. Diffusion Policy uses horizon 16 and 8 actions per inference (the classic PushT setting; lerobot's defaults are 64 and 32), a U-Net of widths 128, 256 and 512 instead of 512, 1024 and 2048 (28M parameters; the full width ran at 1.7 s per step on MPS, so 2,000 steps would have taken an hour) and DDIM with 10 denoising steps instead of DDPM with 100 at inference.
+
+Video: lerobot 0.7.1 falls back to PyAV by itself when torchcodec can't load FFmpeg, with a warning, and `--dataset.video_backend=pyav` makes it explicit. So the setup needs no `brew install ffmpeg`. This closes the open question below.
+
+Evaluation: `lerobot-eval` can't delay an inference or choose when the next one starts, so steps 2 to 4 use `solution/rollout.py`, which runs one PushT episode at a time with the same observation and action processing (`policies.py`). On 10 episodes with the same seeds, its mean best-coverage reward matched `lerobot-eval`'s to eight digits (`results/step2_crosscheck.json`). The reported success rate is the environment's `is_success`; the coverage reward is the largest reward in an episode.
+
+Latency: it is simulated, not slept. One step is 100 ms, so the delays are 0, 1, 2 and 4 steps. In the synchronous loop the arm holds still while the policy thinks. In the asynchronous loop the next chunk is requested as the current one starts, and its first `delay` actions are dropped. The brief doesn't say how to handle the actions that are already stale when a late chunk arrives; dropping them is my choice, and `rollout.py` explains it. The policy runs 25 of its 50 actions per inference in this step, because with all 50 in use nothing is left once `delay` actions are dropped.
+
 ### Phase 2 API budget (2026-12-26)
 
 Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API calls in all. Each lab's share is the low end of the course's Tier 0 cost estimate, and at least $5: lab 08 $5, lab 09 $5, lab 10 $20, lab 11 $30, lab 12 $20, lab 14 $20, lab 21 $5, and $5 each for the answering steps of lab 13, the SQL simulator in lab 17 and the labelling step of lab 04. Development runs use cheap models. No single run costs more than $5 unless I approve it first, and a lab that would go over its share stops until I decide. Each result file records the model ids and the dollar cost, and each lab README gives the lab's total.
@@ -373,7 +389,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - The Tier 0 steps of labs 02, 03, 05 and 07 (steps 1 to 3 in each) and labs 01 and 15 (steps 1 to 4) are written and have run (lab 01's step 2 in CI, on Linux). Every other lab step is `Status: not run yet`.
 - Lab 07 step 1 has no path for a machine without a Mac. The brief suggests TRL's SFTTrainer with LoRA on a free Colab GPU; I haven't written it.
 - Lab 02 steps 1 and 2 skip Llama-3.1-8B. I'm logged in to Hugging Face, but Meta hasn't yet granted my account access to the gated repo (still refused with a 403 on 26 December 2026, checked again after lab 01). Once it does, running both steps again fills in the missing row.
-- Lab 18: torchcodec 0.17.0 loads FFmpeg's libraries from the system and finds none on my Mac, so it can't decode the video in LeRobot datasets yet. PyAV, which lerobot also installs, bundles its own FFmpeg, and lerobot can decode video with it instead. To decide when I write lab 18: that, or `brew install ffmpeg` in the setup. Importing both cv2 and av also prints a warning that their bundled FFmpeg libraries define the same classes.
+- Lab 18: torchcodec 0.17.0 loads FFmpeg's libraries from the system and finds none on my Mac, so it can't decode the video in LeRobot datasets. Decided when I wrote lab 18: lerobot falls back to PyAV, which bundles its own FFmpeg, so the setup needs nothing extra (see "Lab 18 trains for 2,000 steps" above). Importing both cv2 and av still prints a warning that their bundled FFmpeg libraries define the same classes; it is harmless in every run so far. torchcodec itself is still untested.
 - Lab 03 steps 2 and 3 have no path for a machine without a Mac. The brief's alternative records routing with forward hooks in transformers; I haven't written it.
 - Lab 03 steps 2 and 3 ran on OLMoE-1B-7B-0924, not the brief's Qwen3-30B-A3B, which doesn't fit in 16 GB. Its results say nothing about how Qwen3's 128 experts specialise.
 - Lab 03 step 1 trains each balancing method once, with one seed. The gap in validation loss between the methods is small enough that another seed could reorder them; I haven't measured the spread.
