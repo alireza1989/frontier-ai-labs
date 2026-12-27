@@ -12,8 +12,8 @@ LAB="17-world-models"
 STEPS=(
     "step1|0|laptop (MPS or a GPU helps)|Build a tiny latent world model"
     "step2|0|laptop (MPS or a GPU helps)|Train a policy in imagination"
-    "step3|0|laptop and an API key|Simulate a tool with an LLM"
-    "step4|0|laptop and an API key|Measure fidelity"
+    "step3|0|laptop and an API key (paid, ask first)|Simulate a tool with an LLM"
+    "step4|0|laptop and an API key (paid, ask first)|Measure fidelity"
     "step5|1|one A100 or H100|Run an open interactive world model"
     "step6|1|one A100 or H100|Stress its memory"
     "step7|1|one A100 or H100|Check its controls"
@@ -30,5 +30,6 @@ source ../../scripts/lab.sh
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step2 | step3 | step4 | ae_check) run_step "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac

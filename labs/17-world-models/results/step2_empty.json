@@ -1,0 +1,617 @@
+{
+  "result": {
+    "task": "empty",
+    "env_id": "MiniGrid-Empty-Random-6x6-v0",
+    "settings": {
+      "mf_updates": 20,
+      "rounds": 8,
+      "first": 500,
+      "per_round": 300
+    },
+    "dream_updates": 40,
+    "seeds": 3,
+    "device": "mps",
+    "timings_s": {
+      "model_free_s": [
+        55.72982862498611,
+        47.79637516592629,
+        57.67196575005073
+      ],
+      "imagination_s": [
+        223.85411354189273,
+        225.8578407909954,
+        221.64122662506998
+      ]
+    },
+    "summary": {
+      "model_free_final": {
+        "return": 0.9684166666666667,
+        "success": 1.0
+      },
+      "imagination_final": {
+        "return": 0.9721875,
+        "success": 1.0
+      },
+      "model_free_real_steps_final": [
+        40960,
+        40960,
+        40960
+      ],
+      "imagination_real_steps_final": [
+        3023,
+        2881,
+        2833
+      ],
+      "model_free_steps_to_90pct_success": [
+        4096,
+        4096,
+        6144
+      ],
+      "imagination_steps_to_90pct_success": [
+        1070,
+        1074,
+        584
+      ]
+    },
+    "model_free": [
+      [
+        {
+          "real_steps": 2048,
+          "return": 0.5408125,
+          "success": 0.84,
+          "length": 70.91
+        },
+        {
+          "real_steps": 4096,
+          "return": 0.7758125000000001,
+          "success": 0.99,
+          "length": 35.71
+        },
+        {
+          "real_steps": 6144,
+          "return": 0.8519374999999998,
+          "success": 1.0,
+          "length": 23.69
+        },
+        {
+          "real_steps": 8192,
+          "return": 0.9063749999999999,
+          "success": 1.0,
+          "length": 14.98
+        },
+        {
+          "real_steps": 16384,
+          "return": 0.9654374999999998,
+          "success": 1.0,
+          "length": 5.53
+        },
+        {
+          "real_steps": 24576,
+          "return": 0.9720624999999999,
+          "success": 1.0,
+          "length": 4.47
+        },
+        {
+          "real_steps": 32768,
+          "return": 0.97125,
+          "success": 1.0,
+          "length": 4.6
+        },
+        {
+          "real_steps": 40960,
+          "return": 0.9725,
+          "success": 1.0,
+          "length": 4.4
+        }
+      ],
+      [
+        {
+          "real_steps": 2048,
+          "return": 0.578875,
+          "success": 0.83,
+          "length": 64.66
+        },
+        {
+          "real_steps": 4096,
+          "return": 0.7751250000000001,
+          "success": 0.99,
+          "length": 35.82
+        },
+        {
+          "real_steps": 6144,
+          "return": 0.8785000000000003,
+          "success": 1.0,
+          "length": 19.44
+        },
+        {
+          "real_steps": 8192,
+          "return": 0.9295,
+          "success": 1.0,
+          "length": 11.28
+        },
+        {
+          "real_steps": 16384,
+          "return": 0.9691875,
+          "success": 1.0,
+          "length": 4.93
+        },
+        {
+          "real_steps": 24576,
+          "return": 0.9715625,
+          "success": 1.0,
+          "length": 4.55
+        },
+        {
+          "real_steps": 32768,
+          "return": 0.972125,
+          "success": 1.0,
+          "length": 4.46
+        },
+        {
+          "real_steps": 40960,
+          "return": 0.9718749999999998,
+          "success": 1.0,
+          "length": 4.5
+        }
+      ],
+      [
+        {
+          "real_steps": 2048,
+          "return": 0.5314375,
+          "success": 0.77,
+          "length": 71.29
+        },
+        {
+          "real_steps": 4096,
+          "return": 0.585875,
+          "success": 0.81,
+          "length": 63.22
+        },
+        {
+          "real_steps": 6144,
+          "return": 0.7360625000000001,
+          "success": 0.96,
+          "length": 41.59
+        },
+        {
+          "real_steps": 8192,
+          "return": 0.8715,
+          "success": 1.0,
+          "length": 20.56
+        },
+        {
+          "real_steps": 16384,
+          "return": 0.9638125000000001,
+          "success": 1.0,
+          "length": 5.79
+        },
+        {
+          "real_steps": 24576,
+          "return": 0.9715624999999999,
+          "success": 1.0,
+          "length": 4.55
+        },
+        {
+          "real_steps": 32768,
+          "return": 0.9718125,
+          "success": 1.0,
+          "length": 4.51
+        },
+        {
+          "real_steps": 40960,
+          "return": 0.960875,
+          "success": 1.0,
+          "length": 6.26
+        }
+      ]
+    ],
+    "imagination": [
+      {
+        "curve": [
+          {
+            "real_steps": 632,
+            "return": 0.17581249999999998,
+            "success": 0.18,
+            "length": 118.75
+          },
+          {
+            "real_steps": 1070,
+            "return": 0.9553125000000001,
+            "success": 1.0,
+            "length": 7.15
+          },
+          {
+            "real_steps": 1375,
+            "return": 0.4475,
+            "success": 0.46,
+            "length": 79.76
+          },
+          {
+            "real_steps": 1812,
+            "return": 0.9158750000000002,
+            "success": 0.96,
+            "length": 12.82
+          },
+          {
+            "real_steps": 2115,
+            "return": 0.9681875000000001,
+            "success": 1.0,
+            "length": 5.09
+          },
+          {
+            "real_steps": 2419,
+            "return": 0.9704375000000001,
+            "success": 1.0,
+            "length": 4.73
+          },
+          {
+            "real_steps": 2722,
+            "return": 0.9719999999999999,
+            "success": 1.0,
+            "length": 4.48
+          },
+          {
+            "real_steps": 3023,
+            "return": 0.9719999999999999,
+            "success": 1.0,
+            "length": 4.48
+          }
+        ],
+        "model_fit": [
+          {
+            "ae_recon_mse": 0.0001101231828215532,
+            "latent": 0.0021579687017947435,
+            "reward": 2.6967754820361733e-06,
+            "done": 7.616294510626176e-07
+          },
+          {
+            "ae_recon_mse": 5.342419899534434e-05,
+            "latent": 0.0021043187007308006,
+            "reward": 3.601907337724697e-06,
+            "done": 5.871199277862615e-07
+          },
+          {
+            "ae_recon_mse": 5.01079011883121e-05,
+            "latent": 0.002894028089940548,
+            "reward": 1.433143097528955e-06,
+            "done": 5.381806431614677e-07
+          },
+          {
+            "ae_recon_mse": 3.536263830028474e-05,
+            "latent": 0.011111075058579445,
+            "reward": 3.891408084655268e-07,
+            "done": 1.589730658224653e-07
+          },
+          {
+            "ae_recon_mse": 3.486206696834415e-05,
+            "latent": 0.012773072347044945,
+            "reward": 3.851641565688624e-07,
+            "done": 2.3738355281466283e-08
+          },
+          {
+            "ae_recon_mse": 2.1038964405306615e-05,
+            "latent": 0.01742764748632908,
+            "reward": 3.0632008929387666e-07,
+            "done": 3.379744555331854e-07
+          },
+          {
+            "ae_recon_mse": 1.5523648471571505e-05,
+            "latent": 0.02547622285783291,
+            "reward": 1.5507248463109136e-06,
+            "done": 1.666311533199405e-08
+          },
+          {
+            "ae_recon_mse": 1.4794990420341492e-05,
+            "latent": 0.020292967557907104,
+            "reward": 5.190504452912137e-07,
+            "done": 5.824465461046202e-07
+          }
+        ]
+      },
+      {
+        "curve": [
+          {
+            "real_steps": 642,
+            "return": 0.16649999999999998,
+            "success": 0.17,
+            "length": 120.08
+          },
+          {
+            "real_steps": 1074,
+            "return": 0.968875,
+            "success": 1.0,
+            "length": 4.98
+          },
+          {
+            "real_steps": 1375,
+            "return": 0.9703125000000001,
+            "success": 1.0,
+            "length": 4.75
+          },
+          {
+            "real_steps": 1676,
+            "return": 0.9691875,
+            "success": 1.0,
+            "length": 4.93
+          },
+          {
+            "real_steps": 1976,
+            "return": 0.9724375,
+            "success": 1.0,
+            "length": 4.41
+          },
+          {
+            "real_steps": 2279,
+            "return": 0.972875,
+            "success": 1.0,
+            "length": 4.34
+          },
+          {
+            "real_steps": 2579,
+            "return": 0.9723125,
+            "success": 1.0,
+            "length": 4.43
+          },
+          {
+            "real_steps": 2881,
+            "return": 0.9729375,
+            "success": 1.0,
+            "length": 4.33
+          }
+        ],
+        "model_fit": [
+          {
+            "ae_recon_mse": 0.00010155890049645677,
+            "latent": 0.0019835890270769596,
+            "reward": 1.1782645970015437e-06,
+            "done": 2.3154259451985126e-06
+          },
+          {
+            "ae_recon_mse": 6.667363049928099e-05,
+            "latent": 0.001812481670640409,
+            "reward": 9.344941531708173e-07,
+            "done": 6.683427500320249e-07
+          },
+          {
+            "ae_recon_mse": 4.986724161426537e-05,
+            "latent": 0.001672794809564948,
+            "reward": 2.1248172288323985e-06,
+            "done": 5.4969050324871205e-06
+          },
+          {
+            "ae_recon_mse": 4.210491169942543e-05,
+            "latent": 0.0018485073233023286,
+            "reward": 5.752808078796079e-07,
+            "done": 3.1305949050874915e-06
+          },
+          {
+            "ae_recon_mse": 3.036996531591285e-05,
+            "latent": 0.0009776278166100383,
+            "reward": 1.7069496607291512e-06,
+            "done": 9.39197207117104e-07
+          },
+          {
+            "ae_recon_mse": 2.9705433917115442e-05,
+            "latent": 0.0022651718463748693,
+            "reward": 3.672123966680374e-06,
+            "done": 1.1777391364375944e-06
+          },
+          {
+            "ae_recon_mse": 2.74396370514296e-05,
+            "latent": 0.0013831538381054997,
+            "reward": 1.5151196066653938e-06,
+            "done": 5.540177880902775e-07
+          },
+          {
+            "ae_recon_mse": 1.7425416444893926e-05,
+            "latent": 0.0015782887348905206,
+            "reward": 8.008512963897374e-07,
+            "done": 8.426561635133112e-07
+          }
+        ]
+      },
+      {
+        "curve": [
+          {
+            "real_steps": 584,
+            "return": 0.9581250000000001,
+            "success": 1.0,
+            "length": 6.7
+          },
+          {
+            "real_steps": 884,
+            "return": 0.9683750000000001,
+            "success": 1.0,
+            "length": 5.06
+          },
+          {
+            "real_steps": 1184,
+            "return": 0.197375,
+            "success": 0.21,
+            "length": 115.78
+          },
+          {
+            "real_steps": 1622,
+            "return": 0.9674375000000002,
+            "success": 1.0,
+            "length": 5.21
+          },
+          {
+            "real_steps": 1926,
+            "return": 0.9701875000000001,
+            "success": 1.0,
+            "length": 4.77
+          },
+          {
+            "real_steps": 2226,
+            "return": 0.971125,
+            "success": 1.0,
+            "length": 4.62
+          },
+          {
+            "real_steps": 2529,
+            "return": 0.9718125,
+            "success": 1.0,
+            "length": 4.51
+          },
+          {
+            "real_steps": 2833,
+            "return": 0.971625,
+            "success": 1.0,
+            "length": 4.54
+          }
+        ],
+        "model_fit": [
+          {
+            "ae_recon_mse": 0.00010629131429595873,
+            "latent": 0.03702440857887268,
+            "reward": 0.00021805631695315242,
+            "done": 0.001342909294180572
+          },
+          {
+            "ae_recon_mse": 7.588331936858594e-05,
+            "latent": 0.008617280051112175,
+            "reward": 5.211549250816461e-06,
+            "done": 1.0758787539089099e-05
+          },
+          {
+            "ae_recon_mse": 4.983300095773302e-05,
+            "latent": 0.008644231595098972,
+            "reward": 5.921725914959097e-06,
+            "done": 1.2856859029852785e-05
+          },
+          {
+            "ae_recon_mse": 3.111073237960227e-05,
+            "latent": 0.0053039006888866425,
+            "reward": 3.509017290070915e-07,
+            "done": 2.5293954877270153e-06
+          },
+          {
+            "ae_recon_mse": 2.722270983213093e-05,
+            "latent": 0.010090671479701996,
+            "reward": 5.783730898656358e-07,
+            "done": 9.646661283113644e-07
+          },
+          {
+            "ae_recon_mse": 2.2988484488450922e-05,
+            "latent": 0.006613854318857193,
+            "reward": 6.670583843515487e-06,
+            "done": 1.1755975720006973e-05
+          },
+          {
+            "ae_recon_mse": 1.6086984032881446e-05,
+            "latent": 0.0092324735596776,
+            "reward": 2.1421178644231986e-06,
+            "done": 4.798548758344623e-08
+          },
+          {
+            "ae_recon_mse": 1.4381219443748705e-05,
+            "latent": 0.027496861293911934,
+            "reward": 8.391780852434749e-07,
+            "done": 3.0465520239886246e-07
+          }
+        ]
+      }
+    ]
+  },
+  "environment": {
+    "date": "2026-12-27T02:08:13+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "bf6bb578190e181ef878293448c575aa0e423547-dirty",
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "box2d": "2.3.10",
+      "cachetools": "7.3.6",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "farama-notifications": "0.0.6",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "gymnasium": "1.4.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "litellm": "1.115.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "minigrid": "3.3.0",
+      "mpmath": "1.3.0",
+      "multidict": "7.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygame-ce": "2.5.9",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "setuptools": "84.2.1",
+      "sniffio": "1.3.1",
+      "sympy": "1.14.0",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}
