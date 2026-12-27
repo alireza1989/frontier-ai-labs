@@ -243,6 +243,26 @@ The brief's judge is an LLM or "perplexity under a larger model". I used the sec
 
 Zheng et al. (2024, https://arxiv.org/abs/2409.02908) show that sampling masked diffusion models with float32 noise lowers the diversity of the text and so flatters its perplexity. MPS has no float64, so `sampling.draw` moves the logits to the CPU and samples there, for both twins. This costs time: for the diffusion twin, sampling took about four fifths of the wall-clock, which is why step 2 also reports the time inside the model's forward passes.
 
+### Lab 06 serves Qwen3-1.7B in 4-bit on the Mac, not Qwen3-8B (2026-12-27)
+
+The brief's local server step names no model size. Qwen3-8B in 4-bit would need about 4.5 GB plus the KV cache and leave little of 16 GB with the other applications I keep open, and prefill at that size would stretch step 3 well past the two-hour budget. I used `mlx-community/Qwen3-1.7B-4bit` (968 MB, pinned to commit 3b1b1768f8f8cf8351c712464f906e86c2b8269e). The simulator and the H100 predictions still use Qwen3-8B, so the cost model has two models in it: the one it predicts for and the one I can measure.
+
+### Lab 06's simulator and cost model assume the H100's efficiency (2026-12-27)
+
+The roofline takes the H100's datasheet peaks (989 TFLOP/s BF16 dense, 3.35 TB/s, 80 GB, checked on NVIDIA's H100 page on 27 December 2026) and three assumptions I chose before measuring anything: 50% of peak FLOPs, 80% of peak bandwidth, 0.5 ms of fixed time per step. The GPU price in the cost model is an example, $3.00 an hour, not a quote. All of these are in `labs/06-serving/solution/roofline.py` and `step4.py`. The simulator's numbers compare policies inside this model; they predict nothing about vLLM until Tier 1 fits the three assumptions.
+
+### Lab 06's agent trace is synthetic (2026-12-27)
+
+The brief says to replay traces recorded from my Harbor runs. I have no Harbor runs yet (lab 11 is not written), so `workloads.agent_trace` makes sessions with the shape of agent traffic: a 3,000-token system prompt shared by every session and a history that grows each turn. The lengths are my guesses. Turns arrive a fixed log-normal gap apart, whether or not the previous turn has finished, so the trace is open-loop. Step 3's trace is scripted text of a similar shape. When I have recorded traces, Tier 1 step 5 should use them and the lab's agent numbers should be re-run.
+
+### Lab 06's cost-model check uses three fitted parameters on the Mac (2026-12-27)
+
+Run from the chip's spec, the model missed TPOT by 21% to 60% at every batch size. I added one parameter beyond the roofline, a second bandwidth share for steps with more than one row (`Hardware.mbu_batched`), after timing single 4-bit matmuls and seeing the output head slow from 1.16 ms at one row to 1.70 ms at two. Then I fitted that and two other shares at batches 1, 4 and 32 and held out 2, 8 and 16. It passes the brief's 25% on those, but a fit of three parameters to six points proves little; the README says so. I did not read mlx's Metal kernels, so the reason for the slowdown is what the probe shows, not a finding about the kernel.
+
+### Lab 06 turns the prompt cache off with `--prompt-cache-size 0` (2026-12-27)
+
+`mlx_lm server` has no flag that disables its prompt cache. `--prompt-cache-size` is the number of distinct caches the server keeps between requests (read from `server.py` in mlx-lm 0.32.2, `LRUPromptCache`). With 0, the server's own usage report said `cached_tokens: 0` on every request of the full run, which is the evidence that it works; the result file keeps every request.
+
 ### Phase 2 API budget (2026-12-26)
 
 Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API calls in all. Each lab's share is the low end of the course's Tier 0 cost estimate, and at least $5: lab 08 $5, lab 09 $5, lab 10 $20, lab 11 $30, lab 12 $20, lab 14 $20, lab 21 $5, and $5 each for the answering steps of lab 13, the SQL simulator in lab 17 and the labelling step of lab 04. Development runs use cheap models. No single run costs more than $5 unless I approve it first, and a lab that would go over its share stops until I decide. Each result file records the model ids and the dollar cost, and each lab README gives the lab's total.
@@ -359,6 +379,8 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 17 step 2 compares a CNN on pixels (model-free) with an MLP on the world model's latent (imagination), both trained with the same PPO. So the networks differ as well as where the experience comes from. 3 seeds each, one task of each kind.
 - Lab 17 step 2's `model_fit` numbers in the result file are the losses of the last mini-batch of each round, not averages, so they are noisy.
 - Lab 17's run times were measured with a virtual machine from another application using about three CPU cores and 3.6 GB the whole time, so they are slower than an idle Mac would give.
+- Lab 06 steps 1 to 4 are written and have run. Step 3 is one client sending one request at a time, so it says nothing about the server under load, and the cache-on and cache-off runs are three repeats on one machine. llama.cpp's `llama-server`, which the brief offers for machines without a Mac, was not tried.
+- Lab 06's simulated numbers rest on assumed H100 efficiencies and a synthetic agent trace (see above); the chunked-prefill token-budget sweep uses one seed. The explanation I give for chunked prefill beating continuous batching on the agent trace with no prefix cache (decodes riding inside compute-bound prefill steps) is untested.
 - Lab 04's twins are one seed, and the two corpora differ in source (FineWeb against raw WET text) as well as in filtering, so the loss gap bundles the pipeline, the classifier and the source. A twin on a random 20% of FineWeb would separate them; I haven't run it. HellaSwag is at chance for both twins.
 - Lab 16's twins are one seed and untuned, and the diffusion twin is far behind the AR twin at this size (held-out bound 2.74 nats against 1.62, GPT-2 perplexity of samples about 117 against 26). I have not tried a longer run or a larger model, so I do not know how much of the gap closes with scale. The held-out loss on the first 256 validation windows (used for the curves) is lower than on the first 1,000 (used for the final numbers) for both twins, for a reason I did not pin down.
 - Lab 16 step 3 has no blind judge; its scores come from GPT-2 and I read a few examples myself. Step 4's names are single made-up tokens, so it tests a cleaner form of the reversal curse than names that a tokenizer splits.

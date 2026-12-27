@@ -17,7 +17,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [04-pretraining](../labs/04-pretraining/) | 1 | 6 to 8 | One GPU | about 8 GPU-hours, $15–40 | not written |
 | [05-training](../labs/05-training/) | 1 | 4 to 7 | One node with 2 to 4 GPUs (H100s for step 5, Float8) | 3–5 h, $25–60 | not written |
 | [05-training](../labs/05-training/) | 2 | 8 to 11 | One 8×H100 node | 3–4 h, about $140–200 | not written |
-| [06-serving](../labs/06-serving/) | 1 | 5 to 8 | One H100 | 5–8 h, $15–35 | not written |
+| [06-serving](../labs/06-serving/) | 1 | 5 to 8 (the H100 cost-model predictions to compare against are in `results/step4_cost_model.json`; step 5 needs agent traces, synthetic ones if no Harbor runs exist by then) | One H100 | 5–8 h, $15–35 | not written |
 | [06-serving](../labs/06-serving/) | 2 | the stretch task | One 8×H100 node | 3–4 h, about $150–200 | not written |
 | [07-posttraining](../labs/07-posttraining/) | 1 | 4 to 7 | One H100 | 8–12 GPU-hours, $20–45 | not written |
 | [07-posttraining](../labs/07-posttraining/) | 2 | 8 to 10 | A Tinker account or one 8×H100 node | not given | not written |
