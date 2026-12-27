@@ -57,6 +57,16 @@ The brief's check for step 2 is that every puzzle's test passes with `TRITON_INT
 
 GPU Puzzles' `lib.py` has the same kind of problem: it imports `chalk` and `colour` at the top and builds a picture of a robot while importing, and the notebook installs chalk from a git branch (`danoneata/chalk@srush-patch-1`). The lab keeps the puzzle file unchanged in `labs/01-gpu/third_party/` and supplies its own small stand-in for `lib` (`solution/cuda_problem.py`) that runs the kernels and compares, as `check()` does.
 
+### Lab 04: `fasttext-wheel` breaks on numpy 2, and datatrove's filters need packages the brief doesn't list (2026-12-27)
+
+The brief installs `fasttext-wheel`. With numpy 2.5.5 (lab 04 pins it) its `predict` stops with "Unable to avoid copy while creating an array as requested": `FastText.py` calls `np.array(probs, copy=False)`, which numpy 2 refuses ([python/fasttext_module/fasttext/FastText.py at v0.9.2, line 232](https://github.com/facebookresearch/fastText/blob/v0.9.2/python/fasttext_module/fasttext/FastText.py)). I reproduced it on a four-line training file. datatrove 0.11.0 already says what to use: its language-ID code asks for `fasttext-numpy2-wheel` ([src/datatrove/utils/lid.py at v0.11.0](https://github.com/huggingface/datatrove/blob/v0.11.0/src/datatrove/utils/lid.py)), the same fastText 0.9.2 built for numpy 2. Lab 04 pins `fasttext-numpy2-wheel==0.9.2`, and the same check passes.
+
+Running datatrove's `LanguageFilter`, `GopherRepetitionFilter`, `GopherQualityFilter`, the exact-duplicate stages, MinHash and `JsonlWriter` needed more than `pip install datatrove` gives, each found by running the step and reading the error: `orjson` (JsonlWriter), `nltk`, `fasteners` and `regex` (listed in datatrove's `processing` extra), `spacy` (the English word tokenizer is `spacy.blank("en")`, so no model download), and `xxhash` below 4. xxhash 4.1.0, which uv picks, raises "Strings must be encoded before hashing" in `datatrove/utils/hashes/xxhash.py` during MinHash; the `processing` extra asks for `xxhash<4`, and lab 04 pins 3.8.2, the newest 3.x. `WarcReader` also needs `warcio`, `faust-cchardet` and `python-magic` (which wants the system library libmagic). Step 2 doesn't use it: `solution/data.py` reads WET files with 40 lines of its own, and datatrove reads the parquet that step 2 writes from them.
+
+### Lab 04: the brief's shard sizes are off (2026-12-27)
+
+The brief says one or two shards of "about 1 GB each". One FineWeb parquet shard is 2.15 GB (about 974,000 pages) and one Common Crawl WET file is 107 MB (about 34,500 pages), listed on the Hub and at data.commoncrawl.org on 27 December 2026. Lab 04 uses one FineWeb shard and three WET files (103,483 pages, 331 MB compressed).
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -201,6 +211,22 @@ On DoorKey my first convolutional autoencoder stayed at the error of drawing the
 
 MiniGrid's goal reward is `1 - 0.9 * (steps taken / max steps)` ([minigrid/minigrid_env.py at 3.3.0](https://github.com/Farama-Foundation/Minigrid/blob/v3.3.0/minigrid/minigrid_env.py), `_reward`). The picture does not show the step count, so a reward head that reads only the latent could not predict it. The reward head reads the latent, the action and `t / max_steps`. The dreamed game tracks `t` itself, so nothing is smuggled in: the real agent never sees `t` either.
 
+### Lab 04 uses FineWeb-Edu's published annotations as labels (2026-12-27)
+
+The brief has an LLM label a few thousand pages for the quality classifier. That costs money and I haven't approved it, so step 3 trains on the Llama-3-70B scores that FineWeb-Edu published for 58,428 FineWeb pages (label 1 at a score of 3 or more). `./run.sh label` does the brief's version and has not run; `gpu/BACKLOG.md` has the estimate (about $0.09 for 2,000 pages with claude-haiku-5-5).
+
+### Lab 04's twins are 17.1 M parameters and 48 M tokens, with a 16 k tokenizer (2026-12-27)
+
+The brief says 20 to 30 M parameters and about 300 M tokens. On a 16 GB Mac with other apps using 9 GB of swap, a 50k-word GPT-2 vocabulary gave a 30 M model at 11.6 k tokens a second and 7 GB of memory, and the first benchmark at a larger batch swapped. I trained my own 16,384-token byte-level BPE on both corpora (half each), which gave 17.1 M parameters, about 21 k tokens a second and 3.5 GB. 48 M tokens a twin keeps both runs near 40 minutes. The linear layers keep fp32 weights and cast to bf16 for the matmul. The learning rate (3e-4, 1e-3, 3e-3 over 800 steps) was checked on the unfiltered arm only. Token files hold 64 M tokens and each twin reads the first 48 M once.
+
+### Lab 04 evaluates on a FineWeb-Edu sample from a different crawl (2026-12-27)
+
+The held-out set is 3,000 pages from FineWeb-Edu's CC-MAIN-2023-50 file, while the training shard is CC-MAIN-2024-10. Step 5 found shared 13-word runs with both corpora anyway (231 of 3,000 pages with the filtered corpus), and step 5 recomputes both losses without them; the gap moves from 1.874 to 1.863.
+
+### Lab 04's pipeline runs on 4 of the shard's 8 pieces (2026-12-27)
+
+The twins need about 88 M tokens of the filtered corpus at most, and 4 pieces (487,000 pages) give that, so I stopped the first run after four pieces to save about 20 minutes. MinHash therefore sees one half of one shard.
+
 ### Phase 2 API budget (2026-12-26)
 
 Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API calls in all. Each lab's share is the low end of the course's Tier 0 cost estimate, and at least $5: lab 08 $5, lab 09 $5, lab 10 $20, lab 11 $30, lab 12 $20, lab 14 $20, lab 21 $5, and $5 each for the answering steps of lab 13, the SQL simulator in lab 17 and the labelling step of lab 04. Development runs use cheap models. No single run costs more than $5 unless I approve it first, and a lab that would go over its share stops until I decide. Each result file records the model ids and the dollar cost, and each lab README gives the lab's total.
@@ -293,6 +319,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 
 ## Open questions and known gaps
 
+- The Tier 0 steps of lab 04 (steps 1 to 5, with free labels) are written and have run; its LLM labelling has not.
 - The Tier 0 steps of labs 02, 03, 05 and 07 (steps 1 to 3 in each) and labs 01 and 15 (steps 1 to 4) are written and have run (lab 01's step 2 in CI, on Linux). Every other lab step is `Status: not run yet`.
 - Lab 07 step 1 has no path for a machine without a Mac. The brief suggests TRL's SFTTrainer with LoRA on a free Colab GPU; I haven't written it.
 - Lab 02 steps 1 and 2 skip Llama-3.1-8B. I'm logged in to Hugging Face, but Meta hasn't yet granted my account access to the gated repo (still refused with a 403 on 26 December 2026, checked again after lab 01). Once it does, running both steps again fills in the missing row.
@@ -316,6 +343,8 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 17 step 2 compares a CNN on pixels (model-free) with an MLP on the world model's latent (imagination), both trained with the same PPO. So the networks differ as well as where the experience comes from. 3 seeds each, one task of each kind.
 - Lab 17 step 2's `model_fit` numbers in the result file are the losses of the last mini-batch of each round, not averages, so they are noisy.
 - Lab 17's run times were measured with a virtual machine from another application using about three CPU cores and 3.6 GB the whole time, so they are slower than an idle Mac would give.
+- Lab 04's twins are one seed, and the two corpora differ in source (FineWeb against raw WET text) as well as in filtering, so the loss gap bundles the pipeline, the classifier and the source. A twin on a random 20% of FineWeb would separate them; I haven't run it. HellaSwag is at chance for both twins.
+- Lab 04's classifier labels are FineWeb-Edu's free annotations; the LLM labelling (`./run.sh label`) is written, tested against a fake model and not run. Lab 04's timings were measured with other applications holding 9 GB of swap, and step 1's seconds leave out the first download of the FineWeb shard.
 
 ### Lab 13: corpus, size and the Qwen3 embedding run (2026-12-26)
 

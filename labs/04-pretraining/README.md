@@ -8,111 +8,237 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Not started. No step has been written or run yet, so this lab has no results.
+- Tier 0 steps 1 to 5 are written and ran on my Mac (M1 Pro, 16 GB, MLX and CPU) on 27 December 2026. The twins are smaller than the brief asks for: 17.1 M parameters and 48 M tokens each, where the brief says 20 to 30 M parameters and about 300 M tokens. I made them smaller so both finish in about 80 minutes on this machine.
+- Step 3 trained its classifier on free labels (see step 3), not on labels from an LLM. The LLM labelling is written as `./run.sh label` and has not run, because it costs money and I have not approved it. It is in `gpu/BACKLOG.md` with the estimated cost.
+- Tier 1 (steps 6 to 8) is not written. It needs a GPU, and every GPU step waits until I have one.
 
 ## Hardware
 
 | Tier | What it needs | Course estimate |
 |---|---|---|
-| Tier 0 | A laptop with about 20 GB of free disk, and an LLM API key for the labelling step. The twin training runs take hours. | $0, 8–10 h |
-| Tier 1 | One rented GPU. | about 8 GPU-hours, $15–40 |
+| Tier 0 | A laptop with about 9 GB of free disk. Apple silicon for the twins (the code uses MLX). An LLM API key only for the labelling step. | $0, 8 to 10 h |
+| Tier 1 | One rented GPU. | about 8 GPU-hours, $15 to 40 |
 
-Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
+On my M1 Pro, step 2 took about 35 minutes, step 4 about 90 minutes (a learning-rate check, then the two twins), and steps 1, 3 and 5 a few minutes each. Other programs on the machine (a virtual machine and about 9 GB of swap in use by other apps) were running the whole time, so the timings are what I got on a busy laptop, not the best case. The twin training peaks at 3.5 GB of memory.
 
-nanoGPT also runs on CUDA or the CPU. A free Colab GPU is much faster than a CPU for the twins.
+The twins can only run on Apple silicon as written. The model in `gpt.py` is MLX. The data steps (1, 2, 3, 5) and the tests that do not need MLX run on any machine with Python 3.12 or 3.13, and CI runs them on Linux.
+
+Code the course points to as a reference (read, not installed by `uv sync`): karpathy/nanoGPT and datatrove's `examples/fineweb.py`. My GPT follows nanoGPT's layout.
+
+Tier 1 runs on rented hardware in its own environment, because its packages pin a CUDA build of torch. It is not written.
+
+Steps that call a model API read the key from the provider's environment variable, such as `ANTHROPIC_API_KEY`. Never put a key in a file in this repo. Only `label` calls an API.
 
 ## Setup
-
-Status: not tested yet. `uv lock` resolves the pinned packages below for macOS and Linux, but I have not installed them or run any step.
 
 ```bash
 cd labs/04-pretraining
 uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.lock
-./run.sh     # lists the steps, the tier of each, and the hardware it needs
+./run.sh     # lists the steps and the hardware each one needs
 ```
 
-`uv sync` uses Python 3.12 (from `.python-version`) and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
+`uv sync` uses Python 3.12 and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
 
-Tier 0 packages, pinned in `pyproject.toml`: datatrove 0.11.0, fasttext-wheel 0.9.2, scikit-learn 1.10.0, datasketch 2.1.0, datasets 5.2.0, mlx 0.33.0 (macOS only), torch 2.16.0, numpy 2.5.5, matplotlib 3.11.2, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
+Pinned packages: datatrove 0.11.0, fasttext-numpy2-wheel 0.9.2, scikit-learn 1.10.0, mlx 0.33.0 (macOS only), tokenizers 0.23.3, numpy 2.5.5, pyarrow 27.0.0, matplotlib 3.11.2, litellm 1.115.0, and the extra packages datatrove's filters import (see `NOTES.md`). The brief's `fasttext-wheel` does not work with numpy 2, so this lab uses `fasttext-numpy2-wheel`; `NOTES.md` has the details and links.
 
-On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+Every step downloads what it needs into `outputs/data/` (ignored by git, about 9 GB for everything) and writes its result to `results/`. Nothing downloaded or trained is committed.
 
-Code the course points to as a reference (read or cloned, not installed by `uv sync`): karpathy/nanoGPT; datatrove's examples/fineweb.py (the full FineWeb recipe).
+I pinned each dataset to a commit, so a rerun reads the same files: FineWeb, FineWeb-Edu, FineWeb-Edu's LLM annotations and HellaSwag. The revisions are in `solution/data.py`.
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: the same packages, with a CUDA build of torch. Their setup scripts are not written yet.
+## Starter and solution
 
-Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
+There are two copies of the code. `solution/` is complete. `starter/` is the same code with the core logic of some functions replaced by `raise NotImplementedError("TODO: ...")`; each function's docstring says what to write. The starter imports and runs up to the first TODO.
+
+| File | What it holds | Left as TODO in the starter |
+|---|---|---|
+| `data.py` | The pinned sources, the Common Crawl WET reader, readers for parquet and jsonl | none |
+| `pipeline.py` | The datatrove pipeline: filters, exact dedup, MinHash, and reading its stats | none |
+| `classifier.py` | The fastText classifier, scoring, and the metrics | `select_top` |
+| `label.py`, `llm.py` | The LLM labelling and its cost meter (paid, not run) | none |
+| `gpt.py` | The small GPT in MLX | `Attention.__call__`, `loss_fn` |
+| `twins.py` | The learning-rate schedule, batching, the tokenizer, token files, checkpoints, and the gap measured in tokens | `lr_at`, `tokens_to_reach` |
+| `hellaswag.py` | HellaSwag scoring by ending log-probability | `pick` |
+| `leaks.py` | The 13-word overlap index | `shingles` |
+| `step1.py` to `step5.py` | Run a step: print a table, write the result files | none |
+
+`./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
+
+```bash
+FLAB_CODE=starter ./run.sh step4   # runs starter/step4.py until it reaches a TODO
+FLAB_CODE=starter ./run.sh test    # runs the same tests against your code
+```
+
+Step 3 needs `select_top`. Step 4 needs `lr_at`, `tokens_to_reach`, `pick` and the two GPT functions. Step 5 needs `shingles`. Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results. `./run.sh <step>` with `FLAB_SMALL=1` runs a step at a tiny size (a few thousand pages, 150 k tokens) in about a minute; that is what `scripts/run_all.sh` does, and it writes to `outputs/solution-small/`, not to `results/`.
 
 ## Steps
 
-Each step runs with `./run.sh <step>`. A step that is not written yet prints a message saying so and exits with code 3. The checks are the course's own. Where a check can be automated, it will become a test in `tests/`.
+Each step runs with `./run.sh <step>`. The checks are the course's own; where one can be automated it is a test in `tests/`.
 
 ### Tier 0 · Laptop
 
 #### Step 1 · Get raw text
 
-Status: not run yet. Needs: laptop CPU, about 20 GB of free disk. Run: `./run.sh step1`
+Status: run on 27 December 2026. Needs: about 3 GB of download. Run: `./run.sh step1`
 
-Check: Common Crawl WET files are already plain text, so you can skip HTML extraction for the unfiltered shard.
+This downloads the text everything else uses: one FineWeb parquet shard (CC-MAIN-2024-10, 2,153 MB, 973,991 pages), three Common Crawl WET files as the unfiltered text (107 to 108 MB each, 103,483 pages), 3,000 pages of FineWeb-Edu from a different crawl (CC-MAIN-2023-50) to evaluate on, FineWeb-Edu's published LLM annotations (58,428 pages with a 0 to 5 score, used as labels in step 3), and the HellaSwag validation set (10,042 items). The brief says a shard is about 1 GB; the real sizes are above (`NOTES.md`). WET files are plain text already, so I read them with 40 lines of my own code instead of datatrove's `WarcReader`.
+
+Result: `results/step1_raw_text.json`. Its `seconds` field (12.7) does not include the first download of the FineWeb shard, which I had on disk from an earlier run that crashed on a wrong file name.
+
+Check: Common Crawl WET files are already plain text, so HTML extraction is skipped for the unfiltered text. Done.
 
 #### Step 2 · Build a pipeline with datatrove
 
-Status: not run yet. Needs: laptop CPU, about 20 GB of free disk. Run: `./run.sh step2`
+Status: run on 27 December 2026. Needs: about 35 minutes. Run: `./run.sh step2`
 
-Check: Datatrove's `LanguageFilter`, `GopherRepetitionFilter`, `GopherQualityFilter` and the MinHash dedup steps write stats per stage. Each stage should drop a share you can explain; a stage that drops almost nothing or almost everything is misconfigured.
+This runs datatrove's `LanguageFilter` (English, score at least 0.65), `GopherRepetitionFilter`, `GopherQualityFilter`, exact deduplication and MinHash deduplication (5-word shingles, 14 buckets of 8 hashes) over both sources, and counts documents at each stage. I ran it on 4 of the 8 pieces I cut the FineWeb shard into (487,000 pages), because the twins need about a third of that. The three WET files ran whole.
+
+| Stage | FineWeb in | dropped | out | WET in | dropped | out |
+|---|---|---|---|---|---|---|
+| language (English, score at least 0.65) | 487,000 | 274 | 486,726 | 103,483 | 68,243 | 35,240 |
+| Gopher repetition | 486,726 | 721 | 486,005 | 35,240 | 12,812 | 22,428 |
+| Gopher quality | 486,005 | 5,417 | 480,588 | 22,428 | 7,159 | 15,269 |
+| exact duplicates | 480,588 | 0 | 480,588 | 15,269 | 139 | 15,130 |
+| MinHash near duplicates | 480,588 | 111 | 480,477 | 15,130 | 611 | 14,519 |
+
+How to read it: 98.7% of the FineWeb pages survive and 14.0% of the WET pages do. FineWeb was made with these same kinds of filters (and deduplicated within its crawl), so there is little left for them to remove; the stages that drop 0 to 111 pages are working, there is just nothing to catch. The raw WET text is where each stage bites: most of it is not English at 0.65 confidence (66% of pages), and the repetition and quality rules remove more than half of what remains (35,240 pages down to 15,269). Exact dedup finds nothing in FineWeb, which was deduplicated within its crawl, and my MinHash runs on this one shard only, so it cannot see duplicates in the other shards.
+
+Timings on my Mac (4 workers): the filters took 1,115 s for FineWeb and 138 s for WET; MinHash signatures took 709 s and 47 s; the other stages took under 30 s each. The result is `results/step2_pipeline.json`, with `wall_seconds_by_stage` per source. Datatrove is resumable, and a stage that has finished is skipped on a rerun.
+
+Check: each stage drops a share I can explain, as above. Not done: I did not compare these drop shares with the numbers in the FineWeb write-up.
 
 #### Step 3 · Train a quality classifier
 
-Status: not run yet. Needs: laptop and an LLM API key. Run: `./run.sh step3`
+Status: run on 27 December 2026, with free labels. The LLM labelling: not run yet. Needs: laptop CPU; `./run.sh label` needs an API key and money. Run: `./run.sh step3`
 
-Check: Hold out a few hundred labelled documents. Read 20 of the top-scored and 20 of the lowest-scored before you trust the classifier.
+The brief has an LLM label a few thousand pages and trains a classifier on them. I have not approved paid calls, so step 3 uses labels FineWeb-Edu already published: Llama-3-70B's 0 to 5 educational score for 58,428 FineWeb pages, with a label of 1 when the score is 3 or more. 1,000 pages are held out and the rest train a fastText classifier (50 dimensions, 8 epochs, word bigrams, the first 400 words of each page). I ran it with 2,000, 10,000 and 50,000 labels to see what the number of labels is worth. The 1,000 held-out pages are 10.7% educational, so a classifier that always says "no" scores 0.893 on accuracy, and the best possible precision in a top 20% is about 0.535.
+
+| Labels | AUC | accuracy | precision in the top 20% |
+|---|---|---|---|
+| 2,000 | 0.696 | 0.893 | 0.215 |
+| 10,000 | 0.876 | 0.900 | 0.380 |
+| 50,000 | 0.926 | 0.917 | 0.445 |
+
+Accuracy hardly moves, which is why I report AUC and precision at the top. With 2,000 labels the classifier is no better than always saying no on accuracy, and 50,000 labels get close to the best possible precision in the top share. I used the 50,000-label classifier to score the 480,477 pages that came out of step 2 and kept the top 20%: 96,095 pages, about 77.8 million words, with a score cut of 0.0766. As a check on a different distribution, 90.6% of my held-out FineWeb-Edu pages score above that cut. fastText with two threads is not exactly repeatable: the AUC changed in the fourth decimal between runs.
+
+What I read: 20 random pages from the top 20% and 20 from the lowest 20% (printed in `results/step3_classifier.json`, with their scores and URLs). The lowest 20 are all shops, listings, forms and spam. The top 20 are mixed. By my reading about 6 were clearly educational, 5 borderline and 9 not, for example a product listing and a personal blog got in. That fits the numbers: only about 10% of this web text is educational, so the top 20% has to include pages that are not.
+
+Not done: the same table with labels from an LLM instead (`./run.sh label --model claude-haiku-5-5 --dry-run` prints the estimate, about $0.09 for 2,000 pages; then `./run.sh step3 --labels llm`). `label.py` is tested against a fake model only.
+
+Check: hold out labelled pages, read 20 top and 20 lowest. Done.
 
 #### Step 4 · Train two twins
 
-Status: not run yet. Needs: Mac with Apple silicon (MLX) or a GPU; takes hours. Run: `./run.sh step4`
+Status: run on 27 December 2026, at a smaller size than the brief. Needs: a Mac with Apple silicon, about 80 minutes. Run: `./run.sh step4` (and `./run.sh step4 --lr-check` first)
 
-Check: Tokenize both corpora with the same tokenizer and train with the same seed and settings. The only difference between the twins should be the data.
+The two twins are the same GPT, with the same seed, the same tokenizer, the same batches and the same settings. Only the text differs. Filtered: the top 20% from step 3 (FineWeb text). Unfiltered: the WET pages after language filtering, repetition and quality rules and dedup. (The brief suggests raw WET text for the unfiltered side, so I did that; it is not the same source as the filtered side, see below.)
+
+The model has 6 layers, 384 width, 6 heads, a block of 512 tokens and a 16,384-token vocabulary, 17.1 million parameters in all. I trained my own byte-level BPE tokenizer on both corpora, half each: GPT-2's 50k vocabulary made a 30 M-parameter model that ran at 11.6 k tokens a second and used 7 GB, which is too much on this machine. Each twin trains for 11,718 steps of 8 × 512 tokens, 48.0 M tokens in one pass, at about 21 k tokens a second and 3.5 GB of memory. The optimiser is AdamW, a peak learning rate of 1e-3, 300 warm-up steps and a cosine decay to 10%.
+
+Learning rate: I ran 800 steps at 3e-4, 1e-3 and 3e-3 on the unfiltered corpus and picked the lowest loss on the held-out FineWeb-Edu pages.
+
+| Peak learning rate | train loss | loss on held-out FineWeb-Edu |
+|---|---|---|
+| 3e-4 | 6.435 | 7.047 |
+| 1e-3 | 6.277 | 6.937 |
+| 3e-3 | 6.368 | 7.006 |
+
+I tuned on the unfiltered arm only, and used the same rate for both. The final losses (nats per token, 1 M tokens of each set):
+
+| Held-out set | filtered twin | unfiltered twin |
+|---|---|---|
+| FineWeb-Edu pages (a different crawl) | 3.952 | 5.826 |
+| 300 pages held out of the filtered corpus | 4.032 | 5.809 |
+| 300 pages held out of the raw WET corpus | 6.279 | 4.763 |
+| HellaSwag accuracy, length-normalised (10,042 items) | 26.6% | 24.3% |
+| HellaSwag accuracy, unnormalised | 26.7% | 26.0% |
+
+![Loss curves of the two twins, and their final losses on three held-out sets](results/step4_twins.png)
+
+The loss gap on FineWeb-Edu is 1.87 nats. In tokens, the filtered twin reached the unfiltered twin's final loss (5.83) after about 2.9 M of its 48 M tokens, so filtering is worth about 45 M tokens here, or about 17 times less data to the same loss. Read that figure as rough: I evaluate every 2.56 M tokens, so the filtered twin crossed the line between its first two evaluations and I interpolated. It undercounts if anything, because mid-run losses are at a higher learning rate than a run that had finished its schedule would have.
+
+What this does and does not show. The gap bundles three things: the datatrove pipeline, the classifier, and the fact that one corpus is FineWeb (already curated by HuggingFace) and the other is raw WET text from three Common Crawl files. The held-out sets show it: each twin does best on the kind of text it was trained on, and the unfiltered twin wins by 1.5 nats on raw WET text. So the gap on FineWeb-Edu pages says "text like the evaluation set beats text unlike it", and I cannot split it into how much comes from my classifier. I did not run the control that would, a twin on a random 20% of FineWeb.
+
+HellaSwag is at chance for both. At 17 M parameters and 48 M tokens neither model can do it, and 25% is chance. I do not read a difference into 26.6% against 24.3%: I ran one seed, so I have no measure of how much these numbers move between runs, and the same goes for the loss numbers.
+
+Smaller than the brief: 17.1 M parameters (brief: 20 to 30 M), 48 M tokens (brief: about 300 M), 16 k-token vocabulary (brief: GPT-2's). The token files hold 64 M tokens each, and each twin uses the first 48 M of them, once.
+
+Results: `results/step4_lr_check.json`, `step4_filtered.json`, `step4_unfiltered.json` (each with the loss curve, evaluated every 625 steps), `step4_twins.json` (the gap and the tokens saved) and `step4_twins.png`. The training takes about 39 and 38 minutes. A step 4 run saves a checkpoint at each evaluation and picks up from it if stopped.
+
+Check: both twins use the same tokenizer, seed and settings. Done; the only difference is the data (and the number of documents it took to reach 48 M tokens).
 
 #### Step 5 · Check for leaks
 
-Status: not run yet. Needs: laptop CPU, about 20 GB of free disk. Run: `./run.sh step5`
+Status: run on 27 December 2026. Needs: laptop CPU. Run: `./run.sh step5`
 
-Check: Run the overlap search on the evaluation sets' text, not their ids, and report the count even if it is zero.
+This looks for any run of 13 words in a row that appears both in an evaluation set's text and in either training corpus. It searches the text (lower-cased, punctuation removed), not ids. It checks the whole corpora, 96,095 filtered pages and 103,483 unfiltered pages, against HellaSwag (each context joined with each ending) and my FineWeb-Edu evaluation pages.
+
+| Evaluation set | corpus | pages with a shared run | evaluation items touched |
+|---|---|---|---|
+| HellaSwag (10,042) | filtered | 4 | 4 (0.04%) |
+| HellaSwag | unfiltered | 0 | 0 |
+| FineWeb-Edu pages (3,000) | filtered | 827 | 231 (7.7%) |
+| FineWeb-Edu pages | unfiltered | 2,193 | 82 (2.7%) |
+
+I read the four HellaSwag matches. They are web pages that contain the same text as an item (an ombre hair guide that shares 24 runs, iPhone reset steps, an SSI eligibility page, and a page quoting a Bible verse that one ending quotes). With four items out of 10,042 and models at chance, it changes nothing in step 4.
+
+The FineWeb-Edu evaluation pages are from a different crawl (2023-50) than the training shard (2024-10), but the same site often appears in both, and I would guess the shared runs are mostly site boilerplate (I did not read them). I did not drop them, because I found out after training. Instead step 5 recomputes each twin's loss on the 2,752 evaluation pages that touch neither corpus: 3.968 for the filtered twin and 5.831 for the unfiltered one, against 3.952 and 5.826 on all 3,000. The gap is 1.863 instead of 1.874, so the overlap does not explain the result. That recomputation needs the twins' checkpoints from step 4, which are not committed.
+
+Result: `results/step5_leaks.json`. Check: the search runs on the evaluation sets' text, and I report the counts even though HellaSwag's are near zero. Done.
 
 ### Tier 1 · One rented GPU
 
 #### Step 6 · Fit a scaling law
-
-Status: not run yet. Needs: one rented GPU. Run: `./run.sh step6`
-
-Check: Use C ≈ 6 × parameters × tokens for compute. Five points on a log-log plot should fall close to a straight line; one that doesn't usually has a bad learning rate.
+Status: not written. Needs: one rented GPU. It is in `gpu/BACKLOG.md`.
 
 #### Step 7 · Test the prediction
-
-Status: not run yet. Needs: one rented GPU. Run: `./run.sh step7`
+Status: not written. Needs: one rented GPU. It is in `gpu/BACKLOG.md`.
 
 #### Step 8 · Try rewriting
-
-Status: not run yet. Needs: one rented GPU. Run: `./run.sh step8`
-
-Check: Keep total tokens equal across the three mixes, so the only change is the share of rewritten text.
+Status: not written. Needs: one rented GPU, and an API for the rewriting. It is in `gpu/BACKLOG.md`.
 
 ## Lab checks
 
-The course's success criteria for the whole lab. None is met yet.
+The course's success criteria for the whole lab.
 
-- [ ] A table of documents kept at each pipeline stage.
-- [ ] A loss gap between the filtered and unfiltered twins, stated in tokens of extra training it is worth.
-- [ ] A scaling-law prediction that lands within 2% of the measured loss.
-- [ ] A one-paragraph verdict on whether rewritten text helped at your scale.
+- [x] A table of documents kept at each pipeline stage. Step 2.
+- [x] A loss gap between the filtered and unfiltered twins, stated in tokens of extra training it is worth. Step 4: 1.87 nats on held-out FineWeb-Edu pages, worth about 45 M of 48 M tokens, with the caveats above (one seed, and the gap bundles the pipeline, the classifier and the source).
+- [ ] A scaling-law prediction that lands within 2% of the measured loss. Not written, needs a GPU.
+- [ ] A one-paragraph verdict on whether rewritten text helped at your scale. Not written, needs a GPU.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are none yet.
+`./run.sh test` runs the tests in `tests/`, the same ones CI runs. There are 54, and they take about 5 seconds. They download nothing, call no API and need no trained model. The GPT tests skip themselves where MLX is not installed. Against the starter, the ones that test the TODO functions fail until you write them (20 do). They check:
+
+- The classifier (`classifier.py`): labels from scores, that `select_top` keeps the right share in the original order and breaks ties toward the earlier page, and precision at a share.
+- The schedule and the gap (`twins.py`): the learning rate warms up, peaks and ends at a tenth and never rises after the warm-up; `tokens_to_reach` interpolates, returns nothing when the loss is never reached, and handles a curve that starts below it; the batches are shifted by one token, one pass sees every token once, and a batch depends only on the step and the seed; token files have the exact count.
+- The GPT (`gpt.py`): changing a later token does not change earlier logits, the untrained loss is about the log of the vocabulary, and one step lowers the loss on a fixed batch.
+- HellaSwag (`hellaswag.py`): the preprocessing, and that the unnormalised pick prefers the short ending and the normalised pick does not punish length.
+- The leak search (`leaks.py`): fewer than 13 words give no shingles, a text of n words gives n minus 12, case and punctuation do not matter, a planted text is found with its source named, 12 shared words are not enough, and an unrelated page has no overlap.
+- The labelling (`label.py`, `llm.py`): the prompt, parsing a score from a reply, the budget stop and an unpriced model, all against a fake model.
+- The pipeline's stats reader and the data helpers, that no result file contains a home folder path or the machine's user name, and that every starter module imports.
+
+Not tested: the steps themselves end to end (I ran them), the datatrove stages (their own tests cover them), and the numbers in the README (they come from the result files).
 
 ## Results
 
-None yet. Result files from real runs will go in `results/`, each with the date, hardware, OS, Python version and package versions.
+| File | From |
+|---|---|
+| `step1_raw_text.json` | Step 1 |
+| `step2_pipeline.json` | Step 2: documents and seconds per stage, for both sources |
+| `step3_classifier.json` | Step 3: the table by number of labels, the cut, the pages I read |
+| `step4_lr_check.json` | Step 4 `--lr-check` |
+| `step4_filtered.json`, `step4_unfiltered.json`, `step4_twins.json`, `step4_twins.png` | Step 4 |
+| `step5_leaks.json` | Step 5, including the loss on the pages without overlap |
+
+Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The result files name the commit before the one that holds them. The trained models are not saved. No money was spent: the only paid step, `label`, has not run.
+
+## What I did not do
+
+- LLM labels for the classifier (step 3), and a comparison with them.
+- A control twin on a random sample of FineWeb, which would separate the classifier's value from FineWeb's. Also a second seed.
+- All 8 pieces of the FineWeb shard, or more than one shard.
+- The full size of the brief for the twins.
+- Steps 6 to 8.
 
 ## Links
 
