@@ -245,7 +245,7 @@ Zheng et al. (2024, https://arxiv.org/abs/2409.02908) show that sampling masked 
 
 ### Lab 06 serves Qwen3-1.7B in 4-bit on the Mac, not Qwen3-8B (2026-12-27)
 
-The brief's local server step names no model size. Qwen3-8B in 4-bit would need about 4.5 GB plus the KV cache and leave little of 16 GB with the other applications I keep open, and prefill at that size would stretch step 3 well past the two-hour budget. I used `mlx-community/Qwen3-1.7B-4bit` (968 MB, pinned to commit 3b1b1768f8f8cf8351c712464f906e86c2b8269e). The simulator and the H100 predictions still use Qwen3-8B, so the cost model has two models in it: the one it predicts for and the one I can measure.
+The brief's local server step names no model size. Qwen3-8B in 4-bit would need roughly 4.5 GB (my estimate) plus the KV cache, leaving little of 16 GB next to the other applications I keep open, and I expected its prefill to be about five times slower than the 1.7B's, which I did not measure, so step 3 would risk the two-hour budget. I used `mlx-community/Qwen3-1.7B-4bit` (968 MB, pinned to commit 3b1b1768f8f8cf8351c712464f906e86c2b8269e). The simulator and the H100 predictions still use Qwen3-8B, so the cost model has two models in it: the one it predicts for and the one I can measure.
 
 ### Lab 06's simulator and cost model assume the H100's efficiency (2026-12-27)
 
@@ -261,7 +261,7 @@ Run from the chip's spec, the model missed TPOT by 21% to 60% at every batch siz
 
 ### Lab 06 turns the prompt cache off with `--prompt-cache-size 0` (2026-12-27)
 
-`mlx_lm server` has no flag that disables its prompt cache. `--prompt-cache-size` is the number of distinct caches the server keeps between requests (read from `server.py` in mlx-lm 0.32.2, `LRUPromptCache`). With 0, the server's own usage report said `cached_tokens: 0` on every request of the full run, which is the evidence that it works; the result file keeps every request.
+`mlx_lm server` has no flag that disables its prompt cache. `--prompt-cache-size` is the number of distinct caches the server keeps between requests (read from [`server.py` and `models/cache.py` in mlx-lm 0.32.2](https://github.com/ml-explore/mlx-lm/tree/v0.32.2/mlx_lm), `LRUPromptCache`; I read the installed package, not that tag). With 0, the server's own usage report said `cached_tokens: 0` on every request of the full run, which is the evidence that it works; the result file keeps every request.
 
 ### Phase 2 API budget (2026-12-26)
 
