@@ -11,6 +11,9 @@ dependencies = [
     "transformers==5.27.1",
     "datasets==5.2.0",
     "matplotlib==3.11.2",
+    "tokenizers==0.23.3",
+    "huggingface-hub==2.8.0",
+    "numpy==2.5.5",
 ]
 
 [dependency-groups]
@@ -34,6 +37,7 @@ explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--strict-markers"
 markers = [
     "cpu: runs on a laptop CPU in seconds, with no network; CI runs these",
