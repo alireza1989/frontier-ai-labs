@@ -1,0 +1,509 @@
+{
+  "result": {
+    "h100_prediction": {
+      "price_per_hour_usd": 3.0,
+      "price_note": "an example price, not a quote",
+      "bf16": {
+        "1000": {
+          "max_batch_that_fits": 362,
+          "rows": [
+            {
+              "batch": 1,
+              "tpot_ms": 6.202857743283581,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 5.1690481194029845
+            },
+            {
+              "batch": 2,
+              "tpot_ms": 6.2578816955223875,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 2.6074507064676617
+            },
+            {
+              "batch": 4,
+              "tpot_ms": 6.367929600000001,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 1.3266520000000002
+            },
+            {
+              "batch": 8,
+              "tpot_ms": 6.588025408955224,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.6862526467661693
+            },
+            {
+              "batch": 16,
+              "tpot_ms": 7.028217026865671,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.3660529701492537
+            },
+            {
+              "batch": 32,
+              "tpot_ms": 7.908600262686567,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.20595313184079603
+            },
+            {
+              "batch": 64,
+              "tpot_ms": 9.669366734328358,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.1259032126865672
+            },
+            {
+              "batch": 128,
+              "tpot_ms": 13.190899677611942,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.08587825310945275
+            },
+            {
+              "batch": 256,
+              "tpot_ms": 20.233965564179105,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.06586577332089553
+            }
+          ]
+        },
+        "8000": {
+          "max_batch_that_fits": 45,
+          "rows": [
+            {
+              "batch": 1,
+              "tpot_ms": 6.588004011940299,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 5.4900033432835835
+            },
+            {
+              "batch": 2,
+              "tpot_ms": 7.028174232835822,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 2.9284059303482586
+            },
+            {
+              "batch": 4,
+              "tpot_ms": 7.908514674626865,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 1.647607223880597
+            },
+            {
+              "batch": 8,
+              "tpot_ms": 9.669195558208955,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 1.0072078706467662
+            },
+            {
+              "batch": 16,
+              "tpot_ms": 13.190557325373135,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.6870081940298508
+            },
+            {
+              "batch": 32,
+              "tpot_ms": 20.233280859701495,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.526908355721393
+            }
+          ]
+        }
+      },
+      "fp8 weights": {
+        "1000": {
+          "max_batch_that_fits": 418,
+          "rows": [
+            {
+              "batch": 1,
+              "tpot_ms": 3.378939319402985,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 2.8157827661691543
+            },
+            {
+              "batch": 2,
+              "tpot_ms": 3.433961743283582,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 1.430817393034826
+            },
+            {
+              "batch": 4,
+              "tpot_ms": 3.5440065910447762,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.7383347064676617
+            },
+            {
+              "batch": 8,
+              "tpot_ms": 3.764096286567164,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.3920933631840796
+            },
+            {
+              "batch": 16,
+              "tpot_ms": 4.204275677611941,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.21897269154228863
+            },
+            {
+              "batch": 32,
+              "tpot_ms": 5.084634459701493,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.13241235572139307
+            },
+            {
+              "batch": 64,
+              "tpot_ms": 6.845352023880598,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.0891321878109453
+            },
+            {
+              "batch": 128,
+              "tpot_ms": 10.366787152238807,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.0674921038557214
+            },
+            {
+              "batch": 256,
+              "tpot_ms": 17.409657408955226,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.05667206187810946
+            }
+          ]
+        },
+        "8000": {
+          "max_batch_that_fits": 52,
+          "rows": [
+            {
+              "batch": 1,
+              "tpot_ms": 3.7640855880597015,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 3.136737990049751
+            },
+            {
+              "batch": 2,
+              "tpot_ms": 4.204254280597016,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 1.7517726169154233
+            },
+            {
+              "batch": 4,
+              "tpot_ms": 5.084591665671642,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 1.059289930348259
+            },
+            {
+              "batch": 8,
+              "tpot_ms": 6.845266435820896,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.7130485870646767
+            },
+            {
+              "batch": 16,
+              "tpot_ms": 10.366615976119403,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.5399279154228855
+            },
+            {
+              "batch": 32,
+              "tpot_ms": 17.40931505671642,
+              "bound": "memory",
+              "usd_per_million_output_tokens": 0.4533675796019901
+            }
+          ]
+        }
+      },
+      "input_usd_per_million_tokens": {
+        "hit_rate_0.0": 0.026620817018979608,
+        "hit_rate_0.9": 0.00266208170189796
+      },
+      "agent_request_usd": {
+        "hit_rate_0.0": 0.00023148559475192606,
+        "hit_rate_0.9": 8.23657248110135e-05
+      },
+      "agent_request_note": "6,000 prompt tokens, 150 output tokens, batch 32"
+    },
+    "h100_assumptions": {
+      "hardware": {
+        "name": "H100 SXM 80GB",
+        "peak_flops": 989000000000000.0,
+        "bandwidth": 3350000000000.0,
+        "memory_bytes": 80000000000.0,
+        "mfu": 0.5,
+        "mbu": 0.8,
+        "mbu_batched": null,
+        "overhead_s": 0.0005,
+        "reserve_bytes": 2147483648,
+        "gpu_memory_utilization": 0.9
+      },
+      "note": "datasheet peaks; mfu, mbu and overhead are assumptions until Tier 1"
+    },
+    "mac_check": {
+      "model": "mlx-community/Qwen3-1.7B-4bit",
+      "model_revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "context_tokens": 280,
+      "measured_matmul_peak_tflops": 4.721111207383603,
+      "batches": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "measured_tpot_ms": {
+        "1": {
+          "median": 7.728374082311664,
+          "min": 7.6842527158315415,
+          "max": 7.801906696682715
+        },
+        "2": {
+          "median": 11.654757241637485,
+          "min": 11.649508150699347,
+          "max": 11.774615931284169
+        },
+        "4": {
+          "median": 14.308515389490386,
+          "min": 14.265726457107002,
+          "max": 14.347971913040332
+        },
+        "8": {
+          "median": 15.849307979173634,
+          "min": 15.76929619414327,
+          "max": 15.862489129295168
+        },
+        "16": {
+          "median": 29.718695653845437,
+          "min": 29.700394937485132,
+          "max": 29.81173733006353
+        },
+        "32": {
+          "median": 58.61045563411292,
+          "min": 58.474045282270275,
+          "max": 58.66132880075146
+        }
+      },
+      "kernel_probe": {
+        "output head, 151936 x 2048": {
+          "weight_bytes": 175030272,
+          "rows": {
+            "1": {
+              "microseconds": 1155.9930862858891,
+              "gb_per_s": 151.41117544427354
+            },
+            "2": {
+              "microseconds": 1695.1631599416335,
+              "gb_per_s": 103.25275828081735
+            },
+            "4": {
+              "microseconds": 1918.1215126688282,
+              "gb_per_s": 91.25087792611589
+            },
+            "8": {
+              "microseconds": 1937.42016563192,
+              "gb_per_s": 90.34192742745151
+            },
+            "16": {
+              "microseconds": 3456.965263467282,
+              "gb_per_s": 50.631192002330785
+            },
+            "32": {
+              "microseconds": 5283.954824941854,
+              "gb_per_s": 33.12486154760531
+            }
+          }
+        },
+        "MLP up projection, 6144 x 2048": {
+          "weight_bytes": 7077888,
+          "rows": {
+            "1": {
+              "microseconds": 257.8888282490273,
+              "gb_per_s": 27.445500637062576
+            },
+            "2": {
+              "microseconds": 290.76391365379095,
+              "gb_per_s": 24.34238799119878
+            },
+            "4": {
+              "microseconds": 304.71873469650745,
+              "gb_per_s": 23.227610232266837
+            },
+            "8": {
+              "microseconds": 301.4791679258148,
+              "gb_per_s": 23.477204241659777
+            },
+            "16": {
+              "microseconds": 360.17016585295397,
+              "gb_per_s": 19.651511066271038
+            },
+            "32": {
+              "microseconds": 431.5520830762883,
+              "gb_per_s": 16.40100529592113
+            }
+          }
+        }
+      },
+      "fitted_batches": [
+        1,
+        4,
+        32
+      ],
+      "stages": {
+        "from the spec": {
+          "mbu": 0.82,
+          "mbu_batched": null,
+          "mfu": 1.0,
+          "predicted_tpot_ms": {
+            "1": 6.0967531707317075,
+            "2": 6.292568975609757,
+            "4": 6.684200585365853,
+            "8": 7.467463804878048,
+            "16": 11.878991262965855,
+            "32": 23.75798252593171
+          },
+          "error": {
+            "1": -0.21112085080280119,
+            "2": -0.46008579628504953,
+            "4": -0.5328515640221205,
+            "8": -0.5288460660433583,
+            "16": -0.6002855777612576,
+            "32": -0.5946460018286583
+          },
+          "worst_abs_error_all_batches": 0.6002855777612576,
+          "worst_abs_error_unfitted_batches": 0.6002855777612576
+        },
+        "1. fit bandwidth share at batch 1": {
+          "mbu": 0.646880902341703,
+          "mbu_batched": null,
+          "mfu": 1.0,
+          "predicted_tpot_ms": {
+            "1": 7.728374082311663,
+            "2": 7.976594364312171,
+            "4": 8.473034928313185,
+            "8": 9.465916056315212,
+            "16": 11.878991262965855,
+            "32": 23.75798252593171
+          },
+          "error": {
+            "1": -1.1102230246251565e-16,
+            "2": -0.31559326385493514,
+            "4": -0.40783269978263204,
+            "8": -0.402755245291867,
+            "16": -0.6002855777612576,
+            "32": -0.5946460018286583
+          },
+          "worst_abs_error_all_batches": 0.6002855777612576,
+          "worst_abs_error_unfitted_batches": 0.6002855777612576
+        },
+        "2. also fit bandwidth share for batch above 1, at batch 4": {
+          "mbu": 0.646880902341703,
+          "mbu_batched": 0.3830617175018612,
+          "mfu": 1.0,
+          "predicted_tpot_ms": {
+            "1": 7.728374082311663,
+            "2": 13.470170273475395,
+            "4": 14.308515389490386,
+            "8": 15.985205621520372,
+            "16": 19.33858608558034,
+            "32": 26.045347013700276
+          },
+          "error": {
+            "1": -1.1102230246251565e-16,
+            "2": 0.15576583829238522,
+            "4": 0.0,
+            "8": 0.00857435810606444,
+            "16": -0.3492787735090913,
+            "32": -0.5556194414134334
+          },
+          "worst_abs_error_all_batches": 0.5556194414134334,
+          "worst_abs_error_unfitted_batches": 0.3492787735090913
+        },
+        "3. also fit matmul share at batch 32": {
+          "mbu": 0.646880902341703,
+          "mbu_batched": 0.3830617175018612,
+          "mfu": 0.40535399817134166,
+          "predicted_tpot_ms": {
+            "1": 7.728374082311663,
+            "2": 13.470170273475395,
+            "4": 14.308515389490386,
+            "8": 15.985205621520372,
+            "16": 29.30522781705646,
+            "32": 58.61045563411292
+          },
+          "error": {
+            "1": -1.1102230246251565e-16,
+            "2": 0.15576583829238522,
+            "4": 0.0,
+            "8": 0.00857435810606444,
+            "16": -0.013912718162497062,
+            "32": 0.0
+          },
+          "worst_abs_error_all_batches": 0.15576583829238522,
+          "worst_abs_error_unfitted_batches": 0.15576583829238522
+        }
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-27T20:36:12+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "4d5b166e467b25487544c19095ea387247c7455d-dirty",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.33.0",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "protobuf": "7.37.1",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "shellingham": "1.5.4",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}
