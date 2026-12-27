@@ -7,7 +7,7 @@ description = "Lab 18 of Frontier AI from zero: Robots: vision-language-action m
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "flab",
-    "lerobot[pusht]==0.7.1",
+    "lerobot[pusht,training,diffusion]==0.7.1",
     "matplotlib==3.11.2",
     # lerobot 0.7.1 needs torch below 2.16, torchvision below 0.30 and torchcodec
     # below 0.18. torchcodec 0.17.0 is built for torch 2.14, and PyTorch released it
@@ -38,6 +38,7 @@ explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--strict-markers"
 markers = [
     "cpu: runs on a laptop CPU in seconds, with no network; CI runs these",

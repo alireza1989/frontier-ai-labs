@@ -11,9 +11,9 @@ LAB="18-robots"
 # One line per step: name|tier|hardware it needs|title
 STEPS=(
     "step1|0|laptop CPU|Install LeRobot"
-    "step2|0|laptop CPU|Train ACT and Diffusion Policy"
-    "step3|0|laptop CPU|Vary the chunk size"
-    "step4|0|laptop CPU|Add latency"
+    "step2|0|Apple silicon Mac (MPS) or a GPU|Train ACT and Diffusion Policy"
+    "step3|0|Apple silicon Mac (MPS) or a GPU|Vary the chunk size"
+    "step4|0|Apple silicon Mac (MPS) or a GPU|Add latency"
     "step5|1|one rented GPU|Fine-tune an open VLA"
     "step6|1|one rented GPU|Compare"
     "step7|1|an SO-101 arm (optional, about \$250)|Optional hardware"
@@ -27,5 +27,6 @@ source ../../scripts/lab.sh
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step2 | step3 | step4) run_step "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac
