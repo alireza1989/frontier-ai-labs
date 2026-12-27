@@ -3,9 +3,9 @@
 
 Run with ./run.sh step1 (about 70 minutes on an M1 Pro). Writes step1_twins.json and .png.
 
-Both twins are the same transformer (6 layers, width 512, 23.1 M parameters with the tied
+Both twins are the same transformer (6 layers, width 512, 23.3 M parameters with the tied
 embedding, 128 tokens of context). They see the same 5,000 batches of 64 windows, which is
-40.8 M tokens, with the same optimiser and learning-rate schedule and the same seed. The
+40.6 M tokens, with the same optimiser and learning-rate schedule and the same seed. The
 only difference is the attention mask (causal or not) and the loss (next token, or the
 masked-diffusion bound). That gives them the same parameters, the same forward and
 backward FLOPs per step, and so the same training FLOPs, 6 * parameters * tokens.

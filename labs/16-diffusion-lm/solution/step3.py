@@ -45,9 +45,13 @@ BATCH = 12 if SMALL else 50
 @torch.no_grad()
 def suffix_logprob(ar, full: torch.Tensor) -> torch.Tensor:
     """The AR twin's log-probability of the suffix tokens (positions 89 and on) in each row."""
-    logits = ar(full, causal=True).float()
-    logp = torch.log_softmax(logits[:, GAP_END - 1 : -1], dim=-1)
-    return logp.gather(-1, full[:, GAP_END:, None])[..., 0].sum(-1)
+    out = []
+    for i in range(0, len(full), 100):  # in chunks: 800 rows at once need about 3.5 GB of logits
+        chunk = full[i : i + 100]
+        logits = ar(chunk, causal=True).float()
+        logp = torch.log_softmax(logits[:, GAP_END - 1 : -1], dim=-1)
+        out.append(logp.gather(-1, chunk[:, GAP_END:, None])[..., 0].sum(-1))
+    return torch.cat(out)
 
 
 def fill_diffusion(mdlm, truth, gen):

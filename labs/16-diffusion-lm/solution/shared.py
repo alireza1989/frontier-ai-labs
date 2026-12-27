@@ -25,7 +25,7 @@ GPT2_DEVICE_NOTE = "GPT-2 small scores the samples"
 def config() -> Config:
     if SMALL:
         return Config(layers=2, width=64, heads=4)
-    return Config()  # 6 layers, width 512, 8 heads: 23.1 M parameters with the tied embedding
+    return Config()  # 6 layers, width 512, 8 heads: 23.3 M parameters with the tied embedding
 
 
 def work_dir(package: str | None) -> Path:
