@@ -9,7 +9,7 @@ points the way it faces):
            square. A 40 x 40 image.
 
 Both give 1 - 0.9 * (steps taken / max steps) for reaching the goal and 0 otherwise
-(https://github.com/Farama-Foundation/Minigrid/blob/v3.3.0/minigrid/envs/empty.py).
+(https://github.com/Farama-Foundation/Minigrid/blob/v3.3.0/minigrid/minigrid_env.py, `_reward`).
 An agent that carries the key is not drawn with it, but the key is gone from the floor,
 so the picture still says whether it has the key.
 

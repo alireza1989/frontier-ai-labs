@@ -42,6 +42,9 @@ def make_llm(args, meter: Meter) -> LLM:
             "This step calls a paid model API. Pass --model <litellm model id> "
             "(README.md has the cost), or --dry-run to estimate it."
         )
+    pin, pout = price_per_token(args.model)
+    if not (pin and pout):
+        raise SystemExit(f"litellm has no price for {args.model}, so the spending cap cannot work.")
     return LLM(args.model, meter)
 
 

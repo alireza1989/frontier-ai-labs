@@ -112,7 +112,8 @@ class QueryResult:
 def clean(value):
     """Floats are compared to two decimals, so 12.5 and 12.500001 are one value."""
     if isinstance(value, float):
-        return round(value, 2)
+        value = round(value, 2)
+        return int(value) if value == int(value) else value
     return value
 
 
@@ -142,6 +143,10 @@ def run_query(
 def has_order_by(sql: str) -> bool:
     """True if the query sorts its output, so row order is part of the answer."""
     return " order by " in f" {' '.join(sql.lower().split())} "
+
+
+def _key(row: tuple) -> tuple:
+    return tuple(str(v) for v in row)
 
 
 def same_result(a: QueryResult, b: QueryResult, ordered: bool) -> bool:

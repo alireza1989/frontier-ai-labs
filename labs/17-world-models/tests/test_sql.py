@@ -156,3 +156,29 @@ def test_the_spending_cap_stops_a_run(llm):
     with pytest.raises(llm.BudgetExceeded):
         meter.add("m", 100, 100, 0.007)
     assert meter.summary()["calls"] == 2
+
+
+def test_float_and_int_values_compare_and_sort_alike(sqlworld):
+    QR = sqlworld.QueryResult
+    a, b = QR(((12, "x"), (3.5, "y"))), QR(((3.5, "y"), (12.0, "x")))
+    assert sqlworld.same_result(a, b, ordered=False)
+
+
+def test_agent_reply_stops_at_prose_after_the_query(sqlsim):
+    assert sqlsim.clean_sql("SELECT 1;\n\nThis returns one.") == "SELECT 1"
+    assert sqlsim.clean_sql("```sql\nSELECT a\nFROM t\n```\nDone") == "SELECT a\nFROM t"
+
+
+def test_an_unpriced_model_cannot_run_without_a_cap(llm, monkeypatch):
+    import litellm
+
+    class R:  # a reply that litellm cannot price
+        usage = type("U", (), {"prompt_tokens": 1, "completion_tokens": 1})
+        choices = [type("C", (), {"message": type("M", (), {"content": "x"})})]
+
+    monkeypatch.setattr(litellm, "completion", lambda **kw: R)
+    monkeypatch.setattr(
+        litellm, "completion_cost", lambda **kw: (_ for _ in ()).throw(ValueError("x"))
+    )
+    with pytest.raises(llm.BudgetExceeded):
+        llm.LLM("nonsense-model", llm.Meter(1.0)).complete([{"role": "user", "content": "hi"}])

@@ -64,11 +64,12 @@ class LLM:
             messages=messages,
             max_tokens=self.max_tokens,
             reasoning_effort=self.effort,
+            num_retries=3,
         )
         try:
             cost = litellm.completion_cost(completion_response=resp)
-        except Exception:  # an unknown model: the tokens are still counted
-            cost = 0.0
+        except Exception as e:  # without a price the cap cannot work, so stop
+            raise BudgetExceeded(f"no price for {self.model}, cannot enforce the cap: {e}") from e
         self.meter.add(self.model, resp.usage.prompt_tokens, resp.usage.completion_tokens, cost)
         return resp.choices[0].message.content or ""
 

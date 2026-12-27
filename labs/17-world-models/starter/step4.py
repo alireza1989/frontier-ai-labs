@@ -6,10 +6,10 @@ Run with ./run.sh step4 --model <litellm model id>. Needs the model's API key. W
 
 Part 1, fidelity: the 200 gold queries run on the real database and on the simulator. An
 exact match is the same rows (order counts only when the query has ORDER BY). Writes
-step4_fidelity.json.
+step4_sql_fidelity.json.
 
 Part 2, agents: an LLM agent answers each of the 60 held-out questions `--samples` times in
-two settings, and writes step4_agent.json.
+two settings, and writes the same file.
   real  the agent's queries run on the real database; judged on the real database.
   sim   the agent's queries run on the simulator; judged two ways: in the simulator (its
         answer to the final query equals its answer to the gold query, what a reward inside
@@ -140,12 +140,16 @@ def main() -> None:
     llm = make_llm(args, meter)
     result: dict = {}
     t0 = time.perf_counter()
-    if args.part in ("fidelity", "both"):
-        result["fidelity"] = fidelity(llm, tasks, schema_text)
-        print({k: v for k, v in result["fidelity"].items() if k != "examples"})
-    if args.part in ("agents", "both"):
-        result["agents"] = agent_runs(llm, tasks, schema_text, args.samples)
-        print({k: v for k, v in result["agents"].items() if k != "per_task"})
+    try:
+        if args.part in ("fidelity", "both"):
+            result["fidelity"] = fidelity(llm, tasks, schema_text)
+            print({k: v for k, v in result["fidelity"].items() if k != "examples"})
+        if args.part in ("agents", "both"):
+            result["agents"] = agent_runs(llm, tasks, schema_text, args.samples)
+            print({k: v for k, v in result["agents"].items() if k != "per_task"})
+    except Exception as e:  # keep the cost record of a run that stopped, whatever stopped it
+        result["stopped_by"] = f"{type(e).__name__}: {e}"
+        print(f"stopped: {result['stopped_by']}")
     result["llm"] = meter.summary()
     result["seconds"] = time.perf_counter() - t0
     OUT.mkdir(parents=True, exist_ok=True)

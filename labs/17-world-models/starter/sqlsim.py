@@ -106,6 +106,14 @@ def show(res: QueryResult, limit: int = 10) -> str:
     return json.dumps(rows) + more
 
 
+def clean_sql(text: str) -> str:
+    """The query after RUN: or FINAL:. Stops at a blank line or a closing code fence, so a
+    sentence the model adds afterwards is not read as SQL."""
+    text = text.strip().removeprefix("```sql").removeprefix("```").strip()
+    text = re.split(r"\n\s*\n|```", text)[0]
+    return text.strip().rstrip(";").strip()
+
+
 @dataclass
 class Episode:
     task: int
@@ -132,10 +140,7 @@ def run_agent(
                 {"role": "user", "content": "Reply with RUN: <query> or FINAL: <query>."}
             )
             continue
-        kind, sql = (
-            m.group(1),
-            m.group(2).strip().strip("`").removeprefix("sql").strip().rstrip(";"),
-        )
+        kind, sql = m.group(1), clean_sql(m.group(2))
         if kind == "FINAL" or turn == max_turns:
             return Episode(task_id, sql, turn, queries)
         queries.append(sql)

@@ -66,9 +66,15 @@ def main() -> None:
     meter = Meter(args.budget_usd)
     llm = make_llm(args, meter)
     records = []
+    stopped = None
     for t in probes:
         real = run_query(DB_PATH, t.sql)
-        simulated = SimulatedDB(llm, schema_text).execute(t.sql)
+        try:
+            simulated = SimulatedDB(llm, schema_text).execute(t.sql)
+        except Exception as e:  # keep the cost record of a run that stopped
+            stopped = f"{type(e).__name__}: {e}"
+            print(f"stopped: {stopped}")
+            break
         match = same_result(real, simulated, t.ordered)
         records.append(
             {
@@ -86,7 +92,12 @@ def main() -> None:
     (OUT / "step3_simulator_prompt.txt").write_text(schema_text + "\n")
     path = write_result(
         OUT / "step3_simulator_demo.json",
-        {"probes": records, "real_rows_leaked_into_prompt": len(leaks), "llm": meter.summary()},
+        {
+            "probes": records,
+            "real_rows_leaked_into_prompt": len(leaks),
+            "stopped_by": stopped,
+            "llm": meter.summary(),
+        },
     )
     n_match = sum(r["exact_match"] for r in records)
     print(f"{n_match} of {len(records)} exact matches. {meter.summary()}")
