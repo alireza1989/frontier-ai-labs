@@ -306,6 +306,9 @@ My first task format declared a separate verifier container. In Harbor 0.31.0 th
 ### Lab 12 step 7 finding: 9 of 10 audited Terminal-Bench 2 tasks install packages in `test.sh` (2026-12-27)
 
 Of the 10 tasks I drew with seed 0, nine fetch packages while the verifier runs (`apt-get install`, `pip` or an installer fetched with `curl`). Image tags are dated and no task copies its tests or solution into the environment. Only the checks a script can make were run; 23 items need a person.
+### Lab 10's loop is written for Harbor, and its research search is Wikipedia (2026-12-27)
+
+The loop in `solution/loop.py` takes a model and a shell as plain protocols, so the same code runs against a scripted model in tests, a Docker container (step 1), Harbor's environment (steps 2 and 3, through `harbor_agent.py`) and an OpenAI-compatible server. The brief's "under 200 lines" is met by the `Agent` class (146 lines) but not by the whole file (330 lines, with the Docker shell and the model client). Step 5's search tool uses Wikipedia's public API so that it needs no second paid key; that limits the questions to what Wikipedia covers.
 
 ### Phase 2 API budget (2026-12-26)
 
