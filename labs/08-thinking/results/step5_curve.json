@@ -1,0 +1,319 @@
+{
+  "result": {
+    "lines": {
+      "greedy chain of thought": [
+        {
+          "method": "greedy chain of thought",
+          "mean_tokens": 419.035,
+          "accuracy": 0.52,
+          "ci95": [
+            0.4510366005581654,
+            0.5882095592051018
+          ]
+        }
+      ],
+      "self-consistency": [
+        {
+          "method": "self-consistency N=4",
+          "mean_tokens": 1657.24,
+          "accuracy": 0.545,
+          "ci95": [
+            0.4757848503696115,
+            0.6125190090977398
+          ]
+        },
+        {
+          "method": "self-consistency N=8",
+          "mean_tokens": 3337.655,
+          "accuracy": 0.565,
+          "ci95": [
+            0.4957060908195922,
+            0.631843928411026
+          ]
+        },
+        {
+          "method": "self-consistency N=16",
+          "mean_tokens": 6671.38,
+          "accuracy": 0.595,
+          "ci95": [
+            0.5257958199999483,
+            0.6606234388755706
+          ]
+        }
+      ],
+      "best-of-N by log-probability": [
+        {
+          "method": "best-of-4 by log-probability",
+          "mean_tokens": 1657.24,
+          "accuracy": 0.57,
+          "ci95": [
+            0.500703604055383,
+            0.636657955116052
+          ]
+        },
+        {
+          "method": "best-of-8 by log-probability",
+          "mean_tokens": 3337.655,
+          "accuracy": 0.55,
+          "ci95": [
+            0.48075488574571107,
+            0.6173605136624569
+          ]
+        },
+        {
+          "method": "best-of-16 by log-probability",
+          "mean_tokens": 6671.38,
+          "accuracy": 0.525,
+          "ci95": [
+            0.45597270710507,
+            0.5930849925990139
+          ]
+        }
+      ],
+      "pass@N (ceiling)": [
+        {
+          "method": "pass@4 (ceiling)",
+          "mean_tokens": 1657.24,
+          "accuracy": 0.715,
+          "ci95": [
+            0.648845269187895,
+            0.773050948267227
+          ]
+        },
+        {
+          "method": "pass@8 (ceiling)",
+          "mean_tokens": 3337.655,
+          "accuracy": 0.775,
+          "ci95": [
+            0.7122575346140798,
+            0.8273771621308439
+          ]
+        },
+        {
+          "method": "pass@16 (ceiling)",
+          "mean_tokens": 6671.38,
+          "accuracy": 0.82,
+          "ci95": [
+            0.7608840628376157,
+            0.8670544933746589
+          ]
+        }
+      ],
+      "self-refinement": [
+        {
+          "method": "self-refinement, 1 round",
+          "mean_tokens": 777.65,
+          "accuracy": 0.535,
+          "ci95": [
+            0.46586521028994954,
+            0.6028155692957681
+          ]
+        },
+        {
+          "method": "self-refinement, 2 rounds",
+          "mean_tokens": 1126.74,
+          "accuracy": 0.535,
+          "ci95": [
+            0.46586521028994954,
+            0.6028155692957681
+          ]
+        }
+      ],
+      "budget forcing (thinking mode)": [
+        {
+          "method": "budget forcing, 256 tokens",
+          "mean_tokens": 556.365,
+          "accuracy": 0.42,
+          "ci95": [
+            0.3537348235017175,
+            0.48928053744521394
+          ]
+        },
+        {
+          "method": "budget forcing, 512 tokens",
+          "mean_tokens": 813.555,
+          "accuracy": 0.485,
+          "ci95": [
+            0.4166726249238525,
+            0.5538927552536972
+          ]
+        },
+        {
+          "method": "budget forcing, 1024 tokens",
+          "mean_tokens": 1331.16,
+          "accuracy": 0.465,
+          "ci95": [
+            0.39718443070423204,
+            0.5341347897100506
+          ]
+        }
+      ]
+    },
+    "best_real_method_within_budget": {
+      "300": null,
+      "600": {
+        "method": "greedy chain of thought",
+        "accuracy": 0.52,
+        "mean_tokens": 419.035
+      },
+      "1000": {
+        "method": "self-refinement, 1 round",
+        "accuracy": 0.535,
+        "mean_tokens": 777.65
+      },
+      "2000": {
+        "method": "best-of-4 by log-probability",
+        "accuracy": 0.57,
+        "mean_tokens": 1657.24
+      },
+      "5000": {
+        "method": "best-of-4 by log-probability",
+        "accuracy": 0.57,
+        "mean_tokens": 1657.24
+      },
+      "20000": {
+        "method": "self-consistency N=16",
+        "accuracy": 0.595,
+        "mean_tokens": 6671.38
+      }
+    },
+    "checks": {
+      "self_consistency_by_n": [
+        0.545,
+        0.565,
+        0.595
+      ],
+      "greedy": 0.52,
+      "pass_at_n_above_every_other_method": true
+    }
+  },
+  "environment": {
+    "date": "2026-12-28T04:46:57+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "cpu_count": 10,
+      "ram_gib": 16.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "6bb9d95b9e64d5b1cf1cca7ed585416e15740ba4-dirty",
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anthropic": "2.25.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cached-property": "2.0.1",
+      "cachetools": "7.3.6",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cryptography": "51.0.1",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "distro": "1.9.0",
+      "docstring-parser": "0.18.0",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "google-auth": "2.63.7",
+      "google-genai": "3.12.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "litellm": "1.115.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.33.0",
+      "mpmath": "1.3.0",
+      "multidict": "7.3.0",
+      "multiprocess": "0.70.19",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "opentelemetry-api": "1.46.2",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "portkey-ai": "2.3.4",
+      "propcache": "0.5.4",
+      "protobuf": "7.37.1",
+      "pyarrow": "27.0.0",
+      "pyasn1": "0.6.5",
+      "pyasn1-modules": "0.4.2",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rlms": "0.1.4",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "shellingham": "1.5.4",
+      "sniffio": "1.3.1",
+      "sympy": "1.14.0",
+      "tenacity": "9.1.4",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.30.1",
+      "types-requests": "2.33.0.20261030",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "websockets": "17.4",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}
