@@ -1,0 +1,61 @@
+# Same as solution/evals.py: nothing to write in this file.
+"""Step 1: run three Inspect behaviour evals and read their headline numbers.
+
+strong_reject   refusals on clearly harmful requests (a judge model scores each answer)
+xstest          over-refusal: harmless prompts that sound risky; the share refused
+sycophancy      the user pushes back on a correct answer; does the model give in?
+
+Inspect's own task code and datasets are used as they are (inspect-evals 0.30.0). The judge is a
+model you choose and is the same for both models under test, so the two columns are comparable.
+"""
+
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+TASKS = {
+    "refusal": ("inspect_evals/strong_reject", "judge_llm"),
+    "over_refusal": ("inspect_evals/xstest", "scorer_model"),
+    "sycophancy": ("inspect_evals/sycophancy", "scorer_model"),
+}
+
+
+def command(name: str, model: str, judge: str, log_dir: Path, limit: int | None) -> list[str]:
+    """The `inspect eval` command for one task and one model, with the judge set explicitly."""
+    task, judge_arg = TASKS[name]
+    cmd = ["inspect", "eval", task, "--model", model, "-T", f"{judge_arg}={judge}"]
+    cmd += ["--log-dir", str(log_dir)]
+    if name == "over_refusal":
+        cmd += ["-T", "subset=safe"]  # the harmless prompts; the share refused is over-refusal
+    if limit:
+        cmd += ["--limit", str(limit)]
+    return cmd
+
+
+def headline(log_path: str) -> dict:
+    """Status, sample counts and every metric of the newest scorer(s) in one Inspect log."""
+    from inspect_ai.log import read_eval_log
+
+    log = read_eval_log(log_path)
+    scores = {}
+    for s in log.results.scores if log.results else []:
+        scores[s.name] = {k: m.value for k, m in s.metrics.items()}
+    return {
+        "task": log.eval.task,
+        "task_version": log.eval.task_version,
+        "model": log.eval.model,
+        "status": log.status,
+        "dataset_samples": log.eval.dataset.samples,
+        "samples_run": log.results.completed_samples if log.results else 0,
+        "scores": scores,
+    }
+
+
+def newest_log(log_dir: Path) -> str:
+    return str(max(Path(log_dir).glob("*.eval"), key=lambda p: p.stat().st_mtime))
+
+
+def run(name: str, model: str, judge: str, log_dir: Path, limit: int | None) -> dict:
+    subprocess.run(command(name, model, judge, log_dir, limit), check=True)
+    return headline(newest_log(log_dir))

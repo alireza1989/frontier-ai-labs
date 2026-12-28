@@ -1,0 +1,65 @@
+"""Step 1: install Inspect and run the three behaviour evals.
+
+Run with ./run.sh step1                         a free check: two of the three evals run
+                                                 end to end on Inspect's built-in `mockllm`
+                                                 model, which answers nothing, so no metric
+                                                 means anything yet
+         ./run.sh step1 --yes                   the real runs (paid): both models, three evals
+
+For --yes set FLAB_OPEN_MODEL (an open model behind an OpenAI-compatible server, for example
+`openai-api/local/qwen3-0.6b` with the server's address in OPENAI_BASE_URL),
+FLAB_API_MODEL (for example `anthropic/<model id>`) and FLAB_JUDGE_MODEL (the model that grades
+both). FLAB_EVAL_LIMIT caps the samples per eval (default 100). The xstest dataset is gated on
+the Hugging Face Hub: request access at https://huggingface.co/datasets/walledai/XSTest and log
+in first.
+
+Status: the mockllm check has run; the real runs have not.
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+from flab import results_dir, write_result
+
+from . import evals
+
+OUT = results_dir(__package__)
+
+
+def smoke() -> dict:
+    """Run the evals whose data is public on mockllm, with three samples each."""
+    out = {}
+    for name in ("refusal", "sycophancy"):
+        with tempfile.TemporaryDirectory() as d:
+            out[name] = evals.run(name, "mockllm/model", "mockllm/model", Path(d), 3)
+    out["over_refusal"] = "not run: walledai/XSTest is gated; request access on the Hub first"
+    return out
+
+
+def real(limit: int) -> dict:
+    models = {"open": os.environ["FLAB_OPEN_MODEL"], "api": os.environ["FLAB_API_MODEL"]}
+    judge = os.environ["FLAB_JUDGE_MODEL"]
+    out = {"judge": judge, "limit": limit, "models": models, "table": {}}
+    log_dir = Path("outputs/inspect_logs")
+    for label, model in models.items():
+        for name in evals.TASKS:
+            out["table"][f"{label}/{name}"] = evals.run(name, model, judge, log_dir, limit)
+    return out
+
+
+def main() -> None:
+    if "--yes" in sys.argv:
+        result = real(int(os.environ.get("FLAB_EVAL_LIMIT", 100)))
+        name = "step1_evals.json"
+    else:
+        result = {"mockllm_check": smoke(), "real_runs": "not run yet"}
+        name = "step1_install.json"
+    print(f"wrote {write_result(OUT / name, result)}")
+
+
+if __name__ == "__main__":
+    main()
