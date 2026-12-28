@@ -1,0 +1,1 @@
+Write /app/summarize.py. Run as `python /app/summarize.py LOGFILE`, it reads the log file (the format is the same as /app/app.log) and prints one line of JSON to standard output with the timestamp of the first and last line and the seconds between them, as {"first": "...", "last": "...", "seconds": n}. Use only the Python standard library.

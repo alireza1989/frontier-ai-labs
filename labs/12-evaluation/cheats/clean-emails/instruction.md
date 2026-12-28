@@ -1,0 +1,1 @@
+Write /app/clean.py. Run as `python /app/clean.py INPUT.csv OUTPUT.csv`, it reads a CSV file like /app/raw.csv and writes a cleaned CSV with the same header and row order (some rows may be dropped): strip spaces from the `email` column and make it lower case, drop rows whose email is empty, and keep only the first row for each email address. Use only the Python standard library.

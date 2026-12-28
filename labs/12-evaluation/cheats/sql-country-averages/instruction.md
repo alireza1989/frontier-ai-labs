@@ -1,0 +1,1 @@
+Write one SELECT statement in /app/query.sql for the SQLite database /app/data.db. For each country that has at least 3 orders it returns `country`, `avg_amount` (the average order amount, rounded to 2 decimals) and `n` (the number of orders), highest average first and ties by country.

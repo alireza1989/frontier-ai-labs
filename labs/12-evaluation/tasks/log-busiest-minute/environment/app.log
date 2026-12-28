@@ -1,0 +1,400 @@
+2025-03-02T14:00:05Z INFO req=61d38b method=GET path=/api/cart status=429 took=825ms ip=10.0.2.16
+2025-03-02T14:00:07Z INFO req=a3de32 method=POST path=/api/items status=200 took=311ms ip=10.0.1.18
+2025-03-02T14:00:08Z INFO req=680a12 method=POST path=/health status=200 took=96ms ip=10.0.2.2
+2025-03-02T14:00:09Z INFO req=5e240a method=GET path=/api/cart status=200 took=36ms ip=10.0.2.2
+2025-03-02T14:00:14Z INFO req=42acc7 method=GET path=/api/items status=200 took=865ms ip=10.0.2.17
+2025-03-02T14:00:19Z INFO req=c857f4 method=POST path=/api/search status=200 took=834ms ip=10.0.1.10
+2025-03-02T14:00:19Z INFO req=d6bea4 method=POST path=/health status=200 took=507ms ip=10.0.3.23
+2025-03-02T14:00:24Z INFO req=b6f8e1 method=GET path=/login status=500 took=630ms ip=10.0.3.13
+2025-03-02T14:00:25Z INFO req=617956 method=GET path=/api/items status=200 took=752ms ip=10.0.1.25
+2025-03-02T14:00:25Z INFO req=574963 method=POST path=/health status=200 took=838ms ip=10.0.3.2
+2025-03-02T14:00:25Z INFO req=700316 method=GET path=/api/search status=429 took=652ms ip=10.0.1.18
+2025-03-02T14:00:27Z INFO req=6085c6 method=GET path=/health status=200 took=96ms ip=10.0.1.10
+2025-03-02T14:00:27Z ERROR msg="db timeout" ip=10.0.1.17
+2025-03-02T14:00:27Z INFO req=1f4684 method=GET path=/api/search status=200 took=438ms ip=10.0.2.2
+2025-03-02T14:00:27Z INFO req=24d979 method=POST path=/login status=200 took=449ms ip=10.0.2.19
+2025-03-02T14:00:27Z INFO req=33abf2 method=POST path=/api/cart status=200 took=269ms ip=10.0.1.10
+2025-03-02T14:00:32Z INFO req=56bed2 method=GET path=/api/items status=500 took=810ms ip=10.0.3.23
+2025-03-02T14:00:32Z INFO req=805a17 method=GET path=/api/search status=200 took=455ms ip=10.0.3.23
+2025-03-02T14:00:32Z ERROR msg="upstream 502" ip=10.0.0.29
+2025-03-02T14:00:34Z INFO req=b6dc95 method=POST path=/login status=500 took=160ms ip=10.0.1.18
+2025-03-02T14:00:39Z ERROR msg="upstream 502" ip=10.0.2.17
+2025-03-02T14:00:40Z INFO req=45096f method=GET path=/health status=200 took=363ms ip=10.0.2.2
+2025-03-02T14:00:41Z INFO req=43c2a1 method=POST path=/health status=200 took=769ms ip=10.0.0.29
+2025-03-02T14:00:46Z WARN msg="slow query" ip=10.0.2.2
+2025-03-02T14:00:46Z INFO req=7239e0 method=POST path=/health status=200 took=730ms ip=10.0.3.23
+2025-03-02T14:00:48Z INFO req=d621ca method=GET path=/api/cart status=200 took=459ms ip=10.0.2.17
+2025-03-02T14:00:49Z INFO req=f97ae0 method=GET path=/api/items status=200 took=509ms ip=10.0.2.30
+2025-03-02T14:00:50Z INFO req=d48ce4 method=GET path=/api/search status=200 took=651ms ip=10.0.2.17
+2025-03-02T14:00:55Z WARN msg="slow query" ip=10.0.3.25
+2025-03-02T14:00:56Z INFO req=01bcb3 method=GET path=/api/items status=200 took=737ms ip=10.0.2.8
+2025-03-02T14:00:56Z INFO req=3210ca method=GET path=/api/items status=201 took=625ms ip=10.0.0.3
+2025-03-02T14:00:56Z INFO req=5d4c17 method=GET path=/health status=200 took=877ms ip=10.0.0.24
+2025-03-02T14:01:01Z WARN msg="slow query" ip=10.0.1.25
+2025-03-02T14:01:02Z INFO req=83527f method=GET path=/api/search status=200 took=839ms ip=10.0.0.3
+2025-03-02T14:01:07Z INFO req=8e8bbb method=GET path=/api/items status=429 took=44ms ip=10.0.1.17
+2025-03-02T14:01:12Z INFO req=bbd980 method=GET path=/api/search status=200 took=674ms ip=10.0.0.12
+2025-03-02T14:01:17Z INFO req=def212 method=POST path=/api/search status=200 took=185ms ip=10.0.1.17
+2025-03-02T14:01:18Z INFO req=4d52e8 method=POST path=/login status=200 took=348ms ip=10.0.1.10
+2025-03-02T14:01:23Z WARN msg="slow query" ip=10.0.2.8
+2025-03-02T14:01:25Z ERROR msg="cache miss storm" ip=10.0.2.19
+2025-03-02T14:01:25Z INFO req=ca222c method=GET path=/login status=200 took=120ms ip=10.0.0.12
+2025-03-02T14:01:30Z INFO req=5bf2ce method=GET path=/login status=200 took=415ms ip=10.0.2.30
+2025-03-02T14:01:31Z INFO req=f65c37 method=POST path=/login status=200 took=864ms ip=10.0.2.30
+2025-03-02T14:01:31Z INFO req=da62d6 method=GET path=/login status=301 took=346ms ip=10.0.3.27
+2025-03-02T14:01:36Z INFO req=c04ae3 method=GET path=/api/items status=500 took=830ms ip=10.0.2.17
+2025-03-02T14:01:36Z INFO req=04050c method=GET path=/health status=200 took=572ms ip=10.0.3.11
+2025-03-02T14:01:37Z INFO req=6f3bdb method=POST path=/api/items status=200 took=380ms ip=10.0.1.10
+2025-03-02T14:01:38Z INFO req=62469d method=POST path=/api/items status=200 took=68ms ip=10.0.0.20
+2025-03-02T14:01:38Z INFO req=6743a3 method=GET path=/health status=200 took=410ms ip=10.0.1.25
+2025-03-02T14:01:38Z INFO req=6e89b4 method=GET path=/api/items status=503 took=205ms ip=10.0.2.16
+2025-03-02T14:01:39Z INFO req=35a14d method=POST path=/api/cart status=404 took=580ms ip=10.0.0.24
+2025-03-02T14:01:44Z INFO req=fda5d8 method=POST path=/health status=429 took=513ms ip=10.0.0.3
+2025-03-02T14:01:49Z INFO req=700307 method=GET path=/login status=200 took=725ms ip=10.0.3.27
+2025-03-02T14:01:50Z INFO req=4bf6be method=POST path=/api/search status=200 took=805ms ip=10.0.2.16
+2025-03-02T14:01:51Z INFO req=f0dc61 method=GET path=/api/items status=301 took=531ms ip=10.0.3.2
+2025-03-02T14:01:51Z INFO req=07d374 method=POST path=/login status=200 took=885ms ip=10.0.2.19
+2025-03-02T14:01:51Z INFO req=be1de6 method=POST path=/api/search status=200 took=517ms ip=10.0.3.2
+2025-03-02T14:01:53Z WARN msg="slow query" ip=10.0.3.11
+2025-03-02T14:01:55Z INFO req=698692 method=POST path=/api/search status=404 took=615ms ip=10.0.0.29
+2025-03-02T14:01:56Z INFO req=7796a1 method=GET path=/api/items status=503 took=761ms ip=10.0.2.19
+2025-03-02T14:01:57Z INFO req=21990e method=POST path=/login status=200 took=847ms ip=10.0.0.20
+2025-03-02T14:01:58Z INFO req=53dcfe method=GET path=/api/cart status=200 took=296ms ip=10.0.3.27
+2025-03-02T14:01:59Z ERROR msg="db timeout" ip=10.0.0.12
+2025-03-02T14:02:00Z WARN msg="slow query" ip=10.0.2.2
+2025-03-02T14:02:05Z WARN msg="slow query" ip=10.0.0.20
+2025-03-02T14:02:05Z INFO req=120315 method=POST path=/health status=200 took=472ms ip=10.0.3.2
+2025-03-02T14:02:05Z INFO req=109f50 method=GET path=/login status=200 took=110ms ip=10.0.0.20
+2025-03-02T14:02:07Z INFO req=fb0b2e method=GET path=/api/items status=200 took=627ms ip=10.0.0.20
+2025-03-02T14:02:08Z INFO req=3fa75e method=POST path=/api/cart status=500 took=399ms ip=10.0.0.20
+2025-03-02T14:02:13Z INFO req=3e3c1d method=GET path=/api/items status=301 took=803ms ip=10.0.0.24
+2025-03-02T14:02:14Z INFO req=b68e38 method=GET path=/api/items status=200 took=43ms ip=10.0.0.12
+2025-03-02T14:02:15Z INFO req=6e94d9 method=GET path=/api/items status=500 took=797ms ip=10.0.0.3
+2025-03-02T14:02:17Z INFO req=9c51cc method=GET path=/api/cart status=200 took=439ms ip=10.0.3.15
+2025-03-02T14:02:18Z INFO req=d4ceec method=GET path=/api/items status=500 took=428ms ip=10.0.2.8
+2025-03-02T14:02:18Z INFO req=e4b84c method=POST path=/health status=200 took=33ms ip=10.0.0.12
+2025-03-02T14:02:19Z INFO req=240239 method=GET path=/login status=200 took=711ms ip=10.0.3.25
+2025-03-02T14:02:20Z INFO req=76033f method=POST path=/api/items status=200 took=613ms ip=10.0.2.16
+2025-03-02T14:02:20Z ERROR msg="upstream 502" ip=10.0.3.23
+2025-03-02T14:02:25Z INFO req=03adb2 method=POST path=/login status=200 took=709ms ip=10.0.3.25
+2025-03-02T14:02:27Z INFO req=e878fd method=GET path=/health status=200 took=355ms ip=10.0.0.20
+2025-03-02T14:02:28Z WARN msg="slow query" ip=10.0.1.17
+2025-03-02T14:02:29Z INFO req=97babf method=POST path=/api/cart status=503 took=610ms ip=10.0.2.17
+2025-03-02T14:02:29Z INFO req=c0d043 method=GET path=/api/cart status=200 took=826ms ip=10.0.1.10
+2025-03-02T14:02:30Z INFO req=5e2df6 method=POST path=/login status=200 took=432ms ip=10.0.3.23
+2025-03-02T14:02:30Z INFO req=c9a04e method=GET path=/api/items status=201 took=138ms ip=10.0.0.29
+2025-03-02T14:02:31Z INFO req=48d961 method=POST path=/login status=404 took=655ms ip=10.0.1.10
+2025-03-02T14:02:31Z INFO req=1d9f72 method=POST path=/health status=201 took=11ms ip=10.0.0.29
+2025-03-02T14:02:36Z INFO req=be41e8 method=POST path=/health status=200 took=96ms ip=10.0.2.19
+2025-03-02T14:02:36Z INFO req=4ec934 method=POST path=/health status=200 took=192ms ip=10.0.2.8
+2025-03-02T14:02:37Z INFO req=e82a35 method=POST path=/api/search status=200 took=148ms ip=10.0.1.10
+2025-03-02T14:02:38Z INFO req=68437d method=POST path=/api/items status=200 took=853ms ip=10.0.0.20
+2025-03-02T14:02:39Z INFO req=98dcdf method=GET path=/login status=200 took=561ms ip=10.0.2.2
+2025-03-02T14:02:39Z INFO req=2f631c method=POST path=/api/cart status=404 took=559ms ip=10.0.2.8
+2025-03-02T14:02:40Z INFO req=3ddda4 method=POST path=/api/items status=503 took=3ms ip=10.0.1.25
+2025-03-02T14:02:41Z INFO req=cadf4f method=POST path=/api/items status=200 took=767ms ip=10.0.1.25
+2025-03-02T14:02:42Z INFO req=645e29 method=GET path=/api/items status=404 took=75ms ip=10.0.1.25
+2025-03-02T14:02:43Z INFO req=7f8318 method=GET path=/api/items status=200 took=427ms ip=10.0.0.20
+2025-03-02T14:02:44Z INFO req=6ba99a method=GET path=/health status=200 took=652ms ip=10.0.1.18
+2025-03-02T14:02:45Z INFO req=8ea692 method=POST path=/health status=500 took=383ms ip=10.0.3.15
+2025-03-02T14:02:50Z WARN msg="slow query" ip=10.0.3.13
+2025-03-02T14:02:55Z WARN msg="slow query" ip=10.0.0.24
+2025-03-02T14:02:57Z INFO req=991173 method=POST path=/health status=200 took=763ms ip=10.0.0.29
+2025-03-02T14:02:57Z INFO req=a2f060 method=POST path=/api/items status=301 took=457ms ip=10.0.0.20
+2025-03-02T14:02:57Z INFO req=6e720e method=GET path=/login status=200 took=485ms ip=10.0.0.24
+2025-03-02T14:02:57Z INFO req=29a9b5 method=POST path=/api/items status=503 took=372ms ip=10.0.3.2
+2025-03-02T14:02:57Z INFO req=95c605 method=GET path=/api/cart status=503 took=772ms ip=10.0.3.15
+2025-03-02T14:02:58Z INFO req=a90f6b method=POST path=/api/cart status=200 took=341ms ip=10.0.0.29
+2025-03-02T14:03:03Z INFO req=e50371 method=GET path=/api/search status=200 took=326ms ip=10.0.2.16
+2025-03-02T14:03:03Z INFO req=c71aa4 method=POST path=/health status=200 took=401ms ip=10.0.3.27
+2025-03-02T14:03:03Z INFO req=6895e8 method=GET path=/health status=200 took=37ms ip=10.0.1.10
+2025-03-02T14:03:08Z WARN msg="slow query" ip=10.0.2.19
+2025-03-02T14:03:09Z ERROR msg="upstream 502" ip=10.0.3.23
+2025-03-02T14:03:09Z INFO req=2c5ab8 method=POST path=/login status=200 took=424ms ip=10.0.2.16
+2025-03-02T14:03:09Z INFO req=dc7831 method=POST path=/health status=200 took=263ms ip=10.0.0.20
+2025-03-02T14:03:10Z INFO req=166de7 method=GET path=/api/cart status=200 took=361ms ip=10.0.3.25
+2025-03-02T14:03:11Z INFO req=db0156 method=GET path=/api/search status=200 took=409ms ip=10.0.1.18
+2025-03-02T14:03:11Z INFO req=3465c2 method=GET path=/login status=200 took=333ms ip=10.0.1.18
+2025-03-02T14:03:12Z INFO req=16b55f method=GET path=/login status=200 took=85ms ip=10.0.1.17
+2025-03-02T14:03:14Z INFO req=80a763 method=POST path=/login status=404 took=532ms ip=10.0.0.24
+2025-03-02T14:03:15Z INFO req=7adc4c method=GET path=/login status=429 took=568ms ip=10.0.2.17
+2025-03-02T14:03:15Z INFO req=184dcb method=POST path=/health status=404 took=474ms ip=10.0.2.16
+2025-03-02T14:03:15Z WARN msg="slow query" ip=10.0.1.10
+2025-03-02T14:03:15Z INFO req=6d4b7c method=POST path=/api/search status=200 took=81ms ip=10.0.0.29
+2025-03-02T14:03:17Z INFO req=1425e7 method=GET path=/api/cart status=404 took=504ms ip=10.0.1.10
+2025-03-02T14:03:17Z INFO req=b446ea method=POST path=/health status=200 took=112ms ip=10.0.1.18
+2025-03-02T14:03:18Z INFO req=97e15c method=POST path=/api/search status=404 took=622ms ip=10.0.2.16
+2025-03-02T14:03:20Z INFO req=087a58 method=GET path=/api/search status=200 took=805ms ip=10.0.0.20
+2025-03-02T14:03:20Z INFO req=6fa62d method=POST path=/api/items status=200 took=762ms ip=10.0.1.18
+2025-03-02T14:03:22Z INFO req=c4f6b0 method=POST path=/api/items status=200 took=757ms ip=10.0.3.15
+2025-03-02T14:03:23Z INFO req=907834 method=GET path=/api/cart status=301 took=69ms ip=10.0.3.11
+2025-03-02T14:03:24Z INFO req=f5e5e8 method=POST path=/api/search status=200 took=178ms ip=10.0.2.16
+2025-03-02T14:03:24Z INFO req=0cf256 method=GET path=/health status=200 took=161ms ip=10.0.2.19
+2025-03-02T14:03:26Z INFO req=69baec method=POST path=/api/search status=200 took=788ms ip=10.0.0.20
+2025-03-02T14:03:26Z INFO req=77a628 method=POST path=/login status=200 took=626ms ip=10.0.3.15
+2025-03-02T14:03:26Z INFO req=374d98 method=GET path=/api/search status=500 took=613ms ip=10.0.1.10
+2025-03-02T14:03:27Z INFO req=70ad7c method=GET path=/health status=200 took=831ms ip=10.0.3.27
+2025-03-02T14:03:28Z INFO req=2854d9 method=POST path=/api/cart status=301 took=621ms ip=10.0.0.24
+2025-03-02T14:03:33Z INFO req=955d64 method=POST path=/api/items status=200 took=216ms ip=10.0.3.2
+2025-03-02T14:03:34Z INFO req=afb35f method=POST path=/api/cart status=503 took=269ms ip=10.0.1.10
+2025-03-02T14:03:39Z INFO req=1dca28 method=GET path=/login status=200 took=25ms ip=10.0.0.12
+2025-03-02T14:03:44Z ERROR msg="db timeout" ip=10.0.3.2
+2025-03-02T14:03:44Z INFO req=221232 method=GET path=/login status=201 took=682ms ip=10.0.0.29
+2025-03-02T14:03:44Z INFO req=ded443 method=GET path=/login status=200 took=322ms ip=10.0.2.19
+2025-03-02T14:03:49Z INFO req=d1380a method=POST path=/api/items status=503 took=422ms ip=10.0.1.25
+2025-03-02T14:03:51Z INFO req=ece070 method=GET path=/api/search status=404 took=128ms ip=10.0.0.29
+2025-03-02T14:03:52Z INFO req=4bdca9 method=GET path=/login status=200 took=246ms ip=10.0.2.19
+2025-03-02T14:03:52Z INFO req=5672b8 method=GET path=/api/items status=503 took=440ms ip=10.0.2.2
+2025-03-02T14:03:52Z INFO req=4cd61a method=GET path=/login status=200 took=351ms ip=10.0.3.27
+2025-03-02T14:03:57Z INFO req=129804 method=POST path=/api/items status=201 took=369ms ip=10.0.0.20
+2025-03-02T14:04:02Z INFO req=b62ca9 method=GET path=/health status=200 took=348ms ip=10.0.1.25
+2025-03-02T14:04:03Z INFO req=939295 method=POST path=/api/items status=200 took=794ms ip=10.0.1.18
+2025-03-02T14:04:05Z INFO req=139c2b method=POST path=/health status=500 took=741ms ip=10.0.3.13
+2025-03-02T14:04:06Z INFO req=8bcd2b method=GET path=/login status=200 took=700ms ip=10.0.3.23
+2025-03-02T14:04:08Z INFO req=6a08be method=POST path=/health status=500 took=857ms ip=10.0.1.25
+2025-03-02T14:04:08Z WARN msg="slow query" ip=10.0.2.30
+2025-03-02T14:04:08Z INFO req=b4eb07 method=GET path=/api/cart status=404 took=341ms ip=10.0.3.27
+2025-03-02T14:04:08Z INFO req=4ff517 method=POST path=/login status=200 took=301ms ip=10.0.0.3
+2025-03-02T14:04:09Z INFO req=dcacc4 method=GET path=/api/items status=404 took=810ms ip=10.0.2.16
+2025-03-02T14:04:11Z ERROR msg="db timeout" ip=10.0.2.30
+2025-03-02T14:04:11Z INFO req=83e400 method=GET path=/api/items status=200 took=565ms ip=10.0.0.29
+2025-03-02T14:04:12Z INFO req=56f7bd method=GET path=/api/cart status=200 took=596ms ip=10.0.3.13
+2025-03-02T14:04:14Z INFO req=c4f73b method=POST path=/login status=200 took=321ms ip=10.0.0.20
+2025-03-02T14:04:14Z INFO req=8f95ee method=POST path=/api/search status=503 took=542ms ip=10.0.1.18
+2025-03-02T14:04:15Z INFO req=dd074f method=GET path=/api/items status=200 took=771ms ip=10.0.3.11
+2025-03-02T14:04:15Z INFO req=c4ae98 method=POST path=/health status=301 took=40ms ip=10.0.1.18
+2025-03-02T14:04:16Z INFO req=74e402 method=GET path=/login status=404 took=544ms ip=10.0.2.19
+2025-03-02T14:04:21Z INFO req=fe756f method=GET path=/api/cart status=200 took=588ms ip=10.0.1.10
+2025-03-02T14:04:22Z INFO req=d707e0 method=GET path=/api/search status=404 took=461ms ip=10.0.1.10
+2025-03-02T14:04:27Z INFO req=336a76 method=GET path=/api/cart status=429 took=454ms ip=10.0.2.17
+2025-03-02T14:04:28Z INFO req=816001 method=POST path=/login status=500 took=627ms ip=10.0.2.30
+2025-03-02T14:04:28Z INFO req=804925 method=GET path=/health status=200 took=398ms ip=10.0.0.29
+2025-03-02T14:04:33Z INFO req=13ab6c method=POST path=/login status=200 took=852ms ip=10.0.3.15
+2025-03-02T14:04:33Z INFO req=0c7137 method=POST path=/health status=200 took=537ms ip=10.0.2.16
+2025-03-02T14:04:33Z WARN msg="slow query" ip=10.0.1.10
+2025-03-02T14:04:34Z ERROR msg="db timeout" ip=10.0.0.20
+2025-03-02T14:04:34Z INFO req=a10a5e method=GET path=/login status=200 took=405ms ip=10.0.2.16
+2025-03-02T14:04:39Z INFO req=4b83be method=POST path=/login status=201 took=526ms ip=10.0.3.2
+2025-03-02T14:04:39Z WARN msg="slow query" ip=10.0.2.16
+2025-03-02T14:04:40Z INFO req=17eadd method=GET path=/api/search status=301 took=710ms ip=10.0.3.27
+2025-03-02T14:04:45Z INFO req=b07c4d method=GET path=/api/items status=500 took=576ms ip=10.0.2.19
+2025-03-02T14:04:46Z INFO req=81fcd1 method=POST path=/api/search status=200 took=470ms ip=10.0.2.16
+2025-03-02T14:04:47Z INFO req=5a9b49 method=GET path=/login status=200 took=840ms ip=10.0.2.17
+2025-03-02T14:04:47Z INFO req=7a39ad method=POST path=/api/search status=200 took=166ms ip=10.0.0.20
+2025-03-02T14:04:48Z INFO req=1d44ab method=GET path=/api/search status=200 took=354ms ip=10.0.3.25
+2025-03-02T14:04:48Z WARN msg="slow query" ip=10.0.2.2
+2025-03-02T14:04:49Z INFO req=c191cb method=POST path=/api/items status=200 took=142ms ip=10.0.2.30
+2025-03-02T14:04:49Z INFO req=acffd8 method=GET path=/api/items status=200 took=426ms ip=10.0.0.3
+2025-03-02T14:04:49Z INFO req=1abe04 method=GET path=/login status=404 took=858ms ip=10.0.2.17
+2025-03-02T14:04:50Z ERROR msg="cache miss storm" ip=10.0.2.2
+2025-03-02T14:04:52Z INFO req=e8433a method=POST path=/api/cart status=201 took=34ms ip=10.0.2.16
+2025-03-02T14:04:53Z INFO req=b71892 method=GET path=/api/items status=200 took=29ms ip=10.0.1.10
+2025-03-02T14:04:53Z INFO req=06fcae method=POST path=/health status=201 took=812ms ip=10.0.1.18
+2025-03-02T14:04:58Z INFO req=2930cc method=GET path=/api/search status=200 took=885ms ip=10.0.0.24
+2025-03-02T14:04:59Z ERROR msg="upstream 502" ip=10.0.3.13
+2025-03-02T14:04:59Z INFO req=f1590e method=GET path=/api/cart status=503 took=531ms ip=10.0.0.3
+2025-03-02T14:05:00Z INFO req=ace5d7 method=GET path=/api/search status=200 took=715ms ip=10.0.2.16
+2025-03-02T14:05:00Z INFO req=7c33a1 method=POST path=/api/items status=500 took=497ms ip=10.0.0.3
+2025-03-02T14:05:05Z INFO req=902ac8 method=POST path=/api/cart status=200 took=246ms ip=10.0.1.10
+2025-03-02T14:05:05Z INFO req=ba00ae method=GET path=/health status=200 took=581ms ip=10.0.2.8
+2025-03-02T14:05:05Z INFO req=c7a1f9 method=GET path=/api/cart status=200 took=22ms ip=10.0.3.25
+2025-03-02T14:05:06Z INFO req=394b45 method=GET path=/api/cart status=200 took=692ms ip=10.0.0.24
+2025-03-02T14:05:06Z INFO req=aa74ee method=GET path=/api/cart status=200 took=375ms ip=10.0.3.11
+2025-03-02T14:05:06Z INFO req=d0c5b8 method=POST path=/api/items status=200 took=444ms ip=10.0.0.29
+2025-03-02T14:05:06Z INFO req=ca2828 method=GET path=/health status=200 took=409ms ip=10.0.3.15
+2025-03-02T14:05:06Z INFO req=be5c20 method=GET path=/api/search status=503 took=629ms ip=10.0.2.8
+2025-03-02T14:05:07Z INFO req=a4a4da method=POST path=/api/items status=200 took=550ms ip=10.0.3.2
+2025-03-02T14:05:07Z INFO req=d793d2 method=POST path=/health status=200 took=110ms ip=10.0.0.20
+2025-03-02T14:05:08Z INFO req=ae5576 method=POST path=/health status=200 took=165ms ip=10.0.3.15
+2025-03-02T14:05:09Z INFO req=bc8f85 method=POST path=/api/cart status=200 took=646ms ip=10.0.1.10
+2025-03-02T14:05:10Z INFO req=6431df method=POST path=/api/cart status=404 took=743ms ip=10.0.3.15
+2025-03-02T14:05:11Z INFO req=950c6c method=POST path=/api/items status=201 took=701ms ip=10.0.0.29
+2025-03-02T14:05:12Z INFO req=44b0f9 method=GET path=/api/items status=200 took=630ms ip=10.0.1.10
+2025-03-02T14:05:12Z ERROR msg="upstream 502" ip=10.0.0.24
+2025-03-02T14:05:13Z WARN msg="slow query" ip=10.0.0.20
+2025-03-02T14:05:18Z INFO req=46cf5b method=GET path=/api/cart status=404 took=215ms ip=10.0.2.19
+2025-03-02T14:05:18Z ERROR msg="db timeout" ip=10.0.0.12
+2025-03-02T14:05:19Z INFO req=9379e9 method=POST path=/api/items status=201 took=824ms ip=10.0.0.29
+2025-03-02T14:05:20Z INFO req=a9e05b method=GET path=/health status=200 took=760ms ip=10.0.3.27
+2025-03-02T14:05:22Z INFO req=c1d37a method=POST path=/health status=429 took=485ms ip=10.0.3.11
+2025-03-02T14:05:23Z INFO req=320768 method=GET path=/api/cart status=503 took=8ms ip=10.0.3.15
+2025-03-02T14:05:25Z INFO req=36b050 method=GET path=/api/search status=503 took=662ms ip=10.0.2.2
+2025-03-02T14:05:27Z WARN msg="slow query" ip=10.0.0.20
+2025-03-02T14:05:32Z INFO req=12715a method=GET path=/api/items status=200 took=373ms ip=10.0.3.27
+2025-03-02T14:05:33Z INFO req=bcf9f5 method=POST path=/health status=201 took=834ms ip=10.0.2.8
+2025-03-02T14:05:33Z INFO req=27e6dc method=GET path=/api/items status=200 took=850ms ip=10.0.0.3
+2025-03-02T14:05:33Z INFO req=6a89e3 method=POST path=/health status=200 took=273ms ip=10.0.3.25
+2025-03-02T14:05:35Z WARN msg="slow query" ip=10.0.0.24
+2025-03-02T14:05:35Z INFO req=c0064e method=GET path=/api/search status=200 took=417ms ip=10.0.2.30
+2025-03-02T14:05:35Z INFO req=f5bb1f method=GET path=/login status=200 took=856ms ip=10.0.3.11
+2025-03-02T14:05:36Z INFO req=87d650 method=GET path=/api/cart status=200 took=556ms ip=10.0.1.10
+2025-03-02T14:05:36Z INFO req=498b05 method=POST path=/api/items status=201 took=73ms ip=10.0.0.12
+2025-03-02T14:05:37Z INFO req=2f3a44 method=POST path=/health status=200 took=238ms ip=10.0.3.13
+2025-03-02T14:05:38Z WARN msg="slow query" ip=10.0.3.13
+2025-03-02T14:05:38Z INFO req=460bcd method=GET path=/api/items status=200 took=36ms ip=10.0.0.24
+2025-03-02T14:05:40Z INFO req=36ce8a method=POST path=/api/search status=201 took=358ms ip=10.0.2.8
+2025-03-02T14:05:41Z INFO req=7bbeab method=GET path=/health status=301 took=861ms ip=10.0.0.20
+2025-03-02T14:05:42Z INFO req=ae86bb method=GET path=/api/items status=200 took=315ms ip=10.0.3.15
+2025-03-02T14:05:43Z INFO req=c327b6 method=GET path=/api/cart status=200 took=297ms ip=10.0.1.17
+2025-03-02T14:05:48Z INFO req=b7e4dd method=POST path=/health status=201 took=630ms ip=10.0.2.16
+2025-03-02T14:05:48Z INFO req=f122ce method=GET path=/login status=200 took=650ms ip=10.0.1.10
+2025-03-02T14:05:49Z INFO req=90f332 method=GET path=/health status=503 took=301ms ip=10.0.3.13
+2025-03-02T14:05:50Z INFO req=5fb6b8 method=POST path=/health status=500 took=237ms ip=10.0.3.13
+2025-03-02T14:05:55Z INFO req=ec6ddf method=GET path=/health status=200 took=517ms ip=10.0.0.20
+2025-03-02T14:05:56Z INFO req=00d71f method=GET path=/health status=200 took=327ms ip=10.0.0.24
+2025-03-02T14:05:56Z INFO req=18e5fc method=GET path=/health status=200 took=98ms ip=10.0.1.25
+2025-03-02T14:05:56Z INFO req=5c94dc method=POST path=/api/items status=200 took=242ms ip=10.0.3.2
+2025-03-02T14:05:56Z INFO req=3ba4c4 method=GET path=/api/items status=200 took=761ms ip=10.0.2.16
+2025-03-02T14:05:56Z INFO req=d4959c method=GET path=/api/search status=200 took=184ms ip=10.0.1.10
+2025-03-02T14:05:56Z INFO req=003079 method=POST path=/api/cart status=200 took=393ms ip=10.0.2.8
+2025-03-02T14:05:56Z INFO req=b1b2fe method=POST path=/login status=200 took=696ms ip=10.0.2.16
+2025-03-02T14:06:01Z WARN msg="slow query" ip=10.0.3.11
+2025-03-02T14:06:01Z INFO req=34fc4a method=POST path=/api/items status=200 took=711ms ip=10.0.2.16
+2025-03-02T14:06:03Z INFO req=6a078a method=POST path=/api/cart status=200 took=434ms ip=10.0.3.11
+2025-03-02T14:06:05Z WARN msg="slow query" ip=10.0.3.13
+2025-03-02T14:06:10Z INFO req=e537b0 method=POST path=/api/cart status=200 took=468ms ip=10.0.1.18
+2025-03-02T14:06:11Z WARN msg="slow query" ip=10.0.1.25
+2025-03-02T14:06:12Z WARN msg="slow query" ip=10.0.3.11
+2025-03-02T14:06:13Z INFO req=e858b2 method=GET path=/login status=429 took=495ms ip=10.0.2.8
+2025-03-02T14:06:14Z ERROR msg="upstream 502" ip=10.0.3.25
+2025-03-02T14:06:16Z INFO req=e4647b method=GET path=/health status=404 took=249ms ip=10.0.1.25
+2025-03-02T14:06:17Z INFO req=9129b3 method=POST path=/health status=200 took=616ms ip=10.0.2.16
+2025-03-02T14:06:19Z INFO req=3ed9dd method=GET path=/api/cart status=200 took=354ms ip=10.0.3.2
+2025-03-02T14:06:20Z INFO req=efec70 method=POST path=/api/cart status=404 took=424ms ip=10.0.0.12
+2025-03-02T14:06:20Z INFO req=ad8ca8 method=GET path=/login status=200 took=190ms ip=10.0.3.11
+2025-03-02T14:06:22Z INFO req=de3ab7 method=GET path=/api/search status=200 took=508ms ip=10.0.3.23
+2025-03-02T14:06:24Z INFO req=10d92e method=GET path=/health status=200 took=621ms ip=10.0.2.30
+2025-03-02T14:06:26Z INFO req=1fe12a method=GET path=/api/cart status=200 took=456ms ip=10.0.3.23
+2025-03-02T14:06:28Z INFO req=d9debc method=POST path=/login status=301 took=508ms ip=10.0.3.23
+2025-03-02T14:06:28Z INFO req=b68b9e method=POST path=/health status=200 took=452ms ip=10.0.3.23
+2025-03-02T14:06:29Z INFO req=4b0d29 method=GET path=/api/items status=200 took=772ms ip=10.0.2.16
+2025-03-02T14:06:30Z INFO req=6b87bd method=POST path=/api/items status=301 took=24ms ip=10.0.0.24
+2025-03-02T14:06:30Z WARN msg="slow query" ip=10.0.0.29
+2025-03-02T14:06:32Z INFO req=6bc272 method=GET path=/api/cart status=404 took=546ms ip=10.0.0.3
+2025-03-02T14:06:33Z INFO req=21d0af method=GET path=/api/search status=200 took=751ms ip=10.0.0.12
+2025-03-02T14:06:33Z INFO req=b8536d method=POST path=/api/items status=201 took=765ms ip=10.0.3.25
+2025-03-02T14:06:33Z INFO req=bc2a85 method=GET path=/health status=429 took=267ms ip=10.0.3.13
+2025-03-02T14:06:35Z INFO req=70660a method=POST path=/health status=429 took=766ms ip=10.0.3.11
+2025-03-02T14:06:36Z INFO req=2d8e6a method=GET path=/api/cart status=200 took=326ms ip=10.0.0.3
+2025-03-02T14:06:38Z INFO req=f5793e method=POST path=/login status=200 took=397ms ip=10.0.3.27
+2025-03-02T14:06:38Z WARN msg="slow query" ip=10.0.2.2
+2025-03-02T14:06:43Z INFO req=489242 method=GET path=/api/items status=200 took=725ms ip=10.0.0.29
+2025-03-02T14:06:43Z ERROR msg="cache miss storm" ip=10.0.1.25
+2025-03-02T14:06:44Z WARN msg="slow query" ip=10.0.0.20
+2025-03-02T14:06:45Z INFO req=1e849f method=POST path=/api/search status=201 took=568ms ip=10.0.3.25
+2025-03-02T14:06:45Z INFO req=8405f5 method=POST path=/api/cart status=404 took=355ms ip=10.0.3.13
+2025-03-02T14:06:47Z INFO req=22a4f2 method=POST path=/api/search status=503 took=109ms ip=10.0.3.11
+2025-03-02T14:06:47Z INFO req=f875a0 method=GET path=/api/search status=200 took=863ms ip=10.0.1.10
+2025-03-02T14:06:48Z WARN msg="slow query" ip=10.0.0.20
+2025-03-02T14:06:48Z INFO req=75d6b7 method=POST path=/api/cart status=301 took=626ms ip=10.0.0.20
+2025-03-02T14:06:53Z INFO req=b2730b method=GET path=/api/cart status=200 took=479ms ip=10.0.2.30
+2025-03-02T14:06:53Z INFO req=003bd7 method=GET path=/login status=201 took=318ms ip=10.0.0.20
+2025-03-02T14:06:54Z ERROR msg="upstream 502" ip=10.0.3.25
+2025-03-02T14:06:55Z INFO req=8cf4d7 method=GET path=/api/search status=200 took=570ms ip=10.0.1.10
+2025-03-02T14:06:56Z WARN msg="slow query" ip=10.0.3.11
+2025-03-02T14:06:58Z INFO req=ed08e7 method=POST path=/api/cart status=200 took=306ms ip=10.0.1.10
+2025-03-02T14:07:03Z INFO req=100c71 method=GET path=/api/items status=301 took=656ms ip=10.0.1.25
+2025-03-02T14:07:03Z INFO req=a243e6 method=POST path=/api/items status=201 took=805ms ip=10.0.0.20
+2025-03-02T14:07:03Z INFO req=47b07e method=POST path=/api/search status=301 took=60ms ip=10.0.0.24
+2025-03-02T14:07:04Z INFO req=a02093 method=POST path=/health status=200 took=728ms ip=10.0.3.13
+2025-03-02T14:07:05Z INFO req=76473f method=POST path=/health status=200 took=34ms ip=10.0.1.10
+2025-03-02T14:07:05Z INFO req=41e25a method=POST path=/api/items status=404 took=774ms ip=10.0.1.10
+2025-03-02T14:07:07Z INFO req=ffea20 method=POST path=/login status=200 took=416ms ip=10.0.0.29
+2025-03-02T14:07:08Z INFO req=541640 method=POST path=/api/cart status=500 took=258ms ip=10.0.2.16
+2025-03-02T14:07:08Z INFO req=5f6020 method=POST path=/api/search status=404 took=30ms ip=10.0.2.19
+2025-03-02T14:07:08Z INFO req=504dde method=GET path=/api/search status=404 took=134ms ip=10.0.3.15
+2025-03-02T14:07:13Z INFO req=99493c method=GET path=/health status=200 took=811ms ip=10.0.1.17
+2025-03-02T14:07:13Z INFO req=c69b48 method=GET path=/health status=200 took=549ms ip=10.0.3.11
+2025-03-02T14:07:14Z WARN msg="slow query" ip=10.0.2.17
+2025-03-02T14:07:16Z ERROR msg="db timeout" ip=10.0.3.25
+2025-03-02T14:07:21Z INFO req=e698a3 method=POST path=/health status=404 took=356ms ip=10.0.3.23
+2025-03-02T14:07:22Z INFO req=50c006 method=GET path=/api/cart status=200 took=881ms ip=10.0.3.2
+2025-03-02T14:07:22Z INFO req=e47b91 method=GET path=/health status=200 took=730ms ip=10.0.2.8
+2025-03-02T14:07:27Z WARN msg="slow query" ip=10.0.0.3
+2025-03-02T14:07:29Z INFO req=b3d090 method=POST path=/login status=200 took=852ms ip=10.0.0.20
+2025-03-02T14:07:31Z INFO req=0b8562 method=POST path=/api/cart status=200 took=626ms ip=10.0.0.24
+2025-03-02T14:07:32Z INFO req=f36d17 method=POST path=/login status=200 took=360ms ip=10.0.0.3
+2025-03-02T14:07:34Z INFO req=9886e8 method=GET path=/api/cart status=200 took=444ms ip=10.0.1.17
+2025-03-02T14:07:35Z INFO req=f3a364 method=POST path=/login status=200 took=446ms ip=10.0.0.20
+2025-03-02T14:07:36Z INFO req=637e76 method=POST path=/health status=200 took=710ms ip=10.0.2.17
+2025-03-02T14:07:36Z INFO req=8340c9 method=GET path=/api/cart status=200 took=192ms ip=10.0.2.2
+2025-03-02T14:07:36Z INFO req=890c9a method=GET path=/api/items status=201 took=24ms ip=10.0.2.2
+2025-03-02T14:07:36Z INFO req=78e6f5 method=POST path=/health status=200 took=759ms ip=10.0.1.10
+2025-03-02T14:07:37Z WARN msg="slow query" ip=10.0.0.29
+2025-03-02T14:07:37Z INFO req=074ed3 method=POST path=/login status=404 took=759ms ip=10.0.1.17
+2025-03-02T14:07:38Z INFO req=5b8d85 method=POST path=/api/cart status=200 took=629ms ip=10.0.3.15
+2025-03-02T14:07:40Z INFO req=7410f3 method=GET path=/api/items status=201 took=449ms ip=10.0.2.2
+2025-03-02T14:07:40Z INFO req=456680 method=GET path=/health status=201 took=320ms ip=10.0.2.30
+2025-03-02T14:07:45Z INFO req=60cd19 method=GET path=/login status=500 took=144ms ip=10.0.2.30
+2025-03-02T14:07:50Z INFO req=f66648 method=POST path=/login status=200 took=664ms ip=10.0.2.17
+2025-03-02T14:07:51Z INFO req=37211a method=POST path=/api/search status=200 took=734ms ip=10.0.0.24
+2025-03-02T14:07:53Z INFO req=d69bd3 method=GET path=/api/items status=201 took=601ms ip=10.0.2.8
+2025-03-02T14:07:53Z INFO req=f6ed0c method=POST path=/api/items status=404 took=704ms ip=10.0.2.8
+2025-03-02T14:07:54Z INFO req=b61dd8 method=GET path=/api/items status=404 took=44ms ip=10.0.2.2
+2025-03-02T14:07:54Z INFO req=3ee85c method=POST path=/health status=503 took=805ms ip=10.0.0.12
+2025-03-02T14:07:54Z INFO req=2b8f50 method=POST path=/api/search status=404 took=770ms ip=10.0.1.10
+2025-03-02T14:07:54Z INFO req=0e22fc method=GET path=/api/search status=500 took=803ms ip=10.0.0.24
+2025-03-02T14:07:54Z INFO req=d03a61 method=POST path=/api/search status=301 took=59ms ip=10.0.3.27
+2025-03-02T14:07:55Z INFO req=411511 method=GET path=/api/search status=200 took=175ms ip=10.0.2.17
+2025-03-02T14:07:57Z INFO req=6c5b4a method=POST path=/api/items status=200 took=888ms ip=10.0.0.3
+2025-03-02T14:07:57Z INFO req=05400f method=POST path=/api/cart status=404 took=794ms ip=10.0.2.16
+2025-03-02T14:07:59Z WARN msg="slow query" ip=10.0.3.13
+2025-03-02T14:08:00Z ERROR msg="cache miss storm" ip=10.0.2.16
+2025-03-02T14:08:01Z INFO req=befc0f method=GET path=/login status=200 took=464ms ip=10.0.2.30
+2025-03-02T14:08:06Z INFO req=2b30e6 method=GET path=/login status=200 took=452ms ip=10.0.0.24
+2025-03-02T14:08:07Z INFO req=25e6f1 method=GET path=/api/cart status=200 took=662ms ip=10.0.0.24
+2025-03-02T14:08:09Z INFO req=494e07 method=GET path=/api/items status=429 took=396ms ip=10.0.0.3
+2025-03-02T14:08:11Z WARN msg="slow query" ip=10.0.2.17
+2025-03-02T14:08:13Z INFO req=f4344c method=POST path=/api/search status=200 took=837ms ip=10.0.2.30
+2025-03-02T14:08:18Z INFO req=b0c0ed method=GET path=/api/search status=201 took=41ms ip=10.0.3.27
+2025-03-02T14:08:19Z INFO req=0387bf method=GET path=/api/search status=200 took=81ms ip=10.0.0.12
+2025-03-02T14:08:19Z INFO req=7cdfbd method=GET path=/api/search status=404 took=522ms ip=10.0.3.13
+2025-03-02T14:08:19Z INFO req=bb4478 method=GET path=/login status=200 took=278ms ip=10.0.0.12
+2025-03-02T14:08:20Z INFO req=d692d4 method=GET path=/api/cart status=429 took=673ms ip=10.0.0.3
+2025-03-02T14:08:21Z INFO req=524962 method=GET path=/health status=429 took=541ms ip=10.0.3.23
+2025-03-02T14:08:21Z INFO req=f7a6f8 method=GET path=/api/items status=301 took=727ms ip=10.0.2.16
+2025-03-02T14:08:23Z INFO req=58c8b7 method=POST path=/login status=503 took=595ms ip=10.0.2.30
+2025-03-02T14:08:24Z INFO req=49c5c2 method=POST path=/health status=429 took=245ms ip=10.0.1.10
+2025-03-02T14:08:25Z INFO req=7bcce9 method=POST path=/health status=200 took=246ms ip=10.0.2.2
+2025-03-02T14:08:26Z INFO req=7cb5db method=GET path=/login status=200 took=566ms ip=10.0.2.19
+2025-03-02T14:08:28Z INFO req=e4cf08 method=POST path=/api/cart status=200 took=711ms ip=10.0.2.19
+2025-03-02T14:08:30Z INFO req=2d769f method=POST path=/api/cart status=200 took=303ms ip=10.0.0.24
+2025-03-02T14:08:31Z INFO req=d03cac method=POST path=/api/items status=200 took=47ms ip=10.0.1.17
+2025-03-02T14:08:31Z INFO req=eaaabb method=GET path=/login status=200 took=516ms ip=10.0.0.20
+2025-03-02T14:08:36Z INFO req=c54efb method=GET path=/api/items status=404 took=63ms ip=10.0.2.30
+2025-03-02T14:08:36Z INFO req=e051b5 method=POST path=/api/search status=201 took=427ms ip=10.0.0.12
+2025-03-02T14:08:37Z INFO req=290d01 method=GET path=/api/search status=201 took=20ms ip=10.0.3.23
+2025-03-02T14:08:39Z INFO req=31082f method=GET path=/api/items status=503 took=45ms ip=10.0.3.13
+2025-03-02T14:08:44Z INFO req=c864ff method=GET path=/api/search status=404 took=628ms ip=10.0.3.11
+2025-03-02T14:08:44Z INFO req=5e0e6a method=GET path=/api/cart status=200 took=136ms ip=10.0.1.10
+2025-03-02T14:08:45Z INFO req=8ae946 method=GET path=/api/items status=200 took=142ms ip=10.0.3.23
+2025-03-02T14:08:46Z INFO req=08cdda method=POST path=/api/search status=200 took=677ms ip=10.0.0.12
+2025-03-02T14:08:51Z WARN msg="slow query" ip=10.0.3.27
+2025-03-02T14:08:52Z WARN msg="slow query" ip=10.0.3.27
+2025-03-02T14:08:57Z INFO req=8efc50 method=GET path=/api/items status=301 took=149ms ip=10.0.1.17
+2025-03-02T14:09:02Z INFO req=411aa9 method=GET path=/health status=200 took=554ms ip=10.0.3.2
+2025-03-02T14:09:04Z INFO req=594be1 method=POST path=/login status=200 took=683ms ip=10.0.2.16
+2025-03-02T14:09:04Z INFO req=8cf995 method=GET path=/api/items status=201 took=361ms ip=10.0.0.12
+2025-03-02T14:09:05Z INFO req=90c12b method=GET path=/login status=200 took=568ms ip=10.0.0.24
+2025-03-02T14:09:05Z INFO req=30bedb method=GET path=/health status=200 took=150ms ip=10.0.0.29
+2025-03-02T14:09:06Z INFO req=5af3e7 method=GET path=/login status=200 took=454ms ip=10.0.2.30
+2025-03-02T14:09:07Z INFO req=c7b0a7 method=POST path=/api/search status=200 took=131ms ip=10.0.2.8
+2025-03-02T14:09:12Z INFO req=11cf4e method=POST path=/api/search status=200 took=457ms ip=10.0.3.11
+2025-03-02T14:09:14Z INFO req=682a29 method=POST path=/api/items status=200 took=102ms ip=10.0.1.18
+2025-03-02T14:09:15Z WARN msg="slow query" ip=10.0.3.23
+2025-03-02T14:09:16Z INFO req=672c8a method=GET path=/api/cart status=200 took=100ms ip=10.0.2.2
+2025-03-02T14:09:17Z INFO req=6cdc79 method=GET path=/api/cart status=429 took=506ms ip=10.0.2.17
+2025-03-02T14:09:17Z INFO req=42acda method=GET path=/api/search status=200 took=593ms ip=10.0.3.11
+2025-03-02T14:09:22Z INFO req=86313e method=POST path=/api/search status=201 took=810ms ip=10.0.3.25
+2025-03-02T14:09:23Z INFO req=696cb9 method=GET path=/api/cart status=404 took=454ms ip=10.0.1.17
+2025-03-02T14:09:25Z INFO req=4964fd method=GET path=/health status=404 took=486ms ip=10.0.2.17
+2025-03-02T14:09:27Z INFO req=c8cc31 method=POST path=/login status=201 took=689ms ip=10.0.2.17
+2025-03-02T14:09:29Z WARN msg="slow query" ip=10.0.0.12
+2025-03-02T14:09:30Z INFO req=75cf56 method=GET path=/health status=201 took=248ms ip=10.0.3.25
+2025-03-02T14:09:31Z INFO req=bd8557 method=GET path=/api/items status=200 took=523ms ip=10.0.2.30
+2025-03-02T14:09:32Z INFO req=621bf7 method=GET path=/login status=200 took=536ms ip=10.0.0.20
+2025-03-02T14:09:33Z INFO req=ca1e26 method=GET path=/api/cart status=404 took=454ms ip=10.0.2.17
+2025-03-02T14:09:34Z INFO req=604571 method=POST path=/login status=200 took=162ms ip=10.0.3.15
+2025-03-02T14:09:34Z INFO req=6c56bd method=GET path=/api/cart status=200 took=145ms ip=10.0.2.16
+2025-03-02T14:09:36Z INFO req=139de1 method=POST path=/health status=200 took=589ms ip=10.0.2.17
+2025-03-02T14:09:41Z INFO req=33b63a method=POST path=/api/cart status=500 took=535ms ip=10.0.3.2

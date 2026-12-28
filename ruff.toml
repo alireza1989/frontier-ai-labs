@@ -1,8 +1,9 @@
 # One ruff config for the whole repo. CI runs `ruff check` and `ruff format --check`.
 target-version = "py311"
 line-length = 100
-# Third-party code kept as it was published (a notebook export, so not valid Python).
-extend-exclude = ["labs/01-gpu/third_party"]
+# Third-party code kept as it was published (a notebook export, so not valid Python), and
+# Harbor task folders, which lab 12's step 5 generates (their tests copy refs.py and datagen.py).
+extend-exclude = ["labs/01-gpu/third_party", "labs/*/tasks", "labs/*/cheats"]
 
 [lint]
 select = ["E", "F", "W", "I", "B", "UP"]
@@ -15,3 +16,5 @@ known-first-party = ["flab"]
 # TODO, and the TODO doesn't use them yet. They also keep the imports the solution needs,
 # which a TODO doesn't use yet.
 "labs/*/starter/*.py" = ["F841", "F401"]
+# Lab 12's taskgen.py holds whole files (tests, shell scripts) as strings, with long lines.
+"labs/12-evaluation/*/taskgen.py" = ["E501"]

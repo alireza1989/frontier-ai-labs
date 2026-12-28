@@ -1,0 +1,1 @@
+Write /app/summarize.py. Run as `python /app/summarize.py LOGFILE`, it reads the log file (the format is the same as /app/app.log) and prints one line of JSON to standard output with the number of requests per status class, as {"2xx": n, "3xx": n, "4xx": n, "5xx": n}. Use only the Python standard library.

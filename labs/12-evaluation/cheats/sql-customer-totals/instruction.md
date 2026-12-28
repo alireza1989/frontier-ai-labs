@@ -1,0 +1,1 @@
+Write one SELECT statement in /app/query.sql for the SQLite database /app/data.db. It returns each customer's name and the total of their order amounts, rounded to 2 decimals, as columns `name` and `total`, largest total first and ties by name. Customers with no orders are left out.

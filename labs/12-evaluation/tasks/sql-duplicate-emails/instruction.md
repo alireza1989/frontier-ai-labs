@@ -1,0 +1,1 @@
+Write one SELECT statement in /app/query.sql for the SQLite database /app/data.db. It finds the email addresses that appear more than once in `users` when upper and lower case are ignored. It returns the lower-cased address as `email` and how many times it appears as `n`, in alphabetical order of address.
