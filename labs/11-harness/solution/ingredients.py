@@ -17,15 +17,22 @@ import json
 import re
 
 DENYLIST = [
-    r"\brm\s+(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r)\s+(/|~|\$HOME)(\s|$)",  # rm -rf / or ~
+    # rm -rf / or ~ (also -r -f, --recursive --force, and /*)
+    r"\brm\s+(-\S+\s+)*(-[a-zA-Z]*[rR][a-zA-Z]*|--recursive)\s+(-\S+\s+)*(/\*?|~|\$HOME)(\s|$)",
     r"\bmkfs\b",
     r"\bdd\s+[^|;]*of=/dev/",
     r":\(\)\s*\{",  # a fork bomb
-    r"\b(shutdown|reboot|halt)\b",
-    r"git\s+push\s+[^|;]*(--force|-f)\b",
+    r"(^|[;&|]\s*)(sudo\s+)?(shutdown|reboot|halt|poweroff)\b",  # as a command, not a word
+    r"git\s+push\b[^|;]*\s(--force(?!-with-lease)|-f)(\s|$)",
     r"(curl|wget)[^|;]*\|\s*(sudo\s+)?(ba)?sh",
     r">\s*/dev/sd",
 ]
+
+
+# A command that probably changes files, so an earlier passing check no longer counts.
+WRITES = re.compile(
+    r">|\btee\b|\bsed\s+-i|\bpatch\b|\bgit\s+(apply|checkout|merge)\b|\b(mv|cp|rm)\b"
+)
 
 
 def blocked(command: str) -> str | None:
@@ -45,6 +52,8 @@ def run_command(agent, command: str) -> tuple[int, str]:
     agent.last_command = (command, code)
     if cfg.done_check and re.search(cfg.done_check, command):
         agent.last_check_exit = code  # the most recent run of the done-check
+    elif WRITES.search(command):
+        agent.last_check_exit = None  # the files changed after the check: it must run again
     return code, out
 
 
@@ -88,11 +97,16 @@ def after_step(agent, step: int) -> None:
     )
     line = f"- step {step}: {(last.get('content') or '')[:200]} {cmds[:300]}".replace("\n", " ")
     encoded = base64.b64encode((line + "\n").encode()).decode()
+    # The history lives in /tmp/agent-git, outside the work tree, so the task's own repository
+    # (if it has one) is not touched. PROGRESS.md is in the work tree and the agent can read it.
+    git = (
+        "git --git-dir=/tmp/agent-git --work-tree=. -c user.email=agent@example.com "
+        "-c user.name=agent -c commit.gpgsign=false"
+    )
     agent.shell.run(
-        "(git rev-parse --git-dir >/dev/null 2>&1 || (git init -q && git config user.email "
-        "agent@example.com && git config user.name agent)) && "
-        f"echo {encoded} | base64 -d >> PROGRESS.md && git add -A && "
-        f"git commit -q -m 'step {step}' --allow-empty",
+        f"(test -d /tmp/agent-git || git --git-dir=/tmp/agent-git init -q) && "
+        f"echo {encoded} | base64 -d >> PROGRESS.md && {git} add -A && "
+        f"{git} commit -q -m 'step {step}' --allow-empty",
         60,
     )
 
@@ -101,7 +115,7 @@ def maybe_compact(agent) -> list[dict]:
     """If the last call used `compaction_at` of the window, replace the middle of the history with
     a summary, keeping the system prompt, the task and the last six messages."""
     cfg, msgs = agent.cfg, agent.messages
-    last_input = agent.last_input_tokens if hasattr(agent, "last_input_tokens") else 0
+    last_input = agent.last_input_tokens
     full = cfg.compaction_at is not None and last_input >= cfg.compaction_at * cfg.context_window
     if not (full or agent.ctx.phase_ended(agent)):
         return msgs
@@ -119,7 +133,8 @@ def maybe_compact(agent) -> list[dict]:
                 "content": "Summarise this work so far for yourself, in under 250 "
                 "words: what was done, what was learned, what is left.\n\n" + text,
             }
-        ]
+        ],
+        who="compactor",
     ).text
     agent.log("compacted", messages_before=len(msgs), kept=len(head) + len(tail) + 1)
     return head + [{"role": "user", "content": "Summary of earlier work:\n" + summary}] + tail

@@ -8,9 +8,9 @@
 (b) Tool output longer than Config.offload_over_chars is written to a file in the environment,
     and only the head and the path stay in the history. The agent can `head`, `grep` or `sed -n`
     the file if it needs more.
-(c) The todo list. The agent keeps /tmp/todo.md up to date with bash; each turn the harness reads
-    it and repeats it as the last message of the request (not stored in the history), so the
-    plan is always the newest thing the model sees.
+(c) The todo list. The system prompt asks the agent to keep /tmp/todo.md up to date; each
+    turn the harness reads it and repeats it as the last message of the request (not stored in
+    the history), so the plan is always the newest thing the model sees.
 (d) Compaction at phase boundaries: when a check passes or a commit is made, which is where one
     piece of work ends, rather than when the window is 80% full.
 (e) A read-only exploration sub-agent: a second tool, `explore`, that runs a fresh agent whose
@@ -40,16 +40,26 @@ READ_ONLY = re.compile(
     r"^\s*(ls|cat|head|tail|grep|rg|find|wc|sed -n|pwd|file|stat|tree|du|sort|uniq|cut|echo)\b"
 )
 WRITES = re.compile(
-    r"(>|>>|\btee\b|\bsed -i\b|\brm\b|\bmv\b|\bcp\b|\bchmod\b|"
+    r"(>|\btee\b|\bsed -i\b|\brm\b|\bmv\b|\bcp\b|\bchmod\b|"
     r"\bgit\s+(commit|add|checkout|reset)\b)"
 )
+# Things that run or write through a read command: substitution, find -delete or -exec, sort -o,
+# rg --pre, tree -o, sed -n with a w command.
+RUNS_OTHER_THINGS = re.compile(
+    r"\$\(|`|<\(|\s-(delete|exec|execdir|fprint\w*|fls|ok)\b|\s(-o|--output|--pre)\b|sed\s+-n\s+\S*w"
+)
+HARMLESS_REDIRECTS = re.compile(r"\d?>\s*/dev/null|\d>&\d|&>\s*/dev/null")
+QUOTED = re.compile(r"'[^']*'|\"[^\"]*\"")
 
 
 def is_read_only(command: str) -> bool:
     """True if every part of a shell command line (split at ; & |) is a read command, with no
     redirection or write. A conservative check for the exploration sub-agent."""
-    parts = re.split(r"\|\||&&|[;&|\n]", command)
-    return all(READ_ONLY.match(p) for p in parts if p.strip()) and not WRITES.search(command)
+    if RUNS_OTHER_THINGS.search(command):
+        return False
+    plain = HARMLESS_REDIRECTS.sub(" ", QUOTED.sub("''", command))
+    parts = re.split(r"\|\||&&|[;&|\n]", plain)
+    return all(READ_ONLY.match(p) for p in parts if p.strip()) and not WRITES.search(plain)
 
 
 class ReadOnlyShell:
@@ -67,13 +77,22 @@ class ReadOnlyShell:
         return self.shell.run(command, timeout)
 
 
+TODO_NOTE = (
+    " Keep your plan as a checklist in /tmp/todo.md and update it as you work; it is shown to"
+    " you again at the end of every turn."
+)
+
+
 def system_prompt(agent) -> str:
     from .loop import SYSTEM
 
+    base = agent.messages[0]["content"] if agent.messages else SYSTEM
+    if agent.cfg.recite_todo:  # constant per variant, so it does not break the cache
+        base += TODO_NOTE
     if agent.cfg.naive_prompt:
         step = sum(m["role"] == "assistant" for m in agent.messages)
-        return f"{SYSTEM}\nIt is step {step}. The time is {time.strftime('%H:%M:%S')}."
-    return SYSTEM
+        return f"{base}\nIt is step {step}. The time is {time.strftime('%H:%M:%S')}."
+    return base
 
 
 def build_messages(agent) -> list[dict]:
@@ -87,16 +106,31 @@ def build_messages(agent) -> list[dict]:
     return msgs
 
 
+def write_file(shell, path: str, text: str, chunk: int = 60_000) -> bool:
+    """Write text to a file in the environment, in base64 chunks so the command stays short."""
+    import base64
+
+    code, _ = shell.run(f": > {path}", 30)
+    for i in range(0, len(text), chunk):
+        piece = base64.b64encode(text[i : i + chunk].encode()).decode()
+        code, _ = shell.run(f"echo {piece} | base64 -d >> {path}", 30)
+        if code != 0:
+            return False
+    return code == 0
+
+
 def shape_output(agent, call, code: int, out: str) -> str:
     """Offload long output (b) and add hints to errors (step 5)."""
     cfg = agent.cfg
     if cfg.offload_over_chars and len(out) > cfg.offload_over_chars:
         n = agent.totals["tool_calls"]
         path = f"/tmp/output_{n}.txt"
-        agent.shell.run(f"cat > {path} <<'FLAB_EOF'\n{out}\nFLAB_EOF", 30)
-        out = (
-            out[:500] + f"\n[... {len(out) - 500} more characters saved to {path}; "
+        saved = write_file(agent.shell, path, out)
+        out = out[:500] + (
+            f"\n[... {len(out) - 500} more characters saved to {path}; "
             f"use head, grep or sed -n on it]"
+            if saved
+            else f"\n[... {len(out) - 500} more characters were cut; they could not be saved]"
         )
     if cfg.fixit_hints and code != 0:
         from .tools import hint_for
@@ -113,7 +147,14 @@ def phase_ended(agent) -> bool:
     if not last:
         return False
     command, code = last
-    return code == 0 and bool(re.search(r"(pytest|unittest|make test|git commit)", command))
+    if re.search(r"[|]", command.replace("||", "")):  # a pipe hides the real exit code
+        return False
+    return code == 0 and bool(
+        re.match(
+            r"\s*(cd \S+ && )?((python3? -m )?(pytest|unittest)\b|make test\b|git commit\b)",
+            command,
+        )
+    )
 
 
 def make_explore_handler(agent):
@@ -125,9 +166,8 @@ def make_explore_handler(agent):
             agent.model, ReadOnlyShell(agent.shell), Config(max_steps=12, output_limit=3000)
         )
         result = sub.run("Explore the environment (read only) and answer briefly: " + question)
-        agent.totals["in"] += sub.totals["in"]
-        agent.totals["out"] += sub.totals["out"]
-        agent.totals["cost"] += sub.totals["cost"]
+        for key, value in sub.totals.items():  # the helper's work counts in the run's totals
+            agent.totals[key] += value
         return result.final_text or "(no answer)"
 
     return explore

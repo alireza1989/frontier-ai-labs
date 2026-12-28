@@ -33,8 +33,8 @@ def download_dataset() -> Path:
     return DATASET_DIR
 
 
-def pick_subset(dataset_dir: Path, n: int = N_TASKS, seed: int = SEED) -> list[str]:
-    """`n` tasks drawn with a fixed seed from those with 1 CPU, 2,048 MB and no GPU."""
+def eligible(dataset_dir: Path) -> list[str]:
+    """The tasks with 1 CPU, 2,048 MB and no GPU, so one memory override fits all of them."""
     ok = []
     for d in sorted(dataset_dir.iterdir()):
         if not d.is_dir():
@@ -42,7 +42,12 @@ def pick_subset(dataset_dir: Path, n: int = N_TASKS, seed: int = SEED) -> list[s
         env = tomllib.loads((d / "task.toml").read_text()).get("environment", {})
         if env.get("cpus") == 1 and env.get("memory_mb") == 2048 and not env.get("gpus"):
             ok.append(d.name)
-    return sorted(random.Random(seed).sample(ok, n))
+    return ok
+
+
+def pick_subset(dataset_dir: Path, n: int = N_TASKS, seed: int = SEED) -> list[str]:
+    """`n` tasks drawn with a fixed seed from the eligible ones."""
+    return sorted(random.Random(seed).sample(eligible(dataset_dir), n))
 
 
 def job_command(
@@ -89,6 +94,10 @@ def need_api() -> str:
     model = os.environ.get("FLAB_API_MODEL")
     if not model:
         raise SystemExit("set FLAB_API_MODEL (provider/model) and the provider's API key")
+    if not (os.environ.get("FLAB_PRICE_IN") and os.environ.get("FLAB_PRICE_OUT")):
+        raise SystemExit(
+            "set FLAB_PRICE_IN and FLAB_PRICE_OUT (dollars per million tokens), or cost reads $0"
+        )
     return model
 
 
@@ -103,7 +112,7 @@ def run_job(
     settings_file: str | None = None,
 ) -> Path:
     folder = JOBS / name
-    if any(folder.glob("*/result.json")):
+    if len(list(folder.glob("*/result.json"))) >= len(tasks):
         print(f"{name}: results already there, not running again")
         return folder
     subprocess.run(

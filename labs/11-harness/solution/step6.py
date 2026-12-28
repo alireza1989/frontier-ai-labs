@@ -54,6 +54,7 @@ def main() -> None:
             checks[label] = {"request": request, "skills_loaded": loaded}
             print(label, loaded)
         result["model_check"] = checks
+        result["model"] = os.environ["FLAB_API_MODEL"]
     print(f"wrote {write_result(OUT / 'step6_skill.json', result)}")
 
 

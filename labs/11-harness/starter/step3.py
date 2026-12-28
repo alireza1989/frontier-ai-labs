@@ -9,6 +9,8 @@ cost, tool calls, tool errors and steps for every task (harbor_agent.py and metr
 
 from __future__ import annotations
 
+import os
+
 from flab import results_dir, write_result
 
 from . import bench
@@ -27,7 +29,8 @@ def main() -> None:
         runs.append(summarise(read_job(folder)))
     for r in runs:
         print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()})
-    print(f"wrote {write_result(OUT / 'step3_instrumented.json', {'runs': runs})}")
+    result = {"model": os.environ.get("FLAB_API_MODEL"), "runs": runs}
+    print(f"wrote {write_result(OUT / 'step3_instrumented.json', result)}")
 
 
 if __name__ == "__main__":

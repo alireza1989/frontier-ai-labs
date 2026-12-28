@@ -312,7 +312,7 @@ The loop in `solution/loop.py` takes a model and a shell as plain protocols, so 
 
 ### Lab 11 builds on labs 10 and 12 by copying their code (2026-12-27)
 
-Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (extended with the context changes) and lab 12's stats helpers, and copies 10 of lab 12's generated private tasks into `tasks/`. The brief's "10 private tasks from your own work" are those synthetic ones, as in lab 12. The ladder in step 4 is cumulative: each rung keeps the changes below it. The brief's step 5 compares against GitHub's MCP server; I did not write that part (it needs a GitHub token and the server), and I compare my own harness's tool definitions with 40 made-up tools instead.
+Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (extended with the context changes) and lab 12's stats helpers, and copies 10 of lab 12's generated private tasks into `tasks/`. The brief's "10 private tasks from your own work" are those synthetic ones, as in lab 12. The loop and ingredients are copied from lab 10 after its review fixes, with lab 11's hooks merged in. The ladder in step 4 is cumulative: each rung keeps the changes below it. The brief's step 5 compares against GitHub's MCP server; I did not write that part (it needs a GitHub token and the server), and I compare my own harness's tool definitions with 40 made-up tools instead.
 
 ### Phase 2 API budget (2026-12-26)
 

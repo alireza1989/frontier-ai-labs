@@ -1,6 +1,6 @@
 """Step 8: open the sealed split. Hand-tuned harness against the best searched one.
 
-Run with ./run.sh step8 --yes   (paid: runs of 30 sealed tasks and the 10 private ones)
+Run with ./run.sh step8 --yes   (paid: runs of the 30 sealed tasks)
 
 Status: not run yet. Run only after step 7 is finished: this is the one time the sealed tasks run.
 The dev-to-test drop of each harness is compared with the noise band; a drop larger than the band

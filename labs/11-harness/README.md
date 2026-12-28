@@ -20,7 +20,7 @@ The lab depends on lab 10 (the loop is copied here and extended in `solution/loo
 | Tier 1 | $50 to $150 more of API credit for the automated search. | $50–150 in API calls |
 | Tier 2 | One GPU. | one GPU |
 
-Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
+Tiers 0 and 1 run on a laptop and need only API credit (Docker for the tasks). Tier 2 needs a GPU. The estimates are the course's, not measurements of mine.
 
 ## Setup
 
@@ -52,7 +52,7 @@ Each step runs with `./run.sh <step>`. A step that is not written yet prints a m
 
 Status: run (free). Needs: Docker is not needed. Run: `./run.sh step1`
 
-It downloads Terminal-Bench 2 (89 tasks), draws 60 with seed 0, and writes `splits.json`: 30 dev and 30 sealed names, with no overlap (`results/step1_splits.json`). It copies 10 of lab 12's private tasks into `tasks/` (4 SQL, 3 log, 3 CSV). The sealed names are fixed now; nothing runs on them until step 8, and step 8 is the only step that reads them. Do not regenerate `splits.json` after a run.
+It downloads Terminal-Bench 2 (89 tasks), draws 60 with seed 0 from the tasks with 1 CPU and 2,048 MB (so one memory override fits them all), and writes `splits.json`: 30 dev and 30 sealed names, with no overlap (`results/step1_splits.json`). It copies 10 of lab 12's private tasks into `tasks/` (4 SQL, 3 log, 3 CSV). The sealed names are fixed now and nothing runs on them until step 8. They sit in `splits.json` next to the dev names, so a coding agent in step 7 could read them. I tell the proposer not to and cannot enforce it; for a strict split, run the proposer in a copy of the lab without that file. Do not regenerate `splits.json` after a run. The 10 private tasks are copied but no step runs them yet; they are for you to add as a third check.
 
 Check: Write the 30 sealed task names to a file now and don't run them until you open the sealed split.
 
@@ -76,7 +76,7 @@ Check: Cache hit rate = cache-read tokens ÷ all input tokens, from the usage fi
 
 Status: not run yet. Needs: Docker, an API key, and step 2. Run: `./run.sh step4 --yes`
 
-The ladder in `harbor_agent.LADDER` adds one change per rung to the previous one: a stable prompt prefix (the `naive` start puts the step number and time in the system prompt, which breaks the cache), long outputs written to a file, a to-do list recited at the end of the request, compaction at phase boundaries, and a read-only `explore` sub-agent. A change counts only if its pass rate beats the rung below by more than the noise band.
+The ladder in `harbor_agent.LADDER` adds one change per rung to the previous one: a stable prompt prefix (the `naive` start puts the step number and time in the system prompt, which breaks the cache), long outputs written to a file, a to-do list recited at the end of the request, compaction at phase boundaries, and a read-only `explore` sub-agent. The rungs stack: each starts from the one below, whether or not that change counted. `counts` in the result only reports which rungs beat the noise band; to keep only those, build the settings by hand from them. Each rung is a single run compared with a band from three, which understates single-run noise, so treat a gain just over the band with care. Set `FLAB_PRICE_IN` and `FLAB_PRICE_OUT` (dollars per million tokens), or the cost is recorded as zero; the steps refuse to start without them.
 
 Check: A change only counts if its gain is larger than your noise band on the dev split.
 
@@ -139,7 +139,7 @@ The course's success criteria for the whole lab. None is met yet: they all need 
 
 ## Tests
 
-`./run.sh test` runs the 38 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and cover the metrics, the splits, each rung of the ladder, offloading, the to-do recitation, phase compaction, the read-only explore sub-agent, hints, skills and the search folder.
+`./run.sh test` runs the 40 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and cover the metrics, the splits, each rung of the ladder, offloading, the to-do recitation, phase compaction, the read-only explore sub-agent, hints, skills and the search folder.
 
 ## Results
 
@@ -151,6 +151,6 @@ The course's success criteria for the whole lab. None is met yet: they all need 
 - vLLM: https://github.com/vllm-project/vllm
 - Harbor: https://github.com/laude-institute/harbor
 - Terminal-Bench 2.0: https://github.com/laude-institute/terminal-bench
-- GitHub's: https://github.com/github/github-mcp-server
+- GitHub MCP server: https://github.com/github/github-mcp-server
 - Claude Code: https://code.claude.com/docs/en/overview
 - Codex: https://github.com/openai/codex

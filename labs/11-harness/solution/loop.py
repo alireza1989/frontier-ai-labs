@@ -129,26 +129,34 @@ class OpenAIModel:
     ):
         from openai import OpenAI
 
-        self.tools = tools or [BASH_TOOL]
+        self.tools = [BASH_TOOL] if tools is None else tools  # [] means no tools
         self.client = OpenAI(base_url=base_url, api_key=api_key)
         self.model = model
         self.price = price_per_mtok  # (input, output) dollars per million tokens, or None
 
+    def without_tools(self) -> OpenAIModel:
+        """The same model and prices with no tools, for calls that should only produce text."""
+        other = object.__new__(OpenAIModel)
+        other.__dict__.update(self.__dict__, tools=[])
+        return other
+
     def complete(self, messages: list[dict]) -> Reply:
-        r = self.client.chat.completions.create(
-            model=self.model, messages=messages, tools=self.tools
-        )
+        extra = {"tools": self.tools} if self.tools else {}
+        r = self.client.chat.completions.create(model=self.model, messages=messages, **extra)
         msg = r.choices[0].message
         calls = []
         for c in msg.tool_calls or []:
-            args = json.loads(c.function.arguments)
-            calls.append(ToolCall(c.id, next(iter(args.values()), ""), c.function.name))
+            try:
+                args = json.loads(c.function.arguments)
+                argument = args.get("command") or next(iter(args.values()), "")
+            except (json.JSONDecodeError, AttributeError):  # open models sometimes send bad JSON
+                argument = ""
+            calls.append(ToolCall(c.id, str(argument), c.function.name))
         u = r.usage
+        n_in, n_out = (u.prompt_tokens, u.completion_tokens) if u else (0, 0)
         cached = getattr(getattr(u, "prompt_tokens_details", None), "cached_tokens", 0) or 0
-        cost = 0.0
-        if self.price:
-            cost = (u.prompt_tokens * self.price[0] + u.completion_tokens * self.price[1]) / 1e6
-        return Reply(msg.content or "", calls, u.prompt_tokens, u.completion_tokens, cached, cost)
+        cost = (n_in * self.price[0] + n_out * self.price[1]) / 1e6 if self.price else 0.0
+        return Reply(msg.content or "", calls, n_in, n_out, cached, cost)
 
 
 @dataclass
@@ -163,6 +171,7 @@ class Config:
         None  # a regex: a matching command must have run and passed before the agent may finish
     )
     progress_file: bool = False
+    system: str | None = None  # replaces the bash system prompt, for the research agent
     evaluator: Model | None = None
     compaction_at: float | None = None  # fraction of context_window
     context_window: int = 128_000
@@ -213,12 +222,6 @@ class Agent:
         if self.cfg.explore_tool:
             self.handlers["explore"] = self.ctx.make_explore_handler(self)
         self.last_check_exit: int | None = None
-        self.last_input_tokens = 0
-        self.handlers: dict = {}  # extra tools: name -> function(argument) -> text
-        self.last_command: tuple[str, int] | None = None
-        if self.cfg.explore_tool:
-            self.handlers["explore"] = self.ctx.make_explore_handler(self)
-        self.last_check_exit: int | None = None
         self.totals = {
             "in": 0,
             "out": 0,
@@ -237,15 +240,13 @@ class Agent:
     def call_model(self, messages: list[dict], who: str = "agent") -> Reply:
         self.log("model_call", who=who, messages=len(messages))
         reply = (
-            self.model.complete(messages)
-            if who == "agent"
-            else self.cfg.evaluator.complete(messages)
+            self.cfg.evaluator.complete(messages)
+            if who == "evaluator"
+            else self.model.complete(messages)
         )
         self.totals["model_calls"] += 1
         self.totals["in"] += reply.input_tokens
-        if who == "agent":
-            self.last_input_tokens = reply.input_tokens
-        if who == "agent":
+        if who == "agent":  # the size of the history, for compaction
             self.last_input_tokens = reply.input_tokens
         self.totals["out"] += reply.output_tokens
         self.totals["cached"] += reply.cached_tokens
@@ -282,7 +283,13 @@ class Agent:
 
     def run(self, task: str) -> Result:
         t0, steps, final, reason = time.time(), 0, "", "finished"
-        self.messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": task}]
+        system = self.cfg.system or SYSTEM
+        if self.cfg.progress_file:
+            system += (
+                " Keep PROGRESS.md in the working directory: it is appended to after every step."
+                " Read it if you lose track of what you did."
+            )
+        self.messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
         self.log(
             "start",
             task=task,

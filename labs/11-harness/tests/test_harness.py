@@ -92,6 +92,33 @@ def test_long_output_is_written_to_a_file(loop, scripted, tmp_path):
     agent.run("t")
     tool_msg = [m for m in model.seen[-1] if m["role"] == "tool"][0]["content"]
     assert len(tool_msg) < 800 and "saved to /tmp/output_" in tool_msg
+    path = tool_msg.split("saved to ")[1].split(";")[0]
+    import os
+
+    assert open(path).read().strip() == "x" * 5000  # the whole output is in the file
+    os.remove(path)
+
+
+def test_offload_does_not_claim_a_file_that_failed_to_save(loop, scripted):
+    ctx = mod("context")
+
+    class Failing:
+        def run(self, command, timeout=120):
+            return 1, "disk full"
+
+    agent = loop.Agent(scripted([]), Failing(), loop.Config(offload_over_chars=10))
+    call = loop.ToolCall("1", "cat big")
+    out = ctx.shape_output(agent, call, 0, "y" * 1000)
+    assert "saved to" not in out and "could not be saved" in out
+
+
+def test_the_todo_note_is_in_the_system_prompt_and_stays_constant(loop, scripted, tmp_path):
+    ctx = mod("context")
+    agent = loop.Agent(scripted([]), loop.LocalShell(tmp_path), loop.Config(recite_todo=True))
+    agent.messages = [{"role": "system", "content": "base"}, {"role": "user", "content": "t"}]
+    first = ctx.system_prompt(agent)
+    agent.messages.append({"role": "assistant", "content": "a"})
+    assert "/tmp/todo.md" in first and ctx.system_prompt(agent) == first
 
 
 def test_todo_list_is_the_last_message_of_the_request(loop, scripted, tmp_path):
@@ -123,6 +150,10 @@ def test_phase_end_triggers_compaction(loop, scripted, tmp_path):
     assert not ctx.phase_ended(agent)
     agent.last_command = ("ls", 0)
     assert not ctx.phase_ended(agent)
+    agent.last_command = ("grep pytest setup.cfg", 0)
+    assert not ctx.phase_ended(agent)  # only a command that runs the tests ends a phase
+    agent.last_command = ("pytest -q | tail -3", 0)
+    assert not ctx.phase_ended(agent)  # the pipe hides pytest's own exit code
 
 
 def test_read_only_shell_refuses_writes(loop, tmp_path):
@@ -132,6 +163,18 @@ def test_read_only_shell_refuses_writes(loop, tmp_path):
     assert not ctx.is_read_only("cat a | tee b")
     assert not ctx.is_read_only("ls; rm a")
     assert not ctx.is_read_only("sed -i s/a/b/ f")
+    for sneaky in [
+        "cat $(touch /tmp/x)",
+        "cat `touch /tmp/x`",
+        "find . -delete",
+        "find . -exec rm {} +",
+        "sort -o f f",
+        "rg --pre sh x",
+        "tree -o f",
+        "sed -n 'w out' f",
+    ]:
+        assert not ctx.is_read_only(sneaky), sneaky
+    assert ctx.is_read_only("cat f 2>/dev/null") and ctx.is_read_only("grep '->' f")
     shell = ctx.ReadOnlyShell(loop.LocalShell(tmp_path))
     assert shell.run("touch x")[0] == 126 and not (tmp_path / "x").exists()
 

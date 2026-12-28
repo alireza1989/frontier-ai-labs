@@ -11,7 +11,6 @@ and the server running, and I did not set that up.
 
 from __future__ import annotations
 
-import json
 import os
 import sys
 
@@ -53,6 +52,7 @@ def main() -> None:
         model = OpenAIModel(
             os.environ["FLAB_API_MODEL"].split("/", 1)[-1],
             base_url=os.environ.get("OPENAI_BASE_URL"),
+            tools=[],
         )
         reply = model.complete(
             [
@@ -66,7 +66,7 @@ def main() -> None:
             ]
         )
         result["rewrite"] = {"reply": reply.text, "cost_usd": reply.cost_usd}
-        json.dumps(result)
+        result["model"] = os.environ["FLAB_API_MODEL"]
     print(f"wrote {write_result(OUT / 'step5_tools.json', result)}")
 
 

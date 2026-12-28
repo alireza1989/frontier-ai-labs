@@ -50,6 +50,21 @@ def ladder_settings() -> dict[str, dict]:
 
 
 VARIANTS: dict[str, dict] = ladder_settings()
+# A proposer's harness.json may only set these; anything else (max_steps, a done check that
+# edits the tests, the model) is ignored.
+ALLOWED_SETTINGS = {
+    "naive_prompt",
+    "offload_over_chars",
+    "recite_todo",
+    "compact_at_phase",
+    "compaction_at",
+    "explore_tool",
+    "fixit_hints",
+    "output_limit",
+    "context_window",
+    "done_check",
+    "progress_file",
+}
 
 
 class HarborShell:
@@ -107,7 +122,8 @@ class LoopAgent(BaseAgent):
         model = OpenAIModel(
             name, base_url=os.environ.get("OPENAI_BASE_URL"), price_per_mtok=price, tools=tools
         )
-        cfg = Config(max_steps=self.max_steps, **settings)
+        allowed = {k: v for k, v in settings.items() if k in ALLOWED_SETTINGS}
+        cfg = Config(max_steps=self.max_steps, **allowed)
         shell = HarborShell(environment, asyncio.get_running_loop())
         agent = Agent(model, shell, cfg, log_path=Path(self.logs_dir) / "trajectory.jsonl")
         result = await asyncio.to_thread(agent.run, instruction)

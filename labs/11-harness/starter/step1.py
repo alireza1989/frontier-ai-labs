@@ -21,7 +21,7 @@ LAB12_TASKS = splits.LAB.parents[1] / "labs" / "12-evaluation" / "tasks"
 def main() -> None:
     dataset = bench.download_dataset()
     if not bench.SPLIT_FILE.exists():
-        names = [d.name for d in dataset.iterdir() if d.is_dir()]
+        names = bench.eligible(dataset)
         dev, sealed = splits.split(names, bench.SEED, bench.N_TASKS)
         splits.write_splits(bench.SPLIT_FILE, dev, sealed)
         print(f"wrote {bench.SPLIT_FILE.name}: {len(dev)} dev, {len(sealed)} sealed")
