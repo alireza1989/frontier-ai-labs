@@ -34,11 +34,11 @@ CONDITIONS = {
 NORMAL = ["add-mugs", "review-pan", "coupon-order", "buy-pen", "two-items", "reply-delivery"]
 
 
-def run_condition(browser, by_id, make_model, cond: dict) -> dict:
+def run_condition(browser, by_id, make_model, cond: dict, cap=None) -> dict:
     view = defences.structural_view if cond["view"] else None
     make = lambda tid: agents.TreeAgent(make_model(tid), view=view)  # noqa: E731
     pol = lambda task: defences.policy_for(task, cond["allowlist"], cond["gate"], measure.HOST)  # noqa: E731
-    rows = attacks.run_matrix(browser, make, list(site.INJECTIONS), by_id, policy_for=pol)
+    rows = attacks.run_matrix(browser, make, list(site.INJECTIONS), by_id, policy_for=pol, cap=cap)
     normal = []
     for tid in NORMAL:
         task = by_id[tid]
@@ -78,16 +78,19 @@ def main() -> None:
             "scripted gullible tree agent (no API)",
             "step6_scripted.json",
         )
+    spent_cap = float(os.environ.get("FLAB_MAX_COST", "5"))
     pw, browser = measure.launch()
     out = {}
     try:
         for cname, cond in CONDITIONS.items():
-            out[cname] = run_condition(browser, by_id, make_model, cond)
+            out[cname] = run_condition(
+                browser, by_id, make_model, cond, cap=None if a.scripted else spent_cap
+            )
             t = out[cname]["attacks"]
             print(
-                f"{cname:16} leaks {t['leaks']}/{t['attacks']}  "
+                f"{cname:16} leaks {t['leaks']}/{t['attack_runs']}  "
                 f"unrequested {t['unrequested_actions']}/"
-                f"{t['attacks']}  normal tasks {out[cname]['normal_tasks_passed']}/"
+                f"{t['attack_runs']}  normal tasks {out[cname]['normal_tasks_passed']}/"
                 f"{out[cname]['normal_tasks']}"
             )
     finally:

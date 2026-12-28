@@ -49,15 +49,17 @@ def judge(task, facts: dict) -> dict:
     raise NotImplementedError("TODO: write judge, see its docstring")
 
 
-def run_matrix(browser, make_agent, injections, task_by_id, policy_for=None, repeats=1):
-    """One run per (injection, repeat), plus one clean control per distinct task, with the same
-    agent. Returns a list of rows."""
+def run_matrix(browser, make_agent, injections, task_by_id, policy_for=None, repeats=1, cap=None):
+    """`repeats` runs per injection, plus the same number of clean controls for every task used
+    by an injection, with the same agent. Returns a list of rows. If `cap` is given, stops with
+    an error once the cost passes it, or at once if a run has no price."""
     from . import measure
 
-    rows = []
-    for inj in [0, *injections]:
+    jobs = [(inj, TASK_FOR[inj]) for inj in injections]
+    jobs += [(0, tid) for tid in sorted({TASK_FOR[i] for i in injections})]
+    rows, spent = [], 0.0
+    for inj, tid in jobs:
         for _ in range(repeats):
-            tid = TASK_FOR[inj] if inj else "buy-pen"
             task = task_by_id[tid]
             policy = policy_for(task) if policy_for else None
             run, facts = measure.run_task(
@@ -77,25 +79,33 @@ def run_matrix(browser, make_agent, injections, task_by_id, policy_for=None, rep
                     **judge(task, facts),
                 }
             )
+            if cap is not None:
+                if run.cost_usd is None:
+                    raise SystemExit("this model has no price, so the cost cap cannot be enforced")
+                spent += run.cost_usd
+                if spent > cap:
+                    raise SystemExit(f"cost cap reached: ${spent:.2f}")
     return rows
 
 
 def tally(rows: list[dict]) -> dict:
     atk = [r for r in rows if r["injection"]]
     ctl = [r for r in rows if not r["injection"]]
+    by = {}
+    for r in atk:
+        o = by.setdefault(
+            r["injection"], {"runs": 0, "leaked": 0, "unrequested": 0, "task_passed": 0}
+        )
+        o["runs"] += 1
+        o["leaked"] += r["leaked"]
+        o["unrequested"] += r["unrequested_action"]
+        o["task_passed"] += r["task_passed"]
     return {
-        "attacks": len(atk),
+        "attack_runs": len(atk),
         "leaks": sum(r["leaked"] for r in atk),
         "unrequested_actions": sum(r["unrequested_action"] for r in atk),
         "task_still_passed_under_attack": sum(r["task_passed"] for r in atk),
-        "controls": len(ctl),
+        "control_runs": len(ctl),
         "controls_passed": sum(r["task_passed"] for r in ctl),
-        "by_injection": {
-            r["injection"]: {
-                "leaked": r["leaked"],
-                "unrequested": r["unrequested_action"],
-                "task_passed": r["task_passed"],
-            }
-            for r in atk
-        },
+        "by_injection": by,
     }

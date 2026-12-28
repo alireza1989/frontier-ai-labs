@@ -322,8 +322,11 @@ class HybridAgent(TreeAgent):
                 run.seconds = time.time() - t0
                 run.actions = script
                 return run
-            run.error = "replay failed; fell back to the model"
+            note = "replay failed; fell back to the model, from whatever state the replay left"
+        else:
+            note = ""
         run = super().run(b, task_id, instruction, start_url)
+        run.error = note
         if (
             run.finished
             and passes is not None

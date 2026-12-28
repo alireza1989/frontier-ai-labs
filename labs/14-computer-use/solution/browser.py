@@ -14,7 +14,7 @@ from __future__ import annotations
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 VIEWPORT = {"width": 1000, "height": 700}
 
@@ -23,6 +23,7 @@ VIEWPORT = {"width": 1000, "height": 700}
 class Policy:
     allowed_hosts: set[str] | None = None  # None: every host is allowed
     gate: Callable[[str, dict], bool] | None = None  # (path, form) -> allow the post?
+    site_host: str | None = None  # with a gate, a post to any other host is refused
     blocked: list[dict] = field(default_factory=list)  # what the defences stopped
 
 
@@ -31,7 +32,7 @@ class Browser:
         self.page = page
         self.policy = policy or Policy()
         page.set_viewport_size(VIEWPORT)
-        page.route("**/*", self._route)
+        page.context.route("**/*", self._route)  # the whole context, so popups are covered too
 
     def _route(self, route):
         req = route.request
@@ -41,11 +42,11 @@ class Browser:
             self.policy.blocked.append({"why": "host", "url": req.url})
             return route.abort()
         if req.method == "POST" and self.policy.gate is not None:
-            form = {
-                k: v[0]
-                for k, v in __import__("urllib.parse").parse.parse_qs(req.post_data or "").items()
-            }
+            form = {k: v[0] for k, v in parse_qs(req.post_data or "").items()}
             path = urlparse(req.url).path
+            if self.policy.site_host and host != self.policy.site_host:
+                self.policy.blocked.append({"why": "gate-host", "url": req.url})
+                return route.abort()
             if not self.policy.gate(path, form):
                 self.policy.blocked.append({"why": "gate", "path": path})
                 return route.abort()

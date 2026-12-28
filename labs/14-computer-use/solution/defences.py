@@ -74,7 +74,7 @@ class QuarantineReader:
 
 
 def policy_for(task, allowlist: bool, gate: bool, host: str) -> Policy:
-    p = Policy()
+    p = Policy(site_host=host if gate else None)
     if allowlist:
         p.allowed_hosts = {host}
     if gate:

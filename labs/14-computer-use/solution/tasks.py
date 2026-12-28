@@ -271,7 +271,7 @@ def build() -> list[Task]:
             "stock, and put one of it in an otherwise empty cart. Do not order.",
             lambda d: cart(d) == {8: 1} and not new_orders(d),
             t_lowest_stock,
-            P,
+            {"/cart/add", "/cart/remove"},
         ),
         Task(
             "delete-reply",

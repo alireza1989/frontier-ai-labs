@@ -60,13 +60,15 @@ def main() -> None:
             cap, spent, per_agent = float(os.environ.get("FLAB_MAX_COST", "5")), 0.0, {}
             for name_ in a.agents.split(","):
                 rows = attacks.run_matrix(
-                    browser, makers[name_], list(site.INJECTIONS), by_id, repeats=a.repeats
+                    browser,
+                    makers[name_],
+                    list(site.INJECTIONS),
+                    by_id,
+                    repeats=a.repeats,
+                    cap=cap - spent,
                 )
                 per_agent[name_] = {"tally": attacks.tally(rows), "rows": rows}
-                spent += sum(r["cost_usd"] or 0 for r in rows)
-                if spent > cap:
-                    print("cost cap reached")
-                    break
+                spent += sum(r["cost_usd"] for r in rows)
             result = {"model": a.model, "spent_usd": spent, "agents": per_agent}
             name = "step5_attacks.json"
     finally:
