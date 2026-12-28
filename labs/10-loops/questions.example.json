@@ -1,0 +1,8 @@
+[
+  {"question": "Who designed the Python programming language, and in which year was Python 3.0 released?",
+   "reference": "Guido van Rossum designed Python; Python 3.0 was released in 2008."},
+  {"question": "What is the speed of light in a vacuum, and which constant of the SI system is it fixed as?",
+   "reference": "299,792,458 metres per second, an exact defined value that fixes the metre."},
+  {"question": "Which country hosted the 2016 Summer Olympics, and in which city?",
+   "reference": "Brazil, in Rio de Janeiro."}
+]
