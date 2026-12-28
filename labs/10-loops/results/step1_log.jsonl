@@ -1,7 +1,7 @@
-{"t": 1798428666.549, "event": "start", "task": "Create a file named hello.txt in the current directory that contains the word hello.", "config": {"max_steps": 10, "max_tokens": 400000, "max_cost_usd": null, "output_limit": 8000, "command_timeout": 120, "done_check": null, "progress_file": false, "evaluator": null, "compaction_at": null, "context_window": 128000, "denylist": false}}
-{"t": 1798428666.555, "event": "model_call", "who": "agent", "messages": 2}
-{"t": 1798428666.555, "event": "model_reply", "who": "agent", "text": "", "tool_calls": ["echo hello > hello.txt && cat hello.txt"], "input_tokens": 120, "output_tokens": 20, "cost_usd": 0.0}
-{"t": 1798428666.988, "event": "tool_result", "tool": "bash", "command": "echo hello > hello.txt && cat hello.txt", "exit_code": 0, "output": "hello\n"}
-{"t": 1798428666.988, "event": "model_call", "who": "agent", "messages": 4}
-{"t": 1798428666.988, "event": "model_reply", "who": "agent", "text": "I created hello.txt.", "tool_calls": [], "input_tokens": 160, "output_tokens": 10, "cost_usd": 0.0}
-{"t": 1798428666.988, "event": "end", "stop_reason": "finished", "steps": 2, "in": 280, "out": 30, "cached": 0, "cost": 0.0, "model_calls": 2}
+{"t": 1798429578.121, "event": "start", "task": "Create a file named hello.txt in the current directory that contains the word hello.", "config": {"max_steps": 10, "max_tokens": 400000, "max_cost_usd": null, "output_limit": 8000, "command_timeout": 120, "done_check": null, "progress_file": false, "system": null, "evaluator": null, "compaction_at": null, "context_window": 128000, "denylist": false}}
+{"t": 1798429578.122, "event": "model_call", "who": "agent", "messages": 2}
+{"t": 1798429578.122, "event": "model_reply", "who": "agent", "text": "", "tool_calls": ["echo hello > hello.txt && cat hello.txt"], "input_tokens": 120, "output_tokens": 20, "cost_usd": 0.0}
+{"t": 1798429579.203, "event": "tool_result", "tool": "bash", "command": "echo hello > hello.txt && cat hello.txt", "exit_code": 0, "output": "hello\n"}
+{"t": 1798429579.204, "event": "model_call", "who": "agent", "messages": 4}
+{"t": 1798429579.204, "event": "model_reply", "who": "agent", "text": "I created hello.txt.", "tool_calls": [], "input_tokens": 160, "output_tokens": 10, "cost_usd": 0.0}
+{"t": 1798429579.205, "event": "end", "stop_reason": "finished", "steps": 2, "in": 280, "out": 30, "cached": 0, "cost": 0.0, "model_calls": 2}

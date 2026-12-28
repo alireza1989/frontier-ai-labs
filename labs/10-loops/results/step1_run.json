@@ -20,12 +20,12 @@
       "output_tokens": 30,
       "cached_tokens": 0,
       "cost_usd": 0.0,
-      "seconds": 0.4389660358428955,
+      "seconds": 1.0833101272583008,
       "final_text": "I created hello.txt."
     }
   },
   "environment": {
-    "date": "2026-12-28T03:33:52+00:00",
+    "date": "2026-12-28T03:46:42+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M1 Pro",
@@ -35,7 +35,7 @@
     },
     "os": "macOS-26.7.3-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "6bb9d95b9e64d5b1cf1cca7ed585416e15740ba4-dirty",
+    "git_commit": "70b086bd0e638b221ab98221c5773dd94a3d5fb5-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

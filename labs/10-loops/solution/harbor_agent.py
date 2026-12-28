@@ -26,7 +26,7 @@ from .loop import Agent, Config, OpenAIModel
 # Ingredient settings by variant name. Step 3 runs the baseline once more and then each of these.
 VARIANTS: dict[str, dict] = {
     "baseline": {},
-    "done_check": {"done_check": r"(pytest|unittest|\bmake test\b|\btest\b|verify|check)"},
+    "done_check": {"done_check": r"(pytest|unittest|\bmake test\b)"},
     "progress": {"progress_file": True},
     "evaluator": {"evaluator": "same"},
     "compaction": {"compaction_at": 0.7},

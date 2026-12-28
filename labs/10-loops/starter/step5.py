@@ -46,14 +46,22 @@ def main() -> None:
         row = {"question": item["question"], "reference": item["reference"]}
         for name, fn in (("single", research.single), ("multi", research.multi)):
             answer, fetched = fn(model, item["question"])
-            row[name] = {"answer": answer, "citations": research.check_citations(answer, fetched)}
+            row[name] = {
+                "answer": answer,
+                "citations": research.check_citations(answer, fetched),
+                "usage": fetched.usage,  # tokens and dollars, sub-agents and merge included
+            }
         rows.append(row)
+    judge = model.without_tools()
     order = research.blind_order(["single", "multi"], len(rows))
-    for row, systems in zip(rows, order, strict=True):
-        for s in systems:  # graded in a shuffled order, with no label in the prompt
-            row[s]["grades"] = research.judge_blind(
-                model, row["question"], row["reference"], row[s]["answer"]
-            )
+    for row, (first, second) in zip(rows, order, strict=True):
+        # one call sees both answers as A and B; the position of each system is recorded
+        grades = research.judge_pair(
+            judge, row["question"], row["reference"], row[first]["answer"], row[second]["answer"]
+        )
+        row["judge_positions"] = {"A": first, "B": second}
+        row[first]["grades"], row[second]["grades"] = grades.get("A", {}), grades.get("B", {})
+    rows = [r for r in rows if r["single"]["grades"] and r["multi"]["grades"]]
     means = {
         s: {
             k: sum(r[s]["grades"][k] for r in rows) / len(rows)
@@ -66,7 +74,20 @@ def main() -> None:
         "wrote",
         write_result(
             OUT / "step5_research.json",
-            {"questions": len(rows), "mean_grades": means, "rows": rows},
+            {
+                "model": os.environ["FLAB_API_MODEL"],
+                "judge": "the same model that wrote the answers",
+                "questions": len(rows),
+                "mean_grades": means,
+                "total_cost_usd": sum(
+                    r[s]["usage"]["cost"] for r in rows for s in ("single", "multi")
+                ),
+                "mean_tokens": {
+                    s: sum(r[s]["usage"]["in"] + r[s]["usage"]["out"] for r in rows) / len(rows)
+                    for s in ("single", "multi")
+                },
+                "rows": rows,
+            },
         ),
     )
 

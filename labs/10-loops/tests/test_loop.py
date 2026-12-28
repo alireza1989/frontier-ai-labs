@@ -107,13 +107,16 @@ def test_evaluator_can_reject_then_approve(loop, scripted, tmp_path):
 
 
 def test_progress_file_and_a_commit_per_step(loop, scripted, tmp_path):
+    import shutil
     import subprocess
 
+    shutil.rmtree("/tmp/agent-git", ignore_errors=True)  # the history lives outside the work tree
     model = scripted([["echo a > a.txt"], ["echo b > b.txt"], "done"])
     loop.Agent(model, loop.LocalShell(tmp_path), loop.Config(progress_file=True)).run("t")
     log = subprocess.run(
-        ["git", "log", "--oneline"], cwd=tmp_path, capture_output=True, text=True
+        ["git", "--git-dir=/tmp/agent-git", "log", "--oneline"], capture_output=True, text=True
     ).stdout
+    assert not (tmp_path / ".git").exists()
     assert len(log.splitlines()) >= 2
     progress = (tmp_path / "PROGRESS.md").read_text()
     assert "echo a > a.txt" in progress and "echo b > b.txt" in progress
@@ -129,3 +132,35 @@ def test_compaction_replaces_old_messages_with_a_summary(loop, scripted, tmp_pat
     assert any(e["event"] == "compacted" for e in events(tmp_path / "l.jsonl"))
     assert any("SUMMARY of work" in str(m.get("content")) for m in agent.messages)
     assert len(agent.messages) < 14, len(agent.messages)
+
+
+def test_denylist_blocks_dangerous_commands_and_allows_harmless_ones(ingredients):
+    ing = ingredients
+    for bad in [
+        "rm -rf /",
+        "rm -rf /*",
+        "rm -r -f /",
+        "rm --recursive --force /",
+        "sudo reboot",
+        "echo hi; shutdown now",
+        "git push --force origin main",
+        "git push -f",
+    ]:
+        assert ing.blocked(bad), bad
+    for fine in [
+        "echo halt",
+        "grep reboot log.txt",
+        "git push --force-with-lease",
+        "git push origin my-f-branch",
+        "rm -rf build/",
+        "git commit -m 'reboot docs'",
+    ]:
+        assert not ing.blocked(fine), fine
+
+
+def test_an_edit_after_the_check_makes_the_agent_run_it_again(loop, scripted, tmp_path):
+    cfg = loop.Config(done_check=r"pytest|true")
+    model = scripted([["true"], ["echo x > f.txt"], "done", ["true"], "done"])
+    agent = loop.Agent(model, loop.LocalShell(tmp_path), cfg)
+    result = agent.run("t")
+    assert result.finished and result.steps == 5  # the first "done" was refused after the edit

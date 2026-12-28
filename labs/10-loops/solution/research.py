@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
 
@@ -87,23 +88,51 @@ def fetch(url: str, limit: int = 12_000) -> str:
 
 
 class Fetched:
-    """The URLs fetched in one run, shared by every agent in it."""
+    """The URLs fetched in one run, shared by every agent in it, and the tokens and dollars the
+    run used (every sub-agent, the plan and the merge call included)."""
 
     def __init__(self):
         self.urls: set[str] = set()
+        self.usage = {"in": 0, "out": 0, "cost": 0.0, "model_calls": 0}
+        self._lock = threading.Lock()
+
+    def add_usage(self, totals: dict) -> None:
+        with self._lock:
+            for k in self.usage:
+                self.usage[k] += totals[k]
+
+    def add_reply(self, reply: Reply) -> None:
+        self.add_usage(
+            {
+                "in": reply.input_tokens,
+                "out": reply.output_tokens,
+                "cost": reply.cost_usd,
+                "model_calls": 1,
+            }
+        )
 
 
 def make_agent(
     model: Model, fetched: Fetched, search_fn=search, fetch_fn=fetch, steps: int = 12
 ) -> Agent:
-    agent = Agent(model, shell=None, config=Config(max_steps=steps))
+    agent = Agent(model, shell=None, config=Config(max_steps=steps, system=SYSTEM))
 
     def do_fetch(url: str) -> str:
-        fetched.urls.add(url.strip())
+        fetched.urls.add(normal_url(url))
         return fetch_fn(url)
 
     agent.handlers = {"web_search": search_fn, "fetch_page": do_fetch}
     return agent
+
+
+def normal_url(url: str) -> str:
+    """A URL as compared: no fragment, no trailing slash, no markdown or sentence punctuation."""
+    url = url.strip().strip("*<>`'\"").split("#")[0]
+    while url and url[-1] in ".,;:":
+        url = url[:-1]
+    if url.endswith(")") and "(" not in url:  # a closing bracket of the text around it
+        url = url[:-1]
+    return url.rstrip("/")
 
 
 def sources_of(answer: str) -> list[str]:
@@ -113,7 +142,7 @@ def sources_of(answer: str) -> list[str]:
 
 def check_citations(answer: str, fetched: Fetched) -> dict:
     """Which cited URLs were actually fetched, and which were not."""
-    cited = [u.rstrip(".,)") for u in sources_of(answer)]
+    cited = [normal_url(u) for u in sources_of(answer)]
     return {
         "cited": cited,
         "not_fetched": [u for u in cited if u not in fetched.urls],
@@ -124,14 +153,16 @@ def check_citations(answer: str, fetched: Fetched) -> dict:
 def single(model: Model, question: str, **tools) -> tuple[str, Fetched]:
     fetched = Fetched()
     agent = make_agent(model, fetched, **tools)
-    agent.messages = []
-    result = agent.run(f"{SYSTEM}\n\nQuestion: {question}")
+    result = agent.run(f"Question: {question}")
+    fetched.add_usage(agent.totals)
     return result.final_text, fetched
 
 
 def multi(model: Model, question: str, **tools) -> tuple[str, Fetched]:
     """Orchestrator: three sub-questions, three parallel sub-agents, one final answer."""
-    plan = model.complete(
+    fetched = Fetched()
+    plain = getattr(model, "without_tools", lambda: model)()  # no tools for plan and merge
+    reply = plain.complete(
         [
             {
                 "role": "user",
@@ -139,20 +170,23 @@ def multi(model: Model, question: str, **tools) -> tuple[str, Fetched]:
                 f"one per line, no numbering.\n\n{question}",
             }
         ]
-    ).text
-    subs = [s.strip() for s in plan.splitlines() if s.strip()][:3]
-    fetched = Fetched()
+    )
+    fetched.add_reply(reply)
+    lines = (re.sub(r"^\s*(\d+[.)]|[-*])\s*", "", s).strip() for s in reply.text.splitlines())
+    subs = [s for s in lines if s][:3] or [question]  # fall back to the question itself
 
     def work(sub: str) -> str:
         agent = make_agent(model, fetched, **tools)
-        return agent.run(f"{SYSTEM}\n\nQuestion: {sub}").final_text
+        text = agent.run(f"Question: {sub}").final_text
+        fetched.add_usage(agent.totals)
+        return text
 
     with ThreadPoolExecutor(3) as pool:
         findings = list(pool.map(work, subs))
     joined = "\n\n".join(
         f"Sub-question: {s}\nFindings: {f}" for s, f in zip(subs, findings, strict=True)
     )
-    final = model.complete(
+    reply = plain.complete(
         [
             {
                 "role": "user",
@@ -161,24 +195,28 @@ def multi(model: Model, question: str, **tools) -> tuple[str, Fetched]:
                 f"Question: {question}\n\n{joined}",
             }
         ]
-    ).text
-    return final, fetched
+    )
+    fetched.add_reply(reply)
+    return reply.text, fetched
 
 
 JUDGE = (
-    "Grade this answer to a research question against the reference answer. Score each of "
-    "accuracy, citations, completeness and source_quality from 1 to 5. Reply with JSON only: "
-    '{{"accuracy": n, "citations": n, "completeness": n, "source_quality": n}}.\n\n'
-    "Question: {q}\nReference: {ref}\n\nAnswer:\n{answer}"
+    "Grade two answers, A and B, to a research question against the reference answer. For each, "
+    "score accuracy, citations, completeness and source_quality from 1 to 5. Reply with JSON "
+    'only: {{"A": {{"accuracy": n, "citations": n, "completeness": n, "source_quality": n}}, '
+    '"B": {{...the same keys...}}}}.\n\n'
+    "Question: {q}\nReference: {ref}\n\nAnswer A:\n{a}\n\nAnswer B:\n{b}"
 )
 
 
-def judge_blind(model: Model, q: str, ref: str, answer: str) -> dict:
-    """Grade one answer. The judge is not told which system wrote it."""
+def judge_pair(model: Model, q: str, ref: str, first: str, second: str) -> dict:
+    """Grade two answers in one call. The judge sees them as A and B, not which system wrote
+    them; the caller decides which system is A (see blind_order). `model` must have no tools."""
     text = model.complete(
-        [{"role": "user", "content": JUDGE.format(q=q, ref=ref, answer=answer)}]
+        [{"role": "user", "content": JUDGE.format(q=q, ref=ref, a=first, b=second)}]
     ).text
-    return json.loads(re.search(r"\{.*\}", text, flags=re.S).group(0))
+    found = re.search(r"\{.*\}", text, flags=re.S)
+    return json.loads(found.group(0)) if found else {}
 
 
 def blind_order(systems: list[str], n: int, seed: int = 0) -> list[list[str]]:
@@ -190,4 +228,4 @@ def blind_order(systems: list[str], n: int, seed: int = 0) -> list[list[str]]:
     return [rng.sample(systems, len(systems)) for _ in range(n)]
 
 
-__all__ = ["single", "multi", "check_citations", "judge_blind", "blind_order", "Reply"]
+__all__ = ["single", "multi", "check_citations", "judge_pair", "blind_order", "Reply"]

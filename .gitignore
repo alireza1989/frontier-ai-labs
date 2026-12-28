@@ -30,6 +30,8 @@ datasets/
 weights/
 checkpoints/
 outputs/
+# Your own questions for lab 10 step 5 (they may name your field)
+labs/10-loops/questions.json
 wandb/
 *.safetensors
 *.gguf

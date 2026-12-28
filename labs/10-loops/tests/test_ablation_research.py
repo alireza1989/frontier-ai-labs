@@ -118,6 +118,44 @@ def test_multi_agent_runs_three_sub_agents_and_merges():
     assert answer.startswith("Merged") and m.calls == 5  # plan, three sub-agents, merge
 
 
+def test_urls_are_compared_after_normalising():
+    research = mod("research")
+    f = research.Fetched()
+    f.urls.add(research.normal_url("https://en.wikipedia.org/wiki/Python_(programming_language)"))
+    f.urls.add(research.normal_url("https://example.org/a/"))
+    answer = (
+        "x\nSOURCES:\nhttps://en.wikipedia.org/wiki/Python_(programming_language)\n"
+        "**https://example.org/a#part**\n"
+    )
+    assert research.check_citations(answer, f)["ok"]
+
+
+def test_multi_falls_back_to_the_question_and_counts_every_call():
+    research, loop = mod("research"), mod("loop")
+
+    class M:
+        def complete(self, messages):
+            text = messages[-1]["content"]
+            if text.startswith("Split"):
+                return loop.Reply("", [], 5, 1, 0, 0.01)  # the model returned no sub-questions
+            return loop.Reply("ok\nSOURCES:\nhttps://example.org/x", [], 5, 1, 0, 0.01)
+
+    _, fetched = research.multi(M(), "q", search_fn=lambda q: "", fetch_fn=lambda u: "")
+    assert fetched.usage["model_calls"] == 3  # plan, one sub-agent on the question itself, merge
+    assert fetched.usage["cost"] == 0.03
+
+
+def test_judge_pair_reads_both_grades():
+    research, loop = mod("research"), mod("loop")
+
+    class J:
+        def complete(self, messages):
+            assert "Answer A:\nfirst" in messages[0]["content"]
+            return loop.Reply('{"A": {"accuracy": 4}, "B": {"accuracy": 2}}', [], 1, 1)
+
+    assert research.judge_pair(J(), "q", "r", "first", "second")["B"]["accuracy"] == 2
+
+
 def test_blind_order_is_shuffled_and_fixed():
     research = mod("research")
     a = research.blind_order(["single", "multi"], 20)

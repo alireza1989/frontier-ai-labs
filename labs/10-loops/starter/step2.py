@@ -43,6 +43,7 @@ def main() -> None:
         print(result)
     else:
         print(f"picked {len(tasks)} tasks; pass --yes (and set FLAB_API_MODEL) for the paid runs")
+        return  # nothing was measured, so no result file
     print(f"wrote {write_result(OUT / 'step2_baseline.json', result)}")
 
 
