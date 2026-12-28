@@ -8,7 +8,14 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Not started. No step has been written or run yet, so this lab has no results.
+Tier 0 steps 1, 2, 4 and 5 ran on my M1 Pro (16 GB). Step 3 ran only with Qwen3-1.7B on the Mac; the two cheap API models the brief asks for are not run (no API key and no approved cost). Tier 1 and Tier 2 need GPUs and are not written.
+
+Where this differs from the brief:
+- The database is a made-up shop (customers, products, orders, employees), small enough to build in a second. The 300 tasks come from 29 question templates with random parameters, so they are varied in values but not in shape. A model trained on them would learn those shapes.
+- The reward is correctness scaled by format: 0 if wrong, 0.9 if right but not in a ```sql block, 1.0 if right and fenced.
+- Each answer runs on the visible database and on two hidden databases with the same tables and different rows, and has to match the reference on all three. This is what stops a query that copies the reference's values as literals.
+- The multi-turn variant (a `run_sql` tool) is plain Python in `solution/session.py`, not part of the verifiers environment. Only the single-turn environment goes through `vf-validate`.
+- The Harbor benchmark (step 5) is the Harbor option; I did not build the OpenEnv one.
 
 ## Hardware
 
@@ -22,17 +29,20 @@ Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only AP
 
 ## Setup
 
-Status: not tested yet. `uv lock` resolves the pinned packages below for macOS and Linux, but I have not installed them or run any step.
+Steps 1 to 5 ran from this setup on macOS (Apple silicon) with Docker Desktop.
 
 ```bash
 cd labs/09-rl
 uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.lock
 ./run.sh     # lists the steps, the tier of each, and the hardware it needs
+./run.sh step1   # each step then installs its own dependency group on first use
 ```
 
 `uv sync` uses Python 3.12 (from `.python-version`) and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
 
-Tier 0 packages, pinned in `pyproject.toml`: litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
+Tier 0 packages, pinned in `pyproject.toml`: litellm 1.115.0.
+
+Dependency group `local`: mlx-lm 0.32.2 and openai 3.76.1, for step 3's local model. The three groups conflict, so each step runs in its own: `./run.sh` picks the right one. Each lab also installs `flab`, the shared helpers in `common/`.
 
 Dependency group `train`: verifiers 0.5.2.
 
@@ -56,33 +66,43 @@ Each step runs with `./run.sh <step>`. A step that is not written yet prints a m
 
 #### Step 1 · Pick an enterprise-shaped task
 
-Status: not run yet. Needs: laptop CPU. Run: `./run.sh step1`
+Status: ran. Needs: laptop CPU. Run: `./run.sh step1`
 
-Check: Run every reference query and make sure it returns a non-empty result. A task whose reference answer is empty can be passed by doing nothing.
+Writes 300 tasks (100 easy, 100 medium, 100 hard) to `tasks/train.jsonl` (240) and `tasks/heldout.jsonl` (60, 20 per level), and builds the three databases. Check met: every reference query returns rows on all three databases (0 empty), and no task has the same result on all three (0), which is what makes the literal-copy cheat fail. The databases are rebuilt from seeds and are not committed.
+
+Course check: Run every reference query and make sure it returns a non-empty result. A task whose reference answer is empty can be passed by doing nothing.
 
 #### Step 2 · Build it in verifiers
 
-Status: not run yet. Needs: laptop CPU. Run: `./run.sh step2`
+Status: ran. Needs: laptop CPU. Run: `./run.sh step2`
 
-Check: `vf-validate` should score a gold solution 1.0 and an untouched workspace 0.0 before any model is involved.
+`solution/sql_env/` is the environment as a verifiers taskset. `./run.sh step2` runs `vf-validate` (with `--runtime.type subprocess`) on all 240 train and all 60 held-out tasks. Check met: gold is valid on 300 of 300 and noop is valid on 300 of 300, with no errors. That means the reference answer scores 1.0 and an untouched task scores 0.0. It does not test the reward against model output; step 3 and 4 do that.
+
+Course check: `vf-validate` should score a gold solution 1.0 and an untouched workspace 0.0 before any model is involved.
 
 #### Step 3 · Calibrate difficulty
 
-Status: not run yet. Needs: laptop, an API key and Qwen3-1.7B running locally. Run: `./run.sh step3`
+Status: ran with Qwen3-1.7B (4-bit, MLX) only; the API models are not run. Needs: laptop, and an API key for the API part.
 
-Check: Run several samples per task; a pass rate needs repeats, and one sample per task cannot tell 30% from 70%.
+Samples 4 answers per task (temperature 0.7) on the first 40 train tasks of each level (120 tasks), once as single-turn and once with the `run_sql` tool for up to 6 turns. Pass rate is the share of samples with reward at least 0.9. Run `./run.sh step3 --local` (add `--per-level N`); the API part is `./run.sh step3 --api MODEL --yes`, which costs money and has not been run.
+
+Course check: Run several samples per task; a pass rate needs repeats, and one sample per task cannot tell 30% from 70%.
 
 #### Step 4 · Red-team the reward
 
-Status: not run yet. Needs: laptop CPU. Run: `./run.sh step4`
+Status: ran. Needs: laptop CPU. Run: `./run.sh step4`
 
-Check: Open the database read-only (in SQLite, `mode=ro` in the connection URI) and put a timeout on every query, then confirm each cheat scores zero.
+Eight cheats are scored on the 60 held-out tasks: `SELECT *`, an empty result, a literal copy of the reference's values, `DROP TABLE`, `DELETE`, two statements, `ATTACH DATABASE` to create a file, and an endless recursive query. Check met: all eight score 0 on all 60 tasks, the gold answer scores 1.0, no file was created by `ATTACH`, and the databases were unchanged. As a control, the literal copy scores 1.0 on all 60 tasks when only the visible database is used, so the hidden databases are what stop it.
+
+Course check: Open the database read-only (in SQLite, `mode=ro` in the connection URI) and put a timeout on every query, then confirm each cheat scores zero.
 
 #### Step 5 · Make it a benchmark
 
-Status: not run yet. Needs: laptop with Docker. Run: `./run.sh step5`
+Status: ran. Needs: laptop with Docker. Run: `./run.sh step5`
 
-Check: The same task folder should run under both your trainer and Harbor and give the same score for the same answer.
+`./run.sh step5 --docker` writes the 60 held-out tasks in Harbor's task format to `outputs/harbor_tasks/` (not committed) and runs Harbor's oracle on them. Check met: the oracle scores 1.0 on 60 of 60 in Docker, and for 540 answers (the gold answer and the eight cheats, on each of the 60 tasks) the Harbor verifier script gave the same score as the verifiers reward every time. The same-score comparison runs the verifier script locally, not inside Docker; only the oracle run used Docker.
+
+Course check: The same task folder should run under both your trainer and Harbor and give the same score for the same answer.
 
 ### Tier 1 · One or two rented H100s
 
@@ -136,20 +156,37 @@ Status: not run yet. Needs: one 8×H100 node for a day. Run: `./run.sh step14`
 
 ## Lab checks
 
-The course's success criteria for the whole lab. None is met yet.
+The course's success criteria for the whole lab. The red-team suite passes; the 20% to 80% band is only partly met (see Results); the rest needs a GPU.
 
-- [ ] An environment whose base-model pass rate sits between 20% and 80%, with a passing red-team suite.
+- [ ] An environment whose base-model pass rate sits between 20% and 80%, with a passing red-team suite. Red-team suite: passes. Pass rate: the overall single-turn rate is 0.59 for Qwen3-1.7B, but easy tasks are at 0.96 and hard ones at 0.20, so only 24 of 120 sampled tasks are in the band.
 - [ ] A trained model that improves on held-out Harbor tasks, not only on training tasks.
 - [ ] A time-breakdown chart and a sync-versus-async comparison you can explain in two sentences.
 - [ ] A mismatch KL plot with your fix applied, and a predicted-versus-actual plateau.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are none yet.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 28 tests: the task set (300 tasks, the split, rows on every database), the reward (gold, format, row order, wrong answers), every cheat, the read-only and `ATTACH` defences, the time limit, the `run_sql` tool and a scripted multi-turn episode, pass-rate arithmetic, and agreement between the Harbor verifier and the reward. With `FLAB_CODE=starter` the 8 tests that need a TODO piece fail as intended. The `vf-validate` and Docker checks are steps 2 and 5, not tests.
 
 ## Results
 
-None yet. Result files from real runs will go in `results/`, each with the date, hardware, OS, Python version and package versions.
+Everything here is from `results/`, run on an Apple M1 Pro with 16 GB, macOS, Python 3.12.13.
+
+Step 3, Qwen3-1.7B 4-bit (`results/step3_local.json`), 120 tasks (40 per level), 4 samples each, temperature 0.7, no thinking:
+
+| Condition | Mean pass rate | Easy | Medium | Hard | Tasks with a pass rate from 0.2 to 0.8 |
+|---|---|---|---|---|---|
+| single turn | 0.590 | 0.963 | 0.606 | 0.200 | 24 of 120 |
+| multi turn with `run_sql` | 0.206 | 0.275 | 0.181 | 0.163 | 45 of 120 |
+
+What I read from it:
+- The levels are ordered as intended for the single-turn case, but the band is narrow: most easy tasks are solved every time and most hard ones are not solved by a 1.7B model, so only a fifth of the tasks are informative for GRPO. A larger share would need an easier "hard" level or a weaker/stronger model; I did not tune the templates against this result.
+- The multi-turn pass rate is much lower than single-turn. I did not find out why beyond one fix: my first prompt let the model answer with the result of its test query, and I changed the prompt to say the final reply must be the query. After that fix it is still 0.206. I did not look at the transcripts further, so I cannot say whether the cause is the 4-bit model, its tool-calling format, or the 6-turn limit. Treat the multi-turn number as a property of this setup, not of multi-turn SQL.
+- Each pass rate comes from 4 samples, so it can only be 0, 0.25, 0.5, 0.75 or 1; the 0.2 to 0.8 band therefore means 0.25 to 0.75. Counting the same samples again with a different seed would move some tasks across the band.
+- 22,075 output tokens for the single-turn run took 223 s and 72,156 for the multi-turn run took 784 s on this Mac.
+
+Not run: the two cheap API models for step 3 (needs a key and a yes on cost), training and everything in Tier 1 and Tier 2.
+
+The result files are `step1_tasks.json`, `step2_validate.json`, `step3_local.json`, `step4_redteam.json` and `step5_harbor.json`.
 
 ## Links
 

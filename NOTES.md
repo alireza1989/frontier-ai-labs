@@ -461,3 +461,15 @@ Choices that affect the numbers:
 - Samples are cut at 768 new tokens; truncated ones count as wrong unless an answer already appeared.
 - Budget forcing runs in thinking mode at temperature 0.6, with the budget counted over thoughts, forced "Wait" tokens, the forced closing and the answer.
 - Step 6 uses a made-up pile (5,500 order records, about 301,000 Qwen3 tokens) because the brief's long-context data was not specified; the paid comparison is not run.
+
+### Lab 09: the SQL environment uses verifiers' v1 API, and two checks changed the task set (2026-12-28)
+
+verifiers 0.5.2 ships a new `verifiers.v1` API (`Taskset`, `Task`, `TaskData`, `@reward`) and `vf-validate` works on it, so `labs/09-rl/solution/sql_env/` is a v1 taskset. To be found, a taskset has to be importable by its id, so the commands run with `PYTHONPATH=solution:.`. `vf-validate` defaults to a Prime sandbox runtime and asks for a Prime login; the lab passes `--runtime.type subprocess`, which runs the checks locally. The reward and every cheat check live in plain `solution/reward.py` and `solution/redteam.py` with no verifiers import, so the tests and the Harbor verifier use the same function.
+
+Two things the checks found, both fixed in the code:
+- My first task set let a "copy the reference's values as literals" cheat score 1.0 on 2 of the 60 held-out tasks, because their reference result was identical on all three databases. Tasks like that are now dropped when the tasks are made, and a test checks that none is left.
+- The first reward used only `mode=ro`. SQLite's `ATTACH DATABASE` can create a new file even on a read-only connection, so the reward also sets an authorizer that allows only reading.
+
+The multi-turn variant (a `run_sql` tool) is plain Python in `solution/session.py`, used by step 3, and is not a verifiers environment: running it through verifiers needs a model and a harness, which `vf-validate` does not use. My first multi-turn prompt did not say that the final reply must be the query, and the 1.7B model answered with the result of its test query instead; the prompt now says so.
+
+The brief asks for two cheap API models in the calibration. Without a key and a yes on cost, step 3 ran only on Qwen3-1.7B (4-bit, MLX) locally.
