@@ -18,3 +18,8 @@ known-first-party = ["flab"]
 "labs/*/starter/*.py" = ["F841", "F401"]
 # Lab 12's taskgen.py holds whole files (tests, shell scripts) as strings, with long lines.
 "labs/12-evaluation/*/taskgen.py" = ["E501"]
+# Lab 14's site.py is HTML in strings, and its scripted agents and step runners define small
+# closures inside loops that run before the loop moves on.
+"labs/14-computer-use/*/site.py" = ["E501"]
+"labs/14-computer-use/*/harbor_tasks.py" = ["E501"]
+"labs/14-computer-use/**/*.py" = ["E731", "B023"]

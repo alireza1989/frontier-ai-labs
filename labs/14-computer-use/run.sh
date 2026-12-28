@@ -28,10 +28,19 @@ STEPS=(
 # shellcheck source-path=SCRIPTDIR
 source ../../scripts/lab.sh
 
+run_step_group() {
+    local pkg
+    pkg=$(code_package)
+    echo "== $LAB $1 ($pkg, group $UV_RUN_GROUP)"
+    PYTHONPATH="." uv run --group "$UV_RUN_GROUP" python -m "$pkg.$1" "${@:2}"
+}
+
 # A written step gets its own line above the last one, for example:
 #   step1 | step2) run_step "$1" "${@:2}" ;;
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step2 | step3 | step4 | step5 | step6) UV_RUN_GROUP=web run_step_group "$1" "${@:2}" ;;
+    step7 | step8 | step9) UV_RUN_GROUP=documents run_step_group "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac

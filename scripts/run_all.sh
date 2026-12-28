@@ -21,6 +21,8 @@ export FLAB_SMALL=1
 STEPS=(
     "09-rl step1"
     "09-rl step4"
+    "14-computer-use step8"
+    "14-computer-use step9 --check"
     "01-gpu step1"
     "08-thinking step2"
     "02-attention step1"
