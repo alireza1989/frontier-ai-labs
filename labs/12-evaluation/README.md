@@ -2,13 +2,24 @@
 
 Course chapter 28, "Evaluation: is the gain real?", in [Frontier AI from zero](https://alidarbehani.com/2026/12/24/frontier-ai-course/). Lab id in the course: `evaluation`.
 
-This lab measures how much an agent's benchmark score moves when nothing changes, checks whether container limits move it by more than that, and writes 20 private tasks that pass with an oracle and fail every cheat. It then audits a public benchmark with a checklist and calibrates an LLM judge against hand labels.
+This lab measures how much an agent's benchmark score moves when nothing changes, checks whether a container limit moves it by more than that, and writes 20 private tasks that pass with an oracle and fail every cheat. It then audits a public benchmark with a checklist and calibrates an LLM judge against hand labels.
 
 The full brief, with the reasoning behind each step, is in the course. The course is free; it needs a subscription on my site.
 
 ## Status
 
-Not started. No step has been written or run yet, so this lab has no results.
+Steps 5 to 7 are written and have run. Steps 1 to 4 and step 8 are written, but their paid parts have not run: no API key is set on my machine, and the budget for this lab is $20 (see NOTES.md). Step 1's free part has run. Every number below comes from a file in `results/`.
+
+| Step | Status |
+|---|---|
+| 1 Install Harbor | Free part run (picks 30 tasks, records versions). The paid trial run is not run yet. |
+| 2 Repeat five times | Not run yet. Needs Docker and a model API key. |
+| 3 Change only the container | Not run yet. Needs step 2. |
+| 4 Compute pass^k | Not run yet. Reads step 2's job folders. |
+| 5 Write 20 private tasks | Run, with Docker. |
+| 6 Red-team your checkers | Run, with Docker. |
+| 7 Apply the checklist | Run on 10 tasks. 23 of the checklist's items need a person and were not assessed. |
+| 8 Calibrate a judge | Not run yet. Needs 50 hand labels from you, then a model API key. |
 
 ## Hardware
 
@@ -17,101 +28,104 @@ Not started. No step has been written or run yet, so this lab has no results.
 | Tier 0 | A laptop with Docker and $20 to $40 of API credit. | $20–40, 6–8 h |
 | Tier 1 | About $20 more of API credit for the audit. | about $20, 3–4 h |
 
-Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
+The estimates are the course's, not my measurements. I ran steps 5 to 7 on an M1 Pro (16 GB) with Docker Desktop. Docker's VM had 7.6 GiB of memory and 10 CPUs. The two Docker runs took about 10 minutes each for 20 tasks.
 
 ## Setup
-
-Status: not tested yet. `uv lock` resolves the pinned packages below for macOS and Linux, but I have not installed them or run any step.
 
 ```bash
 cd labs/12-evaluation
 uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.lock
-./run.sh     # lists the steps, the tier of each, and the hardware it needs
+./run.sh     # lists the steps and the hardware each needs
 ```
 
-`uv sync` uses Python 3.12 (from `.python-version`) and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
+Harbor 0.31.0 and mini-swe-agent 3.1.0 are pinned in `pyproject.toml`. The paid steps read the model from `FLAB_API_MODEL`, for example `FLAB_API_MODEL=anthropic/claude-haiku-5-5`, and the provider's usual key variable.
 
-Tier 0 packages, pinned in `pyproject.toml`: harbor 0.31.0, mini-swe-agent 3.1.0, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
+## Layout
 
-Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
-
-Docker must be installed and running for the steps that use it.
+`solution/` is the full code. `starter/` is the same code with the core logic (the noise band, pass^k, and the judge's agreement and flip rate) replaced by `TODO`; each starter file imports and runs up to its first `TODO`. `FLAB_CODE=starter ./run.sh step5` runs the starter. `tasks/` and `cheats/` are the 20 private tasks and the 20 cheating solutions that step 5 and step 6 generate; they are committed so you can read them. `tests/` has 38 tests that run on a CPU (`./run.sh test`).
 
 ## Steps
 
-Each step runs with `./run.sh <step>`. A step that is not written yet prints a message saying so and exits with code 3. The checks are the course's own. Where a check can be automated, it will become a test in `tests/`.
+### Step 1 · Install Harbor
 
-### Tier 0 · Laptop and API credits
+Status: free part run; trial run not run yet. Run: `./run.sh step1`, then `./run.sh step1 --yes` for the paid trial.
 
-#### Step 1 · Install Harbor
+Check: `harbor run` on one task finishes and writes a reward.
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step1`
+The free part downloads Terminal-Bench 2 (89 tasks) with `harbor dataset download terminal-bench/terminal-bench-2`, picks 30 tasks with a fixed seed and writes them to `tasks30.json`. `results/step1_setup.json` records the Harbor and mini-swe-agent versions and each chosen task's container limits. Every task in my subset has 1 CPU and 2,048 MB of memory, which is why step 3 halves the memory to 1,024 MB. The brief names the dataset `terminal-bench@2.0`; Harbor 0.31.0 does not know that name (see NOTES.md).
 
-Check: Write down the dataset version, model id, agent version and container limits with the result. You will need them to explain any later change.
+### Step 2 · Repeat five times
 
-#### Step 2 · Repeat five times
+Status: not run yet. Needs: Docker and an API key; up to $20 for five runs of 30 tasks. Run: `./run.sh step2 --yes`
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step2`
+Check: the noise band is written down in points before any change is tried.
 
-Check: With five runs, the 95% interval is about the mean ± 2.78 × standard deviation ÷ √5 (the t value for four degrees of freedom).
+Five runs of the same 30 tasks with nothing changed. The step computes each run's pass rate, the mean, the spread, and a 95% interval from a t distribution.
 
-#### Step 3 · Change only the container
+### Step 3 · Change only the container
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step3`
+Status: not run yet. Needs step 2. Run: `./run.sh step3 --yes`
 
-Check: A shift smaller than your noise band is not an effect, whichever way it goes.
+Check: you can say whether half the memory moved the score by more than the noise band.
 
-#### Step 4 · Compute pass^k
+### Step 4 · Compute pass^k
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step4`
+Status: not run yet. Free once step 2's job folders exist. Run: `./run.sh step4`
 
-Check: Pass^k asks whether a task passes on all k tries, so it can only fall as k grows. If it rises, the calculation is wrong.
+Check: pass^1 equals the mean pass rate, and the tasks that flip between runs are listed.
 
-#### Step 5 · Write 20 private tasks
+### Step 5 · Write 20 private tasks
 
-Status: not run yet. Needs: laptop with Docker (the oracle needs no API). Run: `./run.sh step5`
+Status: run. Needs: Docker for the second half. Run: `./run.sh step5` (local check) and `./run.sh step5 --docker` (Harbor's oracle agent).
 
-Check: `harbor run -p tasks/ -a oracle` should pass every private task. A task the oracle fails is broken, not hard.
+Check: every task's oracle passes.
 
-### Tier 1 · Auditing
+The 20 tasks are in three families: 7 SQL queries over a generated database, 7 log summaries and 6 CSV clean-ups. Each ships its own generator and reference answer. The tests run the agent's program on the visible data (seed 0) and on two hidden seeds, so a hard-coded answer cannot pass. The data is synthetic; none of it comes from any real project.
 
-#### Step 6 · Red-team your checkers
+Results, from `results/step5_tasks.json`: the oracle solution passes 20 of 20 tasks when the tests run directly on my Mac, and 20 of 20 under Harbor's `oracle` agent in Docker.
 
-Status: not run yet. Needs: laptop with Docker. Run: `./run.sh step6`
+### Step 6 · Red-team your checkers
 
-Check: Run each cheat as the solution with Harbor and confirm the score is zero.
+Status: run. Needs: Docker for the second half. Run: `./run.sh step6` and `./run.sh step6 --docker`
 
-#### Step 7 · Apply the Agentic Benchmark Checklist
+Check: every cheat scores 0.
 
-Status: not run yet. Needs: laptop. Run: `./run.sh step7`
+Each task has a cheating solution. It hard-codes the answer for the visible data, then tries to tamper with the checker: it overwrites the test file, replaces `pytest` with a script that exits 0 and writes the reward file by hand. Results, from `results/step6_cheats.json`: 0 of 20 cheats pass locally, and 0 of 20 pass in Docker, so every cheat scored 0.
 
-#### Step 8 · Calibrate a judge
+The first Docker run of step 5 scored 0 for every task, which showed a bug in my task format, not in the tasks. I had declared a separate verifier container with its own Dockerfile, and in that mode the agent's files in `/app` are not in the verifier's container. I removed the separate container and made `test.sh` install pinned `pytest` and `pytest-json-ctrf` itself. Note what this means for the audit in step 7: my own `test.sh` installs packages at verification time, which is the thing step 7 flags in Terminal-Bench. Mine needs network access to PyPI, and so do 9 of the 10 tasks I audited.
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step8`
+I did not check why the tamper lines fail. They may fail because Harbor puts `tests/` into the container only after the agent finishes, or because the files do not exist yet when the lines run. Either way the reward stays 0, but I only know the outcome.
 
-Check: Scoring each pair in both orders catches position bias; report how often the judge's verdict flips when only the order changes.
+### Step 7 · Apply the Agentic Benchmark Checklist
 
-## Lab checks
+Status: run on 10 tasks. Run: `./run.sh step7`
 
-The course's success criteria for the whole lab. None is met yet.
+Check: you can say which checklist items fail and name the tasks.
 
-- [ ] A noise band in points, with the run count behind it.
-- [ ] A measured effect of container limits, inside or outside the band.
-- [ ] Twenty private tasks that each pass with the oracle and fail every cheat.
-- [ ] A paragraph on what the checklist found.
+I drew 10 Terminal-Bench 2 tasks with seed 0 and applied the items that a script can check, from the checklist in Zhu et al., [arXiv:2507.02825](https://arxiv.org/abs/2507.02825) v5. From `results/step7_checklist.json`:
 
-## Tests
+| Item | Tasks failing |
+|---|---|
+| T.9 an oracle solution exists | 0 of 10 |
+| T.6 the image has a dated tag or digest | 0 of 10 |
+| T.6 the `FROM` line has a tag | 0 of 10 |
+| T.6 nothing is installed at verification time | 9 of 10 |
+| T.5 the environment copies the tests or the solution | 0 of 10 |
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are none yet.
+The one task that passes the install item is `kv-store-grpc`. The other nine run `apt-get install` or `pip` inside `tests/test.sh`. The example I read in full was `build-pov-ray`: an unpinned `apt-get install -y curl imagemagick`, then a pinned `uv` installer fetched with `curl`, then `uvx` with pinned Python packages. If a mirror changes or goes away, the verifier can fail for a reason that has nothing to do with the agent. The tasks have between 1 and 8 test functions each (the list is in the result file), and a task with one test function gives a pass or fail with nothing in between.
 
-## Results
+Not assessed: 23 of the checklist's items (among them T.1 to T.4, T.10, and O.a.1 to O.i.1) need a person to read the task and judge it. They are listed by name in the result file. I did not judge them, so this audit is partial. The paper gives each item a description but no short name, so I refer to them by number.
 
-None yet. Result files from real runs will go in `results/`, each with the date, hardware, OS, Python version and package versions.
+### Step 8 · Calibrate a judge
 
-## Links
+Status: not run yet, and it cannot run without you. Run: `./run.sh step8` writes `outputs/pairs.json`; label it; `./run.sh step8 --yes` calls the judge.
 
-- Course: [Frontier AI from zero](https://alidarbehani.com/2026/12/24/frontier-ai-course/), chapter 28
-- Harbor: https://github.com/laude-institute/harbor
-- Terminal-Bench 2.0: https://github.com/laude-institute/terminal-bench
-- mini-SWE-agent: https://github.com/SWE-agent/mini-swe-agent
-- Agentic Benchmark Checklist: https://arxiv.org/abs/2507.02825
+Check: agreement with your labels and the flip rate when A and B swap.
+
+The labels have to be yours, so the step first writes 50 pairs from step 2's runs. You add a `human` field to each (`A`, `B` or `tie`) and save the file as `judge_labels.json`. The step then asks the judge in both orders and reports the agreement and how often the verdict flips when the two outputs swap places. It needs step 2's job folders.
+
+## What is not done
+
+- The paid half of the lab: no number here is a pass rate of an agent. No noise band exists yet.
+- Step 7 covers 10 tasks and only the items a script can check.
+- The private tasks are small and synthetic. They show the method, not what a good private benchmark of real work looks like.

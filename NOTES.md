@@ -293,6 +293,20 @@ Evaluation: `lerobot-eval` can't delay an inference or choose when the next one 
 
 Latency: it is simulated, not slept. One step is 100 ms, so the delays are 0, 1, 2 and 4 steps. In the synchronous loop the arm holds still while the policy thinks. In the asynchronous loop the next chunk is requested as the current one starts, and its first `delay` actions are dropped. The brief doesn't say how to handle the actions that are already stale when a late chunk arrives; dropping them is my choice, and `rollout.py` explains it. The policy runs 25 of its 50 actions per inference in this step, so that both loops run the same number of actions per inference at every delay and there is room behind the dropped ones.
 
+### Lab 12 downloads Terminal-Bench 2 as `terminal-bench/terminal-bench-2` (2026-12-27)
+
+The brief runs `harbor run -d terminal-bench@2.0`. Harbor 0.31.0's registry has no dataset by that name. The name that works is `terminal-bench/terminal-bench-2` (there is also `-2-1`), and `harbor dataset download terminal-bench/terminal-bench-2 -o <dir>` gives 89 tasks. The code uses that name and runs the downloaded folder with `-p`.
+
+### Lab 12's private tasks are synthetic, and the verifier installs its own pytest (2026-12-27)
+
+The brief asks for 20 tasks from my own work. I did not use any of my own work for this lab. The 20 tasks are generated: SQL queries over a seeded database, log summaries and CSV clean-ups, each with hidden seeds so a hard-coded answer fails. They show the method, not a real private benchmark.
+
+My first task format declared a separate verifier container. In Harbor 0.31.0 that container does not see the agent's files in `/app`, so every oracle scored 0 in Docker (the same tasks passed when the tests ran directly). I removed the separate container and made `tests/test.sh` install pinned `pytest` and `pytest-json-ctrf`. The ruff config skips `labs/*/tasks` and `labs/*/cheats`, which are generated copies, and allows long lines in lab 12's `taskgen.py`, which holds whole files as strings.
+
+### Lab 12 step 7 finding: 9 of 10 audited Terminal-Bench 2 tasks install packages in `test.sh` (2026-12-27)
+
+Of the 10 tasks I drew with seed 0, nine fetch packages while the verifier runs (`apt-get install`, `pip` or an installer fetched with `curl`). Image tags are dated and no task copies its tests or solution into the environment. Only the checks a script can make were run; 23 items need a person.
+
 ### Phase 2 API budget (2026-12-26)
 
 Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API calls in all. Each lab's share is the low end of the course's Tier 0 cost estimate, and at least $5: lab 08 $5, lab 09 $5, lab 10 $20, lab 11 $30, lab 12 $20, lab 14 $20, lab 21 $5, and $5 each for the answering steps of lab 13, the SQL simulator in lab 17 and the labelling step of lab 04. Development runs use cheap models. No single run costs more than $5 unless I approve it first, and a lab that would go over its share stops until I decide. Each result file records the model ids and the dollar cost, and each lab README gives the lab's total.

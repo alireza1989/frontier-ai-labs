@@ -46,6 +46,8 @@ STEPS=(
     "13-retrieval step2"
     "13-retrieval step3"
     "13-retrieval step4"
+    "12-evaluation step5"
+    "12-evaluation step6"
     "20-interpretability step3"
     "15-images step2 --device cpu"
     "15-images step3 --device cpu"
