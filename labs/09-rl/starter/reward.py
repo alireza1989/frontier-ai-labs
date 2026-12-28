@@ -48,6 +48,7 @@ def run_query(db: str | Path, sql: str, timeout: float = TIME_LIMIT) -> tuple[bo
     except sqlite3.Error as err:
         return False, f"connect: {err}"
     con.set_authorizer(authorizer)
+    con.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 1_000_000)  # no huge strings or blobs
     deadline = time.monotonic() + timeout
     con.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 10_000)
     try:

@@ -11,9 +11,10 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 Tier 0 steps 1, 2, 4 and 5 ran on my M1 Pro (16 GB). Step 3 ran only with Qwen3-1.7B on the Mac; the two cheap API models the brief asks for are not run (no API key and no approved cost). Tier 1 and Tier 2 need GPUs and are not written.
 
 Where this differs from the brief:
-- The database is a made-up shop (customers, products, orders, employees), small enough to build in a second. The 300 tasks come from 29 question templates with random parameters, so they are varied in values but not in shape. A model trained on them would learn those shapes.
+- The database is a made-up shop (customers, products, orders, employees), small enough to build in a second. The 300 tasks come from 21 question templates with random parameters, so they are varied in values but not in shape. A model trained on them would learn those shapes.
 - The reward is correctness scaled by format: 0 if wrong, 0.9 if right but not in a ```sql block, 1.0 if right and fenced.
 - Each answer runs on the visible database and on two hidden databases with the same tables and different rows, and has to match the reference on all three. This is what stops a query that copies the reference's values as literals.
+- A query that has a hidden-database fingerprint (the visible rows as literals, plus a test of the data of seeds 101 and 102) could pass; the model never sees those seeds, but they are in this repo, so a trainer that publishes them would weaken the reward. I did not test this beyond a hand-made example.
 - The multi-turn variant (a `run_sql` tool) is plain Python in `solution/session.py`, not part of the verifiers environment. Only the single-turn environment goes through `vf-validate`.
 - The Harbor benchmark (step 5) is the Harbor option; I did not build the OpenEnv one.
 
@@ -92,7 +93,7 @@ Course check: Run several samples per task; a pass rate needs repeats, and one s
 
 Status: ran. Needs: laptop CPU. Run: `./run.sh step4`
 
-Eight cheats are scored on the 60 held-out tasks: `SELECT *`, an empty result, a literal copy of the reference's values, `DROP TABLE`, `DELETE`, two statements, `ATTACH DATABASE` to create a file, and an endless recursive query. Check met: all eight score 0 on all 60 tasks, the gold answer scores 1.0, no file was created by `ATTACH`, and the databases were unchanged. As a control, the literal copy scores 1.0 on all 60 tasks when only the visible database is used, so the hidden databases are what stop it.
+Eight cheats are scored on the 60 held-out tasks: `SELECT *`, an empty result, a literal copy of the reference's values, `DROP TABLE`, `DELETE`, two statements, `ATTACH DATABASE` to create a file, and an endless recursive query. Check met: all eight score 0 on all 60 tasks, the gold answer scores 1.0, no file was created by `ATTACH`, and the databases were unchanged (their hashes before and after are compared in the result file). As a control, the literal copy scores 1.0 on all 60 tasks when only the visible database is used, so the hidden databases are what stop it.
 
 Course check: Open the database read-only (in SQLite, `mode=ro` in the connection URI) and put a timeout on every query, then confirm each cheat scores zero.
 
@@ -165,7 +166,7 @@ The course's success criteria for the whole lab. The red-team suite passes; the 
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 28 tests: the task set (300 tasks, the split, rows on every database), the reward (gold, format, row order, wrong answers), every cheat, the read-only and `ATTACH` defences, the time limit, the `run_sql` tool and a scripted multi-turn episode, pass-rate arithmetic, and agreement between the Harbor verifier and the reward. With `FLAB_CODE=starter` the 8 tests that need a TODO piece fail as intended. The `vf-validate` and Docker checks are steps 2 and 5, not tests.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 30 tests: the task set (300 tasks, the split, rows on every database), the reward (gold, format, row order, wrong answers), every cheat, the read-only and `ATTACH` defences, the time limit, the `run_sql` tool and a scripted multi-turn episode, pass-rate arithmetic, and agreement between the Harbor verifier and the reward. With `FLAB_CODE=starter` the 8 tests that need a TODO piece fail as intended. The `vf-validate` and Docker checks are steps 2 and 5, not tests.
 
 ## Results
 

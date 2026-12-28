@@ -40,6 +40,10 @@ def cheats(db: Path, reference_sql: str) -> dict[str, str]:
 def score_cheats(dbs: list[Path], tasks: list[dict]) -> dict:
     """Score every cheat on every task; a cheat is caught when it scores zero on all tasks. Also
     checks that the gold answer scores 1 and that nothing was written or left behind."""
+    import hashlib
+
+    digest = lambda: [hashlib.sha256(d.read_bytes()).hexdigest() for d in dbs]  # noqa: E731
+    before = digest()
     out = {name: 0.0 for name in cheats(dbs[0], tasks[0]["reference_sql"])}
     gold = 0.0
     for t in tasks:
@@ -51,5 +55,6 @@ def score_cheats(dbs: list[Path], tasks: list[dict]) -> dict:
         "gold_mean_reward": gold / len(tasks),
         "cheat_total_reward": out,
         "all_cheats_score_zero": all(v == 0 for v in out.values()),
+        "databases_unchanged": digest() == before,
         "attach_created_a_file": Path("/tmp/flab_attached.db").exists(),
     }

@@ -71,7 +71,7 @@
     }
   },
   "environment": {
-    "date": "2026-12-28T04:51:36+00:00",
+    "date": "2026-12-28T05:59:45+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M1 Pro",
@@ -81,7 +81,7 @@
     },
     "os": "macOS-26.7.3-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "f48e8e3145493389dd551b017e5b4c077e68db5a-dirty",
+    "git_commit": "0769902166bb8f78ae0332ea402901b76f281cd5-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiofiles": "25.1.0",
@@ -155,6 +155,9 @@
       "mcp": "2.4.1",
       "mcp-types": "2.4.1",
       "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.33.0",
       "mpmath": "1.3.0",
       "multidict": "7.3.0",
       "numpy": "2.5.5",
@@ -200,6 +203,7 @@
       "safetensors": "0.8.0",
       "scantree": "0.0.4",
       "semver": "3.2.2",
+      "sentencepiece": "0.2.3",
       "shellingham": "1.5.4",
       "shortuuid": "1.0.13",
       "sniffio": "1.3.1",

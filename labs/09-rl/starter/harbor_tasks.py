@@ -75,8 +75,11 @@ try:
     answer = Path(sys.argv[1]).read_text()
 except OSError:
     answer = ""
-# The file holds the bare query, so it is scored as the fenced answer it stands for.
-print(reward(dbs, "```sql\\n" + answer + "\\n```", (here / "reference.sql").read_text()))
+# A bare query is scored as the fenced answer it stands for; a file that already has a fence is
+# scored as it is.
+if "```" not in answer:
+    answer = "```sql\\n" + answer + "\\n```"
+print(reward(dbs, answer, (here / "reference.sql").read_text()))
 '''
 
 DOCKERFILE = """FROM python:3.12-slim

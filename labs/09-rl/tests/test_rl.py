@@ -183,3 +183,28 @@ def test_no_task_has_the_same_result_on_every_database(all_tasks, dbs, reward_mo
             repr(sorted(map(repr, reward_mod.run_query(d, t["reference_sql"])[1]))) for d in dbs
         }
         assert len(seen) > 1, t["id"]
+
+
+def test_the_harbor_verifier_accepts_a_file_that_has_its_own_fence(all_tasks, dbs, tmp_path):
+    import subprocess
+    import sys
+
+    from tests.conftest import load
+
+    h = load("harbor_tasks")
+    t = all_tasks[5]
+    d = h.write_task(tmp_path, t, dbs)
+    f = tmp_path / "a.sql"
+    f.write_text(fenced(t["reference_sql"]))
+    out = subprocess.run(
+        [sys.executable, str(d / "tests" / "verify.py"), str(f)],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert float(out) == 1.0
+
+
+def test_a_huge_string_is_refused(dbs, reward_mod):
+    ok, _ = reward_mod.run_query(dbs[0], "SELECT length(randomblob(900000000))")
+    assert not ok
