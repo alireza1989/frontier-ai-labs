@@ -27,6 +27,7 @@ def main() -> None:
     model, tasks = bench.need_api(), bench.subset()
     runs = [bench.run_job(f"run{i}", tasks, model) for i in range(1, bench.REPEATS + 1)]
     jobs = [stats.read_job(r) for r in runs]
+    assert all(len(j) == len(tasks) for j in jobs), "a run has missing trials; run step 2 again"
     scores = [sum(t["reward"] >= 1.0 for t in j.values()) / len(j) for j in jobs]
     band = stats.noise_band(scores)
     cost = sum(t["cost_usd"] or 0.0 for j in jobs for t in j.values())

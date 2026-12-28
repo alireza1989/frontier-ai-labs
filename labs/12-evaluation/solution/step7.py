@@ -56,6 +56,9 @@ NOT_ASSESSED = [
     "O.h.2",
     "O.i.1",
 ]
+# A heuristic: an install command anywhere in test.sh, or a download with curl or wget. A curl
+# used only as a test call would also match; I checked the ten tasks by hand and every failure
+# has a real apt-get, pip or installer line.
 UNPINNED_INSTALL = re.compile(r"pip3? install(?![^\n]*==)|apt(-get)? install|curl |wget ")
 
 

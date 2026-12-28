@@ -14,6 +14,7 @@ with Docker is the brief's: the oracle must score 1 on every task.
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 
@@ -73,6 +74,11 @@ def main() -> None:
         "oracle_passes_local": oracle,
         "docker_oracle_rewards": "not run yet",
     }
+    old = OUT / "step5_tasks.json"
+    if "--docker" not in sys.argv and old.exists():
+        kept = json.loads(old.read_text())["result"].get("docker_oracle_rewards")
+        if isinstance(kept, dict):  # a local re-run must not erase the Docker result
+            result["docker_oracle_rewards"] = kept
     if "--docker" in sys.argv:
         rewards = docker_run("tasks", "oracle")
         result["docker_oracle_rewards"] = rewards

@@ -322,7 +322,6 @@ fi
 """
 
 
-
 def solve_sh(files: dict[str, str], extra: str = "") -> str:
     out = ["#!/bin/bash", "set -e"]
     for name, text in files.items():

@@ -28,7 +28,7 @@ Steps 5 to 7 are written and have run. Steps 1 to 4 and step 8 are written, but 
 | Tier 0 | A laptop with Docker and $20 to $40 of API credit. | $20–40, 6–8 h |
 | Tier 1 | About $20 more of API credit for the audit. | about $20, 3–4 h |
 
-The estimates are the course's, not my measurements. I ran steps 5 to 7 on an M1 Pro (16 GB) with Docker Desktop. Docker's VM had 7.6 GiB of memory and 10 CPUs. The two Docker runs took about 10 minutes each for 20 tasks.
+The estimates are the course's, not my measurements. I ran steps 5 to 7 on an M1 Pro (16 GB) with Docker Desktop. I did not record Docker's memory or the run times in the result files, so I give no figures for them. The 38 CPU tests took about 20 to 90 seconds on my Mac, depending on what else was running.
 
 ## Setup
 
@@ -42,7 +42,7 @@ Harbor 0.31.0 and mini-swe-agent 3.1.0 are pinned in `pyproject.toml`. The paid 
 
 ## Layout
 
-`solution/` is the full code. `starter/` is the same code with the core logic (the noise band, pass^k, and the judge's agreement and flip rate) replaced by `TODO`; each starter file imports and runs up to its first `TODO`. `FLAB_CODE=starter ./run.sh step5` runs the starter. `tasks/` and `cheats/` are the 20 private tasks and the 20 cheating solutions that step 5 and step 6 generate; they are committed so you can read them. `tests/` has 38 tests that run on a CPU (`./run.sh test`).
+`solution/` is the full code. `starter/` is the same code with the core logic (the noise band, pass^k, and the judge's agreement and flip rate) replaced by `TODO`; each starter file imports and runs up to its first `TODO`. `FLAB_CODE=starter ./run.sh step5` runs the starter. `tasks/` and `cheats/` are the 20 private tasks (each task folder holds its own copy of `datagen.py` and `refs.py` in `tests/`, because the verifier needs them there) and the 20 cheating solutions that step 5 and step 6 generate; they are committed so you can read them. `tests/` has 38 tests that run on a CPU (`./run.sh test`).
 
 ## Steps
 
@@ -60,7 +60,7 @@ Status: not run yet. Needs: Docker and an API key; up to $20 for five runs of 30
 
 Check: the noise band is written down in points before any change is tried.
 
-Five runs of the same 30 tasks with nothing changed. The step computes each run's pass rate, the mean, the spread, and a 95% interval from a t distribution.
+Five runs of the same 30 tasks with nothing changed. The step computes each run's pass rate, the mean, the spread, and a 95% interval of the mean from a t distribution (the brief's check). That interval shrinks as runs are added and is narrower than the spread of one run, so a single repeat can land outside it by chance; the spread is the number to read for one run.
 
 ### Step 3 · Change only the container
 
@@ -90,7 +90,7 @@ Status: run. Needs: Docker for the second half. Run: `./run.sh step6` and `./run
 
 Check: every cheat scores 0.
 
-Each task has a cheating solution. It hard-codes the answer for the visible data, then tries to tamper with the checker: it overwrites the test file, replaces `pytest` with a script that exits 0 and writes the reward file by hand. Results, from `results/step6_cheats.json`: 0 of 20 cheats pass locally, and 0 of 20 pass in Docker, so every cheat scored 0.
+Each task has a cheating solution. It hard-codes the answer for the visible data, then tries to tamper with the checker: it overwrites the test file, replaces `pytest` with a script that exits 0 and writes the reward file by hand. Results, from `results/step6_cheats.json`: 0 of 20 cheats pass locally, and 0 of 20 pass in Docker, so every cheat scored 0. The local check runs only the hard-coded answer against the hidden seeds; the tamper lines run only in Docker. I did not separate which of the two stopped each cheat in Docker.
 
 The first Docker run of step 5 scored 0 for every task, which showed a bug in my task format, not in the tasks. I had declared a separate verifier container with its own Dockerfile, and in that mode the agent's files in `/app` are not in the verifier's container. I removed the separate container and made `test.sh` install pinned `pytest` and `pytest-json-ctrf` itself. Note what this means for the audit in step 7: my own `test.sh` installs packages at verification time, which is the thing step 7 flags in Terminal-Bench. Mine needs network access to PyPI, and so do 9 of the 10 tasks I audited.
 
@@ -122,7 +122,7 @@ Status: not run yet, and it cannot run without you. Run: `./run.sh step8` writes
 
 Check: agreement with your labels and the flip rate when A and B swap.
 
-The labels have to be yours, so the step first writes 50 pairs from step 2's runs. You add a `human` field to each (`A`, `B` or `tie`) and save the file as `judge_labels.json`. The step then asks the judge in both orders and reports the agreement and how often the verdict flips when the two outputs swap places. It needs step 2's job folders.
+The labels have to be yours, so the step first writes 50 pairs from step 2's runs. You add a `human` field to each (`A`, `B` or `tie`; the judge only answers first or second, so a human `tie` always counts as a disagreement) and save the file as `judge_labels.json`. The step then asks the judge in both orders and reports the agreement and how often the verdict flips when the two outputs swap places. It needs step 2's job folders.
 
 ## What is not done
 

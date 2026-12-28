@@ -49,7 +49,9 @@ def noise_band(scores: list[float]) -> dict:
 
 def outside_band(new_scores: list[float], band: dict) -> bool:
     """Is the mean of `new_scores` outside the baseline's interval? Inside means the change is not
-    an effect, whichever way it goes."""
+    an effect, whichever way it goes. Note: the band is the 95% interval of the baseline's mean,
+    the brief's check. It narrows as runs are added, and it is narrower than the spread of one
+    run, so a single repeat can land outside it by chance."""
     mean = sum(new_scores) / len(new_scores)
     return not (band["lo"] <= mean <= band["hi"])
 

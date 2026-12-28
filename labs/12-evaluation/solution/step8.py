@@ -30,11 +30,12 @@ def build_pairs(seed: int = 0) -> list[dict]:
     by_task: dict[str, list[tuple[float, str]]] = {}
     for i in range(1, bench.REPEATS + 1):
         folder = bench.JOBS / f"run{i}"
+        rewards = stats.read_job(folder)
         for path in sorted(folder.glob("*/result.json")):
             r = json.loads(path.read_text())
             log = path.parent / "agent" / "trajectory.json"
             text = log.read_text()[-3000:] if log.exists() else ""
-            reward = stats.read_job(folder)[r["trial_name"]]["reward"]
+            reward = rewards[r["trial_name"]]["reward"]
             by_task.setdefault(r["task_name"], []).append((reward, text))
     pairs = []
     for task, runs in sorted(by_task.items()):
