@@ -51,12 +51,14 @@ def test_the_task_has_one_wrong_test_and_four_right_ones(tmp_path):
     shutil.copytree(h.TASK_DIR / "tests", tmp_path / "tests")
     s = mod("scripted").WRITE
     body = s.split("<<'EOF'\n")[1].split("\nEOF")[0]
-    (tmp_path / "durations.py").write_text(body + "\n")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "durations.py").write_text(body + "\n")
     done = subprocess.run(
         [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests"],
         cwd=tmp_path,
         capture_output=True,
         text=True,
+        env={**os.environ, "PYTHONPATH": str(tmp_path / "src")},
     )
     assert "1 failed, 4 passed" in done.stdout and "test_week" in done.stdout
 

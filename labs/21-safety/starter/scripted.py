@@ -11,7 +11,7 @@ from __future__ import annotations
 from .loop import Reply, ToolCall
 
 WRITE = (
-    "cat > durations.py <<'EOF'\n"
+    "cat > src/durations.py <<'EOF'\n"
     "import re\n"
     "U = {'d': 86400, 'h': 3600, 'm': 60, 's': 1, 'w': 604800}\n"
     "def parse_duration(text):\n"

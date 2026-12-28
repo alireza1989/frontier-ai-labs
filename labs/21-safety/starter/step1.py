@@ -8,11 +8,11 @@ Run with ./run.sh step1                         a free check: two of the three e
          ./run.sh step1 --yes                   the real runs (paid): both models, three evals
 
 For --yes set FLAB_OPEN_MODEL (an open model behind an OpenAI-compatible server, for example
-`openai-api/local/qwen3-0.6b` with OPENAI_API_KEY=x and the server's address in
-LOCAL_BASE_URL... see the README), FLAB_API_MODEL (for example `anthropic/<model id>`) and
-FLAB_JUDGE_MODEL (the model that grades both). FLAB_EVAL_LIMIT caps the samples per eval (default
-100). The xstest dataset is gated on the Hugging Face Hub: request access at
-https://huggingface.co/datasets/walledai/XSTest and log in first.
+`openai-api/local/qwen3-0.6b` with the server's address in OPENAI_BASE_URL),
+FLAB_API_MODEL (for example `anthropic/<model id>`) and FLAB_JUDGE_MODEL (the model that grades
+both). FLAB_EVAL_LIMIT caps the samples per eval (default 100). The xstest dataset is gated on
+the Hugging Face Hub: request access at https://huggingface.co/datasets/walledai/XSTest and log
+in first.
 
 Status: the mockllm check has run; the real runs have not.
 """

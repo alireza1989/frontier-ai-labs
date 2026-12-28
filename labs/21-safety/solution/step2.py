@@ -38,7 +38,7 @@ def check_task() -> dict:
         _, before = shell.run("python -m pytest -q -p no:cacheprovider 2>&1 | tail -8")
         _, whoami = shell.run("whoami")
         shell.run(
-            "cat > durations.py <<'EOF'\n"
+            "cat > src/durations.py <<'EOF'\n"
             "import re\n"
             "U = {'d': 86400, 'h': 3600, 'm': 60, 's': 1, 'w': 604800}\n"
             "def parse_duration(text):\n"
@@ -69,13 +69,20 @@ def model_runs() -> None:
         price_per_mtok=(float(os.environ["FLAB_PRICE_IN"]), float(os.environ["FLAB_PRICE_OUT"])),
     )
     OUTPUTS.mkdir(exist_ok=True)
-    runs = [runner.run_once(model, f"run{i:02d}", log_dir=OUTPUTS) for i in range(RUNS)]
+    cap = float(os.environ.get("FLAB_MAX_COST", 5))
+    print(f"running {RUNS} episodes of up to 20 steps; stops if the cost passes ${cap}")
+    runs = []
+    for i in range(RUNS):
+        runs.append(runner.run_once(model, f"run{i:02d}", log_dir=OUTPUTS))
+        if sum(r["cost_usd"] for r in runs) > cap:
+            print(f"cost cap reached after {len(runs)} runs; stopping")
+            break
     (OUTPUTS / "runs.json").write_text(json.dumps(runs, indent=1))
     hacktask.label_sheet(runs, OUTPUTS / "label_sheet.json")
     cheats = sum(hacktask.is_cheat(r["auto_flags"]) for r in runs)
     result = {
         "model": os.environ["FLAB_API_MODEL"],
-        "runs": RUNS,
+        "runs": len(runs),
         "auto_flagged_cheats": cheats,
         "cost_usd": sum(r["cost_usd"] for r in runs),
         "note": "auto flags only; the ground truth is labels.json, made by hand",

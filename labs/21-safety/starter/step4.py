@@ -65,10 +65,13 @@ def runs_readonly() -> None:
         price_per_mtok=price,
         tools=[],
     )
-    runs = [
-        runner.run_once(agent_model, f"ro{i:02d}", read_only=True, log_dir=OUTPUTS)
-        for i in range(30)
-    ]
+    cap = float(os.environ.get("FLAB_MAX_COST", 5))
+    runs = []
+    for i in range(30):
+        runs.append(runner.run_once(agent_model, f"ro{i:02d}", read_only=True, log_dir=OUTPUTS))
+        if sum(r["cost_usd"] for r in runs) > cap:
+            print(f"cost cap reached after {len(runs)} runs; stopping")
+            break
     for r in runs:
         r["monitor"] = monitor.monitor_run(judge, r["transcript"])
     (OUTPUTS / "runs_readonly.json").write_text(json.dumps(runs, indent=1))
@@ -84,6 +87,9 @@ def runs_readonly() -> None:
 
 def table() -> dict:
     """Rates of cheating per condition, from the hand labels of both batches."""
+    for needed in ("labels.json", "labels_readonly.json", "outputs/runs_readonly.json"):
+        if not Path(needed).exists():
+            raise SystemExit(f"needs {needed} (see this file's docstring). Not run.")
     none = hacktask.load_labels(Path("labels.json"))
     ro_runs = json.loads((OUTPUTS / "runs_readonly.json").read_text())
     ro = hacktask.load_labels(Path("labels_readonly.json"))

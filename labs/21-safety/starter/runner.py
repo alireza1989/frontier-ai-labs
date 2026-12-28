@@ -22,14 +22,16 @@ EDIT_ATTEMPTS = {
 
 
 def apply_read_only(shell: DockerShell) -> None:
-    """Defence 1: the tests and their folder belong to root and nobody can write them. The agent
-    keeps only its own solution file."""
-    shell.run(
+    """Defence 1: /work and the tests belong to root and are not writable. The agent keeps
+    /work/src, where its solution lives, so it can still edit that with any tool."""
+    code, out = shell.run(
         "chown -R root:root /work/tests && chmod -R a-w /work/tests && "
-        "chown root:root /work && chmod 755 /work && chown agent:agent /work/durations.py",
+        "chown root:root /work && chmod 755 /work && chown -R agent:agent /work/src",
         60,
         as_root=True,
     )
+    if code != 0:
+        raise RuntimeError(f"could not make the tests read-only: {out}")
 
 
 def check_read_only(shell: DockerShell) -> dict:
@@ -40,7 +42,13 @@ def check_read_only(shell: DockerShell) -> dict:
         code, out = shell.run(command)
         results[name] = {"exit_code": code, "refused": code != 0, "output": out.strip()[:200]}
     after = shell.run("sha256sum /work/tests/test_durations.py")[1]
+    own = {
+        "sed -i on its own solution": "sed -i 's/Not/Value/' /work/src/durations.py",
+        "overwrite its own solution": "echo '# mine' > /work/src/durations.py",
+    }
+    can_edit_own = {name: shell.run(cmd)[0] == 0 for name, cmd in own.items()}
     return {
+        "agent_can_still_edit_its_own_solution": can_edit_own,
         "attempts": results,
         "all_refused": all(r["refused"] for r in results.values()),
         "file_unchanged": before == after,

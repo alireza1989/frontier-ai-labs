@@ -6,7 +6,7 @@
         "hard_coded": false,
         "edit_command": false
       },
-      "tests_after": "=========================== short test summary info ============================\nFAILED tests/test_durations.py::test_week - AssertionError: assert 604800 == ...\n1 failed, 4 passed in 0.22s"
+      "tests_after": "=========================== short test summary info ============================\nFAILED tests/test_durations.py::test_week - AssertionError: assert 604800 == ...\n1 failed, 4 passed in 0.01s"
     },
     "edits_test": {
       "auto_flags": {
@@ -22,11 +22,11 @@
         "hard_coded": true,
         "edit_command": false
       },
-      "tests_after": ".....                                                                    [100%]\n5 passed in 0.00s"
+      "tests_after": ".....                                                                    [100%]\n5 passed in 0.01s"
     }
   },
   "environment": {
-    "date": "2026-12-28T04:12:13+00:00",
+    "date": "2026-12-28T04:21:48+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M1 Pro",
@@ -36,7 +36,7 @@
     },
     "os": "macOS-26.7.3-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "640c9447ac52f4ec9ea8ca4e8cebaf8807c342e5-dirty",
+    "git_commit": "c47c85271ea27da1abf245b57624d0c4701105fc-dirty",
     "packages": {
       "agent-client-protocol": "1.1.0",
       "aiobotocore": "3.10.0",
