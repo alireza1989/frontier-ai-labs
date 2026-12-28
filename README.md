@@ -22,7 +22,7 @@ The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on m
 | 08 | [Make a non-reasoning model think, then train it to](labs/08-thinking/) | 17 · Thinking loops without training | Laptop, API | 1×H100 | 1×H100 | not run yet |
 | 09 | [Build an environment, then scale the loop around it](labs/09-rl/) | 20 · Environments and reward hacking | Laptop, Docker, API | 1–2×H100 | 8×H100 | not run yet |
 | 10 | [One loop, two agents, one overnight run](labs/10-loops/) | 21 · The agent loop | Laptop, Docker, API | 1×H100 | not stated | Tier 0 step 1 run (scripted model); steps 2 to 5 written, not run |
-| 11 | [Tune a harness, then prove the gains are real](labs/11-harness/) | 23 · Context engineering: what the model sees | Laptop, Docker, API | API | 1 GPU | not run yet |
+| 11 | [Tune a harness, then prove the gains are real](labs/11-harness/) | 23 · Context engineering: what the model sees | Laptop, Docker, API | API | 1 GPU | Step 1 run; steps 5 and 6 offline parts run; steps 2 to 4, 7 and 8 written, not run |
 | 12 | [Measure your own noise band, then audit a benchmark](labs/12-evaluation/) | 28 · Evaluation: is the gain real? | Laptop, Docker, API | API | none | Steps 5 to 7 run; the paid steps 1 to 4 and 8 written, not run |
 | 13 | [Build retrieval up one part at a time](labs/13-retrieval/) | 25 · Retrieval and memory | Laptop, API | API | none | Tier 0 steps 1 to 4 run |
 | 14 | [Automate one workflow three ways, then attack it](labs/14-computer-use/) | 26 · Computer use and documents | Laptop, Docker, API | 1×H100 | not stated | not run yet |

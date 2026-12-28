@@ -46,6 +46,8 @@ STEPS=(
     "13-retrieval step2"
     "13-retrieval step3"
     "13-retrieval step4"
+    "11-harness step5"
+    "11-harness step6"
     "12-evaluation step5"
     "12-evaluation step6"
     "20-interpretability step3"

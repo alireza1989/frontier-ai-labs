@@ -8,7 +8,9 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Not started. No step has been written or run yet, so this lab has no results.
+Tier 0 and Tier 1 steps 1 to 8 are written. Step 1 has run. Steps 5 and 6 have run their offline parts (no model call). Steps 2, 3, 4, 7 and 8 need a paid model, and no API key is set on this machine, so they are not run and this lab has no pass rates. Steps 9 to 11 need a GPU, are not written, and wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
+
+The lab depends on lab 10 (the loop is copied here and extended in `solution/loop.py`, `context.py` and `tools.py`) and on lab 12 (its stats code, and its 20 private tasks, of which step 1 copies 10 into `tasks/`).
 
 ## Hardware
 
@@ -22,7 +24,7 @@ Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only AP
 
 ## Setup
 
-Status: not tested yet. `uv lock` resolves the pinned packages below for macOS and Linux, but I have not installed them or run any step.
+`uv sync` and steps 1, 5 and 6 worked on my M1 Pro. I have not tried Linux.
 
 ```bash
 cd labs/11-harness
@@ -48,37 +50,49 @@ Each step runs with `./run.sh <step>`. A step that is not written yet prints a m
 
 #### Step 1 · Split the tasks before touching anything
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step1`
+Status: run (free). Needs: Docker is not needed. Run: `./run.sh step1`
+
+It downloads Terminal-Bench 2 (89 tasks), draws 60 with seed 0, and writes `splits.json`: 30 dev and 30 sealed names, with no overlap (`results/step1_splits.json`). It copies 10 of lab 12's private tasks into `tasks/` (4 SQL, 3 log, 3 CSV). The sealed names are fixed now; nothing runs on them until step 8, and step 8 is the only step that reads them. Do not regenerate `splits.json` after a run.
 
 Check: Write the 30 sealed task names to a file now and don't run them until you open the sealed split.
 
 #### Step 2 · Measure the noise floor
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step2`
+Status: not run yet. Needs: Docker and an API key; 6 runs of 30 tasks. Run: `./run.sh step2 --yes`
+
+The unmodified agent (variant `naive`) three times at the tasks' own memory limit and three times at half of it (`--override-memory-mb 1024`). The spread of each set of three is the noise band, written to `results/step2_noise.json` before any change is tried. The brief's noise band is the 95% interval of the mean, which is narrower than the spread of one run, so step 4 uses the larger of the interval's half-width and the spread.
 
 Check: The noise band is the spread across the three runs at each setting. Write it down as a number in points before you change anything.
 
 #### Step 3 · Instrument everything
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step3`
+Status: not run yet. Needs: step 2's job folders. Run: `./run.sh step3`
+
+The harness records input tokens, cache-read tokens, cost, tool calls, tool errors and steps for every task (`solution/metrics.py`). Cache hit rate is cache-read tokens divided by all input tokens. Cost per solved task is the money spent on all tasks divided by the tasks solved, not attempted.
 
 Check: Cache hit rate = cache-read tokens ÷ all input tokens, from the usage fields on every response.
 
 #### Step 4 · Apply context changes one at a time
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step4`
+Status: not run yet. Needs: Docker, an API key, and step 2. Run: `./run.sh step4 --yes`
+
+The ladder in `harbor_agent.LADDER` adds one change per rung to the previous one: a stable prompt prefix (the `naive` start puts the step number and time in the system prompt, which breaks the cache), long outputs written to a file, a to-do list recited at the end of the request, compaction at phase boundaries, and a read-only `explore` sub-agent. A change counts only if its pass rate beats the rung below by more than the noise band.
 
 Check: A change only counts if its gain is larger than your noise band on the dev split.
 
 #### Step 5 · Apply tool changes
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step5`
+Status: offline part run; model part not run yet. Run: `./run.sh step5` (and `--yes` to have a model rewrite the tool descriptions)
+
+Results, from `results/step5_tools.json`: this harness's tool definitions are 608 characters. For 40 made-up tools, loading every definition costs 8,180 characters and a one-line-per-tool index costs 899. The 40 tools are stand-ins I generated, not a real MCP server. I did not write the comparison against GitHub's MCP server: it needs a GitHub token and the server running. Fix-it hints (the last rung, `f_fixit_hints`) are in `solution/tools.py` and are not run.
 
 Check: Compare tokens spent on tool definitions per task, not just pass rate. Loading every definition up front costs tokens on every call.
 
 #### Step 6 · Package one skill
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step6`
+Status: offline part run; model check not run yet. Run: `./run.sh step6` (and `--yes` for the two-request check, in Docker)
+
+The skill is `skills/run-evals/SKILL.md`. Only its name and description go into the prompt (199 characters, from `results/step6_skill.json`); the body (552 characters) loads through a `load_skill` tool when the model asks for it. The check is that an unrelated request does not load it and a matching one does; that needs a model and has not run.
 
 Check: Ask for something unrelated and confirm the skill does not load, then ask for the procedure and confirm it does.
 
@@ -86,13 +100,17 @@ Check: Ask for something unrelated and confirm the skill does not load, then ask
 
 #### Step 7 · Run a small Meta-Harness
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step7`
+Status: not run yet, and not meant to run unattended. Needs: Docker, an API key, and a coding agent such as Claude Code or Codex. Run: `./run.sh step7`
+
+It sets up `search/v00` from the best rung and prints the request for the proposer. You run the coding agent on the `search/` folder, then score each new version with `./run.sh step7 --score vNN`. The search folder is ignored by git.
 
 Check: Keep every version's code, traces and scores in the folder, including the failures; the search learns from them.
 
 #### Step 8 · Open the sealed split
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step8`
+Status: not run yet. Needs: Docker and an API key. Run: `./run.sh step8 --yes --tuned <rung> --searched <version>`
+
+This is the one time the sealed tasks run. It compares each harness's dev pass rate with its sealed pass rate and says whether the drop is larger than the noise band.
 
 Check: A dev-to-test drop larger than your noise band means the search overfit the dev split.
 
@@ -112,7 +130,7 @@ Status: not run yet. Needs: one GPU. Run: `./run.sh step11`
 
 ## Lab checks
 
-The course's success criteria for the whole lab. None is met yet.
+The course's success criteria for the whole lab. None is met yet: they all need the paid runs.
 
 - [ ] A measured noise band, and an ablation table that reports only changes that beat it, on both dev and sealed splits.
 - [ ] Before-and-after numbers for cache hit rate and cost per solved task.
@@ -121,11 +139,11 @@ The course's success criteria for the whole lab. None is met yet.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are none yet.
+`./run.sh test` runs the 38 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and cover the metrics, the splits, each rung of the ladder, offloading, the to-do recitation, phase compaction, the read-only explore sub-agent, hints, skills and the search folder.
 
 ## Results
 
-None yet. Result files from real runs will go in `results/`, each with the date, hardware, OS, Python version and package versions.
+`results/step1_splits.json`, `step5_tools.json` and `step6_skill.json`. They hold no agent scores. Each records the date, hardware, OS, Python version and package versions.
 
 ## Links
 

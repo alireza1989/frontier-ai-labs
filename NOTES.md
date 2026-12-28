@@ -310,6 +310,10 @@ Of the 10 tasks I drew with seed 0, nine fetch packages while the verifier runs 
 
 The loop in `solution/loop.py` takes a model and a shell as plain protocols, so the same code runs against a scripted model in tests, a Docker container (step 1), Harbor's environment (steps 2 and 3, through `harbor_agent.py`) and an OpenAI-compatible server. The brief's "under 200 lines" is met by the `Agent` class (146 lines) but not by the whole file (330 lines, with the Docker shell and the model client). Step 5's search tool uses Wikipedia's public API so that it needs no second paid key; that limits the questions to what Wikipedia covers.
 
+### Lab 11 builds on labs 10 and 12 by copying their code (2026-12-27)
+
+Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (extended with the context changes) and lab 12's stats helpers, and copies 10 of lab 12's generated private tasks into `tasks/`. The brief's "10 private tasks from your own work" are those synthetic ones, as in lab 12. The ladder in step 4 is cumulative: each rung keeps the changes below it. The brief's step 5 compares against GitHub's MCP server; I did not write that part (it needs a GitHub token and the server), and I compare my own harness's tool definitions with 40 made-up tools instead.
+
 ### Phase 2 API budget (2026-12-26)
 
 Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API calls in all. Each lab's share is the low end of the course's Tier 0 cost estimate, and at least $5: lab 08 $5, lab 09 $5, lab 10 $20, lab 11 $30, lab 12 $20, lab 14 $20, lab 21 $5, and $5 each for the answering steps of lab 13, the SQL simulator in lab 17 and the labelling step of lab 04. Development runs use cheap models. No single run costs more than $5 unless I approve it first, and a lab that would go over its share stops until I decide. Each result file records the model ids and the dollar cost, and each lab README gives the lab's total.
