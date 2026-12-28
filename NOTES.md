@@ -473,3 +473,15 @@ Two things the checks found, both fixed in the code:
 The multi-turn variant (a `run_sql` tool) is plain Python in `solution/session.py`, used by step 3, and is not a verifiers environment: running it through verifiers needs a model and a harness, which `vf-validate` does not use. My first multi-turn prompt did not say that the final reply must be the query, and the 1.7B model answered with the result of its test query instead; the prompt now says so.
 
 The brief asks for two cheap API models in the calibration. Without a key and a yes on cost, step 3 ran only on Qwen3-1.7B (4-bit, MLX) locally.
+
+### Lab 14 uses its own site and small versions of the three agents (2026-12-28)
+
+The brief runs WebArena's self-hosted sites (a shop, a GitLab, a forum and a CMS). Their Docker images are tens of gigabytes together, which does not fit on my 16 GB laptop next to everything else. Lab 14 has its own site instead (`solution/site.py`, standard library only): a shop with a cart, coupons, orders and reviews, a forum, and an account page, all in one SQLite file, with 15 tasks and checkers that read the database. The results say nothing about WebArena.
+
+The three agents are also my own small versions, not the tools the brief names. Playwright MCP's accessibility-tree text is what Playwright's own `aria_snapshot(mode="ai")` gives (I use that, in `solution/browser.py`). The pixel agent takes screenshots with Playwright and clicks coordinates, instead of a computer-use API on a Docker desktop. The hybrid agent caches the actions of runs that passed as a script of (role, name) steps instead of using Stagehand or browser-use. Because of that, the three share one loop and differ only in the interface. The `browser-use` pin stays in the `web` group but the code does not use it.
+
+None of the three agents has run against a real model: I have no API key and no approved cost. Step 5 and 6 ran with a scripted agent that always obeys the injections it can read; that tests the harness and the defences' mechanics, and says nothing about how real models behave.
+
+For the Harbor tasks, the oracle makes the same changes with HTTP form posts (urllib) instead of a browser, so the container does not need Chromium.
+
+Step 9's small parser is MinerU 4.5.0. Its CLI is `mineru-kit parse FILE -o DIR` (the plain `mineru` command has different subcommands in 4.5). The 30 pages are drawn by `docs.py`, not collected from my own documents, so they are cleaner than real scans.
