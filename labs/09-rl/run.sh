@@ -29,10 +29,22 @@ STEPS=(
 # shellcheck source-path=SCRIPTDIR
 source ../../scripts/lab.sh
 
+run_step_group() {
+    local pkg
+    pkg=$(code_package)
+    echo "== $LAB $1 ($pkg, group $UV_RUN_GROUP)"
+    PYTHONPATH="$pkg:." uv run --group "$UV_RUN_GROUP" python -m "$pkg.$1" "${@:2}"
+}
+
 # A written step gets its own line above the last one, for example:
 #   step1 | step2) run_step "$1" "${@:2}" ;;
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step4) run_step "$1" "${@:2}" ;;
+    # These need a dependency group; the groups conflict, so each step names its own.
+    step2) UV_RUN_GROUP=train run_step_group "$1" "${@:2}" ;;
+    step3) UV_RUN_GROUP=local run_step_group "$1" "${@:2}" ;;
+    step5) UV_RUN_GROUP=bench run_step_group "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac

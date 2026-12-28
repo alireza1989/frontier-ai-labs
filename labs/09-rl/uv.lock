@@ -12,6 +12,12 @@ supported-markers = [
 conflicts = [[
     { package = "lab-09-rl", group = "bench" },
     { package = "lab-09-rl", group = "train" },
+], [
+    { package = "lab-09-rl", group = "local" },
+    { package = "lab-09-rl", group = "train" },
+], [
+    { package = "lab-09-rl", group = "bench" },
+    { package = "lab-09-rl", group = "local" },
 ]]
 
 [[package]]
@@ -49,14 +55,14 @@ name = "aiohttp"
 version = "3.14.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "aiohappyeyeballs", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "aiosignal", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "attrs", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "frozenlist", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "multidict", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "propcache", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "(python_full_version < '3.13' and sys_platform == 'darwin') or (python_full_version < '3.13' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "yarl", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "aiohappyeyeballs", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "aiosignal", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "attrs", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "frozenlist", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "multidict", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "propcache", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "(python_full_version < '3.13' and sys_platform == 'darwin') or (python_full_version < '3.13' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "yarl", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz", hash = "sha256:5558a7f5a05af9ecf744af91e5baefc436f93c9333e656c27ec253f9a6bbe178", size = 8078052, upload-time = "2026-10-11T01:05:12.408Z" }
 wheels = [
@@ -101,8 +107,8 @@ name = "aiosignal"
 version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "frozenlist", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "(python_full_version < '3.13' and sys_platform == 'darwin') or (python_full_version < '3.13' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "frozenlist", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "(python_full_version < '3.13' and sys_platform == 'darwin') or (python_full_version < '3.13' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/61/62/06741b579156360248d1ec624842ad0edf697050bbaf7c3e46394e106ad1/aiosignal-1.4.0.tar.gz", hash = "sha256:f47eecd9468083c2029cc99945502cb7708b082c232f9aca65da147157b251c7", size = 25007, upload-time = "2025-07-03T22:54:43.528Z" }
 wheels = [
@@ -161,8 +167,8 @@ name = "anyio"
 version = "4.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887a050561955c0b76e1e7e2d6e27b78ecef2ef80518f2/anyio-4.16.0.tar.gz", hash = "sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb", size = 310971, upload-time = "2026-11-01T11:20:07.282Z" }
 wheels = [
@@ -206,9 +212,9 @@ name = "boto3"
 version = "1.45.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "botocore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "jmespath", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "s3transfer", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "botocore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "jmespath", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "s3transfer", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/c3/d0/c29821a6eef35c87803e4932df3d7f10865933a15b3abdf1ff1d5aa80209/boto3-1.45.8.tar.gz", hash = "sha256:0e86307c47e7306b8625554d3c611e5a13024864c7bca670dd25211f20977b22", size = 113996, upload-time = "2026-12-23T20:24:36.05Z" }
 wheels = [
@@ -220,9 +226,9 @@ name = "botocore"
 version = "1.45.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "jmespath", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "python-dateutil", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "urllib3", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "jmespath", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "python-dateutil", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "urllib3", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/01/7a/5d948bf99a02c7a0a0642b8d57c797dbf356c14e5621cba81e66f1b141df/botocore-1.45.8.tar.gz", hash = "sha256:af24fc2f48b7219ebf327d277c0f1be9bced28151f8a3635e98a5c3c8f4f48b6", size = 18059106, upload-time = "2026-12-23T20:24:31.463Z" }
 wheels = [
@@ -523,7 +529,7 @@ name = "fastmcp"
 version = "4.2.11"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "fastmcp-slim", extra = ["client", "server"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "fastmcp-slim", extra = ["client", "server"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/bb/f7/b554f5a347bad7e96aa6b0d40211273314fc5e239d61c6f8d6a48d44a88e/fastmcp-4.2.11.tar.gz", hash = "sha256:85f89f73cc5fd942c7f7eb5f36716fc4addbe20d740c1e23886453eff46ec0b9", size = 42357453, upload-time = "2026-12-22T05:11:44.373Z" }
 wheels = [
@@ -556,7 +562,7 @@ client = [
     { name = "mcp", version = "2.4.1", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "opentelemetry-api", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "py-key-value-aio", extra = ["filetree", "memory"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "py-key-value-aio", extra = ["filetree", "memory"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
     { name = "pyyaml", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "starlette", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "truststore", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
@@ -575,7 +581,7 @@ server = [
     { name = "openapi-pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "opentelemetry-api", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "py-key-value-aio", extra = ["filetree", "memory"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "py-key-value-aio", extra = ["filetree", "memory"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
     { name = "pyperclip", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "python-multipart", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "pyyaml", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
@@ -717,8 +723,8 @@ name = "h2"
 version = "4.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "hpack", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "hyperframe", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "hpack", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "hyperframe", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e7/85/7c366e69d84c17bb778fe41419e1fbcce3033d5b7ce29bbffff0a98b859f/h2-4.4.1.tar.gz", hash = "sha256:4e866ffb1a869ae14dd9b5e6beb5c24a13da0495ad72b65925ded182521c1516", size = 2157281, upload-time = "2026-08-03T11:45:09.509Z" }
 wheels = [
@@ -730,14 +736,14 @@ name = "harbor"
 version = "0.31.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "atif", extra = ["pydantic"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "atif", extra = ["pydantic"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
     { name = "certifi", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "cryptography", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "dirhash", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "fastapi", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "fastmcp", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "filelock", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "harbor-framework-client", extra = ["tus"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "harbor-framework-client", extra = ["tus"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
     { name = "httpx", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "jinja2", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "jsonschema", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
@@ -811,8 +817,8 @@ name = "httpcore"
 version = "1.0.9"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "certifi", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "h11", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "certifi", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "h11", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/06/94/82699a10bca87a5556c9c59b5963f2d039dbd239f25bc2a63907a05a14cb/httpcore-1.0.9.tar.gz", hash = "sha256:6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8", size = 85484, upload-time = "2025-04-24T22:06:22.219Z" }
 wheels = [
@@ -824,8 +830,8 @@ name = "httpcore2"
 version = "2.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "h11", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "truststore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "h11", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "truststore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b0/7d/326e14a6cefea596280dabd176cdd5c3dc81eb26e5df68105b74c6015661/httpcore2-2.18.2.tar.gz", hash = "sha256:a794e9d7aecebfa87b67cb0d1b4db07eb307ffb7775c6c95c7f9de2e7b1c791d", size = 72949, upload-time = "2026-12-23T19:01:52.039Z" }
 wheels = [
@@ -837,10 +843,10 @@ name = "httpx"
 version = "0.29.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anyio", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "certifi", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "httpcore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "anyio", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "certifi", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "httpcore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz", hash = "sha256:700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593", size = 141642, upload-time = "2026-11-26T15:58:37.028Z" }
 wheels = [
@@ -849,7 +855,7 @@ wheels = [
 
 [package.optional-dependencies]
 http2 = [
-    { name = "h2", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "h2", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 
 [[package]]
@@ -857,11 +863,11 @@ name = "httpx2"
 version = "2.18.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anyio", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "httpcore2", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "truststore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "(python_full_version < '3.13' and sys_platform == 'darwin') or (python_full_version < '3.13' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "anyio", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "httpcore2", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "truststore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "(python_full_version < '3.13' and sys_platform == 'darwin') or (python_full_version < '3.13' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/87/14/df83a1a4c537d28c33ad5aaa023e3bfb8d30ba362b11786c13e3424dcf82/httpx2-2.18.2.tar.gz", hash = "sha256:2efbda213d2f2d3dc92516b7269b18f038fde2abdaaec9a57f14fa169fee22db", size = 107336, upload-time = "2026-12-23T19:01:53.317Z" }
 wheels = [
@@ -873,15 +879,15 @@ name = "huggingface-hub"
 version = "2.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "click", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "filelock", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "fsspec", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "hf-xet", marker = "(platform_machine == 'AMD64' and sys_platform == 'darwin') or (platform_machine == 'ARM64' and sys_platform == 'darwin') or (platform_machine == 'aarch64' and sys_platform == 'darwin') or (platform_machine == 'amd64' and sys_platform == 'darwin') or (platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'AMD64' and sys_platform == 'linux') or (platform_machine == 'ARM64' and sys_platform == 'linux') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'amd64' and sys_platform == 'linux') or (platform_machine == 'arm64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "httpx2", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "pyyaml", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "tqdm", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "click", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "filelock", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "fsspec", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "hf-xet", marker = "(platform_machine == 'AMD64' and sys_platform == 'darwin') or (platform_machine == 'ARM64' and sys_platform == 'darwin') or (platform_machine == 'aarch64' and sys_platform == 'darwin') or (platform_machine == 'amd64' and sys_platform == 'darwin') or (platform_machine == 'arm64' and sys_platform == 'darwin') or (platform_machine == 'x86_64' and sys_platform == 'darwin') or (platform_machine == 'AMD64' and sys_platform == 'linux') or (platform_machine == 'ARM64' and sys_platform == 'linux') or (platform_machine == 'aarch64' and sys_platform == 'linux') or (platform_machine == 'amd64' and sys_platform == 'linux') or (platform_machine == 'arm64' and sys_platform == 'linux') or (platform_machine == 'x86_64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "httpx2", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pyyaml", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "tqdm", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/6a/8f/690d128b12a6b6fca6d296e503808bbcf39112ca89f374d524dfa186992e/huggingface_hub-2.8.0.tar.gz", hash = "sha256:4c14389247457225fa4f2eddbf59d39ec7fa5dcaec3d5d3aa641df19f443fa3e", size = 1098670, upload-time = "2026-12-17T11:32:06.878Z" }
 wheels = [
@@ -911,7 +917,7 @@ name = "importlib-metadata"
 version = "8.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "zipp", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "zipp", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e7/72/c600ae4f68c28fc19f9c31b9403053e5dbb8cace2e6842c7b7c3e4d42fe9/importlib_metadata-8.9.0.tar.gz", hash = "sha256:58850626cef4bd2df100378b0f2aea9724a7b92f10770d547725b047078f99ee", size = 56140, upload-time = "2026-03-20T16:56:26.362Z" }
 wheels = [
@@ -932,7 +938,7 @@ name = "jinja2"
 version = "3.1.6"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "markupsafe", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "markupsafe", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/df/bf/f7da0350254c0ed7c72f3e33cef02e048281fec7ecec5f032d4aac52226b/jinja2-3.1.6.tar.gz", hash = "sha256:0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d", size = 245115, upload-time = "2025-03-05T20:05:02.478Z" }
 wheels = [
@@ -1011,10 +1017,10 @@ name = "jsonschema"
 version = "4.26.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "attrs", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "jsonschema-specifications", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "referencing", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "rpds-py", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "attrs", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "jsonschema-specifications", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "referencing", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "rpds-py", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/b3/fc/e067678238fa451312d4c62bf6e6cf5ec56375422aee02f9cb5f909b3047/jsonschema-4.26.0.tar.gz", hash = "sha256:0c26707e2efad8aa1bfc5b7ce170f3fccc2e4918ff85989ba9ffa9facb2be326", size = 366583, upload-time = "2026-01-07T13:41:07.246Z" }
 wheels = [
@@ -1041,7 +1047,7 @@ name = "jsonschema-specifications"
 version = "2025.9.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "referencing", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "referencing", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/19/74/a633ee74eb36c44aa6d1095e7cc5569bebf04342ee146178e2d36600708b/jsonschema_specifications-2025.9.1.tar.gz", hash = "sha256:b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d", size = 32855, upload-time = "2025-09-08T01:34:59.186Z" }
 wheels = [
@@ -1053,10 +1059,10 @@ name = "kernels"
 version = "0.19.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "huggingface-hub", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "pyyaml", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "tomlkit", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
+    { name = "huggingface-hub", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "packaging", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pyyaml", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "tomlkit", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/4c/c4/c9b67aa50f759ff892011f03b5fbf8f277b253fc206b79e212961783a57b/kernels-0.19.3.tar.gz", hash = "sha256:44afa1845a95e9ecd4d85dc755a8b22a5d50fe14f329467686e76d6f64a6c3b5", size = 469113, upload-time = "2026-12-16T09:28:42.672Z" }
 wheels = [
@@ -1093,8 +1099,8 @@ name = "lab-09-rl"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "flab", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "litellm", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "flab", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "litellm", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 
 [package.dev-dependencies]
@@ -1102,7 +1108,11 @@ bench = [
     { name = "harbor", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
 ]
 dev = [
-    { name = "pytest", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pytest", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+]
+local = [
+    { name = "mlx-lm", marker = "sys_platform == 'darwin'" },
+    { name = "openai", version = "3.76.1", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
 ]
 train = [
     { name = "verifiers", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
@@ -1117,6 +1127,10 @@ requires-dist = [
 [package.metadata.requires-dev]
 bench = [{ name = "harbor", specifier = "==0.31.0" }]
 dev = [{ name = "pytest", specifier = "==9.2.0" }]
+local = [
+    { name = "mlx-lm", marker = "sys_platform == 'darwin'", specifier = "==0.32.2" },
+    { name = "openai", specifier = "==3.76.1" },
+]
 train = [{ name = "verifiers", specifier = "==0.5.2" }]
 
 [[package]]
@@ -1137,28 +1151,29 @@ name = "litellm"
 version = "1.115.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "aiohttp", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "anyio", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "boto3", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "cachetools", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "certifi", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "click", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "fastuuid", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "filelock", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "httpx", extra = ["http2"], marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "huggingface-hub", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "importlib-metadata", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "jinja2", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "jsonschema", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "openai", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "pydantic-settings", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "python-dotenv", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "pyyaml", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "tiktoken", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "tokenizers", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "aiohttp", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "anyio", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "boto3", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "cachetools", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "certifi", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "click", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "fastuuid", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "filelock", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "httpx", extra = ["http2"], marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "huggingface-hub", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "importlib-metadata", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "jinja2", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "jsonschema", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "openai", version = "2.54.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "openai", version = "3.76.1", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pydantic-settings", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "python-dotenv", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pyyaml", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "tiktoken", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "tokenizers", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/40/be/afedc2b2f17a7dbe68de88d80976b2b3a9e68249c0590215470a0840964b/litellm-1.115.0.tar.gz", hash = "sha256:d72cde465cfb2491e6707237ff49eb11e065965ca7e5ee25ba1883c914974594", size = 25533299, upload-time = "2026-12-22T21:49:12.923Z" }
 wheels = [
@@ -1184,7 +1199,7 @@ name = "markdown-it-py"
 version = "4.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "mdurl", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
+    { name = "mdurl", marker = "sys_platform == 'darwin' or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d6/42/7307c420a8571c10f5a10ecc9f5cccbb433093f4ba69e03f32efb09e05e6/markdown_it_py-4.4.0.tar.gz", hash = "sha256:fd3818d620986c906b06e15cd8d2013a55fe58c948ce1fe6f2ebf926145a0503", size = 266697, upload-time = "2026-12-16T14:30:19.294Z" }
 wheels = [
@@ -1253,7 +1268,7 @@ dependencies = [
     { name = "mcp-types", version = "2.2.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "opentelemetry-api", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "pyjwt", extra = ["crypto"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pyjwt", extra = ["crypto"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
     { name = "python-multipart", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "sse-starlette", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "starlette", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
@@ -1281,7 +1296,7 @@ dependencies = [
     { name = "mcp-types", version = "2.4.1", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "opentelemetry-api", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "pyjwt", extra = ["crypto"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pyjwt", extra = ["crypto"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
     { name = "python-multipart", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "sse-starlette", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "starlette", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
@@ -1335,6 +1350,59 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz", hash = "sha256:bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba", size = 8729, upload-time = "2022-08-14T12:40:10.846Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8", size = 9979, upload-time = "2022-08-14T12:40:09.779Z" },
+]
+
+[[package]]
+name = "mlx"
+version = "0.33.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "mlx-metal", marker = "sys_platform == 'darwin'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8a/c0/3a36d97dac560ffd1fb7d36d4ffd702c1808881fb0a2b9dedeede2f2aadb/mlx-0.33.0-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:974ab0b9e187299e15bae3d12faf7978d6980e062e4df0bceb66fdb7981144ce", size = 688576, upload-time = "2026-12-18T07:27:23.401Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/1d/07fa0b9571a0514e7894c35db0ee01c5ff86bad408fa923d9b962e2258d5/mlx-0.33.0-cp312-cp312-macosx_26_0_arm64.whl", hash = "sha256:ee09bb5d64c33fac8fbd19dbe3ce5af2f97eedd9bf1402ad0fda36cf6dc887f5", size = 688611, upload-time = "2026-12-18T07:27:24.964Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/6e/ecc57f56a3fa9f0426c63aaa1def2e02d27a26fb43c24fec349ea479f48e/mlx-0.33.0-cp312-cp312-macosx_27_0_arm64.whl", hash = "sha256:a5bfc218a80489e212fbb80759775671f40faf520176df9369ee72070ef03b6f", size = 688610, upload-time = "2026-12-18T07:27:26.681Z" },
+    { url = "https://files.pythonhosted.org/packages/80/ff/9e5ef623851bf99c39606a507fc28293e82bb93f6f215d6cf1fed53c8e04/mlx-0.33.0-cp312-cp312-manylinux_2_39_aarch64.whl", hash = "sha256:a11b05b6d38a76eb7295463758c2fa2a5b10c35427e8ef691d9dcbe02145c0e2", size = 709399, upload-time = "2026-12-18T07:27:28.175Z" },
+    { url = "https://files.pythonhosted.org/packages/da/cc/357b2aab466d3d52f6a5979164833140af584f428846a922021037ba531b/mlx-0.33.0-cp312-cp312-manylinux_2_39_x86_64.whl", hash = "sha256:178e7ce4a3d64fbd42569f2361fdb266b1715b0644c9534518bddb85338a0a60", size = 809401, upload-time = "2026-12-18T07:27:29.943Z" },
+    { url = "https://files.pythonhosted.org/packages/a1/b5/56551309f232b4bae141f2fffa01d4dca0d0056d10f7b59c33cc4f0f1fb9/mlx-0.33.0-cp313-cp313-macosx_15_0_arm64.whl", hash = "sha256:f4880c399eeec894697e3a5a38e66759bdf7296c3a33ac070fbb27eab85b7d63", size = 682467, upload-time = "2026-12-18T07:27:34.059Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/4c/0372d5252988a86aa5d24031e3bca49a3e1d6e06044905528dc822162790/mlx-0.33.0-cp313-cp313-macosx_26_0_arm64.whl", hash = "sha256:d27ded162714cfd4af4a38b07814fc6924846cde823f60efe8dd9e92a17a1b57", size = 682457, upload-time = "2026-12-18T07:27:35.399Z" },
+    { url = "https://files.pythonhosted.org/packages/b5/92/e85be93a379f9912cd60b315c4da96afecf3bcd9b9e775174a4ffc9583f6/mlx-0.33.0-cp313-cp313-macosx_27_0_arm64.whl", hash = "sha256:f86f18d6266c8f4b3d6ec5efb7503ed1c411ef2de4c4fb8f7da5d4dc93050ad1", size = 682457, upload-time = "2026-12-18T07:27:36.632Z" },
+    { url = "https://files.pythonhosted.org/packages/57/da/e81d45c51e1b1a1dd1f997017e24af7949c968abde99819829877aedbb32/mlx-0.33.0-cp313-cp313-manylinux_2_39_aarch64.whl", hash = "sha256:6f4abc032f225567fbff17be44997287e9d981592c6f9bbcbc6ea904cc7acc4c", size = 710034, upload-time = "2026-12-18T07:27:37.912Z" },
+    { url = "https://files.pythonhosted.org/packages/d5/53/b2428aaeb8878c2e0a81e9e2ef28fe8978ef2fb1d2b770255c645ff8e5b6/mlx-0.33.0-cp313-cp313-manylinux_2_39_x86_64.whl", hash = "sha256:ee25ad29174a7ac174c5d06b0cd9cd538fef2f37e0ce9b0da24a0b0b61a88e7e", size = 809143, upload-time = "2026-12-18T07:27:39.665Z" },
+    { url = "https://files.pythonhosted.org/packages/e8/10/e4730be088a4665d30eccd334201975a3a88b0e8a19d6b04756b7adff161/mlx-0.33.0-cp313-cp313t-macosx_15_0_arm64.whl", hash = "sha256:94fa2dd0a98ebc11207cf684d0a9c7effd9ca1e1da221169e137580a6024525d", size = 707111, upload-time = "2026-12-18T07:27:43.61Z" },
+    { url = "https://files.pythonhosted.org/packages/24/61/a6b565e8eb0880537d004167a292c2f81a784825407af587f945baecee92/mlx-0.33.0-cp313-cp313t-macosx_26_0_arm64.whl", hash = "sha256:985b7618bce8886c65803a651765120beebf2c1e8ca525f2bf05069ae7a01c09", size = 707078, upload-time = "2026-12-18T07:27:45.32Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/0f/66a33e7eaa3f4b3494239143019bc6a593811ad9b98b7f7645474f17d036/mlx-0.33.0-cp313-cp313t-macosx_27_0_arm64.whl", hash = "sha256:99341ca225f927dee951d237f046c71c4df7b82eb9933805fb1f883bc8377b01", size = 707080, upload-time = "2026-12-18T07:27:47.145Z" },
+    { url = "https://files.pythonhosted.org/packages/84/5c/c9255943156c9361a6f88602f7ecb10a64e8f7ac25d00fcb09e9c3a5ce37/mlx-0.33.0-cp313-cp313t-manylinux_2_39_aarch64.whl", hash = "sha256:45dad3597f40f224db644658b95a09efd2ddbc3087e0f0d8f4de739099602a2c", size = 718199, upload-time = "2026-12-18T07:27:48.53Z" },
+    { url = "https://files.pythonhosted.org/packages/65/dc/3ba11996d45aa8865a63013a5a0d4a94eecb7863ca17aa5873f0f7ed4ce9/mlx-0.33.0-cp313-cp313t-manylinux_2_39_x86_64.whl", hash = "sha256:d554c71b1c3d6f875cac6453366962d9f8f03b5193c83b4dd11225e93c8818e2", size = 815662, upload-time = "2026-12-18T07:27:49.752Z" },
+]
+
+[[package]]
+name = "mlx-lm"
+version = "0.32.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "jinja2", marker = "sys_platform == 'darwin'" },
+    { name = "mlx", marker = "sys_platform == 'darwin'" },
+    { name = "numpy", marker = "sys_platform == 'darwin'" },
+    { name = "protobuf", marker = "sys_platform == 'darwin'" },
+    { name = "pyyaml", marker = "sys_platform == 'darwin'" },
+    { name = "sentencepiece", marker = "sys_platform == 'darwin'" },
+    { name = "transformers", marker = "sys_platform == 'darwin'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e1/46/eff1c17019b82912020d4d716527e6fcf4ac392b55cddef03eeb60566ab4/mlx_lm-0.32.2.tar.gz", hash = "sha256:1af8a92f6a141c3e2bf5b0369ac4464203a8e2189c47b9e40d3e921e5b3a1fe9", size = 449827, upload-time = "2026-10-16T02:49:34.781Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d1/4f/000eefdeb41388782b47e7f39904cf2d9e7e49a60df5e172097c358dba8e/mlx_lm-0.32.2-py3-none-any.whl", hash = "sha256:5c0991248cfff5872503d74f466d2532dd8cb7fb3670cb9be7a06d7305dadc04", size = 546040, upload-time = "2026-10-16T02:49:33.32Z" },
+]
+
+[[package]]
+name = "mlx-metal"
+version = "0.33.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/40/38/cf323af2368b4475c7d61fec941e39c7d70f5c0f1d2908abbb3ee32209a7/mlx_metal-0.33.0-py3-none-macosx_15_0_arm64.whl", hash = "sha256:fa23fed91f314ab5582aafc3aef731d16b4f0ac311322363fa604817cdbaa193", size = 46719870, upload-time = "2026-12-18T07:26:58.334Z" },
+    { url = "https://files.pythonhosted.org/packages/ca/61/cf1053951a27d0026b634f4ad46b860ff082404c44836e24a6af7ea80d0e/mlx_metal-0.33.0-py3-none-macosx_26_0_arm64.whl", hash = "sha256:a9d7fdb8586e99280ab25e3d9b978a00951f8147e8f23e2cec54c85bbd299fb7", size = 82398488, upload-time = "2026-12-18T07:27:01.706Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/a0/07d860dc4c2a7502c8620a454975095e5423c3fa5686d9cbf69cb9698a11/mlx_metal-0.33.0-py3-none-macosx_27_0_arm64.whl", hash = "sha256:badd3decd5bbd9ddd905a6f35e5ac6111a72a43294acd0679b5414ab9dafc6e0", size = 83275527, upload-time = "2026-12-18T07:27:05.074Z" },
 ]
 
 [[package]]
@@ -1419,19 +1487,44 @@ wheels = [
 name = "openai"
 version = "2.54.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "sys_platform == 'darwin'",
+    "sys_platform == 'linux'",
+]
 dependencies = [
-    { name = "anyio", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "distro", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "httpx", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "jiter", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "sniffio", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "tqdm", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "anyio", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "distro", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "httpx", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "jiter", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pydantic", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "sniffio", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "tqdm", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/9a/8c75e8c8a5b407a0586faeb2afac91674ff955c191ecc1d6d3b6669f6788/openai-2.54.0.tar.gz", hash = "sha256:e3e6f8bc1ba30ddf381ace1a14340eed381cb984a1a59bd0f34b5be3b5d49cfa", size = 1100285, upload-time = "2026-08-11T18:46:59.035Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/64/a8/bb76c7356de8ad57f59d5ff993d434df0607f07f08bcc9c9a5c275e399c0/openai-2.54.0-py3-none-any.whl", hash = "sha256:89089789197ccdb87f173a03145ed1598d00795220c93e96cf712b1cbf5e5f2b", size = 1660351, upload-time = "2026-08-11T18:46:56.684Z" },
+]
+
+[[package]]
+name = "openai"
+version = "3.76.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "sys_platform == 'darwin'",
+    "sys_platform == 'linux'",
+]
+dependencies = [
+    { name = "anyio", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "httpx2", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "jiter", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pydantic", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "sniffio", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra != 'group-9-lab-09-rl-bench' and extra != 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b5/6e/ef3676470109552dd10d01c767ac68cb1cdcf8cef4c0ec08509b9920d43c/openai-3.76.1.tar.gz", hash = "sha256:04d08c01d7ed55cee7adb92476b4832f17f153e361acd8c7beb7f719cde89201", size = 2804357, upload-time = "2026-12-23T03:13:13.377Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f3/61/ece77de9ae7836ad65189d32c01ad19cb646e65fb3255d77ba7e7c919796/openai-3.76.1-py3-none-any.whl", hash = "sha256:7f19d5b371e35f9b95d78b1c2102ce50081dae78ff322d920bdc5b1a9de25eb8", size = 2812457, upload-time = "2026-12-23T03:13:11.474Z" },
 ]
 
 [[package]]
@@ -1722,10 +1815,10 @@ name = "pydantic"
 version = "2.14.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "annotated-types", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "pydantic-core", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-inspection", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "annotated-types", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pydantic-core", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-inspection", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/8e/25/3ec212432a6031b65f043eaca9c820ddf87c0d0aa330023e64f79fcb5db6/pydantic-2.14.4.tar.gz", hash = "sha256:7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba", size = 927354, upload-time = "2026-11-19T12:57:39.767Z" }
 wheels = [
@@ -1737,7 +1830,7 @@ name = "pydantic-core"
 version = "2.50.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz", hash = "sha256:1e740886083ff95530d694e6a3f09ed914bcf92a496d16acd307c6c3484fc36d", size = 523285, upload-time = "2026-11-19T12:56:38.067Z" }
 wheels = [
@@ -1779,10 +1872,10 @@ name = "pydantic-settings"
 version = "2.16.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "python-dotenv", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-inspection", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "python-dotenv", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-inspection", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz", hash = "sha256:673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508", size = 318325, upload-time = "2026-12-03T10:49:00.357Z" }
 wheels = [
@@ -1857,10 +1950,10 @@ name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "iniconfig", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "pluggy", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "pygments", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "iniconfig", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pluggy", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pygments", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/79/42/bb4641652e58dedeac2ec51abc1f8cae4fee4ec63899a0999016229a0f2a/pytest-9.2.0.tar.gz", hash = "sha256:97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b", size = 1797555, upload-time = "2026-10-27T21:30:20.728Z" }
 wheels = [
@@ -1872,7 +1965,7 @@ name = "python-dateutil"
 version = "4.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "tzdata", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "tzdata", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz", hash = "sha256:d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06", size = 250419, upload-time = "2026-11-01T07:02:42.426Z" }
 wheels = [
@@ -1924,9 +2017,9 @@ name = "referencing"
 version = "0.37.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "attrs", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "rpds-py", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "typing-extensions", marker = "(python_full_version < '3.13' and sys_platform == 'darwin') or (python_full_version < '3.13' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "attrs", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "rpds-py", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "(python_full_version < '3.13' and sys_platform == 'darwin') or (python_full_version < '3.13' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/22/f5/df4e9027acead3ecc63e50fe1e36aca1523e1719559c499951bb4b53188f/referencing-0.37.0.tar.gz", hash = "sha256:44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8", size = 78036, upload-time = "2025-10-13T15:30:48.871Z" }
 wheels = [
@@ -1974,7 +2067,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jinja2", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "numpy", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "openai", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
+    { name = "openai", version = "2.54.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "openai-harmony", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "prime-pydantic-config", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "tiktoken", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
@@ -1995,10 +2088,10 @@ name = "requests"
 version = "2.34.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "certifi", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "charset-normalizer", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "urllib3", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "certifi", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "charset-normalizer", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "urllib3", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz", hash = "sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed", size = 142856, upload-time = "2026-05-14T19:25:27.735Z" }
 wheels = [
@@ -2010,8 +2103,8 @@ name = "rich"
 version = "15.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "markdown-it-py", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "pygments", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
+    { name = "markdown-it-py", marker = "sys_platform == 'darwin' or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pygments", marker = "sys_platform == 'darwin' or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/c0/8f/0722ca900cc807c13a6a0c696dacf35430f72e0ec571c4275d2371fca3e9/rich-15.0.0.tar.gz", hash = "sha256:edd07a4824c6b40189fb7ac9bc4c52536e9780fbbfbddf6f1e2502c31b068c36", size = 230680, upload-time = "2026-04-12T08:24:00.75Z" }
 wheels = [
@@ -2073,7 +2166,7 @@ name = "s3transfer"
 version = "0.19.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "botocore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "botocore", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/47/f9/03a60ad391a66115dd45ffc4b34195d472db5722918aef9e097714fa05e4/s3transfer-0.19.5.tar.gz", hash = "sha256:7678443a7355e24cf8ccd23626211aa95080518465c5a89e8b2e74e3989e40bb", size = 182808, upload-time = "2026-12-21T20:15:55.779Z" }
 wheels = [
@@ -2121,6 +2214,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/bd/06/bef2db55012e56fc92c0fa9dd29feb5f2af4936a0e171c54d30949ff47ce/semver-3.2.2.tar.gz", hash = "sha256:ac792a1e542488942e6f13c86a5357c32aa2563a7c5f40b05fd5ff6ef6049dc1", size = 294429, upload-time = "2026-12-16T14:05:55.538Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/6c/35/c8d60280dd7da801808b151cb31ed01a5058f835582ea097dedc51ef92c2/semver-3.2.2-py3-none-any.whl", hash = "sha256:7ae23e812c4c274ddc842d5a4283b24d0da11418c2957ffb0c29220c4c36012c", size = 20355, upload-time = "2026-12-16T14:05:54.107Z" },
+]
+
+[[package]]
+name = "sentencepiece"
+version = "0.2.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/54/83/0664683546ffca8e36653d39d6217c361d931953f40ce28210b56927a9b6/sentencepiece-0.2.3.tar.gz", hash = "sha256:21618ad31f0453a1ebf5ec58defed99758d54af0b670546ecac639ddd8b86fbd", size = 3751846, upload-time = "2026-11-05T05:38:22.108Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f8/a9/8dbb891f51a80f1f47afa3d5336b165e269c4fa87f47b7fba6fc34a4a6a0/sentencepiece-0.2.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:9b39b16b889c9d3be4f00f1a0a4283ee81ad8af745d48023e5ab18c724019c08", size = 1426879, upload-time = "2026-11-05T05:36:08.906Z" },
+    { url = "https://files.pythonhosted.org/packages/31/26/fb6572cc96090953051089f8e4260a455b6b0c7378bb06fb87725224ce61/sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a6b735a8027b998c163e540fdde66ac0bb95fc471f6f4165c8df35fb45385116", size = 1627109, upload-time = "2026-11-05T05:36:13.057Z" },
+    { url = "https://files.pythonhosted.org/packages/51/72/42952e5b9f254aa2952c04360b38ed614ca4f5600ee2b0cf8e1c0f6661c5/sentencepiece-0.2.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cc3189b79c1ffda767f71b04238c27ac746f3b7abc263eab9a41c4cf46aee49e", size = 1716727, upload-time = "2026-11-05T05:36:17.199Z" },
+    { url = "https://files.pythonhosted.org/packages/4e/86/7ccc32fa2059e6d9217e31fe6d502dcb24a5760013f850292f59b85dc115/sentencepiece-0.2.3-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:80fe42d6ecd3860ee43327de31687f222af8e93f7d66e248d241cf9a0466eb73", size = 1426935, upload-time = "2026-11-05T05:36:31.447Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/31/a06474a3e0dc8366873fd10b7bbf690b9ad9b00603e02e5f14a370c74ed3/sentencepiece-0.2.3-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:dfc31f9f133a2712d396efa94d666c2ad83d5611ce34f11339429c6831253014", size = 1627113, upload-time = "2026-11-05T05:36:36.653Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/7e/78634050dcac5c3a6aedd6c315b83ce6bd466ccebf68f31a57d8d5655900/sentencepiece-0.2.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4d82f2a0f704f5d0cf027bc8cc5ad49e23c11a9cc0b5bd08ca51985917963bf5", size = 1717008, upload-time = "2026-11-05T05:36:40.505Z" },
 ]
 
 [[package]]
@@ -2202,8 +2309,8 @@ name = "tiktoken"
 version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "regex", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "requests", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "regex", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "requests", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/66/62/167a842aa0429d45f5e797354fd4343a96f6043d67d0513c675c7b8d36e6/tiktoken-0.14.0.tar.gz", hash = "sha256:231dec90efcdccf1b565a1416107736f1e09b1a08fe736ef9d6363e626d03874", size = 38898, upload-time = "2026-08-17T19:49:49.514Z" }
 wheels = [
@@ -2235,7 +2342,7 @@ name = "tokenizers"
 version = "0.23.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "huggingface-hub", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "huggingface-hub", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz", hash = "sha256:cded33237c77caeef62944d32aa9a7ef42bdce2b3497e18d137e072a8c4be438", size = 385286, upload-time = "2026-10-09T10:16:55.759Z" }
 wheels = [
@@ -2316,16 +2423,16 @@ name = "transformers"
 version = "5.27.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "huggingface-hub", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "kernels", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "numpy", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "packaging", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "pyyaml", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "regex", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "safetensors", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "tokenizers", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "tqdm", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "typer", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
+    { name = "huggingface-hub", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "kernels", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "numpy", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "packaging", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pyyaml", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "regex", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "safetensors", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "tokenizers", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "tqdm", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typer", marker = "(sys_platform == 'darwin' and extra != 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ff/fd/cdf354c9faffe2f2f1b5b3bc083dd489131472918d5c3a9cca695429ef45/transformers-5.27.1.tar.gz", hash = "sha256:856be8089a0902c0f5e4fdeadd1b45ce214d91b1a4ade4fb7ad99d262e4e0c4f", size = 11146646, upload-time = "2026-12-11T15:38:14.535Z" }
 wheels = [
@@ -2360,10 +2467,10 @@ name = "typer"
 version = "0.29.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "annotated-doc", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "rich", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "shellingham", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
+    { name = "annotated-doc", marker = "sys_platform == 'darwin' or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "pydantic", marker = "sys_platform == 'darwin' or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "rich", marker = "sys_platform == 'darwin' or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "shellingham", marker = "sys_platform == 'darwin' or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-bench') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a8/84/3551659d0d3d54c329b8ac35754c17e4e1270f59910c2c1e5a13f7366d29/typer-0.29.5.tar.gz", hash = "sha256:10a9806f2b03a5579ab2ebce39c5daba9c268b61b1a3e485db040ea0e1342e68", size = 209246, upload-time = "2026-12-18T15:48:00.796Z" }
 wheels = [
@@ -2384,7 +2491,7 @@ name = "typing-inspection"
 version = "0.4.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ff/50/0195198eb1d75bab716bb0a813abea4cc394bfa17a92a189f021a34859af/typing_inspection-0.4.5.tar.gz", hash = "sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7", size = 81194, upload-time = "2026-11-04T14:13:23.774Z" }
 wheels = [
@@ -2445,12 +2552,12 @@ dependencies = [
     { name = "math-verify", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "mcp", version = "2.2.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "numpy", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "openai", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "prime-pydantic-config", extra = ["toml"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "openai", version = "2.54.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
+    { name = "prime-pydantic-config", extra = ["toml"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
     { name = "prime-sandboxes", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "prime-tunnel", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "pydantic", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
-    { name = "renderers", extra = ["multimodal"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "renderers", extra = ["multimodal"], marker = "(sys_platform == 'darwin' and extra == 'group-9-lab-09-rl-train') or (sys_platform == 'linux' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
     { name = "tenacity", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "tomli-w", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
     { name = "typing-extensions", marker = "sys_platform == 'darwin' or sys_platform == 'linux'" },
@@ -2536,9 +2643,9 @@ name = "yarl"
 version = "1.25.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "multidict", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
-    { name = "propcache", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "idna", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "multidict", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
+    { name = "propcache", marker = "sys_platform == 'darwin' or sys_platform == 'linux' or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-local') or (extra == 'group-9-lab-09-rl-bench' and extra == 'group-9-lab-09-rl-train') or (extra == 'group-9-lab-09-rl-local' and extra == 'group-9-lab-09-rl-train')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/75/16/e8be8e2fb175bbf41a0680381a319f1199fae256588241a2ac8677eafb49/yarl-1.25.1.tar.gz", hash = "sha256:03dd38de09bc213e9a8b29761eec33ee1d5318dac0e49d8af36e4d27830e23a7", size = 246245, upload-time = "2026-09-15T19:35:02.264Z" }
 wheels = [

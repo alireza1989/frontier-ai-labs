@@ -19,6 +19,8 @@ export FLAB_SMALL=1
 # STEPS work on any laptop CPU. (01-gpu step2 needs Linux for Triton, so CI runs it, not this
 # script.)
 STEPS=(
+    "09-rl step1"
+    "09-rl step4"
     "01-gpu step1"
     "08-thinking step2"
     "02-attention step1"

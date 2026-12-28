@@ -14,17 +14,23 @@ dependencies = [
 dev = ["pytest==9.2.0"]
 train = ["verifiers==0.5.2"]
 bench = ["harbor==0.31.0"]
+local = ["mlx-lm==0.32.2; sys_platform == 'darwin'", "openai==3.76.1"]
 
 [tool.uv]
 package = false
 environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
-conflicts = [[{ group = "train" }, { group = "bench" }]]
+conflicts = [
+    [{ group = "train" }, { group = "bench" }],
+    [{ group = "train" }, { group = "local" }],
+    [{ group = "bench" }, { group = "local" }],
+]
 
 [tool.uv.sources]
 flab = { path = "../../common", editable = true }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--strict-markers"
 markers = [
     "cpu: runs on a laptop CPU in seconds, with no network; CI runs these",
