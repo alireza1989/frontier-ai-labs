@@ -1,0 +1,815 @@
+{
+ "seed": 0,
+ "datasets": {
+  "gsm8k": [
+   "openai/gsm8k",
+   "740312add88f781978c0658806c59bc2815b9866"
+  ],
+  "math500": [
+   "HuggingFaceH4/MATH-500",
+   "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
+  ]
+ },
+ "problems": [
+  {
+   "id": "gsm8k-10",
+   "question_sha256_16": "e526372b2e960c6d"
+  },
+  {
+   "id": "gsm8k-1022",
+   "question_sha256_16": "db634e32d2d438d7"
+  },
+  {
+   "id": "gsm8k-1058",
+   "question_sha256_16": "4cba57220fc5ace9"
+  },
+  {
+   "id": "gsm8k-1069",
+   "question_sha256_16": "0cc2ca2bdd6ee8d6"
+  },
+  {
+   "id": "gsm8k-1071",
+   "question_sha256_16": "8cb9405680b09bfb"
+  },
+  {
+   "id": "gsm8k-1111",
+   "question_sha256_16": "a9f00036243d0862"
+  },
+  {
+   "id": "gsm8k-1112",
+   "question_sha256_16": "91761b1fc47f7366"
+  },
+  {
+   "id": "gsm8k-1124",
+   "question_sha256_16": "978de596e1033c36"
+  },
+  {
+   "id": "gsm8k-1133",
+   "question_sha256_16": "c26bef6514ff7760"
+  },
+  {
+   "id": "gsm8k-1145",
+   "question_sha256_16": "cfc052f73c1334a9"
+  },
+  {
+   "id": "gsm8k-1162",
+   "question_sha256_16": "ef1ad0026d6756d7"
+  },
+  {
+   "id": "gsm8k-1165",
+   "question_sha256_16": "26c65d311a4dbe80"
+  },
+  {
+   "id": "gsm8k-1166",
+   "question_sha256_16": "8c0bb115ed1bd33d"
+  },
+  {
+   "id": "gsm8k-117",
+   "question_sha256_16": "8a7ef077b625972c"
+  },
+  {
+   "id": "gsm8k-1172",
+   "question_sha256_16": "8946bef80dca27a6"
+  },
+  {
+   "id": "gsm8k-118",
+   "question_sha256_16": "b9cb8545f95a686b"
+  },
+  {
+   "id": "gsm8k-1183",
+   "question_sha256_16": "48d6c7424d21c1ce"
+  },
+  {
+   "id": "gsm8k-1199",
+   "question_sha256_16": "afec5cd2fe1d2e1e"
+  },
+  {
+   "id": "gsm8k-1227",
+   "question_sha256_16": "619fa2238b72108d"
+  },
+  {
+   "id": "gsm8k-1237",
+   "question_sha256_16": "68263ad786e80fe3"
+  },
+  {
+   "id": "gsm8k-1254",
+   "question_sha256_16": "913049ca11c366f5"
+  },
+  {
+   "id": "gsm8k-1255",
+   "question_sha256_16": "6ddcb10d251c9a2e"
+  },
+  {
+   "id": "gsm8k-126",
+   "question_sha256_16": "d0798145442485f3"
+  },
+  {
+   "id": "gsm8k-1268",
+   "question_sha256_16": "8ad95507859d447d"
+  },
+  {
+   "id": "gsm8k-1273",
+   "question_sha256_16": "6a0784b8afb825c7"
+  },
+  {
+   "id": "gsm8k-15",
+   "question_sha256_16": "149e6bcf771ff89f"
+  },
+  {
+   "id": "gsm8k-155",
+   "question_sha256_16": "0920fbd0f0b14bbe"
+  },
+  {
+   "id": "gsm8k-16",
+   "question_sha256_16": "3ee80dabaf97dbcf"
+  },
+  {
+   "id": "gsm8k-163",
+   "question_sha256_16": "6b1d4f92fafae286"
+  },
+  {
+   "id": "gsm8k-186",
+   "question_sha256_16": "585a3e2e7252aa64"
+  },
+  {
+   "id": "gsm8k-188",
+   "question_sha256_16": "56680f207e277d08"
+  },
+  {
+   "id": "gsm8k-213",
+   "question_sha256_16": "68c5c8993f3fbb97"
+  },
+  {
+   "id": "gsm8k-22",
+   "question_sha256_16": "ef98dac17ebd6338"
+  },
+  {
+   "id": "gsm8k-250",
+   "question_sha256_16": "545e9626d38336a6"
+  },
+  {
+   "id": "gsm8k-257",
+   "question_sha256_16": "f1dee5a761b47dd8"
+  },
+  {
+   "id": "gsm8k-260",
+   "question_sha256_16": "2e9bb88c177fdf7e"
+  },
+  {
+   "id": "gsm8k-273",
+   "question_sha256_16": "c8d0ff7fdd18b09d"
+  },
+  {
+   "id": "gsm8k-289",
+   "question_sha256_16": "3fda51aba7bf5d07"
+  },
+  {
+   "id": "gsm8k-290",
+   "question_sha256_16": "f2e1974622d51a7d"
+  },
+  {
+   "id": "gsm8k-291",
+   "question_sha256_16": "6455dc9a850b911d"
+  },
+  {
+   "id": "gsm8k-319",
+   "question_sha256_16": "3b4f71a76a495da8"
+  },
+  {
+   "id": "gsm8k-330",
+   "question_sha256_16": "c801a0da93a4310b"
+  },
+  {
+   "id": "gsm8k-341",
+   "question_sha256_16": "29793875cc349773"
+  },
+  {
+   "id": "gsm8k-346",
+   "question_sha256_16": "a17a2c997b9d1686"
+  },
+  {
+   "id": "gsm8k-348",
+   "question_sha256_16": "bea5faee61e3b15d"
+  },
+  {
+   "id": "gsm8k-367",
+   "question_sha256_16": "317f53c00121a020"
+  },
+  {
+   "id": "gsm8k-370",
+   "question_sha256_16": "6563cded0fc052d7"
+  },
+  {
+   "id": "gsm8k-383",
+   "question_sha256_16": "93da1c545b475b87"
+  },
+  {
+   "id": "gsm8k-394",
+   "question_sha256_16": "d08bed33a30751e1"
+  },
+  {
+   "id": "gsm8k-396",
+   "question_sha256_16": "5012767a70c5d384"
+  },
+  {
+   "id": "gsm8k-400",
+   "question_sha256_16": "866167cca49f3f60"
+  },
+  {
+   "id": "gsm8k-410",
+   "question_sha256_16": "3af5503ad498c930"
+  },
+  {
+   "id": "gsm8k-42",
+   "question_sha256_16": "7207f9cd655e1e79"
+  },
+  {
+   "id": "gsm8k-424",
+   "question_sha256_16": "1b2d26d37a4a1bae"
+  },
+  {
+   "id": "gsm8k-425",
+   "question_sha256_16": "245cec2cc9f80779"
+  },
+  {
+   "id": "gsm8k-463",
+   "question_sha256_16": "5ee6b042514f5d82"
+  },
+  {
+   "id": "gsm8k-471",
+   "question_sha256_16": "0264a7faeb62e07f"
+  },
+  {
+   "id": "gsm8k-520",
+   "question_sha256_16": "811e4270a3af3a9c"
+  },
+  {
+   "id": "gsm8k-532",
+   "question_sha256_16": "ab15ac421db11587"
+  },
+  {
+   "id": "gsm8k-546",
+   "question_sha256_16": "8619c48853d9610e"
+  },
+  {
+   "id": "gsm8k-558",
+   "question_sha256_16": "36f5568a75d7669a"
+  },
+  {
+   "id": "gsm8k-587",
+   "question_sha256_16": "4c9439fa1014db5a"
+  },
+  {
+   "id": "gsm8k-611",
+   "question_sha256_16": "029b1d46a1f588c7"
+  },
+  {
+   "id": "gsm8k-627",
+   "question_sha256_16": "3f7d3c8f58f11ef1"
+  },
+  {
+   "id": "gsm8k-631",
+   "question_sha256_16": "15c874942d6f3fd8"
+  },
+  {
+   "id": "gsm8k-637",
+   "question_sha256_16": "8411ed1e3c55e6aa"
+  },
+  {
+   "id": "gsm8k-681",
+   "question_sha256_16": "04c9fdeb308af985"
+  },
+  {
+   "id": "gsm8k-69",
+   "question_sha256_16": "1b7fa8e51258ba2c"
+  },
+  {
+   "id": "gsm8k-690",
+   "question_sha256_16": "946d8b77a841e6d8"
+  },
+  {
+   "id": "gsm8k-707",
+   "question_sha256_16": "9db7165d3827e84d"
+  },
+  {
+   "id": "gsm8k-713",
+   "question_sha256_16": "9390cb95ed53cbf8"
+  },
+  {
+   "id": "gsm8k-720",
+   "question_sha256_16": "72fa5474be137a1a"
+  },
+  {
+   "id": "gsm8k-741",
+   "question_sha256_16": "742a117b0b86f179"
+  },
+  {
+   "id": "gsm8k-748",
+   "question_sha256_16": "1c0a1d69e6c71a66"
+  },
+  {
+   "id": "gsm8k-754",
+   "question_sha256_16": "1dd8f2b1009069f3"
+  },
+  {
+   "id": "gsm8k-772",
+   "question_sha256_16": "41150db1bb8cae0d"
+  },
+  {
+   "id": "gsm8k-779",
+   "question_sha256_16": "82d3577a32c3a104"
+  },
+  {
+   "id": "gsm8k-793",
+   "question_sha256_16": "671b13da1e704fd7"
+  },
+  {
+   "id": "gsm8k-807",
+   "question_sha256_16": "027d66b3e03dabcf"
+  },
+  {
+   "id": "gsm8k-808",
+   "question_sha256_16": "a2520553f46e4ae7"
+  },
+  {
+   "id": "gsm8k-812",
+   "question_sha256_16": "5995504093caa318"
+  },
+  {
+   "id": "gsm8k-82",
+   "question_sha256_16": "ad6ac817d85d7f01"
+  },
+  {
+   "id": "gsm8k-820",
+   "question_sha256_16": "05a3459f56466e97"
+  },
+  {
+   "id": "gsm8k-822",
+   "question_sha256_16": "61380d43c14f00bd"
+  },
+  {
+   "id": "gsm8k-827",
+   "question_sha256_16": "8693657a63663864"
+  },
+  {
+   "id": "gsm8k-83",
+   "question_sha256_16": "ab4a06b6df0789c8"
+  },
+  {
+   "id": "gsm8k-843",
+   "question_sha256_16": "09611f03a9663025"
+  },
+  {
+   "id": "gsm8k-858",
+   "question_sha256_16": "8e2bd529d5d8958f"
+  },
+  {
+   "id": "gsm8k-872",
+   "question_sha256_16": "5d42fef796c2ead0"
+  },
+  {
+   "id": "gsm8k-887",
+   "question_sha256_16": "d18bfe4d94e16049"
+  },
+  {
+   "id": "gsm8k-895",
+   "question_sha256_16": "2dfc5e5504a3877b"
+  },
+  {
+   "id": "gsm8k-910",
+   "question_sha256_16": "ad962657bf5ed26b"
+  },
+  {
+   "id": "gsm8k-920",
+   "question_sha256_16": "3ccfe3e67ea94384"
+  },
+  {
+   "id": "gsm8k-923",
+   "question_sha256_16": "16107f5391946e50"
+  },
+  {
+   "id": "gsm8k-938",
+   "question_sha256_16": "f4ca8fb1daff6f1f"
+  },
+  {
+   "id": "gsm8k-94",
+   "question_sha256_16": "7725c031d1e3d5a4"
+  },
+  {
+   "id": "gsm8k-940",
+   "question_sha256_16": "a8011976d7ce0e0e"
+  },
+  {
+   "id": "gsm8k-951",
+   "question_sha256_16": "8fd6525f5b25a512"
+  },
+  {
+   "id": "gsm8k-964",
+   "question_sha256_16": "31c70fdf27482839"
+  },
+  {
+   "id": "gsm8k-992",
+   "question_sha256_16": "d0305a3476e12c96"
+  },
+  {
+   "id": "math500-test/algebra/1098.json",
+   "question_sha256_16": "cce9209bc28f76c1"
+  },
+  {
+   "id": "math500-test/algebra/1184.json",
+   "question_sha256_16": "50760fe764edbce0"
+  },
+  {
+   "id": "math500-test/algebra/1214.json",
+   "question_sha256_16": "58aab2274e9e34ca"
+  },
+  {
+   "id": "math500-test/algebra/1303.json",
+   "question_sha256_16": "5acc6365946cc933"
+  },
+  {
+   "id": "math500-test/algebra/1349.json",
+   "question_sha256_16": "1e59b8cae8b19bb5"
+  },
+  {
+   "id": "math500-test/algebra/170.json",
+   "question_sha256_16": "25496c580bb54411"
+  },
+  {
+   "id": "math500-test/algebra/1837.json",
+   "question_sha256_16": "8e69fc01349a975d"
+  },
+  {
+   "id": "math500-test/algebra/1842.json",
+   "question_sha256_16": "47ce323045521729"
+  },
+  {
+   "id": "math500-test/algebra/187.json",
+   "question_sha256_16": "c6f83b0877a24b7b"
+  },
+  {
+   "id": "math500-test/algebra/2023.json",
+   "question_sha256_16": "eb3187c38ab27028"
+  },
+  {
+   "id": "math500-test/algebra/2058.json",
+   "question_sha256_16": "d7d47865fbb51ce6"
+  },
+  {
+   "id": "math500-test/algebra/2159.json",
+   "question_sha256_16": "c072ee1dbcc990bf"
+  },
+  {
+   "id": "math500-test/algebra/2253.json",
+   "question_sha256_16": "5031411c952b356b"
+  },
+  {
+   "id": "math500-test/algebra/2264.json",
+   "question_sha256_16": "cd12e854a059eefc"
+  },
+  {
+   "id": "math500-test/algebra/2391.json",
+   "question_sha256_16": "2c3d89ca5aca2bca"
+  },
+  {
+   "id": "math500-test/algebra/2570.json",
+   "question_sha256_16": "20299b976dc21ef1"
+  },
+  {
+   "id": "math500-test/algebra/291.json",
+   "question_sha256_16": "e76531f9dd293670"
+  },
+  {
+   "id": "math500-test/algebra/425.json",
+   "question_sha256_16": "9546fca3a130ae85"
+  },
+  {
+   "id": "math500-test/algebra/478.json",
+   "question_sha256_16": "2bb95410df5e904e"
+  },
+  {
+   "id": "math500-test/algebra/518.json",
+   "question_sha256_16": "ebe9c511fffc3e5d"
+  },
+  {
+   "id": "math500-test/algebra/524.json",
+   "question_sha256_16": "83864f8749594ce4"
+  },
+  {
+   "id": "math500-test/algebra/567.json",
+   "question_sha256_16": "214693f141327f81"
+  },
+  {
+   "id": "math500-test/algebra/733.json",
+   "question_sha256_16": "5a8c50102096a59a"
+  },
+  {
+   "id": "math500-test/algebra/791.json",
+   "question_sha256_16": "3b95366916efe8e8"
+  },
+  {
+   "id": "math500-test/algebra/841.json",
+   "question_sha256_16": "08306232ef9ba7aa"
+  },
+  {
+   "id": "math500-test/algebra/849.json",
+   "question_sha256_16": "6c3d09ab3690acaa"
+  },
+  {
+   "id": "math500-test/algebra/907.json",
+   "question_sha256_16": "f5c172c898474116"
+  },
+  {
+   "id": "math500-test/counting_and_probability/10.json",
+   "question_sha256_16": "2bf992caa662143d"
+  },
+  {
+   "id": "math500-test/counting_and_probability/14.json",
+   "question_sha256_16": "ee02cd5b28fb2464"
+  },
+  {
+   "id": "math500-test/counting_and_probability/199.json",
+   "question_sha256_16": "176154b491f4d70c"
+  },
+  {
+   "id": "math500-test/counting_and_probability/230.json",
+   "question_sha256_16": "32d24bfc1d7f259c"
+  },
+  {
+   "id": "math500-test/counting_and_probability/731.json",
+   "question_sha256_16": "00b6972ed54573b5"
+  },
+  {
+   "id": "math500-test/geometry/172.json",
+   "question_sha256_16": "6caa0df05454edcc"
+  },
+  {
+   "id": "math500-test/geometry/226.json",
+   "question_sha256_16": "ded415df31a5e176"
+  },
+  {
+   "id": "math500-test/geometry/229.json",
+   "question_sha256_16": "dbe25f76577aa227"
+  },
+  {
+   "id": "math500-test/geometry/465.json",
+   "question_sha256_16": "3b3ed529a4b09aeb"
+  },
+  {
+   "id": "math500-test/geometry/483.json",
+   "question_sha256_16": "9c713fb13ae435bf"
+  },
+  {
+   "id": "math500-test/geometry/686.json",
+   "question_sha256_16": "7a6e9ababd5838e2"
+  },
+  {
+   "id": "math500-test/geometry/702.json",
+   "question_sha256_16": "4187df69fed89515"
+  },
+  {
+   "id": "math500-test/geometry/947.json",
+   "question_sha256_16": "9b21d63d4e715117"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/1168.json",
+   "question_sha256_16": "7fc009d3f808cafe"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/121.json",
+   "question_sha256_16": "897484abb4134a19"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/1210.json",
+   "question_sha256_16": "4e66c645d2a3df86"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/128.json",
+   "question_sha256_16": "2c3bc600c4564664"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/1405.json",
+   "question_sha256_16": "ccf0bb717c522e8d"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/1572.json",
+   "question_sha256_16": "b4c121134af946e8"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/1791.json",
+   "question_sha256_16": "7d6cd3a2b3dcbaea"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/183.json",
+   "question_sha256_16": "ff2cf3ad64c19d72"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/2152.json",
+   "question_sha256_16": "b1803075caf0da4e"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/362.json",
+   "question_sha256_16": "5a3d7305670852a5"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/515.json",
+   "question_sha256_16": "1ebb7bb0cc81425a"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/955.json",
+   "question_sha256_16": "de4b22ca2630d9ee"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/956.json",
+   "question_sha256_16": "4c4c64d72903acef"
+  },
+  {
+   "id": "math500-test/intermediate_algebra/964.json",
+   "question_sha256_16": "ed48028c723f0855"
+  },
+  {
+   "id": "math500-test/number_theory/1000.json",
+   "question_sha256_16": "2f442d6676a84d21"
+  },
+  {
+   "id": "math500-test/number_theory/1002.json",
+   "question_sha256_16": "a224416f5ecf4319"
+  },
+  {
+   "id": "math500-test/number_theory/1172.json",
+   "question_sha256_16": "13543e6805ec985d"
+  },
+  {
+   "id": "math500-test/number_theory/1201.json",
+   "question_sha256_16": "5b79ff26844cbbaf"
+  },
+  {
+   "id": "math500-test/number_theory/13.json",
+   "question_sha256_16": "983cb8f8902a7887"
+  },
+  {
+   "id": "math500-test/number_theory/183.json",
+   "question_sha256_16": "4ad5306cd6ea3bad"
+  },
+  {
+   "id": "math500-test/number_theory/255.json",
+   "question_sha256_16": "f23b30541989c47c"
+  },
+  {
+   "id": "math500-test/number_theory/357.json",
+   "question_sha256_16": "86dafa426d0346e1"
+  },
+  {
+   "id": "math500-test/number_theory/368.json",
+   "question_sha256_16": "ab7e10c4af73c9ed"
+  },
+  {
+   "id": "math500-test/number_theory/427.json",
+   "question_sha256_16": "9f3b9f8d7ae2958e"
+  },
+  {
+   "id": "math500-test/number_theory/46.json",
+   "question_sha256_16": "5b29870e6b483cee"
+  },
+  {
+   "id": "math500-test/number_theory/533.json",
+   "question_sha256_16": "71eae2be9ad19da7"
+  },
+  {
+   "id": "math500-test/number_theory/691.json",
+   "question_sha256_16": "5907389c86b8ef4a"
+  },
+  {
+   "id": "math500-test/number_theory/72.json",
+   "question_sha256_16": "e670b2f65bcd4b8c"
+  },
+  {
+   "id": "math500-test/number_theory/911.json",
+   "question_sha256_16": "5d688c1d01def1bc"
+  },
+  {
+   "id": "math500-test/number_theory/914.json",
+   "question_sha256_16": "6195174aabf201f9"
+  },
+  {
+   "id": "math500-test/number_theory/978.json",
+   "question_sha256_16": "07f83eec628533b9"
+  },
+  {
+   "id": "math500-test/prealgebra/1128.json",
+   "question_sha256_16": "98bb9a0e26af7393"
+  },
+  {
+   "id": "math500-test/prealgebra/1233.json",
+   "question_sha256_16": "3c77f3abead87cb6"
+  },
+  {
+   "id": "math500-test/prealgebra/1247.json",
+   "question_sha256_16": "f847551cef56a63f"
+  },
+  {
+   "id": "math500-test/prealgebra/1742.json",
+   "question_sha256_16": "667e1a134a6657d2"
+  },
+  {
+   "id": "math500-test/prealgebra/1804.json",
+   "question_sha256_16": "df8e8235424505aa"
+  },
+  {
+   "id": "math500-test/prealgebra/1840.json",
+   "question_sha256_16": "ba83e92e963aa63c"
+  },
+  {
+   "id": "math500-test/prealgebra/1924.json",
+   "question_sha256_16": "e87c54273a4f6dc8"
+  },
+  {
+   "id": "math500-test/prealgebra/1930.json",
+   "question_sha256_16": "d93ff30be172f1de"
+  },
+  {
+   "id": "math500-test/prealgebra/1961.json",
+   "question_sha256_16": "6c70163ce817add4"
+  },
+  {
+   "id": "math500-test/prealgebra/1973.json",
+   "question_sha256_16": "3d356b3168ea8edc"
+  },
+  {
+   "id": "math500-test/prealgebra/2037.json",
+   "question_sha256_16": "0c7d885aab7f7eb7"
+  },
+  {
+   "id": "math500-test/prealgebra/2086.json",
+   "question_sha256_16": "ee7c7225248fbed1"
+  },
+  {
+   "id": "math500-test/prealgebra/260.json",
+   "question_sha256_16": "c3a88f8bb3e6c396"
+  },
+  {
+   "id": "math500-test/prealgebra/631.json",
+   "question_sha256_16": "5138a0ae5f7d6294"
+  },
+  {
+   "id": "math500-test/prealgebra/805.json",
+   "question_sha256_16": "da1076490e365d45"
+  },
+  {
+   "id": "math500-test/prealgebra/846.json",
+   "question_sha256_16": "bec5ba8f32f14382"
+  },
+  {
+   "id": "math500-test/prealgebra/874.json",
+   "question_sha256_16": "1d73c9bd0ae194ba"
+  },
+  {
+   "id": "math500-test/prealgebra/914.json",
+   "question_sha256_16": "f53987fea901b7b4"
+  },
+  {
+   "id": "math500-test/prealgebra/951.json",
+   "question_sha256_16": "cb1c77331e55a5a0"
+  },
+  {
+   "id": "math500-test/precalculus/1252.json",
+   "question_sha256_16": "5a3764c586ff3430"
+  },
+  {
+   "id": "math500-test/precalculus/1281.json",
+   "question_sha256_16": "ef6d49845ec93c3b"
+  },
+  {
+   "id": "math500-test/precalculus/1300.json",
+   "question_sha256_16": "fdc8aba1c1ade2de"
+  },
+  {
+   "id": "math500-test/precalculus/190.json",
+   "question_sha256_16": "d3823d137562e66d"
+  },
+  {
+   "id": "math500-test/precalculus/263.json",
+   "question_sha256_16": "9ba7f12134e7187b"
+  },
+  {
+   "id": "math500-test/precalculus/398.json",
+   "question_sha256_16": "2aff3e3056e9e7c1"
+  },
+  {
+   "id": "math500-test/precalculus/499.json",
+   "question_sha256_16": "661675972d2406b8"
+  },
+  {
+   "id": "math500-test/precalculus/675.json",
+   "question_sha256_16": "a74e5ed137114c6b"
+  },
+  {
+   "id": "math500-test/precalculus/768.json",
+   "question_sha256_16": "e3263989039dc191"
+  },
+  {
+   "id": "math500-test/precalculus/902.json",
+   "question_sha256_16": "516461d86ef77bbc"
+  }
+ ]
+}

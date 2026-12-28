@@ -7,8 +7,7 @@ description = "Lab 08 of Frontier AI from zero: Thinking loops without training"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "flab",
-    "torch==2.16.0",
-    "reasoning-from-scratch==0.3.0",
+    "mlx-lm==0.32.2; sys_platform == 'darwin'",
     "sympy==1.14.0",
     "rlms==0.1.4",
     "datasets==5.2.0",
@@ -25,18 +24,10 @@ environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
 
 [tool.uv.sources]
 flab = { path = "../../common", editable = true }
-# Tier 0 runs on a CPU. On Linux, take torch from PyTorch's CPU-only index so
-# `uv sync` doesn't download several GB of CUDA libraries. macOS wheels on PyPI
-# already include MPS support. See NOTES.md.
-torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
-
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--strict-markers"
 markers = [
     "cpu: runs on a laptop CPU in seconds, with no network; CI runs these",

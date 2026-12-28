@@ -20,6 +20,7 @@ export FLAB_SMALL=1
 # script.)
 STEPS=(
     "01-gpu step1"
+    "08-thinking step2"
     "02-attention step1"
     "02-attention step2"
     "02-attention step3"
@@ -58,6 +59,8 @@ STEPS=(
 # MAC_STEPS need an Apple silicon Mac (MLX or MPS). Anywhere else they are skipped.
 MAC_STEPS=(
     "01-gpu step3"
+    "08-thinking step1"
+    "08-thinking step6"
     "01-gpu step4"
     "02-attention step3 --device mps"
     "03-moe step1 --device mps"

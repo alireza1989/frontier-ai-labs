@@ -10,11 +10,11 @@ LAB="08-thinking"
 
 # One line per step: name|tier|hardware it needs|title
 STEPS=(
-    "step1|0|laptop (MPS or a GPU helps)|Set up"
-    "step2|0|laptop (MPS or a GPU helps)|Build the verifier first"
-    "step3|0|laptop (MPS or a GPU helps)|Implement five loops"
-    "step4|0|laptop (MPS or a GPU helps)|Try budget forcing"
-    "step5|0|laptop (MPS or a GPU helps)|Plot the curve"
+    "step1|0|Mac with 16 GB+ (MLX)|Set up"
+    "step2|0|laptop CPU|Build the verifier first"
+    "step3|0|Mac with 16 GB+ (MLX)|Implement five loops"
+    "step4|0|Mac with 16 GB+ (MLX)|Try budget forcing"
+    "step5|0|laptop CPU|Plot the curve"
     "step6|0|laptop and an API key (a few dollars)|Run a recursive loop"
     "step7|1|one H100|Reproduce R1-Zero in miniature"
     "step8|1|one H100|Watch three curves"
@@ -35,5 +35,6 @@ source ../../scripts/lab.sh
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
+    step1 | step2 | step3 | step4 | step5 | step6) run_step "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac
