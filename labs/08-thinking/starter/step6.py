@@ -7,7 +7,8 @@ Run with ./run.sh step6            builds the task and runs the fairness check (
 Status of the paid part: not run yet.
 
 The task (longdoc.py) is about 300,000 tokens of made-up order records and ten questions that need
-the whole pile. The plain prompt gets the first 100,000 tokens and one question. The RLM gets the
+the whole pile. The plain prompt gets whole files up to 100,000 tokens, and one
+question. The RLM gets the
 whole pile as a Python variable in its REPL, sees only the question, and writes code (and calls
 to a sub-model) to answer it; see https://github.com/alexzhang13/rlm.
 
@@ -120,7 +121,13 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
             "seconds": time.time() - t0,
         }
         rows.append(row)
-        total += sum((row[k]["cost_usd"] or 0.0) for k in ("plain", "rlm"))
+        costs = [row[k]["cost_usd"] for k in ("plain", "rlm")]
+        if None in costs:
+            raise SystemExit(
+                "this backend reports no cost, so the budget cap cannot be enforced; stopping "
+                "after the first question. Use a backend with prices (openai, anthropic, ...)."
+            )
+        total += sum(costs)
         print(
             f"Q{i}: plain {row['plain']['correct']}  rlm {row['rlm']['correct']}  "
             f"running cost {total:.3f} USD",
@@ -154,6 +161,10 @@ def main() -> None:
     }
     if "--yes" in sys.argv:
         cap = float(os.environ.get("FLAB_BUDGET_USD", "3"))
+        print(
+            f"about 10 questions x (100k tokens plain + a loop of up to 20 steps); stops after the "
+            f"question that passes ${cap}, so one question can overshoot the cap"
+        )
         result["model_calls"] = run_models(docs, gold, count, cap)
     else:
         print("no model was called: pass --yes to call the paid API named in FLAB_API_*")

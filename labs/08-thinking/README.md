@@ -12,7 +12,7 @@ Tier 0 steps 1 to 5 ran on my M1 Pro (16 GB) with the numbers below. Step 6 (the
 
 Where this is smaller or different from the brief:
 - The model is Qwen3-0.6B (pinned revision) run with MLX (mlx-lm 0.32.2), not PyTorch. The brief's helper package `reasoning-from-scratch` is PyTorch only, so I wrote the verifier and the loops myself (`solution/verifier.py`, `solution/loops.py`).
-- Greedy chain of thought, and the samples of the other methods, are cut at 768 new tokens (33 of 200 greedy replies were cut off, 514 sampled ones). They count as wrong unless an answer already appeared. This lowers every method a little and lowers all of them in the same way.
+- Greedy chain of thought, and the samples of the other methods, are cut at 768 new tokens (33 of 200 greedy replies were cut off, 514 sampled ones). The verifier takes the last number in a cut-off reply as its answer, so a truncated reply can be right by chance and also votes in self-consistency. This hits the non-thinking methods (budget forcing works differently), so the comparison with budget forcing is not like for like.
 - Self-consistency, best-of-N and pass@N for N = 4, 8 and 16 use the first 4, 8 and 16 of the same 16 samples per problem. Their curves are therefore not independent runs, and their confidence intervals overlap a lot.
 - The accuracy numbers have wide intervals (200 problems, so roughly plus or minus 7 points). Differences of a few points between methods are not distinguishable.
 
@@ -20,9 +20,9 @@ Where this is smaller or different from the brief:
 
 | Tier | What it needs | Course estimate |
 |---|---|---|
-| Tier 0 | A laptop, plus a few dollars of API credit for the recursive loop. | $0–5, about 12 hours |
-| Tier 1 | One rented H100 for about 15 hours. | about 15 GPU-hours, $30–60 |
-| Tier 2 | One H100 for 20 to 40 more hours. | one H100, 20–40 more GPU-hours |
+| Tier 0 | A laptop, plus a few dollars of API credit for the recursive loop. | $0 to 5, about 12 hours |
+| Tier 1 | One rented H100 for about 15 hours. | about 15 GPU-hours, $30 to 60 |
+| Tier 2 | One H100 for 20 to 40 more hours. | one H100, 20 to 40 more GPU-hours |
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
 
@@ -38,7 +38,7 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 `uv sync` uses Python 3.12 (from `.python-version`) and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
 
-Tier 0 packages, pinned in `pyproject.toml`: mlx-lm 0.32.2 (on macOS), sympy 1.14.0, rlms 0.1.4, datasets 5.2.0, litellm 1.115.0, matplotlib 3.11.2. Models and datasets are downloaded at pinned revisions (Qwen3-0.6B, GSM8K, MATH-500);. Each lab also installs `flab`, the shared helpers in `common/`.
+Tier 0 packages, pinned in `pyproject.toml`: mlx-lm 0.32.2 (on macOS), sympy 1.14.0, rlms 0.1.4, datasets 5.2.0, litellm 1.115.0, matplotlib 3.11.2. Models and datasets are downloaded at pinned revisions (Qwen3-0.6B, GSM8K, MATH-500). Each lab also installs `flab`, the shared helpers in `common/`.
 
 Tier 0 needs an Apple silicon Mac, because the model runs on MLX. I did not write a PyTorch path for Linux.
 
@@ -98,7 +98,7 @@ Course check: Every method should appear as a line or point at the token cost it
 
 Status: free part ran; paid part not run yet. Needs: laptop and an API key (a few dollars, capped by `FLAB_BUDGET_USD`, default 3). Run: `./run.sh step6` (add `--yes` for the paid part)
 
-A made-up pile of 5,500 order records (301,105 tokens by the Qwen3 tokenizer) in 52 weekly files, with ten questions that need the whole year. The plain prompt keeps the first 100,000 tokens; a recursive loop (the `rlms` package) holds the whole pile in a Python variable and writes code to answer. Check met for the fair-comparison part: for none of the ten questions is the answer computed from the kept part (21 of 52 files, 1,725 of 5,500 orders) equal to the true answer. The comparison of the two methods itself is not run, so I make no claim about which is better.
+A made-up pile of 5,500 order records (301,105 tokens by the Qwen3 tokenizer) in 52 weekly files, with ten questions that need the whole year. The plain prompt keeps whole weekly files up to 100,000 tokens; a recursive loop (the `rlms` package) holds the whole pile in a Python variable and writes code to answer. Check met for the fair-comparison part: for none of the ten questions is the answer computed from the kept part (21 of 52 files, 1,725 of 5,500 orders) equal to the true answer. The comparison of the two methods itself is not run, so I make no claim about which is better. The answer grader accepts a name that appears anywhere in the reply, so it is lenient for a reply that lists several names; I would tighten it before the paid run.
 
 Course check: Check that plain prompting on the truncated context really cannot see the answer, or the comparison is unfair to it.
 
@@ -179,9 +179,9 @@ Everything here is from `results/`, run on an Apple M1 Pro with 16 GB, macOS, Py
 | budget forcing, thoughts capped at 256 / 512 / 1,024 | 0.420 / 0.485 / 0.465 | 0.354 to 0.554 | 556 / 814 / 1,331 |
 
 What I read from it, with the caveat that the intervals are wide:
-- Self-consistency rises with N (0.545, 0.565, 0.595) and pass@N stays above every other method, as the course's check expects. I did not see it flatten by N = 16; I only ran up to 16.
+- The point estimates of self-consistency rise with N (0.545, 0.565, 0.595), but the intervals overlap almost completely and the N values share samples, so I cannot say the rise is real. pass@N stays above every other method, as the course's check expects. I did not see it flatten by N = 16; I only ran up to 16.
 - Best-of-N by mean log-probability did not improve with N (0.570, 0.550, 0.525). A small model's own log-probability is a weak judge here, and the three values are within each other's intervals.
-- Self-refinement went from 0.465 (one sample) to 0.535 after one round and did not move in the second round. Over the 200 problems, three answers changed from wrong to right and none from right to wrong between the first and last round. Against greedy (0.520) the gain is 1.5 points, inside the noise.
+- Self-refinement scored 0.535 after one round against 0.520 for greedy, a gain of 1.5 points that is inside the noise (the single sample it starts from scored 0.465). Two rounds scored the same as one. Between the first and the last round, three answers changed from wrong to right and none from right to wrong; I did not record the flips round by round.
 - Budget forcing did not beat plain greedy chain of thought for this model. Most thoughts did not close on their own within the cap (97.5% were forced closed at 512 tokens, 88% at 1,024), and a forced "Wait" was rare (on average 0.01 at 512 and 0.67 at 1,024 per answer). At 256 tokens 4 of 200 answers had no final answer at all.
 - Best method within a budget, from `step5_curve.json`: under about 600 tokens per answer, greedy (0.520); under about 1,000, self-refinement with one round (0.535); under 2,000 to 5,000, best-of-4 by log-probability (0.570); under 20,000, self-consistency with N = 16 (0.595). Because these differ by a few points, the ordering between neighbours is not reliable.
 
