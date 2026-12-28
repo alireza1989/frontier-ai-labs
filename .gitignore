@@ -50,3 +50,7 @@ vendor/
 
 # Lab 11 step 7 search folder (written by the proposer)
 labs/11-harness/search/
+
+# Lab 14 step 7 and 8 write these; they are drawn from a fixed seed
+labs/14-computer-use/pages/
+labs/14-computer-use/labels.json
