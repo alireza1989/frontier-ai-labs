@@ -1,0 +1,1 @@
+Write /app/summarize.py. Run as `python /app/summarize.py LOGFILE`, it reads the log file (the format is the same as /app/app.log) and prints one line of JSON to standard output with the sorted list of client IPs that got at least 3 responses with a 4xx or 5xx status, as {"ips": [...]}. Use only the Python standard library.

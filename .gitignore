@@ -47,3 +47,6 @@ wandb/
 
 # Third-party code that lab scripts download (lab 05 clones picotron here)
 vendor/
+
+# Lab 11 step 7 search folder (written by the proposer)
+labs/11-harness/search/

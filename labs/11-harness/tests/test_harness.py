@@ -1,0 +1,230 @@
+import importlib
+import json
+import os
+
+import pytest
+
+pytestmark = pytest.mark.cpu
+CODE = os.environ.get("FLAB_CODE") or "solution"
+
+
+def mod(name):
+    return importlib.import_module(f"{CODE}.{name}")
+
+
+def test_cache_hit_rate_is_cache_reads_over_all_input():
+    m = mod("metrics")
+    assert m.cache_hit_rate(750, 1000) == 0.75
+    assert m.cache_hit_rate(0, 0) == 0.0
+
+
+def test_cost_per_solved_divides_by_solved_not_attempted():
+    m = mod("metrics")
+    assert m.cost_per_solved([1.0, 1.0, 2.0], [True, False, False]) == 4.0
+    assert m.cost_per_solved([1.0], [False]) is None
+
+
+def test_read_job_and_summarise(tmp_path):
+    m = mod("metrics")
+    for i, (solved, cache) in enumerate([(1.0, 600), (0.0, 200)]):
+        d = tmp_path / f"t{i}"
+        d.mkdir()
+        (d / "result.json").write_text(
+            json.dumps(
+                {
+                    "task_name": f"task{i}",
+                    "verifier_result": {"rewards": {"reward": solved}},
+                    "agent_result": {
+                        "n_input_tokens": 1000,
+                        "n_cache_tokens": cache,
+                        "n_output_tokens": 50,
+                        "cost_usd": 0.5,
+                        "metadata": {"steps": 10, "tool_calls": 8, "tool_errors": 2},
+                    },
+                }
+            )
+        )
+    s = m.summarise(m.read_job(tmp_path))
+    assert s["pass_rate"] == 0.5 and s["cache_hit_rate"] == pytest.approx(0.4)
+    assert s["cost_per_solved_usd"] == pytest.approx(1.0) and s["tool_error_rate"] == pytest.approx(
+        0.25
+    )
+
+
+def test_split_is_disjoint_and_fixed():
+    s = mod("splits")
+    names = [f"t{i:02d}" for i in range(89)]
+    dev, sealed = s.split(names, 0, 60)
+    assert len(dev) == len(sealed) == 30 and not set(dev) & set(sealed)
+    assert (dev, sealed) == s.split(names, 0, 60)
+    assert (dev, sealed) != s.split(names, 1, 60)
+
+
+def test_the_ladder_adds_one_change_at_a_time():
+    h = mod("harbor_agent")
+    v = h.VARIANTS
+    assert v["naive"] == {"naive_prompt": True}
+    assert "naive_prompt" not in v["a_stable_prefix"]
+    assert v["b_offload"].keys() - v["a_stable_prefix"].keys() == {"offload_over_chars"}
+    assert v["c_todo"].keys() - v["b_offload"].keys() == {"recite_todo"}
+    assert set(v["f_fixit_hints"]) >= set(v["e_explore"])
+
+
+def test_a_naive_prompt_changes_every_turn_and_a_stable_one_does_not(loop, scripted, tmp_path):
+    ctx = mod("context")
+    stable = loop.Agent(scripted([]), loop.LocalShell(tmp_path), loop.Config())
+    stable.messages = [{"role": "system", "content": "x"}, {"role": "user", "content": "t"}]
+    first = ctx.build_messages(stable)[0]
+    stable.messages.append({"role": "assistant", "content": "a"})
+    assert ctx.build_messages(stable)[0] == first  # the prefix is the same on every turn
+    naive = loop.Agent(scripted([]), loop.LocalShell(tmp_path), loop.Config(naive_prompt=True))
+    naive.messages = list(stable.messages[:2])
+    one = ctx.build_messages(naive)[0]
+    naive.messages.append({"role": "assistant", "content": "a"})
+    assert ctx.build_messages(naive)[0] != one
+
+
+def test_long_output_is_written_to_a_file(loop, scripted, tmp_path):
+    shell = loop.LocalShell(tmp_path)
+    cfg = loop.Config(offload_over_chars=100)
+    model = scripted([["python3 -c \"print('x' * 5000)\""], "done"])
+    agent = loop.Agent(model, shell, cfg)
+    agent.run("t")
+    tool_msg = [m for m in model.seen[-1] if m["role"] == "tool"][0]["content"]
+    assert len(tool_msg) < 800 and "saved to /tmp/output_" in tool_msg
+
+
+def test_todo_list_is_the_last_message_of_the_request(loop, scripted, tmp_path):
+    (tmp_path / "todo.md").write_text("- [ ] write the parser\n")
+    shell = loop.LocalShell(tmp_path)
+    ctx = mod("context")
+    agent = loop.Agent(scripted([]), shell, loop.Config(recite_todo=True))
+    agent.messages = [{"role": "system", "content": "s"}, {"role": "user", "content": "t"}]
+    # the real path is /tmp/todo.md; the fake shell below answers with the list instead
+    shell.run("true")
+
+    class Fake:
+        def run(self, command, timeout=120):
+            return 0, "- [ ] write the parser\n"
+
+    agent.shell = Fake()
+    msgs = ctx.build_messages(agent)
+    assert msgs[-1]["role"] == "user" and "write the parser" in msgs[-1]["content"]
+    assert len(agent.messages) == 2  # not stored in the history
+
+
+def test_phase_end_triggers_compaction(loop, scripted, tmp_path):
+    ctx = mod("context")
+    agent = loop.Agent(scripted([]), loop.LocalShell(tmp_path), loop.Config(compact_at_phase=True))
+    assert not ctx.phase_ended(agent)
+    agent.last_command = ("pytest -q", 0)
+    assert ctx.phase_ended(agent)
+    agent.last_command = ("pytest -q", 1)
+    assert not ctx.phase_ended(agent)
+    agent.last_command = ("ls", 0)
+    assert not ctx.phase_ended(agent)
+
+
+def test_read_only_shell_refuses_writes(loop, tmp_path):
+    ctx = mod("context")
+    assert ctx.is_read_only("ls -la && cat a.txt | grep x")
+    assert not ctx.is_read_only("echo hi > a.txt")
+    assert not ctx.is_read_only("cat a | tee b")
+    assert not ctx.is_read_only("ls; rm a")
+    assert not ctx.is_read_only("sed -i s/a/b/ f")
+    shell = ctx.ReadOnlyShell(loop.LocalShell(tmp_path))
+    assert shell.run("touch x")[0] == 126 and not (tmp_path / "x").exists()
+
+
+def test_explore_runs_a_read_only_sub_agent_and_returns_only_its_summary(loop, scripted, tmp_path):
+    (tmp_path / "notes.txt").write_text("the answer is 7\n")
+    model = scripted(
+        [
+            loop.Reply("", [loop.ToolCall("e1", "what is in notes.txt?", "explore")], 100, 10),
+            loop.Reply("", [loop.ToolCall("e2", "cat notes.txt")], 100, 10),  # the sub-agent reads
+            loop.Reply("It says 7.", [], 100, 10),  # the sub-agent's answer
+            loop.Reply("done", [], 100, 10),
+        ]
+    )
+    agent = loop.Agent(model, loop.LocalShell(tmp_path), loop.Config(explore_tool=True))
+    agent.run("t")
+    tool_results = [m["content"] for m in agent.messages if m["role"] == "tool"]
+    assert tool_results[0].startswith("It says 7.")  # the summary, not the sub-agent's transcript
+    assert not any("cat notes.txt" in str(m) for m in agent.messages)
+
+
+def test_fixit_hints_are_added_to_errors():
+    t = mod("tools")
+    assert "ls" in t.hint_for("cat x", "cat: x: No such file or directory")
+    assert t.hint_for("true", "all good") == ""
+
+
+def test_code_style_access_is_smaller_than_loading_everything():
+    t = mod("tools")
+    many = [
+        {
+            "type": "function",
+            "function": {
+                "name": f"t{i}",
+                "description": f"Does {i}. Long text " * 5,
+                "parameters": {"type": "object", "properties": {}},
+            },
+        }
+        for i in range(40)
+    ]
+    index, defs = t.code_style_index(many)
+    assert len(index) < t.definition_chars(many) / 3 and len(defs) == 40
+
+
+def test_merging_tools_replaces_them_with_one():
+    t = mod("tools")
+    tools = [
+        {"type": "function", "function": {"name": n, "description": "d", "parameters": {}}}
+        for n in ("a", "b", "c")
+    ]
+    merged = t.merge_search_tools(tools, ["a", "b"], "ab", "one tool for a and b")
+    assert [x["function"]["name"] for x in merged] == ["c", "ab"]
+
+
+def test_skill_loads_only_on_request():
+    s = mod("skills")
+    from pathlib import Path
+
+    found = s.discover(Path(__file__).resolve().parents[1] / "skills")
+    assert "run-evals" in found
+    index = s.index_text(found)
+    assert "run-evals" in index and "Run this project's test suite" in index
+    assert "Count passes and failures" not in index  # the body is not in the prompt
+    loaded: list[str] = []
+    load = s.make_loader(found, loaded)
+    assert "Count passes" in load("run-evals") and loaded == ["run-evals"]
+    assert "no skill named" in load("nope") and loaded == ["run-evals"]
+
+
+def test_skill_front_matter_is_checked():
+    s = mod("skills")
+    with pytest.raises(ValueError):
+        s.parse("no front matter")
+    with pytest.raises(ValueError):
+        s.parse("---\nname: x\n---\nbody")
+
+
+def test_meta_search_folder_and_prompt(tmp_path):
+    m = mod("meta")
+    v0 = m.next_version(tmp_path)
+    (v0 / "score.json").write_text(json.dumps({"pass_rate": 0.4, "cost_per_solved_usd": 1.2}))
+    assert m.next_version(tmp_path).name == "v01"
+    text = m.prompt_for_next(tmp_path, 7.5)
+    assert "v00: pass_rate=0.4" in text and "v02/harness.json" in text and "7.5 points" in text
+
+
+def test_overfit_compares_the_drop_with_the_band():
+    m = mod("meta")
+    assert m.overfit(0.50, 0.40, 5.0)["overfit"] is True
+    assert m.overfit(0.50, 0.47, 5.0)["overfit"] is False
+    assert m.overfit(0.40, 0.45, 5.0)["drop_points"] == pytest.approx(-5.0)
+
+
+def test_step4_counts_a_gain_only_above_the_band():
+    s4 = mod("step4")
+    assert s4.counts(8.0, 5.0) and not s4.counts(5.0, 5.0) and not s4.counts(-3.0, 5.0)

@@ -1,0 +1,1 @@
+Write one SELECT statement in /app/query.sql for the SQLite database /app/data.db. It returns, for each month that has orders, `month` (like 2025-03), `revenue` (the month's sum of `amount`, rounded to 2 decimals) and `cumulative` (the revenue of that month and all earlier months, rounded to 2 decimals), in month order.
