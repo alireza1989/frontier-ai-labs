@@ -1,0 +1,27 @@
+[project]
+name = "capstone"
+version = "0.1.0"
+description = "Capstone of Frontier AI from zero: one small model through the whole stack"
+# 3.12 or 3.13. See NOTES.md.
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
+
+[tool.uv.sources]
+flab = { path = "../common", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+markers = [
+    "cpu: runs on a laptop CPU in seconds, with no network; CI runs these",
+]

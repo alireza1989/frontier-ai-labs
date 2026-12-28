@@ -1,0 +1,13 @@
+# Status: not run yet. Week 23. Reuses labs 10-loops, 11-harness, 12-evaluation.
+[harness]
+lab = "11-harness"                    # the harness tuned in lab 11, with the loop of lab 10
+
+[suites]
+sql = "labs/09-rl held-out tasks (Harbor task set)"
+private = "labs/12-evaluation private tasks"
+terminal_bench = "terminal-bench/terminal-bench-2, a subset"
+subset_size = 0                       # choose and write down the subset before running
+
+[runs]
+repeats = 3
+models = ["base", "trained", "api baseline"]

@@ -1,0 +1,10 @@
+# Status: not run yet. The model every stage uses.
+[model]
+base = "Qwen/Qwen3-4B-Base"          # the 1.7B base is the choice on a tight budget
+fallback = "Qwen/Qwen3-1.7B-Base"
+revision = ""                         # pin a commit hash before the first run
+
+[baselines]
+# One API model for the comparison in the run stage. Write the id here before running; it is
+# not chosen yet.
+api_model = ""

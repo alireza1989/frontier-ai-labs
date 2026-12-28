@@ -1,0 +1,5 @@
+# Status: not run yet. Week 24. Reuses labs 20-interpretability and 21-safety.
+[probes]
+evaluation_awareness = "labs/21-safety monitor and labs/20-interpretability probes"
+injection_detection = "labs/14-computer-use injection set"
+feature_diff = "labs/20-interpretability: features of the trained model against the base"

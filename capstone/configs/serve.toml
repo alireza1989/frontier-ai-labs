@@ -1,0 +1,18 @@
+# Status: not run yet. Week 22. Reuses labs 01-gpu, 06-serving, 16-diffusion-lm.
+[quantize]
+format = "fp8"
+
+[server]
+engine = "vllm"
+speculative = "eagle3"                # or a diffusion drafter from lab 16
+concurrency = 0                       # state the concurrency the target applies to
+
+[target]
+# Write these down BEFORE measuring; the capstone's check is that serving meets a target set in
+# advance. Leave at 0 until you have written your own numbers.
+ttft_ms_p50 = 0
+tpot_ms_p50 = 0
+
+[replay]
+traces = "agent traces recorded by the run stage or lab 10 and 11"
+roofline = "labs/06-serving/solution/roofline.py"

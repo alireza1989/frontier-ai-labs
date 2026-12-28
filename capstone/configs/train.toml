@@ -1,0 +1,15 @@
+# Status: not run yet. Week 21. Reuses labs 07-posttraining, 08-thinking, 09-rl, 19-continual.
+[distill]
+teacher = ""                          # a stronger open model; not chosen yet
+traces = 0                            # number of reasoning traces; set after the lab 07 and 08 runs
+lab = "07-posttraining"
+
+[grpo]
+environments = ["labs/09-rl (the SQL environment)", "a maths set (lab 08's verifier)"]
+steps = 0
+lab = "08-thinking, 09-rl"
+
+[gate]
+# Every checkpoint must pass the forgetting suite of lab 19-continual before it is used.
+lab = "19-continual"
+max_drop_points = 0.0                 # write the allowed drop before the first checkpoint, not after
