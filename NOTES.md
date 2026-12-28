@@ -450,3 +450,14 @@ I tried Qwen/Qwen3-Embedding-0.6B on the MPS device on a 16 GB Mac with other ap
 The brief says to prepend the title to each chunk. The title in these pages is short (for example "LOCK"), so I use the page's `<title>`, and the chunk text starts with it.
 
 Tool behaviour checked: bm25s 0.3.17 defaults read from `BM25.__init__` in the installed package; bge-small's sentence-transformers config has empty prompts, so the query instruction is added by hand (model card: https://huggingface.co/BAAI/bge-small-en-v1.5).
+
+### Lab 08 uses MLX and my own verifier and loops, not torch and reasoning-from-scratch (2026-12-27)
+
+The brief builds on rasbt's `reasoning-from-scratch`, which is PyTorch only. I run Qwen3-0.6B (pinned revision) with mlx-lm 0.32.2 instead, because that is fast on an Apple silicon laptop, and I wrote the answer verifier and the five loops myself. The torch and reasoning-from-scratch pins were removed from `labs/08-thinking/pyproject.toml`.
+
+Choices that affect the numbers:
+- Self-consistency, best-of-N and pass@N for N = 4, 8 and 16 use prefixes of the same 16 samples per problem, to save time. The N values are therefore not independent runs.
+- Best-of-N scores each sample by its mean token log-probability. The brief does not say which score to use.
+- Samples are cut at 768 new tokens; truncated ones count as wrong unless an answer already appeared.
+- Budget forcing runs in thinking mode at temperature 0.6, with the budget counted over thoughts, forced "Wait" tokens, the forced closing and the answer.
+- Step 6 uses a made-up pile (5,500 order records, about 301,000 Qwen3 tokens) because the brief's long-context data was not specified; the paid comparison is not run.

@@ -8,7 +8,13 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Not started. No step has been written or run yet, so this lab has no results.
+Tier 0 steps 1 to 5 ran on my M1 Pro (16 GB) with the numbers below. Step 6 (the recursive loop) is written, but its paid part is not run yet; its free fairness check ran. Tier 1 and Tier 2 need a GPU and are not written.
+
+Where this is smaller or different from the brief:
+- The model is Qwen3-0.6B (pinned revision) run with MLX (mlx-lm 0.32.2), not PyTorch. The brief's helper package `reasoning-from-scratch` is PyTorch only, so I wrote the verifier and the loops myself (`solution/verifier.py`, `solution/loops.py`).
+- Greedy chain of thought, and the samples of the other methods, are cut at 768 new tokens (33 of 200 greedy replies were cut off, 514 sampled ones). They count as wrong unless an answer already appeared. This lowers every method a little and lowers all of them in the same way.
+- Self-consistency, best-of-N and pass@N for N = 4, 8 and 16 use the first 4, 8 and 16 of the same 16 samples per problem. Their curves are therefore not independent runs, and their confidence intervals overlap a lot.
+- The accuracy numbers have wide intervals (200 problems, so roughly plus or minus 7 points). Differences of a few points between methods are not distinguishable.
 
 ## Hardware
 
@@ -22,7 +28,7 @@ Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only AP
 
 ## Setup
 
-Status: not tested yet. `uv lock` resolves the pinned packages below for macOS and Linux, but I have not installed them or run any step.
+Steps 1 to 5 were run from this setup on macOS (Apple silicon).
 
 ```bash
 cd labs/08-thinking
@@ -32,9 +38,9 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 `uv sync` uses Python 3.12 (from `.python-version`) and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
 
-Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, reasoning-from-scratch 0.3.0, sympy 1.14.0, rlms 0.1.4, datasets 5.2.0, litellm 1.115.0, matplotlib 3.11.2. Each lab also installs `flab`, the shared helpers in `common/`.
+Tier 0 packages, pinned in `pyproject.toml`: mlx-lm 0.32.2 (on macOS), sympy 1.14.0, rlms 0.1.4, datasets 5.2.0, litellm 1.115.0, matplotlib 3.11.2. Models and datasets are downloaded at pinned revisions (Qwen3-0.6B, GSM8K, MATH-500);. Each lab also installs `flab`, the shared helpers in `common/`.
 
-On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+Tier 0 needs an Apple silicon Mac, because the model runs on MLX. I did not write a PyTorch path for Linux.
 
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): rasbt/reasoning-from-scratch; alexzhang13/rlm (the RLM code); Jiayi-Pan/TinyZero (the Countdown task).
 
@@ -50,39 +56,51 @@ Each step runs with `./run.sh <step>`. A step that is not written yet prints a m
 
 #### Step 1 · Set up
 
-Status: not run yet. Needs: laptop (MPS or a GPU helps). Run: `./run.sh step1`
+Status: ran. Needs: Mac with 16 GB or more (MLX). Run: `./run.sh step1`
 
-Check: Save the 200 problem ids to a file and load them from it every time, so every method and tier sees exactly the same set.
+Draws 100 GSM8K and 100 MATH-500 problems with a fixed seed, saves their ids and answers in `problems.json`, and loads that file on every later run. The result file records the dataset and model revisions and a hash of the ids. Check met: the same file is used by every step.
+
+Course check: Save the 200 problem ids to a file and load them from it every time, so every method and tier sees exactly the same set.
 
 #### Step 2 · Build the verifier first
 
-Status: not run yet. Needs: laptop (MPS or a GPU helps). Run: `./run.sh step2`
+Status: ran. Needs: laptop CPU. Run: `./run.sh step2`
 
-Check: Your 30 hand-checked cases should include equivalent forms that string matching gets wrong, such as 1/2 and 0.5, or answers with units.
+The verifier turns a model's final answer and the gold answer into a comparable form (fractions, LaTeX, units, commas) and checks them with SymPy where needed. Check met: my 30 hand-checked cases include 1/2 against 0.5 and answers with units. The verifier gets 30 of 30 right; plain string matching gets 10 of 30. It also accepts all 200 gold answers as equal to themselves. The 30 cases are mine, so this shows the verifier handles the forms I thought of, not every form.
+
+Course check: Your 30 hand-checked cases should include equivalent forms that string matching gets wrong, such as 1/2 and 0.5, or answers with units.
 
 #### Step 3 · Implement five loops
 
-Status: not run yet. Needs: laptop (MPS or a GPU helps). Run: `./run.sh step3`
+Status: ran. Needs: Mac with 16 GB or more (MLX). Run: `./run.sh step3`
 
-Check: Self-consistency should improve on greedy as N grows and then flatten, and pass@N should stay above every other method, since it is the ceiling.
+Runs greedy chain of thought, self-consistency, best-of-N scored by mean log-probability, pass@N and self-refinement (the model is shown its answer and asked to check it, for one or two rounds) on the 200 problems. The table below is from `results/step3_loops.json` (95% intervals in the file).
+
+Course check: Self-consistency should improve on greedy as N grows and then flatten, and pass@N should stay above every other method, since it is the ceiling.
 
 #### Step 4 · Try budget forcing
 
-Status: not run yet. Needs: laptop (MPS or a GPU helps). Run: `./run.sh step4`
+Status: ran. Needs: Mac with 16 GB or more (MLX). Run: `./run.sh step4`
 
-Check: Count the forced "Wait" tokens and everything after them in the token total, or the budget curve flatters the method.
+Qwen3-0.6B thinks in thinking mode with its thoughts capped at 256, 512 or 1,024 tokens. If it closes its thoughts early with budget left, `</think>` is replaced by "Wait" and it thinks on, up to four times. Every token counts toward the total: the thoughts, each forced "Wait", the forced closing and the answer. Check met.
+
+Course check: Count the forced "Wait" tokens and everything after them in the token total, or the budget curve flatters the method.
 
 #### Step 5 · Plot the curve
 
-Status: not run yet. Needs: laptop (MPS or a GPU helps). Run: `./run.sh step5`
+Status: ran. Needs: laptop CPU. Run: `./run.sh step5`
 
-Check: Every method should appear as a line or point at the token cost it actually used, measured, not estimated.
+Plots accuracy against mean tokens per answer for every method, from the measured token counts of steps 3 and 4 (`results/step5_curve.png`). Check met: every point sits at its measured cost. The result file also lists the best method within each token budget.
+
+Course check: Every method should appear as a line or point at the token cost it actually used, measured, not estimated.
 
 #### Step 6 · Run a recursive loop
 
-Status: not run yet. Needs: laptop and an API key (a few dollars). Run: `./run.sh step6`
+Status: free part ran; paid part not run yet. Needs: laptop and an API key (a few dollars, capped by `FLAB_BUDGET_USD`, default 3). Run: `./run.sh step6` (add `--yes` for the paid part)
 
-Check: Check that plain prompting on the truncated context really cannot see the answer, or the comparison is unfair to it.
+A made-up pile of 5,500 order records (301,105 tokens by the Qwen3 tokenizer) in 52 weekly files, with ten questions that need the whole year. The plain prompt keeps the first 100,000 tokens; a recursive loop (the `rlms` package) holds the whole pile in a Python variable and writes code to answer. Check met for the fair-comparison part: for none of the ten questions is the answer computed from the kept part (21 of 52 files, 1,725 of 5,500 orders) equal to the true answer. The comparison of the two methods itself is not run, so I make no claim about which is better.
+
+Course check: Check that plain prompting on the truncated context really cannot see the answer, or the comparison is unfair to it.
 
 ### Tier 1 · One rented H100
 
@@ -134,20 +152,42 @@ Status: not run yet. Needs: one H100. Run: `./run.sh step15`
 
 ## Lab checks
 
-The course's success criteria for the whole lab. None is met yet.
+The course's success criteria for the whole lab. The first is met at the size I ran; the rest need a GPU.
 
-- [ ] One accuracy-versus-tokens chart with at least five methods on the same 200 problems. You can name the best method at each budget.
+- [x] One accuracy-versus-tokens chart with at least five methods on the same 200 problems. You can name the best method at each budget (see Results).
 - [ ] A GRPO run where reward rises and length changes, with sample outputs that show the behaviour shift.
 - [ ] Base and RL pass@k curves, and a one-sentence verdict on whether RL expanded or sharpened your model.
 - [ ] A results table of inference loops, distillation, RL and distillation plus RL, with accuracy, tokens per answer and GPU-hours.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are none yet.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 39 tests: the verifier, the loops with a scripted model (no model download), the problem set, the long-document task and the fairness check. `FLAB_CODE=starter` runs them against the starter, where the pieces marked TODO fail as intended.
 
 ## Results
 
-None yet. Result files from real runs will go in `results/`, each with the date, hardware, OS, Python version and package versions.
+Everything here is from `results/`, run on an Apple M1 Pro with 16 GB, macOS, Python 3.12.13, mlx-lm 0.32.2. Accuracy is on the same 200 problems (100 GSM8K, 100 MATH-500) for every row.
+
+| Method | Accuracy | 95% interval | Mean tokens per answer |
+|---|---|---|---|
+| greedy chain of thought | 0.520 | 0.451 to 0.588 | 419 |
+| one sample, temperature 0.7 | 0.465 | 0.397 to 0.534 | 410 |
+| self-refinement, 1 round | 0.535 | 0.466 to 0.603 | 778 |
+| self-refinement, 2 rounds | 0.535 | 0.466 to 0.603 | 1,127 |
+| self-consistency, N = 4 / 8 / 16 | 0.545 / 0.565 / 0.595 | 0.476 to 0.661 | 1,657 / 3,338 / 6,671 |
+| best-of-N by log-probability, N = 4 / 8 / 16 | 0.570 / 0.550 / 0.525 | 0.456 to 0.637 | 1,657 / 3,338 / 6,671 |
+| pass@N, N = 4 / 8 / 16 (ceiling) | 0.715 / 0.775 / 0.820 | 0.649 to 0.867 | 1,657 / 3,338 / 6,671 |
+| budget forcing, thoughts capped at 256 / 512 / 1,024 | 0.420 / 0.485 / 0.465 | 0.354 to 0.554 | 556 / 814 / 1,331 |
+
+What I read from it, with the caveat that the intervals are wide:
+- Self-consistency rises with N (0.545, 0.565, 0.595) and pass@N stays above every other method, as the course's check expects. I did not see it flatten by N = 16; I only ran up to 16.
+- Best-of-N by mean log-probability did not improve with N (0.570, 0.550, 0.525). A small model's own log-probability is a weak judge here, and the three values are within each other's intervals.
+- Self-refinement went from 0.465 (one sample) to 0.535 after one round and did not move in the second round. Over the 200 problems, three answers changed from wrong to right and none from right to wrong between the first and last round. Against greedy (0.520) the gain is 1.5 points, inside the noise.
+- Budget forcing did not beat plain greedy chain of thought for this model. Most thoughts did not close on their own within the cap (97.5% were forced closed at 512 tokens, 88% at 1,024), and a forced "Wait" was rare (on average 0.01 at 512 and 0.67 at 1,024 per answer). At 256 tokens 4 of 200 answers had no final answer at all.
+- Best method within a budget, from `step5_curve.json`: under about 600 tokens per answer, greedy (0.520); under about 1,000, self-refinement with one round (0.535); under 2,000 to 5,000, best-of-4 by log-probability (0.570); under 20,000, self-consistency with N = 16 (0.595). Because these differ by a few points, the ordering between neighbours is not reliable.
+
+Not measured here: step 6's model comparison, and everything in Tier 1 and Tier 2.
+
+The result files are `step1_setup.json`, `step2_verifier.json`, `step3_loops.json`, `step3_samples.json` (raw samples), `step4_budget.json`, `step4_rows.json`, `step5_curve.json` and `step5_curve.png`, and `step6_longdoc.json`.
 
 ## Links
 
