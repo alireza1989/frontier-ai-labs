@@ -69,7 +69,8 @@ def beats(summary: dict, suite: str, model: str = "trained", base: str = "base")
 
 def table(summary: dict) -> str:
     rows = [
-        "| Model | Suite | Pass rate | Noise band (95%) | Attempts | $ per resolved task | Mean seconds |",
+        "| Model | Suite | Pass rate | Noise band (95%) | Attempts | $ per resolved task "
+        "| Mean seconds |",
         "|---|---|---|---|---|---|---|",
     ]
     for (model, suite), s in sorted(summary.items()):
