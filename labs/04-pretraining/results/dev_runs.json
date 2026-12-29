@@ -1,0 +1,65 @@
+{
+  "what": "Labelling runs before the committed one. The first used max_tokens 20, and claude-haiku-5-5's default thinking used up the limit on 758 of 2,000 pages, which came back empty. Its result file was overwritten by the committed run; these numbers were read from that file before it was overwritten. The second line is a check of 5 of those empty pages with max_tokens 1000, from its meter summary.",
+  "runs": [
+    {
+      "step": "label",
+      "date": "2026-12-29",
+      "model": "claude-haiku-5-5",
+      "max_tokens": 20,
+      "documents": 2000,
+      "unparsed_replies": 758,
+      "score_counts": {
+        "0": 429,
+        "1": 539,
+        "2": 132,
+        "3": 138,
+        "4": 4,
+        "5": 0
+      },
+      "llm": {
+        "calls": 2000,
+        "input_tokens": 1217324,
+        "output_tokens": 18886,
+        "cost_usd": 0.131175
+      }
+    },
+    {
+      "step": "label check, 5 previously empty pages",
+      "date": "2026-12-29",
+      "model": "claude-haiku-5-5",
+      "max_tokens": 1000,
+      "llm": {
+        "calls": 5,
+        "input_tokens": 3282,
+        "output_tokens": 780,
+        "cost_usd": 0.000718
+      },
+      "scores": [
+        1,
+        1,
+        3,
+        3,
+        2
+      ]
+    }
+  ],
+  "not_recorded": "5 more calls that resent those pages with max_tokens 20 to see the raw replies (all empty, stopped by the limit); a fraction of a cent.",
+  "total_recorded_cost_usd": 0.131893,
+  "dry_run_estimates": {
+    "note": "printed by ./run.sh label --model claude-haiku-5-5 --dry-run; no API calls. Input is counted as characters / 4.",
+    "before_the_run": {
+      "code": "commit fbc9aef (2 output tokens a page assumed)",
+      "calls": 2000,
+      "input_tokens": 896867,
+      "output_tokens": 4000,
+      "cost_usd": 0.092
+    },
+    "now": {
+      "code": "200 output tokens a page assumed",
+      "calls": 2000,
+      "input_tokens": 896867,
+      "output_tokens": 400000,
+      "cost_usd": 0.29
+    }
+  }
+}

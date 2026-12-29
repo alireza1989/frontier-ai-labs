@@ -24,6 +24,10 @@ variable (OPENAI_API_KEY, ANTHROPIC_API_KEY and so on), never from a file:
     FLAB_API_MODEL     the model id, a cheap one
     FLAB_API_BASE_URL  only for vllm: the address of an OpenAI-compatible server
     FLAB_BUDGET_USD    stop before spending more than this (default 3)
+    FLAB_PRICE_IN      dollars per million input tokens, and
+    FLAB_PRICE_OUT     per million output tokens: needed for backends whose rlm client reports
+                       no cost (anthropic, openai), so the cap can be enforced from token counts.
+                       One flat price: a model that charges more for long prompts is undercounted.
 """
 
 from __future__ import annotations
@@ -70,11 +74,64 @@ def client_kwargs() -> tuple[str, dict]:
         kwargs["base_url"] = os.environ["FLAB_API_BASE_URL"]
     if backend == "vllm":
         kwargs.setdefault("api_key", "none")
+    if backend == "anthropic":  # rlm's AnthropicClient takes the key as an argument
+        kwargs["api_key"] = os.environ.get("ANTHROPIC_API_KEY") or sys.exit("set ANTHROPIC_API_KEY")
     return backend, kwargs
 
 
+def reply_text(content) -> str:
+    """The text of an Anthropic reply: its text blocks joined, skipping thinking blocks."""
+    return "".join(block.text for block in content if block.type == "text")
+
+
+def fix_rlm_anthropic() -> None:
+    """rlms 0.1.4 returns `response.content[0].text`, which fails when the model thinks before
+    answering (claude-haiku-5-5 does by default), because the first block is then a thinking
+    block. Its main branch on GitHub had the same line on 29 December 2026 (https://github.com/alexzhang13/rlm/blob/11bca9a755ab7ec62fde89481ca118d3046cea56/rlm/clients/anthropic.py).
+    This replaces the client's two completion methods with copies that read every text block
+    instead."""
+    from rlm.clients.anthropic import AnthropicClient
+
+    def request(self, prompt, model):
+        messages, system = self._prepare_messages(prompt)
+        model = model or self.model_name
+        if not model:
+            raise ValueError("Model name is required for Anthropic client.")
+        kwargs = {"model": model, "max_tokens": self.max_tokens, "messages": messages}
+        if system:
+            kwargs["system"] = system
+        return model, kwargs
+
+    def completion(self, prompt, model=None):
+        model, kwargs = request(self, prompt, model)
+        response = self.client.messages.create(**kwargs)
+        self._track_cost(response, model)
+        return reply_text(response.content)
+
+    async def acompletion(self, prompt, model=None):
+        model, kwargs = request(self, prompt, model)
+        response = await self.async_client.messages.create(**kwargs)
+        self._track_cost(response, model)
+        return reply_text(response.content)
+
+    AnthropicClient.completion = completion
+    AnthropicClient.acompletion = acompletion
+
+
+def prices() -> tuple[float, float] | None:
+    """(input, output) dollars per million tokens from FLAB_PRICE_IN/OUT, or None."""
+    p_in, p_out = os.environ.get("FLAB_PRICE_IN"), os.environ.get("FLAB_PRICE_OUT")
+    return (float(p_in), float(p_out)) if p_in and p_out else None
+
+
 def spent(usage) -> tuple[int, int, float | None]:
-    return usage.total_input_tokens, usage.total_output_tokens, usage.total_cost
+    """Tokens and dollars. The cost comes from the rlm client if it reports one (OpenRouter
+    does), otherwise from the token counts at FLAB_PRICE_IN/OUT."""
+    tin, tout, cost = usage.total_input_tokens, usage.total_output_tokens, usage.total_cost
+    if cost is None and prices():
+        p_in, p_out = prices()
+        cost = (tin * p_in + tout * p_out) / 1e6
+    return tin, tout, cost
 
 
 def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -> dict:
@@ -82,6 +139,13 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
     from rlm.clients import get_client
 
     backend, kwargs = client_kwargs()
+    if backend == "anthropic":
+        fix_rlm_anthropic()
+    if backend in ("anthropic", "openai") and not prices():
+        raise SystemExit(
+            f"rlm's {backend} client reports no cost; set FLAB_PRICE_IN and FLAB_PRICE_OUT "
+            "(dollars per million tokens) so the budget cap can work"
+        )
     pile = "\n\n".join(docs)
     kept = "\n\n".join(longdoc.truncate(docs, count_tokens))
     rows, total = [], 0.0
@@ -106,6 +170,8 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
             backend_kwargs=dict(kwargs),
             environment="local",
             max_iterations=20,
+            # rlm checks max_budget against the cost its clients report, which is None (so 0) for
+            # anthropic and openai; for those the cap is only step 6's check after each question.
             max_budget=max(cap_usd - total, 0.01) / 2,
         )
         t0 = time.time()
@@ -124,7 +190,7 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
         if None in costs:
             raise SystemExit(
                 "this backend reports no cost, so the budget cap cannot be enforced; stopping "
-                "after the first question. Use a backend with prices (openai, anthropic, ...)."
+                "after the first question. Set FLAB_PRICE_IN and FLAB_PRICE_OUT."
             )
         total += sum(costs)
         print(
@@ -135,7 +201,13 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
         if total >= cap_usd:
             print("budget cap reached; stopping early")
             break
-    return {"backend": backend, "model": kwargs["model_name"], "rows": rows, "cost_usd": total}
+    return {
+        "backend": backend,
+        "model": kwargs["model_name"],
+        "prices_per_million_tokens": prices(),
+        "rows": rows,
+        "cost_usd": total,
+    }
 
 
 def main() -> None:

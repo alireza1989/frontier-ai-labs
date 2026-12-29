@@ -223,7 +223,7 @@ MiniGrid's goal reward is `1 - 0.9 * (steps taken / max steps)` ([minigrid/minig
 
 ### Lab 04 uses FineWeb-Edu's published annotations as labels (2026-12-27)
 
-The brief has an LLM label a few thousand pages for the quality classifier. That costs money and I haven't approved it, so step 3 trains on the Llama-3-70B scores that FineWeb-Edu published for 58,428 FineWeb pages (label 1 at a score of 3 or more). `./run.sh label` does the brief's version and has not run; `gpu/BACKLOG.md` has the estimate (about $0.09 for 2,000 pages with claude-haiku-5-5).
+The brief has an LLM label a few thousand pages for the quality classifier. That costs money, so by default step 3 trains on the Llama-3-70B scores that FineWeb-Edu published for 58,428 FineWeb pages (label 1 at a score of 3 or more). `./run.sh label` is the brief's step with my own 0 to 5 prompt; it ran on 29 December 2026 for $0.18 (see the lab README); `gpu/BACKLOG.md` has the estimate (about $0.09 for 2,000 pages with claude-haiku-5-5).
 
 ### Lab 04's twins are 17.1 M parameters and 48 M tokens, with a 16 k tokenizer (2026-12-27)
 
@@ -332,6 +332,8 @@ The GPU budget for Phase 3 is $1,500, with $2,000 as a hard limit, on Google Clo
 
 From 29 December my hosted model calls go through an OpenAI-compatible gateway set up on my machine only. The code in this repo calls the provider directly through LiteLLM, as a reader would. The gateway setup is meant to send the same requests, including LiteLLM's dropping of parameters a model does not take, but I have not run the committed code against a provider directly. The cost a result file records is the provider's list price for the tokens each call used, from LiteLLM's price table, not an invoice.
 
+Lab 08's step 6 calls the Anthropic SDK through rlms, not LiteLLM. Its client reached the gateway through the SDK's base URL setting, and its cost is the token counts times the prices given in `FLAB_PRICE_IN` and `FLAB_PRICE_OUT`, not LiteLLM's table.
+
 LiteLLM 1.115.0 fetches its price table from its GitHub main branch when it is imported and uses that if the fetch works (`load_model_cost_map_for_import` in `litellm_core_utils/get_model_cost_map.py`), so a cost or a model's `supports_sampling_params` flag can come from a newer table than the pinned version's. Setting `LITELLM_LOCAL_MODEL_COST_MAP=True` makes it use the bundled table. The labs don't set it yet; for the models used so far the two tables agree.
 
 ### Phase 2 API budget (2026-12-26)
@@ -426,7 +428,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 
 ## Open questions and known gaps
 
-- The Tier 0 steps of lab 04 (steps 1 to 5, with free labels) and lab 16 (steps 1 to 4) are written and have run; lab 04's LLM labelling has not.
+- The Tier 0 steps of lab 04 (steps 1 to 5, with free labels) and lab 16 (steps 1 to 4) are written and have run; lab 04's LLM labelling ran on 29 December 2026 ($0.18).
 - The Tier 0 steps of labs 02, 03, 05 and 07 (steps 1 to 3 in each) and labs 01 and 15 (steps 1 to 4) are written and have run (lab 01's step 2 in CI, on Linux). Every other lab step is `Status: not run yet`.
 - Lab 07 step 1 has no path for a machine without a Mac. The brief suggests TRL's SFTTrainer with LoRA on a free Colab GPU; I haven't written it.
 - Lab 02 steps 1 and 2 skip Llama-3.1-8B. I'm logged in to Hugging Face, but Meta hasn't yet granted my account access to the gated repo (still refused with a 403 on 26 December 2026, checked again after lab 01). Once it does, running both steps again fills in the missing row.
@@ -455,7 +457,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 04's twins are one seed, and the two corpora differ in source (FineWeb against raw WET text) as well as in filtering, so the loss gap bundles the pipeline, the classifier and the source. A twin on a random 20% of FineWeb would separate them; I haven't run it. HellaSwag is at chance for both twins.
 - Lab 16's twins are one seed and untuned, and the diffusion twin is far behind the AR twin at this size (held-out bound 2.74 nats against 1.62, GPT-2 perplexity of samples about 117 against 26). I have not tried a longer run or a larger model, so I do not know how much of the gap closes with scale. The held-out loss on the first 256 validation windows (used for the curves) is lower than on the first 1,000 (used for the final numbers) for both twins, for a reason I did not pin down.
 - Lab 16 step 3 has no blind judge; its scores come from GPT-2 and I read a few examples myself. Step 4's names are single made-up tokens, so it tests a cleaner form of the reversal curse than names that a tokenizer splits.
-- Lab 04's classifier labels are FineWeb-Edu's free annotations; the LLM labelling (`./run.sh label`) is written, tested against a fake model and not run. Lab 04's timings were measured with other applications holding several GB of swap, and step 1's seconds leave out the first download of the FineWeb shard.
+- Lab 04's classifier labels are FineWeb-Edu's free annotations; the LLM labelling (`./run.sh label`) ran on 29 December 2026 with claude-haiku-5-5 for $0.18; step 4 still uses the selection made with the annotations, and the 2,000-label comparison is in the lab README. Lab 04's timings were measured with other applications holding several GB of swap, and step 1's seconds leave out the first download of the FineWeb shard.
 
 ### Lab 13: corpus, size and the Qwen3 embedding run (2026-12-26)
 

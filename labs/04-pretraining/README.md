@@ -9,7 +9,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 ## Status
 
 - Tier 0 steps 1 to 5 are written and ran on my Mac (M1 Pro, 16 GB, MLX and CPU) on 27 December 2026. The twins are smaller than the brief asks for: 17.1 M parameters and 48 M tokens each, where the brief says 20 to 30 M parameters and about 300 M tokens. I made them smaller so both finish in about 80 minutes on this machine.
-- Step 3 trained its classifier on free labels (see step 3), not on labels from an LLM. The LLM labelling is written as `./run.sh label` and has not run, because it costs money and I have not approved it. It is in `gpu/BACKLOG.md` with the estimated cost.
+- Step 3 trained its main classifier on free labels (see step 3). The LLM labelling (`./run.sh label`) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`, for $0.18, and a classifier trained on its 2,000 labels is compared with the others in step 3. With a first labelling run that failed and a small check ($0.13 together, `results/dev_runs.json`), the labelling cost $0.31.
 - Tier 1 (steps 6 to 8) is not written. It needs a GPU, and every GPU step waits until I have one.
 
 ## Hardware
@@ -54,7 +54,7 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `data.py` | The pinned sources, the Common Crawl WET reader, readers for parquet and jsonl | none |
 | `pipeline.py` | The datatrove pipeline: filters, exact dedup, MinHash, and reading its stats | none |
 | `classifier.py` | The fastText classifier, scoring, and the metrics | `select_top` |
-| `label.py`, `llm.py` | The LLM labelling and its cost meter (paid, not run) | none |
+| `label.py`, `llm.py` | The LLM labelling and its cost meter (paid; ran on 29 December 2026) | none |
 | `gpt.py` | The small GPT in MLX | `Attention.__call__`, `loss_fn` |
 | `twins.py` | The learning-rate schedule, batching, the tokenizer, token files, checkpoints, and the gap measured in tokens | `lr_at`, `tokens_to_reach` |
 | `hellaswag.py` | HellaSwag scoring by ending log-probability | `pick` |
@@ -108,9 +108,9 @@ Check: each stage drops a share I can explain, as above. Not done: I did not com
 
 #### Step 3 · Train a quality classifier
 
-Status: run on 27 December 2026, with free labels. The LLM labelling: not run yet. Needs: laptop CPU; `./run.sh label` needs an API key and money. Run: `./run.sh step3`
+Status: run on 27 December 2026 with free labels; the LLM labelling and a classifier on its labels ran on 29 December 2026 with `claude-haiku-5-5`, for $0.18. Needs: laptop CPU; `./run.sh label` needs an API key and money. Run: `./run.sh step3`, and `./run.sh label --model claude-haiku-5-5` then `./run.sh step3 --labels llm`
 
-The brief has an LLM label a few thousand pages and trains a classifier on them. I have not approved paid calls, so step 3 uses labels FineWeb-Edu already published: Llama-3-70B's 0 to 5 educational score for 58,428 FineWeb pages, with a label of 1 when the score is 3 or more. 1,000 pages are held out and the rest train a fastText classifier (50 dimensions, 8 epochs, word bigrams, the first 400 words of each page). I ran it with 2,000, 10,000 and 50,000 labels to see what the number of labels is worth. The 1,000 held-out pages are 10.7% educational, so a classifier that always says "no" scores 0.893 on accuracy, and the best possible precision in a top 20% is about 0.535.
+The brief has an LLM label a few thousand pages and trains a classifier on them. The main run uses labels FineWeb-Edu already published instead, because they are free and there are many more of them: Llama-3-70B's 0 to 5 educational score for 58,428 FineWeb pages, with a label of 1 when the score is 3 or more. 1,000 pages are held out and the rest train a fastText classifier (50 dimensions, 8 epochs, word bigrams, the first 400 words of each page). I ran it with 2,000, 10,000 and 50,000 labels to see what the number of labels is worth. The 1,000 held-out pages are 10.7% educational, so a classifier that always says "no" scores 0.893 on accuracy, and the best possible precision in a top 20% is about 0.535.
 
 | Labels | AUC | accuracy | precision in the top 20% |
 |---|---|---|---|
@@ -122,7 +122,18 @@ Accuracy hardly moves, which is why I report AUC and precision at the top. With 
 
 What I read: 20 random pages from the top 20% and 20 from the lowest 20% (printed in `results/step3_classifier.json`, with their scores and URLs). The lowest 20 are mostly shops, listings, forms and spam (a few are news or blog posts). The top 20 are mixed. By my reading (a judgement I did not record anywhere but here) about 6 were clearly educational, 5 borderline and 9 not, for example a product listing and a personal blog got in. That fits the numbers: only about 10% of this web text is educational, so the top 20% has to include pages that are not.
 
-Not done: the same table with labels from an LLM instead (`./run.sh label --model claude-haiku-5-5 --dry-run` prints the estimate, about $0.09 for 2,000 pages; then `./run.sh step3 --labels llm`). `label.py` is tested against a fake model only.
+With labels from an LLM (`results/label_llm.json`, `results/step3_classifier_llm.json`): `claude-haiku-5-5` scored 2,000 random pages from step 2's output with my own 0 to 5 prompt (`solution/label.py`; the brief only asks for pages to be labelled educational or not), and a classifier with the same settings trained on them. It is tested on the same 1,000 held-out pages, whose labels are Llama-3-70B's, so this measures how well a classifier trained on one model's labels agrees with another model's.
+
+| Labels | AUC | accuracy | precision in the top 20% |
+|---|---|---|---|
+| 2,000 from `claude-haiku-5-5` | 0.656 | 0.891 | 0.170 |
+| 2,000 from Llama-3-70B (the first row above) | 0.696 | 0.893 | 0.215 |
+
+The scores it gave: 449 pages 0, 758 pages 1, 454 pages 2, 327 pages 3, 12 pages 4 and none 5, so 17.0% of them count as educational (3 or more). That is more than the 10.7% of the held-out pages, but they are different pages (step 2's output, not FineWeb-Edu's annotation set), so I can't say whether it is more generous. With 2,000 labels both classifiers are weak, and the one on the Llama labels scored a little higher in this one run. The gap may be noise: the test has 107 educational pages, and my rough estimate of the standard error of each AUC on that many (the Hanley and McNeil formula) is about 0.03, close to the 0.04 gap (both are measured on the same pages, which this rough estimate ignores); in the top 20% it is 34 pages against 43. It also mixes three differences, not one: the labeller, the prompt (Llama used FineWeb-Edu's prompt, `claude-haiku-5-5` mine), and the training pages (the Llama labels come from the same annotation set as the test pages, the others from step 2's output). A test labelled by Llama would favour the Llama classifier even if the two labellers were equally good.
+
+Used to filter step 2's pages, the LLM-label classifier keeps 96,095 pages (64.3 million words) above a cut of 0.244, and 48.3% of the held-out FineWeb-Edu pages score above that cut, against 90.6% for the 50,000-label classifier. That gap mixes the number of labels (2,000 against 50,000) with the labeller, and FineWeb-Edu's pages were themselves chosen by a classifier trained on Llama-3-70B labels, so this check favours classifiers trained on Llama labels. I did not filter with the 2,000-label Llama classifier, which would be the fair comparison. I have not read the 20 top and 20 lowest pages of this run (they are in `step3_classifier_llm.json`). Step 4's twins were trained on the 50,000-label selection, not this one.
+
+The labelling cost $0.18 for 1.22 million input and 116,000 output tokens. Before the run, the dry run had estimated about $0.09 (`results/dev_runs.json`), for two reasons: it assumed 2 output tokens a page, and the pages averaged 58, because this model thinks before answering by default; and it counted input as characters divided by 4, about 0.9 million tokens against the 1.22 million billed. The dry run now assumes 200 output tokens a page and prints about $0.29. That thinking also broke the first run: with `max_tokens` 20, 758 of the 2,000 replies came back empty, because the thinking used up the limit before the number was written. The committed run allows 1,000 output tokens and has no empty replies. The first run and a small check cost $0.13 (`results/dev_runs.json`, a hand copy of the first run's numbers made before its file was overwritten). If every empty reply used the full 20 tokens and each of the others 3, that gives 758 × 20 + 1,242 × 3 = 18,886, exactly the recorded total. The calls went through a gateway, and the cost is the provider's list price for the tokens used (see `NOTES.md`).
 
 Check: hold out labelled pages, read 20 top and 20 lowest. Done.
 
@@ -226,15 +237,17 @@ Not tested: the steps themselves end to end (I ran them), the datatrove stages (
 | `step1_raw_text.json` | Step 1 |
 | `step2_pipeline.json` | Step 2: documents and seconds per stage, for both sources |
 | `step3_classifier.json` | Step 3: the table by number of labels, the cut, the pages I read |
+| `label_llm.json` | The LLM labelling: score counts, tokens and cost |
+| `step3_classifier_llm.json` | Step 3 trained on the LLM labels (`--labels llm`) |
+| `dev_runs.json` | The labelling runs before the committed one (a hand copy of numbers from a file that was overwritten; no environment block) |
 | `step4_lr_check.json` | Step 4 `--lr-check` |
 | `step4_filtered.json`, `step4_unfiltered.json`, `step4_twins.json`, `step4_twins.png` | Step 4 |
 | `step5_leaks.json` | Step 5, including the loss on the pages without overlap |
 
-Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field in a result file is the last commit before the run, marked dirty: the code that produced it was not committed yet. The trained models are not saved. No money was spent: the only paid step, `label`, has not run.
+Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field in a result file is the last commit before the run, marked dirty when the code that produced it was not committed yet; `label_llm.json` and `step3_classifier_llm.json` record a clean commit. The trained models are not saved. The only paid step is `label`: $0.18 for the committed run and $0.31 with the runs before it.
 
 ## What I did not do
 
-- LLM labels for the classifier (step 3), and a comparison with them.
 - A control twin on a random sample of FineWeb, which would separate the classifier's value from FineWeb's. Also a second seed.
 - All 8 pieces of the FineWeb shard, or more than one shard.
 - The full size of the brief for the twins.
