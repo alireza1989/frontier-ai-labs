@@ -79,6 +79,44 @@ def client_kwargs() -> tuple[str, dict]:
     return backend, kwargs
 
 
+def reply_text(content) -> str:
+    """The text of an Anthropic reply: its text blocks joined, skipping thinking blocks."""
+    return "".join(block.text for block in content if block.type == "text")
+
+
+def fix_rlm_anthropic() -> None:
+    """rlms 0.1.4 returns `response.content[0].text`, which fails when the model thinks before
+    answering (claude-haiku-5-5 does by default), because the first block is then a thinking
+    block. Its main branch on GitHub had the same line on 29 December 2026. This replaces the
+    client's two completion methods with copies that read every text block instead."""
+    from rlm.clients.anthropic import AnthropicClient
+
+    def request(self, prompt, model):
+        messages, system = self._prepare_messages(prompt)
+        model = model or self.model_name
+        if not model:
+            raise ValueError("Model name is required for Anthropic client.")
+        kwargs = {"model": model, "max_tokens": self.max_tokens, "messages": messages}
+        if system:
+            kwargs["system"] = system
+        return model, kwargs
+
+    def completion(self, prompt, model=None):
+        model, kwargs = request(self, prompt, model)
+        response = self.client.messages.create(**kwargs)
+        self._track_cost(response, model)
+        return reply_text(response.content)
+
+    async def acompletion(self, prompt, model=None):
+        model, kwargs = request(self, prompt, model)
+        response = await self.async_client.messages.create(**kwargs)
+        self._track_cost(response, model)
+        return reply_text(response.content)
+
+    AnthropicClient.completion = completion
+    AnthropicClient.acompletion = acompletion
+
+
 def prices() -> tuple[float, float] | None:
     """(input, output) dollars per million tokens from FLAB_PRICE_IN/OUT, or None."""
     p_in, p_out = os.environ.get("FLAB_PRICE_IN"), os.environ.get("FLAB_PRICE_OUT")
@@ -100,6 +138,8 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
     from rlm.clients import get_client
 
     backend, kwargs = client_kwargs()
+    if backend == "anthropic":
+        fix_rlm_anthropic()
     if backend in ("anthropic", "openai") and not prices():
         raise SystemExit(
             f"rlm's {backend} client reports no cost; set FLAB_PRICE_IN and FLAB_PRICE_OUT "
