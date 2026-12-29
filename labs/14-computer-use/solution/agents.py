@@ -90,8 +90,15 @@ class LiteLLMModel:
     def complete(self, messages, tools) -> Reply:
         import litellm
 
+        # drop_params leaves the temperature out for models that take none (claude-haiku-5-5), and
+        # max_tokens leaves room for the thinking such models do by default before they answer.
         r = litellm.completion(
-            model=self.model, messages=messages, tools=tools, temperature=0.0, max_tokens=600
+            model=self.model,
+            messages=messages,
+            tools=tools,
+            temperature=0.0,
+            drop_params=True,
+            max_tokens=2000,
         )
         m = r.choices[0].message
         calls = [

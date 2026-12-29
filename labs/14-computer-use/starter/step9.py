@@ -55,7 +55,7 @@ def vision_fields(model: str, page: Path, kind: str) -> dict:
                 ],
             }
         ],
-        max_tokens=200,
+        max_tokens=1000,  # room for thinking, which some models do by default before answering
     )
     text = r.choices[0].message.content
     try:
