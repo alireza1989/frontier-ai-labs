@@ -320,7 +320,7 @@ Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (e
 
 ### Lab 17's product-list task asks for less than its gold query returns (2026-12-29)
 
-One easy task template in `labs/17-world-models/solution/sqlworld.py` asks "List the {category} products that cost more than {price}, most expensive first", and its gold query returns `name, price`. The question never asks for the price, so an agent that returns only names fails the exact match. All 9 easy held-out tasks the real agent missed in step 4 use this template. The fix is to ask for "the names and prices", but that changes the tasks, and step 4 would have to run again (about $0.21), so I have left it for now. Step 4 should also record each episode's final query and number of turns, which would have shown this directly.
+One easy task template in `labs/17-world-models/solution/sqlworld.py` asks "List the {category} products that cost more than {price}, most expensive first", and its gold query returns `name, price`. The question never asks for the price, so an agent that returns only names fails the exact match. All 9 easy held-out tasks the real agent did not get right every time in step 4 use this template. The fix is to ask for "the names and prices", but that changes the tasks, and step 4 would have to run again (about $0.21), so I have left it for now. Step 4 should also record each episode's final query and number of turns, which would have shown this directly.
 
 ### API and GPU budgets for the rest of the course (2026-12-29)
 

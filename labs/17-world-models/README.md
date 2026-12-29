@@ -141,7 +141,7 @@ What it leaves out: two tasks, 3 seeds each; a small laptop-scale model, not Dre
 
 #### Step 3 · Simulate a tool with an LLM
 
-Status: ran on 29 December 2026 on an M5 Pro with `claude-haiku-5-5`, 12 calls for $0.0017 (the dry run had estimated $0.003). Run: `./run.sh step3 --model claude-haiku-5-5`
+Status: ran on 29 December 2026 on an M5 Pro with `claude-haiku-5-5`, 12 calls for $0.0017 (the dry run had estimated $0.003; `results/dev_runs.json`). Run: `./run.sh step3 --model claude-haiku-5-5`
 
 Check: Give the simulator only the schema and sample rows, never the real data, or it can copy answers.
 
@@ -153,7 +153,7 @@ Result (`results/step3_simulator_demo.json`, and the exact text the simulator wa
 
 #### Step 4 · Measure fidelity
 
-Status: ran on 29 December 2026 on an M5 Pro with `claude-haiku-5-5`, in 28 minutes: 1,315 calls, 1.21 million input and 171,000 output tokens, $0.21. The dry run had estimated $0.63 for 2,540 calls at 400 output tokens each; there were 1,315 calls, and they averaged about 130 output tokens. Run: `./run.sh step4 --model claude-haiku-5-5`
+Status: ran on 29 December 2026 on an M5 Pro with `claude-haiku-5-5`, in 28 minutes: 1,315 calls, 1.21 million input and 171,000 output tokens, $0.21. The dry run had estimated $0.63 for 2,540 calls at 400 output tokens each (`results/dev_runs.json`); there were 1,315 calls, and they averaged about 130 output tokens. Run: `./run.sh step4 --model claude-haiku-5-5`
 
 Check: Exact match means the same rows, ignoring row order unless the query has ORDER BY.
 
@@ -176,11 +176,11 @@ Correlation over the 60 tasks with the per-task success on the real database:
 | Simulator, judged by the simulator | 0.25 | 0.29 | 35% of tasks |
 | Simulator, judged on the real database | 0.87 | 0.87 | 95% of tasks |
 
-What this shows: first, a limit of the test itself. On the real database the agent gets 51 of the 60 tasks right every time and 7 wrong every time; only 2 tasks fall in between. So both correlations rest almost entirely on the 9 tasks it misses, and say little. That is the ceiling problem I expected above.
+What this shows: first, a limit of the test itself. On the real database the agent gets 51 of the 60 tasks right every time and 7 wrong every time; only 2 tasks fall in between. So both correlations rest almost entirely on the 9 tasks it does not get right every time, and say little. That is the ceiling problem I expected above.
 
-With that caveat: as a reward, this simulator is poor. Success judged inside it means that two separate simulator calls, one with the agent's final query and one with the gold query, return the same rows (`judge_sim` in `solution/sqlsim.py`). Since the simulator invents the rows, that measures whether it invents the same answer twice, not whether the agent is right, which is why it scores 23% overall and 0% on the hard tasks, whose answers are names with invented totals. The agent's final queries from the simulator setting, run on the real database, succeed 84% of the time, close to the 87% of the real setting. My guess is that the agent writes much the same SQL whatever the tool answers, because the schema is enough for these questions, but I didn't measure it: the result file records only success per sample, not the final queries or the number of turns.
+With that caveat: as a reward, this simulator is poor. Success judged inside it means that two separate simulator calls, one with the agent's final query and one with the gold query, return the same rows (`judge_sim` in `solution/sqlsim.py`). Since the simulator invents the rows, that measures whether it invents the same answer twice, not whether the agent is right, I think this is why it scores 23% overall and 0% on the hard tasks, whose answers are lists of names the simulator has to invent (half of them with totals). The agent's final queries from the simulator setting, run on the real database, succeed 84% of the time, close to the 87% of the real setting. My guess is that the agent writes much the same SQL whatever the tool answers, because the schema is enough for these questions, but I didn't measure it: the result file records only success per sample, not the final queries or the number of turns.
 
-What surprised me: the easy tasks are the hardest for the real agent (60%, against 100% for medium and hard). All 9 easy tasks it misses use one template, "List the {category} products that cost more than {price}, most expensive first", whose gold query returns the price as well as the name, though the question asks only for the products (`solution/sqlworld.py`). The other 11 easy tasks score 3 of 3. My guess is that the agent returns names only and fails the exact match on the missing column; I can't check it, since the final queries are not recorded. It is a flaw in my task wording (see `NOTES.md`), and it is what the two correlations mostly measure.
+What surprised me: the easy tasks are the hardest for the real agent (60%, against 100% for medium and hard). All 9 easy tasks it does not get right every time use one template, "List the {category} products that cost more than {price}, most expensive first", whose gold query returns the price as well as the name, though the question asks only for the products (`solution/sqlworld.py`). The other 11 easy tasks score 3 of 3. My guess is that the agent returns names only and fails the exact match on the missing column; I can't check it, since the final queries are not recorded. These 9 tasks are what the two correlations mostly measure, and if my guess is right, the cause is a flaw in my task wording (see `NOTES.md`). One thing counts against the guess that the agent writes the same SQL either way: in the simulator setting its final query passed on the real database once for task 56 and twice for task 64, which it failed every time in the real setting.
 
 What it leaves out: one model, one run of 3 samples per task, and an agent that is not trained on the simulator, only evaluated in it. `solution/llm.py` asks for `reasoning_effort="low"`; the calls went through a gateway (see `NOTES.md`), which did not report thinking tokens separately, and I could not confirm it applied that setting the way the provider's own API would.
 
