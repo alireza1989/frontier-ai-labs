@@ -23,6 +23,8 @@ def test_results_record_no_home_paths():
         text = path.read_text()
         json.loads(text)
         assert home not in text, path.name
-        assert "/Users/" not in text and "/home/" not in text, path.name
+        # A local path starts after a quote, a space or a slash; inside a quoted web page's URL
+        # (".../g/home/...") it follows a letter, and that is not a path on this machine.
+        assert not re.search(r"(?<![\w.:-])/(Users|home)/", text), path.name
         for name in names:
             assert not re.search(rf"\b{re.escape(name)}\b", text), path.name

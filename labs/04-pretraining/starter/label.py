@@ -26,6 +26,7 @@ OUT = results_dir(__package__)
 SMALL = os.environ.get("FLAB_SMALL") == "1"
 LABELS = data.DATA / "llm_labels.jsonl"
 N_DOCS = 20 if SMALL else 2000
+MAX_TOKENS = 1000
 PAGE_CHARS = 1500  # the start of the page; about 400 tokens
 
 PROMPT = """You are rating web pages for a school curriculum project.
@@ -89,7 +90,9 @@ def main() -> None:
         fake = FakeLLM(lambda m: "3")
         for d in docs:
             fake.complete(build_messages(d["text"]))
-        in_tok, out_tok = fake.prompt_chars / 4, fake.calls * 2
+        # Output is a guess: the number itself, plus whatever thinking the model chooses to do
+        # (assumed 200 tokens a page; the cap is MAX_TOKENS).
+        in_tok, out_tok = fake.prompt_chars / 4, fake.calls * 200
         import litellm
 
         info = litellm.model_cost.get(args.model or "claude-haiku-5-5", {})
@@ -113,7 +116,9 @@ def main() -> None:
         raise SystemExit(f"litellm has no price for {args.model}, so the spending cap cannot work.")
 
     meter = Meter(args.budget_usd)
-    llm = LLM(args.model, meter)
+    # claude-haiku-5-5 thinks by default (adaptive thinking), and thinking tokens count against
+    # max_tokens: with room for only the number, a page it thinks about comes back empty.
+    llm = LLM(args.model, meter, max_tokens=MAX_TOKENS)
     rows, stopped = [], None
     try:
         for d in docs:
