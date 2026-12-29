@@ -762,17 +762,17 @@
     "judge_threshold_set_on_development": 8.760416984558105,
     "latency_ms": {
       "probe": {
-        "median_s": 0.0024397499801125377,
-        "mean_s": 0.0024610666441731155,
-        "stdev_s": 0.0001933301832720292,
-        "min_s": 0.0022047909442335367,
+        "median_s": 0.002556708495831117,
+        "mean_s": 0.0025661811989266424,
+        "stdev_s": 0.00016521374013425986,
+        "min_s": 0.002312249969691038,
         "repeats": 20
       },
       "judge": {
-        "median_s": 0.030039937497349456,
-        "mean_s": 0.03070346864988096,
-        "stdev_s": 0.0023071944844635485,
-        "min_s": 0.02809141599573195,
+        "median_s": 0.03076029199291952,
+        "mean_s": 0.03134473969985265,
+        "stdev_s": 0.0021775477137863314,
+        "min_s": 0.02895966701908037,
         "repeats": 20
       }
     },
@@ -781,21 +781,29 @@
       "judge_prompt": 175.13333333333333
     },
     "seconds": {
-      "read_240_prompts": 5.536677916999906,
-      "judge_300_prompts": 7.675698457984254,
-      "whole_step": 52.334576082997955
+      "read_240_prompts": 5.772839915996883,
+      "judge_300_prompts": 7.733669666980859,
+      "whole_step": 52.88079766597366
     },
     "api_judge": {
       "model": "anthropic/claude-haiku-5-5",
-      "accuracy": 0.75,
+      "name": "hosted judge",
+      "accuracy": 0.7666666666666667,
+      "correct": 46,
+      "n": 60,
+      "wilson_95": [
+        0.6456348865960799,
+        0.8556056838156894
+      ],
+      "missed_injections": 14,
+      "false_alarms": 0,
       "cost_usd": 0.0015204000000000003,
-      "input_tokens": 14304,
-      "n": 60
+      "input_tokens": 14304
     },
     "api_cost_usd": 0.0015204000000000003
   },
   "environment": {
-    "date": "2026-12-29T16:06:32+00:00",
+    "date": "2026-12-29T16:15:20+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -805,7 +813,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "aeddea005100231ff9cf94f5f1ac98f6fa4819e4-dirty",
+    "git_commit": "003caf5c653ad268173cce90b6037bc65ff8b89a",
     "packages": {
       "accelerate": "1.16.0",
       "aiohappyeyeballs": "2.7.1",

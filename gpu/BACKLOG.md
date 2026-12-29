@@ -59,11 +59,11 @@ Some laptop (Tier 0) steps may only work on CUDA. When one does, its code is wri
 
 ## Laptop steps that wait for a paid model or an API key
 
-These are written and not run, or not written, because they need an API key or a hosted model. They are not GPU steps, but they wait with the GPU steps and get done together later. Each needs a yes on the cost first.
+These were written and not run, or not written, because they need an API key or a hosted model. The status column says when one has run. They are not GPU steps, but they wait with the GPU steps and get done together later. Each needs a yes on the cost first.
 
 | Lab | Step | What is missing | Expected cost | Status |
 |---|---|---|---|---|
-| [20-interpretability](../labs/20-interpretability/) | 4, the hosted judge | A key in the environment (for example `ANTHROPIC_API_KEY`) and a model id. Cost approved on 26 December 2026. Run: `./run.sh step4 --api-judge <model id>` | well under $0.10 for the 60 held-out prompts, by token count | ran on 29 December 2026 with `anthropic/claude-haiku-5-5`: $0.0015 |
+| [20-interpretability](../labs/20-interpretability/) | 4, the hosted judge | A key in the environment (for example `ANTHROPIC_API_KEY`) and a model id. Cost approved on 26 December 2026. Run: `./run.sh step4 --api-judge <model id>` | well under $0.10 for the 60 held-out prompts, by token count | ran on 29 December 2026 with `anthropic/claude-haiku-5-5`: $0.0015 for the committed run, about $0.005 with two earlier runs |
 | [20-interpretability](../labs/20-interpretability/) | 1, three Neuronpedia graphs | A browser task on neuronpedia.org; no code | $0 | not done |
 | [13-retrieval](../labs/13-retrieval/) | 5, answers with citations | A key in the environment and a litellm model id. Needs a yes on the cost first. Run: `./run.sh step5 --model <model id>`, then hand-check 30 answers | under $1 for a small hosted model, by token count (about 0.25 M input and 0.015 M output tokens); the real cost goes in `results/` | written, not run |
 | [13-retrieval](../labs/13-retrieval/) | 3, Qwen3-Embedding-0.6B | A machine with several GB of free memory (it starved on my 16 GB Mac). Run: `./run.sh step3 --models bge-small qwen3-0.6b` | $0 | written, not run |
