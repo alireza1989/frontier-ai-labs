@@ -9,7 +9,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 ## Status
 
 - Tier 0 steps 1 and 2 are written and ran on my Mac (M1 Pro, 16 GB, MPS and CPU) on 26 December 2026 (the result files say 27 December, in UTC). Their automated checks pass. Step 2 also has the `ae_check` run that explains one design choice.
-- Tier 0 steps 3 and 4 (the simulated SQL tool) are written and tested against a fake model, and have not run: they call a paid API, and I will ask before spending. They are in `gpu/BACKLOG.md` with an estimated cost.
+- Tier 0 steps 3 and 4 (the simulated SQL tool) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`: step 3 for $0.0017, step 4 in 28 minutes for $0.21. Two development runs at a small size came first, $0.10 together (`results/dev_runs.json`), so this lab has spent about $0.31.
 - Tier 1 and Tier 2 (steps 5 to 10) are not written. They need a GPU, and every GPU step waits until I have one.
 
 ## Hardware
@@ -141,7 +141,7 @@ What it leaves out: two tasks, 3 seeds each; a small laptop-scale model, not Dre
 
 #### Step 3 · Simulate a tool with an LLM
 
-Status: not run yet. Written, and tested against a fake model; it needs an API key and a model id, and costs money. Expected cost: about $0.003 with `claude-haiku-5-5` (`./run.sh step3 --dry-run` prints it). I will ask before running it. Run: `./run.sh step3 --model claude-haiku-5-5`
+Status: ran on 29 December 2026 on an M5 Pro with `claude-haiku-5-5`, 12 calls for $0.0017 (the dry run had estimated $0.003; `results/dev_runs.json`). Run: `./run.sh step3 --model claude-haiku-5-5`
 
 Check: Give the simulator only the schema and sample rows, never the real data, or it can copy answers.
 
@@ -149,15 +149,40 @@ What it does: `solution/sqlworld.py` has the real environment, since lab 09 is n
 
 How it is checked: the isolation is enforced by construction and by tests. `SimulatedDB` is built from one string and has no path or connection to the database, and a test checks that the name of every row after the third is absent from its prompt. Other tests check that the 200 gold queries all return rows, that the cheats from lab 09's red-team list score zero or are blocked (a `DROP TABLE` fails on the read-only connection, an endless recursive query is interrupted), and that exact match ignores row order only when the query has no ORDER BY.
 
+Result (`results/step3_simulator_demo.json`, and the exact text the simulator was given in `results/step3_simulator_prompt.txt`): no real row beyond the samples appears in the prompt, and none of the 12 simulated answers matches the real one. The answers are well-formed (no errors) and invented; two of them are empty where the real answer has five rows. For example: asked how many orders were cancelled in 2022, the simulator says 14 (the real count is 38); asked for kitchen products over $50, it returns three products with made-up names and prices, where the real table has two.
+
 #### Step 4 · Measure fidelity
 
-Status: not run yet. Written, and tested against a fake model; it needs an API key and costs money. Expected cost with `claude-haiku-5-5`, from `./run.sh step4 --dry-run`: about $0.05 for the 200-query fidelity part and about $0.58 for the agent part (60 held-out tasks, 3 samples each, in both environments), about $0.63 with step 3, assuming 400 output tokens a call. Thinking tokens bill as output, so I would budget $1.50. I will ask before running it. Run: `./run.sh step4 --model claude-haiku-5-5`
+Status: ran on 29 December 2026 on an M5 Pro with `claude-haiku-5-5`, in 28 minutes: 1,315 calls, 1.21 million input and 171,000 output tokens, $0.21. The dry run had estimated $0.63 for 2,540 calls at 400 output tokens each (`results/dev_runs.json`); there were 1,315 calls, and they averaged about 130 output tokens. Run: `./run.sh step4 --model claude-haiku-5-5`
 
 Check: Exact match means the same rows, ignoring row order unless the query has ORDER BY.
 
 What it does: part 1 sends all 200 gold queries to the real database and to the simulator and counts exact matches, overall and by level. Part 2 runs a text-to-SQL agent (a plain `RUN: <query>` or `FINAL: <query>` loop with up to 6 turns, not lab 09's agent, which does not exist yet) on the 60 held-out questions, 3 times each, in two settings: on the real database, and on the simulator. For the simulator setting it records two kinds of success: judged in the simulator (its answer to the agent's final query equals its answer to the gold query, which is what a reward inside the simulator could use) and judged on the real database (does the final query really work). Then it correlates, over the 60 tasks, the per-task success rate in the real setting with each of the two. That is the course's question: does success in the simulator predict success for real.
 
 What I expect, as a guess and not a result: the simulator cannot know the rows it was not shown, so queries that count, sum or filter over the whole table should mostly miss, and exact match will be low outside the easiest queries. If the agent is too strong, success will be near 100% on most tasks and the correlation will say little. Step 4 measures both.
+
+Result (`results/step4_sql_fidelity.json`). Part 1: the simulator matched the real database on 0 of the 200 queries, at every level, and never returned an error; its answer had the right number of rows 39% of the time. Part 2, success rates over the 60 held-out tasks, 3 samples each:
+
+| | Easy (20) | Medium (20) | Hard (20) | All (60) |
+|---|---|---|---|---|
+| Agent on the real database | 60% | 100% | 100% | 87% |
+| Agent on the simulator, judged by the simulator | 22% | 47% | 0% | 23% |
+| Agent on the simulator, its final query run on the real database | 60% | 100% | 93% | 84% |
+
+Correlation over the 60 tasks with the per-task success on the real database:
+
+| | Pearson | Spearman | Same side of 50% |
+|---|---|---|---|
+| Simulator, judged by the simulator | 0.25 | 0.29 | 35% of tasks |
+| Simulator, judged on the real database | 0.87 | 0.87 | 95% of tasks |
+
+What this shows: first, a limit of the test itself. On the real database the agent gets 51 of the 60 tasks right every time and 7 wrong every time; only 2 tasks fall in between. So both correlations rest almost entirely on the 9 tasks it does not get right every time, and say little. That is the ceiling problem I expected above.
+
+With that caveat: as a reward, this simulator is poor. Success judged inside it means that two separate simulator calls, one with the agent's final query and one with the gold query, return the same rows (`judge_sim` in `solution/sqlsim.py`). Since the simulator invents the rows, that measures whether it invents the same answer twice, not whether the agent is right, I think this is why it scores 23% overall and 0% on the hard tasks, whose answers are lists of names the simulator has to invent (half of them with totals). The agent's final queries from the simulator setting, run on the real database, succeed 84% of the time, close to the 87% of the real setting. My guess is that the agent writes much the same SQL whatever the tool answers, because the schema is enough for these questions, but I didn't measure it: the result file records only success per sample, not the final queries or the number of turns.
+
+What surprised me: the easy tasks are the hardest for the real agent (60%, against 100% for medium and hard). All 9 easy tasks it does not get right every time use one template, "List the {category} products that cost more than {price}, most expensive first", whose gold query returns the price as well as the name, though the question asks only for the products (`solution/sqlworld.py`). The other 11 easy tasks score 3 of 3. My guess is that the agent returns names only and fails the exact match on the missing column; I can't check it, since the final queries are not recorded. These 9 tasks are what the two correlations mostly measure, and if my guess is right, the cause is a flaw in my task wording (see `NOTES.md`). One thing counts against the guess that the agent writes the same SQL either way: in the simulator setting its final query passed on the real database once for task 56 and twice for task 64, which it failed every time in the real setting.
+
+What it leaves out: one model, one run of 3 samples per task, and an agent that is not trained on the simulator, only evaluated in it. `solution/llm.py` asks for `reasoning_effort="low"`; the calls went through a gateway (see `NOTES.md`), which did not report thinking tokens separately, and I could not confirm it applied that setting the way the provider's own API would.
 
 ### Tier 1 · One rented GPU
 
@@ -198,7 +223,7 @@ Status: not run yet. Needs: one 8-GPU node. Run: `./run.sh step10`
 The course's success criteria for the whole lab.
 
 - [x] Learning curves showing how much real experience imagination training saves on your toy task. Step 2: about 3 times fewer real steps to 90% on DoorKey-5x5, about 5 times on the easy Empty maze, 3 seeds each.
-- [ ] A fidelity report for the simulated SQL tool: exact-match rate, and the correlation between simulated and real agent success. Written, not run.
+- [x] A fidelity report for the simulated SQL tool: exact-match rate, and the correlation between simulated and real agent success. Step 4: 0 of 200 exact matches; Pearson 0.25 between success judged in the simulator and real success, though real success sits at the ceiling on 51 of 60 tasks, so the correlations say little.
 - [ ] Matrix-Game numbers: frames per second, latency, object-persistence failure rate and a controllability check. Needs a GPU, not written.
 
 ## Tests

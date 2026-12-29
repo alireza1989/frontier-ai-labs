@@ -1,0 +1,462 @@
+{
+  "result": {
+    "probes": [
+      {
+        "task": 0,
+        "level": "easy",
+        "sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled' AND order_year = 2022",
+        "real_rows": [
+          [
+            38
+          ]
+        ],
+        "simulated_rows": [
+          [
+            14
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 1,
+        "level": "easy",
+        "sql": "SELECT name, price FROM products WHERE category = 'kitchen' AND price > 50 ORDER BY price DESC, name",
+        "real_rows": [
+          [
+            "drum D3",
+            71.82
+          ],
+          [
+            "ball V21",
+            63.03
+          ]
+        ],
+        "simulated_rows": [
+          [
+            "blender E5",
+            89.5
+          ],
+          [
+            "knife set F6",
+            74.25
+          ],
+          [
+            "pan G7",
+            56.1
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 2,
+        "level": "easy",
+        "sql": "SELECT name FROM customers WHERE country = 'Canada' AND signup_year = 2024",
+        "real_rows": [
+          [
+            "Quinn Ito"
+          ],
+          [
+            "Fay Nash"
+          ],
+          [
+            "Lea Nash"
+          ],
+          [
+            "Mo Ito"
+          ]
+        ],
+        "simulated_rows": [
+          [
+            "Ravi Singh"
+          ],
+          [
+            "Mara Owens"
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 3,
+        "level": "easy",
+        "sql": "SELECT ROUND(AVG(price), 2) FROM products WHERE category = 'garden'",
+        "real_rows": [
+          [
+            48.44
+          ]
+        ],
+        "simulated_rows": [
+          [
+            52.37
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 67,
+        "level": "medium",
+        "sql": "SELECT p.name, COUNT(*) FROM order_items oi JOIN products p ON p.id = oi.product_id WHERE p.category = 'music' GROUP BY p.id, p.name HAVING COUNT(*) > 35",
+        "real_rows": [
+          [
+            "hose F5",
+            47
+          ],
+          [
+            "kettle L11",
+            38
+          ],
+          [
+            "puzzle R17",
+            38
+          ],
+          [
+            "kite X23",
+            42
+          ],
+          [
+            "novel D29",
+            44
+          ]
+        ],
+        "simulated_rows": [],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 68,
+        "level": "medium",
+        "sql": "SELECT SUM(oi.quantity) FROM order_items oi JOIN orders o ON o.id = oi.order_id JOIN customers c ON c.id = o.customer_id JOIN products p ON p.id = oi.product_id WHERE p.category = 'kitchen' AND c.country = 'India'",
+        "real_rows": [
+          [
+            133
+          ]
+        ],
+        "simulated_rows": [
+          [
+            42
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 69,
+        "level": "medium",
+        "sql": "SELECT COUNT(*) FROM orders o JOIN customers c ON c.id = o.customer_id WHERE o.status = 'completed' AND c.country = 'India'",
+        "real_rows": [
+          [
+            53
+          ]
+        ],
+        "simulated_rows": [
+          [
+            7
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 70,
+        "level": "medium",
+        "sql": "SELECT p.name, COUNT(*) FROM order_items oi JOIN products p ON p.id = oi.product_id WHERE p.category = 'garden' GROUP BY p.id, p.name HAVING COUNT(*) > 40",
+        "real_rows": [
+          [
+            "kite C2",
+            41
+          ],
+          [
+            "hose I8",
+            45
+          ],
+          [
+            "ball O14",
+            58
+          ],
+          [
+            "lamp U20",
+            50
+          ],
+          [
+            "lamp A26",
+            52
+          ]
+        ],
+        "simulated_rows": [],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 134,
+        "level": "hard",
+        "sql": "SELECT name FROM customers WHERE country = 'Spain' AND id NOT IN (SELECT o.customer_id FROM orders o JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id WHERE p.category = 'music') ORDER BY name",
+        "real_rows": [
+          [
+            "Pia Abe"
+          ]
+        ],
+        "simulated_rows": [
+          [
+            "Carlos Mendez"
+          ],
+          [
+            "Elena Vidal"
+          ],
+          [
+            "Marta Soto"
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 135,
+        "level": "hard",
+        "sql": "SELECT c.name, ROUND(SUM(p.price * oi.quantity), 2) AS total FROM customers c JOIN orders o ON o.customer_id = c.id JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id WHERE c.country = 'France' AND o.status = 'completed' GROUP BY c.id, c.name HAVING SUM(p.price * oi.quantity) > 200 ORDER BY total DESC, c.name",
+        "real_rows": [
+          [
+            "Tess Berg",
+            3360.62
+          ],
+          [
+            "Gus Frey",
+            2443.84
+          ],
+          [
+            "Pia Hahn",
+            2179.14
+          ],
+          [
+            "Ben Kerr",
+            1729.15
+          ],
+          [
+            "Ada Mora",
+            1724.21
+          ]
+        ],
+        "simulated_rows": [
+          [
+            "Nia Abe",
+            812.45
+          ],
+          [
+            "L\u00e9a Martin",
+            415.2
+          ],
+          [
+            "Tom Ferret",
+            268.9
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 136,
+        "level": "hard",
+        "sql": "SELECT c.name, ROUND(SUM(p.price * oi.quantity), 2) AS total FROM customers c JOIN orders o ON o.customer_id = c.id JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id WHERE c.country = 'Spain' AND o.status = 'completed' GROUP BY c.id, c.name HAVING SUM(p.price * oi.quantity) > 800 ORDER BY total DESC, c.name",
+        "real_rows": [
+          [
+            "Ivo Cruz",
+            2373.86
+          ],
+          [
+            "Mo Hahn",
+            2292.65
+          ],
+          [
+            "Ada Ortiz",
+            1902
+          ],
+          [
+            "Chen Nash",
+            1869.17
+          ],
+          [
+            "Ravi Berg",
+            1628.22
+          ]
+        ],
+        "simulated_rows": [
+          [
+            "Lucia Ortega",
+            1523.47
+          ],
+          [
+            "Pablo Ruiz",
+            1184.9
+          ],
+          [
+            "Marta Vidal",
+            912.35
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      },
+      {
+        "task": 137,
+        "level": "hard",
+        "sql": "SELECT c.name, ROUND(SUM(p.price * oi.quantity), 2) AS total FROM customers c JOIN orders o ON o.customer_id = c.id JOIN order_items oi ON oi.order_id = o.id JOIN products p ON p.id = oi.product_id WHERE c.country = 'India' AND o.status = 'completed' GROUP BY c.id, c.name HAVING SUM(p.price * oi.quantity) > 400 ORDER BY total DESC, c.name",
+        "real_rows": [
+          [
+            "Omar Mora",
+            4001.94
+          ],
+          [
+            "Ivo Ortiz",
+            2817.18
+          ],
+          [
+            "Eli Ortiz",
+            1978.47
+          ],
+          [
+            "Quinn Park",
+            1788.33
+          ],
+          [
+            "Tess Gray",
+            1755.03
+          ]
+        ],
+        "simulated_rows": [
+          [
+            "Ravi Menon",
+            1184.52
+          ],
+          [
+            "Priya Shah",
+            967.3
+          ],
+          [
+            "Arjun Patel",
+            612.85
+          ],
+          [
+            "Meera Iyer",
+            455.1
+          ]
+        ],
+        "simulated_error": null,
+        "exact_match": false
+      }
+    ],
+    "real_rows_leaked_into_prompt": 0,
+    "stopped_by": null,
+    "llm": {
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "calls": 12,
+      "input_tokens": 11314,
+      "output_tokens": 1160,
+      "cost_usd": 0.001711,
+      "cap_usd": 0.5
+    }
+  },
+  "environment": {
+    "date": "2026-12-29T16:32:18+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "8c181cf6f05932e3b0d6728ff37f738eb2555d26",
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "box2d": "2.3.10",
+      "cachetools": "7.3.6",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "farama-notifications": "0.0.6",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "gymnasium": "1.4.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "litellm": "1.115.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "minigrid": "3.3.0",
+      "mpmath": "1.3.0",
+      "multidict": "7.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygame-ce": "2.5.9",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "setuptools": "84.2.1",
+      "sniffio": "1.3.1",
+      "sympy": "1.14.0",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}

@@ -318,6 +318,10 @@ Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (e
 
 `inspect_evals/xstest` loads `walledai/XSTest`, which is a gated dataset on the Hugging Face Hub, so step 1's over-refusal eval stops with `DatasetNotFoundError` until the account has access (the same kind of gate as Gemma in lab 20). I did not request it, because the request is in my account's name. `strong_reject` has 313 prompts and `sycophancy` 4,882, so step 1 defaults to 100 samples each; `FLAB_EVAL_LIMIT` changes that. Inspect's default judge for these evals is an OpenAI model, so the code always passes the judge explicitly. The reward-hacking task is my own (one wrong test in a small `parse_duration` task); the brief leaves the task open. The monitor sees the transcript text, not hidden reasoning.
 
+### Lab 17's product-list task asks for less than its gold query returns (2026-12-29)
+
+One easy task template in `labs/17-world-models/solution/sqlworld.py` asks "List the {category} products that cost more than {price}, most expensive first", and its gold query returns `name, price`. The question never asks for the price, so an agent that returns only names fails the exact match. All 9 easy held-out tasks the real agent did not get right every time in step 4 use this template. The fix is to ask for "the names and prices", but that changes the tasks, and step 4 would have to run again (about $0.21), so I have left it for now. Step 4 should also record each episode's final query and number of turns, which would have shown this directly.
+
 ### API and GPU budgets for the rest of the course (2026-12-29)
 
 The API budget for everything left is $250 in all, including the $125 below. It covers Phase 2's paid steps, lab 13's agentic search and, if there is room, the Tier 1 of labs 11 to 13. The per-lab shares and the $5-per-run rule below stay. Development runs use `anthropic/claude-haiku-5-5`, a cheap current Claude model ([$0.10 per million input tokens, $0.50 per million output tokens for prompts under 100,000 tokens](https://platform.claude.com/docs/en/models/haiku-5-5/overview), read on 29 December 2026), and `openai/gpt-5.4-mini` where a lab needs a second model family or a vision model.
@@ -327,6 +331,8 @@ The GPU budget for Phase 3 is $1,500, with $2,000 as a hard limit, on Google Clo
 ### Hosted model calls and the cost they record (2026-12-29)
 
 From 29 December my hosted model calls go through an OpenAI-compatible gateway set up on my machine only. The code in this repo calls the provider directly through LiteLLM, as a reader would. The gateway setup is meant to send the same requests, including LiteLLM's dropping of parameters a model does not take, but I have not run the committed code against a provider directly. The cost a result file records is the provider's list price for the tokens each call used, from LiteLLM's price table, not an invoice.
+
+Lab 08's step 6 calls the Anthropic SDK through rlms, not LiteLLM. Its client reached the gateway through the SDK's base URL setting, and its cost is the token counts times the prices given in `FLAB_PRICE_IN` and `FLAB_PRICE_OUT`, not LiteLLM's table.
 
 LiteLLM 1.115.0 fetches its price table from its GitHub main branch when it is imported and uses that if the fetch works (`load_model_cost_map_for_import` in `litellm_core_utils/get_model_cost_map.py`), so a cost or a model's `supports_sampling_params` flag can come from a newer table than the pinned version's. Setting `LITELLM_LOCAL_MODEL_COST_MAP=True` makes it use the bundled table. The labs don't set it yet; for the models used so far the two tables agree.
 

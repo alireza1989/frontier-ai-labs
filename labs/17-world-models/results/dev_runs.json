@@ -1,0 +1,171 @@
+{
+  "what": "Development runs at a small size before the committed runs of steps 3 and 4. Copied from their result files in outputs/solution-small/ (gitignored); only the cost record is kept here, not their results.",
+  "runs": [
+    {
+      "step": "step3_simulator_demo",
+      "size": "small (FLAB_SMALL=1)",
+      "date": "2026-12-29T16:10:51+00:00",
+      "git_commit": "68bb97193d63cf18a912e24bb2cae477694c4e4f",
+      "llm": {
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "calls": 12,
+        "input_tokens": 11314,
+        "output_tokens": 1223,
+        "cost_usd": 0.001743,
+        "cap_usd": 0.5
+      }
+    },
+    {
+      "step": "step4_sql_fidelity",
+      "size": "small (FLAB_SMALL=1)",
+      "date": "2026-12-29T16:29:06+00:00",
+      "git_commit": "68bb97193d63cf18a912e24bb2cae477694c4e4f",
+      "llm": {
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "calls": 625,
+        "input_tokens": 580605,
+        "output_tokens": 77059,
+        "cost_usd": 0.09659,
+        "cap_usd": 3.0
+      }
+    }
+  ],
+  "total_cost_usd": 0.098333,
+  "environment": {
+    "date": "2026-12-29T16:29:06+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "68bb97193d63cf18a912e24bb2cae477694c4e4f",
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "box2d": "2.3.10",
+      "cachetools": "7.3.6",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "farama-notifications": "0.0.6",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "gymnasium": "1.4.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "litellm": "1.115.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "minigrid": "3.3.0",
+      "mpmath": "1.3.0",
+      "multidict": "7.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygame-ce": "2.5.9",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "setuptools": "84.2.1",
+      "sniffio": "1.3.1",
+      "sympy": "1.14.0",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  },
+  "dry_run_estimates": {
+    "note": "printed by ./run.sh step3|step4 --dry-run --model claude-haiku-5-5; no API calls",
+    "part_1": {
+      "calls": 200,
+      "input_tokens_estimated": 98361,
+      "output_tokens_assumed": 80000,
+      "price_per_million_input_output_usd": [
+        0.09999999999999999,
+        0.5
+      ],
+      "cost_usd_estimated": 0.0498
+    },
+    "part_2": {
+      "calls": 2340,
+      "input_tokens_estimated": 358635,
+      "output_tokens_assumed": 312000,
+      "price_per_million_input_output_usd": [
+        0.09999999999999999,
+        0.5
+      ],
+      "cost_usd_estimated": 0.5757
+    },
+    "step3": {
+      "calls": 12,
+      "input_tokens_estimated": 5924,
+      "output_tokens_assumed": 4800,
+      "price_per_million_input_output_usd": [
+        0.09999999999999999,
+        0.5
+      ],
+      "cost_usd_estimated": 0.003
+    }
+  }
+}

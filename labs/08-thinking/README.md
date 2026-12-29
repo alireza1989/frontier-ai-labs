@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Tier 0 steps 1 to 5 ran on my M1 Pro (16 GB) with the numbers below. Step 6 (the recursive loop) is written, but its paid part is not run yet; its free fairness check ran. Tier 1 and Tier 2 need a GPU and are not written.
+Tier 0 steps 1 to 5 ran on my M1 Pro (16 GB) with the numbers below. Step 6 (the recursive loop) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`, for $0.19. Tier 1 and Tier 2 need a GPU and are not written.
 
 Where this is smaller or different from the brief:
 - The model is Qwen3-0.6B (pinned revision) run with MLX (mlx-lm 0.32.2), not PyTorch. The brief's helper package `reasoning-from-scratch` is PyTorch only, so I wrote the verifier and the loops myself (`solution/verifier.py`, `solution/loops.py`).
@@ -96,9 +96,20 @@ Course check: Every method should appear as a line or point at the token cost it
 
 #### Step 6 · Run a recursive loop
 
-Status: free part ran; paid part not run yet. Needs: laptop and an API key (a few dollars, capped by `FLAB_BUDGET_USD`, default 3). Run: `./run.sh step6` (add `--yes` for the paid part)
+Status: ran on 29 December 2026 with `claude-haiku-5-5`, for $0.19. Needs: laptop and an API key (capped by `FLAB_BUDGET_USD`, default 3, checked after each question). Run: `./run.sh step6` for the free part; `FLAB_API_BACKEND=anthropic FLAB_API_MODEL=claude-haiku-5-5 FLAB_PRICE_IN=0.10 FLAB_PRICE_OUT=0.50 ./run.sh step6 --yes` for the paid part
 
-A made-up pile of 5,500 order records (301,105 tokens by the Qwen3 tokenizer) in 52 weekly files, with ten questions that need the whole year. The plain prompt keeps whole weekly files up to 100,000 tokens; a recursive loop (the `rlms` package) holds the whole pile in a Python variable and writes code to answer. Check met for the fair-comparison part: for none of the ten questions is the answer computed from the kept part (21 of 52 files, 1,725 of 5,500 orders) equal to the true answer. The comparison of the two methods itself is not run, so I make no claim about which is better. The answer grader accepts a name that appears anywhere in the reply, so it is lenient for a reply that lists several names; I would tighten it before the paid run.
+A made-up pile of 5,500 order records (301,105 tokens by the Qwen3 tokenizer) in 52 weekly files, with ten questions that need the whole year. The plain prompt keeps whole weekly files up to 100,000 tokens; a recursive loop (the `rlms` package) holds the whole pile in a Python variable and writes code to answer. Check met for the fair-comparison part: for none of the ten questions is the answer computed from the kept part (21 of 52 files, 1,725 of 5,500 orders) equal to the true answer. Result (`results/step6_longdoc.json`): the recursive loop answered all 10 questions right and the plain prompt none.
+
+| | Right | Input tokens | Output tokens | Cost |
+|---|---|---|---|---|
+| Plain prompt (about 99,100 input tokens each time, by Anthropic's count) | 0 of 10 | 991,168 | 143,246 | $0.17 |
+| Recursive loop (whole pile in its REPL) | 10 of 10 | 138,274 | 10,450 | $0.019 |
+
+Each of the loop's replies is exactly the right answer and nothing else, so the lenient grader (a name anywhere in the reply counts) made no difference. The plain prompt gave a wrong value on 8 questions and an empty reply on 2: on those two it used all 32,768 output tokens it was allowed (rlms' default `max_tokens`), I suppose on thinking, before writing an answer. The loop was also about 9 times cheaper: the plain prompt read 991,168 input tokens and wrote 143,246, the loop 138,274 and 10,450. That ratio depends on the 100,000-token budget I chose for the plain prompt. Question 7's plain call took 1,466 seconds, against 2 to 113 for the others; if the client timed out and retried, the earlier attempts may have been billed and are not counted here, since the tokens come only from the final response.
+
+This is the result the task was built to give, so it says less than it seems. The plain prompt sees 1,725 of the 5,500 orders, and the fairness check above shows that no question can be answered from them; it could only have scored by luck. What the run does show is that the loop worked: on all ten questions it reached the right answer from a 300,000-token pile while reading only 9,000 to 16,000 tokens per question. The result file keeps only its final answers, not the code it wrote.
+
+Cost: the step's cap is enforced from token counts at `FLAB_PRICE_IN` and `FLAB_PRICE_OUT` ($0.10 and $0.50 per million tokens for this model, for prompts under 100,000 tokens; the plain prompts stayed just under that), because the `rlms` clients for Anthropic and OpenAI report no cost ([`ModelUsageSummary.total_cost`](https://github.com/alexzhang13/rlm/blob/11bca9a755ab7ec62fde89481ca118d3046cea56/rlm/core/types.py) stays None). rlm's own `max_budget` is checked against that cost, so within one question nothing limits the loop; the cap is step 6's check after each question. Before the run I fixed two problems in how step 6 uses `rlms` 0.1.4: it did not pass the Anthropic key, and the library reads only [the first block of a reply](https://github.com/alexzhang13/rlm/blob/11bca9a755ab7ec62fde89481ca118d3046cea56/rlm/clients/anthropic.py), which for this model is a thinking block when it thinks, so the first call failed with an error and stopped the run (`fix_rlm_anthropic` in `solution/step6.py`). That one plain-prompt call was billed and is not counted above. The calls went through a gateway (see `NOTES.md`).
 
 Course check: Check that plain prompting on the truncated context really cannot see the answer, or the comparison is unfair to it.
 
@@ -185,7 +196,7 @@ What I read from it, with the caveat that the intervals are wide:
 - Budget forcing did not beat plain greedy chain of thought for this model. Most thoughts did not close on their own within the cap (97.5% were forced closed at 512 tokens, 88% at 1,024), and a forced "Wait" was rare (on average 0.01 at 512 and 0.67 at 1,024 per answer). At 256 tokens 4 of 200 answers had no final answer at all.
 - Best method within a budget, from `step5_curve.json`: under about 600 tokens per answer, greedy (0.520); under about 1,000, self-refinement with one round (0.535); under 2,000 to 5,000, best-of-4 by log-probability (0.570); under 20,000, self-consistency with N = 16 (0.595). Because these differ by a few points, the ordering between neighbours is not reliable.
 
-Not measured here: step 6's model comparison, and everything in Tier 1 and Tier 2.
+Not measured here: everything in Tier 1 and Tier 2.
 
 The result files are `step1_setup.json`, `step2_verifier.json`, `step3_loops.json`, `step3_samples.json` (raw samples), `step4_budget.json`, `step4_rows.json`, `step5_curve.json` and `step5_curve.png`, and `step6_longdoc.json`.
 
