@@ -32,20 +32,230 @@
       "APAC",
       "A134813"
     ],
-    "model_calls": "not run yet"
+    "model_calls": {
+      "backend": "anthropic",
+      "model": "claude-haiku-5-5",
+      "prices_per_million_tokens": [
+        0.1,
+        0.5
+      ],
+      "rows": [
+        {
+          "question": 1,
+          "gold": "865",
+          "plain": {
+            "reply": "**257**",
+            "correct": false,
+            "input_tokens": 99107,
+            "output_tokens": 15693,
+            "cost_usd": 0.0177572,
+            "seconds": 43.479856967926025
+          },
+          "rlm": {
+            "reply": "865",
+            "correct": true,
+            "input_tokens": 9383,
+            "output_tokens": 758,
+            "cost_usd": 0.0013173000000000002,
+            "seconds": 4.519268035888672
+          }
+        },
+        {
+          "question": 2,
+          "gold": "298001.59",
+          "plain": {
+            "reply": "**82862.30**",
+            "correct": false,
+            "input_tokens": 99131,
+            "output_tokens": 10696,
+            "cost_usd": 0.0152611,
+            "seconds": 36.93829798698425
+          },
+          "rlm": {
+            "reply": "298001.59",
+            "correct": true,
+            "input_tokens": 14108,
+            "output_tokens": 877,
+            "cost_usd": 0.0018493000000000001,
+            "seconds": 5.522599935531616
+          }
+        },
+        {
+          "question": 3,
+          "gold": "Bruno Ivanov",
+          "plain": {
+            "reply": "Bruno Rahimi",
+            "correct": false,
+            "input_tokens": 99108,
+            "output_tokens": 1910,
+            "cost_usd": 0.010865800000000002,
+            "seconds": 9.581224918365479
+          },
+          "rlm": {
+            "reply": "Bruno Ivanov",
+            "correct": true,
+            "input_tokens": 14365,
+            "output_tokens": 1265,
+            "cost_usd": 0.002069,
+            "seconds": 7.528887033462524
+          }
+        },
+        {
+          "question": 4,
+          "gold": "December",
+          "plain": {
+            "reply": "**March**",
+            "correct": false,
+            "input_tokens": 99122,
+            "output_tokens": 20493,
+            "cost_usd": 0.0201587,
+            "seconds": 78.87417888641357
+          },
+          "rlm": {
+            "reply": "December",
+            "correct": true,
+            "input_tokens": 10577,
+            "output_tokens": 878,
+            "cost_usd": 0.0014967000000000001,
+            "seconds": 5.5225770473480225
+          }
+        },
+        {
+          "question": 5,
+          "gold": "docking station",
+          "plain": {
+            "reply": "",
+            "correct": false,
+            "input_tokens": 99114,
+            "output_tokens": 32768,
+            "cost_usd": 0.0262954,
+            "seconds": 104.83681583404541
+          },
+          "rlm": {
+            "reply": "docking station",
+            "correct": true,
+            "input_tokens": 14521,
+            "output_tokens": 1158,
+            "cost_usd": 0.0020311,
+            "seconds": 10.542932987213135
+          }
+        },
+        {
+          "question": 6,
+          "gold": "148",
+          "plain": {
+            "reply": "48",
+            "correct": false,
+            "input_tokens": 99111,
+            "output_tokens": 3730,
+            "cost_usd": 0.011776100000000001,
+            "seconds": 15.06006908416748
+          },
+          "rlm": {
+            "reply": "148",
+            "correct": true,
+            "input_tokens": 15127,
+            "output_tokens": 1193,
+            "cost_usd": 0.0021092,
+            "seconds": 46.17509198188782
+          }
+        },
+        {
+          "question": 7,
+          "gold": "796.62",
+          "plain": {
+            "reply": "**752.19**",
+            "correct": false,
+            "input_tokens": 99122,
+            "output_tokens": 24132,
+            "cost_usd": 0.0219782,
+            "seconds": 1466.539449930191
+          },
+          "rlm": {
+            "reply": "796.62",
+            "correct": true,
+            "input_tokens": 15164,
+            "output_tokens": 1061,
+            "cost_usd": 0.0020469,
+            "seconds": 33.06446075439453
+          }
+        },
+        {
+          "question": 8,
+          "gold": "2109",
+          "plain": {
+            "reply": "0",
+            "correct": false,
+            "input_tokens": 99119,
+            "output_tokens": 115,
+            "cost_usd": 0.009969400000000002,
+            "seconds": 1.9534862041473389
+          },
+          "rlm": {
+            "reply": "2109",
+            "correct": true,
+            "input_tokens": 15686,
+            "output_tokens": 1133,
+            "cost_usd": 0.0021351000000000005,
+            "seconds": 7.019998788833618
+          }
+        },
+        {
+          "question": 9,
+          "gold": "APAC",
+          "plain": {
+            "reply": "",
+            "correct": false,
+            "input_tokens": 99123,
+            "output_tokens": 32768,
+            "cost_usd": 0.0262963,
+            "seconds": 113.20016479492188
+          },
+          "rlm": {
+            "reply": "APAC",
+            "correct": true,
+            "input_tokens": 14958,
+            "output_tokens": 1190,
+            "cost_usd": 0.0020908000000000003,
+            "seconds": 6.516274929046631
+          }
+        },
+        {
+          "question": 10,
+          "gold": "A134813",
+          "plain": {
+            "reply": "A109599",
+            "correct": false,
+            "input_tokens": 99111,
+            "output_tokens": 941,
+            "cost_usd": 0.0103816,
+            "seconds": 5.956270694732666
+          },
+          "rlm": {
+            "reply": "A134813",
+            "correct": true,
+            "input_tokens": 14385,
+            "output_tokens": 937,
+            "cost_usd": 0.001907,
+            "seconds": 44.07776093482971
+          }
+        }
+      ],
+      "cost_usd": 0.18979220000000002
+    }
   },
   "environment": {
-    "date": "2026-12-28T04:47:17+00:00",
+    "date": "2026-12-29T17:51:06+00:00",
     "hardware": {
       "machine": "arm64",
-      "cpu": "Apple M1 Pro",
-      "cpu_count": 10,
-      "ram_gib": 16.0,
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
       "nvidia_gpus": []
     },
-    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "6bb9d95b9e64d5b1cf1cca7ed585416e15740ba4-dirty",
+    "git_commit": "06522f07e8812cee5849a7a60c45308925556d5e",
     "packages": {
       "aiohappyeyeballs": "2.7.1",
       "aiohttp": "3.14.5",
