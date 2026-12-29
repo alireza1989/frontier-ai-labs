@@ -1,0 +1,38 @@
+{
+  "what": "Development runs at a small size before the committed runs of steps 3 and 4. Copied from their result files in outputs/solution-small/ (gitignored); only the cost record is kept here, not their results.",
+  "runs": [
+    {
+      "step": "step3_simulator_demo",
+      "size": "small (FLAB_SMALL=1)",
+      "date": "2026-12-29T16:10:51+00:00",
+      "git_commit": "68bb97193d63cf18a912e24bb2cae477694c4e4f",
+      "llm": {
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "calls": 12,
+        "input_tokens": 11314,
+        "output_tokens": 1223,
+        "cost_usd": 0.001743,
+        "cap_usd": 0.5
+      }
+    },
+    {
+      "step": "step4_sql_fidelity",
+      "size": "small (FLAB_SMALL=1)",
+      "date": "2026-12-29T16:29:06+00:00",
+      "git_commit": "68bb97193d63cf18a912e24bb2cae477694c4e4f",
+      "llm": {
+        "models": [
+          "claude-haiku-5-5"
+        ],
+        "calls": 625,
+        "input_tokens": 580605,
+        "output_tokens": 77059,
+        "cost_usd": 0.09659,
+        "cap_usd": 3.0
+      }
+    }
+  ],
+  "total_cost_usd": 0.098333
+}
