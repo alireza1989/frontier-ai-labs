@@ -29,9 +29,14 @@ ssh-add ~/.ssh/id_ed25519_signing
 
 Then add `~/.ssh/id_ed25519_signing.pub` at GitHub, Settings, SSH and GPG keys, as a **Signing key**. After the first commit run `git log --show-signature -1` and stop if it does not say the signature is good.
 
-## 4. The course briefs
+## 4. Files that are not in the repo
 
-`spec/` is gitignored, so it is not in the clone. Copy the folder from the old machine into the repo root (`spec/labs/NN-<id>.md`, `spec/capstone.md`) by a route you control. Never commit it. `git status` must not show it.
+Three things are kept out of git on purpose, so a clone does not have them. Copy them from the old machine into the repo root by a route you control:
+
+- `CLAUDE.md` (the rules Claude Code follows) and `PLAN.md` (the phases). Both are listed in `.git/info/exclude`, so they stay untracked.
+- `spec/` (`spec/labs/NN-<id>.md`, `spec/capstone.md`). It is in `.gitignore`.
+
+Never commit them. `git status` must show none of them. Without `CLAUDE.md` Claude Code does not know the rules, so do this before starting it.
 
 ## 5. Claude Code memory
 
@@ -64,7 +69,7 @@ Steps that need Apple silicon (the MLX ones in labs 07, 08, 09 and 19) will not 
 Start `claude` in the repo folder and paste:
 
 ```
-Read CLAUDE.md, PLAN.md, NOTES.md and gpu/BACKLOG.md. I moved this work to a new machine, so first check that it is set up: run `git config --get user.signingkey`, `ssh-add -l`, `gh auth status`, `docker info`, `uv --version`, and that spec/ exists and is not tracked. Tell me what is missing.
+Read CLAUDE.md, PLAN.md, NOTES.md and gpu/BACKLOG.md. I moved this work to a new machine, so first check that it is set up: run `git config --get user.signingkey`, `ssh-add -l`, `gh auth status`, `docker info`, `uv --version`, and that CLAUDE.md, PLAN.md and spec/ exist and are not tracked. Tell me what is missing.
 
 Standing decisions from before: you pick versions, models and budget (record the reasons in NOTES.md and tell me); merge lab PRs by fast-forward after a fresh subagent review and green CI; every number in a README comes from a committed result; ask me before any step that costs money and state the cost first; no mention of my employer or work anywhere in the repo.
 
