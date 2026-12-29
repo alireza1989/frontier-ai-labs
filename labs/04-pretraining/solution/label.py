@@ -1,11 +1,12 @@
 """Label documents with a cheap LLM: "is this page educational?" on a 0 to 5 scale.
 
-Status: not run yet. It calls a paid API, so it needs `--model` and my yes on the cost first.
+Status: ran on 29 December 2026 with claude-haiku-5-5 ($0.18). It calls a paid API, so it
+needs `--model`.
 Run: ./run.sh label --model claude-haiku-5-5   (add --dry-run for the estimated cost, no API call)
 
 This is the brief's labelling step. Step 3 works without it, using the LLM scores FineWeb-Edu
-published for its own pages (see NOTES.md). If this ran, `./run.sh step3 --labels llm`
-would train the classifier on its 2,000 labels instead.
+published for its own pages (see NOTES.md). `./run.sh step3 --labels llm` trains the
+classifier on this step's 2,000 labels instead.
 """
 
 from __future__ import annotations
@@ -115,8 +116,8 @@ def main() -> None:
         raise SystemExit(f"litellm has no price for {args.model}, so the spending cap cannot work.")
 
     meter = Meter(args.budget_usd)
-    # claude-haiku-5-5 thinks by default (adaptive thinking), and thinking tokens count against
-    # max_tokens: with room for only the number, a page it thinks about comes back empty.
+    # With max_tokens 20, 758 of 2,000 claude-haiku-5-5 replies hit the limit with no text: it
+    # thinks before answering, and the thinking counts against max_tokens (see dev_runs.json).
     llm = LLM(args.model, meter, max_tokens=MAX_TOKENS)
     rows, stopped = [], None
     try:

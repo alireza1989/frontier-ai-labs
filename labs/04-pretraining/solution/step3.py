@@ -6,7 +6,8 @@ to outputs/data/filtered/top20.jsonl.gz.
 Labels: the brief has an LLM label 2,000 documents. That costs money, so by default this
 step uses the educational scores that FineWeb-Edu published for 56,000 of its pages (made by
 Llama-3-70B; the same sort of label, from the same kind of prompt). `./run.sh label` is the
-LLM labelling, written and not run; `--labels llm` would train on its output instead.
+LLM labelling; `--labels llm` trains on its output instead and writes step3_classifier_llm.json
+and outputs/data/filtered_llm/, so the annotation run that step 4 uses is not replaced.
 
 1. Train three fastText classifiers on 2,000, 10,000 and 50,000 labelled pages and score
    them on 1,000 held-out labelled pages (so the table says what more labels are worth).

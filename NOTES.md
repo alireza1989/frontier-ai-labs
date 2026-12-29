@@ -223,7 +223,7 @@ MiniGrid's goal reward is `1 - 0.9 * (steps taken / max steps)` ([minigrid/minig
 
 ### Lab 04 uses FineWeb-Edu's published annotations as labels (2026-12-27)
 
-The brief has an LLM label a few thousand pages for the quality classifier. That costs money and I haven't approved it, so step 3 trains on the Llama-3-70B scores that FineWeb-Edu published for 58,428 FineWeb pages (label 1 at a score of 3 or more). `./run.sh label` does the brief's version and has not run; `gpu/BACKLOG.md` has the estimate (about $0.09 for 2,000 pages with claude-haiku-5-5).
+The brief has an LLM label a few thousand pages for the quality classifier. That costs money and I haven't approved it, so step 3 trains on the Llama-3-70B scores that FineWeb-Edu published for 58,428 FineWeb pages (label 1 at a score of 3 or more). `./run.sh label` does the brief's version; it ran on 29 December 2026 (see the lab README); `gpu/BACKLOG.md` has the estimate (about $0.09 for 2,000 pages with claude-haiku-5-5).
 
 ### Lab 04's twins are 17.1 M parameters and 48 M tokens, with a 16 k tokenizer (2026-12-27)
 
