@@ -27,7 +27,8 @@ variable (OPENAI_API_KEY, ANTHROPIC_API_KEY and so on), never from a file:
     FLAB_BUDGET_USD    stop before spending more than this (default 3)
     FLAB_PRICE_IN      dollars per million input tokens, and
     FLAB_PRICE_OUT     per million output tokens: needed for backends whose rlm client reports
-                       no cost (anthropic, openai), so the cap can be enforced from token counts
+                       no cost (anthropic, openai), so the cap can be enforced from token counts.
+                       One flat price: a model that charges more for long prompts is undercounted.
 """
 
 from __future__ import annotations
@@ -87,8 +88,9 @@ def reply_text(content) -> str:
 def fix_rlm_anthropic() -> None:
     """rlms 0.1.4 returns `response.content[0].text`, which fails when the model thinks before
     answering (claude-haiku-5-5 does by default), because the first block is then a thinking
-    block. Its main branch on GitHub had the same line on 29 December 2026. This replaces the
-    client's two completion methods with copies that read every text block instead."""
+    block. Its main branch on GitHub had the same line on 29 December 2026 (https://github.com/alexzhang13/rlm/blob/11bca9a755ab7ec62fde89481ca118d3046cea56/rlm/clients/anthropic.py).
+    This replaces the client's two completion methods with copies that read every text block
+    instead."""
     from rlm.clients.anthropic import AnthropicClient
 
     def request(self, prompt, model):
@@ -169,6 +171,8 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
             backend_kwargs=dict(kwargs),
             environment="local",
             max_iterations=20,
+            # rlm checks max_budget against the cost its clients report, which is None (so 0) for
+            # anthropic and openai; for those the cap is only step 6's check after each question.
             max_budget=max(cap_usd - total, 0.01) / 2,
         )
         t0 = time.time()

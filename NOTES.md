@@ -332,6 +332,8 @@ The GPU budget for Phase 3 is $1,500, with $2,000 as a hard limit, on Google Clo
 
 From 29 December my hosted model calls go through an OpenAI-compatible gateway set up on my machine only. The code in this repo calls the provider directly through LiteLLM, as a reader would. The gateway setup is meant to send the same requests, including LiteLLM's dropping of parameters a model does not take, but I have not run the committed code against a provider directly. The cost a result file records is the provider's list price for the tokens each call used, from LiteLLM's price table, not an invoice.
 
+Lab 08's step 6 calls the Anthropic SDK through rlms, not LiteLLM. Its client reached the gateway through the SDK's base URL setting, and its cost is the token counts times the prices given in `FLAB_PRICE_IN` and `FLAB_PRICE_OUT`, not LiteLLM's table.
+
 LiteLLM 1.115.0 fetches its price table from its GitHub main branch when it is imported and uses that if the fetch works (`load_model_cost_map_for_import` in `litellm_core_utils/get_model_cost_map.py`), so a cost or a model's `supports_sampling_params` flag can come from a newer table than the pinned version's. Setting `LITELLM_LOCAL_MODEL_COST_MAP=True` makes it use the bundled table. The labs don't set it yet; for the models used so far the two tables agree.
 
 ### Phase 2 API budget (2026-12-26)
