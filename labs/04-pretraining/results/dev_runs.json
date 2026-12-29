@@ -44,5 +44,22 @@
     }
   ],
   "not_recorded": "5 more calls that resent those pages with max_tokens 20 to see the raw replies (all empty, stopped by the limit); a fraction of a cent.",
-  "total_recorded_cost_usd": 0.131893
+  "total_recorded_cost_usd": 0.131893,
+  "dry_run_estimates": {
+    "note": "printed by ./run.sh label --model claude-haiku-5-5 --dry-run; no API calls. Input is counted as characters / 4.",
+    "before_the_run": {
+      "code": "commit fbc9aef (2 output tokens a page assumed)",
+      "calls": 2000,
+      "input_tokens": 896867,
+      "output_tokens": 4000,
+      "cost_usd": 0.092
+    },
+    "now": {
+      "code": "200 output tokens a page assumed",
+      "calls": 2000,
+      "input_tokens": 896867,
+      "output_tokens": 400000,
+      "cost_usd": 0.29
+    }
+  }
 }
