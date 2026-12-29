@@ -25,6 +25,9 @@ variable (OPENAI_API_KEY, ANTHROPIC_API_KEY and so on), never from a file:
     FLAB_API_MODEL     the model id, a cheap one
     FLAB_API_BASE_URL  only for vllm: the address of an OpenAI-compatible server
     FLAB_BUDGET_USD    stop before spending more than this (default 3)
+    FLAB_PRICE_IN      dollars per million input tokens, and
+    FLAB_PRICE_OUT     per million output tokens: needed for backends whose rlm client reports
+                       no cost (anthropic, openai), so the cap can be enforced from token counts
 """
 
 from __future__ import annotations
@@ -71,11 +74,25 @@ def client_kwargs() -> tuple[str, dict]:
         kwargs["base_url"] = os.environ["FLAB_API_BASE_URL"]
     if backend == "vllm":
         kwargs.setdefault("api_key", "none")
+    if backend == "anthropic":  # rlm's AnthropicClient takes the key as an argument
+        kwargs["api_key"] = os.environ.get("ANTHROPIC_API_KEY") or sys.exit("set ANTHROPIC_API_KEY")
     return backend, kwargs
 
 
+def prices() -> tuple[float, float] | None:
+    """(input, output) dollars per million tokens from FLAB_PRICE_IN/OUT, or None."""
+    p_in, p_out = os.environ.get("FLAB_PRICE_IN"), os.environ.get("FLAB_PRICE_OUT")
+    return (float(p_in), float(p_out)) if p_in and p_out else None
+
+
 def spent(usage) -> tuple[int, int, float | None]:
-    return usage.total_input_tokens, usage.total_output_tokens, usage.total_cost
+    """Tokens and dollars. The cost comes from the rlm client if it reports one (OpenRouter
+    does), otherwise from the token counts at FLAB_PRICE_IN/OUT."""
+    tin, tout, cost = usage.total_input_tokens, usage.total_output_tokens, usage.total_cost
+    if cost is None and prices():
+        p_in, p_out = prices()
+        cost = (tin * p_in + tout * p_out) / 1e6
+    return tin, tout, cost
 
 
 def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -> dict:
@@ -83,6 +100,11 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
     from rlm.clients import get_client
 
     backend, kwargs = client_kwargs()
+    if backend in ("anthropic", "openai") and not prices():
+        raise SystemExit(
+            f"rlm's {backend} client reports no cost; set FLAB_PRICE_IN and FLAB_PRICE_OUT "
+            "(dollars per million tokens) so the budget cap can work"
+        )
     pile = "\n\n".join(docs)
     kept = "\n\n".join(longdoc.truncate(docs, count_tokens))
     rows, total = [], 0.0
@@ -125,7 +147,7 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
         if None in costs:
             raise SystemExit(
                 "this backend reports no cost, so the budget cap cannot be enforced; stopping "
-                "after the first question. Use a backend with prices (openai, anthropic, ...)."
+                "after the first question. Set FLAB_PRICE_IN and FLAB_PRICE_OUT."
             )
         total += sum(costs)
         print(
@@ -136,7 +158,13 @@ def run_models(docs: list[str], gold: list[str], count_tokens, cap_usd: float) -
         if total >= cap_usd:
             print("budget cap reached; stopping early")
             break
-    return {"backend": backend, "model": kwargs["model_name"], "rows": rows, "cost_usd": total}
+    return {
+        "backend": backend,
+        "model": kwargs["model_name"],
+        "prices_per_million_tokens": prices(),
+        "rows": rows,
+        "cost_usd": total,
+    }
 
 
 def main() -> None:
