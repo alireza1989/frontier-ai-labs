@@ -17,7 +17,7 @@ Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5
 | Tier 0 | A laptop, plus up to $10 of API credit for the answering step. | $0 to 10, 8 to 10 h |
 | Tier 1 | About $10 of API credit for agentic search. | about $10, 4 to 6 h |
 
-Everything I ran used an M1 Pro with 16 GB, CPU and MPS. No GPU is needed. Tier 1 needs API credit only, so the CPU build of torch is always the one it uses on Linux.
+Steps 1 to 4 ran on an M1 Pro with 16 GB. Step 5 ran on an M5 Pro with 48 GB; apart from retrieving the top 5 chunks, it only makes API calls. No GPU is needed. Tier 1 needs API credit only, so the CPU build of torch is always the one it uses on Linux.
 
 ## Setup
 
@@ -77,11 +77,11 @@ Status: ran on 29 December 2026 with `claude-haiku-5-5`, 100 answers in about 3 
 
 Shows the model the top 5 chunks from the full pipeline, asks it to answer and cite chunk ids in square brackets, and records every answer, the ids it cited, the tokens and the cost. It stops once the running cost reaches `--budget` (default $5), so the last call can go a little over, and it saves after every answer. The automatic check is only that every cited id was one of the five chunks shown. The course's real check is by hand: read 30 answers against their cited chunks and mark an answer unsupported if any claim is missing from the chunk it cites.
 
-Result (`results/step5_answers.json`): every cited id was one of the five chunks shown, so the automatic check passed. 85 of the 100 answers cite a chunk of the gold page, and the gold page was among the five chunks shown for 88 questions. 3 answers cite nothing. The 100 calls used 278,622 input and 27,308 output tokens.
+Result (`results/step5_answers.json`): every cited id was one of the five chunks shown, so the automatic check passed. 85 of the 100 answers cite a chunk of the gold page, and the gold page was among the five chunks shown for 88 questions. 3 answers cite nothing. The 100 calls used 278,622 input and 27,308 output tokens. A 3-question check run before it cost $0.0012 (`results/dev_runs.json`), so step 5 cost about $0.043 in all.
 
 The hand check (`results/step5_hand_check.md`) is a draft: a language model did the first reading of 30 randomly chosen answers against their cited chunks, and I have not yet confirmed its verdicts. By that reading, 25 of the 30 answers are correct, 3 partly and 2 wrong; 24 are fully supported by the chunks they cite, 4 partly, and the 2 wrong ones are refusals that cite nothing. No answer contradicts its chunks. Both wrong answers are questions whose gold page retrieval did not find (statement_timeout, identity columns), where the model said the sources did not contain the answer instead of guessing.
 
-The answer call asks for temperature 0 with LiteLLM's `drop_params`, so the temperature is left out for models that take none, such as this one, and it allows 2,000 output tokens, because this model thinks before answering by default and the thinking counts against the limit. The calls went through a gateway, and the cost is the provider's list price for the tokens used (see `NOTES.md`).
+The answer call asks for temperature 0 with LiteLLM's `drop_params`, so the temperature is left out for models that take none, such as this one, and it allows 2,000 output tokens, because this model thinks before answering by default and the thinking counts against the limit (21 of the 100 answers used more than the 400 the code allowed before). So the answers are sampled at the model's default temperature, and a rerun will not give the same 100 answers. The calls went through a gateway, and the cost is the provider's list price for the tokens used (see `NOTES.md`).
 
 ### Tier 1 · Agentic search
 

@@ -1,0 +1,7 @@
+{
+  "what": "A check run of step 5 on the first 3 questions, before the full run. Its result file was overwritten by the full run; these numbers are from its console output.",
+  "model": "claude-haiku-5-5",
+  "date": "2026-12-29",
+  "questions": 3,
+  "cost_usd": 0.0012
+}

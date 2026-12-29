@@ -2,7 +2,7 @@
 
 **Status: draft, not yet confirmed by me.** A language model did this first reading, with the instruction to judge each answer against the chunks it cites and nothing else, and to be strict. I have not yet read the 30 answers myself. Until I have, treat these verdicts as a draft.
 
-The 30 answers are a random sample of the 100 in `step5_answers.json` (Python's `random.Random(0).sample(range(100), 30)`). The model was `claude-haiku-5-5`, shown the top 5 chunks of the full pipeline.
+The 30 answers are a random sample of the 100 in `step5_answers.json` (Python's `random.Random(0).sample(range(100), 30)`). The answers came from `claude-haiku-5-5`, shown the top 5 chunks of the full pipeline.
 
 For each answer:
 
