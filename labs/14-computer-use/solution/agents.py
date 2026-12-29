@@ -154,6 +154,7 @@ class _Loop:
 
     def __init__(self, model, max_steps: int = 20, keep_screens: int = 2):
         self.model, self.max_steps, self.keep = model, max_steps, keep_screens
+        self.current: Run | None = None  # the run in progress, so a crash keeps what it did
 
     def observe(self, b: Browser) -> dict:
         raise NotImplementedError
@@ -322,9 +323,9 @@ class HybridAgent(TreeAgent):
         script = self.scripts.get(task_id)
         if script:
             t0 = time.time()
-            b.goto(start_url)
             run = Run(self.name, task_id, finished=True)
             self.current = run  # so a crash keeps the steps and cost so far
+            b.goto(start_url)
             if self.replay(b, script) and (passes is None or passes()):
                 run.steps = len(script)
                 run.seconds = time.time() - t0

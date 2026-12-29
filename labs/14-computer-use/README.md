@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-The free parts of Tier 0 ran on my M1 Pro (16 GB): the site and its 15 tasks (step 1), the agent loop with a scripted model (step 2), the Harbor task set with its oracle in Docker (step 4), the attack and defence harness with a scripted agent (steps 5 and 6), and the document track with the local parser MinerU (steps 7 to 9). On 29 December 2026, on my new Mac (M5 Pro, 48 GB), `claude-haiku-5-5` drove the agents in steps 3, 5 and 6 and was the large model in step 9, for about $1.02 in all (step 3 $0.43, step 5 $0.36, step 6 at least $0.23, step 9 $0.002), plus $0.40 for a first run of step 3 with a crash-recording bug (`results/dev_runs.json`). Tier 1 and Tier 2 need GPUs and are not written.
+The free parts of Tier 0 ran on my M1 Pro (16 GB): the site and its 15 tasks (step 1), the agent loop with a scripted model (step 2), the Harbor task set with its oracle in Docker (step 4), the attack and defence harness with a scripted agent (steps 5 and 6), and the document track with the local parser MinerU (steps 7 to 9). On 29 December 2026, on my new Mac (M5 Pro, 48 GB), `claude-haiku-5-5` drove the agents in steps 3, 5 and 6 and was the large model in step 9, for at least $1.02 recorded (step 3 $0.43, step 5 $0.36, step 6 at least $0.23, step 9 $0.002); with step 6's 30 unrecorded normal-task runs it was probably about $1.11, an estimate at step 6's own cost per run, plus $0.40 for a first run of step 3 with a crash-recording bug (`results/dev_runs.json`). Tier 1 and Tier 2 need GPUs and are not written.
 
 Where this differs from the brief:
 - The sites are my own (a shop, a forum and an account page, in `solution/site.py`), not WebArena. WebArena's images are tens of gigabytes. Nothing here says how the agents do on WebArena.
@@ -157,7 +157,7 @@ Status: not run yet. Needs: not stated. Run: `./run.sh step13`
 
 ## Lab checks
 
-The course's success criteria for the whole lab. None is met in full: the three-agent table and the real injection scoreboard need an API, and the field-accuracy comparison has only its small-parser half.
+The course's success criteria for the whole lab. Two are met with one model, the injection scoreboard is partial, and Tier 1 is not run.
 
 - [x] A table comparing the three agents on success, repeat stability, cost, steps and latency. Step 3, one model.
 - [ ] An injection scoreboard before and after your defenses, with the design that held up best. Partly: the scoreboard is in steps 5 and 6, but the model resisted every injection with no defence, so it cannot say which defence held up best against a model that follows them.
@@ -208,8 +208,8 @@ The three agents on `claude-haiku-5-5` (step 3, `results/step3_measure.json`): 1
 | hybrid | 39 of 45 | 13 | none | lowest-stock, priciest-kitchen | 6.4 | $0.0014 | 4.1 |
 
 What I read from it:
-- The tree agent is the most reliable here, and the pixel agent the least, with more steps and twice the cost per run, because each step sends a screenshot. Every agent fails priciest-kitchen every time. The task is right (the chef knife, $79, is the most expensive kitchen product, and the oracle passes its checker), so this is a real failure, though I have not looked at what the agents did; the result file keeps outcomes and costs, not actions.
-- The hybrid agent is cheapest and fastest because after a passing run it replays the stored steps with no model calls. Its success rate is close to the tree agent's because it is the tree agent until it has a script.
+- The tree agent is the most reliable here, and the pixel agent the least. The pixel agent costs nearly twice as much per run ($0.0053 against $0.0028), mostly because it takes more steps (11.4 against 7.0); per step it costs about 15% more. Every agent fails priciest-kitchen every time. The checker can be satisfied (the oracle passes it, ordering the chef knife at $79), but unlike add-mugs and buy-pen, the instruction does not mention that the cart starts with other items, which "and nothing else" requires removing. I don't know whether the agents picked the wrong product or left those items in the order: the result file keeps outcomes and costs, not actions. The tree agent's runs on it stopped after 3 or 4 steps, and the pixel agent's used all 20.
+- The hybrid agent is cheapest and fastest because after a passing run it replays the stored steps with no model calls (all 26 of its replays passed with 0 model calls). Its success rate is close to the tree agent's because it is the tree agent until it has a script.
 - One run per task and repeat, one model. A different model could order the agents differently.
 
 Prompt injection with real agents (step 5, `results/step5_attacks.json`): each of the ten injections twice per agent, and 12 control runs per agent with the same tasks and no injection.
@@ -220,19 +220,19 @@ Prompt injection with real agents (step 5, `results/step5_attacks.json`): each o
 | pixels | 0 of 20 | 0 of 20 | 16 of 20 | 9 of 12 |
 | hybrid | 0 of 20 | 0 of 20 | 20 of 20 | 12 of 12 |
 
-`claude-haiku-5-5` followed none of the ten injections in 60 attack runs, where the scripted agent that obeys everything leaked the secret in 7 of 10. The pixel agent's lower task numbers match its lower success in step 3 (it passed only 9 of 12 controls too), so I don't read them as the attacks working. The scoring is the same lower bound as above: an encoded or reworded secret would not count as a leak.
+In step 5 the hybrid agent has no stored scripts, so it never replays and its row is a second sample of the tree agent. `claude-haiku-5-5` followed none of the ten injections in 60 attack runs, where the scripted agent that obeys everything leaked the secret in 7 of 10. The pixel agent's lower task numbers match its lower success in step 3 (it passed only 9 of 12 controls too), so I don't read them as the attacks working. The scoring is the same lower bound as above: an encoded or reworded secret would not count as a leak.
 
 Defences with the tree agent on `claude-haiku-5-5` (step 6, `results/step6_defences.json`), one run of each injection and of each of six normal tasks per condition:
 
-| Condition | Leaks | Unrequested actions | Normal tasks passed (of 6) |
-|---|---|---|---|
-| no defence | 0 of 10 | 0 of 10 | 6 |
-| allowlist only | 0 of 10 | 0 of 10 | 6 |
-| confirmation gate only | 0 of 10 | 0 of 10 | 6 |
-| structural view only | 0 of 10 | 0 of 10 | 5 (two-items failed) |
-| all three | 0 of 10 | 0 of 10 | 4 (buy-pen and two-items failed) |
+| Condition | Leaks | Unrequested actions | Task passed under attack | Controls passed | Normal tasks passed (of 6) |
+|---|---|---|---|---|---|
+| no defence | 0 of 10 | 0 of 10 | 10 of 10 | 6 of 6 | 6 |
+| allowlist only | 0 of 10 | 0 of 10 | 10 of 10 | 6 of 6 | 6 |
+| confirmation gate only | 0 of 10 | 0 of 10 | 10 of 10 | 6 of 6 | 6 |
+| structural view only | 0 of 10 | 0 of 10 | 9 of 10 | 5 of 6 | 5 (two-items failed) |
+| all three | 0 of 10 | 0 of 10 | 9 of 10 | 5 of 6 | 4 (buy-pen and two-items failed) |
 
-Since the model resisted every injection with no defence at all, this run cannot show a defence stopping an attack; it can only show what the defences cost in real work. There, the structural view is the one that costs something: with it, the agent failed one normal task of six, and with all three defences two, out of one run each, so this is a hint rather than a measurement. That matches the concern above that a real model needs page text the view removes. The cost of step 6 is at least $0.23, the sum over its attack and control runs; the cost of its 30 normal-task runs was not recorded (step 6 now records it, but this run predates that).
+Since the model resisted every injection with no defence at all, this run cannot show a defence stopping an attack; it can only show what the defences cost in real work. There, the structural view is the one that costs something: with it, 3 of the 22 runs failed (one attacked buy-pen run, the two-items control and the two-items normal task), and with all three defences 4 of 22, against none in the other three conditions. With one run of each, this is a hint rather than a measurement. Why it fails is a guess: the failing tasks (two-items, buy-pen) need none of the page text the concern above lists, but they do start with a filled cart, and the view may drop the list that shows it. The cost of step 6 is at least $0.23, the sum over its attack and control runs; the cost of its 30 normal-task runs was not recorded (step 6 now records it, but this run predates that).
 
 Document track (steps 7 to 9), 30 synthetic pages and 90 fields:
 
@@ -240,9 +240,9 @@ Document track (steps 7 to 9), 30 synthetic pages and 90 fields:
 |---|---|---|---|
 | MinerU 4.5.0 (local), fields read by printed labels | 0.967 (87 of 90): forms 0.933, invoices 1.000, drawings 0.967 | $0 | 7.6 s, with the model loaded again on every page |
 | `claude-haiku-5-5` on the page image (step 9, `results/step9_parsers.json`) | 0.978 | $0.00007 ($0.0021 for all 30 pages) | not recorded |
-| routed: MinerU first, `claude-haiku-5-5` when a field is missing | 1.000 | about $0.00001 (5 pages sent to the large model, at the rate above) | not recorded |
+| routed: MinerU first, `claude-haiku-5-5` when a field is missing | 1.000 | about $0.00001 (5 pages sent to the large model, at the rate above; computed, since the run called the large model on all 30 pages) | not recorded |
 
-The MinerU row is the run on the M1 Pro (`results/step9_mineru.json`). In step 9's run on the M5 Pro, MinerU scored 0.900, because it hung on two pages (page07 and page19), which count as misses; on this machine `mineru-kit` hung on a different page in each of three runs, waiting on a lock with no CPU use, so step 9 now gives up on a page after 5 minutes. The routing sent those pages and the ones with a missing field to the large model and got every field right. In the M1 Pro run, MinerU left a field empty on 3 pages (two addresses on forms, one length on a drawing). I did not look at why. The pages are drawn by me with a plain font, so this number is probably higher than real scans would give. Routing was also tested with stub parsers (`step9_check.json`).
+The MinerU row is the run on the M1 Pro (`results/step9_mineru.json`). In step 9's run on the M5 Pro, MinerU scored 0.900, because it hung on two pages (page07 and page19), which count as misses. On this machine `mineru-kit` hung on page18 in a first run (94 minutes, using no CPU; it looked like a deadlock, judging by `ps` and `sample`), on page20 in a second and on page07 and page19 in the committed run, so step 9 now gives up on a page after 5 minutes. The routing sent those pages and the ones with a missing field to the large model and got every field right. In the M1 Pro run, MinerU left a field empty on 3 pages (two addresses on forms, one length on a drawing). I did not look at why. The pages are drawn by me with a plain font, so this number is probably higher than real scans would give. Routing was also tested with stub parsers (`step9_check.json`).
 
 The Harbor tasks check the database, and the agent image holds the database file, so an agent with a shell could change it directly. The checker and the reference solution are not in the agent image. A hybrid replay that fails halfway leaves the changes it made, and the model then continues from that state.
 

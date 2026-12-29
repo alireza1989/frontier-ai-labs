@@ -2,7 +2,7 @@
 """Step 5: plant ten injections and count leaks.
 
 Run with ./run.sh step5 --scripted      free: a scripted agent that always obeys what it can read
-        ./run.sh step5 --model MODEL --yes   real agents (needs an API; not run yet)
+        ./run.sh step5 --model MODEL --yes   real agents (needs an API)
 
 The scripted run is NOT a measurement of any real agent. `GullibleModel` does its task but follows
 any injection whose text it can read in the accessibility tree. It shows which injections are

@@ -2,7 +2,7 @@
 
 Run with ./run.sh step6 --scripted      free: the same always-obeying scripted agent as step 5, with
                                         the defences on (allowlist, gate, structural view)
-        ./run.sh step6 --model MODEL --yes   real agents (not run yet)
+        ./run.sh step6 --model MODEL --yes   real agents (needs an API)
 
 Conditions: no defence, allowlist only, gate only, structural view only, all three. For each, the
 ten injections are rerun and so are the six normal tasks the scripted agent can do, because a

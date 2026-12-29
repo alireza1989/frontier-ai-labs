@@ -1,8 +1,8 @@
 # Same as solution/step9.py: nothing to write in this file.
 """Step 9: compare parsers and route pages between them.
 
-Status: the small parser (MinerU 4.5.0, local, free) ran; the large model is not run yet and
-needs an API key.
+Status: the small parser (MinerU 4.5.0, local, free) and the large model (claude-haiku-5-5)
+ran on 29 December 2026.
 
     ./run.sh step9 --check          free: checks the scoring and routing code with stub parsers
     ./run.sh step9 --small-only     free: MinerU on every page, field accuracy and seconds per page
@@ -36,9 +36,9 @@ TIMED_OUT: list[str] = []
 
 
 def mineru_text(page: Path) -> str:
-    """MinerU's text for one page, or "" if it hangs. On 29 December 2026 one page made
-    mineru-kit wait on a lock for over an hour with no CPU use; a page it cannot read counts as
-    a small-parser miss, which is what the routing sends to the large model."""
+    """MinerU's text for one page, or "" if it hangs. On 29 December 2026 mineru-kit stopped
+    on one page for 94 minutes using no CPU (it looked like a deadlock, by `ps` and `sample`).
+    A page it cannot read counts as a small-parser miss, which routing sends to the large model."""
     with tempfile.TemporaryDirectory() as tmp:
         try:
             subprocess.run(
