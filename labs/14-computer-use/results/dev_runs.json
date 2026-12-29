@@ -1,0 +1,35 @@
+{
+  "runs": [
+    {
+      "step": "step3",
+      "date": "2026-12-29",
+      "model": "claude-haiku-5-5",
+      "runs": 135,
+      "recorded_cost_usd": 0.4001,
+      "not_recorded": "the tokens and cost of the 5 crashed pixel-agent runs before they crashed",
+      "success_rate": {
+        "tree": 0.8889,
+        "pixels": 0.6889,
+        "hybrid": 0.8667
+      },
+      "what": "A first full run of step 3 with claude-haiku-5-5, before two fixes: a crashed run lost its steps, tokens and cost (it was replaced by an empty one), and Playwright's screenshot timed out on 5 of the 45 pixel-agent runs. Its result file was replaced by the committed run; these numbers were read from it before that."
+    },
+    {
+      "step": "step9",
+      "date": "2026-12-29",
+      "model": "claude-haiku-5-5",
+      "what": "A run of step 9 before it recorded the large model's cost. Its result file was replaced; these numbers were read from it before that. MinerU timed out on page20.",
+      "small_score": 0.9333,
+      "large_score": 0.9778,
+      "routed_score": 1.0,
+      "pages_to_large": 4,
+      "cost": "not recorded; 30 large-model calls, about $0.002 at the committed run's rate"
+    },
+    {
+      "step": "step9",
+      "date": "2026-12-29",
+      "what": "A run of step 9 that hung for 94 minutes in MinerU on page18 (no timeout yet) and was stopped before any model call."
+    }
+  ],
+  "total_recorded_cost_usd": 0.4001
+}
