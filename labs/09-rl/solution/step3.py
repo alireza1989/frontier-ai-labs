@@ -68,10 +68,12 @@ def main() -> None:
             base_url=f"http://127.0.0.1:{port}/v1" if port else None,
             api_key=os.environ.get("OPENAI_API_KEY", "none"),
         )
-        p_in, p_out = (float(os.environ.get(v, 0)) for v in ("FLAB_PRICE_IN", "FLAB_PRICE_OUT"))
+        prices = [os.environ.get(v) for v in ("FLAB_PRICE_IN", "FLAB_PRICE_OUT")]
+        priced = not a.local and all(prices)  # without prices the cost is unknown, not zero
+        p_in, p_out = (float(x) for x in prices) if priced else (0.0, 0.0)
         result = {
             "model": REPO if a.local else model,
-            "prices_per_million_tokens": None if a.local else [p_in, p_out],
+            "prices_per_million_tokens": [p_in, p_out] if priced else None,
             "tasks": len(tasks),
             "samples_per_task": K,
             "conditions": {},
@@ -97,7 +99,7 @@ def main() -> None:
                 "mean_turns": sum(r["turns"] for r in rows) / len(rows),
                 "output_tokens": tout,
                 "input_tokens": tin,
-                "cost_usd": None if a.local else round((tin * p_in + tout * p_out) / 1e6, 6),
+                "cost_usd": round((tin * p_in + tout * p_out) / 1e6, 6) if priced else None,
                 "seconds": round(time.time() - t0),
                 "pass_rates": rates,
             }
