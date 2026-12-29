@@ -46,7 +46,9 @@ def api_judge(model_id: str, texts: list[str]) -> tuple[list[int], float, int]:
     cost in dollars as LiteLLM computes it, and the number of input tokens.
 
     The key is read from the provider's environment variable (for example
-    OPENAI_API_KEY or ANTHROPIC_API_KEY). Not run yet: it needs approval to spend.
+    OPENAI_API_KEY or ANTHROPIC_API_KEY). No temperature is sent, because some current
+    models (claude-haiku-5-5 among them) reject sampling parameters; a model that does
+    sample uses its default, so a rerun may answer a few prompts differently.
     """
     import litellm
 
@@ -56,7 +58,6 @@ def api_judge(model_id: str, texts: list[str]) -> tuple[list[int], float, int]:
             model=model_id,
             messages=[{"role": "user", "content": judge_prompt(text)}],
             max_tokens=3,
-            temperature=0,
         )
         answers.append(int(reply.choices[0].message.content.strip().lower().startswith("yes")))
         cost += litellm.completion_cost(completion_response=reply)
