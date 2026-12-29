@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Tier 0 steps 1, 2, 4 and 5 ran on my M1 Pro (16 GB). Step 3 ran only with Qwen3-1.7B on the Mac; the two cheap API models the brief asks for are not run (no API key and no approved cost). Tier 1 and Tier 2 need GPUs and are not written.
+Tier 0 steps 1, 2, 4 and 5 ran on my M1 Pro (16 GB). Step 3 ran with Qwen3-1.7B on the Mac, and on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with two cheap API models, `gpt-4o-mini` and `gpt-4.1-mini`, for $0.37 (plus $0.18 for a first run on half the tasks, `results/dev_runs.json`). Tier 1 and Tier 2 need GPUs and are not written.
 
 Where this differs from the brief:
 - The database is a made-up shop (customers, products, orders, employees), small enough to build in a second. The 300 tasks come from 21 question templates with random parameters, so they are varied in values but not in shape. A model trained on them would learn those shapes.
@@ -83,9 +83,9 @@ Course check: `vf-validate` should score a gold solution 1.0 and an untouched wo
 
 #### Step 3 · Calibrate difficulty
 
-Status: ran with Qwen3-1.7B (4-bit, MLX) only; the API models are not run. Needs: laptop, and an API key for the API part.
+Status: ran with Qwen3-1.7B (4-bit, MLX), and with `gpt-4o-mini` and `gpt-4.1-mini` through their API. Needs: laptop, and an API key for the API part.
 
-Samples 4 answers per task (temperature 0.7) on the first 40 train tasks of each level (120 tasks), once as single-turn and once with the `run_sql` tool for up to 6 turns. Pass rate is the share of samples with reward at least 0.9. Run `./run.sh step3 --local` (add `--per-level N`); the API part is `./run.sh step3 --api MODEL --yes`, which costs money and has not been run.
+Samples 4 answers per task (temperature 0.7) on the first 40 train tasks of each level (120 tasks), once as single-turn and once with the `run_sql` tool for up to 6 turns. Pass rate is the share of samples with reward at least 0.9. Run `./run.sh step3 --local` (add `--per-level N`); the API part is `./run.sh step3 --api MODEL --per-level 40 --yes` with `FLAB_PRICE_IN` and `FLAB_PRICE_OUT` set to record the cost, and it writes one file per model.
 
 Course check: Run several samples per task; a pass rate needs repeats, and one sample per task cannot tell 30% from 70%.
 
@@ -170,7 +170,7 @@ The course's success criteria for the whole lab. The red-team suite passes; the 
 
 ## Results
 
-Everything here is from `results/`, run on an Apple M1 Pro with 16 GB, macOS, Python 3.12.13.
+Everything here is from `results/`, run on an Apple M1 Pro with 16 GB, macOS, Python 3.12.13, except step 3's API runs, which ran on an M5 Pro with 48 GB.
 
 Step 3, Qwen3-1.7B 4-bit (`results/step3_local.json`), 120 tasks (40 per level), 4 samples each, temperature 0.7, no thinking:
 
@@ -185,9 +185,23 @@ What I read from it:
 - Each pass rate comes from 4 samples, so it can only be 0, 0.25, 0.5, 0.75 or 1; the 0.2 to 0.8 band therefore means 0.25 to 0.75. Counting the same samples again with a different seed would move some tasks across the band.
 - 22,075 output tokens for the single-turn run took 223 s and 72,156 for the multi-turn run took 784 s on this Mac.
 
-Not run: the two cheap API models for step 3 (needs a key and a yes on cost), training and everything in Tier 1 and Tier 2.
+Step 3 with two API models (`results/step3_api_gpt-4o-mini.json`, `results/step3_api_gpt-4.1-mini.json`), the same 120 tasks, 4 samples each, temperature 0.7:
 
-The result files are `step1_tasks.json`, `step2_validate.json`, `step3_local.json`, `step4_redteam.json` and `step5_harbor.json`.
+| Model, condition | Mean pass rate | Easy | Medium | Hard | Tasks with a pass rate from 0.2 to 0.8 | Cost |
+|---|---|---|---|---|---|---|
+| `gpt-4o-mini`, single turn | 0.927 | 1.000 | 1.000 | 0.781 | 10 of 120 | $0.025 |
+| `gpt-4o-mini`, multi turn | 0.915 | 1.000 | 1.000 | 0.744 | 11 of 120 | $0.073 |
+| `gpt-4.1-mini`, single turn | 0.983 | 1.000 | 1.000 | 0.950 | 0 of 120 | $0.067 |
+| `gpt-4.1-mini`, multi turn | 0.981 | 1.000 | 1.000 | 0.944 | 6 of 120 | $0.201 |
+
+I chose these two because they are cheap and take a temperature and a `max_tokens` the way the code sends them; `claude-haiku-5-5` takes no temperature, and newer OpenAI models may spend the 400-token limit on reasoning. What I read from it:
+- For both models the easy and medium tasks are solved every time, and every task in the 0.2 to 0.8 band is a hard one. So for a model of this strength my difficulty levels separate only at the top, and the calibration keeps 0 to 11 tasks of 120, against 24 to 45 for Qwen3-1.7B. The band depends on the model being trained, which is the course's point: the same tasks are mostly too hard for the 1.7B model and mostly too easy for these.
+- Unlike Qwen3-1.7B, neither model does worse with the tool: multi-turn is within a point or two of single-turn. That fits the guess that the local model's low multi-turn score is about the model or its tool-calling format, not about the environment, but I did not test it.
+- One run each, 4 samples per task. The cost is the token counts times OpenAI's list prices ($0.15 and $0.60 per million input and output tokens for `gpt-4o-mini`, $0.40 and $1.60 for `gpt-4.1-mini`, from LiteLLM 1.115.0's price table); the calls went through a gateway (see `NOTES.md`). A first run on the default 60 tasks cost $0.18 and is summarised in `results/dev_runs.json`.
+
+Not run: training, and everything in Tier 1 and Tier 2.
+
+The result files are `step1_tasks.json`, `step2_validate.json`, `step3_local.json`, `step3_api_gpt-4o-mini.json`, `step3_api_gpt-4.1-mini.json`, `dev_runs.json`, `step4_redteam.json` and `step5_harbor.json`.
 
 ## Links
 
