@@ -9,7 +9,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 ## Status
 
 - Tier 0 steps 1 to 5 are written and ran on my Mac (M1 Pro, 16 GB, MLX and CPU) on 27 December 2026. The twins are smaller than the brief asks for: 17.1 M parameters and 48 M tokens each, where the brief says 20 to 30 M parameters and about 300 M tokens. I made them smaller so both finish in about 80 minutes on this machine.
-- Step 3 trained its classifier on free labels (see step 3), not on labels from an LLM. The LLM labelling is written as `./run.sh label` and has not run, because it costs money and I have not approved it. It is in `gpu/BACKLOG.md` with the estimated cost.
+- Step 3 trained its main classifier on free labels (see step 3). The LLM labelling (`./run.sh label`) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`, for $0.18, and a classifier trained on its 2,000 labels is compared with the others in step 3. With a first labelling run that failed and a small check ($0.13 together, `results/dev_runs.json`), the labelling cost $0.31.
 - Tier 1 (steps 6 to 8) is not written. It needs a GPU, and every GPU step waits until I have one.
 
 ## Hardware
@@ -108,9 +108,9 @@ Check: each stage drops a share I can explain, as above. Not done: I did not com
 
 #### Step 3 · Train a quality classifier
 
-Status: run on 27 December 2026, with free labels. The LLM labelling: not run yet. Needs: laptop CPU; `./run.sh label` needs an API key and money. Run: `./run.sh step3`
+Status: run on 27 December 2026 with free labels; the LLM labelling and a classifier on its labels ran on 29 December 2026 with `claude-haiku-5-5`, for $0.18. Needs: laptop CPU; `./run.sh label` needs an API key and money. Run: `./run.sh step3`, and `./run.sh label --model claude-haiku-5-5` then `./run.sh step3 --labels llm`
 
-The brief has an LLM label a few thousand pages and trains a classifier on them. I have not approved paid calls, so step 3 uses labels FineWeb-Edu already published: Llama-3-70B's 0 to 5 educational score for 58,428 FineWeb pages, with a label of 1 when the score is 3 or more. 1,000 pages are held out and the rest train a fastText classifier (50 dimensions, 8 epochs, word bigrams, the first 400 words of each page). I ran it with 2,000, 10,000 and 50,000 labels to see what the number of labels is worth. The 1,000 held-out pages are 10.7% educational, so a classifier that always says "no" scores 0.893 on accuracy, and the best possible precision in a top 20% is about 0.535.
+The brief has an LLM label a few thousand pages and trains a classifier on them. The main run uses labels FineWeb-Edu already published instead, because they are free and there are many more of them: Llama-3-70B's 0 to 5 educational score for 58,428 FineWeb pages, with a label of 1 when the score is 3 or more. 1,000 pages are held out and the rest train a fastText classifier (50 dimensions, 8 epochs, word bigrams, the first 400 words of each page). I ran it with 2,000, 10,000 and 50,000 labels to see what the number of labels is worth. The 1,000 held-out pages are 10.7% educational, so a classifier that always says "no" scores 0.893 on accuracy, and the best possible precision in a top 20% is about 0.535.
 
 | Labels | AUC | accuracy | precision in the top 20% |
 |---|---|---|---|
@@ -122,7 +122,16 @@ Accuracy hardly moves, which is why I report AUC and precision at the top. With 
 
 What I read: 20 random pages from the top 20% and 20 from the lowest 20% (printed in `results/step3_classifier.json`, with their scores and URLs). The lowest 20 are mostly shops, listings, forms and spam (a few are news or blog posts). The top 20 are mixed. By my reading (a judgement I did not record anywhere but here) about 6 were clearly educational, 5 borderline and 9 not, for example a product listing and a personal blog got in. That fits the numbers: only about 10% of this web text is educational, so the top 20% has to include pages that are not.
 
-Not done: the same table with labels from an LLM instead (`./run.sh label --model claude-haiku-5-5 --dry-run` prints the estimate, about $0.09 for 2,000 pages; then `./run.sh step3 --labels llm`). `label.py` is tested against a fake model only.
+With labels from an LLM (`results/label_llm.json`, `results/step3_classifier_llm.json`): `claude-haiku-5-5` scored 2,000 random pages from step 2's output with the brief's 0 to 5 prompt (`solution/label.py`), and a classifier with the same settings trained on them. It is tested on the same 1,000 held-out pages, whose labels are Llama-3-70B's, so this measures how well a classifier trained on one model's labels agrees with another model's.
+
+| Labels | AUC | accuracy | precision in the top 20% |
+|---|---|---|---|
+| 2,000 from `claude-haiku-5-5` | 0.656 | 0.891 | 0.170 |
+| 2,000 from Llama-3-70B (the first row above) | 0.696 | 0.893 | 0.215 |
+
+The scores it gave: 449 pages 0, 758 pages 1, 454 pages 2, 327 pages 3, 12 pages 4 and none 5, so 17.0% of them count as educational (3 or more). That is more than the 10.7% of the held-out pages, but they are different pages (step 2's output, not FineWeb-Edu's annotation set), so I can't say whether it is more generous. With 2,000 labels both classifiers are weak, and the one on the Llama labels does a little better on a test labelled by Llama, which is what I would expect even if the two labellers were equally good. Used to filter step 2's pages, the LLM-label classifier keeps 96,095 pages (64.3 million words) above a cut of 0.244, and only 48.3% of the held-out FineWeb-Edu pages score above that cut, against 90.6% for the 50,000-label classifier. Step 4's twins were trained on the 50,000-label selection, not this one.
+
+The labelling cost $0.18 for 1.22 million input and 116,000 output tokens. The dry run had estimated $0.09, because it assumed 2 output tokens a page; this model thinks before answering by default, and the pages averaged 58 output tokens. That thinking also broke the first run: with `max_tokens` 20, 758 of the 2,000 replies came back empty, because the thinking used up the limit before the number was written. The committed run allows 1,000 output tokens and has no empty replies. The first run and a small check cost $0.13 (`results/dev_runs.json`). The calls went through a gateway, and the cost is the provider's list price for the tokens used (see `NOTES.md`).
 
 Check: hold out labelled pages, read 20 top and 20 lowest. Done.
 
