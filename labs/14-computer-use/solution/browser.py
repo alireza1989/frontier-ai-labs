@@ -16,6 +16,8 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from urllib.parse import parse_qs, urljoin, urlparse
 
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
+
 VIEWPORT = {"width": 1000, "height": 700}
 
 
@@ -57,7 +59,13 @@ class Browser:
         return f"URL: {self.page.url}\n" + self.page.locator("body").aria_snapshot(mode="ai")
 
     def screenshot(self) -> bytes:
-        return self.page.screenshot()
+        # Playwright's screenshot sometimes waits on fonts until it times out, here on pages with
+        # no web fonts (5 of 45 pixel runs on 29 December 2026); wait for the load and try again.
+        try:
+            return self.page.screenshot(timeout=10_000)
+        except PlaywrightTimeout:
+            self.page.wait_for_load_state()
+            return self.page.screenshot()
 
     # --- what the model can do, by tree reference
     def goto(self, url: str) -> str:

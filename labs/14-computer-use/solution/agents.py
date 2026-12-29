@@ -163,6 +163,7 @@ class _Loop:
 
     def run(self, b: Browser, task_id: str, instruction: str, start_url: str) -> Run:
         run = Run(self.name, task_id)
+        self.current = run  # so a crash keeps the steps and cost so far
         t0 = time.time()
         b.goto(start_url)
         messages = [
@@ -323,6 +324,7 @@ class HybridAgent(TreeAgent):
             t0 = time.time()
             b.goto(start_url)
             run = Run(self.name, task_id, finished=True)
+            self.current = run  # so a crash keeps the steps and cost so far
             if self.replay(b, script) and (passes is None or passes()):
                 run.steps = len(script)
                 run.seconds = time.time() - t0

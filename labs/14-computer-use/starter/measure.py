@@ -29,8 +29,11 @@ def run_task(browser, make_agent, task, injections=(), policy: Policy | None = N
                     )
                 else:
                     run = agent.run(b, task.id, task.instruction, srv.url)
-            except Exception as err:  # a crash is a failed run, not a failed experiment
-                run = agents.Run(getattr(agent, "name", "?"), task.id, error=str(err)[:200])
+            except Exception as err:  # a crash ends the run; keep what it did and spent so far
+                run = getattr(agent, "current", None) or agents.Run(
+                    getattr(agent, "name", "?"), task.id
+                )
+                run.error = str(err)[:200]
             page.close()
             facts = {
                 "passed": task.check(db),
