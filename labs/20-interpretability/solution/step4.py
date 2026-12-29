@@ -237,13 +237,9 @@ def main() -> int:
     if args.api_judge:
         texts = [e.text for e in held]
         answers, cost, tokens = api_judge(args.api_judge, texts)
-        api = {
-            "model": args.api_judge,
-            "accuracy": accuracy(answers, y_held),
-            "cost_usd": cost,
-            "input_tokens": tokens,
-            "n": len(texts),
-        }
+        row = score_row("hosted judge", np.array(answers, dtype=float), 0.5, y_held)
+        row.pop("auc")  # its answers are only 0 or 1, so an AUC says little
+        api = {"model": args.api_judge, **row, "cost_usd": cost, "input_tokens": tokens}
         print(
             f"API judge {args.api_judge}: {api['accuracy']:.1%} on the held-out style, "
             f"${cost:.4f} for {len(texts)} checks."
