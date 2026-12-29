@@ -4,6 +4,8 @@
 Run with ./run.sh step3 --local   (Qwen3-1.7B 4-bit on this Mac, free)
         ./run.sh step3 --api MODEL (an OpenAI-compatible API; costs money, asks first)
 
+For --api, set FLAB_PRICE_IN and FLAB_PRICE_OUT (dollars per million tokens) to record the cost.
+
 Each held-out-excluded task is sampled K times per condition at temperature 0.7. The pass rate is
 the share of samples with reward at least 0.9. Tasks with a pass rate from 0.2 to 0.8 are the ones
 worth training on. Both a single-turn and a multi-turn condition (with the run_sql tool) are run.
@@ -67,8 +69,10 @@ def main() -> None:
             base_url=f"http://127.0.0.1:{port}/v1" if port else None,
             api_key=os.environ.get("OPENAI_API_KEY", "none"),
         )
+        p_in, p_out = (float(os.environ.get(v, 0)) for v in ("FLAB_PRICE_IN", "FLAB_PRICE_OUT"))
         result = {
             "model": REPO if a.local else model,
+            "prices_per_million_tokens": None if a.local else [p_in, p_out],
             "tasks": len(tasks),
             "samples_per_task": K,
             "conditions": {},
@@ -86,18 +90,21 @@ def main() -> None:
                 extra=extra,
             )
             rates = calibrate.pass_rates(rows)
+            tin, tout = sum(r["input_tokens"] for r in rows), sum(r["output_tokens"] for r in rows)
             result["conditions"][name] = {
                 "mean_pass_rate": sum(rates.values()) / len(rates),
                 "kept_20_to_80": len(calibrate.keep(rates)),
                 "by_level": calibrate.by_level(rates, tasks),
                 "mean_turns": sum(r["turns"] for r in rows) / len(rows),
-                "output_tokens": sum(r["output_tokens"] for r in rows),
-                "input_tokens": sum(r["input_tokens"] for r in rows),
+                "output_tokens": tout,
+                "input_tokens": tin,
+                "cost_usd": None if a.local else round((tin * p_in + tout * p_out) / 1e6, 6),
                 "seconds": round(time.time() - t0),
                 "pass_rates": rates,
             }
             print(name, {k: v for k, v in result["conditions"][name].items() if k != "pass_rates"})
-    kind = "local" if a.local else "api"
+    # one file per API model, so a second model does not replace the first
+    kind = "local" if a.local else "api_" + model.replace("/", "_")
     print(f"wrote {write_result(OUT / f'step3_{kind}.json', result)}")
 
 
