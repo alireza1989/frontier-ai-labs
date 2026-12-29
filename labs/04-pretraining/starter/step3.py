@@ -95,6 +95,10 @@ def main() -> None:
     args = ap.parse_args()
     held, pool = load_labelled(args.labels)
     WORK.mkdir(parents=True, exist_ok=True)
+    # LLM labels get their own result file and kept pages, so they don't replace the
+    # annotation run that step 4 trains on.
+    suffix = "_llm" if args.labels == "llm" else ""
+    filtered = FILTERED.with_name(FILTERED.name + suffix)
 
     sizes = [n for n in SIZES if n <= len(pool)] if args.labels == "annotations" else [len(pool)]
     table, models = [], {}
@@ -132,9 +136,9 @@ def main() -> None:
     wanted = {i for ids in picked.values() for i in ids}
     excerpts: dict[int, dict] = {}
     keep_ids = set(keep)
-    FILTERED.mkdir(parents=True, exist_ok=True)
+    filtered.mkdir(parents=True, exist_ok=True)
     kept_words = 0
-    with gzip.open(FILTERED / "top20.jsonl.gz", "wb") as f:
+    with gzip.open(filtered / "top20.jsonl.gz", "wb") as f:
         for i, d in enumerate(pages("final")):
             if i in keep_ids:
                 f.write(
@@ -178,7 +182,7 @@ def main() -> None:
         "read_top": top,
         "read_lowest": bottom,
     }
-    print(write_result(OUT / "step3_classifier.json", result))
+    print(write_result(OUT / f"step3_classifier{suffix}.json", result))
 
 
 if __name__ == "__main__":
