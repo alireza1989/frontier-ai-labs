@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5 is written and not run: it calls a paid model API. Steps 6 to 8 (Tier 1) are not written; they also need API credit. The Qwen3 embedding model in step 3 is written and was not run, see below.
+Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5 ran on 29 December 2026 on my new Mac (M5 Pro) with `claude-haiku-5-5`, for $0.042; its hand check of 30 answers is a draft I have not confirmed yet (see step 5). Steps 6 to 8 (Tier 1) are not written; they also need API credit. The Qwen3 embedding model in step 3 is written and was not run, see below.
 
 ## Hardware
 
@@ -73,11 +73,15 @@ Takes the fused top 50 (BM25 plus bge-small) and re-orders it with cross-encoder
 
 #### Step 5 · Answer with citations
 
-Status: not run yet. Needs: laptop and an API key. Run: `./run.sh step5 --model <litellm model id>`
+Status: ran on 29 December 2026 with `claude-haiku-5-5`, 100 answers in about 3 minutes for $0.042. The hand check is a draft. Run: `./run.sh step5 --model claude-haiku-5-5`
 
-Shows the model the top 5 chunks from the full pipeline, asks it to answer and cite chunk ids in square brackets, and records every answer, the ids it cited, the tokens and the cost. It stops once the running cost reaches `--budget` (default $5), so the last call can go a little over, and it saves after every answer. The automatic check is only that every cited id was one of the five chunks shown. The course's real check is by hand: read 30 answers against their cited chunks and mark an answer unsupported if any claim is missing from the chunk it cites. That has not been done.
+Shows the model the top 5 chunks from the full pipeline, asks it to answer and cite chunk ids in square brackets, and records every answer, the ids it cited, the tokens and the cost. It stops once the running cost reaches `--budget` (default $5), so the last call can go a little over, and it saves after every answer. The automatic check is only that every cited id was one of the five chunks shown. The course's real check is by hand: read 30 answers against their cited chunks and mark an answer unsupported if any claim is missing from the chunk it cites.
 
-Expected cost: about 100 calls of roughly 2,500 input tokens and 150 output tokens, so 0.25 M input and 0.015 M output tokens in all. That is under $1 for any small hosted model, and I will say the real figure once a model is chosen. It is in `gpu/BACKLOG.md` with the other steps that wait for a key.
+Result (`results/step5_answers.json`): every cited id was one of the five chunks shown, so the automatic check passed. 85 of the 100 answers cite a chunk of the gold page, and the gold page was among the five chunks shown for 88 questions. 3 answers cite nothing. The 100 calls used 278,622 input and 27,308 output tokens.
+
+The hand check (`results/step5_hand_check.md`) is a draft: a language model did the first reading of 30 randomly chosen answers against their cited chunks, and I have not yet confirmed its verdicts. By that reading, 25 of the 30 answers are correct, 3 partly and 2 wrong; 24 are fully supported by the chunks they cite, 4 partly, and the 2 wrong ones are refusals that cite nothing. No answer contradicts its chunks. Both wrong answers are questions whose gold page retrieval did not find (statement_timeout, identity columns), where the model said the sources did not contain the answer instead of guessing.
+
+The answer call asks for temperature 0 with LiteLLM's `drop_params`, so the temperature is left out for models that take none, such as this one, and it allows 2,000 output tokens, because this model thinks before answering by default and the thinking counts against the limit. The calls went through a gateway, and the cost is the provider's list price for the tokens used (see `NOTES.md`).
 
 ### Tier 1 · Agentic search
 
