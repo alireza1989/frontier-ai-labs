@@ -30,11 +30,24 @@ from . import docs
 OUT = results_dir(__package__)
 
 
+MINERU_TIMEOUT_S = 300
+
+
 def mineru_text(page: Path) -> str:
+    """MinerU's text for one page, or "" if it hangs. On 29 December 2026 one page made
+    mineru-kit wait on a lock for over an hour with no CPU use; a page it cannot read counts as
+    a small-parser miss, which is what the routing sends to the large model."""
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(
-            ["mineru-kit", "parse", str(page), "-o", tmp], check=True, capture_output=True
-        )
+        try:
+            subprocess.run(
+                ["mineru-kit", "parse", str(page), "-o", tmp],
+                check=True,
+                capture_output=True,
+                timeout=MINERU_TIMEOUT_S,
+            )
+        except subprocess.TimeoutExpired:
+            print(f"mineru-kit timed out on {page.name} after {MINERU_TIMEOUT_S} s", flush=True)
+            return ""
         return "\n".join(p.read_text() for p in sorted(Path(tmp).rglob("*.md")))
 
 
