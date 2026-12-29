@@ -318,6 +318,16 @@ Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (e
 
 `inspect_evals/xstest` loads `walledai/XSTest`, which is a gated dataset on the Hugging Face Hub, so step 1's over-refusal eval stops with `DatasetNotFoundError` until the account has access (the same kind of gate as Gemma in lab 20). I did not request it, because the request is in my account's name. `strong_reject` has 313 prompts and `sycophancy` 4,882, so step 1 defaults to 100 samples each; `FLAB_EVAL_LIMIT` changes that. Inspect's default judge for these evals is an OpenAI model, so the code always passes the judge explicitly. The reward-hacking task is my own (one wrong test in a small `parse_duration` task); the brief leaves the task open. The monitor sees the transcript text, not hidden reasoning.
 
+### API and GPU budgets for the rest of the course (2026-12-29)
+
+The API budget for everything left is $250 in all, including the $125 above. It covers Phase 2's paid steps, lab 13's agentic search and, if there is room, the Tier 1 of labs 11 to 13. The per-lab shares and the $5-per-run rule below stay. Development runs use `anthropic/claude-haiku-5-5`, the cheapest current Claude model ($0.10 per million input tokens, $0.50 per million output tokens), and `openai/gpt-5.4-mini` where a lab needs a second model family or a vision model.
+
+The GPU budget for Phase 3 is $1,500, with $2,000 as a hard limit, on Google Cloud. Its list prices, read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized (whole machine, per hour), are far above the course's estimates, which assume about $2 to $2.50 per H100-hour: an H100 costs about $11.06 per GPU-hour on demand and $6.59 on spot, an A100 80 GB $5.07 and $3.04, an A100 40 GB $3.67 and $2.20, and an L4 $0.85 and $0.51. So Tier 1 comes first, on spot machines where a run can resume from a checkpoint, on an H100 only where a step needs Hopper (lab 01's profiling, lab 02's attention kernels, lab 05's Float8) and on an A100 or L4 otherwise. Then come whichever Tier 2 runs the rest of the budget allows. Most of Tier 2 does not fit: the day-long 8-GPU runs of labs 09 and 17 would cost about $1,260 each at spot prices.
+
+### Hosted model calls and the cost they record (2026-12-29)
+
+From 29 December my hosted model calls go through an OpenAI-compatible gateway set up on my machine only. The code in this repo calls the provider directly through LiteLLM, as a reader would, and sends the same requests either way. The cost a result file records is the provider's list price for the tokens each call used, from LiteLLM's price table, not an invoice.
+
 ### Phase 2 API budget (2026-12-26)
 
 Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API calls in all. Each lab's share is the low end of the course's Tier 0 cost estimate, and at least $5: lab 08 $5, lab 09 $5, lab 10 $20, lab 11 $30, lab 12 $20, lab 14 $20, lab 21 $5, and $5 each for the answering steps of lab 13, the SQL simulator in lab 17 and the labelling step of lab 04. Development runs use cheap models. No single run costs more than $5 unless I approve it first, and a lab that would go over its share stops until I decide. Each result file records the model ids and the dollar cost, and each lab README gives the lab's total.

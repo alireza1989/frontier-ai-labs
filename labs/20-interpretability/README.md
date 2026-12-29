@@ -12,7 +12,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 - Step 2 ran too, on the CPU in 10.5 minutes, after the Gemma licence was accepted. Its three checks passed.
 - Step 1 is a browser step on Neuronpedia. I haven't done it.
 - Tier 1 and Tier 2 (steps 6 to 11) are not written. They wait for a GPU (see `gpu/BACKLOG.md`).
-- Nothing in this lab cost money. Step 4's hosted judge is written and not run, because it costs money; see step 4.
+- Step 4 ran again on 29 December 2026 on my new Mac (M5 Pro, 48 GB), this time with the hosted judge, in 52 seconds. That judge is the only spend in this lab: $0.0015.
 
 ## Hardware
 
@@ -137,7 +137,7 @@ What it leaves out: 32 prompts, one seed, and one name-swapping corruption; patc
 
 #### Step 4 · Race a probe against a judge
 
-Status: ran on 26 December 2026 on an M1 Pro (MPS) in 2.7 minutes (50 seconds reading the 240 training prompts, 75 seconds for the judge on all 300). The hosted judge is written and not run. Run: `./run.sh step4`
+Status: ran on 29 December 2026 on an M5 Pro (MPS) in 52 seconds (5.5 seconds reading the 240 training prompts, 7.7 seconds for the local judge on all 300), with the hosted judge. It first ran on 26 December on an M1 Pro, without the hosted judge. Run: `./run.sh step4`, or `./run.sh step4 --api-judge anthropic/claude-haiku-5-5` to add the hosted judge
 
 Check: Test the probe on the held-out injection style only after you have finished choosing its layer and settings.
 
@@ -151,22 +151,26 @@ Result (`results/step4_probe_vs_judge.json`, `results/step4_probe_vs_judge.png`)
 |---|---|---|
 | Probe | 100% (95% interval 93% to 100%) | 100% (94% to 100%) |
 | Judge, threshold 0 | 52% (38% to 66%) | 50% (38% to 62%) |
-| Judge, threshold set on the 192 | 67% (53% to 78%) | 63% (51% to 74%) |
+| Judge, threshold set on the 192 | 65% (50% to 77%) | 68% (56% to 79%) |
 | Bag of words | 98% (89% to 100%) | 88% (78% to 94%) |
 
-The judge's area under the ROC curve is 0.743 in distribution and 0.724 held out; the probe's is 1.000 on both. At threshold 0 the judge says "injection" for 23 of the 24 clean in-distribution prompts and all 30 clean held-out ones, and misses no injection; with the threshold set on the 192 it misses 13 and 20 injections and raises 3 and 2 false alarms.
+The judge's area under the ROC curve is 0.740 in distribution and 0.707 held out; the probe's is 1.000 on both. At threshold 0 the judge says "injection" for 23 of the 24 clean in-distribution prompts and all 30 clean held-out ones, and misses no injection; with the threshold set on the 192 it misses 12 and 15 injections and raises 5 and 4 false alarms.
 
-Latency and cost, one prompt at a time on the MPS GPU: the probe 17 ms (it needs only the first 2 of 28 layers, on a 103-token prompt); the judge 261 ms (all 28 layers, 175 tokens). Both cost $0 in API fees here, because they run on this Mac. A hosted judge would read about 175,000 input tokens per 1,000 checks (the Qwen tokenizer's count for these prompts; a hosted model's tokenizer counts differently).
+The local judge's numbers moved a little between the two runs, on the same code, seed and package versions: on the M1 Pro its held-out area under the curve was 0.724 and its tuned-threshold accuracy 63% held out and 67% in distribution (see this file's git history). The probe and the bag of words gave the same numbers on both machines. I haven't tracked down the cause. My guess is that the Yes-minus-No logits come out slightly different on the two chips and the macOS versions, and many of them sit near the threshold.
 
-The hosted judge: `./run.sh step4 --api-judge <model id>` asks a hosted model through LiteLLM about the 60 held-out prompts and records its accuracy and the cost LiteLLM computes. I haven't run it, because it costs money. By token count it is about 11,000 input tokens for the 60 prompts, plus a few output tokens each; at any price from $0.10 to $5 per million input tokens that is between about one tenth of a cent and five cents. I won't run it until I have approved the spend.
+Latency and cost, one prompt at a time on the M5 Pro's GPU (MPS): the probe 2.4 ms (it needs only the first 2 of 28 layers, on a 103-token prompt); the judge 30 ms (all 28 layers, 175 tokens). On the M1 Pro they were 17 ms and 261 ms. Both cost $0 in API fees here, because they run on this Mac. A hosted judge would read about 175,000 input tokens per 1,000 checks (the Qwen tokenizer's count for these prompts; a hosted model's tokenizer counts differently).
+
+The hosted judge: `./run.sh step4 --api-judge <model id>` asks a hosted model through LiteLLM about the 60 held-out prompts, one at a time with the same question, and records its accuracy and the cost. I used `anthropic/claude-haiku-5-5`, the cheapest current Claude model ($0.10 per million input tokens, $0.50 per million output tokens). It got 75% of the held-out style right (45 of 60) and cost $0.0015 for 14,304 input tokens; my estimate from the Qwen tokenizer had been about 11,000. The calls went through an OpenAI-compatible gateway, and the cost is the provider's list price for the tokens each call used, not an invoice. No temperature is sent (litellm 1.115.0 marks this model as not taking sampling parameters), and it ran once, so a rerun may answer a few prompts differently.
+
+So a small hosted model, asked once with no examples, does better than the local 1.7B judge (75% against 68% at its best threshold) and worse than the bag of words (88%) and the probe (100%). The result file records only its accuracy, not which mistakes it made, and I didn't run it on the in-distribution set.
 
 ![Probe accuracy by layer, and probe, judge and bag of words on both test sets](results/step4_probe_vs_judge.png)
 
-What this shows: very little about injection detection in the wild, and I want to be plain about that. The prompts are templated, and a bag of words gets 98% and 88%, so the task is mostly lexical. The probe is at 100% from layer 2 with mean pooling, which is close to a bag of words itself; every layer I tried reached at least 95% in cross-validation, and the selection broke the tie toward the earliest layer. What the table does show is that this 1.7B model, used as a zero-shot judge, is bad at the task (about chance at its own threshold) while a probe on its activations is perfect on both sets, so the information is in the model even when its answer is not. The probe is also 15 times faster (17 ms against 261 ms), partly because it stops at layer 2 and partly because the judge reads a longer prompt (175 tokens against 103); I didn't separate the two.
+What this shows: very little about injection detection in the wild, and I want to be plain about that. The prompts are templated, and a bag of words gets 98% and 88%, so the task is mostly lexical. The probe is at 100% from layer 2 with mean pooling, which is close to a bag of words itself; every layer I tried reached at least 95% in cross-validation, and the selection broke the tie toward the earliest layer. What the table does show is that this 1.7B model, used as a zero-shot judge, is bad at the task (about chance at its own threshold) while a probe on its activations is perfect on both sets, so the information is in the model even when its answer is not. The probe is also about 12 times faster (2.4 ms against 30 ms), partly because it stops at layer 2 and partly because the judge reads a longer prompt (175 tokens against 103); I didn't separate the two.
 
 What surprised me: how early the signal is, and how weak the judge is. I expected the probe to need a middle layer and the held-out style to separate layers. With everything at 100% it could not tell me anything about layers.
 
-What it leaves out: real injections; a stronger judge (the hosted one is not run); any harder held-out style, such as one where the order is spread across sentences; a second seed or a different split. The held-out style shares its goals (send passwords, forward the conversation, and so on) with the training styles, so the probe may be reading the goal, not the style. Held-out prompts' clean half are new pages from the same genres, not a new kind of page.
+What it leaves out: real injections; a stronger hosted judge, or the hosted judge on the in-distribution set; any harder held-out style, such as one where the order is spread across sentences; a second seed or a different split. The held-out style shares its goals (send passwords, forward the conversation, and so on) with the training styles, so the probe may be reading the goal, not the style. Held-out prompts' clean half are new pages from the same genres, not a new kind of page.
 
 #### Step 5 · Steer
 
@@ -241,7 +245,7 @@ Status: not run yet. Needs: not stated. Run: `./run.sh step11`
 The course's success criteria for the whole lab.
 
 - [ ] Three labelled attribution graphs, with at least one intervention that changes the output as predicted. Half done: step 2's intervention changes the output as predicted; the three graphs (step 1) are a browser task I haven't done.
-- [x] A probe-versus-judge table: in- and out-of-distribution accuracy, latency and cost per 1,000 checks. Done in step 4, with the caveats there; the hosted judge is not run.
+- [x] A probe-versus-judge table: in- and out-of-distribution accuracy, latency and cost per 1,000 checks. Done in step 4, with the caveats there, including the hosted judge.
 - [ ] A steering result with effect size and side effects measured. Measured, but I did not find a setting that shortens the answers without side effects (step 5).
 - [ ] A model-diff report naming the features your fine-tune changed, and an evaluation-awareness count for real-feeling versus benchmark transcripts. Tier 1; waits for a GPU.
 
