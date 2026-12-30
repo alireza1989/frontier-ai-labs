@@ -6,6 +6,7 @@ description = "Lab 21 of Frontier AI from zero: Alignment and safety"
 # dependencies do not resolve on 3.14 and later. See NOTES.md.
 requires-python = ">=3.12,<3.14"
 dependencies = [
+    "anthropic==2.25.0",
     "flab",
     "inspect-ai==0.3.298",
     "inspect-evals==0.30.0",

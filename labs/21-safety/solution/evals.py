@@ -48,6 +48,11 @@ def headline(log_path: str) -> dict:
         "dataset_samples": log.eval.dataset.samples,
         "samples_run": log.results.completed_samples if log.results else 0,
         "scores": scores,
+        # tokens per model (the one under test and the judge), cache reads and writes included,
+        # so the cost can be worked out at the provider's prices
+        "model_usage": {
+            m: u.model_dump(exclude_none=True) for m, u in (log.stats.model_usage or {}).items()
+        },
     }
 
 
