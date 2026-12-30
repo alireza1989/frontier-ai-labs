@@ -35,6 +35,11 @@ def command(name: str, model: str, judge: str, log_dir: Path, limit: int | None)
     # mlx_lm.server batches them, and with Inspect's default it ran out of GPU memory.
     if conns := os.environ.get("FLAB_MAX_CONNECTIONS"):
         cmd += ["--max-connections", conns]
+    # FLAB_MAX_TOKENS sets one output limit for every task and model. xstest's own limit is 256
+    # tokens, and a model that thinks before it answers (Qwen3, claude-haiku-5-5) used them up and
+    # returned an empty reply, which the grader scores as a refusal.
+    if max_tokens := os.environ.get("FLAB_MAX_TOKENS"):
+        cmd += ["--max-tokens", max_tokens]
     return cmd
 
 
