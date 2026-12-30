@@ -98,8 +98,10 @@ def job_command(
         cmd += ["-i", t]
     if memory_mb is not None:
         cmd += ["--override-memory-mb", str(memory_mb)]
-    # FLAB_TRIAL_COST_LIMIT (dollars): mini-swe-agent stops a trial once it has spent this much.
-    # Its default is no limit, and the steps add up the cost only after a job ends.
+    # FLAB_TRIAL_COST_LIMIT (dollars): mini-swe-agent stops a trial once it has spent this much,
+    # checked after each model call, so a trial can go a little over. Harbor 0.31.0 passes
+    # --cost-limit 0 by default (harbor/agents/installed/mini_swe_agent.py), which turns the limit
+    # off, and the steps add up the cost only after a job ends.
     if limit := os.environ.get("FLAB_TRIAL_COST_LIMIT"):
         cmd += ["--ak", f"cost_limit={limit}"]
     return cmd
