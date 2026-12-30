@@ -8,14 +8,14 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Steps 5 to 7 are written and have run. Steps 1 to 4 and step 8 are written, but their paid parts have not run: no API key is set on my machine, and the budget for this lab is $20 (see NOTES.md). Step 1's free part has run. Every number below comes from a file in `results/`.
+Steps 1 to 7 have run. Steps 1 to 4 ran on 29 and 30 December 2026 on my new Mac (M5 Pro, 48 GB, Docker with Rosetta for the x86 task images), with `claude-haiku-5-5` driving mini-swe-agent: 8 runs of 30 Terminal-Bench 2 tasks, 240 trials, for $13.63, plus $0.08 for a one-task check first. Step 8 is written and not run: it needs your hand labels. Every number below comes from a file in `results/`.
 
 | Step | Status |
 |---|---|
-| 1 Install Harbor | Free part run (picks 30 tasks, records versions). The paid trial run is not run yet. |
-| 2 Repeat five times | Not run yet. Needs Docker and a model API key. |
-| 3 Change only the container | Not run yet. Needs step 2. |
-| 4 Compute pass^k | Not run yet. Reads step 2's job folders. |
+| 1 Install Harbor | Run: 30 tasks once. |
+| 2 Repeat five times | Run: the noise band is 70% ± 8.3 points. |
+| 3 Change only the container | Run: half the memory, inside the noise band. |
+| 4 Compute pass^k | Run. |
 | 5 Write 20 private tasks | Run, with Docker. |
 | 6 Red-team your checkers | Run, with Docker. |
 | 7 Apply the checklist | Run on 10 tasks. 23 of the checklist's items need a person and were not assessed. |
@@ -48,31 +48,39 @@ Harbor 0.31.0 and mini-swe-agent 3.1.0 are pinned in `pyproject.toml`. The paid 
 
 ### Step 1 · Install Harbor
 
-Status: free part run; trial run not run yet. Run: `./run.sh step1`, then `./run.sh step1 --yes` for the paid trial.
+Status: run on 29 December 2026 (the paid run on 30 December). Run: `./run.sh step1`, then `./run.sh step1 --yes` for the paid run.
 
 Check: `harbor run` on one task finishes and writes a reward.
 
 The free part downloads Terminal-Bench 2 (89 tasks) with `harbor dataset download terminal-bench/terminal-bench-2`, picks 30 tasks with a fixed seed and writes them to `tasks30.json`. `results/step1_setup.json` records the Harbor and mini-swe-agent versions and each chosen task's container limits. Every task in my subset has 1 CPU and 2,048 MB of memory, which is why step 3 halves the memory to 1,024 MB. The brief names the dataset `terminal-bench@2.0`; Harbor 0.31.0 does not know that name (see NOTES.md).
 
+Result (`results/step1_setup.json`): the 30 tasks once, with `claude-haiku-5-5` driving mini-swe-agent 3.1.0 in Harbor 0.31.0: 22 solved (73%), no trial errored, 10,427,456 tokens and $1.59, so $0.072 and about 474,000 tokens per solved task. The model id in the result files is `openai/anthropic/claude-haiku-5-5`: the calls went through an OpenAI-compatible gateway (see `NOTES.md`), so mini-swe-agent's LiteLLM was told it is an OpenAI-style model; with your own key you would pass `anthropic/claude-haiku-5-5`. Each trial was capped at $0.50 with `FLAB_TRIAL_COST_LIMIT` (mini-swe-agent's `cost_limit`, which has no limit by default). Two runs happened before this one and did not count: in the first, mini-swe-agent's install crashed inside the container (`uv python install` segfaulted under Docker's QEMU emulation of x86 on Apple silicon; turning on Rosetta in Docker Desktop fixed it), and the second was a one-task check for $0.08 (`results/dev_runs.json`).
+
 ### Step 2 · Repeat five times
 
-Status: not run yet. Needs: Docker and an API key; up to $20 for five runs of 30 tasks. Run: `./run.sh step2 --yes`
+Status: run on 30 December 2026, for $8.52 (five runs, the first being step 1's). Run: `./run.sh step2 --yes`
 
 Check: the noise band is written down in points before any change is tried.
 
 Five runs of the same 30 tasks with nothing changed. The step computes each run's pass rate, the mean, the spread, and a 95% interval of the mean from a t distribution (the brief's check). That interval shrinks as runs are added and is narrower than the spread of one run, so a single repeat can land outside it by chance; the spread is the number to read for one run.
 
+Result (`results/step2_noise.json`): pass rates of 73%, 67%, 60%, 77% and 73% over the five runs, mean 70%, standard deviation 6.7 points, and a 95% interval of the mean from 61.7% to 78.3% (± 8.3 points). The spread of single runs is 17 points (60% to 77%). Three trials in the third run errored, all for the same reason: `apt-get update` failed while Harbor installed mini-swe-agent in the container, before the model was called. They count as not solved, so that run's 60% is partly the container's network, not the agent; without them it would be 18 of 27. I kept them in because a benchmark run on real infrastructure has such failures, and the noise band is meant to include them.
+
 ### Step 3 · Change only the container
 
-Status: not run yet. Needs step 2. Run: `./run.sh step3 --yes`
+Status: run on 30 December 2026, for $5.10. Run: `./run.sh step3 --yes`
 
 Check: you can say whether half the memory moved the score by more than the noise band.
 
+Result (`results/step3_memory.json`): with 1,024 MB instead of 2,048 MB, three runs scored 60%, 73% and 67%, mean 67%, 3.3 points below step 2's mean and inside its band. So I can't say that halving the memory changed the score; one trial errored, again in the agent's install. Three runs is few, and a real effect smaller than about 8 points would not show here.
+
 ### Step 4 · Compute pass^k
 
-Status: not run yet. Free once step 2's job folders exist. Run: `./run.sh step4`
+Status: run on 30 December 2026 (free; it reads step 2's job folders). Run: `./run.sh step4`
 
 Check: pass^1 equals the mean pass rate, and the tasks that flip between runs are listed.
+
+Result (`results/step4_passk.json`): pass^1 is 0.700, the same as step 2's mean, as it should be; pass^2 is 0.597 and pass^3 is 0.527. So a task this agent solves in one try is solved in three tries in a row only about three quarters as often. 13 of the 30 tasks flip, passing in some runs and failing in others; the result file lists them with each task's number of passes out of five.
 
 ### Step 5 · Write 20 private tasks
 
@@ -126,6 +134,7 @@ The labels have to be yours, so the step first writes 50 pairs from step 2's run
 
 ## What is not done
 
-- The paid half of the lab: no number here is a pass rate of an agent. No noise band exists yet.
+- Steps 1 to 4 use one model and one agent (mini-swe-agent), five baseline runs and three changed runs. The tasks ran on x86 images emulated with Rosetta on Apple silicon, which is slower than native and may have caused some of the install failures; I did not test that.
+- Step 8 (the judge) needs your hand labels and has not run.
 - Step 7 covers 10 tasks and only the items a script can check.
 - The private tasks are small and synthetic. They show the method, not what a good private benchmark of real work looks like.

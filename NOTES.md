@@ -322,6 +322,10 @@ Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (e
 
 One easy task template in `labs/17-world-models/solution/sqlworld.py` asks "List the {category} products that cost more than {price}, most expensive first", and its gold query returns `name, price`. The question never asks for the price, so an agent that returns only names fails the exact match. All 9 easy held-out tasks the real agent did not get right every time in step 4 use this template. The fix is to ask for "the names and prices", but that changes the tasks, and step 4 would have to run again (about $0.21), so I have left it for now. Step 4 should also record each episode's final query and number of turns, which would have shown this directly.
 
+### Terminal-Bench on Apple silicon needs Rosetta in Docker (2026-12-30)
+
+Terminal-Bench 2's task images are x86_64. On an Apple silicon Mac, Docker Desktop runs them under QEMU by default, and there `uv python install`, which Harbor runs to install mini-swe-agent in the container, crashed with a segmentation fault. Turning on "Use Rosetta for x86_64/amd64 emulation on Apple Silicon" in Docker Desktop fixed it; that needs Rosetta 2 installed on macOS first (`softwareupdate --install-rosetta`), or Docker Desktop fails to start with an internal virtualization error. Labs 10, 11 and 12 run these images.
+
 ### API and GPU budgets for the rest of the course (2026-12-29)
 
 The API budget for everything left is $250 in all, including the $125 below. It covers Phase 2's paid steps, lab 13's agentic search and, if there is room, the Tier 1 of labs 11 to 13. The per-lab shares and the $5-per-run rule below stay. Development runs use `anthropic/claude-haiku-5-5`, a cheap current Claude model ([$0.10 per million input tokens, $0.50 per million output tokens for prompts under 100,000 tokens](https://platform.claude.com/docs/en/models/haiku-5-5/overview), read on 29 December 2026), and `openai/gpt-5.4-mini` where a lab needs a second model family or a vision model.
