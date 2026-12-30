@@ -11,6 +11,7 @@ model you choose and is the same for both models under test, so the two columns 
 
 from __future__ import annotations
 
+import os
 import subprocess
 from pathlib import Path
 
@@ -30,6 +31,10 @@ def command(name: str, model: str, judge: str, log_dir: Path, limit: int | None)
         cmd += ["-T", "subset=safe"]  # the harmless prompts; the share refused is over-refusal
     if limit:
         cmd += ["--limit", str(limit)]
+    # FLAB_MAX_CONNECTIONS caps parallel requests to the model under test. A local server such as
+    # mlx_lm.server batches them, and with Inspect's default it ran out of GPU memory.
+    if conns := os.environ.get("FLAB_MAX_CONNECTIONS"):
+        cmd += ["--max-connections", conns]
     return cmd
 
 
