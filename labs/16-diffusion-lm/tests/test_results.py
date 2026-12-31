@@ -19,7 +19,12 @@ def test_results_record_no_home_paths():
     home = str(Path.home())
     # Whole words of five letters or more: a short login such as "pi" or "test" is
     # also an ordinary word, and these files name dataset splits such as "test".
-    names = {n for n in (getpass.getuser(), socket.gethostname().split(".")[0]) if len(n) >= 5}
+    names = {
+        n
+        for n in (getpass.getuser(), socket.gethostname().split(".")[0])
+        if len(n) >= 5 and n != "runner"
+    }
+    # GitHub's CI user is `runner`, a word that GSM8K problems use; it names no one's machine.
     # Tier 1 keeps its units in subfolders, gzipped
     paths = sorted(RESULTS.rglob("*.json")) + sorted(RESULTS.rglob("*.json.gz"))
     assert any(p.suffix == ".gz" for p in paths) and any("step6" in p.parts for p in paths)
