@@ -77,6 +77,14 @@ The brief installs `lerobot[pusht]`. With lerobot 0.7.1, `lerobot-train` then st
 
 The brief's flags also differ from 0.7.1's in one place I hit: the evaluation-during-training interval is `--env_eval_freq`, not `--eval_freq`. Lab 18 turns it off (`--env_eval_freq=0`) and evaluates with its own loop, so the latency step can control when each inference starts.
 
+### Lab 18: Tier 1's `lerobot[smolvla]` can't train, and the brief's "2B-parameter VLA" is not SmolVLA (2026-12-31)
+
+The brief's Tier 1 setup adds `pip install "lerobot[smolvla]"`. As in Tier 0, that alone can't run `lerobot-train` (it needs the `training` extra), and the comparison also needs `pusht` and `diffusion`. `labs/18-robots/tier1/pyproject.toml` installs `lerobot[pusht,training,diffusion,smolvla]==0.7.1`.
+
+The brief's success criteria ask what "a 2B-parameter VLA" bought over a 50M-parameter policy, and step 5 offers SmolVLA or π0. SmolVLA is much smaller than 2B: LeRobot's [SmolVLA page](https://github.com/huggingface/lerobot/blob/v0.7.1/docs/source/smolvla.mdx) calls smolvla_base a 450M model. Lab 18 uses SmolVLA, because it is the one that fits a cheap GPU, and step 6 records the parameter counts it measures, so the README's paragraph will name the real sizes.
+
+The brief also doesn't say that smolvla_base was pretrained with cameras named `camera1` to `camera3`; LeRobot's page says fine-tuning on a dataset with other camera names stops with a feature mismatch unless `--rename_map` maps them. Step 5 maps PushT's `observation.image` to `observation.images.camera1`.
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -292,6 +300,20 @@ Video: lerobot 0.7.1 falls back to PyAV by itself when torchcodec can't load FFm
 Evaluation: `lerobot-eval` can't delay an inference or choose when the next one starts, so steps 2 to 4 use `solution/rollout.py`, which runs one PushT episode at a time with the same observation and action processing (`policies.py`). On 10 episodes with the same seeds, its mean best reward for ACT chunk 50 matched `lerobot-eval`'s to 2e-9 (`results/step2_crosscheck.json`); Diffusion Policy was not cross-checked. The reported success rate is the environment's `is_success`; the coverage reward is the largest reward in an episode.
 
 Latency: it is simulated, not slept. One step is 100 ms, so the delays are 0, 1, 2 and 4 steps. In the synchronous loop the arm holds still while the policy thinks. In the asynchronous loop the next chunk is requested as the current one starts, and its first `delay` actions are dropped. The brief doesn't say how to handle the actions that are already stale when a late chunk arrives; dropping them is my choice, and `rollout.py` explains it. The policy runs 25 of its 50 actions per inference in this step, so that both loops run the same number of actions per inference at every delay and there is room behind the dropped ones.
+
+### Lab 18's Tier 1 fine-tunes SmolVLA on 50 PushT demonstrations and trains the small policies again on the same 50 (2026-12-31)
+
+Task: PushT, the first 50 of its 206 episodes (`--dataset.episodes`), at a pinned dataset commit. It is Tier 0's task, so step 6 compares the policies on the same environment and the same starting positions, and it renders with pygame into an image, so a GPU machine without a screen needs no OpenGL. The alternatives the brief and LeRobot name, ALOHA transfer-cube (exactly 50 human demonstrations), LIBERO and Meta-World, all simulate with MuJoCo and would need EGL rendering (`MUJOCO_GL=egl`) and the small policies trained on a new task; I didn't try them. LeRobot's SmolVLA page fine-tunes on real SO-100 pick-and-place data, and I know of no published SmolVLA result on PushT, so PushT (one 96 by 96 camera, a 2D target position as the action) may suit it less well than its pretraining data; that is part of what the comparison shows.
+
+Training: smolvla_base through `lerobot-train`, 6,000 steps of batch 32 (about 31 passes over the 6,235 frames of the first 50 episodes, counted from the dataset's `meta/episodes` file at the pinned commit), a checkpoint every 1,000 steps, bfloat16 autocast on CUDA. The number of steps is my choice to fit about an hour or two of an L4 (my guess; LeRobot's page says 20,000 steps of batch 64 take about 4 hours on an A100). The base model and its backbone (`HuggingFaceTB/SmolVLM2-500M-Video-Instruct@<commit>`, a form LeRobot accepts, `split_hub_reference` in [`utils/hub.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/utils/hub.py)) are pinned. The one unpinned file is the tokenizer: smolvla_base's saved preprocessor names the backbone without a commit, and lerobot-train loads its processors from there, so step 5 records which commit the backbone's main branch was at (it matched the pinned commit on 31 December 2026). After training, LeRobot saves the tokenizer inside the checkpoint, so evaluation reads that copy.
+
+Small policies: Tier 0's weights stay on my laptop, so step 6 trains ACT (chunk 50) and Diffusion Policy again, with Tier 0's flags, on the same 50 demonstrations and for the same 6,000 steps. That makes the three policies differ only in the model, not the data, but it means step 6's ACT and Diffusion Policy are not Tier 0's (those had 206 demonstrations and 2,000 steps).
+
+Evaluation: the lab's own loop, 100 starting positions (seeds 1000 to 1099, the first 50 are Tier 0's), the instruction "Push the T-shaped block onto the T-shaped target." (PushT's only task in `meta/tasks.parquet`, and the sentence LeRobot's PushT config gives language-conditioned policies, [`envs/configs.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/envs/configs.py)). Since all policies see the same starting positions, step 6 adds an exact McNemar test on the paired successes.
+
+Spot machines: training resumes from its last checkpoint and finished evaluations are skipped, but only while the disk exists. `gpu/gcp.sh` on main creates spot machines that delete themselves, disk included, when Google takes them back. A branch (04-tier1) adds `TERMINATION_ACTION=STOP`, which keeps the disk; until that is merged, a reclaimed lab 18 run starts again from zero, and on an L4 that costs little.
+
+Headless: gym-pusht depends on `opencv-python`, which needs the system's `libGL.so.1`; lerobot depends on `opencv-python-headless`, which doesn't. Both install the same `cv2`, so `tier1/pyproject.toml` drops `opencv-python` with a uv override (`override-dependencies` with a marker that is never true), and the setup needs no apt packages.
 
 ### Lab 12 downloads Terminal-Bench 2 as `terminal-bench/terminal-bench-2` (2026-12-27)
 
