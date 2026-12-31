@@ -40,7 +40,7 @@ def plot(runs: dict[str, list[dict]], path) -> None:
     top.set_title("Step 9: KL(vLLM || trainer) and reward")
     bottom.set_ylabel("mean reward (last 10 steps)")
     bottom.set_xlabel("optimizer step")
-    top.legend()
+    top.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0))  # beside the lines, not on them
     fplot.save(fig, path)
 
 
@@ -65,6 +65,8 @@ def main() -> None:
             "tis_over_cap_share_mean": sum(r["tis_over_cap_share"] for r in rows) / len(rows),
             "reward_last_20": sum(r["reward_mean"] for r in rows[-20:]) / len(rows[-20:]),
             "nonfinite_loss_steps": [r["step"] for r in rows if r["loss"] != r["loss"]],
+            # steps whose update was skipped (nan or inf; float16's loss scaler skips on purpose)
+            "skipped_update_steps": [r["step"] for r in rows if r.get("update_skipped")],
         }
     result = {
         "steps": steps,
@@ -73,6 +75,7 @@ def main() -> None:
             k: {kk: vv for kk, vv in v.items() if kk != "skipped"} for k, v in records.items()
         },
         "kl": {n: [r["mismatch_kl"] for r in rows] for n, rows in runs.items()},
+        "reward": {n: [r["reward_mean"] for r in rows] for n, rows in runs.items()},
     }
     for name, r in per_run.items():
         print(name, {k: r[k] for k in ("median", "max", "spike_steps", "collapse_steps")})

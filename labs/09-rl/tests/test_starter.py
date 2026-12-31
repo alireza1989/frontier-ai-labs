@@ -32,6 +32,7 @@ MODULES = [
     "step10",
     "step11",
     "step11_harbor",
+    "tier1_extras",
 ]
 
 

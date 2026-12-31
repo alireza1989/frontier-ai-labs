@@ -1,6 +1,7 @@
 """Checks on the committed result files themselves."""
 
 import getpass
+import hashlib
 import json
 import re
 import socket
@@ -57,6 +58,20 @@ def test_the_plateau_was_predicted_before_the_run_finished():
     made = datetime.fromisoformat(pred["predicted_at"])
     assert made < datetime.fromisoformat(run["finished_at"])
     assert load("step10_plateau.json")["result"]["prediction"] == pred
+    # the prediction was made from this run's first 60 rewards (step 10 checks this too)
+    curve = load("step6_train.json")["result"]["curve"]
+    seen = json.dumps([r["reward_mean"] for r in curve[: pred["steps_seen"]]])
+    assert hashlib.sha256(seen.encode()).hexdigest() == pred["rewards_sha256"]
+
+
+def test_the_held_out_split_by_template_matches_the_answers():
+    split = load("step11_seen_unseen.json")["result"]["greedy"]
+    answers = load("step11_answers.json")
+    for model, levels in split.items():
+        passed = sum(c[0] for lv in levels.values() for c in lv.values())
+        tasks = sum(c[1] for lv in levels.values() for c in lv.values())
+        assert tasks == len(answers[model]) == 60
+        assert passed == sum(r["reward"] >= 0.9 for r in answers[model].values())
 
 
 def test_the_gpu_cost_adds_up():

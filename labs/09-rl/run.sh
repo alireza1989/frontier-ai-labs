@@ -13,6 +13,8 @@
 # ./run.sh step6 --smoke (or step7 ... step11, or tier1 --smoke) runs on a laptop CPU instead,
 # in this lab's main environment, with transformers in place of vLLM.
 # ./run.sh step11-harbor runs on a laptop with Docker, after step 11's results are fetched.
+# ./run.sh tier1-extras works out step 7's prompt lengths and step 11's split by template on a
+# laptop, from the committed results.
 set -euo pipefail
 cd "$(dirname "$0")"
 LAB="09-rl"
@@ -81,6 +83,8 @@ case "${1:-list}" in
     step5) UV_RUN_GROUP=bench run_step_group "$1" "${@:2}" ;;
     step6 | step7 | step8 | step9 | step10 | step11) run_tier1 "$1" "${@:2}" ;;
     step11-harbor) UV_RUN_GROUP=bench run_step_group step11_harbor "${@:2}" ;;
+    # Two Tier 1 numbers worked out on a laptop from committed results (no GPU)
+    tier1-extras) run_step tier1_extras "${@:2}" ;;
     tier1)
         for step in "${TIER1[@]}"; do
             run_tier1 "$step" "${@:2}"

@@ -636,15 +636,8 @@ def run_training(
             metrics.append([step_row(s, batch, stats, t, run)])
             samples.append(sample_rows(s, batch, tok))
             ckpt_seconds = 0.0
-            last = s + 1 == run["steps"] or (stop_after is not None and s + 1 >= stop_after)
-            if (s + 1) % run["save_every"] == 0 or last:
-                c0 = time.perf_counter()
-                learner.save_checkpoint(
-                    ckpts / f"step-{s + 1:05d}", {"step": s + 1, "elapsed": elapsed}
-                )
-                for old in checkpoints(ckpts)[:-1]:
-                    shutil.rmtree(old, ignore_errors=True)
-                ckpt_seconds = time.perf_counter() - c0
+            # The prediction comes before the checkpoint: a machine taken back between the two
+            # would otherwise resume after step fit_at and never write it.
             if name == cfg["sigmoid"]["run"] and s + 1 == fit_at and out is not None:
                 rewards = [r["reward_mean"] for r in metrics.rows()]
                 sigmoid.predict_and_freeze(
@@ -654,6 +647,15 @@ def run_training(
                     name,
                     cfg["sigmoid"]["r0_steps"],
                 )
+            last = s + 1 == run["steps"] or (stop_after is not None and s + 1 >= stop_after)
+            if (s + 1) % run["save_every"] == 0 or last:
+                c0 = time.perf_counter()
+                learner.save_checkpoint(
+                    ckpts / f"step-{s + 1:05d}", {"step": s + 1, "elapsed": elapsed}
+                )
+                for old in checkpoints(ckpts)[:-1]:
+                    shutil.rmtree(old, ignore_errors=True)
+                ckpt_seconds = time.perf_counter() - c0
             published.publish(s + 1, path)
             for old in sorted(sync.glob("v*"))[: -(run["lag"] + 3)]:
                 shutil.rmtree(old, ignore_errors=True)

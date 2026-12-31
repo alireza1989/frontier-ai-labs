@@ -12,6 +12,7 @@ run for comparison, and plots both. Writes step10_plateau.json and step10_platea
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 
 from flab import write_result
@@ -69,6 +70,12 @@ def main() -> None:
     prediction = json.loads(path.read_text())
     rows = loop.metrics_of(root, name)
     reward = [r["reward_mean"] for r in rows]
+    seen = json.dumps(reward[: prediction["steps_seen"]])
+    if hashlib.sha256(seen.encode()).hexdigest() != prediction["rewards_sha256"]:
+        raise SystemExit(
+            f"{path} was made from other rewards than this run's first "
+            f"{prediction['steps_seen']} steps (a rerun?); it can't be compared with this run"
+        )
     tail = max(1, round(len(reward) * s["plateau_share"]))
     actual = sum(reward[-tail:]) / tail
     full = sigmoid.fit(reward, s["r0_steps"])

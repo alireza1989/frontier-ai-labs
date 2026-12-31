@@ -31,6 +31,7 @@ import sys
 from flab import write_result
 
 from . import loop, rlconfig
+from . import tasks as T
 from .reward import extract_sql
 
 TABLES = ("customers", "products", "orders", "employees")
@@ -42,6 +43,23 @@ def gain(base: dict[str, float], trained: dict[str, float]) -> dict:
     se = statistics.stdev(diffs) / math.sqrt(len(diffs)) if len(diffs) > 1 else math.inf
     mean = statistics.mean(diffs)
     return {"tasks": len(diffs), "mean_gain": mean, "standard_error": se, "verdict": mean > 2 * se}
+
+
+def seen_unseen(
+    replies: dict[str, dict], heldout: list[dict], trained: list[dict]
+) -> dict[str, dict[str, list[int]]]:
+    """Greedy passes on the held-out tasks, by level and by whether the task's template was among
+    the training tasks' templates: {level: {"seen": [passed, tasks], "unseen": [...]}}."""
+    used = {T.template_of(t["question"]) for t in trained}
+    by_id = {t["id"]: t for t in heldout}
+    out: dict[str, dict[str, list[int]]] = {}
+    for tid, r in replies.items():
+        t = by_id[tid]
+        side = "seen" if T.template_of(t["question"]) in used else "unseen"
+        cell = out.setdefault(t["level"], {"seen": [0, 0], "unseen": [0, 0]})[side]
+        cell[0] += r["reward"] >= 0.9
+        cell[1] += 1
+    return out
 
 
 def hints(reply: str, task: dict) -> list[str]:
@@ -124,6 +142,9 @@ def main() -> None:
             "sampled_mean_reward": e["sampled"]["mean_reward"],
             "greedy_pass_rate": e["greedy"]["pass_rate"],
             "sampled_by_level": e["sampled"]["by_level"],
+            # per task, so the standard errors can be recomputed from this file
+            "sampled_pass_rates": e["sampled"]["pass_rates"],
+            "greedy_pass_rates": e["greedy"]["pass_rates"],
         }
         for key, e in evals.items()
     }
@@ -137,14 +158,17 @@ def main() -> None:
     write_markdown(picked, tasks_by_id, out / "step11_trajectories.md")
     answers = {e["model"]: e["greedy_replies"] for k, e in evals.items() if k.endswith("-heldout")}
     (out / "step11_answers.json").write_text(json.dumps(answers, indent=2) + "\n")
+    heldout, pool = loop.read_tasks("heldout"), loop.training_pool(root)
+    split = {m: seen_unseen(r, heldout, pool) for m, r in answers.items()}
     result = {
         "eval_settings": cfg["eval"],
         "table": table,
+        "greedy_by_template_seen_in_training": split,
         "check_main_beats_base": check,
         "trajectories_to_read": [
             {k: r[k] for k in ("task_id", "step", "reward", "hints")} for r in picked
         ],
-        "hand_reading": "not done yet",
+        "hand_reading": "not done by this step; see the lab README",
     }
     for k, v in table.items():
         print(k, {m: round(v[m], 3) for m in ("sampled_pass_rate", "greedy_pass_rate")})

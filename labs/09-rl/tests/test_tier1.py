@@ -506,3 +506,41 @@ def test_an_update_with_nan_in_it_is_skipped(tier1):
     stats = learner.train_step([ep, ep], [float("nan"), 0.0])
     assert stats["update_skipped"]
     assert all(torch.equal(a, b) for a, b in zip(before, learner.params, strict=True))
+
+
+def test_the_prediction_is_written_before_the_checkpoint(calibrated, tmp_path, monkeypatch):
+    """A machine taken back between the two must not lose the prediction: with fit_at equal to a
+    checkpoint step, a checkpoint that fails still finds the prediction written."""
+    tier1, loop = calibrated, calibrated["loop"]
+    cfg = smoke_cfg(tier1, main={"steps": 10, "save_every": 3})  # fit_at = 3
+    root = tmp_path / "root"
+    root.mkdir()
+    (root / "calibration.json").write_text((tier1["root"] / "calibration.json").read_text())
+
+    def taken_back(self, out, state):
+        raise RuntimeError("machine taken back")
+
+    monkeypatch.setattr(loop.Learner, "save_checkpoint", taken_back)
+    with pytest.raises(RuntimeError, match="taken back"):
+        loop.run_training("main", cfg, root, tmp_path / "results")
+    pred = json.loads((tmp_path / "results" / "step10_prediction.json").read_text())
+    assert pred["steps_seen"] == 3
+
+
+def test_held_out_answers_split_by_whether_their_template_was_trained():
+    t, s11 = load("tasks"), load("step11")
+    q = "How many customers are from Norway?"
+    assert t.template_of(q) == 0
+    assert t.template_of("What is the meaning of life?") is None
+    heldout = [
+        {"id": "a", "level": "easy", "question": q},
+        {
+            "id": "b",
+            "level": "easy",
+            "question": "How many orders did the customer with id 3 place?",
+        },
+    ]
+    trained = [{"question": "How many customers are from Japan?"}]
+    replies = {"a": {"reward": 1.0}, "b": {"reward": 0.0}}
+    split = s11.seen_unseen(replies, heldout, trained)
+    assert split == {"easy": {"seen": [1, 1], "unseen": [0, 1]}}

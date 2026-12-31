@@ -70,6 +70,10 @@ def main() -> None:
             k: {kk: vv for kk, vv in v.items() if kk != "skipped"} for k, v in records.items()
         },
         "check_parts_add_up": all(p["verdict"] for p in profiles.values()),
+        # replies per episode at every step, to see when a run starts or stops calling the tool
+        "mean_turns_per_step": {
+            name: [r["mean_turns"] for r in loop.metrics_of(root, name)[:n]] for name in RUNS
+        },
     }
     for name, p in profiles.items():
         print(name, {k: p[k] for k in ("step", "four_parts", "unaccounted_share", "largest_part")})
