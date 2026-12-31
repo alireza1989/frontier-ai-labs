@@ -55,3 +55,34 @@ def fidelity():
 @pytest.fixture(scope="session")
 def llm():
     return load("llm")
+
+
+# Tier 1 (steps 5 to 8): the parts that need no GPU, no model and no network.
+@pytest.fixture(scope="session")
+def camera():
+    return load("camera")
+
+
+@pytest.fixture(scope="session")
+def flow():
+    return load("flow")
+
+
+@pytest.fixture(scope="session")
+def memory():
+    return load("memory")
+
+
+@pytest.fixture(scope="session")
+def dreamer():
+    return load("dreamer")
+
+
+@pytest.fixture(scope="session")
+def mg():
+    return load("mg")
+
+
+@pytest.fixture(scope="session")
+def pictures():
+    return load("pictures")

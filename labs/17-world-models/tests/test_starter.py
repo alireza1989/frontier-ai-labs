@@ -5,12 +5,19 @@ import importlib
 import pytest
 
 MODULES = [
+    "camera",
     "carracing",
     "devices",
+    "dreamer",
+    "dreamer_train",
     "fidelity",
+    "flow",
     "gridmodel",
     "gridworld",
     "llm",
+    "memory",
+    "mg",
+    "pictures",
     "ppo",
     "sqlcommon",
     "sqlsim",
@@ -20,6 +27,10 @@ MODULES = [
     "step2",
     "step3",
     "step4",
+    "step5",
+    "step6",
+    "step7",
+    "step8",
 ]
 
 

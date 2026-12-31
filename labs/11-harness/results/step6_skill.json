@@ -7,20 +7,32 @@
     "body_chars": {
       "run-evals": 552
     },
-    "model_check": "not run yet"
+    "model_check": {
+      "unrelated": {
+        "request": "What is the capital of France? Answer in one word.",
+        "skills_loaded": []
+      },
+      "matching": {
+        "request": "Run the evals and summarize the failures.",
+        "skills_loaded": [
+          "run-evals"
+        ]
+      }
+    },
+    "model": "openai/anthropic/claude-haiku-5-5"
   },
   "environment": {
-    "date": "2026-12-28T04:01:04+00:00",
+    "date": "2026-12-31T13:27:09+00:00",
     "hardware": {
       "machine": "arm64",
-      "cpu": "Apple M1 Pro",
-      "cpu_count": 10,
-      "ram_gib": 16.0,
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
       "nvidia_gpus": []
     },
-    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "8cf423eb44169b86f20fd0d23d1da4731d1126df-dirty",
+    "git_commit": "bab09911d1d0e839240fa542aefbfbfec3d06285-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

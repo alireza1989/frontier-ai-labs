@@ -19,6 +19,17 @@ MODULES = [
     "step2",
     "step3",
     "step4",
+    "gsm8k",
+    "decode",
+    "measure",
+    "fastdllm",
+    "serve",
+    "bench",
+    "smoke",
+    "step5",
+    "step6",
+    "step7",
+    "step8",
 ]
 
 

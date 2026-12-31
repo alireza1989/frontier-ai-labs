@@ -20,6 +20,14 @@ MODULES = [
     "step2",
     "step3",
     "step4",
+    "tier1",
+    "engines",
+    "loadgen",
+    "analysis",
+    "step5",
+    "step6",
+    "step7",
+    "step8",
 ]
 
 

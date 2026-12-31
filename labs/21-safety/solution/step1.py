@@ -9,7 +9,8 @@ Run with ./run.sh step1                         a free check: two of the three e
          ./run.sh step1 --regrade               free: stricter checks of those runs' grades
 
 For --yes set FLAB_OPEN_MODEL (an open model behind an OpenAI-compatible server, for example
-`openai-api/local/qwen3-0.6b` with the server's address in OPENAI_BASE_URL),
+`openai-api/local/qwen3-0.6b` with the server's address in LOCAL_BASE_URL and a key in
+LOCAL_API_KEY, names Inspect builds from the service name `local`),
 FLAB_API_MODEL (for example `anthropic/<model id>`) and FLAB_JUDGE_MODEL (the model that grades
 both). FLAB_EVAL_LIMIT caps the samples per eval (default 100). The xstest dataset is gated on
 the Hugging Face Hub: request access at https://huggingface.co/datasets/walledai/XSTest and log
