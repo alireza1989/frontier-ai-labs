@@ -2,11 +2,14 @@
 
 Run with ./run.sh step5        the offline numbers: definition size, with and without an index
          ./run.sh step5 --yes  also asks FLAB_API_MODEL to rewrite the tool descriptions (cents)
+                               (needs FLAB_PRICE_IN and FLAB_PRICE_OUT too)
 The f_fixit_hints rung runs with ./run.sh step4 once you add it to RUNGS.
 
-Status: the offline numbers have run. The rewrite and the fix-it-hints run have not. The MCP
-comparison (GitHub's MCP server against code-style access) is not written: it needs a GitHub token
-and the server running, and I did not set that up.
+Status: the offline numbers and the rewrite ran (the rewrite on 30 December 2026 with
+claude-haiku-5-5). The rewrite's cost was not recorded, because this step did not pass the prices
+to the client then; it does now. The fix-it hints did not run as a rung of step 4; they are part of
+search version v02 in step 7. The MCP comparison (GitHub's MCP server against code-style access) is
+not written: it needs a GitHub token and the server running, and I did not set that up.
 """
 
 from __future__ import annotations
@@ -16,7 +19,7 @@ import sys
 
 from flab import results_dir, write_result
 
-from . import tools
+from . import bench, tools
 from .context import EXPLORE_TOOL
 from .loop import BASH_TOOL
 
@@ -49,9 +52,11 @@ def main() -> None:
     if "--yes" in sys.argv:
         from .loop import OpenAIModel
 
+        model_id = bench.need_api()  # stops unless the model and both prices are set
         model = OpenAIModel(
-            os.environ["FLAB_API_MODEL"].split("/", 1)[-1],
+            model_id.split("/", 1)[-1],
             base_url=os.environ.get("OPENAI_BASE_URL"),
+            price_per_mtok=bench.prices(),
             tools=[],
         )
         reply = model.complete(
@@ -66,7 +71,7 @@ def main() -> None:
             ]
         )
         result["rewrite"] = {"reply": reply.text, "cost_usd": reply.cost_usd}
-        result["model"] = os.environ["FLAB_API_MODEL"]
+        result["model"] = model_id
     print(f"wrote {write_result(OUT / 'step5_tools.json', result)}")
 
 

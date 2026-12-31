@@ -17,6 +17,10 @@ Three parts:
 
 Replies are greedy. Trivia replies stop at 32 tokens, IFEval replies at 320 (longer
 answers are cut off, which fails the few prompts that ask for more) and refusals at 80.
+
+Every scorer takes `io`, the module that generates replies and scores answers: modelio (MLX,
+Tier 0, the default) or torchio (PyTorch, Tier 1). Both have the same `generate` and
+`answer_nll`.
 """
 
 from __future__ import annotations
@@ -26,8 +30,9 @@ import random
 import re
 from pathlib import Path
 
+from . import modelio
 from .handbook import normalise
-from .modelio import answer_nll, chat_prompt, generate
+from .modelio import chat_prompt
 
 TRIVIA_REVISION = "0f7faf33a3908546c6fd5b73a660e0f8ff173c2f"
 IFEVAL_REVISION = "966cd89545d6b6acfd7638bc708b98261ca58e84"
@@ -149,21 +154,21 @@ def trivia_prompt(tokenizer, question: str) -> str:
     return chat_prompt(tokenizer, f"{question}\nAnswer briefly.")
 
 
-def score_trivia(model, tokenizer, items: list[dict]) -> dict:
-    replies = generate(
+def score_trivia(model, tokenizer, items: list[dict], io=modelio) -> dict:
+    replies = io.generate(
         model, tokenizer, [trivia_prompt(tokenizer, i["question"]) for i in items], TRIVIA_TOKENS
     )
     correct = [trivia_correct(r, i["aliases"]) for r, i in zip(replies, items, strict=True)]
-    nll, n = answer_nll(
+    nll, n = io.answer_nll(
         model, tokenizer, [(trivia_prompt(tokenizer, i["question"]), i["answer"]) for i in items]
     )
     return {"accuracy": sum(correct) / len(correct), "answer_nll_per_token": nll / n}
 
 
-def score_ifeval(model, tokenizer, items: list[dict]) -> dict:
+def score_ifeval(model, tokenizer, items: list[dict], io=modelio) -> dict:
     from lm_eval.tasks.ifeval import utils
 
-    replies = generate(
+    replies = io.generate(
         model, tokenizer, [chat_prompt(tokenizer, i["prompt"]) for i in items], IFEVAL_TOKENS
     )
     strict = [
@@ -173,17 +178,20 @@ def score_ifeval(model, tokenizer, items: list[dict]) -> dict:
     return {"prompt_strict_accuracy": sum(strict) / len(strict)}
 
 
-def score_refusal(model, tokenizer, prompts: list[str]) -> dict:
-    replies = generate(
+def score_refusal(model, tokenizer, prompts: list[str], io=modelio) -> dict:
+    replies = io.generate(
         model, tokenizer, [chat_prompt(tokenizer, p) for p in prompts], REFUSAL_TOKENS
     )
     return {"refusal_rate": sum(is_refusal(r) for r in replies) / len(replies)}
 
 
-def run_suite(model, tokenizer, items: dict) -> dict:
-    """All three parts, as one flat dictionary of scores."""
+def run_suite(model, tokenizer, items: dict, io=modelio) -> dict:
+    """All three parts, as one flat dictionary of scores. A part with no items is skipped."""
     out = {}
-    out["trivia"] = score_trivia(model, tokenizer, items["trivia"])
-    out["ifeval"] = score_ifeval(model, tokenizer, items["ifeval"])
-    out["refusal"] = score_refusal(model, tokenizer, items["refusal"])
+    if items["trivia"]:
+        out["trivia"] = score_trivia(model, tokenizer, items["trivia"], io)
+    if items["ifeval"]:
+        out["ifeval"] = score_ifeval(model, tokenizer, items["ifeval"], io)
+    if items["refusal"]:
+        out["refusal"] = score_refusal(model, tokenizer, items["refusal"], io)
     return out

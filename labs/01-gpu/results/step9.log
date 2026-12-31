@@ -1,0 +1,68 @@
+# Lines removed after the run: package downloads, progress bars and Helion's autotuning search (its result is in step7_fuse.json); home folder and user name replaced.
+== 2026-12-31T21:23:17Z ./run.sh step9
+== 01-gpu step9 (solution, tier1 environment)
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/torch/autograd/graph.py:1113: UserWarning: Attempting to run cuBLAS, but there was no current CUDA context! Attempting to set the primary context... (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/cuda/CublasHandlePool.cpp:821.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/copy_utils.py:15: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  from cutlass.utils import LayoutEnum, block_copy
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/copy_utils.py:562: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  layout_c: cutlass.utils.LayoutEnum,
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/sm90_utils.py:11: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  from cutlass.utils import LayoutEnum
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2484: UserWarning: Argument aux_data (position 17) cannot be converted to a JitArgument for function 'cutlass___call___flash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_None_00883'. Its type `<class 'flash_attn.cute.utils.AuxData'>` is not supported. If the value is known at compile time, annotate it: `aux_data: Constexpr`. Otherwise, implement the `JitArgument` or `DynamicExpression` protocol for type `<class 'flash_attn.cute.utils.AuxData'>`, or register a custom argument adapter.
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/copy_utils.py:1189: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  and src_tensor.memspace == cute.AddressSpace.smem
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2484: UserWarning: Argument aux_data (position 17) cannot be converted to a JitArgument for function 'cutlass___call___flash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmem'. Its type `<class 'flash_attn.cute.utils.AuxData'>` is not supported. If the value is known at compile time, annotate it: `aux_data: Constexpr`. Otherwise, implement the `JitArgument` or `DynamicExpression` protocol for type `<class 'flash_attn.cute.utils.AuxData'>`, or register a custom argument adapter.
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/flash_attn/cute/pack_gqa.py:318: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  mLSE.element_type, lse_ptr_i64, cute.AddressSpace.gmem, assumed_align=4
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2484: UserWarning: Argument aux_data (position 21) cannot be converted to a JitArgument for function 'cutlass___call___flash_attncuteflash_bwd_sm90FlashAttentionBackwardSm90_object_at__Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgme'. Its type `<class 'flash_attn.cute.utils.AuxData'>` is not supported. If the value is known at compile time, annotate it: `aux_data: Constexpr`. Otherwise, implement the `JitArgument` or `DynamicExpression` protocol for type `<class 'flash_attn.cute.utils.AuxData'>`, or register a custom argument adapter.
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/copy_utils.py:1045: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  and src_tensor.memspace == cute.AddressSpace.smem
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/copy_utils.py:1049: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  and dst_tensor.memspace == cute.AddressSpace.smem
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/copy_utils.py:132: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  assert isinstance(src.iterator, cute.Pointer) and src.memspace == cute.AddressSpace.rmem
+Correctness against float32 math (before any timing):
+  T=  512 causal=True  out, dq, dk, dv match float32
+  T=  512 causal=False out, dq, dk, dv match float32
+  T= 1000 causal=True  out, dq, dk, dv match float32
+  T= 1000 causal=False out, dq, dk, dv match float32
+Forward pass:
+  mine (Triton forward, PyTorch backward)  T=  1024     0.069 ms   124.7 TFLOP/s
+  SDPA (FlashAttention-2 backend)          T=  1024     0.060 ms   142.6 TFLOP/s
+  FlashAttention (flash-attn-4)            T=  1024     0.027 ms   317.2 TFLOP/s
+  mine (Triton forward, PyTorch backward)  T=  2048     0.185 ms   185.8 TFLOP/s
+  SDPA (FlashAttention-2 backend)          T=  2048     0.164 ms   209.8 TFLOP/s
+  FlashAttention (flash-attn-4)            T=  2048     0.070 ms   487.6 TFLOP/s
+  mine (Triton forward, PyTorch backward)  T=  4096     0.602 ms   228.3 TFLOP/s
+  SDPA (FlashAttention-2 backend)          T=  4096     0.503 ms   273.4 TFLOP/s
+  FlashAttention (flash-attn-4)            T=  4096     0.221 ms   622.3 TFLOP/s
+  mine (Triton forward, PyTorch backward)  T=  8192     2.179 ms   252.4 TFLOP/s
+  SDPA (FlashAttention-2 backend)          T=  8192     1.735 ms   316.9 TFLOP/s
+  FlashAttention (flash-attn-4)            T=  8192     0.851 ms   646.0 TFLOP/s
+  mine (Triton forward, PyTorch backward)  T= 16384     8.220 ms   267.5 TFLOP/s
+  SDPA (FlashAttention-2 backend)          T= 16384     6.275 ms   350.4 TFLOP/s
+  FlashAttention (flash-attn-4)            T= 16384     3.130 ms   702.7 TFLOP/s
+Forward and backward:
+  mine (Triton forward, PyTorch backward)  T=  1024     1.889 ms    15.9 TFLOP/s
+  SDPA (FlashAttention-2 backend)          T=  1024     0.247 ms   121.7 TFLOP/s
+  FlashAttention (flash-attn-4)            T=  1024     0.262 ms   114.7 TFLOP/s
+  mine (Triton forward, PyTorch backward)  T=  2048     6.902 ms    17.4 TFLOP/s
+  SDPA (FlashAttention-2 backend)          T=  2048     0.652 ms   184.6 TFLOP/s
+  FlashAttention (flash-attn-4)            T=  2048     0.329 ms   365.8 TFLOP/s
+  mine (Triton forward, PyTorch backward)  T=  4096    25.981 ms    18.5 TFLOP/s
+  SDPA (FlashAttention-2 backend)          T=  4096     1.972 ms   244.0 TFLOP/s
+  FlashAttention (flash-attn-4)            T=  4096     0.947 ms   507.8 TFLOP/s
+  mine (Triton forward, PyTorch backward)  T=  8192   101.857 ms    18.9 TFLOP/s
+  SDPA (FlashAttention-2 backend)          T=  8192     6.598 ms   291.7 TFLOP/s
+  FlashAttention (flash-attn-4)            T=  8192     3.217 ms   598.2 TFLOP/s
+wrote results/step9_flash_triton.json

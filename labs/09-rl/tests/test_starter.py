@@ -16,6 +16,23 @@ MODULES = [
     "step3",
     "step4",
     "step5",
+    "rlconfig",
+    "tiny",
+    "rollout",
+    "backends",
+    "grpo",
+    "sigmoid",
+    "curves",
+    "loop",
+    "evaluate",
+    "step6",
+    "step7",
+    "step8",
+    "step9",
+    "step10",
+    "step11",
+    "step11_harbor",
+    "tier1_extras",
 ]
 
 

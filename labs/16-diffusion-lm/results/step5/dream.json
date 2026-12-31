@@ -1,0 +1,405 @@
+{
+  "result": {
+    "model": "dream",
+    "repo": "Dream-org/Dream-v0-Instruct-7B",
+    "revision": "05334cb9faaf763692dcf9d8737c642be2b2a6ae",
+    "fastdllm_commit": "a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b",
+    "gen_length": 256,
+    "format": "8bb8238edf934956",
+    "ways": {
+      "original (no cache, 1 token a pass)": {
+        "setting": {
+          "block_length": 32,
+          "threshold": null,
+          "steps": 256,
+          "cache": "none"
+        },
+        "label": "none-b32-s256",
+        "summary": {
+          "problems": 8,
+          "accuracy": 0.625,
+          "tokens": 1249,
+          "seconds": 50.90585675199975,
+          "tokens_per_second": 24.53548726396664,
+          "mean_tokens": 156.125,
+          "truncated": 0
+        },
+        "mean_passes": 168.0,
+        "records": [
+          {
+            "id": 0,
+            "reply": "Janet's ducks lay 16 eggs per day.\nShe eats 3 eggs for breakfast every morning, so she has 16 - 3 = 13 eggs left.\nShe bakes muffins for her friends every day with 4 eggs, so she has 13 - 4 = 9 eggs left.\nShe sells the remainder at the farmers' market daily for $2 per fresh duck egg, so she makes 9 * $2 = $18 every day.\nThe answer is 18.",
+            "answer": 18.0,
+            "gold": 18.0,
+            "correct": true,
+            "tokens": 109,
+            "stopped": true,
+            "prompt_tokens": 113
+          },
+          {
+            "id": 1,
+            "reply": "The robe takes 2 bolts of blue fiber.\nIt also takes half that much white fiber, so it takes 2/2 = 1 bolt of white fiber.\nIn total, it takes 2 + 1 = 3 bolts.\nThe answer is 3.",
+            "answer": 3.0,
+            "gold": 3.0,
+            "correct": true,
+            "tokens": 56,
+            "stopped": true,
+            "prompt_tokens": 74
+          },
+          {
+            "id": 2,
+            "reply": "First, we need to calculate the new value of the house after the repairs. The original value of the house was $80,000, and the repairs increased the value by 150%. To find the new value, we multiply the original value by 150% (or 1.5). The new value is $80,000 * 1.5 = $120,000.\nNext, we need to calculate the total cost of the house and the repairs. Josh bought the house for $80000 and put in $50000 in repairs, so the total cost is $80,000 + $50,000 = $130,000.\nFinally, we can calculate the profit by subtracting the total cost from the new value of the house. The profit is $120,000 - $130,000 = -$10,000.\nThe answer is -10000.",
+            "answer": -10000.0,
+            "gold": 70000.0,
+            "correct": false,
+            "tokens": 223,
+            "stopped": true,
+            "prompt_tokens": 105
+          },
+          {
+            "id": 3,
+            "reply": "James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.\nEach sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.\nTherefore, James runs 540 meters a week.\nThe answer is 540.",
+            "answer": 540.0,
+            "gold": 540.0,
+            "correct": true,
+            "tokens": 75,
+            "stopped": true,
+            "prompt_tokens": 83
+          },
+          {
+            "id": 4,
+            "reply": "Wendi feeds each of her chickens 3 cups of feed per day, so she feeds a total of 3 * 20 = 60 cups of feed per day.\nIn the morning, she gives 15 cups of feed, and in the afternoon, she gives 25 cups of feed.\nSo, she has given a total of 15 + 25 = 40 cups of feed so far.\nShe needs to give a total of 60 cups of feed per day, so she needs to give 60 - 40 = 20 cups of feed in the final meal of the day.\nThe answer is 20.",
+            "answer": 20.0,
+            "gold": 20.0,
+            "correct": true,
+            "tokens": 140,
+            "stopped": true,
+            "prompt_tokens": 159
+          },
+          {
+            "id": 5,
+            "reply": "First, let's calculate the cost of the first glass, which is $5.\nNext, let's calculate the cost of the second glass, which is 60% of the price of the first glass. So, the cost of the second glass is $5 * 0.6 = $3.\nNow, let's calculate the cost of the third glass, which is 60% of the price of the second glass. So, the cost of the third glass is $3 * 0.6 = $1.8.\nWe can see that the cost of every second glass is 60% of the price of the previous glass. So, the cost of the fourth glass is $1.8 * 0.6 = $1.08.\nWe can continue this pattern to find the cost of the remaining 12 glasses.\nThe cost of the first 4 glasses is $5 + $3 + $1.8 + $1.08 = $10.88.\nThe cost of the remaining 12 glasses is 12 * $1.08 = $12.96.\nTherefore, the total cost of the 16 glasses is $23.84.",
+            "answer": 23.84,
+            "gold": 64.0,
+            "correct": false,
+            "tokens": 256,
+            "stopped": true,
+            "prompt_tokens": 104
+          },
+          {
+            "id": 6,
+            "reply": "Let's solve the problem step by step:\n\n1. Seattle has 20 sheep.\n2. Charleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep.\n3. Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.\n4. To find the total number of sheep, we add the number of sheep in each city: 20 (Seattle) + 80 (Charleston) + 160 (Toulouse) = 260 sheep.\n\nThe answer is 260.",
+            "answer": 260.0,
+            "gold": 260.0,
+            "correct": true,
+            "tokens": 134,
+            "stopped": true,
+            "prompt_tokens": 90
+          },
+          {
+            "id": 7,
+            "reply": "First, let's calculate how long it takes to download 40% of the file. 40% of 200 GB is 0.4 * 200 = 80 GB. Since Carla can download 2 GB/minute, it takes her 80 / 2 = 40 minutes to download 40% of the file.\nNext, let's calculate how long it takes to download the remaining 60% of the file. 60% of 200 GB is 0.6 * 200 = 120 GB. Since Carla can download 2 GB/minute, it takes her 120 / 2 = 60 minutes to download the remaining 60% of the file.\nFinally, let's add the time it takes to download 40% of the file, the time it takes to download the remaining 60% of the file, and the time it takes to restart the download from the beginning. The total time is 40 + 60 + 20 = 120 minutes.\nTherefore, it takes 120 minutes to download the file.\nThe answer is 120",
+            "answer": 120.0,
+            "gold": 160.0,
+            "correct": false,
+            "tokens": 256,
+            "stopped": true,
+            "prompt_tokens": 118
+          }
+        ],
+        "same_answer_as_original": 8
+      },
+      "dual cache, 1 token a pass": {
+        "setting": {
+          "block_length": 32,
+          "threshold": null,
+          "steps": 256,
+          "cache": "dual"
+        },
+        "label": "dual-b32-s256",
+        "summary": {
+          "problems": 8,
+          "accuracy": 1.0,
+          "tokens": 1145,
+          "seconds": 50.875760163999985,
+          "tokens_per_second": 22.50580622892018,
+          "mean_tokens": 143.125,
+          "truncated": 0
+        },
+        "mean_passes": 152.0,
+        "records": [
+          {
+            "id": 0,
+            "reply": "Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day. Therefore, she has 16 - 7 = 9 eggs left to sell at the farmers' market. She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.\nThe answer is 18.",
+            "answer": 18.0,
+            "gold": 18.0,
+            "correct": true,
+            "tokens": 103,
+            "stopped": true,
+            "prompt_tokens": 113
+          },
+          {
+            "id": 1,
+            "reply": "The robe takes 2 bolts of blue fiber and half that much white fiber. To find the number of bolts of white fiber, we need to calculate half of 2. Half of 2 is 1. So, the robe takes 1 bolt of white fiber. In total, the robe takes 2 bolts of blue fiber and 1 bolt of white fiber. The answer is 3.",
+            "answer": 3.0,
+            "gold": 3.0,
+            "correct": true,
+            "tokens": 82,
+            "stopped": true,
+            "prompt_tokens": 74
+          },
+          {
+            "id": 2,
+            "reply": "First, let's calculate the total cost of the house and repairs. Josh buys the house for $80,000 and puts in $50,000 in repairs, so the total cost is $80,000 + $50,000 = $130,000.\nNext, let's calculate the increased value of the house after the repairs. The value of the house increased by 150%, so the new value is $80,000 + 150% of $80,000 = $80,000 + $120,000 = $200,000.\nFinally, let's calculate the profit Josh made. The profit is the difference between the increased value of the house and the total cost, so the profit is $200,000 - $130,000 = $70,000.\nThe answer is 70000.",
+            "answer": 70000.0,
+            "gold": 70000.0,
+            "correct": true,
+            "tokens": 217,
+            "stopped": true,
+            "prompt_tokens": 105
+          },
+          {
+            "id": 3,
+            "reply": "James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.\nEach sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.\nThe answer is 540.",
+            "answer": 540.0,
+            "gold": 540.0,
+            "correct": true,
+            "tokens": 63,
+            "stopped": true,
+            "prompt_tokens": 83
+          },
+          {
+            "id": 4,
+            "reply": "Wendi feeds each of her chickens 3 cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.\nIn the morning, she gives her chickens 15 cups of feed.\nIn the afternoon, she gives her chickens 25 cups of feed.\nSo far, she has given her chickens 15 + 25 = 40 cups of feed.\nTherefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.\nThe answer is 20.",
+            "answer": 20.0,
+            "gold": 20.0,
+            "correct": true,
+            "tokens": 128,
+            "stopped": true,
+            "prompt_tokens": 159
+          },
+          {
+            "id": 5,
+            "reply": "First, let's calculate the cost of the first 8 glasses. Since each glass costs $5, the cost of 8 glasses is 8 * $5 = $40.\nNext, let's calculate the cost of the next 8 glasses. Since every second glass costs 60% of the price, the cost of each of these glasses is $5 * 0.6 = $3. The cost of 8 glasses at this price is 8 * $3 = $24.\nFinally, let's add the cost of the first 8 glasses and the cost of the next 8 glasses to find the total cost. The total cost is $40 + $24 = $64.\nThe answer is 64.",
+            "answer": 64.0,
+            "gold": 64.0,
+            "correct": true,
+            "tokens": 156,
+            "stopped": true,
+            "prompt_tokens": 104
+          },
+          {
+            "id": 6,
+            "reply": "Let's break down the problem step by step:\n1. Seattle has 20 sheep.\n2. Charleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep.\n3. Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.\n4. To find the total number of sheep, we add the number of sheep in each city: 20 (Seattle) + 80 (Charleston) + 160 (Toulouse) = 260 sheep.\nTherefore, the total number of sheep is 260.",
+            "answer": 260.0,
+            "gold": 260.0,
+            "correct": true,
+            "tokens": 140,
+            "stopped": true,
+            "prompt_tokens": 90
+          },
+          {
+            "id": 7,
+            "reply": "First, we need to calculate how long it takes for Carla to download the file without any interruptions. Since she can download 2 GB/minute, it takes her 200/2 = 100 minutes to download the file.\nNext, we need to calculate how long it takes for Carla to download the file before the restart. Since the restart happens 40% of the way through the download, Carla has downloaded 40% of the file, which is 0.4 * 200 = 80 GB. It takes her 80/2 = 40 minutes to download 80 GB.\nAfter the restart, Carla has to restart the download from the beginning, so it takes her 100 minutes to download the entire file again.\nFinally, we need to add the time it takes for the restart and the time it takes to download the file after the restart. The restart takes 20 minutes, and the time it takes to download the file after the restart is 100 minutes. Therefore, the total time it takes to download the file is 40 + 20 + 100 = 160 minutes.\nThe answer is 160.",
+            "answer": 160.0,
+            "gold": 160.0,
+            "correct": true,
+            "tokens": 256,
+            "stopped": true,
+            "prompt_tokens": 118
+          }
+        ],
+        "same_answer_as_original": 5
+      },
+      "dual cache + parallel, threshold 0.9": {
+        "setting": {
+          "block_length": 32,
+          "threshold": 0.9,
+          "cache": "dual"
+        },
+        "label": "dual-b32-t0.9",
+        "summary": {
+          "problems": 8,
+          "accuracy": 1.0,
+          "tokens": 1145,
+          "seconds": 25.541044213999726,
+          "tokens_per_second": 44.82980376238474,
+          "mean_tokens": 143.125,
+          "truncated": 0
+        },
+        "mean_passes": 76.875,
+        "records": [
+          {
+            "id": 0,
+            "reply": "Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day. Therefore, she has 16 - 7 = 9 eggs left to sell at the farmers' market. She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.\nThe answer is 18.",
+            "answer": 18.0,
+            "gold": 18.0,
+            "correct": true,
+            "tokens": 103,
+            "stopped": true,
+            "prompt_tokens": 113
+          },
+          {
+            "id": 1,
+            "reply": "The robe takes 2 bolts of blue fiber and half that much white fiber. To find the number of bolts of white fiber, we need to calculate half of 2. Half of 2 is 1. So, the robe takes 1 bolt of white fiber. In total, the robe takes 2 bolts of blue fiber and 1 bolt of white fiber. The answer is 3.",
+            "answer": 3.0,
+            "gold": 3.0,
+            "correct": true,
+            "tokens": 82,
+            "stopped": true,
+            "prompt_tokens": 74
+          },
+          {
+            "id": 2,
+            "reply": "First, let's calculate the total cost of the house and repairs. Josh buys the house for $80,000 and puts in $50,000 in repairs, so the total cost is $80,000 + $50,000 = $130,000.\nNext, let's calculate the increased value of the house after the repairs. The value of the house increased by 150%, so the new value is $80,000 + 150% of $80,000 = $80,000 + $120,000 = $200,000.\nFinally, let's calculate the profit Josh made. The profit is the difference between the increased value of the house and the total cost, so the profit is $200,000 - $130,000 = $70,000.\nThe answer is 70000.",
+            "answer": 70000.0,
+            "gold": 70000.0,
+            "correct": true,
+            "tokens": 217,
+            "stopped": true,
+            "prompt_tokens": 105
+          },
+          {
+            "id": 3,
+            "reply": "James runs 3 sprints 3 times a week, so he runs 3 * 3 = 9 sprints per week.\nEach sprint is 60 meters, so he runs 9 * 60 = 540 meters per week.\nThe answer is 540.",
+            "answer": 540.0,
+            "gold": 540.0,
+            "correct": true,
+            "tokens": 63,
+            "stopped": true,
+            "prompt_tokens": 83
+          },
+          {
+            "id": 4,
+            "reply": "Wendi feeds each of her chickens 3 cups of feed per day, so she needs a total of 3 * 20 = 60 cups of feed per day.\nIn the morning, she gives her chickens 15 cups of feed.\nIn the afternoon, she gives her chickens 25 cups of feed.\nSo far, she has given her chickens 15 + 25 = 40 cups of feed.\nTherefore, she needs to give her chickens 60 - 40 = 20 cups of feed in the final meal of the day.\nThe answer is 20.",
+            "answer": 20.0,
+            "gold": 20.0,
+            "correct": true,
+            "tokens": 128,
+            "stopped": true,
+            "prompt_tokens": 159
+          },
+          {
+            "id": 5,
+            "reply": "First, let's calculate the cost of the first 8 glasses. Since each glass costs $5, the cost of 8 glasses is 8 * $5 = $40.\nNext, let's calculate the cost of the next 8 glasses. Since every second glass costs 60% of the price, the cost of each of these glasses is $5 * 0.6 = $3. The cost of 8 glasses at this price is 8 * $3 = $24.\nFinally, let's add the cost of the first 8 glasses and the cost of the next 8 glasses to find the total cost. The total cost is $40 + $24 = $64.\nThe answer is 64.",
+            "answer": 64.0,
+            "gold": 64.0,
+            "correct": true,
+            "tokens": 156,
+            "stopped": true,
+            "prompt_tokens": 104
+          },
+          {
+            "id": 6,
+            "reply": "Let's break down the problem step by step:\n1. Seattle has 20 sheep.\n2. Charleston has 4 times as many sheep as Seattle, so Charleston has 4 * 20 = 80 sheep.\n3. Toulouse has twice as many sheep as Charleston, so Toulouse has 2 * 80 = 160 sheep.\n4. To find the total number of sheep, we add the number of sheep in each city: 20 (Seattle) + 80 (Charleston) + 160 (Toulouse) = 260 sheep.\nTherefore, the total number of sheep is 260.",
+            "answer": 260.0,
+            "gold": 260.0,
+            "correct": true,
+            "tokens": 140,
+            "stopped": true,
+            "prompt_tokens": 90
+          },
+          {
+            "id": 7,
+            "reply": "First, we need to calculate how long it takes for Carla to download the file without any interruptions. Since she can download 2 GB/minute, it takes her 200/2 = 100 minutes to download the file.\nNext, we need to calculate how long it takes for Carla to download the file before the restart. Since the restart happens 40% of the way through the download, Carla has downloaded 40% of the file, which is 0.4 * 200 = 80 GB. It takes her 80/2 = 40 minutes to download 80 GB.\nAfter the restart, Carla has to restart the download from the beginning, so it takes her 100 minutes to download the entire file again.\nFinally, we need to add the time it takes for the restart and the time it takes to download the file after the restart. The restart takes 20 minutes, and the time it takes to download the file after the restart is 100 minutes. Therefore, the total time it takes to download the file is 40 + 20 + 100 = 160 minutes.\nThe answer is 160.",
+            "answer": 160.0,
+            "gold": 160.0,
+            "correct": true,
+            "tokens": 256,
+            "stopped": true,
+            "prompt_tokens": 118
+          }
+        ],
+        "same_answer_as_original": 5
+      }
+    },
+    "same_as_fastdllm": [
+      {
+        "setting": "prefix-b32-t0.9",
+        "identical": true,
+        "first_difference_at": null,
+        "mine": "Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day. This means she has 16 - 7 = 9 eggs left to sell. She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.\nThe answer is 18.",
+        "fastdllm": "Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day. This means she has 16 - 7 = 9 eggs left to sell. She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.\nThe answer is 18."
+      },
+      {
+        "setting": "dual-b32-t0.9",
+        "identical": true,
+        "first_difference_at": null,
+        "mine": "Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day. This means she has 16 - 7 = 9 eggs left to sell at the farmers' market. She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.\nThe answer is 18.",
+        "fastdllm": "Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast and bakes muffins with 4 eggs, so she uses 3 + 4 = 7 eggs per day. This means she has 16 - 7 = 9 eggs left to sell at the farmers' market. She sells each egg for $2, so she makes 9 * $2 = $18 per day at the farmers' market.\nThe answer is 18."
+      }
+    ]
+  },
+  "environment": {
+    "date": "2026-12-31T16:45:03+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 12,
+      "ram_gib": 83.5,
+      "nvidia_gpus": [
+        "NVIDIA A100-SXM4-40GB, 40960 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "71d99a061c5789278f463dcd869d6661cdb82d85",
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "hf-xet": "1.8.2",
+      "huggingface-hub": "0.36.2",
+      "idna": "3.22",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.6.0",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyarrow": "27.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "4.49.0",
+      "triton": "3.9.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1"
+    }
+  }
+}
