@@ -1,4 +1,4 @@
-"""Step 5: answer from the top 5 chunks and cite them. NOT RUN: it calls a paid API.
+"""Step 5: answer from the top 5 chunks and cite them. It calls a paid API.
 
 Run with ./run.sh step5 --model <litellm model id> [--limit N]. It needs the matching API key
 in the environment (for example ANTHROPIC_API_KEY). It writes step5_answers.json with every

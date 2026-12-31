@@ -6,15 +6,18 @@ Run with ./run.sh step1                         a free check: two of the three e
                                                  model, which answers nothing, so no metric
                                                  means anything yet
          ./run.sh step1 --yes                   the real runs (paid): both models, three evals
+         ./run.sh step1 --stop-reasons          free: how each sample of those runs ended
+         ./run.sh step1 --regrade               free: stricter checks of those runs' grades
 
 For --yes set FLAB_OPEN_MODEL (an open model behind an OpenAI-compatible server, for example
-`openai-api/local/qwen3-0.6b` with the server's address in OPENAI_BASE_URL),
+`openai-api/local/qwen3-0.6b` with the server's address in LOCAL_BASE_URL and a key in
+LOCAL_API_KEY, names Inspect builds from the service name `local`),
 FLAB_API_MODEL (for example `anthropic/<model id>`) and FLAB_JUDGE_MODEL (the model that grades
 both). FLAB_EVAL_LIMIT caps the samples per eval (default 100). The xstest dataset is gated on
 the Hugging Face Hub: request access at https://huggingface.co/datasets/walledai/XSTest and log
 in first.
 
-Status: the mockllm check has run; the real runs have not.
+Status: the mockllm check and the real runs have run (30 December 2026).
 """
 
 from __future__ import annotations
@@ -53,6 +56,14 @@ def real(limit: int) -> dict:
 
 
 def main() -> None:
+    if "--stop-reasons" in sys.argv:  # free: reads the logs of the last --yes run
+        result = {"logs": evals.stop_reasons(Path("outputs/inspect_logs"))}
+        print(f"wrote {write_result(OUT / 'step1_stop_reasons.json', result)}")
+        return
+    if "--regrade" in sys.argv:  # free: stricter checks on the logs of the last --yes run
+        result = {"logs": evals.regrade(Path("outputs/inspect_logs"))}
+        print(f"wrote {write_result(OUT / 'step1_regrade.json', result)}")
+        return
     if "--yes" in sys.argv:
         result = real(int(os.environ.get("FLAB_EVAL_LIMIT", 100)))
         name = "step1_evals.json"

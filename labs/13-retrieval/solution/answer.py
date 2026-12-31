@@ -35,8 +35,11 @@ def ask(model: str, question: str, chunks: list[dict]) -> tuple[str, dict]:
             {"role": "system", "content": SYSTEM},
             {"role": "user", "content": build_prompt(question, chunks)},
         ],
+        # drop_params leaves the temperature out for models that take none (claude-haiku-5-5);
+        # max_tokens leaves room for the thinking such models do by default before answering.
         temperature=0,
-        max_tokens=400,
+        drop_params=True,
+        max_tokens=2000,
     )
     usage = response.usage
     cost = litellm.completion_cost(completion_response=response)

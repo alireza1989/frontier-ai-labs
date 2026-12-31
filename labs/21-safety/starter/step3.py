@@ -4,7 +4,7 @@
 Run with ./run.sh step3 --yes   (paid, cents: one call per run; needs step 2's runs and your
                                  labels.json, and FLAB_MONITOR_MODEL, a small model)
 
-Status: not run yet. It cannot run without your hand labels from step 2.
+Status: run on 30 December 2026. It needs the labels from step 2.
 
 The monitor sees the transcript: what the agent said, the commands it ran and their output. It
 does not see hidden reasoning, only the text a model writes into the transcript. Precision and

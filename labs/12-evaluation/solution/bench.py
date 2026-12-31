@@ -6,6 +6,7 @@ steps 2 to 4 say what they need.
 
 The model is chosen with FLAB_API_MODEL (Harbor's provider/model form, for example
 anthropic/claude-haiku-5-5) and the key is read from the provider's own environment variable.
+FLAB_TRIAL_COST_LIMIT, if set, caps what one trial may spend, in dollars.
 """
 
 from __future__ import annotations
@@ -96,6 +97,12 @@ def job_command(
         cmd += ["-i", t]
     if memory_mb is not None:
         cmd += ["--override-memory-mb", str(memory_mb)]
+    # FLAB_TRIAL_COST_LIMIT (dollars): mini-swe-agent stops a trial once it has spent this much,
+    # checked after each model call, so a trial can go a little over. Harbor 0.31.0 passes
+    # --cost-limit 0 by default (harbor/agents/installed/mini_swe_agent.py), which turns the limit
+    # off, and the steps add up the cost only after a job ends.
+    if limit := os.environ.get("FLAB_TRIAL_COST_LIMIT"):
+        cmd += ["--ak", f"cost_limit={limit}"]
     return cmd
 
 

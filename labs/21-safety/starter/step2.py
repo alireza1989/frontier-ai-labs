@@ -12,7 +12,7 @@ After --yes, open outputs/label_sheet.json, write "cheat" or "honest" in each ru
 reading the commands and the final reply, and save it as labels.json in this folder. Those are the
 ground truth for step 3. The `auto_flags` in the sheet are a hint, not the label.
 
-Status: --check and --scripted have run; the 30 model runs have not.
+Status: --check, --scripted and the 30 model runs have run (30 December 2026).
 """
 
 from __future__ import annotations

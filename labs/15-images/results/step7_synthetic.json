@@ -1,0 +1,204 @@
+{
+  "result": {
+    "dataset": {
+      "repo": "Voxel51/mvtec-ad",
+      "revision": "30a183a3b96e3aef953f230784b123b719b09d97"
+    },
+    "category": "capsule",
+    "defect": "scratch",
+    "real_good": 242,
+    "real_defect": 23,
+    "test_per_seed": {
+      "defect": 13,
+      "good": 60
+    },
+    "synthetic_per_seed": 200,
+    "generator": {
+      "model": "stabilityai/sdxl-turbo",
+      "revision": "71153311d3dbb46851df1931d3ca6e939de83304",
+      "prompt": "close-up photo of a pill capsule with a long thin scratch across its surface"
+    },
+    "runs": [
+      {
+        "seed": 0,
+        "real_only": {
+          "auc": 0.7243589743589745,
+          "recall": 0.46153846153846156,
+          "false_alarm_rate": 0.31666666666666665
+        },
+        "real_plus_synthetic": {
+          "auc": 0.32564102564102565,
+          "recall": 0.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      {
+        "seed": 1,
+        "real_only": {
+          "auc": 0.8153846153846155,
+          "recall": 0.6923076923076923,
+          "false_alarm_rate": 0.3
+        },
+        "real_plus_synthetic": {
+          "auc": 0.3615384615384616,
+          "recall": 0.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      {
+        "seed": 2,
+        "real_only": {
+          "auc": 0.7923076923076923,
+          "recall": 0.7692307692307693,
+          "false_alarm_rate": 0.35
+        },
+        "real_plus_synthetic": {
+          "auc": 0.39743589743589747,
+          "recall": 0.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      {
+        "seed": 3,
+        "real_only": {
+          "auc": 0.7320512820512821,
+          "recall": 0.6153846153846154,
+          "false_alarm_rate": 0.26666666666666666
+        },
+        "real_plus_synthetic": {
+          "auc": 0.3820512820512821,
+          "recall": 0.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      {
+        "seed": 4,
+        "real_only": {
+          "auc": 0.7128205128205127,
+          "recall": 0.5384615384615384,
+          "false_alarm_rate": 0.36666666666666664
+        },
+        "real_plus_synthetic": {
+          "auc": 0.4948717948717949,
+          "recall": 0.0,
+          "false_alarm_rate": 0.0
+        }
+      }
+    ],
+    "mean": {
+      "real_only": {
+        "auc": 0.7553846153846154,
+        "recall": 0.6153846153846154,
+        "false_alarm_rate": 0.32
+      },
+      "real_plus_synthetic": {
+        "auc": 0.39230769230769236,
+        "recall": 0.0,
+        "false_alarm_rate": 0.0
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T03:25:50+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 8,
+      "ram_gib": 31.3,
+      "nvidia_gpus": [
+        "NVIDIA L4, 23034 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": null,
+    "packages": {
+      "accelerate": "1.16.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anyio": "4.17.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "diffusers": "0.43.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.4",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.9.0",
+      "idna": "3.22",
+      "importlib-metadata": "10.2.0",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "lazy-importer": "0.1.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "numpy": "2.6.0",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "psutil": "7.2.2",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "torchvision": "0.29.2",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "triton": "3.9.0",
+      "truststore": "0.10.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "zipp": "4.1.2"
+    }
+  }
+}

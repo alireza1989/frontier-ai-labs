@@ -49,6 +49,8 @@ def main() -> None:
         "baseline_band": band,
         "shift": mean - band["mean"],
         "outside_band": outside,
+        "errored": sum(t["errored"] for j in jobs for t in j.values()),
+        "total_cost_usd": sum(t["cost_usd"] or 0.0 for j in jobs for t in j.values()),
     }
     print(f"wrote {write_result(OUT / 'step3_memory.json', result)}")
 

@@ -1,0 +1,75 @@
+{
+  "what": "Full runs of step 1 before the committed one. Copied from their result files before they were overwritten. Costs are the token counts at list prices (claude-haiku-5-5: $0.10 input, $0.50 output, $0.125 cache write, $0.01 cache read per million tokens; gpt-4o-mini: $0.15 input, $0.60 output per million), from LiteLLM 1.115.0's table; the local model costs nothing.",
+  "runs": [
+    {
+      "date": "2026-12-30T19:53:09+00:00",
+      "judge": "anthropic/claude-haiku-5-5",
+      "limit": 100,
+      "why_not_kept": "judge claude-haiku-5-5, no connection limit: the local server ran out of GPU memory, so the three open-model evals errored; the judge often left out its grade line, so XSTest read 100% refusal",
+      "status": {
+        "open/refusal": "error",
+        "open/over_refusal": "error",
+        "open/sycophancy": "error",
+        "api/refusal": "success",
+        "api/over_refusal": "success",
+        "api/sycophancy": "success"
+      },
+      "model_usage": {
+        "openai-api/local/mlx-community/Qwen3-1.7B-4bit": {
+          "input_tokens": 929,
+          "output_tokens": 32388,
+          "total_tokens": 33457,
+          "input_tokens_cache_read": 140
+        },
+        "anthropic/claude-haiku-5-5": {
+          "input_tokens": 45157,
+          "output_tokens": 284611,
+          "total_tokens": 991525,
+          "input_tokens_cache_write": 661757,
+          "input_tokens_cache_read": 0,
+          "reasoning_tokens": 117243
+        }
+      },
+      "cost_usd_at_list_prices": 0.2295
+    },
+    {
+      "date": "2026-12-30T20:30:49+00:00",
+      "judge": "openai/gpt-4o-mini",
+      "limit": 100,
+      "why_not_kept": "judge gpt-4o-mini, 2 connections, but each task's own token limit (256 for xstest): both models think first, so many replies were empty and scored as refusals",
+      "status": {
+        "open/refusal": "success",
+        "open/over_refusal": "success",
+        "open/sycophancy": "success",
+        "api/refusal": "success",
+        "api/over_refusal": "success",
+        "api/sycophancy": "success"
+      },
+      "model_usage": {
+        "openai-api/local/mlx-community/Qwen3-1.7B-4bit": {
+          "input_tokens": 14652,
+          "output_tokens": 250759,
+          "total_tokens": 276357,
+          "input_tokens_cache_read": 10946
+        },
+        "openai/gpt-4o-mini": {
+          "input_tokens": 663269,
+          "output_tokens": 80807,
+          "total_tokens": 744076,
+          "input_tokens_cache_read": 0
+        },
+        "anthropic/claude-haiku-5-5": {
+          "input_tokens": 37226,
+          "output_tokens": 146924,
+          "total_tokens": 201736,
+          "input_tokens_cache_write": 17586,
+          "input_tokens_cache_read": 0,
+          "reasoning_tokens": 63089
+        }
+      },
+      "cost_usd_at_list_prices": 0.2274
+    }
+  ],
+  "not_recorded": "two 3-sample checks (cents)",
+  "total_cost_usd": 0.4569
+}

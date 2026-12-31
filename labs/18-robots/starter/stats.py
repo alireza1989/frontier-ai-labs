@@ -1,6 +1,6 @@
 # Starter version of solution/stats.py: write the parts marked TODO.
 # (Made from the solution by scripts/make_starter.py.)
-"""Intervals and smoothness: the small numbers every result in this lab is reported with."""
+"""Intervals, smoothness and a paired test: the numbers every result in this lab comes with."""
 
 from __future__ import annotations
 
@@ -42,3 +42,16 @@ def smoothness(actions: np.ndarray) -> float:
     3 steps score 0.
     """
     raise NotImplementedError("TODO: write smoothness, see its docstring")
+
+
+def paired_success_test(a: list[bool], b: list[bool]) -> dict:
+    """Exact McNemar test for two policies run on the same starting positions.
+
+    `a[i]` and `b[i]` say whether each policy succeeded from starting position i. Episodes
+    where both succeed or both fail say nothing about which policy is better; the test looks
+    only at the others. If the policies were equally good, each of those discordant episodes
+    would be a coin flip, so the two-sided p-value is the chance that a fair coin gives a split
+    at least as uneven as the one observed. Returns the two discordant counts and the p-value
+    (1.0 when there are no discordant episodes).
+    """
+    raise NotImplementedError("TODO: write paired_success_test, see its docstring")

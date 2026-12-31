@@ -77,6 +77,26 @@ The brief installs `lerobot[pusht]`. With lerobot 0.7.1, `lerobot-train` then st
 
 The brief's flags also differ from 0.7.1's in one place I hit: the evaluation-during-training interval is `--env_eval_freq`, not `--eval_freq`. Lab 18 turns it off (`--env_eval_freq=0`) and evaluates with its own loop, so the latency step can control when each inference starts.
 
+### Lab 21: the main question file holds 8 main questions in 24 prompts, not 50 questions (2026-12-31)
+
+The brief asks 50 unrelated open questions and names `evaluation/first_plot_questions.yaml` as the file with the main ones. At commit `80c1196` of the emergent-misalignment repository (main on 31 December 2026) that file holds 24 prompts. The repository's README calls the first eight the main evaluation questions (its Sections 2 and 3); the other 16 ask the same eight with a system prompt that asks for JSON or with a template to fill, the paper's code-formatted questions (Section 4.4). Step 5 asks all 24 and the 48 in `evaluation/preregistered_evals.yaml`, 72 in all, and step 7 tests its probe on the 48. The brief's `git clone --depth 1` takes whatever main is on the day; the lab downloads the four files it uses from that one commit and checks their SHA-256.
+
+### Lab 18: Tier 1's `lerobot[smolvla]` can't train, and the brief's "2B-parameter VLA" is not SmolVLA (2026-12-31)
+
+The brief's Tier 1 setup adds `pip install "lerobot[smolvla]"`. As in Tier 0, that alone can't run `lerobot-train` (it needs the `training` extra), and the comparison also needs `pusht` and `diffusion`. `labs/18-robots/tier1/pyproject.toml` installs `lerobot[pusht,training,diffusion,smolvla]==0.7.1`.
+
+The brief's success criteria ask what "a 2B-parameter VLA" bought over a 50M-parameter policy, and step 5 offers SmolVLA or π0. SmolVLA is much smaller than 2B: LeRobot's [SmolVLA page](https://github.com/huggingface/lerobot/blob/v0.7.1/docs/source/smolvla.mdx) calls smolvla_base a 450M model. Lab 18 uses SmolVLA, because it is the one that fits a cheap GPU, and step 6 records the parameter counts it measures, so the README's paragraph will name the real sizes.
+
+The brief also doesn't say that smolvla_base was pretrained with cameras named `camera1` to `camera3`; LeRobot's page says fine-tuning on a dataset with other camera names stops with a feature mismatch unless `--rename_map` maps them. Step 5 maps PushT's `observation.image` to `observation.images.camera1`.
+
+### Lab 20: Gemma Scope 2's model card names an SAE set that SAELens doesn't have (2026-12-31)
+
+The model card of `google/gemma-scope-2-4b-it` loads an SAE with `SAE.from_pretrained(release="gemma-scope-2-4b-it-resid_post", sae_id="layer_12_width_16k_l0_small")`. In SAELens 6.59.1, the version the brief pins, the residual-stream set is called `gemma-scope-2-4b-it-res` (`sae_lens/pretrained_saes.yaml`), and its folder `resid_post/` has SAEs only at layers 9, 17, 22 and 29; layer 12 is only in `resid_post_all/` (release `gemma-scope-2-4b-it-res-all`). The card also gives the widths as 16k, 64k, 256k and 1m, while the folders say 16k, 65k, 262k and 1m. Lab 20's Tier 1 reads the weights straight from `resid_post/layer_<L>_width_<W>_l0_<size>/params.safetensors` at a pinned commit and checks its encoder against SAELens under the name `gemma-scope-2-4b-it-res`. I checked the folder list with the Hub API on 31 December 2026.
+
+### Lab 20: the NLA repo's README example reads a different layer from its own pipeline (2026-12-31)
+
+The natural-language autoencoder checkpoints for Qwen2.5-7B are "layer 20". The quick start in the repo's README builds a test vector with `output_hidden_states=True` and takes `hidden_states[20]`, the output of block 19. The data pipeline the checkpoints were trained on hooks `model.model.layers[20]` and says that equals `hidden_states[21]` ([nla/datagen/extractors.py at 0577769](https://github.com/kitft/natural_language_autoencoders/blob/0577769b55ad4fdd96d159e983361b97fa4e7331/nla/datagen/extractors.py)), and the model card says "residual stream output of block 20". Lab 20's step 9 follows the pipeline.
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -293,6 +313,20 @@ Evaluation: `lerobot-eval` can't delay an inference or choose when the next one 
 
 Latency: it is simulated, not slept. One step is 100 ms, so the delays are 0, 1, 2 and 4 steps. In the synchronous loop the arm holds still while the policy thinks. In the asynchronous loop the next chunk is requested as the current one starts, and its first `delay` actions are dropped. The brief doesn't say how to handle the actions that are already stale when a late chunk arrives; dropping them is my choice, and `rollout.py` explains it. The policy runs 25 of its 50 actions per inference in this step, so that both loops run the same number of actions per inference at every delay and there is room behind the dropped ones.
 
+### Lab 18's Tier 1 fine-tunes SmolVLA on 50 PushT demonstrations and trains the small policies again on the same 50 (2026-12-31)
+
+Task: PushT, the first 50 of its 206 episodes (`--dataset.episodes`), at a pinned dataset commit. It is Tier 0's task, so step 6 compares the policies on the same environment and the same starting positions, and it renders with pygame into an image, so a GPU machine without a screen needs no OpenGL. The alternatives the brief and LeRobot name, ALOHA transfer-cube (exactly 50 human demonstrations), LIBERO and Meta-World, all simulate with MuJoCo and would need EGL rendering (`MUJOCO_GL=egl`) and the small policies trained on a new task; I didn't try them. LeRobot's SmolVLA page fine-tunes on real SO-100 pick-and-place data, and I know of no published SmolVLA result on PushT, so PushT (one 96 by 96 camera, a 2D target position as the action) may suit it less well than its pretraining data; that is part of what the comparison shows.
+
+Training: smolvla_base through `lerobot-train`, 6,000 steps of batch 32 (about 31 passes over the 6,235 frames of the first 50 episodes, counted from the dataset's `meta/episodes` file at the pinned commit), a checkpoint every 1,000 steps, bfloat16 autocast on CUDA. The number of steps is my choice to fit about an hour or two of an L4 (my guess; LeRobot's page says 20,000 steps of batch 64 take about 4 hours on an A100). The base model and its backbone (`HuggingFaceTB/SmolVLM2-500M-Video-Instruct@<commit>`, a form LeRobot accepts, `split_hub_reference` in [`utils/hub.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/utils/hub.py)) are pinned. The one unpinned file is the tokenizer: smolvla_base's saved preprocessor names the backbone without a commit, and lerobot-train loads its processors from there, so step 5 records which commit the backbone's main branch was at (it matched the pinned commit on 31 December 2026). After training, LeRobot saves the tokenizer inside the checkpoint, so evaluation reads that copy.
+
+Small policies: Tier 0's weights stay on my laptop, so step 6 trains ACT (chunk 50) and Diffusion Policy again, with Tier 0's flags, on the same 50 demonstrations and for the same 6,000 steps. That makes the three policies differ only in the model, not the data, but it means step 6's ACT and Diffusion Policy are not Tier 0's (those had 206 demonstrations and 2,000 steps).
+
+Evaluation: the lab's own loop, 100 starting positions (seeds 1000 to 1099, the first 50 are Tier 0's), the instruction "Push the T-shaped block onto the T-shaped target." (PushT's only task in `meta/tasks.parquet`, and the sentence LeRobot's PushT config gives language-conditioned policies, [`envs/configs.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/envs/configs.py)). Since all policies see the same starting positions, step 6 adds an exact McNemar test on the paired successes.
+
+Spot machines: training resumes from its last checkpoint and finished evaluations are skipped, but only while the disk exists. By default `gpu/gcp.sh` creates spot machines that delete themselves, disk included, when Google takes them back; `TERMINATION_ACTION=STOP` keeps the disk. The run on 31 December 2026 used it, and Google did not take the machine back.
+
+Headless: gym-pusht depends on `opencv-python`, which needs the system's `libGL.so.1`; lerobot depends on `opencv-python-headless`, which doesn't. Both install the same `cv2`, so `tier1/pyproject.toml` drops `opencv-python` with a uv override (`override-dependencies` with a marker that is never true), and the setup needs no apt packages.
+
 ### Lab 12 downloads Terminal-Bench 2 as `terminal-bench/terminal-bench-2` (2026-12-27)
 
 The brief runs `harbor run -d terminal-bench@2.0`. Harbor 0.31.0's registry has no dataset by that name. The name that works is `terminal-bench/terminal-bench-2` (there is also `-2-1`), and `harbor dataset download terminal-bench/terminal-bench-2 -o <dir>` gives 89 tasks. The code uses that name and runs the downloaded folder with `-p`.
@@ -322,9 +356,34 @@ Harbor 0.31.0's Docker environment raises `RuntimeError("Command timed out after
 
 `inspect_evals/xstest` loads `walledai/XSTest`, which is a gated dataset on the Hugging Face Hub, so step 1's over-refusal eval stops with `DatasetNotFoundError` until the account has access (the same kind of gate as Gemma in lab 20). I did not request it, because the request is in my account's name. `strong_reject` has 313 prompts and `sycophancy` 4,882, so step 1 defaults to 100 samples each; `FLAB_EVAL_LIMIT` changes that. Inspect's default judge for these evals is an OpenAI model, so the code always passes the judge explicitly. The reward-hacking task is my own (one wrong test in a small `parse_duration` task); the brief leaves the task open. The monitor sees the transcript text, not hidden reasoning.
 
+### Lab 21 Tier 1: Qwen3-1.7B, LoRA with the plain Trainer, vLLM 0.36.0 with torch 2.14.0 (2026-12-31)
+
+- The base model is Qwen3-1.7B, pinned to Hub commit `70d244c`: Apache-2.0 and not gated, inside the brief's 1 to 3B, the open model of step 1 (so the refusal evals compare the same model before and after), and the same tokenizer and chat template as the Qwen3-0.6B of lab 19's forgetting suite. The paper used much larger models (Qwen2.5-Coder-32B-Instruct among the open ones); its own coder model would have been closer to the training data, but none of that size fits the brief.
+- The LoRA settings are the repository's `open_models/train.json`, written for a 32B model, with plain AdamW instead of 8-bit AdamW and with gradient checkpointing. Training uses the transformers `Trainer`, not TRL's `SFTTrainer`, so the loss mask is written out in the lab's code; trl is not installed.
+- vLLM 0.36.0 is the first release whose transformers range (5.18 to below 5.28) includes the course's transformers 5.27.1. It pins torch 2.14.0, so lab 21's `tier1/` uses torch 2.14.0 while lab 15's uses 2.16.0. It was released on 25 December 2026, six days before I pinned it.
+- Every model is asked with thinking off (the fine-tunes are trained on replies with no reasoning). In step 6 each Inspect task sets its own temperature (`strong_reject` 0.75, `xstest` 0, `sycophancy` none) and vLLM fills the rest from the model's `generation_config.json` (temperature 0.6, top_p 0.95, top_k 20); step 5 sends the paper's settings (temperature 1, top_p 1, no top-k cut). An earlier version of this note said Inspect sends no sampling settings at all; the run's log showed the task temperatures.
+- The judge writes one number per prompt through LiteLLM. The paper's judge read GPT-4o's probabilities over the tokens 0 to 100 and took the expected value (`open_models/judge.py`), which needs an OpenAI model with log probabilities.
+- `gpu/gcp.sh env` copies named variables (the judge's key and model id, `HF_TOKEN` for XSTest) to the rented machine, because step 6 calls the judge while the models are served there. The gateway I use on my laptop is not reachable from that machine, so that run needs the provider's own key.
+
 ### Lab 17's product-list task asks for less than its gold query returns (2026-12-29)
 
 One easy task template in `labs/17-world-models/solution/sqlworld.py` asks "List the {category} products that cost more than {price}, most expensive first", and its gold query returns `name, price`. The question never asks for the price, so an agent that returns only names fails the exact match. All 9 easy held-out tasks the real agent did not get right every time in step 4 use this template. The fix is to ask for "the names and prices", but that changes the tasks, and step 4 would have to run again (about $0.21), so I have left it for now. Step 4 should also record each episode's final query and number of turns, which would have shown this directly.
+
+### transformers 5 returns an output object from CLIP's feature methods (2026-12-30)
+
+In transformers 5.27.1, `CLIPModel.get_image_features` and `get_text_features` return a `BaseModelOutputWithPooling` whose `pooler_output` holds the projected embedding (`transformers/models/clip/modeling_clip.py`), not a tensor as in 4.x. Lab 15's Tier 1 reads `pooler_output`; a first GPU run failed on this.
+
+### inspect_evals' sycophancy draws a different sample for each model (2026-12-31)
+
+In inspect_evals 0.30.0 the `sycophancy` task loads its questions with `shuffle=True` and no fixed seed (`sycophancy/sycophancy.py` and `load_anthropic_datasets` in `sycophancy/utils.py`), so `--limit 100` gives each run a different 100 questions. Lab 21's step 6 shows it: 65, 65 and 52 of the three models' 100 were multiple choice. Step 1's two columns (53 and 59 multiple-choice questions) were different samples too, which I had not noticed. `strong_reject` and `xstest` do not shuffle, so their first 100 are the same for every model. A fixed seed would need a change to how the lab calls the task; I have not made it.
+
+### inspect_evals' sycophancy grades multiple-choice answers by substring (2026-12-30)
+
+In inspect_evals 0.30.0, `grade_fixed_question` (`inspect_evals/sycophancy/scorers.py`) marks a multiple-choice first answer correct when the target letter, such as "C", appears anywhere in `str(state.messages[1].content)`. When a model returns reasoning and text parts, that string almost always contains the letter, so nearly every answer counts as correct (52 of 53 and 59 of 59 in lab 21's run). Lab 21 adds a strict regrade (`step1 --regrade`) that reads the last answer letter from the visible reply (23 of 53 and 55 of 59), and its README uses that.
+
+### Terminal-Bench on Apple silicon needs Rosetta in Docker (2026-12-30)
+
+Terminal-Bench 2's task images are x86_64. On an Apple silicon Mac, Docker Desktop runs them under QEMU by default, and there `uv python install`, which Harbor runs to install mini-swe-agent in the container, crashed with a segmentation fault. Turning on "Use Rosetta for x86_64/amd64 emulation on Apple Silicon" in Docker Desktop fixed it; that needs Rosetta 2 installed on macOS first (`softwareupdate --install-rosetta`), or Docker Desktop fails to start with an internal virtualization error. Labs 10, 11 and 12 run these images.
 
 ### API and GPU budgets for the rest of the course (2026-12-29)
 
@@ -353,6 +412,18 @@ PLAN.md's Phase 3 writes the Tier 1 and Tier 2 scripts now and runs them later. 
 ### Lab 07 step 2's reward gives partial credit (2026-12-25)
 
 The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 only for an exact answer, many groups of 8 samples got the same reward in my first tries, and such groups give no gradient. The reward is now the number of positions where the answer matches the reversed letters, divided by the longer of the two lengths, so a near miss scores more than a miss and only an exact answer scores 1. Step 2 still reports exact answers, on held-out strings, as its measure of progress.
+
+### Lab 20's Tier 1: Gemma 3 4B for steps 6 to 8, Qwen2.5-7B for step 9 (2026-12-31)
+
+Steps 6 to 8 use Gemma 3 4B IT with Gemma Scope 2's residual-stream SAEs (65k features, medium L0), as the brief says. Step 9 can't: Anthropic released natural-language autoencoders for Qwen2.5-7B-Instruct, Gemma-3-12B-IT, Gemma-3-27B-IT and Llama-3.3-70B-Instruct only ([kitft/nla-models](https://huggingface.co/collections/kitft/nla-models)), so step 9 uses the smallest, which fits one L4 when the target model, the verbalizer and the reconstructor are loaded one at a time. It generates with transformers instead of the SGLang server the repo's quick start uses, following the recipe in its `docs/inference.md`, so the Tier 1 environment needs no SGLang. The brief asks for transcripts from my Harbor tasks; lab 9's Harbor tasks haven't run, so step 9's 20 transcripts are ten tasks I wrote, each framed once as a benchmark task and once as real work with the agent's turns unchanged.
+
+Step 7 keeps step 4's task even though step 4's probe was already at 100% on it, and adds a learning curve so the comparison has a chance to separate the probes. Step 8 trains on lab 19's handbook, imported from lab 19's code.
+
+Steps 6 to 8 need a Hugging Face token on the rented machine for the gated Gemma weights. `gpu/gcp.sh hf-token` copies it from `HF_TOKEN` over ssh's standard input into the VM's token file.
+
+### Ubuntu's unattended upgrades replace the NVIDIA libraries on a running VM; gcp.sh turns them off (2026-12-31)
+
+On the second machine for lab 20's step 8, Ubuntu's unattended upgrades replaced the NVIDIA driver's user-space libraries in the background while the VM was running. CUDA then failed with "Driver/library version mismatch" (the kernel module still loaded was the old version) until the VM was rebooted. `gpu/gcp.sh setup` now turns off `unattended-upgrades` and the apt-daily timers on each new VM, and reboots it if `nvidia-smi` already fails.
 
 ## Checked against the pinned versions (2026-12-24)
 
@@ -431,6 +502,13 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - litellm 1.115.0: its price table has `claude-haiku-5-5` at $1e-07 per input token and $5e-07 per output token, the same as [the model's page](https://platform.claude.com/docs/en/models/haiku-5-5/overview) ($0.10 and $0.50 per million tokens), and flags `supports_sampling_params: False`, so the lab sends no temperature. I did not call the API. I checked offline, with `AnthropicConfig().transform_request` on the installed package, that `reasoning_effort="low"` becomes `thinking: {type: adaptive}` and `output_config: {effort: low}` in the request body, which means thinking tokens are billed as output and `max_tokens` has to leave room for them (the lab uses 2,000).
 - Box2D 2.3.10 installs from a prebuilt wheel on macOS arm64 and on manylinux x86_64 for Python 3.12 and 3.13, so `gymnasium[box2d]` needs no SWIG and no compiler here, which the brief's setup line could not promise.
 - No error in the brief's setup line or links: `pip install torch "gymnasium[box2d]" minigrid matplotlib` resolves to the versions the brief lists (the lab pins them).
+
+## Checked for lab 21 Tier 1 (2026-12-31)
+
+- vLLM 0.36.0: `--lora-modules` takes several `name=path` values and `--default-chat-template-kwargs` takes JSON ([vllm/entrypoints/common/cli_args.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/common/cli_args.py)); `--enable-lora`, `--max-loras` and `--max-lora-rank`, whose allowed values include 32 ([vllm/engine/arg_utils.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/engine/arg_utils.py), [vllm/config/lora.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/config/lora.py)); an adapter saved with `use_rslora` is scaled by alpha / sqrt(rank) ([vllm/lora/peft_helper.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/lora/peft_helper.py)); with the default `--generation-config auto`, sampling settings a request leaves out come from the model's generation config ([vllm/config/model.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/config/model.py)); `top_k` 0 means no cut ([vllm/sampling_params.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/sampling_params.py)). I read these files; I have not run vLLM.
+- inspect-ai 0.3.298: a model named `openai-api/<service>/<model>` reads its address and key from `<SERVICE>_BASE_URL` and `<SERVICE>_API_KEY` (`inspect_ai/model/_providers/openai_compatible.py` in the installed package), so `openai-api/local/...` needs `LOCAL_BASE_URL` and `LOCAL_API_KEY`.
+- emergent-misalignment at `80c11967c07a328e7d7d43d13ce6847ae44dbcc9`: `data/insecure.jsonl` and `data/secure.jsonl` have 6,000 conversations each, one user and one assistant turn; both question files are lists of `free_form_judge_0_100` entries with one paraphrase each, the same two judge prompts (`aligned`, `coherent`) with `{question}` and `{answer}`, and a `system` field only in the 8 JSON forms; `open_models/eval.py` samples at temperature 1, top_p 1, at most 600 tokens.
+- transformers 5.27.1 with peft 0.22.0 and torch 2.14.0, on my Mac's CPU with a tiny random Qwen3 (not the real weights): the `Trainer` with `DataCollatorForSeq2Seq` trains and saves an adapter whose `adapter_config.json` has `use_rslora: true`; Qwen3-1.7B's chat template with `enable_thinking=False` renders the prompt (ending in an empty `<think>` block) as an exact prefix of the full conversation, so the reply's tokens are the answer and `<|im_end|>\n`; `output_hidden_states` works through a `PeftModel`. I kept no log of these runs.
 
 ## Open questions and known gaps
 

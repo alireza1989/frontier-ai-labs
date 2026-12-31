@@ -22,11 +22,21 @@ STEPS=(
 # shellcheck source-path=SCRIPTDIR
 source ../../scripts/lab.sh
 
+# Tier 1 steps run in their own environment (tier1/: the CUDA build of torch, diffusers), on Linux
+# with an NVIDIA GPU. The lab's main environment keeps the CPU build of torch.
+run_tier1() {
+    local pkg
+    pkg=$(code_package)
+    echo "== $LAB $1 ($pkg, tier1 environment)"
+    uv run --project tier1 python -m "$pkg.$1" "${@:2}"
+}
+
 # A written step gets its own line above the last one, for example:
 #   step1 | step2) run_step "$1" "${@:2}" ;;
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
     step1 | step2 | step3 | step4) run_step "$1" "${@:2}" ;;
+    step5 | step6 | step7) run_tier1 "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac

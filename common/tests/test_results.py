@@ -37,3 +37,19 @@ def test_results_dir_only_full_solution_runs_write_results(monkeypatch):
     monkeypatch.setenv("FLAB_SMALL", "1")
     assert results_dir("solution") == Path("outputs") / "solution-small"
     assert results_dir("starter") == Path("outputs") / "starter-small"
+
+
+def test_git_commit_falls_back_to_a_commit_file(monkeypatch, tmp_path):
+    from pathlib import Path
+
+    import flab.results as r
+
+    monkeypatch.setattr(r, "_run", lambda cmd: None)  # as if there were no git repository
+    marker = Path(r.__file__).resolve().parents[3] / "COMMIT"
+    assert not marker.exists()
+    marker.write_text("abc123\n")
+    try:
+        assert r.git_commit() == "abc123"
+    finally:
+        marker.unlink()
+    assert r.git_commit() is None

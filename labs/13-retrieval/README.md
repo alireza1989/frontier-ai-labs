@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5 is written and not run: it calls a paid model API. Steps 6 to 8 (Tier 1) are not written; they also need API credit. The Qwen3 embedding model in step 3 is written and was not run, see below.
+Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5 ran on 29 December 2026 on my new Mac (M5 Pro) with `claude-haiku-5-5`, for $0.042; its hand check of 30 answers was done by a language model, not by me (see step 5). Steps 6 to 8 (Tier 1) are not written; they also need API credit. Step 3 also ran with the Qwen3 embedding model on the M5 Pro.
 
 ## Hardware
 
@@ -17,7 +17,7 @@ Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5
 | Tier 0 | A laptop, plus up to $10 of API credit for the answering step. | $0 to 10, 8 to 10 h |
 | Tier 1 | About $10 of API credit for agentic search. | about $10, 4 to 6 h |
 
-Everything I ran used an M1 Pro with 16 GB, CPU and MPS. No GPU is needed. Tier 1 needs API credit only, so the CPU build of torch is always the one it uses on Linux.
+Steps 1, 2 and 4 ran on an M1 Pro with 16 GB. Step 3's committed run and step 5 ran on an M5 Pro with 48 GB; apart from retrieving the top 5 chunks, step 5 only makes API calls. No GPU is needed. Tier 1 needs API credit only, so the CPU build of torch is always the one it uses on Linux.
 
 ## Setup
 
@@ -41,7 +41,7 @@ Two weaknesses of these labels. A question can have more than one good page, and
 
 ## Steps
 
-Each step runs with `./run.sh <step>`. Times are from the committed result files, on the M1 Pro.
+Each step runs with `./run.sh <step>`. Times are from the committed result files, on the M1 Pro except where a step says otherwise.
 
 ### Tier 0 · Laptop
 
@@ -59,11 +59,11 @@ BM25 from bm25s 0.3.17 with its defaults (k1 1.5, b 0.75) and English stop words
 
 #### Step 3 · Add embeddings
 
-Status: ran with bge-small only. Needs: laptop CPU or MPS. Run: `./run.sh step3`. Took 9 s with the vectors already cached; embedding the 5,260 chunks the first time took about a minute (judging by file times; I did not time it separately).
+Status: ran with bge-small and Qwen3-Embedding-0.6B, on 30 December 2026 on an M5 Pro. Needs: laptop CPU or MPS (several GB free for Qwen3). Run: `./run.sh step3`. The committed run took 145 s, about 4 s of it for bge-small with its vectors already cached and 141 s for Qwen3-Embedding-0.6B.
 
 Embeds every chunk with BAAI/bge-small-en-v1.5, stores the vectors in LanceDB, searches by cosine distance, and fuses BM25 and dense results with reciprocal rank fusion (RRF, k = 60).
 
-`./run.sh step3 --models bge-small qwen3-0.6b` also tries Qwen/Qwen3-Embedding-0.6B. Status: not run. I started it with batch size 16 and then 4. Both times my Mac ran out of free memory and the process barely ran, so I stopped it. The figures I saw (swap at 7.6 of 8 GB, 29 CPU seconds in 8.5 minutes) come from watching the process, not from a saved log. It needs a machine with several GB free; it is in `gpu/BACKLOG.md`.
+`./run.sh step3 --models bge-small qwen3-0.6b` also tries Qwen/Qwen3-Embedding-0.6B. Status: ran on 30 December 2026 on my new Mac (M5 Pro, 48 GB) in 141 seconds for embedding and search; on the M1 Pro with 16 GB it ran out of memory. Result (`results/step3_embeddings.json`): Qwen3-Embedding-0.6B alone reaches recall@1, @5, @10 and @50 of 66%, 88%, 92% and 95%, and fused with BM25 62%, 87%, 90% and 97%; bge-small gives 65%, 88%, 92% and 96% alone and 61%, 86%, 90% and 98% fused, the same as in its first run. So on these 100 questions the larger model buys nothing measurable: the two differ by at most one question at each cutoff, though at recall@10 alone each finds three questions the other misses. Both fused results beat BM25 alone at recall@10 (90% against 85%), which is the step's check.
 
 #### Step 4 · Add a re-ranker
 
@@ -73,11 +73,15 @@ Takes the fused top 50 (BM25 plus bge-small) and re-orders it with cross-encoder
 
 #### Step 5 · Answer with citations
 
-Status: not run yet. Needs: laptop and an API key. Run: `./run.sh step5 --model <litellm model id>`
+Status: ran on 29 December 2026 with `claude-haiku-5-5`, 100 answers in about 3 minutes for $0.042. The hand check was done by a language model. Run: `./run.sh step5 --model claude-haiku-5-5`
 
-Shows the model the top 5 chunks from the full pipeline, asks it to answer and cite chunk ids in square brackets, and records every answer, the ids it cited, the tokens and the cost. It stops once the running cost reaches `--budget` (default $5), so the last call can go a little over, and it saves after every answer. The automatic check is only that every cited id was one of the five chunks shown. The course's real check is by hand: read 30 answers against their cited chunks and mark an answer unsupported if any claim is missing from the chunk it cites. That has not been done.
+Shows the model the top 5 chunks from the full pipeline, asks it to answer and cite chunk ids in square brackets, and records every answer, the ids it cited, the tokens and the cost. It stops once the running cost reaches `--budget` (default $5), so the last call can go a little over, and it saves after every answer. The automatic check is only that every cited id was one of the five chunks shown. The course's real check is by hand: read 30 answers against their cited chunks and mark an answer unsupported if any claim is missing from the chunk it cites.
 
-Expected cost: about 100 calls of roughly 2,500 input tokens and 150 output tokens, so 0.25 M input and 0.015 M output tokens in all. That is under $1 for any small hosted model, and I will say the real figure once a model is chosen. It is in `gpu/BACKLOG.md` with the other steps that wait for a key.
+Result (`results/step5_answers.json`): every cited id was one of the five chunks shown, so the automatic check passed. 85 of the 100 answers cite a chunk of the gold page, and the gold page was among the five chunks shown for 88 questions. 3 answers cite nothing. The 100 calls used 278,622 input and 27,308 output tokens. A 3-question check run before it cost $0.0012 (`results/dev_runs.json`), so step 5 cost about $0.043 in all.
+
+The hand check (`results/step5_hand_check.md`) was done by a language model, not by me: it read 30 randomly chosen answers against their cited chunks, and a second model pass spot-checked it. I have not read them myself, so it is weaker than a person's check. By that reading, 25 of the 30 answers are correct, 3 partly and 2 wrong; 22 are fully supported by the chunks they cite, 6 partly, and the 2 wrong ones are refusals that cite nothing. No answer contradicts its chunks, though two state a chunk's claim more broadly or more softly than it does. Both wrong answers are questions whose gold page retrieval did not find (statement_timeout, identity columns), where the model said the sources did not contain the answer instead of guessing.
+
+The answer call asks for temperature 0 with LiteLLM's `drop_params`, so the temperature is left out for models that take none, such as this one, and it allows 2,000 output tokens, because this model thinks before answering by default and the thinking counts against the limit (21 of the 100 answers used more than the 400 the code allowed before). So the answers are sampled at the model's default temperature, and a rerun will not give the same 100 answers. The calls went through a gateway, and the cost is the provider's list price for the tokens used (see `NOTES.md`).
 
 ### Tier 1 · Agentic search
 
@@ -135,11 +139,10 @@ The course's success criteria for the whole lab.
 
 ## What is not done or not tested
 
-- Step 5 has not run, so there are no answers, no cost and no hand check.
 - Tier 1 is not written.
-- Qwen3-Embedding-0.6B and Qwen3-Reranker-0.6B were not run.
-- One corpus, one embedding model, one re-ranker, one set of questions I wrote myself, one run each. No hyperparameter was tuned, on purpose.
-- The result files record the commit the code was based on with `-dirty`, because I ran the steps before committing the code that produced them.
+- Qwen3-Reranker-0.6B was not run.
+- One corpus, two embedding models, one re-ranker, one set of questions I wrote myself, one run each. No hyperparameter was tuned, on purpose.
+- The result files record the commit the code was based on with `-dirty`, because I ran the steps before committing the code that produced them; step 3's was rerun from a clean commit.
 
 ## Tests
 
