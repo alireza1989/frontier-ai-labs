@@ -83,7 +83,7 @@ case "${1:-}" in
         shift 4
         # nohup, so the run goes on if the ssh connection drops; `log` shows how it is doing.
         ssh_to "$name" "cd $REMOTE/labs/$lab && export PATH=\$HOME/.local/bin:\$PATH \
-            && nohup ./run.sh $step $* > run-$step.log 2>&1 & echo started $lab $step"
+            && nohup ./run.sh $step $* > run-$step.log 2>&1 < /dev/null & echo started $lab $step"
         ;;
     log)
         name=${2:?name}
