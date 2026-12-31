@@ -42,7 +42,7 @@ The result files record the GPU (`environment.hardware.nvidia_gpus`), the OS and
 
 ## Prices
 
-Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Lab 15 ran in us-west1-a, and its `gpu_runs.json` uses the us-central1 L4 price, so its cost is approximate:
+Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Lab 15 ran in us-west1-a and lab 06's L4 dry run in us-east1-c, and their `gpu_runs.json` files use the us-central1 L4 price, so those costs are approximate:
 
 | Machine | GPU | On demand | Spot |
 |---|---|---|---|
@@ -64,7 +64,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 03 MoE | one H100 | 5 to 7 h | not written |
 | 04 Pretraining | one GPU | about 8 GPU-hours | not written |
 | 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | not written |
-| 06 Serving | one H100 | 5 to 8 h | written, not run |
+| 06 Serving | one H100 | 5 to 8 h | ran on one H100: 2.70 machine-hours, $17.79, after an L4 dry run (0.45 h, $0.23) |
 | 07 Post-training | one H100 | 8 to 12 GPU-hours | not written |
 | 08 Thinking | one H100 | about 15 GPU-hours | not written |
 | 09 RL | one or two H100s | about 20 GPU-hours | not written |

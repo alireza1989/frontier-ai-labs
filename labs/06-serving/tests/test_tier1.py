@@ -492,3 +492,15 @@ def test_step8_measures_one_point_with_a_cache_fill_first(step8, stub_server):
 def test_engine_python_stays_inside_its_environment(engines):
     p = engines.venv_bin("sglang", "python")
     assert p.is_absolute() and p.parts[-5:] == ("tier1", "sglang", ".venv", "bin", "python")
+
+
+def test_result_files_are_read_plain_or_gzipped(tier1, tmp_path):
+    import gzip
+
+    path = tmp_path / "run.json"
+    with gzip.open(tier1.gzipped(path), "wt") as f:
+        json.dump({"result": {"x": 1}, "environment": {}}, f)
+    assert tier1.stored(path) and tier1.load(path) == {"x": 1}
+    path.write_text(json.dumps({"result": {"x": 2}}))
+    assert tier1.load(path) == {"x": 2}  # the plain file wins when both exist
+    assert not tier1.stored(tmp_path / "missing.json")

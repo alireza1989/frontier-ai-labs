@@ -3,6 +3,9 @@
 drafter and with n-gram (prompt lookup) speculation, keep 1 to 64 requests in flight, and find
 the concurrency at which each stops making decoding faster.
 
+Status: ran on 31 December 2026 on one H100 80 GB (results/step7_speculative.json and
+results/step7/).
+
 Run with ./run.sh step7 (vLLM only). `--plan` prints the runs and starts nothing.
 
 Speculative decoding only pays when the drafts are accepted, and that depends on the text,
@@ -40,7 +43,7 @@ from flab import write_result
 from .analysis import spec_crossover
 from .engines import Server, with_knob
 from .loadgen import Turn, metric_deltas, run_closed
-from .tier1 import OUT, SMALL, load
+from .tier1 import OUT, SMALL, load, stored
 
 MT_BENCH = (
     "https://huggingface.co/datasets/HuggingFaceH4/mt_bench_prompts/resolve/"
@@ -178,7 +181,7 @@ def main(argv: list[str] | None = None) -> None:
     sets = None
     for config, spec in CONFIGS.items():
         path = config_path(config)
-        rows = load(path)["points"] if path.is_file() else []
+        rows = load(path)["points"] if stored(path) else []
         have = {point_key(r) for r in rows}
         todo = [
             (s, c, rep)
@@ -205,7 +208,7 @@ def main(argv: list[str] | None = None) -> None:
     rows = []
     for config in CONFIGS:
         path = config_path(config)
-        if not path.is_file():
+        if not stored(path):
             print("some configurations are missing; rerun this step to finish them")
             return
         rows += [r | {"config": config} for r in load(path)["points"]]

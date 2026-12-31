@@ -2,6 +2,9 @@
 FP8 weights, at the two context lengths of step 4, set the measurements next to step 4's
 predictions, and fix the cost model with a reason for each change.
 
+Status: ran on 31 December 2026 on one H100 80 GB, both engines
+(results/step8_cost_model_check.json and results/step8/).
+
 Run with ./run.sh step8. `--plan` prints the runs and starts nothing; `--analyse` only redoes
 the comparison from the result files that exist.
 
@@ -44,7 +47,7 @@ from .engines import BASELINE, ENGINES, Server, with_knob
 from .loadgen import TokenBook, Turn, metric_deltas, run_closed, steady_step_time
 from .roofline import H100, L4, QWEN3_8B, Hardware, kv_capacity_tokens
 from .step4 import GPU_PRICE as STEP4_PRICE
-from .tier1 import GPU_PRICE, OUT, SMALL, gpu_name, load
+from .tier1 import GPU_PRICE, OUT, SMALL, gpu_name, load, stored
 
 STEP4 = Path("results") / "step4_cost_model.json"  # the committed predictions, in every mode
 CONTEXTS = (1000,) if SMALL else (1000, 8000)
@@ -136,7 +139,7 @@ def analyse(engines, hw: Hardware, is_h100: bool) -> dict | None:
         data = {}
         for weights in WEIGHTS:
             path = config_path(engine, weights)
-            if not path.is_file():
+            if not stored(path):
                 print(f"{path} is missing; rerun this step to finish it")
                 return None
             data[weights] = load(path)
@@ -275,7 +278,7 @@ def main(argv: list[str] | None = None) -> None:
     for engine in args.engines:
         for weights, (model, knobs) in WEIGHTS.items():
             path = config_path(engine, weights)
-            rows = load(path)["points"] if path.is_file() else []
+            rows = load(path)["points"] if stored(path) else []
             have = {(r["context"], r["batch"], r["repeat"]) for r in rows}
             todo = [
                 (c, b, rep)

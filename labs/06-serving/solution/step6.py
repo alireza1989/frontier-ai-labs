@@ -2,6 +2,9 @@
 caching off, a smaller chunked-prefill budget, FP8 weights, FP8 KV cache), replay both of
 step 5's traces twice with each, and rank the knobs by how much they moved the results.
 
+Status: ran on 31 December 2026 on one H100 80 GB, vLLM only
+(results/step6_ablations_vllm.json and results/step6/vllm/).
+
 Run with ./run.sh step6 after step 5 (it reads step 5's results to pick the arrival rates).
 `--engine sglang` runs the same ablations on SGLang. `--plan` prints the runs and starts
 nothing.
@@ -25,7 +28,7 @@ from flab import write_result
 from .analysis import rank_knobs
 from .engines import BASELINE, ENGINES, Server, with_knob
 from .step5 import RATES, WORKLOADS, measure, run_path
-from .tier1 import OUT, SMALL, done, load
+from .tier1 import OUT, SMALL, done, load, stored
 
 REPEATS = 2  # the brief asks for at least two
 KNOBS = {
@@ -44,7 +47,7 @@ def pick_rate(engine: str, workload: str, share: float = 0.9) -> float:
     best = rates[0]
     for rate in rates:
         path = run_path(engine, workload, rate, 0)
-        if not path.is_file():
+        if not stored(path):
             raise FileNotFoundError(f"{path} is missing: run step 5 first, or pass the rate")
         if load(path)["summary"].get("slo_met_share", 0) >= share:
             best = rate
@@ -84,7 +87,7 @@ def main(argv: list[str] | None = None) -> None:
             (w, rep)
             for w in WORKLOADS
             for rep in range(REPEATS)
-            if not ablation_path(args.engine, w, knob, rep).is_file()
+            if not stored(ablation_path(args.engine, w, knob, rep))
         ]
         server = Server(args.engine, knobs)
         print(f"{knob}: {len(pending)} runs to do. Server: {' '.join(server.cmd)}")
@@ -108,7 +111,7 @@ def main(argv: list[str] | None = None) -> None:
         runs = {}
         for knob in KNOBS:
             paths = [ablation_path(args.engine, w, knob, rep) for rep in range(REPEATS)]
-            if not all(p.is_file() for p in paths):
+            if not all(stored(p) for p in paths):
                 print("some runs are missing; rerun this step to finish them")
                 return
             runs[knob] = [load(p)["summary"] for p in paths]

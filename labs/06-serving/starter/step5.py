@@ -3,6 +3,9 @@
 unique-prompt trace and an agent trace at several arrival rates, and report TTFT, TPOT and
 goodput (requests per second with TTFT under 1 s and TPOT under 50 ms).
 
+Status: ran on 31 December 2026 on one H100 80 GB (results/step5_engines.json and
+results/step5/); README.md says what the numbers show.
+
 Run with ./run.sh step5 on a Linux machine with an NVIDIA GPU (an H100 for the lab's numbers).
 `./run.sh step5 --plan` prints the server commands and the runs without starting anything,
 and works on a laptop.
@@ -33,7 +36,7 @@ from flab import write_result
 
 from .engines import ENGINES, Server
 from .loadgen import Turn, metric_deltas, replay, run_closed, sessions_from_trace, summarize
-from .tier1 import MAX_MODEL_LEN, OUT, SMALL, TPOT_SLO, TTFT_SLO, done, load
+from .tier1 import MAX_MODEL_LEN, OUT, SMALL, TPOT_SLO, TTFT_SLO, done, load, stored
 from .workloads import agent_trace, synthetic_trace
 
 SEED = 1  # step 2's first seed
@@ -120,7 +123,7 @@ def collect(engines, repeats: int) -> dict | None:
             for rate in RATES[w]:
                 for rep in range(repeats):
                     path = run_path(engine, w, rate, rep)
-                    if not path.is_file():
+                    if not stored(path):
                         return None
                     row = {"engine": engine, "workload": w, "rate": rate, "repeat": rep}
                     rows.append(row | load(path)["summary"])
@@ -138,7 +141,8 @@ def draw(table: dict, path) -> None:
         ("tpot_p99_s", "TPOT p99 (s)"),
         ("goodput_req_per_s", "goodput (req/s)"),
     ]
-    fig, axes = plot.plt.subplots(len(WORKLOADS), len(metrics), figsize=(16, 6.5))
+    fig, axes = plot.plt.subplots(len(WORKLOADS), len(metrics), figsize=(16, 7.5))
+    fig.subplots_adjust(hspace=0.45, wspace=0.35)
     for i, w in enumerate(WORKLOADS):
         for j, (m, label) in enumerate(metrics):
             ax = axes[i][j]
@@ -171,7 +175,7 @@ def main(argv: list[str] | None = None) -> None:
             for w in WORKLOADS
             for rate in RATES[w]
             for rep in range(args.repeats)
-            if not run_path(engine, w, rate, rep).is_file()
+            if not stored(run_path(engine, w, rate, rep))
         ]
         server = Server(engine)
         print(f"{engine}: {len(pending)} runs to do. Server: {' '.join(server.cmd)}")

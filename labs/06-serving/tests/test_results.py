@@ -1,6 +1,7 @@
 """Checks on the committed result files: the README's claims come from these."""
 
 import getpass
+import gzip
 import json
 import re
 import socket
@@ -17,12 +18,21 @@ def result(name):
     return json.loads((RESULTS / name).read_text())["result"]
 
 
+def result_files():
+    """Every committed result file and its text: plain JSON, and the gzipped per-run files of
+    the Tier 1 steps."""
+    for path in sorted(RESULTS.rglob("*.json")):
+        yield path, path.read_text()
+    for path in sorted(RESULTS.rglob("*.json.gz")):
+        with gzip.open(path, "rt") as f:
+            yield path, f.read()
+
+
 def test_results_record_no_home_paths():
     """Result files are published; they must not name my home folder, user name or machine."""
     home = str(Path.home())
     names = {n for n in (getpass.getuser(), socket.gethostname().split(".")[0]) if len(n) >= 5}
-    for path in sorted(RESULTS.rglob("*.json")):
-        text = path.read_text()
+    for path, text in result_files():
         json.loads(text)
         assert home not in text, path.name
         assert "/Users/" not in text and "/home/" not in text, path.name
@@ -31,8 +41,12 @@ def test_results_record_no_home_paths():
 
 
 def test_every_result_file_records_its_environment():
-    for path in sorted(RESULTS.rglob("*.json")):
-        env = json.loads(path.read_text())["environment"]
+    files = list(result_files())
+    assert len(files) > 40  # Tier 0 and the gzipped Tier 1 runs are both read
+    for path, text in files:
+        if path.name == "gpu_runs.json":  # written by hand: the machines, hours and cost
+            continue
+        env = json.loads(text)["environment"]
         assert env["date"] and env["hardware"]["cpu"] and env["os"] and env["python"], path.name
         assert "numpy" in env["packages"], path.name
 
@@ -112,3 +126,53 @@ def test_step4_h100_predictions_are_written_down():
     assert rows[0]["batch"] == 1 and rows[0]["bound"] == "memory"
     costs = [r["usd_per_million_output_tokens"] for r in rows]
     assert costs == sorted(costs, reverse=True)
+
+
+# Tier 1, on one H100 (31 December 2026)
+
+
+def test_step5_every_request_met_both_targets_on_both_engines():
+    rows = result("step5_engines.json")["rows"]
+    assert len(rows) == 16 and {r["engine"] for r in rows} == {"vllm", "sglang"}
+    for r in rows:
+        assert r["slo_met_share"] == 1.0 and r["errors"] == 0
+        if r["workload"] == "agent":
+            assert r["prefix_hit_share"] > 0.88
+    unique = {r["engine"]: r for r in rows if r["workload"] == "unique" and r["rate"] == 12.0}
+    assert unique["vllm"]["itl_max_s"] < 0.3 < 0.5 < unique["sglang"]["itl_max_s"]
+
+
+def test_step6_rankings():
+    w = result("step6_ablations_vllm.json")["workloads"]
+    assert w["unique"]["ranking"][0] == "fp8 weights"
+    assert w["agent"]["ranking"][0] == "prefix cache off"
+    assert w["unique"]["knobs"]["prefix cache off"]["score"] < 0.01
+    fp8_kv = {
+        k: w[k]["knobs"]["fp8 kv cache"]["metrics"]["tpot_p50_s"] for k in ("unique", "agent")
+    }
+    assert fp8_kv["unique"]["better"] is False and fp8_kv["agent"]["better"] is True
+
+
+def test_step7_where_drafters_stop_paying():
+    c = result("step7_speculative.json")["crossover"]
+    assert c["eagle3, chat"]["stops_paying_at"] is None
+    assert c["eagle3, edit"]["stops_paying_at"] is None
+    assert c["ngram, edit"]["stops_paying_at"] is None
+    assert c["ngram, chat"]["stops_paying_at"] == 1
+
+
+def test_step8_bf16_within_9_percent_before_the_fit_and_held_out_points_within_25():
+    e = result("step8_cost_model_check.json")["engines"]
+    for engine in ("vllm", "sglang"):
+        rows = e[engine]["rows"]
+        assert max(abs(r["error_before"]) for r in rows if r["weights"] == "bf16") < 0.095
+        assert max(abs(r["error_before"]) for r in rows if r["weights"] != "bf16") > 0.25
+        assert e[engine]["within_25_percent_held_out"] is True
+        assert sum(not r["used_in_fit"] for r in rows) == 21
+
+
+def test_gpu_runs_add_up():
+    runs = json.loads((RESULTS / "gpu_runs.json").read_text())
+    for r in runs["runs"]:
+        assert r["cost_usd"] == pytest.approx(r["hours"] * r["price_per_hour_usd"], abs=0.01)
+    assert runs["total_cost_usd"] == pytest.approx(sum(r["cost_usd"] for r in runs["runs"]))

@@ -12,6 +12,7 @@ Those runs write to outputs/solution-small/, never to results/.
 
 from __future__ import annotations
 
+import gzip
 import json
 import os
 from pathlib import Path
@@ -45,16 +46,31 @@ TPOT_SLO = 0.05
 GPU_PRICE = float(os.environ.get("FLAB_GPU_PRICE", "6.59"))
 
 
+def gzipped(path: Path) -> Path:
+    """Where a result file lives after compressing: the per-run files of steps 5 to 7 are
+    committed as .json.gz to keep the repo small."""
+    return path.with_name(path.name + ".gz")
+
+
+def stored(path: Path) -> bool:
+    """True when a result file exists, plain or gzipped."""
+    return path.is_file() or gzipped(path).is_file()
+
+
 def done(path: Path) -> bool:
     """True when a measurement's result file exists, so a rerun after a spot VM was taken
     back skips it. Delete the file to measure again."""
-    if path.is_file():
+    if stored(path):
         print(f"  {path} exists, skipping")
         return True
     return False
 
 
 def load(path: Path) -> dict:
+    """The "result" part of a result file, read from `path` or from its .json.gz copy."""
+    if not path.is_file() and gzipped(path).is_file():
+        with gzip.open(gzipped(path), "rt") as f:
+            return json.load(f)["result"]
     return json.loads(path.read_text())["result"]
 
 
