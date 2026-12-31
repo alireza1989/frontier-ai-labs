@@ -49,10 +49,12 @@ from .serving import (
     SMALL,
     decode_step_seconds,
     expected_experts_hit,
+    find_nvcc,
     gpu_specs,
     kv_cache_tokens,
     make_llm,
     random_prompts,
+    require_nvcc,
     roofline_seconds,
     timed_generate,
 )
@@ -280,9 +282,11 @@ def main(argv: list[str] | None = None) -> int:
         f"{MODEL.repo}@{MODEL.revision[:7]}: batch sizes to profile: {todo or 'none'}; "
         f"{DELAY} steps skipped, then {N_SHORT} and {N_LONG} steps profiled."
     )
+    print(f"nvcc for FlashInfer's FP8 GEMM: {find_nvcc() or 'MISSING (see serving.find_nvcc)'}")
     if args.plan:
         return 0
     if todo:
+        require_nvcc()
         from flab.results import nvidia_gpus
 
         gpus = nvidia_gpus()

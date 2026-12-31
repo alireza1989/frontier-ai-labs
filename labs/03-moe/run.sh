@@ -38,6 +38,15 @@ source ../../scripts/lab.sh
 # child can't, so vLLM must spawn its processes instead.
 export VLLM_WORKER_MULTIPROC_METHOD=spawn
 
+# FlashInfer's FP8 block-scale GEMM, which vLLM uses for the FP8 models of steps 4 and 5 on an
+# H100, compiles kernels with nvcc at run time and looks for it only through CUDA_HOME or PATH
+# (solution/serving.py, find_nvcc). Google's Deep Learning VM image has the CUDA toolkit in
+# /usr/local/cuda but not on PATH, so the first Tier 1 run failed there. Point both at it.
+if [ -z "${CUDA_HOME:-}" ] && [ -x /usr/local/cuda/bin/nvcc ]; then
+    export CUDA_HOME=/usr/local/cuda
+    export PATH="$CUDA_HOME/bin:$PATH"
+fi
+
 # A Tier 1 step runs in the tier1 environment on a Linux machine with an NVIDIA GPU. With
 # --plan, --reclassify or --smoke it needs no GPU and runs in the main environment, as does
 # step 7 on a machine without an NVIDIA GPU (a Mac, with --device mps).

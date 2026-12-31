@@ -27,6 +27,7 @@ from __future__ import annotations
 import math
 import os
 import random
+import shutil
 import statistics
 import time
 from dataclasses import dataclass
@@ -303,6 +304,44 @@ def step4_checks(rows: list[dict]) -> dict:
         "speed_ratio_moe_over_dense_total": {str(b): ratio[b] for b in batches},
         "narrowest_at_batch": narrowest,
     }
+
+
+def find_nvcc(env: dict | None = None) -> str | None:
+    """The nvcc that FlashInfer's FP8 block-scale GEMM will run, or None if there is none.
+
+    vLLM 0.36.0 picks that GEMM for the q, k, v and o projections of these FP8 models on an
+    H100 (FlashInferFp8DeepGemmDynamicBlockLinearKernel, first in the CUDA list of
+    _POSSIBLE_FP8_BLOCK_KERNELS in vllm/model_executor/kernels/linear/__init__.py). For
+    batches under 32 rows it runs a kernel that FlashInfer compiles at run time, always with
+    nvcc (kJitUseNvcc is hard-coded true in csrc/nv_internal/tensorrt_llm/deep_gemm/
+    runtime.cuh, flashinfer-python 0.7.6.post1). That code looks for nvcc in only three places,
+    in this order (getNvccCompiler in compiler.cuh): $TRTLLM_DG_NVCC_COMPILER,
+    $CUDA_HOME/bin/nvcc, and `nvcc` on PATH. Unlike vLLM's DeepGEMM check and FlashInfer's
+    own Python JIT, it does not try /usr/local/cuda, so without CUDA_HOME a toolkit there is
+    not found, and the engine dies in its warm-up. That is how the first Tier 1 run failed.
+    """
+    env = os.environ if env is None else env
+    if env.get("TRTLLM_DG_NVCC_COMPILER"):
+        candidate = env["TRTLLM_DG_NVCC_COMPILER"]
+    elif env.get("CUDA_HOME"):
+        candidate = os.path.join(env["CUDA_HOME"], "bin", "nvcc")
+    else:
+        candidate = "nvcc"
+    return shutil.which(candidate, path=env.get("PATH"))
+
+
+def require_nvcc() -> str:
+    """find_nvcc(), or stop at once with what to do, before minutes of loading a model."""
+    nvcc = find_nvcc()
+    if nvcc is None:
+        raise SystemExit(
+            "FlashInfer's FP8 GEMM, which vLLM uses for these models, compiles kernels with "
+            "nvcc and finds it only through TRTLLM_DG_NVCC_COMPILER, CUDA_HOME or PATH, and "
+            "none of them leads to one. run.sh sets CUDA_HOME=/usr/local/cuda when "
+            "/usr/local/cuda/bin/nvcc exists; otherwise install the CUDA toolkit and set "
+            "CUDA_HOME to it."
+        )
+    return nvcc
 
 
 def random_prompts(count: int, seed: int, length: int = PROMPT_LEN) -> list[list[int]]:

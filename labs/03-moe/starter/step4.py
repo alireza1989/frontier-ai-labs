@@ -48,6 +48,7 @@ from .serving import (
     REPEATS,
     crossovers,
     expected_experts_hit,
+    find_nvcc,
     gpu_specs,
     kv_cache_tokens,
     kv_fits,
@@ -55,6 +56,7 @@ from .serving import (
     make_llm,
     mean_context,
     measure_batch,
+    require_nvcc,
     roofline_seconds,
     step4_checks,
 )
@@ -226,6 +228,7 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     if args.one:
+        require_nvcc()
         run_one(args.one, args.batches, args.repeats)
         return 0
     for key, model in MODELS.items():
@@ -235,8 +238,10 @@ def main(argv: list[str] | None = None) -> int:
             f"{key}: {model.repo}@{model.revision[:7]}, {model.shape.total_params():,} "
             f"parameters ({model.role}); batch sizes to measure: {left or 'none'}"
         )
+    print(f"nvcc for FlashInfer's FP8 GEMM: {find_nvcc() or 'MISSING (see serving.find_nvcc)'}")
     if args.plan:
         return 0
+    print(f"Using {require_nvcc()}")
     for key in MODELS:
         cmd = [sys.executable, "-m", f"{__package__}.step4", "--one", key, "--repeats"]
         cmd += [str(args.repeats), "--batches", *map(str, args.batches)]

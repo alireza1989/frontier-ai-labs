@@ -127,6 +127,36 @@ def test_kv_fits(serving):
     assert serving.kv_fits(None, 256) is None
 
 
+def fake_nvcc(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / "nvcc"
+    path.write_text("#!/bin/sh\n")
+    path.chmod(0o755)
+    return str(path)
+
+
+def test_find_nvcc_looks_where_flashinfer_looks(serving, tmp_path):
+    """FlashInfer's run-time GEMM compiler tries TRTLLM_DG_NVCC_COMPILER, then
+    CUDA_HOME/bin/nvcc, then PATH, and never /usr/local/cuda by itself."""
+    toolkit = fake_nvcc(tmp_path / "cuda" / "bin")
+    on_path = fake_nvcc(tmp_path / "elsewhere")
+    empty = str(tmp_path / "empty")
+    assert serving.find_nvcc({"PATH": empty}) is None  # the first run's situation
+    assert serving.find_nvcc({"CUDA_HOME": str(tmp_path / "cuda"), "PATH": empty}) == toolkit
+    assert serving.find_nvcc({"PATH": str(tmp_path / "elsewhere")}) == on_path
+    assert serving.find_nvcc({"TRTLLM_DG_NVCC_COMPILER": on_path, "CUDA_HOME": "/x"}) == on_path
+    # CUDA_HOME wins over PATH, even when it holds no nvcc
+    assert serving.find_nvcc({"CUDA_HOME": empty, "PATH": str(tmp_path / "elsewhere")}) is None
+
+
+def test_require_nvcc_stops_before_loading_a_model(serving, monkeypatch, tmp_path):
+    monkeypatch.delenv("CUDA_HOME", raising=False)
+    monkeypatch.delenv("TRTLLM_DG_NVCC_COMPILER", raising=False)
+    monkeypatch.setenv("PATH", str(tmp_path))
+    with pytest.raises(SystemExit, match="CUDA_HOME"):
+        serving.require_nvcc()
+
+
 # Step 5: reading traces and splitting a step
 
 
