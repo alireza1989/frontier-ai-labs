@@ -113,6 +113,14 @@ def same_tokens(before: list[torch.Tensor], after: list[torch.Tensor], ids: list
     )
 
 
+def base_weight_sums(model) -> dict[str, float]:
+    """The float64 sum of every base (non-LoRA) parameter, by name. If training left the base
+    weights alone, these are equal before and after."""
+    return {
+        n: float(p.detach().double().sum()) for n, p in model.named_parameters() if "lora_" not in n
+    }
+
+
 def residual_differences(a: list[torch.Tensor], b: list[torch.Tensor], skip: int = 1) -> list[dict]:
     """The largest and the mean absolute difference between two runs over the same texts.
 

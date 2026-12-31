@@ -139,6 +139,11 @@ def main() -> int:
     # 3. The fine-tune.
     rows = md.training_ids(tok, facts, train_qa, args.max_len, SEED)
     model = md.add_lora(model, args.rank, args.alpha)
+    # Diagnostics for the adapter-off check: the base weights' sums before and after training,
+    # and a pass with the freshly added (untrained) adapter switched off.
+    weights_before = md.base_weight_sums(model)
+    with model.disable_adapter():
+        off_untrained = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     print(f"Training {trainable:,} LoRA parameters on {len(rows)} lines for {args.steps} steps.")
     t = time.perf_counter()
@@ -155,6 +160,9 @@ def main() -> int:
     # 4. Same token ids, adapter off and on.
     with model.disable_adapter():
         off_acts = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
+        off_again = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
+    weights_after = md.base_weight_sums(model)
+    changed = sorted(n for n in weights_before if weights_before[n] != weights_after.get(n))
     tuned_acts = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
     # The adapter-off model must match the untouched one as closely as two passes of the
     # untouched model match each other. <bos> (position 0) is left out of every comparison.
@@ -163,8 +171,25 @@ def main() -> int:
         "run_to_run": run_to_run,
         "adapter_off_vs_untouched": md.residual_differences(off_acts, base_acts, skip=1),
         "tuned_vs_untouched": md.residual_differences(tuned_acts, base_acts, skip=1),
+        "adapter_off_before_training_vs_untouched": md.residual_differences(
+            off_untrained, base_acts, skip=1
+        ),
+        "adapter_off_run_to_run_after_training": md.residual_differences(
+            off_again, off_acts, skip=1
+        ),
+        "base_weights_compared": len(weights_before),
+        "base_weights_changed_by_training": changed[:20],
+        "base_weights_changed_count": len(changed),
     }
-    for name in ("run_to_run", "adapter_off_vs_untouched", "tuned_vs_untouched"):
+    del off_untrained, off_again
+    print(f"base weights changed by training: {len(changed)} of {len(weights_before)}")
+    for name in (
+        "run_to_run",
+        "adapter_off_vs_untouched",
+        "tuned_vs_untouched",
+        "adapter_off_before_training_vs_untouched",
+        "adapter_off_run_to_run_after_training",
+    ):
         print(
             f"{name:>25}: "
             + "; ".join(
