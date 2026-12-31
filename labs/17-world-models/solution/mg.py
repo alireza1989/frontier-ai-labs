@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import gc
+import logging
 import sys
 import tarfile
 import tempfile
@@ -163,6 +164,27 @@ def make_args(ckpt_dir: Path, vae_type: str, use_int8: bool, fa_version: str, **
 
 class _Finished(Exception):
     """Raised in place of the exit() at the end of Matrix-Game's generate()."""
+
+
+class DecodeFailed(RuntimeError):
+    """Matrix-Game's VAE decode failed. Its `stream_decode` catches every exception, logs
+    it and returns no frames, and `generate` would then crash on the missing frames; this
+    error carries the message it logged instead (for example "CUDA out of memory")."""
+
+    @property
+    def out_of_memory(self) -> bool:
+        return "out of memory" in str(self).lower()
+
+
+class _LastError(logging.Handler):
+    """Keeps the last ERROR message logged, so DecodeFailed can say what went wrong."""
+
+    def __init__(self):
+        super().__init__(level=logging.ERROR)
+        self.message = ""
+
+    def emit(self, record):
+        self.message = record.getMessage()
 
 
 @dataclass
@@ -308,9 +330,12 @@ class Runner:
 
         vae = self.pipe.vae
         original_decode = vae.stream_decode
+        last_error = _LastError()
 
         def timed_decode(*args, **kwargs):
             out = original_decode(*args, **kwargs)
+            if out[0] is None:
+                raise DecodeFailed(last_error.message or "stream_decode returned no frames")
             torch.cuda.synchronize()
             dit = sum(s.elapsed_time(e) for s, e in self._dit_events if e is not None) / 1000
             self._dit_events.clear()
@@ -323,9 +348,12 @@ class Runner:
         module.process_video = capture
         module.exit = finished
         vae.stream_decode = timed_decode
+        logging.basicConfig()  # keeps Matrix-Game's own messages on stderr, as without us
+        logging.getLogger().addHandler(last_error)
         try:
             yield
         finally:
+            logging.getLogger().removeHandler(last_error)
             module.get_data = original_get_data
             module.process_video = saved["process_video"]
             del module.exit
@@ -385,6 +413,9 @@ class Runner:
             )
             last = stamp
         peak = torch.cuda.max_memory_allocated() / 2**30
+        # Hand back the decoder's freed blocks, so the next video (or the DINOv2 and RAFT
+        # models of steps 6 and 7) starts from an unfragmented pool.
+        torch.cuda.empty_cache()
         return Rollout(frames=frames, chunks=records, total_seconds=total, peak_gpu_gib=peak)
 
     def close(self) -> None:

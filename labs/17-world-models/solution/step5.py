@@ -11,8 +11,17 @@ Matrix-Game's README command makes. The settings:
 - readme: the README command's options: distilled model, 3 steps, int8 attention
   projections, MG-LightVAE (decoder pruned by 50%), compiled VAE decoder.
 - paper_vae: the same with MG-LightVAE v2 (75% pruned), the VAE of the report's speed table.
-- full_vae: int8 with the original Wan2.2 VAE decoder.
 - no_int8: MG-LightVAE v2 without int8.
+- full_vae: int8 with the original Wan2.2 VAE decoder.
+- readme_segment1, full_vae_segment1: as readme and full_vae, but the VAE decodes one
+  latent frame at a time instead of Matrix-Game's default four (its WAN_VAE_SEGMENT_SIZE
+  setting). On a 40 GB A100 the full VAE ran out of memory decoding the first chunk four
+  latent frames at a time; this pair shows whether it fits one at a time, and what the
+  smaller pieces cost the lighter VAE.
+
+Every setting runs in its own process, so nothing one setting leaves on the GPU (memory
+held by PyTorch's allocator, a compiled decoder) can affect the next. A setting that runs
+out of GPU memory is recorded as skipped, with the error, and the step goes on.
 
 The report's 40 fps comes from 8 GPUs running the diffusion transformer plus a ninth that
 only decodes, so a one-GPU number is not expected to match it; the README compares them.
@@ -24,6 +33,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 from flab import results_dir, write_result
@@ -33,11 +45,13 @@ from . import mg, pictures
 OUT = results_dir(__package__)
 WORK = Path("outputs") / "step5"
 SCENE, SEED, CHUNKS = "001", 42, 12
-CONFIGS = {  # name: (int8, vae type)
-    "readme": (True, "mg_lightvae"),
-    "paper_vae": (True, "mg_lightvae_v2"),
-    "full_vae": (True, "wan"),
-    "no_int8": (False, "mg_lightvae_v2"),
+CONFIGS = {  # name: (int8, vae type, latent frames the VAE decodes at a time)
+    "readme": (True, "mg_lightvae", 4),
+    "paper_vae": (True, "mg_lightvae_v2", 4),
+    "no_int8": (False, "mg_lightvae_v2", 4),
+    "full_vae": (True, "wan", 4),
+    "readme_segment1": (True, "mg_lightvae", 1),
+    "full_vae_segment1": (True, "wan", 1),
 }
 # From the technical report (assets/pdf/report.pdf at commit 51913b2), section 3.4,
 # section 5.2.3 and Table 1.
@@ -55,13 +69,22 @@ REPORTED = {
 SHEET_FRAMES = [0, 56, 136, 256, 376, 496]
 
 
-def measure(runner: mg.Runner, name: str, chunks: int, sheet_path: Path | None, image, prompt):
-    roll = runner.rollout(image, prompt, SEED, chunks)
-    use_int8, vae = CONFIGS[name]
-    record = {
+def describe(name: str) -> dict:
+    use_int8, vae, segment = CONFIGS[name]
+    return {
         "setting": name,
         "int8": use_int8,
         "vae": vae,
+        "vae_segment_size": segment,
+        "own_process": True,
+        "pytorch_alloc_conf": os.environ.get("PYTORCH_ALLOC_CONF"),
+    }
+
+
+def measure(runner: mg.Runner, name: str, chunks: int, sheet_path: Path | None, image, prompt):
+    roll = runner.rollout(image, prompt, SEED, chunks)
+    record = {
+        **describe(name),
         "attention": "flash-attention 2" if runner.fa_version == "2" else "pytorch sdpa",
         "steps": mg.STEPS,
         "chunks": chunks,
@@ -85,6 +108,51 @@ def measure(runner: mg.Runner, name: str, chunks: int, sheet_path: Path | None, 
     return record
 
 
+def run_one(name: str, chunks: int, work: Path, out: Path, attention: str) -> None:
+    """Measure one setting in this process and save it (or why it was skipped)."""
+    import torch
+
+    use_int8, vae, segment = CONFIGS[name]
+    os.environ["WAN_VAE_SEGMENT_SIZE"] = str(segment)  # read by Matrix-Game at every decode
+    image, prompt = mg.scene(SCENE)
+    sheet = out / "step5_frames.jpg" if name == "readme" else None
+    try:
+        runner = mg.Runner([prompt], use_int8=use_int8, vae_type=vae, attention=attention)
+        record = measure(runner, name, chunks, sheet, image, prompt)
+    except (torch.OutOfMemoryError, mg.DecodeFailed) as err:
+        if isinstance(err, mg.DecodeFailed) and not err.out_of_memory:
+            raise
+        record = {
+            **describe(name),
+            "skipped": f"CUDA out of memory: {err}",
+            "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+            "gpu_total_gib": (
+                torch.cuda.get_device_properties(0).total_memory / 2**30
+                if torch.cuda.is_available()
+                else None
+            ),
+        }
+        print(f"{name}: skipped, out of GPU memory")
+    (work / f"{name}.json").write_text(json.dumps(record, indent=2))
+    if "steady_state" in record:
+        s = record["steady_state"]
+        print(
+            f"{name}: {s['fps']:.1f} fps, {s['chunk_seconds']:.2f} s per chunk of 40 frames, "
+            f"first chunk {record['first_chunk_seconds']:.1f} s, peak {record['peak_gpu_gib']:.1f}"
+            " GiB"
+        )
+
+
+def load_record(path: Path) -> dict:
+    record = json.loads(path.read_text())
+    # Records from before each setting had its own process (readme and paper_vae of the
+    # first A100 run, measured one after the other in one process, with the default VAE
+    # segment size of 4).
+    record.setdefault("vae_segment_size", 4)
+    record.setdefault("own_process", False)
+    return record
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--settings", nargs="+", default=list(CONFIGS), choices=list(CONFIGS))
@@ -92,40 +160,27 @@ def main() -> None:
     parser.add_argument(
         "--smoke", action="store_true", help="one setting, 4 chunks, to outputs/ (a quick check)"
     )
+    parser.add_argument("--one", choices=list(CONFIGS), help=argparse.SUPPRESS)  # child process
     args = parser.parse_args()
     settings = ["readme"] if args.smoke else args.settings
     chunks = 4 if args.smoke else CHUNKS
     work = WORK.with_name("step5-smoke") if args.smoke else WORK
+    out = work if args.smoke else OUT
     work.mkdir(parents=True, exist_ok=True)
-    image, prompt = mg.scene(SCENE)
+    if args.one:
+        run_one(args.one, chunks, work, out, args.attention)
+        return
 
-    records, runner = {}, None
-    # Settings that share the int8 choice share one loaded model; the VAE is swapped.
-    for name in sorted(settings, key=lambda n: not CONFIGS[n][0]):
+    for name in settings:
         done = work / f"{name}.json"
         if done.exists():
-            records[name] = json.loads(done.read_text())
-            print(f"{name}: already measured ({done})")
+            print(f"{name}: already done ({done}); delete that file to measure it again")
             continue
-        use_int8, vae = CONFIGS[name]
-        if runner is not None and runner.use_int8 != use_int8:
-            runner.close()
-            runner = None
-        if runner is None:
-            runner = mg.Runner([prompt], use_int8=use_int8, vae_type=vae, attention=args.attention)
-        runner.set_vae(vae)
-        sheet = (work if args.smoke else OUT) / "step5_frames.jpg" if name == "readme" else None
-        record = measure(runner, name, chunks, sheet, image, prompt)
-        done.write_text(json.dumps(record, indent=2))
-        records[name] = record
-        s = record["steady_state"]
-        print(
-            f"{name}: {s['fps']:.1f} fps, {s['chunk_seconds']:.2f} s per chunk of 40 frames, "
-            f"first chunk {record['first_chunk_seconds']:.1f} s, peak {record['peak_gpu_gib']:.1f}"
-            " GiB"
-        )
-    if runner is not None:
-        runner.close()
+        cmd = [sys.executable, "-m", f"{__package__}.step5", "--one", name]
+        cmd += ["--attention", args.attention] + (["--smoke"] if args.smoke else [])
+        subprocess.run(cmd, check=True)
+    records = {n: load_record(work / f"{n}.json") for n in settings}
+    _, prompt = mg.scene(SCENE)
 
     result = {
         "model": mg.HF_REPO,
@@ -135,10 +190,10 @@ def main() -> None:
         "prompt": prompt,
         "seed": SEED,
         "size": mg.SIZE,
-        "settings": [records[n] for n in settings if n in records],
+        "settings": [records[n] for n in settings],
         "reported_in_the_paper": REPORTED,
     }
-    path = (work if args.smoke else OUT) / "step5_benchmark.json"
+    path = out / "step5_benchmark.json"
     print(f"wrote {write_result(path, result)}")
 
 

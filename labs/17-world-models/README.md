@@ -239,14 +239,18 @@ Status: not run yet. Needs: one NVIDIA GPU with 40 GB or more, 64 GB of RAM, Lin
 
 Check: The Matrix-Game 3.0 README reports about 40 fps at 720p for the 5B model with its int8 and light VAE options, and says A and H series GPUs were tested. Matrix-Game 4.0 (October 2026) keeps game state in a real engine, so the memory test here targets 3.0.
 
-What it does: Matrix-Game 3.0 turns a picture, a text prompt and a keyboard and mouse input for every frame into video at 1,280 × 704, one chunk at a time: 57 frames, then 40 per chunk, each chunk denoised in 3 steps by a diffusion transformer and then decoded by a VAE. `solution/mg.py` builds Matrix-Game's own pipeline (the one its `generate.py` uses) and calls it from Python, with four changes made from outside its code, all listed at the top of `mg.py`: my actions instead of its random ones, the plain frames instead of an MP4 with the keys drawn on it, no `exit()` at the end, and the text encoder moved off the GPU once the prompts are encoded. Step 5 makes the same 12-chunk video (497 frames) of demo picture 001 with its prompt, seed 42 and the pipeline's own random actions, in four settings:
+What it does: Matrix-Game 3.0 turns a picture, a text prompt and a keyboard and mouse input for every frame into video at 1,280 × 704, one chunk at a time: 57 frames, then 40 per chunk, each chunk denoised in 3 steps by a diffusion transformer and then decoded by a VAE. `solution/mg.py` builds Matrix-Game's own pipeline (the one its `generate.py` uses) and calls it from Python, with four changes made from outside its code, all listed at the top of `mg.py`: my actions instead of its random ones, the plain frames instead of an MP4 with the keys drawn on it, no `exit()` at the end, and the text encoder moved off the GPU once the prompts are encoded. Step 5 makes the same 12-chunk video (497 frames) of demo picture 001 with its prompt, seed 42 and the pipeline's own random actions, in six settings:
 
 | Setting | Diffusion transformer | VAE decoder |
 |---|---|---|
 | `readme` | int8 attention projections | MG-LightVAE, pruned by 50% (the README command's options) |
 | `paper_vae` | int8 | MG-LightVAE v2, pruned by 75% (the report's speed table) |
-| `full_vae` | int8 | the original Wan2.2 VAE |
 | `no_int8` | bf16 | MG-LightVAE v2 |
+| `full_vae` | int8 | the original Wan2.2 VAE |
+| `readme_segment1` | int8 | MG-LightVAE, decoding one latent frame at a time instead of four |
+| `full_vae_segment1` | int8 | the original Wan2.2 VAE, one latent frame at a time |
+
+The first four decode four latent frames at a time, Matrix-Game's default (its `WAN_VAE_SEGMENT_SIZE`). On the first attempt on an A100 40 GB, `full_vae` ran out of GPU memory while decoding its first chunk. The earlier settings had run in the same process, but the one before it had used less memory than the one before that, so nothing was building up from one setting to the next. The full decoder's own working memory at 720p is what did not fit. The two `segment1` settings show whether it fits when the decoder works on smaller pieces, and what smaller pieces cost the lighter VAE. Since that attempt, each setting runs in its own process, and a setting that runs out of GPU memory is recorded as skipped, with the error, instead of stopping the step. `run.sh` also turns on PyTorch's expandable memory segments for steps 5 to 7, which stops freed memory from fragmenting. The two settings finished in that first attempt (`readme` and `paper_vae`) ran in one process, one after the other, and their records say so (`own_process: false`).
 
 How it is measured: the clock stops after every chunk's decode, with the GPU synchronised, so a chunk's time is everything from the end of one chunk to the end of the next. CUDA events around each call of the diffusion transformer split out its share. Frames per second are counted over chunks 3 to 12: the first chunk is a different size and compiles the int8 kernels, and the VAE decoder is compiled during the second. For latency: the model turns a chunk's actions into all 40 of its frames at once, so the first frame that shows an action appears one chunk time after it. I report that chunk time as the per-frame latency, and the chunk time divided by 40 as the time per frame. The result file also has every chunk's time, the peak GPU memory, the model's load time and its parameter count.
 
@@ -314,7 +318,7 @@ The course's success criteria for the whole lab.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 93, and they take a few seconds; 3 of them check Tier 1's result files and are skipped until those files exist. They download nothing, call no API and need no trained model. Against the starter, the ones that test the TODO functions fail until you write them. They check:
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 95, and they take a few seconds; 3 of them check Tier 1's result files and are skipped until those files exist. They download nothing, call no API and need no trained model. Against the starter, the ones that test the TODO functions fail until you write them. They check:
 
 - PPO (`ppo.py`): generalised advantage estimation against a hand calculation, that it does not look across an episode end, that the policy term is zero when all advantages are equal, that a ratio that moved too far is clipped, and the value term.
 - Step 1 (`worldmodel.py`, `carracing.py`): the VAE loss (the KL floor, the reconstruction term and a shifted mean), that the GRU run step by step equals the GRU run on the whole sequence, that `imagine` starts from the prediction after the context and uses only the future actions, that the crop removes the dashboard, that the random driver prefers gas and repeats actions, and the shapes of a collected episode.

@@ -286,8 +286,22 @@ def test_matrix_game_settings_follow_its_readme_command(mg, tmp_path):
 def test_step5_compares_with_the_reports_numbers():
     step5 = importlib.import_module(f"{CODE}.step5")
     assert step5.REPORTED["fps_full"] == 40
-    assert set(step5.CONFIGS) == {"readme", "paper_vae", "full_vae", "no_int8"}
-    assert step5.CONFIGS["readme"] == (True, "mg_lightvae")
+    assert set(step5.CONFIGS) >= {"readme", "paper_vae", "full_vae", "no_int8"}
+    assert step5.CONFIGS["readme"] == (True, "mg_lightvae", 4)  # the README command
+    assert step5.CONFIGS["full_vae_segment1"] == (True, "wan", 1)
+
+
+def test_step5_reads_records_from_before_each_setting_had_its_own_process(tmp_path):
+    step5 = importlib.import_module(f"{CODE}.step5")
+    old = tmp_path / "readme.json"
+    old.write_text(json.dumps({"setting": "readme", "vae": "mg_lightvae"}))
+    record = step5.load_record(old)
+    assert record["vae_segment_size"] == 4 and record["own_process"] is False
+
+
+def test_a_failed_decode_says_whether_it_ran_out_of_memory(mg):
+    assert mg.DecodeFailed("Error in stream_decode: CUDA out of memory. Tried").out_of_memory
+    assert not mg.DecodeFailed("stream_decode returned no frames").out_of_memory
 
 
 # ---------------------------------------------------------------- pictures

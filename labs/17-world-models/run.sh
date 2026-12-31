@@ -31,11 +31,14 @@ source ../../scripts/lab.sh
 # and with each other: tier1-matrixgame/ (steps 5 to 7: PyTorch 2.10 built for CUDA 13.0,
 # FlashAttention 2, Linux on x86-64 only) and tier1-dreamer/ (step 8: JAX 0.4.33 with
 # numpy below 2, as DreamerV3 asks; it also installs on a Mac, for the CPU smoke run).
+# Matrix-Game's VAE decode needs large blocks of GPU memory next to a resident video model;
+# expandable segments let PyTorch's allocator reuse freed memory instead of fragmenting it.
 run_tier1() {
     local env=$1 step=$2 pkg
     pkg=$(code_package)
     echo "== $LAB $step ($pkg, $env environment)"
-    uv run --project "$env" python -m "$pkg.$step" "${@:3}"
+    PYTORCH_ALLOC_CONF="${PYTORCH_ALLOC_CONF:-expandable_segments:True}" \
+        uv run --project "$env" python -m "$pkg.$step" "${@:3}"
 }
 
 case "${1:-list}" in
