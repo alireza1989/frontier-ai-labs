@@ -1,0 +1,16 @@
+[project]
+name = "lab-06-serving-vllm"
+version = "0.1.0"
+description = "Lab 06, Tier 1: the vLLM server, on a rented NVIDIA GPU (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    # vLLM 0.36.0 pins torch 2.14.0 and flashinfer-python 0.7.6.post1; SGLang 1.0.1 pins
+    # torch 2.15.0 and flashinfer-python 0.7.7, so the two engines need separate environments.
+    "vllm==0.36.0",
+    "torch==2.14.0",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch and vLLM from PyPI here are CUDA builds, which need an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]

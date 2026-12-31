@@ -1,0 +1,163 @@
+{
+  "result": {
+    "problems": 128,
+    "same_concurrency_for_every_variant": true,
+    "same_prompt_and_extraction_everywhere": true,
+    "units_by_problem_count": {
+      "128": 9
+    },
+    "mismatched": [],
+    "rows": [
+      {
+        "variant": "dflash",
+        "concurrency": 1,
+        "tokens_per_second": 354.8402471453517,
+        "mean_latency": 0.7787048233672351,
+        "accuracy": 0.9375,
+        "truncated": 5,
+        "mean_acceptance_length": 5.876986754966888,
+        "speedup": 4.649059636161022,
+        "same_reply_as_plain": 59
+      },
+      {
+        "variant": "dflash",
+        "concurrency": 8,
+        "tokens_per_second": 2156.9729474190494,
+        "mean_latency": 0.9962701851954421,
+        "accuracy": 0.9453125,
+        "truncated": 3,
+        "mean_acceptance_length": 5.841661151555261,
+        "speedup": 3.672532528485984,
+        "same_reply_as_plain": 61
+      },
+      {
+        "variant": "dflash",
+        "concurrency": 32,
+        "tokens_per_second": 3297.1552969950303,
+        "mean_latency": 2.382819441374849,
+        "accuracy": 0.9453125,
+        "truncated": 3,
+        "mean_acceptance_length": 5.806655574043261,
+        "speedup": 1.901184362052068,
+        "same_reply_as_plain": 60
+      },
+      {
+        "variant": "eagle3",
+        "concurrency": 1,
+        "tokens_per_second": 174.49206872005578,
+        "mean_latency": 1.583803612070298,
+        "accuracy": 0.9375,
+        "truncated": 5,
+        "mean_acceptance_length": 2.62973133442185,
+        "speedup": 2.286166916078007,
+        "same_reply_as_plain": 59
+      },
+      {
+        "variant": "eagle3",
+        "concurrency": 8,
+        "tokens_per_second": 1235.5865804850919,
+        "mean_latency": 1.7349376547266075,
+        "accuracy": 0.953125,
+        "truncated": 3,
+        "mean_acceptance_length": 2.6232079861892967,
+        "speedup": 2.10375003266589,
+        "same_reply_as_plain": 64
+      },
+      {
+        "variant": "eagle3",
+        "concurrency": 32,
+        "tokens_per_second": 3260.270055602122,
+        "mean_latency": 2.1757300750313675,
+        "accuracy": 0.9453125,
+        "truncated": 2,
+        "mean_acceptance_length": 2.6252744756568487,
+        "speedup": 1.879915832726008,
+        "same_reply_as_plain": 67
+      },
+      {
+        "variant": "none",
+        "concurrency": 1,
+        "tokens_per_second": 76.32516571423514,
+        "mean_latency": 3.5766659619920915,
+        "accuracy": 0.9453125,
+        "truncated": 2,
+        "mean_acceptance_length": null,
+        "speedup": 1.0,
+        "same_reply_as_plain": 128
+      },
+      {
+        "variant": "none",
+        "concurrency": 8,
+        "tokens_per_second": 587.3257570051449,
+        "mean_latency": 3.6658258700391855,
+        "accuracy": 0.9609375,
+        "truncated": 3,
+        "mean_acceptance_length": null,
+        "speedup": 1.0,
+        "same_reply_as_plain": 128
+      },
+      {
+        "variant": "none",
+        "concurrency": 32,
+        "tokens_per_second": 1734.2638424798545,
+        "mean_latency": 4.037908831242163,
+        "accuracy": 0.9453125,
+        "truncated": 4,
+        "mean_acceptance_length": null,
+        "speedup": 1.0,
+        "same_reply_as_plain": 128
+      }
+    ]
+  },
+  "environment": {
+    "date": "2026-12-31T20:46:17+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.14",
+    "git_commit": "06c5e3dca9e1f2e8e981d4d45cf65d3799a2c945-dirty",
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "hf-xet": "1.8.2",
+      "huggingface-hub": "0.36.2",
+      "idna": "3.22",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.6.0",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyarrow": "27.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "4.49.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1"
+    }
+  }
+}

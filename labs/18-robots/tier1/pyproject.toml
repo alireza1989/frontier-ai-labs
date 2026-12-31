@@ -1,0 +1,28 @@
+[project]
+name = "lab-18-robots-tier1"
+version = "0.1.0"
+description = "Lab 18, Tier 1: runs on a rented NVIDIA GPU (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    # smolvla adds transformers and num2words; training and diffusion are needed to train at
+    # all and to train Diffusion Policy, as in Tier 0 (see NOTES.md).
+    "lerobot[pusht,training,diffusion,smolvla]==0.7.1",
+    "matplotlib==3.11.2",
+    # The same versions as Tier 0 (lerobot 0.7.1 needs torch below 2.16), but from PyPI, which on
+    # Linux is the CUDA build.
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch from PyPI here is the CUDA build, which needs an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]
+# gym-pusht asks for opencv-python, whose cv2 needs the system's libGL, which a machine without
+# a screen may not have. lerobot asks for opencv-python-headless, which provides the same cv2
+# without it. This override drops opencv-python (a marker that is never true).
+override-dependencies = ["opencv-python; sys_platform == 'never'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }

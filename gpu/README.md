@@ -20,7 +20,23 @@ Tier 1 and Tier 2 of most labs need an NVIDIA GPU. I rent one on Google Cloud fo
 
    Only committed files go up (`git archive HEAD`), so no outputs, data or keys, plus a `COMMIT` file with the commit id, which the result files record since the copy has no `.git`. The image is Google's Deep Learning VM with the NVIDIA driver (`common-cu129-ubuntu-2404-nvidia-580`); each lab installs its own torch with uv.
 
-3. Run a step in the background, and look at its log:
+   For a lab that uses a gated model (lab 20's Gemma 3 4B), copy a Hugging Face token over too:
+
+   ```bash
+   gpu/gcp.sh hf-token lab20
+   ```
+
+   It takes the token from `HF_TOKEN` on your machine and writes it, through ssh's standard input, to `~/.cache/huggingface/token` on the VM, the file huggingface_hub reads when no `HF_TOKEN` is set ([`HF_TOKEN_PATH` in constants.py, huggingface_hub v2.9.0](https://github.com/huggingface/huggingface_hub/blob/v2.9.0/src/huggingface_hub/constants.py)). The token is not on any command line, and it goes when the VM is deleted.
+
+3. If the lab's steps call an API (a judge model, a gated dataset), copy the variables they need from my shell to the machine:
+
+   ```bash
+   gpu/gcp.sh env lab21 FLAB_JUDGE_MODEL OPENAI_API_KEY HF_TOKEN
+   ```
+
+   The values go through ssh's standard input into `~/.flab_env`, which only the machine's user can read, never onto a command line, and `run` loads that file. They are deleted with the machine. A model gateway that only my laptop can reach is not reachable from there, so this needs the provider's own key.
+
+4. Run a step in the background, and look at its log:
 
    ```bash
    gpu/gcp.sh run lab15 15-images step5
@@ -29,20 +45,20 @@ Tier 1 and Tier 2 of most labs need an NVIDIA GPU. I rent one on Google Cloud fo
 
    A lab's GPU steps use their own environment where they need one: lab 15's are in `labs/15-images/tier1/`, which `run.sh` uses for steps 5 to 7.
 
-4. Copy the results back, then delete the machine:
+5. Copy the results back, then delete the machine:
 
    ```bash
    gpu/gcp.sh fetch lab15 15-images
    gpu/gcp.sh delete lab15
    ```
 
-5. Record the machine, the hours and the cost in the lab's `results/gpu_runs.json`.
+6. Record the machine, the hours and the cost in the lab's `results/gpu_runs.json`.
 
 The result files record the GPU (`environment.hardware.nvidia_gpus`), the OS and every package version, but no host name, user name or project.
 
 ## Prices
 
-Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Lab 15 ran in us-west1-a, and its `gpu_runs.json` uses the us-central1 L4 price, so its cost is approximate:
+Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Labs 15 and 20 ran in us-west1-a and lab 06's L4 dry run in us-east1-c, and their `gpu_runs.json` files use the us-central1 L4 price, so those costs are approximate:
 
 | Machine | GPU | On demand | Spot |
 |---|---|---|---|
@@ -64,18 +80,18 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 03 MoE | one H100 | 5 to 7 h | not written |
 | 04 Pretraining | one GPU | about 8 GPU-hours | not written |
 | 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | not written |
-| 06 Serving | one H100 | 5 to 8 h | not written |
-| 07 Post-training | one H100 | 8 to 12 GPU-hours | not written |
+| 06 Serving | one H100 | 5 to 8 h | ran on one H100: 2.70 machine-hours, $17.79, after an L4 dry run (0.45 h, $0.23) |
+| 07 Post-training | one H100 (written for one A100 80 GB) | 8 to 12 GPU-hours | ran on one H100 80 GB: 3.09 machine-hours, about $20.35 |
 | 08 Thinking | one H100 | about 15 GPU-hours | not written |
 | 09 RL | one or two H100s | about 20 GPU-hours | not written |
 | 10 Loops | one H100 | about 15 GPU-hours | not written |
 | 14 Computer use | one H100 | about 10 GPU-hours | not written |
 | 15 Images | one GPU | about 4 h | ran on one L4: 0.88 machine-hours, $0.45 |
-| 16 Diffusion LM | one H100 | about 6 GPU-hours | not written |
+| 16 Diffusion LM | one H100 | about 6 GPU-hours | ran on one A100 40 GB: 4.22 machine-hours, $9.30 |
 | 17 World models | one A100 or H100 | about 6 GPU-hours | ran on one A100 40 GB (steps 5 to 7, at most 2.94 machine-hours, at most $6.48) and one L4 (step 8, 4.15 machine-hours, $2.12) |
-| 18 Robots | one GPU | 4 to 6 h | not written |
+| 18 Robots | one GPU | 4 to 6 h | steps 5 and 6 ran on one L4: 1.67 machine-hours, $0.85 (step 7 needs an arm, not written) |
 | 19 Continual | one H100 | about 15 GPU-hours | not written |
-| 20 Interpretability | one GPU | about 8 GPU-hours | not written |
-| 21 Safety | one GPU | 3 to 4 h | not written |
+| 20 Interpretability | one GPU | about 8 GPU-hours | ran on L4s: 1.95 machine-hours on two machines, $1.00 |
+| 21 Safety | one GPU | 3 to 4 h | ran on L4s, two machines: 3.0 machine-hours with a reclaimed spot VM and a failed attempt, $2.42 |
 
 Labs 11, 12 and 13 need API credit for Tier 1, not a GPU.
