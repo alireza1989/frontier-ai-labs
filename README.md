@@ -8,7 +8,7 @@ The course chapters and the full lab briefs are on my site and need a free subsc
 
 ## Status
 
-The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. I rent GPUs for the GPU steps one lab at a time ([gpu/README.md](gpu/README.md)); so far the Tier 1 of labs 15 and 21 has run. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every GPU step and its status. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
+The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. I rent GPUs for the GPU steps one lab at a time ([gpu/README.md](gpu/README.md)); the Tier 1 of several labs has run so far. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every GPU step and its status. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on m
 | 04 | [Build a small corpus, then train on it twice](labs/04-pretraining/) | 08 · Pretraining: data and scaling laws | Laptop, API | 1 GPU | none | Tier 0 steps 1 to 5 run (smaller twins, free labels); LLM labelling written, not run |
 | 05 | [Scale one run from 1 GPU to 8 and account for every millisecond](labs/05-training/) | 09 · Splitting one model across many GPUs | Laptop | 2–4 GPUs | 8×H100 | Tier 0 run |
 | 06 | [Build a serving cost model, then test it on real agent traffic](labs/06-serving/) | 11 · Serving: from one request to thousands | Laptop | 1×H100 | 8×H100 | Tier 0 steps 1 to 4 run |
-| 07 | [One base model, four post-training methods, one scoreboard](labs/07-posttraining/) | 14 · Post-training: from text predictor to assistant | Mac (16 GB+) | 1×H100 | Tinker or 8×H100 | Tier 0 run |
+| 07 | [One base model, four post-training methods, one scoreboard](labs/07-posttraining/) | 14 · Post-training: from text predictor to assistant | Mac (16 GB+) | 1×H100 | Tinker or 8×H100 | Tier 0 and Tier 1 run (Tier 1 on 1×H100) |
 | 08 | [Make a non-reasoning model think, then train it to](labs/08-thinking/) | 17 · Thinking loops without training | Laptop, API | 1×H100 | 1×H100 | Tier 0 steps 1 to 5 run on Qwen3-0.6B with MLX; recursive loop written, paid part not run |
 | 09 | [Build an environment, then scale the loop around it](labs/09-rl/) | 20 · Environments and reward hacking | Laptop, Docker, API | 1–2×H100 | 8×H100 | Tier 0 steps 1 to 5 run (step 3 with Qwen3-1.7B and two API models) |
 | 10 | [One loop, two agents, one overnight run](labs/10-loops/) | 21 · The agent loop | Laptop, Docker, API | 1×H100 | not stated | Tier 0 step 1 run (scripted model); steps 2 to 5 written, not run |

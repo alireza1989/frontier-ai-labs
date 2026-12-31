@@ -81,7 +81,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 04 Pretraining | one GPU | about 8 GPU-hours | not written |
 | 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | not written |
 | 06 Serving | one H100 | 5 to 8 h | not written |
-| 07 Post-training | one H100 | 8 to 12 GPU-hours | not written |
+| 07 Post-training | one H100 (written for one A100 80 GB) | 8 to 12 GPU-hours | ran on one H100 80 GB: 3.09 machine-hours, about $20.35 |
 | 08 Thinking | one H100 | about 15 GPU-hours | not written |
 | 09 RL | one or two H100s | about 20 GPU-hours | not written |
 | 10 Loops | one H100 | about 15 GPU-hours | not written |
