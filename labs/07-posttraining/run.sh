@@ -35,6 +35,10 @@ source ../../scripts/lab.sh
 # Tier 1 steps run in their own environment (tier1/: the CUDA builds of torch and vLLM, TRL,
 # lm-eval), on Linux with an NVIDIA GPU. With --smoke, a step runs on tiny random models in the
 # lab's main environment instead, so it works on a laptop.
+# vLLM starts its engine in a subprocess; if the parent has already used CUDA (training, or a
+# check before the scoring), a forked child cannot use it, so vLLM must spawn instead.
+export VLLM_WORKER_MULTIPROC_METHOD=spawn
+
 run_tier1() {
     local pkg arg
     for arg in "${@:2}"; do
