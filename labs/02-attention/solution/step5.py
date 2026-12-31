@@ -239,12 +239,15 @@ def draw(rows: list[dict], path: Path) -> None:
                 label=f"{model.label}, {'FP8' if dtype == 'fp8' else 'BF16'} cache",
                 zorder=3,
             )
-            for r in mine:
+            # Step 6's server repeats step 4's 128k BF16 one: label each length once.
+            for r in {r["max_model_len"]: r for r in mine}.values():
                 ax.annotate(
                     f"{r['max_model_len'] // 1024}k",
                     (r["vllm_max_concurrency"], r["calculator"]["concurrency"]),
                     textcoords="offset points",
-                    xytext=(5, -10),
+                    # Hybrid points sit above the diagonal: label them on the left, so a
+                    # label doesn't run into a dense model's label next to it.
+                    xytext=(-24, 2) if model.key == "kimi-linear" else (5, -10),
                     fontsize=8,
                 )
     plain_log_y(ax)

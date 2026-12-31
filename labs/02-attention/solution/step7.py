@@ -139,7 +139,10 @@ def draw(summary: dict, path: Path) -> None:
     for ax in (left, right):
         ax.set_xlabel("context length (tokens)")
         if ax.get_legend_handles_labels()[0]:
-            ax.legend(loc="lower right" if ax is left else "best")
+            if ax is left:  # below the panel: its lines leave no empty corner
+                ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=3, fontsize=8)
+            else:
+                ax.legend()
     plot.save(fig, path)
 
 
