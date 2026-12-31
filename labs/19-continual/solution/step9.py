@@ -92,6 +92,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--checkpoint", help="<run>:<step> from step 6, e.g. sft-full:570")
     parser.add_argument("--lr", type=float, default=LR)
     parser.add_argument("--epochs", type=int, default=EPOCHS)
+    parser.add_argument("--batch", type=int, default=None, help=f"default {BATCH}")
     parser.add_argument("--smoke", action="store_true", help="tiny random model on the CPU")
     args = parser.parse_args(argv)
     ctx = tier1.context(args.smoke, __package__)
@@ -115,7 +116,7 @@ def main(argv: list[str] | None = None) -> None:
         distill.Example(chat_prompt(ctx.tokenizer, p), chat_prompt(ctx.tokenizer, p), "", "dolly")
         for p in prompts
     ]
-    batch = 4 if ctx.smoke else BATCH
+    batch = args.batch or (4 if ctx.smoke else BATCH)
     steps_per_epoch = -(-len(examples) // batch)
     steps = args.epochs * steps_per_epoch
     save_at = sorted({max(1, steps_per_epoch // 2), steps_per_epoch, steps})
@@ -133,10 +134,10 @@ def main(argv: list[str] | None = None) -> None:
     run_dir = ctx.work / "step9" / f"{pick['run']}-step{pick['step']}"
     print(f"== repair: {steps} steps of {batch}, teacher: the untouched model")
     done = trainer.train_run(
-        spec, start, examples, ctx.tokenizer, run_dir, ctx.dev, base_model=ctx.base()
+        spec, start, examples, ctx.tokenizer, run_dir, ctx.dev, teacher=ctx.base
     )
     points = []
-    for s in save_at:
+    for s in trainer.saved_steps(run_dir):
         p = {"step": s} | summary(tier1.evaluate(ctx, trainer.checkpoint(run_dir, s), which), base)
         points.append(p)
         print(
@@ -160,6 +161,7 @@ def main(argv: list[str] | None = None) -> None:
         "spec": done["spec"],
         "training_log": done["log"],
         "training_seconds": done["training_seconds"],
+        "collapse": done.get("collapse"),
         "untouched": base,
         "before": before,
         "points": points,

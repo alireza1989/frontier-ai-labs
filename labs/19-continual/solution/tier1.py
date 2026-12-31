@@ -88,6 +88,18 @@ def out_dir(smoke: bool, package: str | None) -> Path:
     return SMOKE_ROOT / "results" if smoke else results_dir(package)
 
 
+def frozen(ctx: Ctx, folder: Path):
+    """A frozen copy of the model in `folder`, for use as a teacher: the shared untouched model
+    if `folder` is the base model's folder, else a fresh copy loaded for evaluation."""
+    from .trainer import load_checkpoint
+
+    if Path(folder) == Path(ctx.base_dir):
+        return ctx.base()
+    model = load_checkpoint(folder, ctx.dev, ctx.eval_dtype).eval()
+    model.requires_grad_(False)
+    return model
+
+
 def context(smoke: bool, package: str | None) -> Ctx:
     """Everything a Tier 1 step needs to start: device, tokenizer, model folder, paths."""
     import torch

@@ -10,7 +10,7 @@ follows a prompt. `pack` lays a batch out so that every answer starts in the sam
     [pad pad p p p p][a a a pad]      prompts padded on the left, answers on the right
     [pad p p p p p p][a a a a  ]
 
-Then one forward pass gives the logits for every answer token at once: the logit at column
+Then one forward pass gives the hidden states for every answer token at once: the one at column
 P - 1 + j predicts answer token j, for every row (P is the padded prompt width).
 
 `tiny()` makes a two-layer Qwen3 with random weights and a byte-level tokenizer, so the tests
@@ -242,28 +242,44 @@ def pack(prompts: list[list[int]], answers: list[list[int]], pad_id: int, dev):
     return ids.to(dev), mask.to(dev), answer_mask.to(dev), p_width
 
 
-def answer_logprobs(model, prompts: list[list[int]], answers: list[list[int]], pad_id: int):
-    """Log-probabilities over the whole vocabulary at every answer position.
+def answer_hidden(model, prompts: list[list[int]], answers: list[list[int]], pad_id: int):
+    """The last hidden state at every answer position, before the output layer.
 
-    Returns (logp, answer_mask): logp is (batch, A, vocab) in float32, where logp[i, j] is the
-    model's next-token distribution just before answer token j of row i, given the prompt and
-    answer tokens 0 to j - 1. Gradients flow through it unless called under torch.no_grad().
+    Returns (hidden, answer_mask): hidden is (batch, A, d_model), where hidden[i, j] is what the
+    model computes just before answer token j of row i (given the prompt and answer tokens 0 to
+    j - 1); `model.get_output_embeddings()` turns it into next-token logits. Working from hidden
+    states lets the losses compute logits a few positions at a time: logits for a whole batch
+    over Qwen3's 151,936-token vocabulary take more than a gigabyte in float32.
     """
     # BEGIN SOLUTION
-    import torch
-
     dev = next(model.parameters()).device
     ids, mask, answer_mask, p_width = pack(prompts, answers, pad_id, dev)
     a_width = answer_mask.shape[1]
     # Positions count real tokens only, so left padding does not shift them.
     positions = (mask.cumsum(-1) - 1).clamp(min=0)
     with autocast(dev):
-        # The last A + 1 columns are P - 1 to P + A - 1; the very last predicts past the answer.
-        logits = model(
-            input_ids=ids, attention_mask=mask, position_ids=positions, logits_to_keep=a_width + 1
-        ).logits[:, :-1]
-    return torch.log_softmax(logits.float(), dim=-1), answer_mask
+        hidden = model.get_decoder()(
+            input_ids=ids, attention_mask=mask, position_ids=positions
+        ).last_hidden_state
+    # Column P - 1 + j predicts answer token j.
+    return hidden[:, p_width - 1 : p_width - 1 + a_width], answer_mask
     # END SOLUTION
+
+
+def answer_logprobs(model, prompts: list[list[int]], answers: list[list[int]], pad_id: int):
+    """Log-probabilities over the whole vocabulary at every answer position.
+
+    Returns (logp, answer_mask): logp is (batch, A, vocab) in float32, where logp[i, j] is the
+    model's next-token distribution just before answer token j of row i, given the prompt and
+    answer tokens 0 to j - 1. Gradients flow through it unless called under torch.no_grad().
+    This holds the whole (batch, A, vocab) tensor; the KL losses use `answer_hidden` instead.
+    """
+    import torch
+
+    hidden, answer_mask = answer_hidden(model, prompts, answers, pad_id)
+    with autocast(hidden.device):
+        logits = model.get_output_embeddings()(hidden)
+    return torch.log_softmax(logits.float(), dim=-1), answer_mask
 
 
 def answer_nll(model, tokenizer, pairs: list[tuple[str, str]], batch: int = 32):

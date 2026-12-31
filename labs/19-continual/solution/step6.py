@@ -5,17 +5,21 @@ Run with ./run.sh step6 on a machine with an NVIDIA GPU (the tier1/ environment)
 step6_trade.png.
 
 The teacher is Qwen3-0.6B with the handbook section about the question's subject in a system
-message; the student is the same model with only the question. Both start as the same weights,
-and in this step the teacher stays the same weights as the student while it trains (the same
-model object, run without gradients). Self-distillation samples a reply from the student and
-minimises the per-token reverse KL to the teacher (distill.sd_loss).
+message; the student is the same model with only the question. Both start as the same weights:
+the teacher is a frozen copy of the untouched model, run without gradients, while the student
+trains. Self-distillation samples a reply from the student and minimises the per-token reverse
+KL to the teacher (distill.sd_loss).
 
-Three runs train on the same 910 prompts (the 400 training questions and three open prompts
+Four runs train on the same 910 prompts (the 400 training questions and three open prompts
 per handbook section, tier1.handbook_examples) for the same number of steps:
 
 - sft-full: supervised fine-tuning of every weight on the reference answers;
 - sft-lora: the same with LoRA adapters (rank 32, alpha 64, every attention and MLP matrix);
-- sd-full: self-distillation of every weight.
+- sd-full: self-distillation of every weight, with the frozen teacher;
+- sd-full@self: self-distillation with the student's own current weights as the teacher (the
+  same model object). This was the first GPU run's setting and it collapsed (distill.py says
+  how); it stays in the comparison as a record. A self-distillation run that collapses stops
+  at that step (trainer.collapse) and is marked "collapsed" in the result file.
 
 Each saves checkpoints after 1, 2, 4, 6 and 10 passes over the prompts, and every checkpoint is
 scored on the 200 held-out handbook questions (no context), on the forgetting suite, and on KL
@@ -38,7 +42,8 @@ from flab import plot, write_result
 from . import distill, tier1, trainer
 from .shared import handbook_data
 
-RUNS = ["sft-full:1e-5", "sft-lora:1e-4", "sd-full:1e-5"]
+# sd-full@self is the setting of the first GPU run, kept so the collapse stays on record.
+RUNS = ["sft-full:1e-5", "sft-lora:1e-4", "sd-full:1e-5", "sd-full@self:1e-5"]
 EPOCHS, CHECKPOINTS = 10, [1, 2, 4, 6, 10]
 BATCH, MIN_TEACHER = 16, 0.8
 METRICS = ["trivia_loss_increase", "trivia_pp", "ifeval_pp", "refusal_pp", "kl_forward"]
@@ -191,14 +196,22 @@ def main(argv: list[str] | None = None) -> None:
         )
         run_dir = ctx.work / "step6" / spec.name
         print(f"== {spec.name}: {spec.steps} steps of {batch}")
-        done = trainer.train_run(spec, ctx.base_dir, examples, ctx.tokenizer, run_dir, ctx.dev)
-        runs.append(done)
-        for step in sorted(set(save_at) | {spec.steps}):
+        done = trainer.train_run(
+            spec, ctx.base_dir, examples, ctx.tokenizer, run_dir, ctx.dev, teacher=ctx.base
+        )
+        # Older runs recorded no collapse; judge them from their log.
+        done["collapse"] = done.get("collapse") or trainer.collapse(done["log"], spec.max_tokens)
+        if done["collapse"]:
+            print(f"   {spec.name} collapsed at step {done['collapse']['step']}")
+        runs.append(done | {"name": spec.name})
+        for step in trainer.saved_steps(run_dir):
             ev = tier1.evaluate(ctx, trainer.checkpoint(run_dir, step), ["handbook", "suite", "kl"])
             p = {
                 "run": spec.name,
                 "loss": spec.loss,
                 "params": spec.params,
+                "teacher": spec.teacher if spec.loss == "sd" else None,
+                "collapsed": bool(done["collapse"]) and step >= done["collapse"]["step"],
                 "step": step,
                 "epochs": step / steps_per_epoch,
                 "learning": ev["handbook"]["held_out"],

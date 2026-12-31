@@ -301,7 +301,10 @@ def test_a_resumed_run_ends_with_the_same_weights(
             name="t", loss=loss, params="full", lr=1e-3, steps=6, save_at=[3], batch=2, max_tokens=4
         )
 
-    trainer.train_run(spec(), tiny_dir, exs, char_tok, tmp_path / "whole", cpu)
+    def teacher():
+        return torchio.load_model(tiny_dir, cpu).eval().requires_grad_(False)
+
+    trainer.train_run(spec(), tiny_dir, exs, char_tok, tmp_path / "whole", cpu, teacher)
     whole = _weights(trainer.load_checkpoint(tmp_path / "whole" / "step6", cpu))
 
     # Save every step, and stop with an error during step 5, as a reclaimed machine would.
@@ -317,10 +320,10 @@ def test_a_resumed_run_ends_with_the_same_weights(
 
     monkeypatch.setattr(distill, name, failing)
     with pytest.raises(RuntimeError):
-        trainer.train_run(spec(), tiny_dir, exs, char_tok, tmp_path / "cut", cpu)
+        trainer.train_run(spec(), tiny_dir, exs, char_tok, tmp_path / "cut", cpu, teacher)
     assert json.loads((tmp_path / "cut" / "last" / "meta.json").read_text())["step"] == 4
     monkeypatch.setattr(distill, name, real)
-    done = trainer.train_run(spec(), tiny_dir, exs, char_tok, tmp_path / "cut", cpu)
+    done = trainer.train_run(spec(), tiny_dir, exs, char_tok, tmp_path / "cut", cpu, teacher)
     resumed = _weights(trainer.load_checkpoint(tmp_path / "cut" / "step6", cpu))
     assert done["log"][-1]["step"] == 6
     assert all(torch.allclose(whole[k], resumed[k], atol=1e-6) for k in whole)
@@ -363,7 +366,9 @@ def test_a_finished_run_is_not_trained_again(trainer, distill, tiny_dir, char_to
 
 def test_parse_run(trainer):
     spec = trainer.parse_run("sd-full:1e-5", steps=10, save_at=[5])
-    assert (spec.loss, spec.params, spec.lr) == ("sd", "full", 1e-5)
+    assert (spec.loss, spec.params, spec.lr, spec.teacher) == ("sd", "full", 1e-5, "init")
+    spec = trainer.parse_run("sd-full@self:1e-5", steps=10, save_at=[5])
+    assert (spec.name, spec.teacher) == ("sd-full@self", "self")
     with pytest.raises(ValueError):
         trainer.parse_run("dpo-full:1e-5", steps=1, save_at=[])
 
@@ -383,12 +388,12 @@ def test_steps_6_to_9_run_end_to_end_in_smoke_mode(
     s6 = json.loads((out / "step6_selfdistill.json").read_text())["result"]
     assert s6["prompt_check"]["teacher_ends_with_student_prompt"]
     assert abs(s6["untouched"]["kl"]["forward"]) < 1e-6
-    assert {p["run"] for p in s6["points"]} == {"sft-full", "sft-lora", "sd-full"}
     s7 = json.loads((out / "step7_sequence.json").read_text())["result"]
     assert all(len(m["scores"]) == 4 for m in s7["methods"].values())
-    s8 = json.loads((out / "step8_forgetting_law.json").read_text())["result"]
-    assert len(s8["points"]) == len(s6["points"]) + 9 + 3
     s9 = json.loads((out / "step9_repair.json").read_text())["result"]
+    s8 = json.loads((out / "step8_forgetting_law.json").read_text())["result"]
+    assert {p["run"] for p in s6["points"]} >= {"sd-full", "sd-full@self"}
+    assert len(s8["points"]) == len(s6["points"]) + 4 * 3 + len(s9["points"])
     assert s9["damaged"]["run"] == "sft-full" and s9["points"]
     for name in ("step6_trade.png", "step7_sequence.png", "step8_forgetting_law.png"):
         assert (out / name).stat().st_size > 0
@@ -403,3 +408,118 @@ def test_greedy_replies_do_not_depend_on_left_padding(torchio, tiny_model, char_
     together = torchio.generate_ids(tiny_model, char_tok, [short, long], 8)
     alone = [torchio.generate_ids(tiny_model, char_tok, [p], 8)[0] for p in (short, long)]
     assert together == alone
+
+
+# --- The fixes after the first GPU run ------------------------------------------------------------
+# Self-distillation with the student's own weights as teacher collapsed to repeated fragments
+# with a loss of zero, and step 9 ran out of memory in the full-vocabulary reverse KL.
+
+
+@pytest.mark.parametrize("chunk", [1, 3, 64])
+def test_chunked_reverse_kl_equals_the_plain_one_in_value_and_gradient(
+    distill, torchio, tiny_dir, chunk
+):
+    cpu = torch.device("cpu")
+    student = torchio.load_model(tiny_dir, cpu)
+    teacher = torchio.load_model(tiny_dir, cpu).eval().requires_grad_(False)
+    with torch.no_grad():  # make the teacher different
+        for p in teacher.parameters():
+            p.add_(0.05 * torch.randn_like(p))
+    prompts, replies = [[1, 2, 3], [4, 5]], [[6, 7, 8, 9], [10, 11]]
+    sh, mask = torchio.answer_hidden(student, prompts, replies, 256)
+    with torch.no_grad():
+        th, _ = torchio.answer_hidden(teacher, [[99] + p for p in prompts], replies, 256)
+    heads = (student.get_output_embeddings(), teacher.get_output_embeddings())
+    chunked = distill.reverse_kl_chunked(sh, th, *heads, mask, chunk=chunk)
+    chunked.backward()
+    g_chunked = {n: p.grad.clone() for n, p in student.named_parameters() if p.grad is not None}
+    student.zero_grad()
+    sh, mask = torchio.answer_hidden(student, prompts, replies, 256)
+    plain = distill.reverse_kl(
+        torch.log_softmax(heads[0](sh), -1), torch.log_softmax(heads[1](th), -1), mask
+    )
+    plain.backward()
+    assert torch.allclose(chunked, plain, atol=1e-6) and plain > 0
+    for n, p in student.named_parameters():
+        assert torch.allclose(g_chunked[n], p.grad, atol=1e-6), n
+    assert all(p.grad is None for p in teacher.parameters())
+
+
+def test_answer_logprobs_from_hidden_states_match_the_model_logits(torchio, tiny_model):
+    with torch.no_grad():
+        logp, _ = torchio.answer_logprobs(tiny_model, [[1, 2, 3]], [[4, 5]], 256)
+        want = tiny_model(torch.tensor([[1, 2, 3, 4, 5]])).logits[0, 2:4].log_softmax(-1)
+    assert torch.allclose(logp[0], want, atol=1e-5)
+
+
+def test_degenerate_replies_are_counted(distill):
+    stops = [256, 258]
+    looping = [7, 8, 9] * 32  # 96 tokens, no stop: the first GPU run's replies looked like this
+    normal = list(range(40)) + [258]
+    assert distill.is_degenerate(looping, 96, stops)
+    assert not distill.is_degenerate(normal, 96, stops)
+    assert not distill.is_degenerate(list(range(96)), 96, stops)  # long but not repeating
+    stats = distill.reply_stats([looping, normal], 96, stops)
+    assert stats["degenerate_share"] == 0.5 and stats["hit_limit_share"] == 0.5
+
+
+def test_collapse_is_detected_from_the_log(trainer):
+    def entry(step, loss, share):
+        return {"step": step, "loss": loss, "mean_reply_tokens": 96.0, "degenerate_share": share}
+
+    healthy = [entry(s, 0.3, 0.0) for s in range(10, 200, 10)]
+    assert trainer.collapse(healthy, 96) is None
+    log = [entry(10, 0.5, 0.2), entry(20, 0.004, 0.95), entry(30, 0.0, 1.0), entry(40, 0.0, 1.0)]
+    assert trainer.collapse(log, 96)["step"] == 40
+    # Degenerate but still far from the teacher: not a collapse (yet), training goes on.
+    assert trainer.collapse([entry(s, 2.0, 1.0) for s in (10, 20, 30)], 96) is None
+    # The first GPU run's log has no degenerate_share: judged by reply length and loss.
+    old = [{"step": s, "loss": 1e-8, "mean_reply_tokens": 96.0} for s in (90, 100, 110)]
+    assert trainer.collapse(old, 96)["step"] == 110
+    assert trainer.collapse([{"step": 10, "loss": 0.0}], 96) is None  # SFT logs never collapse
+
+
+def test_a_collapsing_run_stops_and_says_so(
+    trainer, distill, tiny_dir, char_tok, tmp_path, monkeypatch
+):
+    cpu = torch.device("cpu")
+
+    def collapsed_sd_loss(model, teacher, tokenizer, examples, max_tokens):
+        loss = sum(p.sum() for p in model.parameters()) * 0.0  # zero, with a gradient
+        return loss, [[7, 8] * (max_tokens // 2) for _ in examples]
+
+    monkeypatch.setattr(distill, "sd_loss", collapsed_sd_loss)
+    spec = trainer.RunSpec(
+        name="sd", loss="sd", params="full", lr=1e-3, steps=100, save_at=[10, 100], batch=2,
+        max_tokens=16, teacher="self",
+    )  # fmt: skip
+    done = trainer.train_run(spec, tiny_dir, _examples(distill, char_tok), char_tok, tmp_path, cpu)
+    # Logged at steps 1, 10 and 20: three degenerate entries in a row with zero loss.
+    assert done["collapse"]["step"] == 20
+    assert done["checkpoints"] == [10, 20] == trainer.saved_steps(tmp_path)
+    assert done["log"][-1]["degenerate_share"] == 1.0
+
+
+def test_self_distillation_needs_a_frozen_teacher_unless_asked_for_self(
+    trainer, distill, tiny_dir, char_tok, tmp_path
+):
+    spec = trainer.parse_run("sd-full:1e-3", steps=2, save_at=[], batch=2, max_tokens=4)
+    with pytest.raises(ValueError):
+        trainer.train_run(
+            spec, tiny_dir, _examples(distill, char_tok), char_tok, tmp_path, torch.device("cpu")
+        )
+
+
+def test_the_frozen_teacher_does_not_move_while_the_student_trains(
+    trainer, distill, torchio, tiny_dir, char_tok, tmp_path
+):
+    cpu = torch.device("cpu")
+    teacher = torchio.load_model(tiny_dir, cpu).eval().requires_grad_(False)
+    before = _weights(teacher)
+    spec = trainer.parse_run("sd-full:1e-2", steps=3, save_at=[], batch=2, max_tokens=4)
+    trainer.train_run(
+        spec, tiny_dir, _examples(distill, char_tok), char_tok, tmp_path, cpu, lambda: teacher
+    )
+    student = _weights(trainer.load_checkpoint(tmp_path / "step3", cpu))
+    assert all(torch.equal(before[k], v) for k, v in _weights(teacher).items())
+    assert any(not torch.equal(before[k], student[k]) for k in before)

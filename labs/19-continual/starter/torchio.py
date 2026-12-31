@@ -12,7 +12,7 @@ follows a prompt. `pack` lays a batch out so that every answer starts in the sam
     [pad pad p p p p][a a a pad]      prompts padded on the left, answers on the right
     [pad p p p p p p][a a a a  ]
 
-Then one forward pass gives the logits for every answer token at once: the logit at column
+Then one forward pass gives the hidden states for every answer token at once: the one at column
 P - 1 + j predicts answer token j, for every row (P is the padded prompt width).
 
 `tiny()` makes a two-layer Qwen3 with random weights and a byte-level tokenizer, so the tests
@@ -244,14 +244,32 @@ def pack(prompts: list[list[int]], answers: list[list[int]], pad_id: int, dev):
     return ids.to(dev), mask.to(dev), answer_mask.to(dev), p_width
 
 
+def answer_hidden(model, prompts: list[list[int]], answers: list[list[int]], pad_id: int):
+    """The last hidden state at every answer position, before the output layer.
+
+    Returns (hidden, answer_mask): hidden is (batch, A, d_model), where hidden[i, j] is what the
+    model computes just before answer token j of row i (given the prompt and answer tokens 0 to
+    j - 1); `model.get_output_embeddings()` turns it into next-token logits. Working from hidden
+    states lets the losses compute logits a few positions at a time: logits for a whole batch
+    over Qwen3's 151,936-token vocabulary take more than a gigabyte in float32.
+    """
+    raise NotImplementedError("TODO: write answer_hidden, see its docstring")
+
+
 def answer_logprobs(model, prompts: list[list[int]], answers: list[list[int]], pad_id: int):
     """Log-probabilities over the whole vocabulary at every answer position.
 
     Returns (logp, answer_mask): logp is (batch, A, vocab) in float32, where logp[i, j] is the
     model's next-token distribution just before answer token j of row i, given the prompt and
     answer tokens 0 to j - 1. Gradients flow through it unless called under torch.no_grad().
+    This holds the whole (batch, A, vocab) tensor; the KL losses use `answer_hidden` instead.
     """
-    raise NotImplementedError("TODO: write answer_logprobs, see its docstring")
+    import torch
+
+    hidden, answer_mask = answer_hidden(model, prompts, answers, pad_id)
+    with autocast(hidden.device):
+        logits = model.get_output_embeddings()(hidden)
+    return torch.log_softmax(logits.float(), dim=-1), answer_mask
 
 
 def answer_nll(model, tokenizer, pairs: list[tuple[str, str]], batch: int = 32):

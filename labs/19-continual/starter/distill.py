@@ -17,6 +17,13 @@ Self-distillation (step 6): sample a reply from the student, then score every to
 of that reply with both models and minimise the reverse KL, KL(student || teacher), summed
 over the vocabulary and averaged over the reply's tokens. The reply is treated as fixed
 context (no gradient through the sampling), as in on-policy distillation.
+
+The teacher must not be the student's own current weights. In the first GPU run it was, and
+self-distillation collapsed within about 100 steps: the student learned to repeat one
+fragment until the length limit, the teacher (the same weights) did the same whatever its
+context said, and the loss fell to zero with nothing learned. A teacher that is a frozen copy
+of the starting weights cannot follow the student there. `reply_stats` measures how many
+sampled replies are degenerate in that way, so a collapse shows in the training log.
 """
 
 from __future__ import annotations
@@ -93,15 +100,64 @@ def sft_loss(model, tokenizer, examples: list[Example]):
     return -(picked * mask).sum() / mask.sum()
 
 
+def _kl_chunk(s_hidden, t_hidden, s_head, t_head, mask):
+    """Sum over masked positions of KL(student || teacher) for a few positions of a batch, with
+    the logits computed here from hidden states. The teacher's side has no gradient."""
+    import torch
+
+    from .torchio import autocast
+
+    with autocast(s_hidden.device):
+        s_logp = torch.log_softmax(s_head(s_hidden).float(), dim=-1)
+        with torch.no_grad():
+            t_logp = torch.log_softmax(t_head(t_hidden).float(), dim=-1)
+    return ((s_logp.exp() * (s_logp - t_logp)).sum(-1) * mask).sum()
+
+
+def reverse_kl_chunked(s_hidden, t_hidden, s_head, t_head, mask, chunk: int = 8):
+    """The same value as `reverse_kl`, from hidden states, holding only `chunk` positions of
+    full-vocabulary logits at a time.
+
+    s_hidden and t_hidden are (batch, tokens, d_model) from torchio.answer_hidden; s_head and
+    t_head are the two models' output layers. When gradients are on, each chunk is
+    recomputed in the backward pass (activation checkpointing), so the float32 logits of the
+    whole reply are never stored. The result is exact, over the whole vocabulary.
+    """
+    raise NotImplementedError("TODO: write reverse_kl_chunked, see its docstring")
+
+
 def sd_loss(model, teacher, tokenizer, examples: list[Example], max_tokens: int):
     """Self-distillation on one batch: sample from the student, match the teacher per token.
 
     `model` is the student. `teacher` is the model whose distribution, given the teacher
-    prompt, is the target; in step 6 it is the very same model object (same weights), in step 9
-    it is the untouched base model. The teacher is run without gradients. Returns
-    (loss, the sampled replies' token ids).
+    prompt, is the target: a frozen copy of the run's starting weights in steps 6 and 7, the
+    untouched base model in step 9 (or the student itself, which collapses; see above). The
+    teacher is run without gradients. Returns (loss, the sampled replies' token ids).
     """
     raise NotImplementedError("TODO: write sd_loss, see its docstring")
+
+
+def distinct_ngram_share(ids: list[int], n: int = 4) -> float:
+    """Distinct n-grams over all n-grams in a reply: near 1 for normal text, near 0 for a reply
+    that repeats one short fragment."""
+    grams = [tuple(ids[i : i + n]) for i in range(len(ids) - n + 1)]
+    return len(set(grams)) / len(grams) if grams else 1.0
+
+
+def is_degenerate(ids: list[int], max_tokens: int, stops: list[int]) -> bool:
+    """A reply that ran to the length limit without stopping and mostly repeats itself."""
+    hit_limit = len(ids) >= max_tokens and not (ids and ids[-1] in stops)
+    return hit_limit and distinct_ngram_share(ids) < 0.25
+
+
+def reply_stats(replies: list[list[int]], max_tokens: int, stops: list[int]) -> dict:
+    """Mean length, share that hit the length limit, and share degenerate, for sampled replies."""
+    n = len(replies)
+    return {
+        "mean_reply_tokens": sum(len(r) for r in replies) / n,
+        "hit_limit_share": sum(len(r) >= max_tokens and r[-1] not in stops for r in replies) / n,
+        "degenerate_share": sum(is_degenerate(r, max_tokens, stops) for r in replies) / n,
+    }
 
 
 def kl_from_base(tuned, base, tokenizer, prompts: list[str], max_tokens: int, seed: int = 0):
@@ -115,9 +171,10 @@ def kl_from_base(tuned, base, tokenizer, prompts: list[str], max_tokens: int, se
     """
     import torch
 
-    from .torchio import answer_logprobs, generate_ids
+    from .torchio import answer_hidden, generate_ids
 
     fwd = rev = tokens = 0.0
+    head_t, head_b = tuned.get_output_embeddings(), base.get_output_embeddings()
     for i in range(0, len(prompts), 32):
         ids = [tokenizer.encode(p, add_special_tokens=False) for p in prompts[i : i + 32]]
         torch.manual_seed(seed + i)
@@ -126,10 +183,10 @@ def kl_from_base(tuned, base, tokenizer, prompts: list[str], max_tokens: int, se
             for r in generate_ids(tuned, tokenizer, ids, max_tokens, sample=True)
         ]
         with torch.no_grad():
-            lt, mask = answer_logprobs(tuned, ids, replies, tokenizer.pad_token_id)
-            lb, _ = answer_logprobs(base, ids, replies, tokenizer.pad_token_id)
+            ht, mask = answer_hidden(tuned, ids, replies, tokenizer.pad_token_id)
+            hb, _ = answer_hidden(base, ids, replies, tokenizer.pad_token_id)
             n = float(mask.sum())
-            rev += float(reverse_kl(lt, lb, mask)) * n
-            fwd += float(reverse_kl(lb, lt, mask)) * n
+            rev += float(reverse_kl_chunked(ht, hb, head_t, head_b, mask)) * n
+            fwd += float(reverse_kl_chunked(hb, ht, head_b, head_t, mask)) * n
             tokens += n
     return {"forward": fwd / tokens, "reverse": rev / tokens, "tokens": int(tokens)}

@@ -10,8 +10,12 @@ that order, each stage starting from the end of the one before:
 - sft-full: supervised fine-tuning of every weight on the gold replies;
 - sft-lora: the same with a fresh LoRA adapter per stage, merged into the weights at the end
   of the stage (so stage 2's adapter trains on top of stage 1's merged weights);
-- sd-full: self-distillation of every weight; the teacher is the same model with the skill's
-  rules and the gold reply for that message in a system message.
+- sd-full: self-distillation of every weight. The teacher is a frozen copy of the stage's
+  starting weights with the skill's rules and the gold reply for that message in a system
+  message; it is scored on the stage's skill with that context before the stage trains;
+- sd-full@self: the same with the student's own current weights as the teacher, the first GPU
+  run's setting, which collapsed (distill.py). A collapsed stage stops early and the next stage
+  starts from where it stopped.
 
 After every stage, all three skills are scored on their 100 test messages (including skills
 not learned yet, so the table also shows where each started), along with the forgetting suite
@@ -32,8 +36,20 @@ from flab import plot, write_result
 
 from . import skills, tier1, trainer
 
-METHODS = ["sft-full:1e-5", "sft-lora:1e-4", "sd-full:1e-5"]
+# sd-full@self is the setting of the first GPU run, kept so the collapse stays on record.
+METHODS = ["sft-full:1e-5", "sft-lora:1e-4", "sd-full:1e-5", "sd-full@self:1e-5"]
 EPOCHS, BATCH = 4, 16
+
+
+def teacher_score(ctx, model, task: str) -> dict:
+    """A model's score on a skill's test messages with the teacher's context in front."""
+    _, test = tier1.skill_data(ctx, task)
+    prompts = [
+        tier1.distill.teacher_prompt(ctx.tokenizer, skills.teacher_context(task, g), m)
+        for m, g in test
+    ]
+    replies = tier1.torchio.generate(model, ctx.tokenizer, prompts, ctx.size["skill_tokens"])
+    return skills.score(task, replies, [g for _, g in test])
 
 
 def teacher_check(ctx) -> dict:
@@ -41,20 +57,30 @@ def teacher_check(ctx) -> dict:
     cache = ctx.work / "step7" / "teacher.json"
     if cache.exists():
         return json.loads(cache.read_text())
-    out = {}
-    for task in skills.TASKS:
-        _, test = tier1.skill_data(ctx, task)
-        prompts = [
-            tier1.distill.teacher_prompt(ctx.tokenizer, skills.teacher_context(task, g), m)
-            for m, g in test
-        ]
-        replies = tier1.torchio.generate(
-            ctx.base(), ctx.tokenizer, prompts, ctx.size["skill_tokens"]
-        )
-        out[task] = skills.score(task, replies, [g for _, g in test])
+    out = {task: teacher_score(ctx, ctx.base(), task) for task in skills.TASKS}
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(out, indent=1))
     return out
+
+
+def stage_teacher(ctx, init, run_dir, task, spec) -> tuple:
+    """For a self-distillation stage: a loader for its frozen teacher (the stage's starting
+    weights) and that teacher's score on the stage's skill, cached in the run folder. Later
+    stages start from weights that earlier stages changed, so the check is made again."""
+    if spec.loss != "sd" or spec.teacher == "self":
+        return None, None
+    held = {}
+
+    def load():
+        if "model" not in held:
+            held["model"] = tier1.frozen(ctx, init)
+        return held["model"]
+
+    cache = run_dir / "teacher.json"
+    if not cache.exists():
+        run_dir.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(teacher_score(ctx, load(), task), indent=1))
+    return load, json.loads(cache.read_text())
 
 
 def backward_transfer(scores: list[dict[str, float]], tasks: list[str]) -> dict:
@@ -125,14 +151,24 @@ def main(argv: list[str] | None = None) -> None:
             spec.name = f"{method}-stage{k}-{task}"
             run_dir = ctx.work / "step7" / method / f"stage{k}_{task}"
             print(f"== {spec.name}: {steps} steps of {batch}, from {init.parent.name}/{init.name}")
-            done = trainer.train_run(spec, init, examples, ctx.tokenizer, run_dir, ctx.dev)
-            init = trainer.checkpoint(run_dir, steps)
+            load_teacher, stage_check = stage_teacher(ctx, init, run_dir, task, spec)
+            if stage_check:
+                print(f"   frozen teacher on {task} with context: {stage_check['score']:.0%}")
+            done = trainer.train_run(
+                spec, init, examples, ctx.tokenizer, run_dir, ctx.dev, teacher=load_teacher
+            )
+            collapsed = done.get("collapse") or trainer.collapse(done["log"], spec.max_tokens)
+            init = trainer.checkpoint(run_dir, trainer.saved_steps(run_dir)[-1])
             ev = tier1.evaluate(ctx, init, which)
             scores.append({t: ev["skills"][t]["score"] for t in skills.TASKS})
             stage = {
                 "stage": k,
                 "task": task,
                 "steps": steps,
+                "steps_trained": int(init.name[4:]),
+                "teacher": spec.teacher if spec.loss == "sd" else None,
+                "teacher_check": stage_check,
+                "collapse": collapsed,
                 "training_seconds": done["training_seconds"],
                 "final_loss": done["log"][-1]["loss"],
                 "skills": ev["skills"],
@@ -145,7 +181,8 @@ def main(argv: list[str] | None = None) -> None:
                 f"   after {task}: "
                 + ", ".join(f"{t} {scores[-1][t]:.0%}" for t in skills.TASKS)
                 + f"; KL {stage['kl_forward']:.3f}"
-                + (f"; FLAGS: {', '.join(stage['flags'])}" if stage["flags"] else ""),
+                + (f"; FLAGS: {', '.join(stage['flags'])}" if stage["flags"] else "")
+                + (f"; COLLAPSED at step {collapsed['step']}" if collapsed else ""),
                 flush=True,
             )
         methods[method] = {
