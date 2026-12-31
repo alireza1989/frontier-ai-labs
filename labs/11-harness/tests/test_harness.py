@@ -221,6 +221,24 @@ def test_explore_runs_a_read_only_sub_agent_and_returns_only_its_summary(loop, s
     assert not any("cat notes.txt" in str(m) for m in agent.messages)
 
 
+def test_the_explore_helper_writes_its_replies_to_the_runs_log(loop, scripted, tmp_path):
+    (tmp_path / "notes.txt").write_text("the answer is 7\n")
+    model = scripted(
+        [
+            loop.Reply("", [loop.ToolCall("e1", "what is in notes.txt?", "explore")], 100, 10),
+            loop.Reply("", [loop.ToolCall("e2", "cat notes.txt")], 100, 10),
+            loop.Reply("It says 7.", [], 100, 10),
+            loop.Reply("done", [], 100, 10),
+        ]
+    )
+    log = tmp_path / "trajectory.jsonl"
+    cfg = loop.Config(explore_tool=True)
+    loop.Agent(model, loop.LocalShell(tmp_path), cfg, log_path=log).run("t")
+    events = [json.loads(line) for line in log.read_text().splitlines()]
+    replies = [e["who"] for e in events if e["event"] == "model_reply"]
+    assert replies == ["agent", "explore", "explore", "agent"]
+
+
 def test_fixit_hints_are_added_to_errors():
     t = mod("tools")
     assert "ls" in t.hint_for("cat x", "cat: x: No such file or directory")

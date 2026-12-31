@@ -1,6 +1,20 @@
 {
   "result": {
-    "what": "every Harbor job folder under outputs/, read back after the runs. Harbor stores no usage for a trial that ends in an error, so cost_usd_from_agent_logs sums the cost of each model reply in the agent's trajectory.jsonl instead. Minutes are the job's wall time from Harbor's job result.",
+    "what": "every Harbor job folder under outputs/, read back after the runs. Harbor stores no usage for a trial that ends in an error, so cost_usd takes Harbor's record where it has one and otherwise sums the cost of each model reply in the agent's trajectory.jsonl. cost_usd_from_agent_logs is the log alone, which left out the explore helper's replies in these runs. tool_calls counts the main agent's tool results by tool. Minutes are the job's wall time from Harbor's job result. implied_prices fits the prices that the logged replies were charged at, per model.",
+    "implied_prices": {
+      "claude-haiku-5-5": {
+        "usd_per_million_in": 0.1,
+        "usd_per_million_out": 0.5,
+        "replies": 5935,
+        "largest_difference_usd": 3.469446951953614e-18
+      },
+      "gpt-4o-mini": {
+        "usd_per_million_in": 0.15,
+        "usd_per_million_out": 0.6,
+        "replies": 394,
+        "largest_difference_usd": 3.2187251995663413e-19
+      }
+    },
     "jobs": {
       "invalid-mac-slept/ladder-a_stable_prefix": {
         "trials": 30,
@@ -35,6 +49,9 @@
             "pytorch-model-recovery"
           ]
         },
+        "tool_calls": {
+          "bash": 294
+        },
         "trials_with_no_recorded_usage": [
           "build-pmars",
           "caffe-cifar-10",
@@ -60,7 +77,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.038512000000000005,
         "cost_usd_from_agent_logs": 0.34850880000000006,
-        "cost_per_solved_usd_from_agent_logs": 0.049786971428571435
+        "cost_usd": 0.34850880000000006,
+        "cost_per_solved_usd": 0.049786971428571435
       },
       "invalid-mac-slept/ladder-b_offload": {
         "trials": 24,
@@ -86,6 +104,9 @@
             "polyglot-rust-c"
           ]
         },
+        "tool_calls": {
+          "bash": 236
+        },
         "trials_with_no_recorded_usage": [
           "build-pmars",
           "caffe-cifar-10",
@@ -106,7 +127,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.0995808,
         "cost_usd_from_agent_logs": 0.23727620000000005,
-        "cost_per_solved_usd_from_agent_logs": 0.03954603333333334
+        "cost_usd": 0.23727620000000005,
+        "cost_per_solved_usd": 0.03954603333333334
       },
       "jobs/ladder-a_stable_prefix": {
         "trials": 30,
@@ -119,6 +141,9 @@
             "log-summary-date-ranges"
           ]
         },
+        "tool_calls": {
+          "bash": 277
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "extract-moves-from-video",
@@ -126,7 +151,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.5441578,
         "cost_usd_from_agent_logs": 0.548841,
-        "cost_per_solved_usd_from_agent_logs": 0.028886368421052633
+        "cost_usd": 0.548841,
+        "cost_per_solved_usd": 0.028886368421052633
       },
       "jobs/ladder-a_stable_prefix-gpt-4o-mini": {
         "trials": 30,
@@ -137,12 +163,16 @@
             "distribution-search"
           ]
         },
+        "tool_calls": {
+          "bash": 237
+        },
         "trials_with_no_recorded_usage": [
           "distribution-search"
         ],
         "cost_usd_recorded_by_harbor": 0.10840274999999999,
         "cost_usd_from_agent_logs": 0.10924484999999999,
-        "cost_per_solved_usd_from_agent_logs": 0.10924484999999999
+        "cost_usd": 0.10924484999999999,
+        "cost_per_solved_usd": 0.10924484999999999
       },
       "jobs/ladder-b_offload": {
         "trials": 30,
@@ -154,13 +184,17 @@
             "extract-moves-from-video"
           ]
         },
+        "tool_calls": {
+          "bash": 318
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "extract-moves-from-video"
         ],
         "cost_usd_recorded_by_harbor": 0.5716322999999999,
         "cost_usd_from_agent_logs": 0.5777406999999999,
-        "cost_per_solved_usd_from_agent_logs": 0.0275114619047619
+        "cost_usd": 0.5777406999999999,
+        "cost_per_solved_usd": 0.0275114619047619
       },
       "jobs/ladder-c_todo": {
         "trials": 30,
@@ -172,13 +206,17 @@
             "extract-moves-from-video"
           ]
         },
+        "tool_calls": {
+          "bash": 275
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "extract-moves-from-video"
         ],
         "cost_usd_recorded_by_harbor": 0.42805509999999997,
         "cost_usd_from_agent_logs": 0.4375062999999999,
-        "cost_per_solved_usd_from_agent_logs": 0.027344143749999994
+        "cost_usd": 0.4375062999999999,
+        "cost_per_solved_usd": 0.027344143749999994
       },
       "jobs/ladder-d_phase_compaction": {
         "trials": 30,
@@ -190,13 +228,17 @@
             "extract-moves-from-video"
           ]
         },
+        "tool_calls": {
+          "bash": 329
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "extract-moves-from-video"
         ],
         "cost_usd_recorded_by_harbor": 0.5435895999999999,
         "cost_usd_from_agent_logs": 0.5533800999999998,
-        "cost_per_solved_usd_from_agent_logs": 0.042567699999999986
+        "cost_usd": 0.5533800999999998,
+        "cost_per_solved_usd": 0.042567699999999986
       },
       "jobs/ladder-e_explore": {
         "trials": 30,
@@ -209,6 +251,9 @@
             "mailman"
           ]
         },
+        "tool_calls": {
+          "bash": 286
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "extract-moves-from-video",
@@ -216,7 +261,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.4414637999999999,
         "cost_usd_from_agent_logs": 0.46032899999999993,
-        "cost_per_solved_usd_from_agent_logs": 0.028770562499999996
+        "cost_usd": 0.46032899999999993,
+        "cost_per_solved_usd": 0.028770562499999996
       },
       "jobs/ladder-naive": {
         "trials": 30,
@@ -232,6 +278,9 @@
             "schemelike-metacircular-eval"
           ]
         },
+        "tool_calls": {
+          "bash": 300
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "extract-moves-from-video",
@@ -240,17 +289,22 @@
         ],
         "cost_usd_recorded_by_harbor": 0.5508032,
         "cost_usd_from_agent_logs": 0.5995598000000001,
-        "cost_per_solved_usd_from_agent_logs": 0.031555778947368426
+        "cost_usd": 0.5995598,
+        "cost_per_solved_usd": 0.03155577894736842
       },
       "jobs/ladder-naive-gpt-4o-mini": {
         "trials": 30,
         "solved": 0,
         "minutes": 6.779029916666667,
         "errors": {},
+        "tool_calls": {
+          "bash": 148
+        },
         "trials_with_no_recorded_usage": [],
         "cost_usd_recorded_by_harbor": 0.06758130000000001,
         "cost_usd_from_agent_logs": 0.06758130000000001,
-        "cost_per_solved_usd_from_agent_logs": null
+        "cost_usd": 0.06758130000000001,
+        "cost_per_solved_usd": null
       },
       "jobs/noise-default-1": {
         "trials": 30,
@@ -272,6 +326,9 @@
             "make-doom-for-mips"
           ]
         },
+        "tool_calls": {
+          "bash": 302
+        },
         "trials_with_no_recorded_usage": [
           "build-pmars",
           "caffe-cifar-10",
@@ -288,7 +345,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.35391410000000006,
         "cost_usd_from_agent_logs": 0.4815730000000001,
-        "cost_per_solved_usd_from_agent_logs": 0.03439807142857144
+        "cost_usd": 0.4815730000000001,
+        "cost_per_solved_usd": 0.03439807142857144
       },
       "jobs/noise-default-2": {
         "trials": 30,
@@ -302,6 +360,9 @@
             "log-summary-date-ranges"
           ]
         },
+        "tool_calls": {
+          "bash": 276
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "circuit-fibsqrt",
@@ -310,7 +371,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.5408755000000001,
         "cost_usd_from_agent_logs": 0.5893525000000002,
-        "cost_per_solved_usd_from_agent_logs": 0.032741805555555566
+        "cost_usd": 0.5893525000000003,
+        "cost_per_solved_usd": 0.03274180555555557
       },
       "jobs/noise-default-3": {
         "trials": 30,
@@ -324,6 +386,9 @@
             "mailman"
           ]
         },
+        "tool_calls": {
+          "bash": 325
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "extract-moves-from-video",
@@ -332,7 +397,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.6695997000000001,
         "cost_usd_from_agent_logs": 0.7137648000000001,
-        "cost_per_solved_usd_from_agent_logs": 0.04198616470588236
+        "cost_usd": 0.7137648000000001,
+        "cost_per_solved_usd": 0.04198616470588236
       },
       "jobs/noise-half_memory-1": {
         "trials": 30,
@@ -345,6 +411,9 @@
             "extract-moves-from-video"
           ]
         },
+        "tool_calls": {
+          "bash": 298
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "dna-assembly",
@@ -352,7 +421,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.6031801000000001,
         "cost_usd_from_agent_logs": 0.6099666,
-        "cost_per_solved_usd_from_agent_logs": 0.032103505263157896
+        "cost_usd": 0.6099666,
+        "cost_per_solved_usd": 0.032103505263157896
       },
       "jobs/noise-half_memory-2": {
         "trials": 30,
@@ -366,6 +436,9 @@
             "distribution-search"
           ]
         },
+        "tool_calls": {
+          "bash": 283
+        },
         "trials_with_no_recorded_usage": [
           "build-pov-ray",
           "caffe-cifar-10",
@@ -374,7 +447,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.5120558,
         "cost_usd_from_agent_logs": 0.5450923999999999,
-        "cost_per_solved_usd_from_agent_logs": 0.02868907368421052
+        "cost_usd": 0.5450923999999999,
+        "cost_per_solved_usd": 0.02868907368421052
       },
       "jobs/noise-half_memory-3": {
         "trials": 30,
@@ -387,6 +461,9 @@
             "sqlite-with-gcov"
           ]
         },
+        "tool_calls": {
+          "bash": 284
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "extract-moves-from-video",
@@ -394,7 +471,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.5770961999999998,
         "cost_usd_from_agent_logs": 0.5891527999999999,
-        "cost_per_solved_usd_from_agent_logs": 0.03273071111111111
+        "cost_usd": 0.5891527999999999,
+        "cost_per_solved_usd": 0.03273071111111111
       },
       "jobs/sealed-searched": {
         "trials": 30,
@@ -409,6 +487,9 @@
             "query-optimize"
           ]
         },
+        "tool_calls": {
+          "bash": 283
+        },
         "trials_with_no_recorded_usage": [
           "cancel-async-tasks",
           "crack-7z-hash",
@@ -418,7 +499,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.36301369999999994,
         "cost_usd_from_agent_logs": 0.42993959999999987,
-        "cost_per_solved_usd_from_agent_logs": 0.022628399999999993
+        "cost_usd": 0.42993959999999987,
+        "cost_per_solved_usd": 0.022628399999999993
       },
       "jobs/sealed-tuned": {
         "trials": 30,
@@ -432,6 +514,9 @@
             "query-optimize"
           ]
         },
+        "tool_calls": {
+          "bash": 230
+        },
         "trials_with_no_recorded_usage": [
           "crack-7z-hash",
           "feal-linear-cryptanalysis",
@@ -440,7 +525,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.3859775,
         "cost_usd_from_agent_logs": 0.4235891,
-        "cost_per_solved_usd_from_agent_logs": 0.022294163157894738
+        "cost_usd": 0.42358909999999994,
+        "cost_per_solved_usd": 0.022294163157894734
       },
       "jobs/search-v00": {
         "trials": 30,
@@ -452,13 +538,17 @@
             "extract-moves-from-video"
           ]
         },
+        "tool_calls": {
+          "bash": 322
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "extract-moves-from-video"
         ],
         "cost_usd_recorded_by_harbor": 0.5338009,
         "cost_usd_from_agent_logs": 0.5402725,
-        "cost_per_solved_usd_from_agent_logs": 0.03376703125
+        "cost_usd": 0.5402725,
+        "cost_per_solved_usd": 0.03376703125
       },
       "jobs/search-v01": {
         "trials": 30,
@@ -471,6 +561,10 @@
             "extract-moves-from-video"
           ]
         },
+        "tool_calls": {
+          "bash": 295,
+          "explore": 1
+        },
         "trials_with_no_recorded_usage": [
           "build-pov-ray",
           "caffe-cifar-10",
@@ -478,7 +572,8 @@
         ],
         "cost_usd_recorded_by_harbor": 0.5330965,
         "cost_usd_from_agent_logs": 0.5681449,
-        "cost_per_solved_usd_from_agent_logs": 0.03550905625
+        "cost_usd": 0.5681449,
+        "cost_per_solved_usd": 0.03550905625
       },
       "jobs/search-v02": {
         "trials": 30,
@@ -492,6 +587,10 @@
             "mailman"
           ]
         },
+        "tool_calls": {
+          "bash": 364,
+          "explore": 2
+        },
         "trials_with_no_recorded_usage": [
           "caffe-cifar-10",
           "circuit-fibsqrt",
@@ -500,40 +599,47 @@
         ],
         "cost_usd_recorded_by_harbor": 0.49354190000000003,
         "cost_usd_from_agent_logs": 0.5859224999999999,
-        "cost_per_solved_usd_from_agent_logs": 0.0344660294117647
+        "cost_usd": 0.5890407,
+        "cost_per_solved_usd": 0.03464945294117647
       }
     },
     "totals_by_folder": {
       "invalid-mac-slept": {
-        "recorded_usd": 0.13809280000000002,
-        "from_agent_logs_usd": 0.5857850000000001
+        "cost_usd_recorded_by_harbor": 0.13809280000000002,
+        "cost_usd_from_agent_logs": 0.5857850000000001,
+        "cost_usd": 0.5857850000000001
       },
       "jobs": {
-        "recorded_usd": 8.821837749999998,
-        "from_agent_logs_usd": 9.43095375
+        "cost_usd_recorded_by_harbor": 8.821837749999998,
+        "cost_usd_from_agent_logs": 9.43095375,
+        "cost_usd": 9.434071949999998
       }
     },
     "totals_by_step": {
       "step4": {
-        "recorded_usd": 3.2556858499999994,
-        "from_agent_logs_usd": 3.3541830499999996
+        "cost_usd_recorded_by_harbor": 3.2556858499999994,
+        "cost_usd_from_agent_logs": 3.3541830499999996,
+        "cost_usd": 3.354183049999999
       },
       "step2": {
-        "recorded_usd": 3.2567214,
-        "from_agent_logs_usd": 3.5289021
+        "cost_usd_recorded_by_harbor": 3.2567214,
+        "cost_usd_from_agent_logs": 3.5289021,
+        "cost_usd": 3.5289021000000007
       },
       "step8": {
-        "recorded_usd": 0.7489911999999999,
-        "from_agent_logs_usd": 0.8535286999999998
+        "cost_usd_recorded_by_harbor": 0.7489911999999999,
+        "cost_usd_from_agent_logs": 0.8535286999999998,
+        "cost_usd": 0.8535286999999998
       },
       "step7": {
-        "recorded_usd": 1.5604393,
-        "from_agent_logs_usd": 1.6943399
+        "cost_usd_recorded_by_harbor": 1.5604393,
+        "cost_usd_from_agent_logs": 1.6943399,
+        "cost_usd": 1.6974581
       }
     }
   },
   "environment": {
-    "date": "2026-12-31T20:07:29+00:00",
+    "date": "2026-12-31T20:20:50+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -543,7 +649,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "bab09911d1d0e839240fa542aefbfbfec3d06285-dirty",
+    "git_commit": "596fc4d06588175268702a54bccfc4798885e7dd-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

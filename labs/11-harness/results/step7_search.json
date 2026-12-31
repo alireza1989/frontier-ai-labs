@@ -1,5 +1,6 @@
 {
   "result": {
+    "model": "openai/anthropic/claude-haiku-5-5",
     "versions": [
       {
         "version": "v00",
@@ -63,7 +64,7 @@
     ]
   },
   "environment": {
-    "date": "2026-12-31T18:51:35+00:00",
+    "date": "2026-12-31T20:21:30+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -73,7 +74,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "bab09911d1d0e839240fa542aefbfbfec3d06285-dirty",
+    "git_commit": "596fc4d06588175268702a54bccfc4798885e7dd-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

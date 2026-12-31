@@ -6,12 +6,12 @@ Run with ./run.sh step4 --yes   (paid: 6 more runs of 30 dev tasks; needs step 2
                                   (only those rungs, as jobs and a result file named with the tag,
                                   for example with another FLAB_API_MODEL)
 
-Status: ran on 31 December 2026 with claude-haiku-5-5 (results/step4_ladder.json), and naive and
-a_stable_prefix again with gpt-4o-mini (results/step4_ladder-gpt-4o-mini.json). No rung beat the
-noise band. The rungs are in harbor_agent.LADDER: naive (the start), a_stable_prefix, b_offload,
-c_todo, d_phase_compaction, e_explore. A change counts only if its pass rate beats the rung below
-by more than the noise band (the half-width of step 2's interval at the default setting, or the
-spread, whichever is larger).
+Status: ran on 30 and 31 December 2026 with claude-haiku-5-5 (results/step4_ladder.json), and naive
+and a_stable_prefix again with gpt-4o-mini (results/step4_ladder-gpt-4o-mini.json). No rung beat
+the noise band. The rungs are in harbor_agent.LADDER: naive (the start), a_stable_prefix,
+b_offload, c_todo, d_phase_compaction, e_explore. A change counts only if its pass rate beats the
+rung below by more than the noise band (the half-width of step 2's interval at the default setting,
+or the spread, whichever is larger).
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import sys
 from flab import results_dir, write_result
 
 from . import bench
-from .harbor_agent import LADDER
+from .harbor_agent import LADDER, VARIANTS
 from .metrics import read_job, summarise
 
 OUT = results_dir(__package__)
@@ -43,6 +43,9 @@ def main() -> None:
     noise = json.loads(noise_file.read_text())["result"]["settings"]["default"]
     band_points = max(noise["spread_points"], 100 * noise["band"]["half_width"])
     rungs = sys.argv[sys.argv.index("--rungs") + 1].split(",") if "--rungs" in sys.argv else RUNGS
+    unknown = [r for r in rungs if r not in VARIANTS]
+    if unknown:
+        raise SystemExit(f"unknown rung(s) {unknown}; choose from {sorted(VARIANTS)}")
     tag = sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else ""
     suffix = f"-{tag}" if tag else ""
     table, previous = {}, None

@@ -49,6 +49,7 @@ def main() -> None:
         )
         sealed = summarise(read_job(job))
         out[label] = {
+            "harness": variant,
             "dev": dev_rate,
             "sealed": sealed["pass_rate"],
             **meta.overfit(dev_rate, sealed["pass_rate"], band_points),

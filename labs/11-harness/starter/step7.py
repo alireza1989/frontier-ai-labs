@@ -17,6 +17,7 @@ own cost is not recorded here.
 from __future__ import annotations
 
 import json
+import os
 import sys
 
 from flab import results_dir, write_result
@@ -41,7 +42,8 @@ def main() -> None:
                     "score": json.loads(score.read_text()) if score.exists() else None,
                 }
             )
-        print(f"wrote {write_result(OUT / 'step7_search.json', {'versions': versions})}")
+        result = {"model": os.environ.get("FLAB_API_MODEL"), "versions": versions}
+        print(f"wrote {write_result(OUT / 'step7_search.json', result)}")
         return
     if "--score" in sys.argv:
         name = sys.argv[sys.argv.index("--score") + 1]
