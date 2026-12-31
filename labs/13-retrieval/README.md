@@ -63,7 +63,7 @@ Status: ran with bge-small only. Needs: laptop CPU or MPS. Run: `./run.sh step3`
 
 Embeds every chunk with BAAI/bge-small-en-v1.5, stores the vectors in LanceDB, searches by cosine distance, and fuses BM25 and dense results with reciprocal rank fusion (RRF, k = 60).
 
-`./run.sh step3 --models bge-small qwen3-0.6b` also tries Qwen/Qwen3-Embedding-0.6B. Status: not run. I started it with batch size 16 and then 4. Both times my Mac ran out of free memory and the process barely ran, so I stopped it. The figures I saw (swap at 7.6 of 8 GB, 29 CPU seconds in 8.5 minutes) come from watching the process, not from a saved log. It needs a machine with several GB free; it is in `gpu/BACKLOG.md`.
+`./run.sh step3 --models bge-small qwen3-0.6b` also tries Qwen/Qwen3-Embedding-0.6B. Status: ran on 30 December 2026 on my new Mac (M5 Pro, 48 GB) in 141 seconds for embedding and search; on the M1 Pro with 16 GB it ran out of memory. Result (`results/step3_embeddings.json`): Qwen3-Embedding-0.6B alone reaches recall@1, @5, @10 and @50 of 66%, 88%, 92% and 95%, and fused with BM25 62%, 87%, 90% and 97%; bge-small gives 65%, 88%, 92% and 96% alone and 61%, 86%, 90% and 98% fused, the same as in its first run. So on these 100 questions the model 30 times larger buys nothing measurable; the differences are one or two questions either way. Both fused results beat BM25 alone at recall@10 (90% against 85%), which is the step's check.
 
 #### Step 4 · Add a re-ranker
 
