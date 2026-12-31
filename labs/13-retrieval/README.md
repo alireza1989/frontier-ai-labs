@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5 ran on 29 December 2026 on my new Mac (M5 Pro) with `claude-haiku-5-5`, for $0.042; its hand check of 30 answers was done by a language model, not by me (see step 5). Steps 6 to 8 (Tier 1) are not written; they also need API credit. The Qwen3 embedding model in step 3 is written and was not run, see below.
+Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5 ran on 29 December 2026 on my new Mac (M5 Pro) with `claude-haiku-5-5`, for $0.042; its hand check of 30 answers was done by a language model, not by me (see step 5). Steps 6 to 8 (Tier 1) are not written; they also need API credit. Step 3 also ran with the Qwen3 embedding model on the M5 Pro.
 
 ## Hardware
 
@@ -63,7 +63,7 @@ Status: ran with bge-small only. Needs: laptop CPU or MPS. Run: `./run.sh step3`
 
 Embeds every chunk with BAAI/bge-small-en-v1.5, stores the vectors in LanceDB, searches by cosine distance, and fuses BM25 and dense results with reciprocal rank fusion (RRF, k = 60).
 
-`./run.sh step3 --models bge-small qwen3-0.6b` also tries Qwen/Qwen3-Embedding-0.6B. Status: ran on 30 December 2026 on my new Mac (M5 Pro, 48 GB) in 141 seconds for embedding and search; on the M1 Pro with 16 GB it ran out of memory. Result (`results/step3_embeddings.json`): Qwen3-Embedding-0.6B alone reaches recall@1, @5, @10 and @50 of 66%, 88%, 92% and 95%, and fused with BM25 62%, 87%, 90% and 97%; bge-small gives 65%, 88%, 92% and 96% alone and 61%, 86%, 90% and 98% fused, the same as in its first run. So on these 100 questions the model 30 times larger buys nothing measurable; the differences are one or two questions either way. Both fused results beat BM25 alone at recall@10 (90% against 85%), which is the step's check.
+`./run.sh step3 --models bge-small qwen3-0.6b` also tries Qwen/Qwen3-Embedding-0.6B. Status: ran on 30 December 2026 on my new Mac (M5 Pro, 48 GB) in 141 seconds for embedding and search; on the M1 Pro with 16 GB it ran out of memory. Result (`results/step3_embeddings.json`): Qwen3-Embedding-0.6B alone reaches recall@1, @5, @10 and @50 of 66%, 88%, 92% and 95%, and fused with BM25 62%, 87%, 90% and 97%; bge-small gives 65%, 88%, 92% and 96% alone and 61%, 86%, 90% and 98% fused, the same as in its first run. So on these 100 questions the larger model buys nothing measurable; the differences are one or two questions either way. Both fused results beat BM25 alone at recall@10 (90% against 85%), which is the step's check.
 
 #### Step 4 · Add a re-ranker
 
@@ -141,7 +141,7 @@ The course's success criteria for the whole lab.
 
 - Step 5 has not run, so there are no answers, no cost and no hand check.
 - Tier 1 is not written.
-- Qwen3-Embedding-0.6B and Qwen3-Reranker-0.6B were not run.
+- Qwen3-Reranker-0.6B was not run.
 - One corpus, one embedding model, one re-ranker, one set of questions I wrote myself, one run each. No hyperparameter was tuned, on purpose.
 - The result files record the commit the code was based on with `-dirty`, because I ran the steps before committing the code that produced them.
 
