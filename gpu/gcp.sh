@@ -51,7 +51,10 @@ case "${1:-}" in
         name=${2:?name}
         machine=${3:?machine type, such as a3-highgpu-1g}
         zone=${4:-$ZONE_DEFAULT}
-        gcloud compute instances create "$name" \
+        extra=()
+        # H100 machines (a3-*) come with local SSDs, which need this flag with a maximum run time.
+        case "$machine" in a3-*) extra=(--discard-local-ssds-at-termination-timestamp=true) ;; esac
+        gcloud compute instances create "$name" ${extra[@]+"${extra[@]}"} \
             --zone "$zone" \
             --machine-type "$machine" \
             --provisioning-model "$PROVISIONING" \
