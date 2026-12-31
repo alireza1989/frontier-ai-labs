@@ -1,4 +1,4 @@
-"""Intervals and smoothness: the small numbers every result in this lab is reported with."""
+"""Intervals, smoothness and a paired test: the numbers every result in this lab comes with."""
 
 from __future__ import annotations
 
@@ -51,4 +51,27 @@ def smoothness(actions: np.ndarray) -> float:
         return 0.0
     second = a[2:] - 2 * a[1:-1] + a[:-2]
     return float(np.linalg.norm(second, axis=1).mean())
+    # END SOLUTION
+
+
+def paired_success_test(a: list[bool], b: list[bool]) -> dict:
+    """Exact McNemar test for two policies run on the same starting positions.
+
+    `a[i]` and `b[i]` say whether each policy succeeded from starting position i. Episodes
+    where both succeed or both fail say nothing about which policy is better; the test looks
+    only at the others. If the policies were equally good, each of those discordant episodes
+    would be a coin flip, so the two-sided p-value is the chance that a fair coin gives a split
+    at least as uneven as the one observed. Returns the two discordant counts and the p-value
+    (1.0 when there are no discordant episodes).
+    """
+    # BEGIN SOLUTION
+    only_a = sum(1 for x, y in zip(a, b, strict=True) if x and not y)
+    only_b = sum(1 for x, y in zip(a, b, strict=True) if y and not x)
+    n = only_a + only_b
+    if n == 0:
+        p_value = 1.0
+    else:
+        tail = sum(math.comb(n, i) for i in range(min(only_a, only_b) + 1)) / 2**n
+        p_value = min(1.0, 2 * tail)
+    return {"only_a": only_a, "only_b": only_b, "p_value": p_value}
     # END SOLUTION
