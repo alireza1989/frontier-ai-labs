@@ -155,6 +155,24 @@ def main() -> int:
     tuned_acts = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
     biggest = max(float(a.abs().max()) for a in base_acts)
     off_vs_base = max(float((a - b).abs().max()) for a, b in zip(off_acts, base_acts, strict=True))
+    # In bfloat16 two runs of the same model on CUDA can differ by a rounding step or two (the
+    # kernels may sum in a different order), and Gemma has a few activations near 1e5, where one
+    # step is 512. So the check is element-wise, within 4 bfloat16 steps (eps 2^-7) of each value,
+    # and the mean differences show how far the adapter-off model is from the untouched one
+    # compared with how far the tuned model moved.
+    off_close = all(
+        bool(((a.float() - b.float()).abs() <= 4 * 2**-7 * b.float().abs() + 1e-2).all())
+        for a, b in zip(off_acts, base_acts, strict=True)
+    )
+
+    def mean_abs_difference(acts):
+        pairs = zip(acts, base_acts, strict=True)
+        return sum(float((a.float() - b.float()).abs().mean()) for a, b in pairs) / len(base_acts)
+
+    mean_abs = {
+        "adapter_off": mean_abs_difference(off_acts),
+        "tuned": mean_abs_difference(tuned_acts),
+    }
     identical = all(
         md.same_tokens([b[li] for b in base_acts], [a[li] for a in tuned_acts], ids)
         for li in range(len(args.layers))
@@ -230,7 +248,7 @@ def main() -> int:
 
     checks = {
         "identical_tokens_before_and_after": identical,
-        "adapter_off_matches_the_untouched_model": off_vs_base <= 1e-3 * biggest,
+        "adapter_off_matches_the_untouched_model": off_close,
         "fine_tune_learned_training_questions": after["training_questions"]["correct"]
         > before["training_questions"]["correct"],
     }
@@ -266,6 +284,8 @@ def main() -> int:
                 g: {"n": len(prompts[g]), "tokens": sum(len(x) for x in prompts[g])} for g in GROUPS
             },
             "adapter_off_vs_untouched_max_abs_difference": off_vs_base,
+            "largest_untouched_activation": biggest,
+            "mean_abs_difference_from_untouched": mean_abs,
             "largest_activation": biggest,
             "layers": per_layer,
             "seconds": {"train": train_seconds, "whole_step": time.perf_counter() - started},
