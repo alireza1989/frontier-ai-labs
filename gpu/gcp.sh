@@ -80,8 +80,6 @@ case "${1:-}" in
         # checkpoints (files deleted from the repo stay on the VM).
         # Python's headers, g++ and make are installed too: Triton and vLLM compile C and C++ at run
         # time, and lab 03 builds llama.cpp with CMake.
-
-        # Python's headers and g++ are installed too: Triton and vLLM compile C and C++ at run time.
         # A COMMIT file records which commit this is, since the copy has no .git (flab reads it).
         sha=$(git -C "$(dirname "$0")/.." rev-parse HEAD)
         git -C "$(dirname "$0")/.." archive --format=tar.gz -o "$tmp/repo.tar.gz" \
