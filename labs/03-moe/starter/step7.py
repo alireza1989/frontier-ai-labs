@@ -3,6 +3,9 @@
 layer N's hidden state, and compare it with two baselines: always guessing the most popular
 experts, and copying layer N's choice.
 
+Status: ran on 31 December 2026 on one H100 80 GB (results/step7_probe.json); README.md says
+what the numbers show.
+
 Run with ./run.sh step7 on a machine that holds OLMoE-1B-7B in bfloat16 (13.8 GB): an NVIDIA
 GPU (the tier1 environment), or a Mac with enough memory (`./run.sh step7 --device mps`, in
 the main environment; not tried). `./run.sh step7 --smoke` runs every part on a tiny random

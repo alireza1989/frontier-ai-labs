@@ -9,7 +9,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 ## Status
 
 - Tier 0 (steps 1 to 3) is written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026, in about 29 minutes for the three steps, not counting the first download of OLMoE. Every check passed. Steps 2 and 3 used OLMoE-1B-7B-0924 instead of the brief's Qwen3-30B-A3B, which needs a Mac with 32 GB or more.
-- Tier 1 (steps 4 to 7) is written and has not run yet. It needs one rented GPU with 80 GB (an H100); the code's parts that need no GPU are tested on the CPU, and step 7 also has a `--smoke` run on a tiny random model. Tier 1 below says how to run it.
+- Tier 1 (steps 4 to 7) ran on 31 December 2026 on one rented H100 80 GB, in 0.94 machine-hours over three attempts (two stopped on missing build tools), about $6.19. Every check passed. Steps 4 and 5 used the brief's Qwen3 models (in FP8), step 6 Qwen3-30B-A3B in llama.cpp's 4-bit format, and step 7 OLMoE-1B-7B-0924 again.
 - Tier 2 is not written yet. It needs an 8×H100 node.
 
 ## Hardware
@@ -17,7 +17,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 | Tier | What it needs | Course estimate |
 |---|---|---|
 | Tier 0 | A Mac with Apple silicon. The brief's model for steps 2 and 3, Qwen3-30B-A3B, needs 32 GB or more; I used OLMoE-1B-7B on 16 GB, as the brief allows. | $0, 8–10 h |
-| Tier 1 | One rented GPU with 80 GB: an H100 (Qwen3-30B-A3B and Qwen3-32B need 80 GB even in FP8). Steps 6 and 7 alone fit a 24 GB GPU. | 5–7 h, $15–30 |
+| Tier 1 | One rented GPU with 80 GB: an H100 (Qwen3-30B-A3B and Qwen3-32B need 80 GB even in FP8). Steps 6 and 7 alone fit a 24 GB GPU. I used one H100 for 0.94 hours. | 5–7 h, $15–30 |
 | Tier 2 | One 8×H100 node. | 2–3 h, about $110–150 |
 
 The time estimates are the course's, for a reader writing the code. How long my runs took, and how much memory they used, is under each step.
@@ -212,9 +212,14 @@ What it leaves out: I tested one model on four domains, with 32,768 tokens each;
 
 ### Tier 1 · One rented H100
 
-Status: not run yet, for all four steps. Needs: one NVIDIA GPU with 80 GB (an H100) on Linux, room for about 105 GB of downloads (the 200 GB disk `gpu/gcp.sh` gives a machine is enough), and the CUDA toolkit (`nvcc`) for steps 4, 5 and 6.
+Status: ran on 31 December 2026 on one rented H100 80 GB (Google Cloud `a3-highgpu-1g`, spot, us-central1-a): 0.94 machine-hours over three attempts on the same machine, about $6.19 at $6.59 an hour (`results/gpu_runs.json`). Every check passed. Needs: one NVIDIA GPU with 80 GB (an H100) on Linux, room for about 105 GB of downloads (the 200 GB disk `gpu/gcp.sh` gives a machine is enough), the CUDA toolkit (`nvcc`) and `make`.
 
-A first attempt on 31 December 2026, on one H100, stopped while vLLM was starting Qwen3-30B-A3B in step 4, before any measurement. vLLM 0.36.0 picks FlashInfer's FP8 block-scale GEMM for the models' q, k, v and o projections, and for small batches FlashInfer compiles that kernel with `nvcc` while the engine warms up. It looks for `nvcc` only through `CUDA_HOME` or `PATH`, and Google's Deep Learning VM image has the CUDA toolkit in `/usr/local/cuda` without either pointing there, so the compile found no `nvcc` and the engine stopped. `run.sh` now sets `CUDA_HOME=/usr/local/cuda` (and puts its `bin` on `PATH`) when that toolkit exists and `CUDA_HOME` is unset, and steps 4 and 5 check, before loading anything, that FlashInfer will find an `nvcc`, so a machine without one stops in seconds. I kept vLLM's choice of kernel rather than turning it off, so the measurement uses the kernels vLLM picks by default on an H100. NOTES.md has the details.
+Two build tools were missing on Google's Deep Learning VM image, and each stopped one attempt:
+
+- The first attempt stopped while vLLM was starting Qwen3-30B-A3B in step 4, before any measurement. vLLM 0.36.0 picks FlashInfer's FP8 block-scale GEMM for the q, k, v and o projections, and for small batches FlashInfer compiles that kernel with `nvcc` while the engine warms up. It looks for `nvcc` only through `CUDA_HOME` or `PATH`, and the image has the CUDA toolkit in `/usr/local/cuda` with neither pointing there. `run.sh` now sets `CUDA_HOME=/usr/local/cuda` (and puts its `bin` on `PATH`) when that toolkit exists and `CUDA_HOME` is unset, and steps 4 and 5 check, before loading anything, that FlashInfer will find an `nvcc`. I kept vLLM's choice of kernel rather than turning it off, so the measurements use the kernels vLLM picks by default on an H100.
+- The second attempt ran steps 4 and 5 and stopped in step 6: CMake found no build program, because the image has no `make`. `make` was installed on the machine, and `gpu/gcp.sh setup` now installs it on every new machine. The third attempt skipped steps 4 and 5 (rewriting their summary files from the saved per-model and per-batch files) and ran steps 6 and 7.
+
+NOTES.md has the details of both.
 
 #### Setup and running
 
@@ -228,7 +233,7 @@ FLAB_SMALL=1 ./run.sh tier1     # the same at small sizes, as a dry run; writes 
 ./run.sh step4 --plan           # what a step would run (steps 4 to 7); works on a laptop
 ```
 
-The first start-up of each model compiles kernels with `nvcc` (FlashInfer's GEMMs, DeepGEMM, Triton) and so takes several minutes longer than later ones; the compiled kernels are cached on the machine's disk. Every step saves its results as it goes (step 4 after each batch size, step 5 after each batch size, step 6 and step 7 when they finish) and skips what is already saved, so after a spot machine was taken back, the same command carries on. A dry run first catches a broken setup before the long run; it downloads the same models, so its downloads aren't wasted.
+The first start-up of each model compiles kernels (FlashInfer's GEMMs and DeepGEMM with `nvcc`, and Triton's); the compiled kernels are cached on the machine's disk. Every step saves its results as it goes (step 4 after each batch size, step 5 after each batch size, step 6 and step 7 when they finish) and skips what is already saved, so after a spot machine was taken back, the same command carries on. A dry run first catches a broken setup before the long run; it downloads the same models, so its downloads aren't wasted.
 
 On Google Cloud, with `gpu/gcp.sh` (see [gpu/README.md](../../gpu/README.md)), the order is:
 
@@ -247,11 +252,11 @@ gpu/gcp.sh delete lab03
 
 `TERMINATION_ACTION=STOP` makes a spot machine stop instead of deleting itself when Google takes it back, so its disk (the downloads and any saved results) survives; `gpu/gcp.sh start lab03` and the same `run` command carry on. The one-GPU H100 machine is sold only as spot. The dry run's results stay in `outputs/` on the machine and are not fetched.
 
-How long and how much: I haven't run it, so this is my estimate, not a measurement. Setup and the environment take a few minutes, the downloads about 105 GB, step 4 three vLLM start-ups and 27 timed batch sizes, step 5 one start-up and four profiled batch sizes, step 6 a CUDA build of llama.cpp and seven settings, step 7 a few minutes. I expect about 2 hours of machine time with the dry run, about $13 at the H100 spot price of $6.59 an hour in [gpu/README.md](../../gpu/README.md).
+The run on 31 December went straight to the full size, without a dry run. The machine ran for 0.94 hours in all, including setup, the downloads and the two failed attempts; `results/gpu_runs.json` has the times.
 
 #### Step 4 · Fewer FLOPs ≠ cheaper
 
-Status: not run yet. Needs: one NVIDIA GPU with 80 GB (an H100), Linux. Run: `./run.sh step4`
+Status: ran on 31 December 2026 on one H100 80 GB. vLLM took 264, 286 and 413 seconds to start the MoE, Qwen3-4B and Qwen3-32B, and the last model's sweep ended 14.4 minutes after the first one's. Run: `./run.sh step4`
 
 Check: At batch 1, the MoE reads only its active experts, so it should beat the dense model with the same total parameters. As batch grows, more experts are hit per step and the gap narrows.
 
@@ -259,11 +264,52 @@ What it does: `step4.py` serves three models with vLLM, one after another, each 
 
 How it is checked: the course's check becomes two checks in `results/step4_serving.json`: at batch 1 the MoE's tokens/s is higher than Qwen3-32B's, and the ratio of the two is lower at some larger batch than at batch 1. The step also lists every batch size where the cheaper of the MoE and each dense model changes (criterion 10), and for each model and batch the roofline's least step time: the larger of the bytes it must read at 3.35 TB/s and its FLOPs at 1,979 TFLOP/s (the H100's FP8 peak). For the MoE, the bytes count the experts a batch is expected to hit if every token chose uniformly, which rises from 8 per layer at batch 1 towards all 128. The tests check the parameter counts against the Hub's, the experts-hit formula against a simulation, the step-time and cost arithmetic, and both checks on made-up numbers.
 
-What it leaves out: one prompt length and one output length; real traffic has long prompts, whose prefill would take a larger share of the time. FP8 only, on one GPU. Requests arrive all at once, not as a stream; lab 06 measures serving under arrival rates.
+Result (`results/step4_serving.json`, one file per model in `results/step4/`): both checks passed. The KV cache held every batch at its longest: vLLM allocated 495,616 tokens for the MoE, 512,000 for Qwen3-4B and 157,184 for Qwen3-32B, against 73,728 for 256 sequences of 288 tokens.
+
+Decode step times, and in brackets the roofline's least time for the same step on the H100 (bytes at 3.35 TB/s or FLOPs at 1,979 TFLOP/s, whichever is slower; every row is memory-bound by this count), at an average context of 224 tokens:
+
+| Batch | MoE step (roofline) | Qwen3-4B step (roofline) | Qwen3-32B step (roofline) | MoE experts hit per layer, uniform estimate |
+|---|---|---|---|---|
+| 1 | 4.14 ms (1.01) | 3.46 ms (1.33) | 14.38 ms (9.80) | 8.0 |
+| 2 | 4.79 ms (1.52) | 3.49 ms (1.34) | 14.40 ms (9.81) | 15.5 |
+| 4 | 5.77 ms (2.46) | 3.53 ms (1.36) | 14.46 ms (9.85) | 29.1 |
+| 8 | 7.02 ms (4.01) | 3.61 ms (1.40) | 14.64 ms (9.92) | 51.6 |
+| 16 | 8.26 ms (6.14) | 3.72 ms (1.47) | 14.98 ms (10.06) | 82.4 |
+| 32 | 10.28 ms (8.23) | 4.04 ms (1.63) | 16.05 ms (10.34) | 111.8 |
+| 64 | 11.99 ms (9.40) | 4.57 ms (1.95) | 17.33 ms (10.90) | 125.9 |
+| 128 | 13.86 ms (9.96) | 5.85 ms (2.58) | 20.31 ms (12.02) | 128.0 |
+| 256 | 16.37 ms (10.80) | 8.56 ms (3.84) | 28.51 ms (14.27) | 128.0 |
+
+Tokens per second (prefill included) and dollars per million generated tokens at $6.59 an hour:
+
+| Batch | MoE tokens/s | Qwen3-4B tokens/s | Qwen3-32B tokens/s | MoE $/M | Qwen3-4B $/M | Qwen3-32B $/M | MoE / Qwen3-32B speed |
+|---|---|---|---|---|---|---|---|
+| 1 | 238 | 286 | 69 | 7.689 | 6.394 | 26.401 | 3.43 |
+| 2 | 413 | 567 | 138 | 4.436 | 3.228 | 13.250 | 2.99 |
+| 4 | 678 | 1,106 | 271 | 2.701 | 1.656 | 6.746 | 2.50 |
+| 8 | 1,073 | 2,100 | 530 | 1.706 | 0.872 | 3.455 | 2.02 |
+| 16 | 1,856 | 4,080 | 1,012 | 0.986 | 0.449 | 1.808 | 1.83 |
+| 32 | 3,068 | 7,405 | 1,818 | 0.597 | 0.247 | 1.007 | 1.69 |
+| 64 | 5,211 | 12,628 | 3,146 | 0.351 | 0.145 | 0.582 | 1.66 |
+| 128 | 8,695 | 18,766 | 4,863 | 0.211 | 0.098 | 0.376 | 1.79 |
+| 256 | 13,603 | 24,697 | 6,319 | 0.135 | 0.074 | 0.290 | 2.15 |
+
+![Tokens per second and cost per million tokens for the three models, by batch size](results/step4_serving.png)
+
+What this shows: the course's check holds. At batch 1 the MoE makes 3.43 times the tokens per second of Qwen3-32B, and the gap narrows to 1.66 times at batch 64. The cause is in the first table: the two dense models read the same weights however many sequences share a step, so their step time hardly moves up to batch 16 (3.46 to 3.72 ms for Qwen3-4B, 14.38 to 14.98 ms for Qwen3-32B), while the MoE's grows from 4.14 to 11.99 ms between batch 1 and 64, as the experts a step must read go from 8 per layer towards all 128. By batch 64 the MoE reads about as many bytes as Qwen3-32B (31.5 GB against 36.5 GB per step by the roofline's count), and its step is 69% of Qwen3-32B's.
+
+Criterion 10, the batch size where the MoE becomes cheaper than the dense model of equal total size: there is none between 1 and 256, because the MoE is cheaper than Qwen3-32B at every batch size, from 29% of its cost per token at batch 1 to 60% at batch 64. Nor does the order change against Qwen3-4B: it is cheaper than the MoE at every batch size, by 1.20 times in tokens per second at batch 1 and 2.42 times at batch 64. `crossovers` in the result file is empty for both. NOTES.md explains why the criterion and the check don't agree.
+
+What surprised me:
+
+- The MoE is slower than Qwen3-4B even at batch 1, where the roofline says it should be faster: it reads 3.39 GB per step against Qwen3-4B's 4.44 GB, but takes 4.14 ms against 3.46. It runs at 24% of its roofline there, against 38% for Qwen3-4B and 68% for Qwen3-32B. Step 5 shows where the rest goes: at batch 1 most of the MoE's step is small kernels whose time doesn't depend on the bytes they read.
+- The gap to Qwen3-32B widens again after batch 64, to 2.15 times at batch 256. Qwen3-32B's step grows from 17.33 to 28.51 ms between batch 64 and 256, far faster than its roofline (10.90 to 14.27 ms). The roofline's compute time for it at batch 256 is 8.34 ms at the FP8 peak, and real matmuls run below the peak, so I read this as Qwen3-32B starting to be limited by its FLOPs, which the MoE, with about a tenth of the FLOPs per token, isn't yet. I haven't profiled Qwen3-32B to confirm it.
+
+What it leaves out: one prompt length and one output length; real traffic has long prompts, whose prefill would take a larger share of the time. Random token ids as prompts, which may route differently from text. FP8 only, on one GPU, with one run of each sweep. The three timed repeats of each point were within 13% of each other (the dense models' within 4%), except the first short run of the MoE at batch 8, which took 1.02 s against 0.28 and 0.29 s; the median leaves it out. Requests arrive all at once, not as a stream; lab 06 measures serving under arrival rates.
 
 #### Step 5 · Profile
 
-Status: not run yet. Needs: one NVIDIA GPU with 80 GB (an H100), Linux. Run: `./run.sh step5`; `./run.sh step5 --reclassify` redoes the split on a laptop from the saved kernel tables, `--eager` turns CUDA graphs off
+Status: ran on 31 December 2026 on one H100 80 GB, with CUDA graphs on. Run: `./run.sh step5`; `./run.sh step5 --reclassify` redoes the split on a laptop from the saved kernel tables, `--eager` turns CUDA graphs off
 
 Check: The three parts plus everything else should add up to the measured step time within a few percent; if not, you are missing a category.
 
@@ -271,23 +317,68 @@ What it does: `step5.py` serves Qwen3-30B-A3B as in step 4, with vLLM's torch.pr
 
 How it is checked: the brief's check, with "everything else" being the other kernels: all kernels together must come within 5% of the measured step time. If they come short, the GPU sat idle for part of the step, waiting for the CPU; the trace measures that idle time directly, and a second check asks whether kernels plus idle time match the step. The report also prints each part's roofline time (bytes at peak bandwidth, or FLOPs at peak rate) against its measured time, and the calls per step of the busiest kernels, which show whether the steps were counted right: the expert matmuls run twice per layer, 96 times a step. The tests check the classifier on kernel names from vLLM's source, reading a trace, the difference of two traces, and both checks on made-up traces.
 
-What it leaves out: the profiler adds some overhead to every kernel launch, which is why the step time comes from runs without it. Kernels are sorted by name only; a kernel that does two jobs counts for one. One model, one context length.
+Result (`results/step5_profile.json`, one file per batch in `results/step5/` with every kernel's time and calls per step): both checks passed at all four batch sizes. The kernels add up to 95 to 99% of the step measured without the profiler. The time from a step's first kernel to its last in the trace, which is the time some kernel ran plus the time none did, comes within 4% of the measured step (the second check); it is up to 3.2% longer, which I put down to the profiler's own overhead. In the figure, the bars for batches 1 and 16 reach above the measured step because kernels that run side by side are counted twice in the sum of kernel times (0.12 to 0.14 ms per step). The busiest kernels ran the expected number of times per step: `fused_moe_kernel` 96 times (two per layer), the attention kernel 48.
+
+| Batch | Measured step | Attention | Experts | Routing | Other kernels | All kernels | GPU idle |
+|---|---|---|---|---|---|---|---|
+| 1 | 4.20 ms | 0.97 ms (23%) | 1.08 ms (26%) | 0.29 ms (7%) | 1.68 ms (40%) | 4.01 ms (95%) | 0.38 ms (9%) |
+| 16 | 8.17 ms | 1.11 ms (14%) | 4.75 ms (58%) | 0.52 ms (6%) | 1.71 ms (21%) | 8.09 ms (99%) | 0.47 ms (6%) |
+| 64 | 10.54 ms | 1.56 ms (15%) | 6.44 ms (61%) | 0.55 ms (5%) | 1.78 ms (17%) | 10.32 ms (98%) | 0.45 ms (4%) |
+| 256 | 15.62 ms | 3.61 ms (23%) | 8.78 ms (56%) | 0.67 ms (4%) | 2.10 ms (13%) | 15.15 ms (97%) | 0.45 ms (3%) |
+
+Against the roofline (the least time each part could take on the H100):
+
+| Batch | Experts: roofline, uniform routing | Experts: measured | Attention: roofline | Attention: measured | Routing: roofline | Routing: measured |
+|---|---|---|---|---|---|---|
+| 1 | 541 µs | 1,076 µs | 4.7 µs | 965 µs | 7.5 µs | 291 µs |
+| 16 | 5,573 µs | 4,749 µs | 75.1 µs | 1,105 µs | 7.5 µs | 524 µs |
+| 64 | 8,515 µs | 6,441 µs | 300.5 µs | 1,557 µs | 7.5 µs | 549 µs |
+| 256 | 8,654 µs | 8,776 µs | 1,201.9 µs | 3,608 µs | 7.5 µs | 668 µs |
+
+![Share of a decode step in each part, by batch size](results/step5_profile.png)
+
+What this shows: from batch 16 on, the expert matmuls are most of a decode step, 56 to 61%, and they run close to the speed of reading their weights. At batch 1 they are only 26%, and the step is mostly small kernels that run once or twice per layer and take a few microseconds each whatever they read: the attention kernels (965 µs against a roofline of 4.7 µs: the main attention kernel runs 48 times per step for 9.3 µs each, while reading one sequence's short KV cache would take a fraction of a microsecond), routing (291 µs against 7.5 µs; the top-k kernel alone takes 211 to 217 µs at every batch size, about 4.4 µs per layer) and the "other" kernels, 40% of the step. That is why the MoE reaches only 24% of its roofline at batch 1 in step 4. Routing stays between 4 and 7% of the step at every batch size. Attention grows to 23% at batch 256, when 256 KV caches are read.
+
+What surprised me:
+
+- At batches 16 and 64 the experts took less time than the roofline allows for uniform routing (4,749 against 5,573 µs, and 6,441 against 8,515 µs). Reading the weights of 82 or 126 experts per layer that fast would need more than the H100's 3.35 TB/s; at that rate, 4,749 µs covers at most 70 experts per layer and 6,441 µs at most 95. So the batch hit fewer experts than uniform routing would: the routing is skewed, as step 2 found for OLMoE, even with random token ids as prompts. At batch 256, `fused_moe_kernel` alone took 8,429 µs, which for all 128 experts in every layer would mean 3.44 TB/s, above the datasheet's peak, so even 256 sequences didn't hit every expert of every layer. I didn't record which experts were hit, so this is an inference from the times.
+- FP8 itself costs time at small batches. Quantizing activations to FP8 before each matmul (`per_token_group_quant_8bit` and FlashInfer's `scale_1x128_kernel`) took 458 µs of the 4.20 ms step at batch 1, 11%. The q, k, v and o projections took 662 µs (FlashInfer's `fp8_gemm_kernel_swapAB`, the kernel that needed `nvcc`; from batch 64 on, DeepGEMM's `sm90_fp8_gemm_1d2d_impl` runs them instead). A GEMM that runs 48 times per step (`nvjet_sm90_tst_64x8...`, 236 µs) is, by its count and size, probably the router's matmul, and one that runs once (215 µs) probably the output head; their names don't say.
+
+What it leaves out: the profiler adds some overhead to every kernel launch, which is why the step time comes from runs without it. Kernels are sorted by name only; a kernel that does two jobs counts for one. torch.compile fused each layer's q and k norms with the rotary embedding into Triton kernels with "rotary" in their names, so that fused work is counted as attention. One model, one context length (160 tokens on average), and only the MoE: I didn't profile the dense models, so the explanation of Qwen3-32B's slowdown at batch 256 in step 4 is untested.
 
 #### Step 6 · Offloading
 
-Status: not run yet. Needs: one NVIDIA GPU with 24 GB or more, the CUDA toolkit (`nvcc`) and Linux. Run: `./run.sh step6`
+Status: ran on 31 December 2026 on one H100 80 GB with 26 vCPUs (an Intel Xeon Platinum 8481C); cloning and building llama.cpp took 273 seconds and the benchmark 56. Needs: one NVIDIA GPU with 24 GB or more, the CUDA toolkit (`nvcc`), `make` and Linux. Run: `./run.sh step6`
 
 Check: `--n-cpu-moe N` keeps the expert weights of the first N layers on the CPU (`--cpu-moe` keeps all of them). Tokens/s should fall as N rises.
 
 What it does: `step6.py` clones llama.cpp at release b13331, builds `llama-bench` with CUDA for the GPU it finds (a few minutes), and downloads Qwen's 4-bit GGUF of Qwen3-30B-A3B (Q4_K_M). One llama-bench run then measures N = 0, 8, 16, 24, 32, 40 and 48 with `-ngl 99 -ncmoe N`: the whole model is on the GPU except the expert weights of the first N of its 48 layers, which stay in CPU memory and run on the CPU. Each N gets a 512-token prompt test and a 128-token generation test, three times each. llama-bench has `-ncmoe` but no `--cpu-moe`; N = 48 is the same thing for this model. I checked how llama-bench applies the option in its source (links in NOTES.md).
 
-How it is checked: generation must not get faster by more than 5% from one N to the next, and N = 48 must be slower than N = 0. Generation is the test that shows it, since every generated token runs the experts of every layer; prompt processing may not show it, because llama.cpp can copy CPU weights to the GPU for a large batch. The tests check reading llama-bench's JSON (without the model's path, which names the home folder), the command and the check.
+How it is checked: generation must not get faster by more than 5% from one N to the next, and N = 48 must be slower than N = 0. The check uses generation, where every token runs the experts of every layer; I expected prompt processing to fall less, because llama.cpp can copy CPU weights to the GPU for a large batch. The tests check reading llama-bench's JSON (without the model's path, which names the home folder), the command and the check.
 
-What it leaves out: one quantization and one machine's CPU; the result depends on the CPU and its memory as much as on the GPU. llama.cpp's other offload knobs (`--override-tensor` patterns, `--moe-cache-mib`) are not tried.
+Result (`results/step6_offload.json`): the check passed. llama-bench used 13 CPU threads and its default flash-attention setting (auto), on the 18.6 GB Q4_K_M model. Each number is the mean of three runs; for generation their standard deviation was at most 0.73 tokens/s:
+
+| Layers with experts on the CPU (N) | Generation, tokens/s | Prompt processing, tokens/s |
+|---|---|---|
+| 0 | 313.8 | 10,096 |
+| 8 | 193.2 | 1,487 |
+| 16 | 136.4 | 901 |
+| 24 | 107.1 | 634 |
+| 32 | 88.5 | 524 |
+| 40 | 74.7 | 440 |
+| 48 | 64.6 | 379 |
+
+![Generation and prompt processing speed as more layers keep their experts on the CPU](results/step6_offload.png)
+
+What this shows: every layer whose experts move to the CPU costs speed, and the first ones cost the most. Keeping the first 8 of 48 layers' experts on the CPU cuts generation from 313.8 to 193.2 tokens per second, 38% fewer; all 48 (what `--cpu-moe` does) leave 64.6, about a fifth. Each extra 8 layers costs less than the last in tokens per second, because the time per token grows by roughly the same amount each time (from 3.2 ms per token at N = 0 to 5.2, 7.3, 9.3, 11.3, 13.4 and 15.5 ms) and tokens per second is its inverse. So for a model that doesn't fit on a GPU, offloading the experts of all layers still gives about 65 tokens per second here, with the attention and the rest on the GPU.
+
+What surprised me: prompt processing falls far more than generation, not less. With the experts of only 8 layers on the CPU it drops from 10,096 to 1,487 tokens per second, to 15%, while generation keeps 62%. I don't know why; my guess is that for a 512-token batch llama.cpp copies those layers' expert weights to the GPU on every pass, and that copy over PCIe takes longer than the matmuls it moves to the GPU. I haven't checked this in llama.cpp's source or with a profiler. Also, at N = 0 llama.cpp's 4-bit model generates 313.8 tokens per second, more than vLLM's FP8 model at batch 1 in step 4 (238 tokens/s); the two use different formats, engines and contexts, so this is not a fair comparison of the engines.
+
+What it leaves out: one quantization and one machine's CPU; the result depends on the CPU and its memory as much as on the GPU. I didn't measure GPU memory, which is what offloading is for. llama.cpp's other offload knobs (`--override-tensor` patterns, `--moe-cache-mib`) are not tried.
 
 #### Step 7 · Is routing predictable?
 
-Status: not run yet. Needs: an NVIDIA GPU with 24 GB or more on Linux, or a Mac with enough memory for OLMoE in bfloat16 (`./run.sh step7 --device mps`, not tried). Run: `./run.sh step7`; `./run.sh step7 --smoke` runs every part on a tiny random OLMoE on the CPU in a few seconds, writing to `outputs/`
+Status: ran on 31 December 2026 on one H100 80 GB: 90 seconds to load OLMoE, 11 to record the routing of 65,536 tokens, 23 to train the 31 probes. Needs: an NVIDIA GPU with 24 GB or more on Linux, or a Mac with enough memory for OLMoE in bfloat16 (`./run.sh step7 --device mps`, not tried). Run: `./run.sh step7`; `./run.sh step7 --smoke` runs every part on a tiny random OLMoE on the CPU in a few seconds, writing to `outputs/`
 
 Check: Compare against two baselines: always predicting the most popular experts, and copying layer N's choice. The probe is only interesting if it beats both.
 
@@ -295,7 +386,35 @@ What it does: step 2's logs keep only the chosen experts, not the hidden states 
 
 How it is checked: every token must log 16 × 8 expert ids, 8 different ones per layer. A probe of the same kind that predicts layer N's own experts must reach a recall of at least 0.7: the router is a linear map of that same input, so a probe that can't learn it is broken. The bar is not higher because with 64 experts many tokens have a near-tie for 8th place, which a probe estimated from 49,152 tokens gets partly wrong even when the routing is exactly linear (NOTES.md). The course's comparison, whether the probe beats both baselines, is the result, not a check. The tests check that the hooks record what each layer's experts receive and the router's real input, that they leave the model's output unchanged, recall, the baselines, that the probe recovers an exactly linear router, and the whole comparison on a tiny random OLMoE.
 
-What it leaves out: one model (OLMoE, not the brief's Qwen3-30B-A3B), and routing in bfloat16, close to but not the same as step 2's 4-bit routing. One kind of probe (linear) from one layer back; deeper probes or more layers of context might predict more.
+Result (`results/step7_probe.json`): both checks passed. Every token logged 16 × 8 expert ids, and the same-layer probes reached a recall between 0.825 and 0.901 (the first is layer 1, and layer 0's is 0.831). Top-8 recall on the 16,384 test tokens, where chance is 8/64 = 0.125:
+
+| Layers | Probe | Probe, training tokens | Co-occurrence (mine) | Most popular | Copy layer N | Same-layer probe at N+1 |
+|---|---|---|---|---|---|---|
+| 0 → 1 | 0.735 | 0.778 | 0.363 | 0.276 | 0.128 | 0.825 |
+| 1 → 2 | 0.786 | 0.842 | 0.416 | 0.296 | 0.137 | 0.834 |
+| 2 → 3 | 0.809 | 0.858 | 0.487 | 0.265 | 0.102 | 0.851 |
+| 3 → 4 | 0.806 | 0.862 | 0.524 | 0.320 | 0.126 | 0.847 |
+| 4 → 5 | 0.818 | 0.873 | 0.544 | 0.302 | 0.149 | 0.851 |
+| 5 → 6 | 0.839 | 0.893 | 0.571 | 0.375 | 0.133 | 0.864 |
+| 6 → 7 | 0.844 | 0.897 | 0.571 | 0.346 | 0.105 | 0.866 |
+| 7 → 8 | 0.860 | 0.907 | 0.616 | 0.346 | 0.088 | 0.879 |
+| 8 → 9 | 0.868 | 0.914 | 0.633 | 0.351 | 0.115 | 0.886 |
+| 9 → 10 | 0.867 | 0.911 | 0.644 | 0.319 | 0.114 | 0.887 |
+| 10 → 11 | 0.876 | 0.920 | 0.659 | 0.365 | 0.183 | 0.894 |
+| 11 → 12 | 0.874 | 0.921 | 0.643 | 0.366 | 0.104 | 0.893 |
+| 12 → 13 | 0.863 | 0.913 | 0.617 | 0.323 | 0.155 | 0.882 |
+| 13 → 14 | 0.868 | 0.920 | 0.630 | 0.357 | 0.121 | 0.883 |
+| 14 → 15 | 0.887 | 0.935 | 0.663 | 0.369 | 0.128 | 0.901 |
+
+The last column is the same-layer probe for layer N+1: what a linear probe gets from that layer's own router input, which comes one layer later.
+
+![Top-8 recall of the probe and the three baselines, by layer](results/step7_probe.png)
+
+What this shows: routing is predictable one layer ahead, and the probe is interesting by the brief's test: it beats both baselines in all 15 pairs of layers, by a wide margin. It finds 0.735 of layer 1's experts from layer 0, rising to 0.887 of layer 15's from layer 14, about 7 of the 8. The most popular experts give 0.265 to 0.375, and copying layer N's ids gives 0.088 to 0.183, around chance, as expected for ids that mean nothing across layers. My co-occurrence baseline, which uses only layer N's chosen experts, gets 0.363 to 0.663, so a good part of the next layer's choice follows from this layer's, and the hidden state adds the rest. For a system that fetches experts one layer ahead (the brief's Edge0), this means most fetches would be the right ones, with a linear map of 131,072 weights per layer.
+
+What surprised me: from layer 7 on, predicting the next layer's experts from this layer's router input is almost as good as predicting them from the next layer's own router input, within 0.02 of recall (for example 0.887 against 0.901 at layer 15). The hidden state changes little from one layer's router to the next, so in the deeper layers, waiting one more layer for the real input raises recall by less than 0.02. Early layers differ more (0.735 against 0.825 for layer 1). The probes recall 0.04 to 0.06 more on their own training tokens than on the test tokens, so they overfit a little.
+
+What it leaves out: one model (OLMoE, not the brief's Qwen3-30B-A3B), and routing in bfloat16, close to but not the same as step 2's 4-bit routing. One kind of probe (linear) from one layer back; deeper probes or more layers of context might predict more. Recall counts how many of the 8 experts are found, not how much of a layer's work they carry (the router's weights), and I didn't build a prefetcher to see what a recall of 0.87 saves.
 
 ### Tier 2 · One 8×H100 node
 
@@ -309,24 +428,24 @@ The course's success criteria for the whole lab.
 
 - [x] 8. Bias balancing reaches similar loss with a flatter expert load than the auxiliary loss, or you can explain why it does not. Step 1: validation loss 2.0471 against 2.0587, with MaxVio 0.052 against 0.073.
 - [x] 9. Your heatmaps support a claim about specialization and include at least one result that contradicts it. Step 3: OLMoE routes by domain, more so in deeper layers; but in 15 of 16 layers the token still counts for more than the domain.
-- [ ] 10. You can name the batch size where the MoE becomes cheaper per token than the dense model of equal total size, and explain it with the roofline. Tier 1, written, not run. Step 4 prints every batch size where the cheaper model changes, against both dense models, with the roofline's step times; NOTES.md explains why this criterion and step 4's check don't quite agree.
+- [x] 10. You can name the batch size where the MoE becomes cheaper per token than the dense model of equal total size, and explain it with the roofline. Step 4: there is no such batch size between 1 and 256, because the MoE is cheaper than Qwen3-32B at every one, 29% of its cost per token at batch 1 and 60% at batch 64, where the gap is narrowest. The roofline explains the narrowing: by batch 64 a step hits almost all 128 experts of each layer, so the MoE reads about as many bytes as Qwen3-32B. Qwen3-4B is cheaper than the MoE at every batch size. NOTES.md explains why the criterion and step 4's check don't agree.
 - [ ] 11. Tier 2: you can say what fraction of a decode step is communication under expert parallelism. Not run.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 117, and they take about 5 seconds. They download nothing and need no trained model and no GPU. Four of them check Tier 1's result files and skip until those are committed. Against the starter, the 64 that test the TODO functions fail until you write them. They check:
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 121, and they take about 5 seconds. They download nothing and need no trained model and no GPU. Against the starter, the 64 that test the TODO functions fail until you write them. They check:
 
 - The MoE layer (`moe.py`): SwiGLU against its formula; that top-k picks on score plus bias while the gate weights use the scores alone and add up to 1; that a balanced layer gives each expert k/E of the tokens, 2 of 8 giving a quarter; MaxVio; the balancing loss and its gradient worked out by hand, that its gradient is zero when the load is even, and that it is 1 for uniform scores and larger for skewed ones; that the bias update moves towards balance; that the layer gives the same output as one token at a time through its chosen experts, for each balancing method, with padding of 1, 4 and 128 rows and with no shared expert.
 - The course's check for step 1: with bias balancing the gradients are the same at an auxiliary-loss weight of 0.01 and of 100, and equal to those of the language-model loss alone, so no balancing loss enters them; with the auxiliary loss it does; the bias is a buffer, not a parameter, so no optimizer step touches it, and the balancing update changes the bias and nothing else; the other methods leave the bias at zero; and bias balancing flattens a router that sends most tokens to one expert, to a MaxVio below 0.3 in 300 steps. Also the model's shapes and parameter counts.
 - Data (`data.py`, `corpus.py`): that the tokenizer round-trips text and ends each story with its end token; that batch targets are the inputs shifted by one and repeat with the same seed; that validation batches are consecutive windows and refuse too few tokens; that windows hold exactly the tokens asked for, refuse a domain that is too short, and give every domain the same number of tokens (the course's check for step 3); and how each domain's documents are read.
 - The analysis (`analysis.py`): usage shares, the overlap of two usages, domain similarity, split halves, and the same-token test on made-up routing that follows the token, and on routing that follows the domain.
 - Tier 1 (`tests/test_tier1.py`): that the three Qwen3 shapes give the Hub's parameter counts and the roles the brief gives them; the expected number of experts hit against a simulation; the decode-step and cost arithmetic, the roofline and the crossovers; that the nvcc lookup follows FlashInfer's order (the cause of the first GPU run's failure); step 4's check on made-up numbers, passing and failing; the kernel classifier on names from vLLM's source, reading a trace, the difference of two traces and step 5's check; reading llama-bench's output without its paths, its command and step 6's check; and for step 7, on a tiny random OLMoE from transformers, that the router hooks record the experts each layer really runs and its router's real input and leave the output unchanged, plus top-k recall, the baselines, that the probe recovers an exactly linear router, and the whole comparison.
-- The committed results: that the bias run of step 1 recorded no balancing loss in its gradient, that every layer's load adds up to k, that step 2 logged 128 expert ids per token with shares averaging 1/8 in every layer, that step 3 used the same number of tokens per domain, that every result file records its environment, and, once Tier 1 has run, that its files cover every model, batch size and setting.
+- The committed results: that the bias run of step 1 recorded no balancing loss in its gradient, that every layer's load adds up to k, that step 2 logged 128 expert ids per token with shares averaging 1/8 in every layer, that step 3 used the same number of tokens per domain, that every result file records its environment, and that Tier 1's files cover every model, batch size and setting and record the checks passing (step 4's two checks with no batch waiting for KV cache, step 5's two checks with CUDA graphs on, step 6's check with no file path kept, step 7's probe check).
 - That no result file, in `results/` or its subfolders, contains a home folder path, or the user or machine name of the computer running the tests (names of five letters or more, as whole words), and that every starter module imports.
 
 On a Mac with Apple silicon, `uv run pytest -m mac` runs 7 more tests of the router recorders in `routing.py`, on a tiny OLMoE with random weights: that the recorders leave the model's output unchanged, that the experts they record are the ones each layer then runs (the course's "hook every router"), that they are ordered by probability and in token order, that a reference router equal to the model's agrees on every expert, and that installing them twice doesn't wrap a router twice. `scripts/run_all.sh` runs these on a Mac.
 
-Nothing in the tests runs vLLM, llama.cpp or the real OLMoE; that waits for the GPU run.
+Nothing in the tests runs vLLM, llama.cpp or the real OLMoE; the GPU run did, and the tests check its result files.
 
 ## Results
 
@@ -336,11 +455,11 @@ Nothing in the tests runs vLLM, llama.cpp or the real OLMoE; that waits for the 
 | `step1_balance.json`, `step1_load_histograms.png`, `step1_training.png` | Step 1, comparing the methods |
 | `step2_routing.json`, `step2_load.png` | Step 2 |
 | `step3_specialization.json`, `step3_usage.png`, `step3_claims.png`, `step3_domain_experts.png` | Step 3 |
-| `step4/<model>.json`, `step4_serving.json`, `step4_serving.png` | Step 4, once Tier 1 has run |
-| `step5/batch-<B>.json`, `step5_profile.json`, `step5_profile.png` | Step 5, once Tier 1 has run |
-| `step6_offload.json`, `step6_offload.png` | Step 6, once Tier 1 has run |
-| `step7_probe.json`, `step7_probe.png` | Step 7, once Tier 1 has run |
-| `gpu_runs.json` | The machine, hours and cost of the Tier 1 run, written by hand afterwards |
+| `step4/<model>.json`, `step4_serving.json`, `step4_serving.png` | Step 4 (Tier 1) |
+| `step5/batch-<B>.json`, `step5_profile.json`, `step5_profile.png` | Step 5 (Tier 1) |
+| `step6_offload.json`, `step6_offload.png` | Step 6 (Tier 1) |
+| `step7_probe.json`, `step7_probe.png` | Step 7 (Tier 1) |
+| `gpu_runs.json` | The machine, hours and cost of the Tier 1 run, written by hand from the run notes (it has no `environment` part) |
 
 The trained models of step 1 and the converted OLMoE are not in `results/`. Step 1 doesn't save its models; step 2 saves the 4-bit OLMoE and the original routers in `outputs/work/`, which git ignores. Step 5's profiler traces (large, and full of local paths) and step 6's llama.cpp build stay in `outputs/work/` too.
 

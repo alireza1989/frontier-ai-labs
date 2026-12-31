@@ -2,6 +2,9 @@
 attention, the expert matmuls, routing and everything else, then set each against the
 roofline.
 
+Status: ran on 31 December 2026 on one H100 80 GB (results/step5_profile.json,
+results/step5/); README.md says what the numbers show.
+
 Run with ./run.sh step5 on a Linux machine with an NVIDIA GPU with 80 GB, after or without
 step 4. `./run.sh step5 --plan` prints what it would run; `./run.sh step5 --reclassify`
 sorts the saved kernels into categories again (after changing profiling.CATEGORIES) and

@@ -3,6 +3,9 @@
 model with about its active parameters (Qwen3-4B) and one with about its total parameters
 (Qwen3-32B) with vLLM, all in FP8, and sweep the batch size from 1 to 256.
 
+Status: ran on 31 December 2026 on one H100 80 GB (results/step4_serving.json, results/step4/);
+README.md says what the numbers show.
+
 Run with ./run.sh step4 on a Linux machine with an NVIDIA GPU with 80 GB (an H100 for the
 lab's numbers). `./run.sh step4 --plan` prints what it would run and works on a laptop.
 

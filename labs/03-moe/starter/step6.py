@@ -2,6 +2,9 @@
 """Step 6: offloading. Measure Qwen3-30B-A3B's speed in llama.cpp as the expert weights of
 more and more layers stay on the CPU.
 
+Status: ran on 31 December 2026 on one H100 80 GB with 26 vCPUs (results/step6_offload.json);
+README.md says what the numbers show.
+
 Run with ./run.sh step6 on a Linux machine with an NVIDIA GPU (24 GB or more holds the whole
 4-bit model) and the CUDA toolkit. `./run.sh step6 --plan` prints the commands.
 
@@ -12,9 +15,10 @@ Run with ./run.sh step6 on a Linux machine with an NVIDIA GPU (24 GB or more hol
    memory and run on the CPU. Each N gets a 512-token prompt test and a 128-token generation
    test, three times each.
 
-Check (the course's): tokens/s should fall as N rises. Generation is the test that shows
-it, since every generated token runs the experts of every layer; prompt processing may not
-show it, because llama.cpp can copy CPU weights to the GPU for a large batch.
+Check (the course's): tokens/s should fall as N rises. The check uses generation, where
+every token runs the experts of every layer. I expected prompt processing to fall less,
+since llama.cpp can copy CPU weights to the GPU for a large batch; on the H100 it fell much
+more (README.md).
 """
 
 from __future__ import annotations

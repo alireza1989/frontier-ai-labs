@@ -1,0 +1,533 @@
+{
+  "result": {
+    "step": "03-moe step5",
+    "batch": 1,
+    "measured_step_s": 0.004201700468748015,
+    "breakdown": {
+      "parts_us": {
+        "attention": 965.4983437499905,
+        "experts": 1075.829500000008,
+        "routing": 290.9109687499992,
+        "other": 1675.1799374999982
+      },
+      "kernels_us": 4007.4187499999957,
+      "idle_us": 378.7644404768944,
+      "overlap_us": 122.49225298761894,
+      "measured_us": 4201.700468748015,
+      "kernels_match_step": true,
+      "kernels_plus_idle_match_step": true,
+      "tolerance": 0.05
+    },
+    "per_step": {
+      "kernels": {
+        "Memcpy DtoH (Device -> Pinned)": {
+          "us": 2.3949999999999996,
+          "calls": 2.0
+        },
+        "_compute_slot_mappings_kernel": {
+          "us": 3.354031250000001,
+          "calls": 1.0
+        },
+        "memcpy32_post": {
+          "us": 1.2469687500000002,
+          "calls": 1.0
+        },
+        "triton_red_fused_fused_add_rms_norm_1": {
+          "us": 1.9759375000000008,
+          "calls": 1.0
+        },
+        "Memcpy DtoD (Device -> Device)": {
+          "us": 1.2789687499999995,
+          "calls": 1.0
+        },
+        "void at::native::vectorized_elementwise_kernel<8, at::native::FillFunctor<bool>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<bool>, std::array<char*, 1ul>)": {
+          "us": 1.0980625,
+          "calls": 1.0
+        },
+        "void vllm::moe::topkGating<8, 128, 4, 16, 32, int, __nv_bfloat16, (vllm::moe::ScoringFunc)0, false, false>(__nv_bfloat16 const*, bool const*, float*, int, int*, int*, int, int, int, bool, float const*, double, bool const*, int, long)": {
+          "us": 211.06674999999834,
+          "calls": 48.0
+        },
+        "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<2> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1": {
+          "us": 3.5220000000000007,
+          "calls": 1.0
+        },
+        "triton_red_fused__to_copy_dynamic_flashinfer_deepgemm_blockscale_gemm_embedding_rms_norm_0": {
+          "us": 2.3500625000000004,
+          "calls": 1.0
+        },
+        "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, 8, false>(c10::BFloat16*, c10::BFloat16 const*, long, int, long, long, int const*, int const*, long, long)": {
+          "us": 79.84421875000085,
+          "calls": 48.0
+        },
+        "_combine_sampled_and_draft_tokens_kernel": {
+          "us": 2.640937499999999,
+          "calls": 1.0
+        },
+        "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<4> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1": {
+          "us": 2.018031250000001,
+          "calls": 1.0
+        },
+        "fused_moe_kernel": {
+          "us": 908.7804062500059,
+          "calls": 96.0
+        },
+        "void at::native::index_elementwise_kernel<128, 4, at::native::gpu_index_kernel<at::native::index_kernel_impl<at::native::OpaqueType<8> >(at::TensorIteratorBase&, c10::ArrayRef<long>, c10::ArrayRef<long>)::{lambda(char*, char const*, long)#1": {
+          "us": 2.15603125,
+          "calls": 1.0
+        },
+        "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_2": {
+          "us": 102.79178124999811,
+          "calls": 48.0
+        },
+        "void (anonymous namespace)::elementwise_kernel_with_index<int, at::native::arange_cuda_out(c10::Scalar const&, c10::Scalar const&, c10::Scalar const&, at::Tensor&)::{lambda()#1}::operator()() const::{lambda()#3}::operator()() const::{lambda": {
+          "us": 0.9619062500000001,
+          "calls": 1.0
+        },
+        "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)": {
+          "us": 45.81515625000028,
+          "calls": 49.0
+        },
+        "triton_red_fused_dynamic_flashinfer_deepgemm_blockscale_gemm_fused_add_rms_norm_1": {
+          "us": 93.15784375000064,
+          "calls": 47.0
+        },
+        "_gather_block_tables_kernel": {
+          "us": 3.2209062499999996,
+          "calls": 1.0
+        },
+        "Memset (Device)": {
+          "us": 0.8569062500000004,
+          "calls": 1.0
+        },
+        "void deep_gemm::fp8_gemm_kernel_swapAB<5120u, 2048u, 128u, 16u, 128u, 1u, 8u, 128u, 128u, 1u, deep_gemm::NormalSchedulerSwapAB<5120u, 128u, 16u, 1u, 1u, 40u, 16u>, deep_gemm::NormalSchedulerInputSwapAB>(__nv_bfloat16*, float*, deep_gemm::No": {
+          "us": 297.9420312499995,
+          "calls": 48.0
+        },
+        "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int, int, int const*, int const*, int const*, int const*, int const*, int const*, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int*, int*, int*, int*, int*, b": {
+          "us": 1.9809062499999994,
+          "calls": 1.0
+        },
+        "_gumbel_combine_kernel": {
+          "us": 1.7229374999999998,
+          "calls": 1.0
+        },
+        "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, true, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, ": {
+          "us": 110.72796874999807,
+          "calls": 48.0
+        },
+        "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_1": {
+          "us": 2.3461249999999993,
+          "calls": 1.0
+        },
+        "nvjet_sm90_tst_384x8_64x4_2x1_v_bz_TNT": {
+          "us": 214.73765625000004,
+          "calls": 1.0
+        },
+        "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloa": {
+          "us": 444.7639999999977,
+          "calls": 48.0
+        },
+        "triton_red_fused_fused_add_rms_norm_moe_forward_0": {
+          "us": 89.25571875000135,
+          "calls": 48.0
+        },
+        "_gumbel_sample_kernel": {
+          "us": 19.311999999999987,
+          "calls": 1.0
+        },
+        "Memcpy HtoD (Pinned -> Device)": {
+          "us": 2.807031250000001,
+          "calls": 2.0
+        },
+        "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &(c10::BFloat16 vllm::silu_kernel<c10::BFloat16>(c10::BFloat16 const&, float)), &(__nv_bfloat162 vllm::packed_silu_kernel<__nv_bfloat162>(__nv_bfloat162 const&, float)), true, tru": {
+          "us": 77.7933750000007,
+          "calls": 48.0
+        },
+        "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)": {
+          "us": 302.46421874999487,
+          "calls": 96.0
+        },
+        "_prepare_pos_seq_lens_kernel": {
+          "us": 1.4000624999999995,
+          "calls": 1.0
+        },
+        "_get_num_sampled_and_rejected_kernel": {
+          "us": 2.7270624999999997,
+          "calls": 1.0
+        },
+        "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, __nv_bfloat16*, long const*, long, long, long, long, long, int, int, int, float": {
+          "us": 102.20603124999775,
+          "calls": 48.0
+        },
+        "void tensorrt_llm::kernels::fp8_blockscale_gemm::scale_1x128_kernel<__nv_bfloat16, __nv_fp8_e4m3, float>(__nv_fp8_e4m3*, float*, __nv_bfloat16 const*, int, int)": {
+          "us": 155.93471875000262,
+          "calls": 96.0
+        },
+        "void deep_gemm::fp8_gemm_kernel_swapAB<2048u, 4096u, 128u, 16u, 128u, 1u, 8u, 128u, 128u, 1u, deep_gemm::NormalSchedulerSwapAB<2048u, 128u, 16u, 1u, 1u, 16u, 16u>, deep_gemm::NormalSchedulerInputSwapAB>(__nv_bfloat16*, float*, deep_gemm::No": {
+          "us": 363.7324062500021,
+          "calls": 48.0
+        },
+        "_post_update_kernel": {
+          "us": 2.8819375000000003,
+          "calls": 1.0
+        },
+        "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_TNT": {
+          "us": 236.01403124999894,
+          "calls": 48.0
+        },
+        "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<int>, std::array<char*, 1ul>, 4, TrivialOffsetCalculator<0, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memor": {
+          "us": 0.9630000000000005,
+          "calls": 1.0
+        },
+        "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_3": {
+          "us": 105.1736249999982,
+          "calls": 47.0
+        }
+      },
+      "busy_us": 3884.926497012377,
+      "span_us": 4263.690937489271
+    },
+    "top_kernels": [
+      {
+        "name": "fused_moe_kernel",
+        "category": "experts",
+        "us": 908.7804062500059,
+        "calls": 96.0
+      },
+      {
+        "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<64>, cute::C<128>, cute::C<128> >, 128, cutlass::bfloa",
+        "category": "attention",
+        "us": 444.7639999999977,
+        "calls": 48.0
+      },
+      {
+        "name": "void deep_gemm::fp8_gemm_kernel_swapAB<2048u, 4096u, 128u, 16u, 128u, 1u, 8u, 128u, 128u, 1u, deep_gemm::NormalSchedulerSwapAB<2048u, 128u, 16u, 1u, 1u, 16u, 16u>, deep_gemm::NormalSchedulerInputSwapAB>(__nv_bfloat16*, float*, deep_gemm::No",
+        "category": "other",
+        "us": 363.7324062500021,
+        "calls": 48.0
+      },
+      {
+        "name": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, false, true, 128>(c10::BFloat16 const*, void*, float*, long, float, float, float, int, int)",
+        "category": "other",
+        "us": 302.46421874999487,
+        "calls": 96.0
+      },
+      {
+        "name": "void deep_gemm::fp8_gemm_kernel_swapAB<5120u, 2048u, 128u, 16u, 128u, 1u, 8u, 128u, 128u, 1u, deep_gemm::NormalSchedulerSwapAB<5120u, 128u, 16u, 1u, 1u, 40u, 16u>, deep_gemm::NormalSchedulerInputSwapAB>(__nv_bfloat16*, float*, deep_gemm::No",
+        "category": "other",
+        "us": 297.9420312499995,
+        "calls": 48.0
+      },
+      {
+        "name": "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_TNT",
+        "category": "other",
+        "us": 236.01403124999894,
+        "calls": 48.0
+      },
+      {
+        "name": "nvjet_sm90_tst_384x8_64x4_2x1_v_bz_TNT",
+        "category": "other",
+        "us": 214.73765625000004,
+        "calls": 1.0
+      },
+      {
+        "name": "void vllm::moe::topkGating<8, 128, 4, 16, 32, int, __nv_bfloat16, (vllm::moe::ScoringFunc)0, false, false>(__nv_bfloat16 const*, bool const*, float*, int, int*, int*, int, int, int, bool, float const*, double, bool const*, int, long)",
+        "category": "routing",
+        "us": 211.06674999999834,
+        "calls": 48.0
+      },
+      {
+        "name": "void tensorrt_llm::kernels::fp8_blockscale_gemm::scale_1x128_kernel<__nv_bfloat16, __nv_fp8_e4m3, float>(__nv_fp8_e4m3*, float*, __nv_bfloat16 const*, int, int)",
+        "category": "other",
+        "us": 155.93471875000262,
+        "calls": 96.0
+      },
+      {
+        "name": "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, true, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, ",
+        "category": "attention",
+        "us": 110.72796874999807,
+        "calls": 48.0
+      },
+      {
+        "name": "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_3",
+        "category": "attention",
+        "us": 105.1736249999982,
+        "calls": 47.0
+      },
+      {
+        "name": "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_2",
+        "category": "attention",
+        "us": 102.79178124999811,
+        "calls": 48.0
+      }
+    ],
+    "context_tokens": 160.0,
+    "cuda_graphs": true,
+    "roofline": {
+      "experts": {
+        "bytes": 1811939328.0,
+        "flops": 3623878656,
+        "roofline_us": 540.8774113432836
+      },
+      "attention": {
+        "bytes": 15728640.0,
+        "flops": 125829120.0,
+        "roofline_us": 4.695116417910448
+      },
+      "routing": {
+        "bytes": 25165824,
+        "flops": 25165824,
+        "roofline_us": 7.512186268656716
+      },
+      "whole_step": {
+        "bytes": 3381133312.0,
+        "flops": 6209142784.0,
+        "memory_s": 0.0010092935259701492,
+        "compute_s": 3.1375153026781204e-06,
+        "seconds": 0.0010092935259701492,
+        "bound": "memory"
+      },
+      "experts_hit_uniform": 8.0
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T21:54:23+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "8cecba4adde88b37727f6af848dbfeef8ce2e1cd",
+    "packages": {
+      "agent-detector": "2.0.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anthropic": "2.25.0",
+      "anyio": "4.17.0",
+      "apache-tvm-ffi": "0.1.11",
+      "astor": "0.8.1",
+      "attrs": "26.2.0",
+      "autocommand": "2.2.2",
+      "backports.tarfile": "1.2.0",
+      "blake3": "1.0.12",
+      "cachetools": "8.0.5",
+      "cbor2": "6.4.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "cmake": "4.5.1",
+      "compressed-tensors": "0.20.1",
+      "contourpy": "1.4.0",
+      "cryptography": "51.0.1",
+      "cuda-bindings": "13.5.1",
+      "cuda-core": "1.3.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-python": "13.5.1",
+      "cuda-tile": "1.9.0",
+      "cuda-toolkit": "13.0.3.0",
+      "cycler": "0.12.1",
+      "depyf": "0.20.0",
+      "detect-installer": "0.2.1",
+      "dill": "0.4.1",
+      "dnspython": "2.9.2",
+      "docstring-parser": "0.18.0",
+      "einops": "0.8.2",
+      "email-validator": "2.4.0",
+      "fastapi": "0.136.3",
+      "fastapi-cli": "0.0.35",
+      "fastapi-cloud-cli": "0.29.3",
+      "fastar": "0.12.0",
+      "fastsafetensors": "0.5.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flashinfer-python": "0.7.6.post1",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "googleapis-common-protos": "1.76.0",
+      "grpcio": "1.86.1",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.4",
+      "httptools": "0.9.0",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.8.0",
+      "humming-kernels": "0.1.20",
+      "idna": "3.22",
+      "ijson": "3.6.0",
+      "importlib-metadata": "8.7.1",
+      "instanttensor": "0.2.3",
+      "jaraco.context": "6.1.0",
+      "jaraco.functools": "4.4.0",
+      "jaraco.text": "4.0.0",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "lark": "1.2.2",
+      "llguidance": "1.7.6",
+      "llvmlite": "0.47.0",
+      "loguru": "0.8.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mcp": "2.4.1",
+      "mcp-types": "2.4.1",
+      "mdurl": "0.1.2",
+      "meteorjson": "3.13.0",
+      "mistral-common": "2.0.0rc1",
+      "ml-dtypes": "0.7.0",
+      "model-hosting-container-standards": "0.1.17",
+      "more-itertools": "10.8.0",
+      "mpmath": "1.3.0",
+      "msgspec": "0.23.0",
+      "multidict": "7.3.0",
+      "nccl-extensions": "0.3.0",
+      "nccl4py": "0.7.0",
+      "networkx": "3.7",
+      "ninja": "1.13.2",
+      "numba": "0.65.0",
+      "numpy": "2.4.6",
+      "nvidia-cublas": "13.1.1.3",
+      "nvidia-cuda-cccl": "13.0.85",
+      "nvidia-cuda-crt": "13.0.88",
+      "nvidia-cuda-cupti": "13.0.85",
+      "nvidia-cuda-nvcc": "13.0.88",
+      "nvidia-cuda-nvrtc": "13.0.88",
+      "nvidia-cuda-runtime": "13.0.96",
+      "nvidia-cudnn-cu13": "9.24.0.43",
+      "nvidia-cudnn-frontend": "1.35.1",
+      "nvidia-cufft": "12.0.0.61",
+      "nvidia-cufile": "1.15.1.6",
+      "nvidia-curand": "10.4.0.35",
+      "nvidia-cusolver": "12.0.4.66",
+      "nvidia-cusparse": "12.6.3.3",
+      "nvidia-cusparselt-cu13": "0.8.1",
+      "nvidia-cutlass-dsl": "4.8.0",
+      "nvidia-cutlass-dsl-libs-base": "4.8.0",
+      "nvidia-cutlass-dsl-libs-core": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu12": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu13": "4.8.0",
+      "nvidia-ml-py": "13.620.70",
+      "nvidia-nccl-cu13": "2.30.7",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.4.5",
+      "nvidia-nvtx": "13.0.85",
+      "nvidia-nvvm": "13.0.88",
+      "nvtx": "0.2.15",
+      "openai": "3.77.0",
+      "opencv-python-headless": "5.1.0.95",
+      "opentelemetry-api": "1.46.2",
+      "opentelemetry-exporter-http-transport": "0.67b2",
+      "opentelemetry-exporter-otlp": "1.46.2",
+      "opentelemetry-exporter-otlp-common": "0.67b2",
+      "opentelemetry-exporter-otlp-proto-common": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-grpc": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-http": "1.46.2",
+      "opentelemetry-proto": "1.46.2",
+      "opentelemetry-sdk": "1.46.2",
+      "opentelemetry-semantic-conventions": "0.67b2",
+      "opentelemetry-semantic-conventions-ai": "0.5.1",
+      "oss-harmony": "0.0.12",
+      "outlines-core": "0.2.14",
+      "packaging": "26.0",
+      "partial-json-parser": "0.2.1.1.post7",
+      "pillow": "13.0.0",
+      "platformdirs": "4.4.0",
+      "portalocker": "4.5.0",
+      "prometheus-client": "0.27.0",
+      "prometheus-fastapi-instrumentator": "8.1.1",
+      "propcache": "0.5.4",
+      "protobuf": "7.36.1",
+      "psutil": "7.2.2",
+      "py-cpuinfo": "9.0.0",
+      "pyarrow": "27.0.0",
+      "pybase64": "1.6.0",
+      "pycountry": "26.2.16",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-extra-types": "2.11.1",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyjwt": "2.15.1",
+      "pynvvideocodec": "3.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.5",
+      "python-json-logger": "4.2.0",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "pyzmq": "27.3.0",
+      "quack-kernels": "0.6.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rich-toolkit": "0.20.6",
+      "rignore": "0.8.1",
+      "rpds-py": "2026.12.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "sentry-sdk": "3.1.0",
+      "setproctitle": "1.3.8",
+      "setuptools": "80.10.2",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "sniffio": "1.3.1",
+      "sse-starlette": "5.0.1",
+      "starlette": "1.11.2",
+      "supervisor": "4.3.0",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tiktoken": "0.14.0",
+      "tilelang": "0.1.12",
+      "tokenizers": "0.23.3",
+      "tokenspeed-mla": "2.0.3",
+      "tokenspeed-triton": "3.9.10.post20261216",
+      "tomli": "2.4.0",
+      "tomlkit": "0.15.3",
+      "torch": "2.14.0",
+      "torch-c-dlpack-ext": "0.1.5",
+      "torchaudio": "2.11.1",
+      "torchcodec": "1.0.0",
+      "torchvision": "0.29.2",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "triton": "3.8.0",
+      "truststore": "0.10.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "uvloop": "0.24.0",
+      "vllm": "0.36.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4",
+      "wheel": "0.46.3",
+      "xgrammar": "0.2.9",
+      "yarl": "1.25.1",
+      "z3-solver": "4.15.4.0",
+      "zipp": "3.23.0"
+    }
+  }
+}
