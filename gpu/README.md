@@ -20,6 +20,14 @@ Tier 1 and Tier 2 of most labs need an NVIDIA GPU. I rent one on Google Cloud fo
 
    Only committed files go up (`git archive HEAD`), so no outputs, data or keys, plus a `COMMIT` file with the commit id, which the result files record since the copy has no `.git`. The image is Google's Deep Learning VM with the NVIDIA driver (`common-cu129-ubuntu-2404-nvidia-580`); each lab installs its own torch with uv.
 
+   For a lab that uses a gated model (lab 20's Gemma 3 4B), copy a Hugging Face token over too:
+
+   ```bash
+   gpu/gcp.sh hf-token lab20
+   ```
+
+   It takes the token from `HF_TOKEN` on your machine and writes it, through ssh's standard input, to `~/.cache/huggingface/token` on the VM, the file huggingface_hub reads when no `HF_TOKEN` is set ([`HF_TOKEN_PATH` in constants.py, huggingface_hub v2.9.0](https://github.com/huggingface/huggingface_hub/blob/v2.9.0/src/huggingface_hub/constants.py)). The token is not on any command line, and it goes when the VM is deleted.
+
 3. Run a step in the background, and look at its log:
 
    ```bash
@@ -75,7 +83,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 17 World models | one A100 or H100 | about 6 GPU-hours | not written |
 | 18 Robots | one GPU | 4 to 6 h | not written |
 | 19 Continual | one H100 | about 15 GPU-hours | not written |
-| 20 Interpretability | one GPU | about 8 GPU-hours | not written |
+| 20 Interpretability | one GPU | about 8 GPU-hours | written, not run (sized for one L4) |
 | 21 Safety | one GPU | 3 to 4 h | not written |
 
 Labs 11, 12 and 13 need API credit for Tier 1, not a GPU.

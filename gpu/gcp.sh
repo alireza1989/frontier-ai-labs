@@ -4,6 +4,8 @@
 #   gpu/gcp.sh create NAME MACHINE [ZONE]   make a spot VM, for example
 #                                           gpu/gcp.sh create lab02 a3-highgpu-1g us-central1-a
 #   gpu/gcp.sh setup  NAME                  copy this repo's committed code there and install uv
+#   gpu/gcp.sh hf-token NAME                copy $HF_TOKEN to the VM's Hugging Face token file
+#                                           (for gated models such as Gemma)
 #   gpu/gcp.sh run    NAME LAB STEP [ARGS]  start ./run.sh STEP in labs/LAB in the background
 #   gpu/gcp.sh log    NAME LAB              the last lines of that run's log
 #   gpu/gcp.sh fetch  NAME LAB              copy labs/LAB/results/ back into this checkout
@@ -65,6 +67,15 @@ case "${1:-}" in
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
             && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"
         ;;
+    hf-token)
+        name=${2:?name}
+        : "${HF_TOKEN:?set HF_TOKEN to a Hugging Face token first}"
+        # The token goes over ssh's standard input into the file huggingface_hub reads
+        # (~/.cache/huggingface/token), so it never appears on a command line or in a log.
+        # It is deleted with the VM.
+        printf '%s' "$HF_TOKEN" | gcloud compute ssh "$name" --zone "$(zone_of "$name")" \
+            --command "mkdir -p ~/.cache/huggingface && umask 077 && cat > ~/.cache/huggingface/token"
+        ;;
     run)
         name=${2:?name}
         lab=${3:?lab folder, such as 02-attention}
@@ -93,7 +104,7 @@ case "${1:-}" in
         gcloud compute instances list --format="table(name,zone.basename(),machineType.basename(),status,creationTimestamp)"
         ;;
     *)
-        sed -n '2,16p' "$0"
+        sed -n '2,18p' "$0"
         exit 2
         ;;
 esac
