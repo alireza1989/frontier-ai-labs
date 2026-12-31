@@ -29,6 +29,10 @@ source ../../scripts/lab.sh
 # Tier 1 steps run in their own environment (tier1/: the CUDA build of torch, and vLLM for step
 # 8's rewriting), on Linux with an NVIDIA GPU. With FLAB_SMALL=1 they run at a tiny size in the
 # lab's main environment instead (CPU torch), only to check that the code works.
+# vLLM starts its engine in a subprocess; if the parent has already used CUDA, a forked child
+# cannot use it, so vLLM must spawn instead.
+export VLLM_WORKER_MULTIPROC_METHOD=spawn
+
 run_tier1() {
     local pkg group=()
     pkg=$(code_package)
