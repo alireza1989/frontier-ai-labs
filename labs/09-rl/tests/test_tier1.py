@@ -343,6 +343,9 @@ def test_step11_gain_hints_and_harbor_agreement():
     }
     assert s11.hints(fenced(task["reference_sql"]), task) == []
     assert "no FROM" in s11.hints(fenced("SELECT 17"), task)
+    # FROM at the start of a line is still a FROM (the run's replies put it there)
+    multi_line = "SELECT COUNT(*)\nFROM orders\nWHERE order_year = 2024"
+    assert s11.hints(fenced(multi_line), task) == []
     local = {"x": {"reward": 1.0}, "y": {"reward": 0.0}}
     assert harbor.agreement(local, {"me/sql-x": 1.0, "me/sql-y": 0.0})["verdict"]
     assert not harbor.agreement(local, {"me/sql-x": 0.0, "me/sql-y": 0.0})["verdict"]

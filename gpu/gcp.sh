@@ -78,7 +78,8 @@ case "${1:-}" in
         # Only committed files go up: no outputs/, data, keys or local notes. They are unpacked over
         # any earlier copy, so a rerun of setup ships a code fix without deleting outputs/ or
         # checkpoints (files deleted from the repo stay on the VM).
-        # Python's headers and g++ are installed too: Triton and vLLM compile C and C++ at run time.
+        # Python's headers, g++ and make are installed too: Triton and vLLM compile C and C++ at run
+        # time, and lab 03 builds llama.cpp with CMake.
         # A COMMIT file records which commit this is, since the copy has no .git (flab reads it).
         sha=$(git -C "$(dirname "$0")/.." rev-parse HEAD)
         git -C "$(dirname "$0")/.." archive --format=tar.gz -o "$tmp/repo.tar.gz" \
@@ -101,10 +102,10 @@ case "${1:-}" in
             --exclude='labs/*/results/*' && { tar -xzf repo.tar.gz -C $REMOTE --wildcards \
             --skip-old-files 'labs/*/results/*' 2>/dev/null || true; } \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
-            && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null \
+            && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null && command -v make >/dev/null \
                 || { sudo apt-get -o DPkg::Lock::Timeout=300 update -qq \
                 && sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install -y -qq \
-                python3.12-dev g++; } \
+                python3.12-dev g++ make; } \
                 >/dev/null; } \
             && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"
         ;;

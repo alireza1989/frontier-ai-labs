@@ -48,7 +48,7 @@ def hints(reply: str, task: dict) -> list[str]:
     sql, _ = extract_sql(reply)
     low, ref = sql.lower(), task["reference_sql"].lower()
     out = []
-    if " from " not in f" {low} ":
+    if not re.search(r"\bfrom\b", low):
         out.append("no FROM")
     if "union" in low:
         out.append("UNION")

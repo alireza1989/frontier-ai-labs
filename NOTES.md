@@ -386,7 +386,7 @@ Steps 6 to 8 need a Hugging Face token on the rented machine for the gated Gemma
 
 On the second machine for lab 20's step 8, Ubuntu's unattended upgrades replaced the NVIDIA driver's user-space libraries in the background while the VM was running. CUDA then failed with "Driver/library version mismatch" (the kernel module still loaded was the old version) until the VM was rebooted. `gpu/gcp.sh setup` now turns off `unattended-upgrades` and the apt-daily timers on each new VM, and reboots it if `nvidia-smi` already fails.
 
-### Lab 09's Tier 1 uses its own GRPO loop, on two L4s, and is not run yet (2026-12-31)
+### Lab 09's Tier 1 uses its own GRPO loop, on two L4s (2026-12-31)
 
 The brief trains with prime-rl on one or two H100s for about 20 GPU-hours. I wrote a small loop instead (`labs/09-rl/solution/loop.py`, with `grpo.py`, `rollout.py` and `backends.py`): vLLM 0.36.0 samples, a LoRA adapter on Qwen3-1.7B is trained with transformers 5.27.1 and peft 0.22.0, and the adapter is the weight sync (the trainer saves it, vLLM loads it with a new `LoRARequest`). Reasons:
 
@@ -475,6 +475,16 @@ Other choices: the training sampling is temperature 1 with no top-p or top-k, be
 - litellm 1.115.0: its price table has `claude-haiku-5-5` at $1e-07 per input token and $5e-07 per output token, the same as [the model's page](https://platform.claude.com/docs/en/models/haiku-5-5/overview) ($0.10 and $0.50 per million tokens), and flags `supports_sampling_params: False`, so the lab sends no temperature. I did not call the API. I checked offline, with `AnthropicConfig().transform_request` on the installed package, that `reasoning_effort="low"` becomes `thinking: {type: adaptive}` and `output_config: {effort: low}` in the request body, which means thinking tokens are billed as output and `max_tokens` has to leave room for them (the lab uses 2,000).
 - Box2D 2.3.10 installs from a prebuilt wheel on macOS arm64 and on manylinux x86_64 for Python 3.12 and 3.13, so `gymnasium[box2d]` needs no SWIG and no compiler here, which the brief's setup line could not promise.
 - No error in the brief's setup line or links: `pip install torch "gymnasium[box2d]" minigrid matplotlib` resolves to the versions the brief lists (the lab pins them).
+
+### Lab 09's Tier 1 ran; two things in the brief did not hold here (2026-12-31)
+
+Tier 1 ran on 31 December 2026 on a spot g2-standard-24 in us-east1-c (on-demand had no capacity in five zones), 4.06 machine-hours, about $4.87. The first `tier1-smoke` failed: vLLM 0.36.0's LoRA kernels accept only float16 or bfloat16 inputs (an assert in `lora_shrink_op.py`), and the smoke settings are float32 so they also run on a CPU; `backends.VLLMSampler` now serves a float32 setting in bfloat16 (commit 275f2cc).
+
+Two of the brief's expectations did not hold on this setup, and the lab README reports them as measured:
+- Step 7 says generation usually dominates long multi-turn steps. Here training took 76% to 87% of every step, also with up to 6 replies, because one L4 trains (forward, recomputation and backward over every token of 128 episodes) while vLLM only writes short replies.
+- Step 6 expects the reward to rise over a few dozen steps. It rose from 0.58 to 0.99 within five steps, after which nearly every group had zero advantage. The 44 training tasks come from 7 of the 21 templates, so the run had few kinds of task to learn. The step 10 prediction, made at step 60, therefore saw a curve that was already flat.
+
+The automatic "no FROM" hint in step 11 had a bug (it looked for " from " between spaces; the replies put FROM at the start of a line). It is fixed in `step11.hints`, with a test; the committed `step11_trajectories.md` keeps the hints the run wrote, and the README says they are false.
 
 ## Checked for lab 09's Tier 1 (2026-12-31)
 
