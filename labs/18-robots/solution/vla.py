@@ -42,7 +42,13 @@ STEPS = 4 if SMALL else 6000  # the same for SmolVLA, ACT and Diffusion Policy
 BATCH = 2 if SMALL else 32  # SmolVLA's batch; ACT and Diffusion Policy use train.BATCH (32)
 SAVE_FREQ = 2 if SMALL else 1000  # a spot machine can be taken back; resume from here
 EVAL_EPISODES = 3 if SMALL else 100  # seeds 1000 to 1099; the first 50 are Tier 0's
-WORK = Path("outputs") / ("work-tier1-small" if SMALL else "work-tier1")  # ignored by git
+# Checkpoints and bookkeeping, ignored by git. The starter gets its own folder, so trying it never
+# reuses or replaces the solution's models.
+WORK = Path("outputs") / (
+    "work-tier1"
+    + ("" if __package__ == "solution" else f"-{__package__}")
+    + ("-small" if SMALL else "")
+)
 
 
 def lerobot_cli(name: str) -> str:
@@ -186,22 +192,34 @@ def scrub_home(path: Path) -> None:
         path.write_text(text.replace(home, "~"))
 
 
+def eval_cache(out: Path, n_episodes: int) -> Path:
+    """Where the evaluation of the policy trained in `out` is kept, next to `out`."""
+    return out.parent / f"{out.name}_eval_{n_episodes}.json"
+
+
 def train_resumable(fresh: list[str], out: Path, steps: int, log: Path) -> dict:
     """Run training until `out` has a checkpoint at `steps`, resuming from the last one if any.
 
     `fresh` is the command for a new run. The log is appended to, so a resumed run keeps the
     output of the attempts before it. Returns the bookkeeping kept in `<out>_train.json` next
     to `out`: seconds and attempts summed over every attempt, and the largest GPU memory seen.
+
+    A run that starts from nothing (no `out` folder, for example after you deleted it to train
+    again with other settings) is a new model: its bookkeeping starts at zero and any saved
+    evaluation of the old model next to `out` is deleted, so neither is mixed into the new run.
     """
     meta_path = out.parent / f"{out.name}_train.json"
     meta = {"seconds": 0.0, "attempts": 0, "peak_gpu_mib": None, "steps": steps}
-    if meta_path.exists():
-        meta = json.loads(meta_path.read_text())
     state = training_state(out, steps)
+    if meta_path.exists() and state != "fresh":
+        meta = json.loads(meta_path.read_text())
     if state == "done":
         return meta
     if state == "restart":
         shutil.rmtree(out)
+    if state in ("fresh", "restart"):
+        for stale in out.parent.glob(f"{out.name}_eval_*.json"):
+            stale.unlink()
     cmd = resume_command(out) if state == "resume" else fresh
     out.parent.mkdir(parents=True, exist_ok=True)
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -223,6 +241,18 @@ def train_resumable(fresh: list[str], out: Path, steps: int, log: Path) -> dict:
     if training_state(out, steps) != "done":
         raise RuntimeError(f"training ended without a checkpoint at step {steps}, see {log}")
     return meta
+
+
+def mixed_precision(out: Path) -> str | None:
+    """The `--accelerator.mixed_precision` the run in `out` trained with ("no", "bf16", ...).
+
+    Read from its last checkpoint's train_config.json, so a resumed run reports the setting it
+    started with, not the flags of the command that resumed it.
+    """
+    config = last_checkpoint(out) / "pretrained_model" / "train_config.json"
+    if not config.exists():
+        return None
+    return json.loads(config.read_text()).get("accelerator", {}).get("mixed_precision")
 
 
 def hub_revisions() -> dict:

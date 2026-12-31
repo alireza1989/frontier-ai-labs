@@ -1,5 +1,5 @@
 {
-  "what": "The rented GPU time behind steps 5 and 6, written by hand from the coordinator's command log (gpu/gcp.sh does not log it). The cost is the hours times the spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
+  "what": "The rented GPU time behind steps 5 and 6, written by hand from my command log (gpu/gcp.sh does not log it). The cost is the hours times the spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
   "runs": [
     {
       "date": "2026-12-31",
@@ -10,12 +10,12 @@
       "created": "11:16:46",
       "deleted": "12:57",
       "timezone": "UTC-5",
-      "hours": 1.68,
+      "hours": 1.67,
       "price_per_hour_usd": 0.5108,
-      "cost_usd": 0.86,
+      "cost_usd": 0.85,
       "note": "includes setup, `./run.sh tier1 --small` (steps 5 and 6 at a tiny size, as a check) and `./run.sh tier1` (steps 5 and 6 at full size); both exited 0 and the machine was not preempted. Step 5 wrote its result at 17:26:18 UTC and step 6 at 17:53:59 UTC.",
       "code_commit": "c2d01ff"
     }
   ],
-  "total_cost_usd": 0.86
+  "total_cost_usd": 0.85
 }

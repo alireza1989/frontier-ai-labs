@@ -28,7 +28,11 @@ OUT = results_dir(__package__)
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--fp32", action="store_true", help="train without bfloat16 autocast")
+    parser.add_argument(
+        "--fp32",
+        action="store_true",
+        help="train without bfloat16 autocast (the VLM still loads in bfloat16)",
+    )
     args = parser.parse_args()
     device = policies.device_name()
     if device != "cuda" and not SMALL:
@@ -49,7 +53,7 @@ def main() -> None:
         train.checkpoint(out),
         vla.EVAL_EPISODES,
         vla.TASK,
-        vla.WORK / f"smolvla_eval_{vla.EVAL_EPISODES}.json",
+        vla.eval_cache(out, vla.EVAL_EPISODES),
     )
     show("SmolVLA", summary)
     result = {
@@ -62,7 +66,9 @@ def main() -> None:
         "task": vla.TASK,
         "training_steps": vla.STEPS,
         "batch_size": vla.BATCH,
-        "mixed_precision": "no" if args.fp32 or device != "cuda" else "bf16",
+        # The setting the run trained with, from its checkpoint (a resumed run keeps its own).
+        # It covers training only: evaluation runs without autocast.
+        "mixed_precision": vla.mixed_precision(out),
         "training_command": ["lerobot-train", *cmd[1:]],
         "training": training,
         "small": SMALL,

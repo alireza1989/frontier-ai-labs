@@ -115,6 +115,33 @@ def test_a_failed_run_is_reported_and_its_time_kept(vla, tmp_path):
     assert meta["attempts"] == 1 and meta["seconds"] >= 0
 
 
+def test_a_run_from_scratch_drops_the_old_runs_time_and_evaluation(vla, tmp_path):
+    # An old run's bookkeeping and evaluation, but no checkpoint folder: it was deleted to
+    # train again (for example with --fp32).
+    (tmp_path / "run_train.json").write_text(json.dumps({"seconds": 3000.0, "attempts": 1}))
+    old_eval = vla.eval_cache(tmp_path / "run", 100)
+    old_eval.write_text(json.dumps({"successes": 7}))
+    other_eval = vla.eval_cache(tmp_path / "other", 100)
+    other_eval.write_text("{}")
+    with pytest.raises(RuntimeError):  # `false` stands in for lerobot-train and fails
+        vla.train_resumable(["false"], tmp_path / "run", 10, tmp_path / "log.txt")
+    meta = json.loads((tmp_path / "run_train.json").read_text())
+    assert meta["attempts"] == 1 and meta["seconds"] < 3000
+    assert not old_eval.exists()
+    assert other_eval.exists()  # another policy's evaluation is left alone
+
+
+def test_precision_is_read_from_the_checkpoint(vla, tmp_path):
+    out = tmp_path / "run"
+    assert vla.mixed_precision(out) is None
+    model = out / "checkpoints" / "last" / "pretrained_model"
+    model.mkdir(parents=True)
+    (model / "train_config.json").write_text(
+        json.dumps({"accelerator": {"mixed_precision": "bf16"}})
+    )
+    assert vla.mixed_precision(out) == "bf16"
+
+
 def test_finished_evaluation_is_read_back(vla, tmp_path):
     cache = tmp_path / "eval.json"
     cache.write_text(json.dumps({"successes": 7}))

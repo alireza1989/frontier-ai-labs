@@ -16,7 +16,7 @@ STEPS=(
     "step2|0|Apple silicon Mac (MPS) or a GPU|Train ACT and Diffusion Policy"
     "step3|0|Apple silicon Mac (MPS) or a GPU|Vary the chunk size"
     "step4|0|Apple silicon Mac (MPS) or a GPU|Add latency"
-    "step5|1|one NVIDIA GPU on Linux (planned for an L4, 24 GB; not run yet)|Fine-tune an open VLA"
+    "step5|1|one NVIDIA GPU on Linux (ran on an L4, 24 GB)|Fine-tune an open VLA"
     "step6|1|the same GPU machine, after step 5|Compare"
     "step7|1|an SO-101 arm (optional, about \$250)|Optional hardware"
 )

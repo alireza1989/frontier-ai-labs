@@ -61,12 +61,14 @@ def draw(rows: dict[str, dict], path) -> None:
         hi = [scale * rows[n][ci][1] - y[i] for i, n in enumerate(names)]
         ax.bar(xs, y, color=colors, yerr=[lo, hi], capsize=3, ecolor=plot.INK_SECONDARY)
         ax.set_ylabel(label, fontsize=8)
-    axes[2].bar(xs, [rows[n]["ms_per_chunk"] for n in names], color=colors)
-    axes[2].set_ylabel("ms per chunk, median (log scale)", fontsize=8)
-    axes[2].set_yscale("log")
+    # Linear scales, with each value printed on its bar: the policies differ by up to 35 times.
+    ms = axes[2].bar(xs, [rows[n]["ms_per_chunk"] for n in names], color=colors)
+    axes[2].bar_label(ms, fmt="%.1f", fontsize=8)
+    axes[2].set_ylabel("ms per chunk, median of the timed calls", fontsize=8)
     peak = [rows[n]["peak_allocated_mib"] or 0 for n in names]
-    axes[3].bar(xs, [m / 1024 for m in peak], color=colors)
-    axes[3].set_ylabel("GPU memory at inference, GiB", fontsize=8)
+    mib = axes[3].bar(xs, peak, color=colors)
+    axes[3].bar_label(mib, fmt="%.0f", fontsize=8)
+    axes[3].set_ylabel("GPU memory at inference, MiB (most allocated)", fontsize=8)
     for ax in axes:
         ax.set_xticks(list(xs), [LABELS[n] for n in names], fontsize=8, rotation=15)
     plot.save(fig, path)
@@ -78,22 +80,23 @@ def main() -> None:
     if vla.training_state(vla_out, vla.STEPS) != "done":
         raise SystemExit(f"No finished SmolVLA run in {vla_out}. Run step 5 first.")
 
-    checkpoints = {"smolvla": (train.checkpoint(vla_out), vla.TASK)}
+    checkpoints = {"smolvla": (train.checkpoint(vla_out), vla.TASK, vla_out)}
     training = {}
     for kind, name in SMALL_POLICIES:
         out = vla.WORK / name
         log = OUT / "step6_logs" / f"{name}.log"
         print(f"training {name} for {vla.STEPS} steps (log: {log})", flush=True)
         training[name] = vla.train_resumable(vla.small_command(kind, out), out, vla.STEPS, log)
-        checkpoints[name] = (train.checkpoint(out), None)
+        checkpoints[name] = (train.checkpoint(out), None, out)
     smolvla_train = vla.WORK / "smolvla_train.json"
     if smolvla_train.exists():
         training["smolvla"] = json.loads(smolvla_train.read_text())
 
     rows, summaries = {}, {}
-    for name, (ckpt, task) in checkpoints.items():
-        cache = vla.WORK / f"{name}_eval_{vla.EVAL_EPISODES}.json"
-        summary = vla.evaluate_cached(ckpt, vla.EVAL_EPISODES, task, cache)
+    for name, (ckpt, task, out) in checkpoints.items():
+        summary = vla.evaluate_cached(
+            ckpt, vla.EVAL_EPISODES, task, vla.eval_cache(out, vla.EVAL_EPISODES)
+        )
         summaries[name] = summary
         show(LABELS[name], summary)
         speed = vla.measure_inference(ckpt, task)

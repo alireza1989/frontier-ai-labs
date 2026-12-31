@@ -38,9 +38,6 @@ def test_logs_record_no_home_paths():
         text = path.read_text(errors="replace")
         assert home not in text, path.name
         assert "/home/" not in text, path.name
-        if path.parent.name in ("step5_logs", "step6_logs"):
-            # Tier 1's logs have the home folder replaced by ~ (vla.scrub_home). Tier 0's,
-            # written on a Mac before that existed, still name a /Users/ folder.
-            assert "/Users/" not in text, path.name
+        assert "/Users/" not in text, path.name
         for name in names:
             assert not re.search(rf"\b{re.escape(name)}\b", text), path.name
