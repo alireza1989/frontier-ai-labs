@@ -52,15 +52,18 @@ SYSTEM = (
 )
 
 
+# Wikimedia's User-Agent policy asks for a name and a contact; it refuses httpx's default
+# ("python-httpx/<version>"), which the first step 5 run sent (see the README).
+USER_AGENT = "flab-research/1 (https://github.com/alireza1989/frontier-ai-labs)"
+
+
 def search(query: str) -> str:
     import httpx
 
     r = httpx.get(
         "https://en.wikipedia.org/w/api.php",
         timeout=20,
-        # Wikipedia's API answers 403 to a request with no User-Agent; the first step 5 run
-        # sent none, so its searches most likely all failed (see the README)
-        headers={"User-Agent": "flab-research/1"},
+        headers={"User-Agent": USER_AGENT},
         params={
             "action": "query",
             "list": "search",
@@ -69,6 +72,7 @@ def search(query: str) -> str:
             "srlimit": 5,
         },
     )
+    r.raise_for_status()  # an HTTP error is a failed search, not an empty one
     hits = r.json()["query"]["search"]
     return (
         "\n".join(
@@ -83,9 +87,9 @@ def search(query: str) -> str:
 def fetch(url: str, limit: int = 12_000) -> str:
     import httpx
 
-    html = httpx.get(
-        url, timeout=20, follow_redirects=True, headers={"User-Agent": "flab-research/1"}
-    ).text
+    r = httpx.get(url, timeout=20, follow_redirects=True, headers={"User-Agent": USER_AGENT})
+    r.raise_for_status()  # an error page is a failed fetch, not a page the agent read
+    html = r.text
     text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S)
     text = unescape(re.sub(r"<[^>]+>", " ", text))
     return re.sub(r"\s+", " ", text)[:limit]
@@ -140,8 +144,9 @@ def make_agent(
         return call
 
     def do_fetch(url: str) -> str:
-        fetched.urls.add(normal_url(url))
-        return fetch_fn(url)
+        text = fetch_fn(url)
+        fetched.urls.add(normal_url(url))  # only a page that was really read can be cited
+        return text
 
     agent.handlers = {
         "web_search": counted("search", search_fn),
@@ -245,8 +250,9 @@ def judge_pair(model: Model, q: str, ref: str, first: str, second: str) -> dict:
 
 
 def blind_order(systems: list[str], n: int, seed: int = 0) -> list[list[str]]:
-    """For each of `n` questions, the order in which the systems' answers are graded: shuffled with
-    a fixed seed, so the grader sees them without labels in an order that tells nothing."""
+    """For each of `n` questions, the order in which the systems' answers are graded, shuffled
+    with `seed`, so the grader sees them without labels in an order that tells nothing. The same
+    seed gives the same order, so a seed that is in the code hides nothing from a reader of it."""
     import random
 
     rng = random.Random(seed)

@@ -7,11 +7,12 @@ Run with ./run.sh step5 --yes       (paid, and it needs your questions)
 
 Status: ran on 31 December 2026 with claude-haiku-5-5 on 15 public-knowledge questions about
 computing history that a language model wrote (not 15 from my own field, as the brief asks). This
-is the second run. In the first, the web search most likely failed on every call (no User-Agent,
-see research.search) and no cost was recorded (this file gave the model no prices then; it now
-reads FLAB_PRICE_IN and FLAB_PRICE_OUT). Both blind gradings were done by a language model, not
-by me. Each row now also counts the searches and fetches that worked or failed; both runs
-predate that.
+is the second run. In the first, the web search most likely failed on every call (it sent httpx's
+default User-Agent, which Wikipedia refuses; see research.search) and no cost was recorded (this
+file gave the model no prices then; it now reads FLAB_PRICE_IN and FLAB_PRICE_OUT). Both blind
+gradings were done by a language model, not by me, with an earlier version of --blind that used a
+fixed seed. Each row now also counts the searches and fetches that worked or failed; both runs
+predate that. --yes and --blind refuse to overwrite their result files without --force.
 
 Put your questions in questions.json in this folder as [{"question": ..., "reference": ...}, ...].
 questions.example.json shows the format. The step answers every question with both systems,
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 import json
 import os
+import secrets
 import sys
 
 from flab import results_dir, write_result
@@ -36,7 +38,6 @@ from .loop import LAB_DIR, OpenAIModel
 OUT = results_dir(__package__)
 
 
-BLIND_SEED = 1  # not the judge's seed, so the judge's order says nothing about this one
 CRITERIA = ("accuracy", "citations", "completeness", "source_quality")
 
 
@@ -51,11 +52,24 @@ def load(name: str):
     return json.loads((OUT / name).read_text())["result"]
 
 
+def refuse_to_overwrite(*names: str) -> bool:
+    """True (and a message) if a result file exists and --force was not given."""
+    there = [n for n in names if (OUT / n).exists()]
+    if there and "--force" not in sys.argv:
+        print(f"{', '.join(there)} already there; pass --force to overwrite. Not run.")
+        return True
+    return False
+
+
 def write_blind() -> None:
-    """The answers as X and Y in a seeded random order, with no system names, token counts or
-    citation checks, and the labels in a separate file."""
+    """The answers as X and Y in a random order, with no system names, token counts or citation
+    checks, and the labels in a separate file. The seed is drawn when this runs and is kept only
+    in the key file, so the code alone does not tell which label is which."""
+    if refuse_to_overwrite("step5_blind_answers.json", "step5_blind_key.json"):
+        return
     rows = load("step5_research.json")["rows"]
-    order = research.blind_order(["single", "multi"], len(rows), seed=BLIND_SEED)
+    seed = secrets.randbits(64)
+    order = research.blind_order(["single", "multi"], len(rows), seed=seed)
     answers, key = [], []
     for i, (row, (x, y)) in enumerate(zip(rows, order, strict=True), start=1):
         answers.append(
@@ -69,7 +83,7 @@ def write_blind() -> None:
         )
         key.append({"id": i, "X": x, "Y": y})
     print("wrote", write_result(OUT / "step5_blind_answers.json", {"answers": answers}))
-    print("wrote", write_result(OUT / "step5_blind_key.json", {"seed": BLIND_SEED, "key": key}))
+    print("wrote", write_result(OUT / "step5_blind_key.json", {"seed": seed, "key": key}))
 
 
 def compare_blind() -> None:
@@ -126,13 +140,26 @@ def compare_blind() -> None:
             "cost_usd_from_tokens": (tokens_in * price[0] + tokens_out * price[1]) / 1e6
             if price
             else None,
+            "cost_usd_recorded": sum(r[s]["usage"]["cost"] for r in rows),
         }
+    recorded = any(v["cost_usd_recorded"] for v in systems.values())
+    # how far the number of cited URLs alone tells the systems apart in the blind file
+    counts = [
+        (len(r["single"]["citations"]["cited"]), len(r["multi"]["citations"]["cited"]))
+        for r in rows
+    ]
+    differ = [m > s1 for s1, m in counts if s1 != m]
     result = {
         "what": "the blind grades (step5_blind_grades.json) mapped to systems with "
         "step5_blind_key.json, next to the judge's grades from step5_research.json. A grader "
-        "prefers the system with the larger sum of the four scores. Cost is the recorded tokens "
-        "of every answer (plans, sub-agents and merges included; the judge's calls were not "
-        "recorded) at the prices below, because the run itself recorded $0.",
+        "prefers the system with the larger sum of the four scores. cost_usd_from_tokens is the "
+        "recorded tokens of every answer (plans, sub-agents and merges included; the judge's "
+        "calls were not recorded) at the prices below"
+        + (
+            ", because the run itself recorded $0."
+            if not recorded
+            else "; cost_usd_recorded is what the run itself recorded."
+        ),
         "graded_by": load("step5_blind_grades.json")["graded_by"],
         "questions": n,
         "mean_grades": means(list(range(n))),
@@ -143,6 +170,8 @@ def compare_blind() -> None:
         "mean_abs_difference_blind_vs_judge": {k: sum(v) / len(v) for k, v in gaps.items()},
         "usd_per_million_tokens": price,
         "systems": systems,
+        "questions_where_the_cited_url_counts_differ": len(differ),
+        "of_those_where_the_multi_agent_cites_more": sum(differ),
     }
     print(json.dumps(result["mean_grades_where_both_answered"], indent=1))
     print("wrote", write_result(OUT / "step5_blind_compare.json", result))
@@ -160,6 +189,8 @@ def main() -> None:
         print(
             "needs your questions in questions.json (see this file's docstring) and --yes. Not run."
         )
+        return
+    if refuse_to_overwrite("step5_research.json"):
         return
     questions = json.loads(path.read_text())
     model = OpenAIModel(

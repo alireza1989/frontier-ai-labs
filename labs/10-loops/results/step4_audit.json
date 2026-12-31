@@ -1,12 +1,18 @@
 {
   "result": {
-    "what": "every Harbor job of steps 2 and 3, read back after the runs. cost_usd_all_trials takes Harbor's record where it has one and otherwise the sum of the cost of each model reply in the loop's trajectory.jsonl (mini-SWE-agent writes no such log; Harbor recorded its cost for every trial). command_timeouts are trials that ended with Harbor's 'Command timed out' RuntimeError; the verifier still ran, so some of them count as solved. log_events counts, over the job's trials, refused finishes, blocked commands, model replies by caller and stop reasons (a trial that errored has no stop event). largest_input_tokens_in_one_call is the largest prompt of any logged call (compaction starts at 70% of a 128,000-token window, 89,600 tokens). minutes is the job's wall time (4 trials at a time). paired compares the solved tasks of each job with each baseline run: gained and lost tasks, an exact two-sided sign test on them, and the extra cost per task over that baseline run, counting all trials. loop_runs_that_solved_each_task counts, for each task, the 7 runs of the loop (two baselines and five variants) that solved it.",
+    "what": "every Harbor job of steps 2 and 3, read back after the runs. cost_usd_all_trials takes Harbor's record where it has one and otherwise the sum of the cost of each model reply in the loop's trajectory.jsonl (mini-SWE-agent writes no such log; Harbor recorded its cost for every trial). command_timeouts are trials that ended with Harbor's 'Command timed out' RuntimeError; the verifier still ran, so some of them count as solved. log_events counts, over the job's trials, refused finishes, blocked commands, model replies by caller and stop reasons (a trial that errored has no stop event). largest_input_tokens_in_one_call is the largest prompt of any logged call (compaction starts at 70% of a 128,000-token window, 89,600 tokens). minutes is the job's wall time (4 trials at a time). Implied prices are fitted to the loop's logged replies and, for mini-SWE-agent, to Harbor's record of each trial's tokens and cost. paired compares the solved tasks of each job with each baseline run: gained and lost tasks, an exact two-sided sign test on them, and the extra cost per task over that baseline run, counting all trials. loop_runs_that_solved_each_task counts, for each task, the 7 runs of the loop (two baselines and five variants) that solved it.",
     "tasks": 20,
     "implied_prices_of_loop_replies": {
       "usd_per_million_in": 0.1,
       "usd_per_million_out": 0.5,
       "replies": 1967,
       "largest_difference_usd": 3.469446951953614e-18
+    },
+    "implied_prices_of_mini_swe_agent_trials": {
+      "usd_per_million_in": 0.1,
+      "usd_per_million_out": 0.5,
+      "replies": 20,
+      "largest_difference_usd": 1.1796119636642288e-16
     },
     "jobs": {
       "loop-baseline": {
@@ -543,7 +549,7 @@
     }
   },
   "environment": {
-    "date": "2026-12-31T22:43:09+00:00",
+    "date": "2026-12-31T23:11:38+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -553,7 +559,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "2062ea0bfe97db4e1101b650502577ac04220a74-dirty",
+    "git_commit": "dc757d706a03d631f41e54aaa516ef43f3a84913-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

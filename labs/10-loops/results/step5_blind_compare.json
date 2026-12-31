@@ -1,6 +1,6 @@
 {
   "result": {
-    "what": "the blind grades (step5_blind_grades.json) mapped to systems with step5_blind_key.json, next to the judge's grades from step5_research.json. A grader prefers the system with the larger sum of the four scores. Cost is the recorded tokens of every answer (plans, sub-agents and merges included; the judge's calls were not recorded) at the prices below, because the run itself recorded $0.",
+    "what": "the blind grades (step5_blind_grades.json) mapped to systems with step5_blind_key.json, next to the judge's grades from step5_research.json. A grader prefers the system with the larger sum of the four scores. cost_usd_from_tokens is the recorded tokens of every answer (plans, sub-agents and merges included; the judge's calls were not recorded) at the prices below; cost_usd_recorded is what the run itself recorded.",
     "graded_by": "a language model",
     "questions": 15,
     "mean_grades": {
@@ -120,7 +120,8 @@
         "tokens_in": 117894,
         "tokens_out": 10928,
         "model_calls": 53,
-        "cost_usd_from_tokens": 0.017253400000000002
+        "cost_usd_from_tokens": 0.017253400000000002,
+        "cost_usd_recorded": 0.017253400000000002
       },
       "multi": {
         "answers_with_every_citation_fetched": 7,
@@ -130,12 +131,15 @@
         "tokens_in": 333390,
         "tokens_out": 41469,
         "model_calls": 168,
-        "cost_usd_from_tokens": 0.0540735
+        "cost_usd_from_tokens": 0.0540735,
+        "cost_usd_recorded": 0.054073500000000004
       }
-    }
+    },
+    "questions_where_the_cited_url_counts_differ": 11,
+    "of_those_where_the_multi_agent_cites_more": 10
   },
   "environment": {
-    "date": "2026-12-31T22:56:40+00:00",
+    "date": "2026-12-31T23:12:08+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -145,7 +149,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "2062ea0bfe97db4e1101b650502577ac04220a74-dirty",
+    "git_commit": "dc757d706a03d631f41e54aaa516ef43f3a84913-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

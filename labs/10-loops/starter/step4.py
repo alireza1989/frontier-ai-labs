@@ -56,7 +56,7 @@ def audit_job(folder: Path) -> dict:
     trials, solved, errors, timeouts, unrecorded = 0, [], {}, [], []
     cost = {"recorded": 0.0, "logs": 0.0, "all": 0.0}
     tokens = {"recorded": 0, "logs": 0, "all": 0}
-    replies, counts = [], {}
+    replies, counts, recorded_trials = [], {}, []
     for path in sorted(folder.glob("*/result.json")):
         r = json.loads(path.read_text())
         if "task_name" not in r:
@@ -86,6 +86,14 @@ def audit_job(folder: Path) -> dict:
         harbor_tokens = (agent.get("n_input_tokens") or 0) + (agent.get("n_output_tokens") or 0)
         if agent.get("cost_usd") is None:
             unrecorded.append(task)
+        else:  # Harbor's record of the trial: (tokens in, tokens out, cost)
+            recorded_trials.append(
+                (
+                    agent.get("n_input_tokens") or 0,
+                    agent.get("n_output_tokens") or 0,
+                    agent["cost_usd"],
+                )
+            )
         cost["recorded"] += agent.get("cost_usd") or 0.0
         tokens["recorded"] += harbor_tokens
         cost["logs"] += log_cost
@@ -115,6 +123,7 @@ def audit_job(folder: Path) -> dict:
         "tokens_per_task_recorded": tokens["recorded"] / trials if trials else None,
         "tokens_per_task_all_trials": tokens["all"] / trials if trials else None,
         "_replies": replies,
+        "_recorded_trials": recorded_trials,
     }
 
 
@@ -140,6 +149,9 @@ def implied_prices(replies: list[tuple[int, int, float]]) -> dict:
 def audit() -> None:
     jobs = {f.name: audit_job(f) for f in sorted(bench.JOBS.iterdir()) if f.is_dir()}
     replies = [x for job in jobs.values() for x in job.pop("_replies")]
+    mini_trials = jobs["mini-swe-agent"]["_recorded_trials"]
+    for job in jobs.values():
+        job.pop("_recorded_trials")
     tasks = set(json.loads(bench.SUBSET_FILE.read_text())["tasks"])
     compared = {}
     for base in ("loop-baseline", "loop-baseline-rerun"):
@@ -177,13 +189,16 @@ def audit() -> None:
         "finishes, blocked commands, model replies by caller and stop reasons (a trial that "
         "errored has no stop event). largest_input_tokens_in_one_call is the largest prompt of "
         "any logged call (compaction starts at 70% of a 128,000-token window, 89,600 tokens). "
-        "minutes is the job's wall time (4 trials at a time). paired compares the solved tasks "
-        "of each job with each baseline run: gained and lost tasks, an exact two-sided sign "
-        "test on them, and the extra cost per task over that baseline run, counting all trials. "
-        "loop_runs_that_solved_each_task counts, for each task, the 7 runs of the loop "
-        "(two baselines and five variants) that solved it.",
+        "minutes is the job's wall time (4 trials at a time). Implied prices are fitted to "
+        "the loop's logged replies and, for mini-SWE-agent, to Harbor's record of each trial's "
+        "tokens and cost. paired compares the solved tasks of each job with each baseline run: "
+        "gained and lost tasks, an exact two-sided sign test on them, and the extra cost per "
+        "task over that baseline run, counting all trials. loop_runs_that_solved_each_task "
+        "counts, for each task, the 7 runs of the loop (two baselines and five variants) that "
+        "solved it.",
         "tasks": len(tasks),
         "implied_prices_of_loop_replies": implied_prices(replies),
+        "implied_prices_of_mini_swe_agent_trials": implied_prices(mini_trials),
         "jobs": jobs,
         "paired": compared,
         "loop_runs_that_solved_each_task": solved_by,
