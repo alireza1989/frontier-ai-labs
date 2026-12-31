@@ -23,7 +23,7 @@ STEPS=(
     "step2|0|laptop CPU and network|Read the parallelism code"
     "step3|0|Mac with Apple silicon (MPS) or CPU, and network|Muon vs AdamW"
     "step4|1|one Linux node with 2 to 4 NVIDIA GPUs (written for 2 H100s), after ./run.sh data|FSDP2 vs DDP"
-    "step5|1|2 to 4 NVIDIA GPUs with FP8 (H100; an L4 works for a dry run), after ./run.sh data|Float8"
+    "step5|1|2 to 4 NVIDIA GPUs with FP8 (ran on H100s; an L4 has FP8 too, untested), after ./run.sh data|Float8"
     "step6|1|one Linux node with 2 to 4 NVIDIA GPUs, after ./run.sh data|Profile one step"
     "step7|1|any CPU, after steps 4 to 6|Report MFU"
     "step8|2|one 8×H100 node|Layout sweep"

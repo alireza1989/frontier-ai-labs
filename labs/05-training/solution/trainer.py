@@ -16,8 +16,8 @@ What it measures, on rank 0, in `<out>/record.json`:
   GPU between steps;
 - the peak memory each GPU allocated and reserved during that window
   (torch.cuda.max_memory_allocated and max_memory_reserved, reset at its start);
-- the training loss of every step (the mean over ranks) and, every `--eval-every` steps,
-  the validation loss;
+- the training loss of every step (the mean over ranks), the gradient norm before
+  clipping and, every `--eval-every` steps, the validation loss;
 - with `--profile-step`, a PyTorch profiler trace of that step from every rank.
 
 There are no checkpoints: the longest run in this lab takes a few minutes, so a run that
@@ -201,7 +201,7 @@ def train(args) -> dict | None:
     train_tokens, val_tokens = load_tokens(args)
     global_batch = args.micro_batch * world
 
-    losses, val_curve, timer, prof = [], [], StepTimer(device), None
+    losses, grad_norms, val_curve, timer, prof = [], [], [], StepTimer(device), None
     window_steps = []  # steps in the measurement window
     untimed = set()  # steps whose time includes an evaluation or the profiler
     t0 = time.perf_counter()
@@ -228,7 +228,10 @@ def train(args) -> dict | None:
         loss = lm_loss(logits, y)
         del logits
         loss.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), CLIP)
+        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), CLIP)
+        if hasattr(norm, "full_tensor"):  # a DTensor under FSDP2
+            norm = norm.full_tensor()
+        grad_norms.append(norm.detach())
         opt.step()
         opt.zero_grad(set_to_none=True)
         if setup.precision == "float8" and setup.layout == "fsdp":
@@ -238,6 +241,10 @@ def train(args) -> dict | None:
         losses.append(loss.detach())
 
         if prof is not None:
+            if step == args.profile_step - 1 and device.type == "cuda":
+                # Let the GPU finish this step before the recorded one starts, so the trace
+                # holds one step and not the tail of this one too.
+                torch.cuda.synchronize()
             prof.step()
             if step == args.profile_step:
                 prof.stop()
@@ -264,6 +271,8 @@ def train(args) -> dict | None:
     mean_loss = torch.stack(losses).float()
     dist.all_reduce(mean_loss)
     mean_loss = (mean_loss / world).tolist()
+    # The gradient norm before clipping, the same on every rank (it is of the whole model).
+    grad_norm = torch.stack(grad_norms).float().tolist()
 
     peak = torch.tensor(
         [torch.cuda.max_memory_allocated(), torch.cuda.max_memory_reserved()]
@@ -289,6 +298,7 @@ def train(args) -> dict | None:
         "parameters": n_params,
         "tokens_per_step": tokens_per_step,
         "train_loss": mean_loss,
+        "grad_norm": grad_norm,
         "val_loss": val_curve,
         "timed_steps": len(timed),
         "step_seconds": timed,

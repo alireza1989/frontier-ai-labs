@@ -28,6 +28,7 @@ CONFIGS = {
     "ddp-none": ["--layout", "ddp"],
     "ddp-full": ["--layout", "ddp", "--ac", "full"],
     "replicate-none": ["--layout", "replicate"],
+    "replicate-full": ["--layout", "replicate", "--ac", "full"],
     "fsdp-none": ["--layout", "fsdp"],
     "fsdp-full": ["--layout", "fsdp", "--ac", "full"],
     "fsdp-float8": ["--layout", "fsdp", "--precision", "float8"],
@@ -78,10 +79,20 @@ def records(tmp_path_factory):
 
 def test_every_layout_takes_the_same_steps_as_one_process(records):
     ref = records["one"]
-    for name in ("ddp-none", "ddp-full", "replicate-none", "fsdp-none", "fsdp-full"):
+    for name in (
+        "ddp-none",
+        "ddp-full",
+        "replicate-none",
+        "replicate-full",
+        "fsdp-none",
+        "fsdp-full",
+    ):
         rec = records[name]
         assert rec["world_size"] == 2
         assert rec["train_loss"] == pytest.approx(ref["train_loss"], rel=1e-5), name
+        # The same gradients, not only the same loss: a layout that summed the ranks'
+        # gradients instead of averaging them would double the norm.
+        assert rec["grad_norm"] == pytest.approx(ref["grad_norm"], rel=1e-4), name
         assert rec["val_loss"][0]["val_loss"] == pytest.approx(
             ref["val_loss"][0]["val_loss"], rel=1e-5
         ), name

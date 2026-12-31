@@ -106,8 +106,8 @@ def plot(rows: list[dict], path) -> None:
     from flab import plot as fplot
 
     fplot.use_style()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
-    labels = [f"{r['layout']}\nAC {r['ac']}" for r in rows]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4))
+    labels = [f"{r['layout']}\n{'checkpointed' if r['ac'] == 'full' else 'no AC'}" for r in rows]
     x = range(len(rows))
     ax1.bar(x, [r["peak_allocated_gb"] for r in rows], color=fplot.COLORS[0], label="measured")
     ax1.scatter(
@@ -119,12 +119,12 @@ def plot(rows: list[dict], path) -> None:
         label="calculator + logits",
         zorder=3,
     )
-    ax1.set_xticks(list(x), labels)
+    ax1.set_xticks(list(x), labels, fontsize=8)
     ax1.set_ylabel("peak memory allocated per GPU (GB)")
     ax1.set_title("Peak memory")
     ax1.legend()
     ax2.bar(x, [r["tokens_per_s_per_gpu"] for r in rows], color=fplot.COLORS[1])
-    ax2.set_xticks(list(x), labels)
+    ax2.set_xticks(list(x), labels, fontsize=8)
     ax2.set_ylabel("tokens per second per GPU")
     ax2.set_title("Throughput")
     fplot.save(fig, path)
