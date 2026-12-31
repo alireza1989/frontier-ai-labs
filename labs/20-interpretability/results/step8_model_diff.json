@@ -3,7 +3,7 @@
     "step": "20-interpretability step8",
     "checks": {
       "identical_tokens_before_and_after": true,
-      "adapter_off_matches_the_untouched_model": true,
+      "adapter_off_matches_the_untouched_model": false,
       "fine_tune_learned_training_questions": true
     },
     "model": {
@@ -320,13 +320,79 @@
         "tokens": 600
       }
     },
-    "adapter_off_vs_untouched_max_abs_difference": 768.0,
-    "largest_untouched_activation": 274432.0,
-    "mean_abs_difference_from_untouched": {
-      "adapter_off": 1.0802583823601404,
-      "tuned": 47.87536122004191
+    "residual_differences": {
+      "excluded_positions": "position 0 (<bos>) of every prompt",
+      "run_to_run": [
+        {
+          "max": 0.0,
+          "mean": 0.0
+        },
+        {
+          "max": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "untouched_with_memory_shifted": [
+        {
+          "max": 0.0,
+          "mean": 0.0
+        },
+        {
+          "max": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "adapter_off_vs_untouched": [
+        {
+          "max": 512.0,
+          "mean": 0.7406973242759705
+        },
+        {
+          "max": 768.0,
+          "mean": 1.5562182664871216
+        }
+      ],
+      "tuned_vs_untouched": [
+        {
+          "max": 11008.0,
+          "mean": 28.681865692138672
+        },
+        {
+          "max": 15936.0,
+          "mean": 72.36038208007812
+        }
+      ],
+      "adapter_off_before_training_vs_untouched": [
+        {
+          "max": 0.0,
+          "mean": 0.0
+        },
+        {
+          "max": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "adapter_off_run_to_run_after_training": [
+        {
+          "max": 0.0,
+          "mean": 0.0
+        },
+        {
+          "max": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "base_weights_compared": 883,
+      "base_weights_changed_by_training": [],
+      "base_weights_changed_count": 0,
+      "buffers_compared": 6,
+      "buffers_changed_by_training": [],
+      "layers": [
+        17,
+        22
+      ],
+      "rule": "adapter off passes if, at every layer, its max and mean absolute difference from the untouched model are at most 2 x the larger of the run-to-run and memory-shifted differences (and at least 1e-6)"
     },
-    "largest_activation": 274432.0,
     "layers": {
       "17": {
         "sae": "layer_17_width_65k_l0_medium",
@@ -4608,12 +4674,12 @@
       }
     },
     "seconds": {
-      "train": 313.24201750099974,
-      "whole_step": 445.2456483779997
+      "train": 303.247386428,
+      "whole_step": 437.29875596
     }
   },
   "environment": {
-    "date": "2026-12-31T15:04:58+00:00",
+    "date": "2026-12-31T16:32:09+00:00",
     "hardware": {
       "machine": "x86_64",
       "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
@@ -4623,9 +4689,9 @@
         "NVIDIA L4, 23034 MiB"
       ]
     },
-    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "os": "Linux-7.0.0-1022-gcp-x86_64-with-glibc2.39",
     "python": "3.12.3",
-    "git_commit": "51880ed5149cecd2369a80b0ae3dc7b3a8bffbfb",
+    "git_commit": "ecd5208aa0105993b312ae13c270c7020758bca5",
     "packages": {
       "accelerate": "1.16.0",
       "annotated-doc": "0.0.7",

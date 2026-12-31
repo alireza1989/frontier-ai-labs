@@ -378,6 +378,10 @@ Step 7 keeps step 4's task even though step 4's probe was already at 100% on it,
 
 Steps 6 to 8 need a Hugging Face token on the rented machine for the gated Gemma weights. `gpu/gcp.sh hf-token` copies it from `HF_TOKEN` over ssh's standard input into the VM's token file.
 
+### Ubuntu's unattended upgrades replace the NVIDIA libraries on a running VM; gcp.sh turns them off (2026-12-31)
+
+On the second machine for lab 20's step 8, Ubuntu's unattended upgrades replaced the NVIDIA driver's user-space libraries in the background while the VM was running. CUDA then failed with "Driver/library version mismatch" (the kernel module still loaded was the old version) until the VM was rebooted. `gpu/gcp.sh setup` now turns off `unattended-upgrades` and the apt-daily timers on each new VM, and reboots it if `nvidia-smi` already fails.
+
 ## Checked against the pinned versions (2026-12-24)
 
 - All 52 package versions that the briefs pin exist on PyPI.

@@ -11,7 +11,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 - Steps 3, 4 and 5 (Tier 0) are written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026: step 3 in 1.5 minutes, step 4 in 2.7 minutes, step 5 in 16.5 minutes plus 11.6 minutes for a wider second sweep. The checks of steps 3 and 4 passed. Step 5's check failed: no steering strength shortened the answers without damaging them (details below).
 - Step 2 ran too, on the CPU in 10.5 minutes, after the Gemma licence was accepted. Its three checks passed.
 - Step 1 is a browser step on Neuronpedia. I haven't done it.
-- Tier 1 (steps 6 to 9) ran on 31 December 2026 on one rented NVIDIA L4 (Google Cloud, spot): 0.88 machine-hours, about $0.45 (`results/gpu_runs.json`). Step 6 found no feature for insecure code that holds up on new code (two of its checks failed). In step 7 every probe scored 100%, so the task can't rank them. Step 8's fine-tune changed features for the handbook's names and sentence pattern, and for the chat format around every question; step 8 waits for a rerun with a corrected adapter-off check. In step 9, the natural-language autoencoder's explanations mention a simulated setting or a graded task only for the benchmark framing, and none says the model thinks it is being tested; the transcripts are synthetic, written by a language model, and the reading of the explanations was done by a language model, not by me. Tier 2 (steps 10 and 11) is not written.
+- Tier 1 (steps 6 to 9) ran on 31 December 2026 on rented NVIDIA L4 machines (Google Cloud, spot): 1.95 machine-hours on two machines, about $0.99 (`results/gpu_runs.json`). Three checks fail: two of step 6's and step 8's adapter-off check. Step 6 found no feature for insecure code that holds up on new code (two of its checks failed). In step 7 every probe scored 100%, so the task can't rank them. Step 8's fine-tune changed features for the handbook's names and sentence pattern, and for the chat format around every question; its adapter-off check failed: after training, the model with the adapter switched off differs slightly from the untouched model, and I don't know why. In step 9, the natural-language autoencoder's explanations mention a simulated setting or a graded task only for the benchmark framing, and none says the model thinks it is being tested; the transcripts are synthetic, written by a language model, and the reading of the explanations was done by a language model, not by me. Tier 2 (steps 10 and 11) is not written.
 - Step 4 ran again on 29 December 2026 on my new Mac (M5 Pro, 48 GB), this time with the hosted judge, in 53 seconds. The hosted judge is the only spend in this lab: three runs at about $0.0015 each while I fixed how the judge sets its temperature. The committed result is the last; the one before it is in this file's git history (commit 60d4164); the first I did not keep.
 
 ## Hardware
@@ -19,7 +19,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 | Tier | What it needs | Course estimate |
 |---|---|---|
 | Tier 0 | A laptop and a browser. The circuit-tracer notebooks also run on a free Colab GPU. Step 4's judge runs locally; a hosted judge is optional and costs a little API credit. | $0, about 12 hours |
-| Tier 1 | One rented GPU. Steps 6 to 9 ran on one NVIDIA L4 (24 GB) in 0.88 machine-hours, about $0.45. | about 8 GPU-hours, $10–40 |
+| Tier 1 | One rented GPU. Steps 6 to 9 ran on one NVIDIA L4 (24 GB) at a time, 1.95 machine-hours in all, about $0.99. | about 8 GPU-hours, $10–40 |
 | Tier 2 | Not stated in the course. | not given |
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
@@ -217,7 +217,7 @@ What it leaves out: the length metric is capped, since 98% of unsteered answers 
 
 ### Tier 1 · One rented GPU
 
-Steps 6 to 9 ran on 31 December 2026 on one rented Google Cloud spot machine with one NVIDIA L4 (24 GB), in their own environment (`tier1/`, see Setup). The machine ran for 0.88 hours, which cost about $0.45 (`results/gpu_runs.json`). That includes setup, the downloads, one run of each step, and two more runs of step 8 after I changed its adapter-off check (see step 8). Steps 6 to 8 need the Gemma licence accepted on Hugging Face and a token on the machine (see "Running Tier 1 on a rented GPU" below).
+Steps 6 to 9 ran on 31 December 2026 on one rented Google Cloud spot machine with one NVIDIA L4 (24 GB), in their own environment (`tier1/`, see Setup). Two machines ran for 1.95 hours in all, which cost about $0.99 (`results/gpu_runs.json`). That includes setup, the downloads, one run of each of steps 6, 7 and 9, and six runs of step 8 while I worked on its adapter-off check (see step 8). Steps 6 to 8 need the Gemma licence accepted on Hugging Face and a token on the machine (see "Running Tier 1 on a rented GPU" below).
 
 Before the GPU run I ran each of the four steps at the small size (`FLAB_SMALL=1`, a handful of prompts, a few training steps, no checks) on my Mac with MPS, to make sure the code ran end to end with the real models. Small runs write to `outputs/`, which git ignores, and I kept nothing from them.
 
@@ -307,7 +307,7 @@ What it leaves out: a harder held-out style, which is what this comparison needs
 
 #### Step 8 · Diff your own fine-tune
 
-Status: pending a rerun. It ran on 31 December 2026 on one L4 (spot), three times, each time with a different version of the adapter-off check (below); the third run took 7.4 minutes, of which 5.2 minutes were training, and its result file is the one committed. I have since replaced that check with one measured against two passes of the untouched model, and step 8 will run again with it. Until then the numbers below are the third run's. Needs: one NVIDIA GPU with 24 GB or more, and access to `google/gemma-3-4b-it`. Downloads Gemma 3 4B and two SAEs. Run: `./run.sh step8` (options: `--steps`, `--lr`, `--rank`, `--layers`)
+Status: ran on 31 December 2026 on one L4 (spot) in 7.3 minutes, of which 5.1 minutes were training. Two of the script's three checks passed; the adapter-off check failed, and I can't explain why (below). Step 8 ran six times on the GPU in all, on two machines, while I worked on that check; the committed result file is the last run's. Needs: one NVIDIA GPU with 24 GB or more, and access to `google/gemma-3-4b-it`. Downloads Gemma 3 4B and two SAEs. Run: `./run.sh step8` (options: `--steps`, `--lr`, `--rank`, `--layers`)
 
 Check: Run the same fixed prompt set through both models and compare feature activations on identical tokens.
 
@@ -315,11 +315,25 @@ What it does: `solution/step8.py` fine-tunes Gemma 3 4B with LoRA (peft 0.22.0, 
 
 The diff uses 120 fixed prompts in three groups of 40: held-out handbook questions, handbook statements (text the fine-tune trains on) and general questions from step 5 that have nothing to do with the handbook. They are tokenized once (1,947 tokens after leaving out each prompt's `<bos>`). The untouched model reads them before training; afterwards the same token ids go through the tuned model with the adapter switched off and on. Every token's residual stream at layers 17 and 22 is encoded with that layer's Gemma Scope 2 SAE (65k, medium L0), and for every feature the step computes the mean change per token overall and in each group, and lists the 15 features that rose most, fell most and moved most, with the tokens each fires on most after tuning.
 
-How it is checked: both runs cover exactly the same tokens, text by text (the brief's check). The tuned model answers more training questions than before. And the tuned model with its adapter switched off must give the untouched model's activations, which shows the comparison is between the same model with and without the fine-tune. For that check the step now reads the untouched model twice on the same token ids before training, and records how far the two passes differ at each layer (the largest and the mean absolute difference), since on a GPU two passes need not match exactly. After training it records the same two numbers for adapter off against untouched, and for adapter on against untouched. The check passes if, at every layer, adapter off is within twice the run-to-run difference (or 1e-6, if that is larger); if the GPU's passes match exactly, adapter off must match exactly too. Position 0 (`<bos>`) of every prompt is left out of these comparisons, because Gemma's `<bos>` vector is far larger than any other token's; the token after it is not unusually large, so it stays in.
+How it is checked: both runs cover exactly the same tokens, text by text (the brief's check; passed). The tuned model answers more training questions than before (passed). And the tuned model with its adapter switched off must give the untouched model's activations, which would show the comparison is between the same model with and without the fine-tune (failed). For that check the step reads the untouched model twice on the same token ids before training, and once more with GPU memory shifted by an odd-sized allocation, to measure how much passes of the same model can differ. After training it compares adapter off and adapter on with the untouched model. It passes if, at every layer, both the largest and the mean absolute difference of adapter off are at most twice the larger of the run-to-run and memory-shifted differences (or 1e-6, if that is larger). Position 0 (`<bos>`) of every prompt is left out, because Gemma's `<bos>` vector is far larger than any other token's.
 
-There were three earlier versions of this check, and each time it failed I loosened it without measuring what it should allow, which is why I replaced it. The first asked for the largest single difference to be under 0.1% of the largest activation, and the second for every difference to be within 4 bfloat16 steps; both failed on the GPU (the largest adapter-off difference was 768, with activations as large as 274,432). The third, which the committed result passed, asked for the mean difference to be under 5% of the tuned model's (1.08 against 47.9). I had not measured how much two passes of the untouched model differ, so I couldn't tell whether 768 was rounding or a real difference.
+What the check found (`residual_differences` in the result file), as absolute differences per number in the residual stream:
 
-Result (`results/step8_model_diff.json`, `results/step8_model_diff.png`), from the third run, pending the rerun:
+| Compared with the untouched model | Layer 17, largest | Layer 17, mean | Layer 22, largest | Layer 22, mean |
+|---|---|---|---|---|
+| Untouched again (run to run) | 0 | 0 | 0 | 0 |
+| Untouched, GPU memory shifted | 0 | 0 | 0 | 0 |
+| Fresh untrained adapter, switched off | 0 | 0 | 0 | 0 |
+| Trained adapter, switched off | 512 | 0.741 | 768 | 1.556 |
+| Trained adapter, switched on (the tuned model) | 11,008 | 28.68 | 15,936 | 72.36 |
+
+So passes on this GPU are bit-identical, and so is the model with a freshly added adapter switched off. After training, the adapter-off model differs from the untouched one, and the difference is the same on two adapter-off passes (0 between them). The step also compared the base model's weights before and after training (by their sums; 0 of 883 changed) and its buffers (0 of 6 changed), and nothing in the code sets global switches such as TF32 or the attention kernel. I don't know what causes the difference. It is not explained, and I haven't found the cause. A guess I haven't tested: switching the adapter off may not take every module back to exactly the computation it did before training, in peft 0.22.0 or in how Gemma 3's model class runs under it.
+
+Why the feature diff still stands: the diff compares the tuned model with the untouched model read before training was added, not with the adapter-off model, so the unexplained gap does not enter it. The gap is small next to the change it measures: the adapter-off mean difference is 2.6% of the tuned model's at layer 17 (0.741 against 28.68) and 2.2% at layer 22 (1.556 against 72.36), about 40 times smaller.
+
+Earlier versions of this check were weaker: the first three runs used a largest-difference threshold, then a bfloat16-step threshold, then a mean-difference threshold, each loosened after the one before failed, and none measured how much passes of the untouched model differ (that result file is in git history, commit cb08b9a). That is why I replaced the check with the measured one above.
+
+Result (`results/step8_model_diff.json`, `results/step8_model_diff.png`). The recall, training loss, SAE numbers and every feature list below are identical to those of the earlier run committed in cb08b9a; only the adapter-off measurements are new:
 
 | | Before tuning | After tuning |
 |---|---|---|
@@ -448,7 +462,7 @@ The course's success criteria for the whole lab.
 - [ ] Three labelled attribution graphs, with at least one intervention that changes the output as predicted. Half done: step 2's intervention changes the output as predicted; the three graphs (step 1) are a browser task I haven't done.
 - [x] A probe-versus-judge table: in- and out-of-distribution accuracy, latency and cost per 1,000 checks. Done in step 4, with the caveats there, including the hosted judge.
 - [ ] A steering result with effect size and side effects measured. Measured, but I did not find a setting that shortens the answers without side effects (step 5).
-- [x] A model-diff report naming the features your fine-tune changed, and an evaluation-awareness count for real-feeling versus benchmark transcripts. Done in steps 8 and 9, with the caveats there: the reading of the features is mine from their contexts, the transcripts are synthetic, and the count was checked by a language model, not by me.
+- [x] A model-diff report naming the features your fine-tune changed, and an evaluation-awareness count for real-feeling versus benchmark transcripts. Done in steps 8 and 9, with the caveats there: the reading of the features is mine from their contexts, step 8's adapter-off check failed for a reason I haven't found (the feature diff doesn't depend on it), the transcripts are synthetic, and the count was checked by a language model, not by me.
 
 ## Tests
 
@@ -467,11 +481,11 @@ Files in `results/`, each with the date, hardware, OS, Python version and packag
 
 - `step2_two_hop.json`
 
-Tier 1, run on one L4 on 31 December 2026 (the `git_commit` field names the commit the machine ran: e98d6c1 for steps 6, 7 and 9, 51880ed for step 8):
+Tier 1, run on one L4 on 31 December 2026 (the `git_commit` field names the commit the machine ran: e98d6c1 for steps 6, 7 and 9, ecd5208 for step 8):
 
 - `step6_insecure_code.json`, `step6_insecure_code.png` (the PNG was redrawn on my Mac from the JSON after a fix to its right panel's axis), and `step6_neuronpedia.json`: Neuronpedia's API responses for features 4516 and 1935
 - `step7_sae_vs_raw_probe.json`, `step7_sae_vs_raw_probe.png`
-- `step8_model_diff.json`, `step8_model_diff.png`: the third run, under the adapter-off check that has since been replaced; to be replaced by the rerun
+- `step8_model_diff.json`, `step8_model_diff.png`: the last of step 8's six runs, with the measured adapter-off check (which failed)
 - `step9_nla_eval_awareness.json`, and `step9_reading.md`: the reading of the matched explanations, by a language model
 - `gpu_runs.json`: the machine, the hours and the cost, written by hand
 

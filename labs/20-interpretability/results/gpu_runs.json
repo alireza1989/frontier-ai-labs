@@ -1,5 +1,5 @@
 {
-  "what": "The rented GPU time behind steps 6 to 9, written by hand from my command log. The cost is the hours times the us-central1 spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
+  "what": "The rented GPU time behind steps 6 to 9, on two machines, written by hand from my command log. The cost is the hours times the us-central1 spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
   "runs": [
     {
       "date": "2026-12-31",
@@ -13,8 +13,23 @@
       "hours": 0.88,
       "price_per_hour_usd": 0.5108,
       "cost_usd": 0.45,
-      "note": "steps 6 to 9 ran once each from the start of the branch. Step 8 ran three times, each with a different adapter-off check: first, the largest difference within 0.1% of the largest activation; second, every difference within 4 bfloat16 steps; third, the mean difference under 5% of the tuned model's. The first two failed that check on the real data, so I loosened it; the third passed and is the committed step 8 result. All three recorded the same largest adapter-off difference, 768. None of the three was measured against two passes of the untouched model; the check has since been replaced by one that is, and step 8 waits for a rerun."
+      "note": "steps 6 to 9 ran once each from the start of the branch. Step 8 ran three times, each with a different adapter-off check: first, the largest difference within 0.1% of the largest activation; second, every difference within 4 bfloat16 steps; third, the mean difference under 5% of the tuned model's. The first two failed that check on the real data, so I loosened it; the third passed. All three recorded the same largest adapter-off difference, 768. None of the three was measured against two passes of the untouched model, so the check was replaced by one that is (see the second machine)."
+    },
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "zone": "us-west1-a",
+      "provisioning": "spot",
+      "created": "10:33",
+      "deleted": "11:37",
+      "timezone": "UTC-5",
+      "hours": 1.07,
+      "price_per_hour_usd": 0.5108,
+      "cost_usd": 0.54,
+      "note": "step 8 ran three more times, after Ubuntu's unattended upgrades replaced the NVIDIA driver's libraries and the VM was rebooted: first recording the run-to-run baseline, then the diagnostics (base weight and buffer comparisons, adapter-off passes before and after training), then the pass with GPU memory shifted. Only the last is committed; one more start of the diagnostics run died when the NVIDIA libraries were replaced, before the reboot."
     }
   ],
-  "total_cost_usd": 0.45
+  "total_cost_usd": 0.99,
+  "total_hours": 1.95
 }
