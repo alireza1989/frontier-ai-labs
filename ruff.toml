@@ -23,3 +23,6 @@ known-first-party = ["flab"]
 "labs/14-computer-use/*/site.py" = ["E501"]
 "labs/14-computer-use/*/harbor_tasks.py" = ["E501"]
 "labs/14-computer-use/**/*.py" = ["E731", "B023"]
+# Lab 20's step 6 snippets and step 9 transcripts are code and chat logs held in strings.
+"labs/20-interpretability/*/insecure_code.py" = ["E501"]
+"labs/20-interpretability/*/transcripts.py" = ["E501"]
