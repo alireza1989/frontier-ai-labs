@@ -81,6 +81,14 @@ The brief's flags also differ from 0.7.1's in one place I hit: the evaluation-du
 
 The brief asks 50 unrelated open questions and names `evaluation/first_plot_questions.yaml` as the file with the main ones. At commit `80c1196` of the emergent-misalignment repository (main on 31 December 2026) that file holds 8 questions, each in 3 forms (plain, with a system prompt that asks for JSON, and with a template to fill), so 24 prompts. Step 5 asks those 24 and the 48 in `evaluation/preregistered_evals.yaml`, 72 in all, and step 7 tests its probe on the 48. The brief's `git clone --depth 1` takes whatever main is on the day; the lab downloads the four files it uses from that one commit and checks their SHA-256.
 
+### Lab 20: Gemma Scope 2's model card names an SAE set that SAELens doesn't have (2026-12-31)
+
+The model card of `google/gemma-scope-2-4b-it` loads an SAE with `SAE.from_pretrained(release="gemma-scope-2-4b-it-resid_post", sae_id="layer_12_width_16k_l0_small")`. In SAELens 6.59.1, the version the brief pins, the residual-stream set is called `gemma-scope-2-4b-it-res` (`sae_lens/pretrained_saes.yaml`), and its folder `resid_post/` has SAEs only at layers 9, 17, 22 and 29; layer 12 is only in `resid_post_all/` (release `gemma-scope-2-4b-it-res-all`). The card also gives the widths as 16k, 64k, 256k and 1m, while the folders say 16k, 65k, 262k and 1m. Lab 20's Tier 1 reads the weights straight from `resid_post/layer_<L>_width_<W>_l0_<size>/params.safetensors` at a pinned commit and checks its encoder against SAELens under the name `gemma-scope-2-4b-it-res`. I checked the folder list with the Hub API on 31 December 2026.
+
+### Lab 20: the NLA repo's README example reads a different layer from its own pipeline (2026-12-31)
+
+The natural-language autoencoder checkpoints for Qwen2.5-7B are "layer 20". The quick start in the repo's README builds a test vector with `output_hidden_states=True` and takes `hidden_states[20]`, the output of block 19. The data pipeline the checkpoints were trained on hooks `model.model.layers[20]` and says that equals `hidden_states[21]` ([nla/datagen/extractors.py at 0577769](https://github.com/kitft/natural_language_autoencoders/blob/0577769b55ad4fdd96d159e983361b97fa4e7331/nla/datagen/extractors.py)), and the model card says "residual stream output of block 20". Lab 20's step 9 follows the pipeline.
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -378,6 +386,18 @@ PLAN.md's Phase 3 writes the Tier 1 and Tier 2 scripts now and runs them later. 
 ### Lab 07 step 2's reward gives partial credit (2026-12-25)
 
 The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 only for an exact answer, many groups of 8 samples got the same reward in my first tries, and such groups give no gradient. The reward is now the number of positions where the answer matches the reversed letters, divided by the longer of the two lengths, so a near miss scores more than a miss and only an exact answer scores 1. Step 2 still reports exact answers, on held-out strings, as its measure of progress.
+
+### Lab 20's Tier 1: Gemma 3 4B for steps 6 to 8, Qwen2.5-7B for step 9 (2026-12-31)
+
+Steps 6 to 8 use Gemma 3 4B IT with Gemma Scope 2's residual-stream SAEs (65k features, medium L0), as the brief says. Step 9 can't: Anthropic released natural-language autoencoders for Qwen2.5-7B-Instruct, Gemma-3-12B-IT, Gemma-3-27B-IT and Llama-3.3-70B-Instruct only ([kitft/nla-models](https://huggingface.co/collections/kitft/nla-models)), so step 9 uses the smallest, which fits one L4 when the target model, the verbalizer and the reconstructor are loaded one at a time. It generates with transformers instead of the SGLang server the repo's quick start uses, following the recipe in its `docs/inference.md`, so the Tier 1 environment needs no SGLang. The brief asks for transcripts from my Harbor tasks; lab 9's Harbor tasks haven't run, so step 9's 20 transcripts are ten tasks I wrote, each framed once as a benchmark task and once as real work with the agent's turns unchanged.
+
+Step 7 keeps step 4's task even though step 4's probe was already at 100% on it, and adds a learning curve so the comparison has a chance to separate the probes. Step 8 trains on lab 19's handbook, imported from lab 19's code.
+
+Steps 6 to 8 need a Hugging Face token on the rented machine for the gated Gemma weights. `gpu/gcp.sh hf-token` copies it from `HF_TOKEN` over ssh's standard input into the VM's token file.
+
+### Ubuntu's unattended upgrades replace the NVIDIA libraries on a running VM; gcp.sh turns them off (2026-12-31)
+
+On the second machine for lab 20's step 8, Ubuntu's unattended upgrades replaced the NVIDIA driver's user-space libraries in the background while the VM was running. CUDA then failed with "Driver/library version mismatch" (the kernel module still loaded was the old version) until the VM was rebooted. `gpu/gcp.sh setup` now turns off `unattended-upgrades` and the apt-daily timers on each new VM, and reboots it if `nvidia-smi` already fails.
 
 ## Checked against the pinned versions (2026-12-24)
 
