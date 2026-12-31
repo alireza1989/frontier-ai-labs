@@ -45,7 +45,7 @@ def settings(cfg: dict, kind: str, prompts: list[str]) -> dict:
         "temperature": 0.0 if greedy else e["sample_temperature"],
         "top_p": 1.0 if greedy else e["sample_top_p"],
         "max_tokens": e["max_tokens"],
-        "stop": [STOP, "<|endoftext|>"],
+        "stop": [STOP],  # and the model's end-of-text token, where vLLM stops by default
         "seed": cfg["data"]["seed"],
         "extraction": EXTRACTION,
     }

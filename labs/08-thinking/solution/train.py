@@ -182,9 +182,14 @@ class Recorder:
     rollouts.jsonl and, every `sample_every` steps, all its raw completions to samples/.
     """
 
+    # After this many rollouts from the start with no well-formed reply, warn (once); the run goes
+    # on. Lab 08's first GPU run had 2 well-formed replies in 44,800 (think_token.py says why).
+    FORMAT_WARN_AFTER = 5
+
     def __init__(self, folder: Path, run: dict):
         self.folder, self.run = folder, run
         self.weight = run["format_weight"]
+        self.formatted_so_far: list[int] = []
         folder.mkdir(parents=True, exist_ok=True)
 
     def functions(self) -> list:
@@ -210,6 +215,15 @@ class Recorder:
         checks = [has_self_check(c) for c in completions]
         rewards = [float(r) + self.weight * f for r, f in zip(right, formatted, strict=True)]
         line = summarise_rollout(step, rewards, right, formatted, lengths, checks, truncated)
+        self.formatted_so_far.append(sum(formatted))
+        seen = self.formatted_so_far
+        if len(seen) == self.FORMAT_WARN_AFTER and not any(seen):
+            print(
+                f"WARNING: no well-formed reply in the first {len(seen)} rollouts; the format "
+                "reward is not being earned (does the model ever write </think>?). Training goes "
+                "on with the correctness reward only.",
+                flush=True,
+            )
         with open(self.folder / "rollouts.jsonl", "a") as f:
             f.write(json.dumps(line) + "\n")
         if crosses(step, self.run["updates_per_rollout"], self.run["sample_every"]):

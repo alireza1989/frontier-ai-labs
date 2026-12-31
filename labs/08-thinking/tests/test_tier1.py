@@ -442,3 +442,16 @@ def test_step12_picks_the_best_trained_model(step12, tmp_path):
     assert cmd[:5] == ["uv", "run", "--project", "tier1-bench", "harbor"]
     assert step12.AGENT in cmd and step12.AGENT.endswith(".harbor_agent:OneShotAgent")
     assert "openai/distill_rl" in cmd
+
+
+def test_recorder_warns_when_no_reply_is_well_formed(train, tier1_config, tmp_path, capsys):
+    """Added after the GPU run: five rollouts with no well-formed reply print a warning."""
+    run = tier1_config.load(smoke=True)["runs"]["gsm8k"]
+    rec = train.Recorder(tmp_path, run)
+    for _ in range(train.Recorder.FORMAT_WARN_AFTER):
+        rec.record(["p"], [" 7 <answer> 7 </answer>"], ["7"], [True], [[1, 2, 3]], None)
+    assert "WARNING: no well-formed reply" in capsys.readouterr().out
+    ok = train.Recorder(tmp_path / "ok", run)
+    for _ in range(train.Recorder.FORMAT_WARN_AFTER):
+        ok.record(["p"], [" x </think> <answer> 7 </answer>"], ["7"], [True], [[1, 2]], None)
+    assert "WARNING" not in capsys.readouterr().out

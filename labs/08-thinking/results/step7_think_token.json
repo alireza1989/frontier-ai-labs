@@ -7,6 +7,8 @@
     "norm": 0.3748409152030945,
     "ordinary_norm_median": 1.622615933418274,
     "ordinary_norm_p01": 0.3748256266117096,
+    "vocabulary": 151669,
+    "matrix_rows": 151936,
     "identical_rows": 25,
     "identical_tokens": [
       "\ufa0a",
@@ -35,6 +37,13 @@
       "</tool_response>",
       "<think>"
     ],
+    "max_probability_of_think_end": 0.038461538461538464,
+    "identical_rows_past_vocabulary": 68,
+    "identical_rows_past_vocabulary_ids": [
+      151669,
+      151736
+    ],
+    "rows_past_vocabulary": 267,
     "parallel_ordinary_tokens": 1942,
     "parallel_with_larger_norm": 5,
     "parallel_examples": [
@@ -47,24 +56,172 @@
     "saved_replies": {
       "countdown": {
         "replies": 80,
-        "with_think_end": 0
+        "with_think_end": 0,
+        "with_answer_block": 34,
+        "token_before_answer_identical_to_think_end": 0,
+        "token_before_answer_parallel_to_think_end": 0,
+        "token_before_answer_most_common": [
+          [
+            ":",
+            14
+          ],
+          [
+            " is",
+            3
+          ],
+          [
+            " example",
+            2
+          ],
+          [
+            "\ufffd",
+            1
+          ],
+          [
+            " drinking",
+            1
+          ],
+          [
+            "\tNdrFc",
+            1
+          ],
+          [
+            " and",
+            1
+          ],
+          [
+            "\u05d9\u05ea\u05d9",
+            1
+          ]
+        ]
       },
       "gsm8k": {
         "replies": 80,
-        "with_think_end": 0
+        "with_think_end": 0,
+        "with_answer_block": 75,
+        "token_before_answer_identical_to_think_end": 0,
+        "token_before_answer_parallel_to_think_end": 0,
+        "token_before_answer_most_common": [
+          [
+            ":",
+            9
+          ],
+          [
+            " is",
+            4
+          ],
+          [
+            ".",
+            4
+          ],
+          [
+            " **",
+            2
+          ],
+          [
+            "\ub879",
+            2
+          ],
+          [
+            "7",
+            1
+          ],
+          [
+            "\ufffd",
+            1
+          ],
+          [
+            " here",
+            1
+          ]
+        ]
       },
       "gsm8k_fixed": {
         "replies": 80,
-        "with_think_end": 0
+        "with_think_end": 0,
+        "with_answer_block": 74,
+        "token_before_answer_identical_to_think_end": 0,
+        "token_before_answer_parallel_to_think_end": 0,
+        "token_before_answer_most_common": [
+          [
+            " **",
+            19
+          ],
+          [
+            ":",
+            8
+          ],
+          [
+            ".",
+            7
+          ],
+          [
+            ":**",
+            5
+          ],
+          [
+            " is",
+            2
+          ],
+          [
+            "Cumhur",
+            2
+          ],
+          [
+            "7",
+            1
+          ],
+          [
+            "\ufffd",
+            1
+          ]
+        ]
       },
       "distill_rl": {
         "replies": 48,
-        "with_think_end": 0
+        "with_think_end": 0,
+        "with_answer_block": 32,
+        "token_before_answer_identical_to_think_end": 0,
+        "token_before_answer_parallel_to_think_end": 0,
+        "token_before_answer_most_common": [
+          [
+            "\u0e19",
+            2
+          ],
+          [
+            "\u0e07",
+            2
+          ],
+          [
+            "}.",
+            2
+          ],
+          [
+            "\u0e4c",
+            2
+          ],
+          [
+            "\u0e35\u0e22\u0e19",
+            1
+          ],
+          [
+            "\u0e34\u0e19",
+            1
+          ],
+          [
+            "\ub7b0",
+            1
+          ],
+          [
+            "\u0e48",
+            1
+          ]
+        ]
       }
     }
   },
   "environment": {
-    "date": "2026-12-31T22:36:28+00:00",
+    "date": "2026-12-31T22:55:50+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -74,7 +231,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "710d09f523cb8f80dd9ba87560f9ab4ffb2cfe44-dirty",
+    "git_commit": "2972407b3b52900bb3615e30bea904dc63847027-dirty",
     "packages": {
       "accelerate": "1.16.0",
       "aiohappyeyeballs": "2.7.1",

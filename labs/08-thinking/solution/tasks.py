@@ -18,10 +18,11 @@ Rewards, as the brief asks, are only correctness and format:
 - format: 1 if the reply is exactly one reasoning part closed by </think>, then one answer block,
   then nothing else; else 0. It is weighted by tier1.toml's format_weight (0.1).
 
-In the GPU run the format reward was 0 for every reply of every run: Qwen3-1.7B-Base's row for the
-"</think>" token is untrained (think_token.py measures it), so the model writes some other token in
-its place, and LoRA can't change that row. GRPO was in effect trained on correctness alone. The
-answer tags are ordinary text, so correctness was unaffected.
+In the GPU run only 2 of the 44,800 replies sampled in the four GRPO runs passed the format check,
+which needs a "</think>"; none of the 288 saved replies contains one. Qwen3-1.7B-Base's row for the
+"</think>" token is untrained and shared with 25 other tokens (think_token.py measures it), so the
+model can give it a probability of at most 1/26, and LoRA can't change that row. GRPO was in effect
+trained on correctness alone. The answer tags are ordinary text, so correctness was unaffected.
 """
 
 from __future__ import annotations
