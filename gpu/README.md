@@ -20,6 +20,14 @@ Tier 1 and Tier 2 of most labs need an NVIDIA GPU. I rent one on Google Cloud fo
 
    Only committed files go up (`git archive HEAD`), so no outputs, data or keys, plus a `COMMIT` file with the commit id, which the result files record since the copy has no `.git`. The image is Google's Deep Learning VM with the NVIDIA driver (`common-cu129-ubuntu-2404-nvidia-580`); each lab installs its own torch with uv.
 
+   For a lab that uses a gated model (lab 20's Gemma 3 4B), copy a Hugging Face token over too:
+
+   ```bash
+   gpu/gcp.sh hf-token lab20
+   ```
+
+   It takes the token from `HF_TOKEN` on your machine and writes it, through ssh's standard input, to `~/.cache/huggingface/token` on the VM, the file huggingface_hub reads when no `HF_TOKEN` is set ([`HF_TOKEN_PATH` in constants.py, huggingface_hub v2.9.0](https://github.com/huggingface/huggingface_hub/blob/v2.9.0/src/huggingface_hub/constants.py)). The token is not on any command line, and it goes when the VM is deleted.
+
 3. Run a step in the background, and look at its log:
 
    ```bash
@@ -42,7 +50,7 @@ The result files record the GPU (`environment.hardware.nvidia_gpus`), the OS and
 
 ## Prices
 
-Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Lab 15 ran in us-west1-a, and its `gpu_runs.json` uses the us-central1 L4 price, so its cost is approximate:
+Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Labs 15 and 20 ran in us-west1-a, and their `gpu_runs.json` files use the us-central1 L4 price, so their costs are approximate:
 
 | Machine | GPU | On demand | Spot |
 |---|---|---|---|
@@ -75,7 +83,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 17 World models | one A100 or H100 | about 6 GPU-hours | not written |
 | 18 Robots | one GPU | 4 to 6 h | steps 5 and 6 ran on one L4: 1.68 machine-hours, $0.86 (step 7 needs an arm, not written) |
 | 19 Continual | one H100 | about 15 GPU-hours | not written |
-| 20 Interpretability | one GPU | about 8 GPU-hours | not written |
+| 20 Interpretability | one GPU | about 8 GPU-hours | ran on L4s: 1.95 machine-hours on two machines, $1.00 |
 | 21 Safety | one GPU | 3 to 4 h | not written |
 
 Labs 11, 12 and 13 need API credit for Tier 1, not a GPU.

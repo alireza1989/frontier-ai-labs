@@ -11,17 +11,22 @@ import pytest
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 
 pytestmark = pytest.mark.cpu
+MADE_UP_HOME_NAMES = {"user", "user1", "username", "alice"}
 
 
 def test_results_record_no_home_paths():
     """Result files are published; they must not name my home folder, user name or machine."""
     home = str(Path.home())
     names = {n for n in (getpass.getuser(), socket.gethostname().split(".")[0]) if len(n) >= 5}
-    for path in sorted(RESULTS.glob("*.json")):
+    for path in sorted([*RESULTS.glob("*.json"), *RESULTS.glob("*.md")]):
         text = path.read_text()
-        json.loads(text)
+        if path.suffix == ".json":
+            json.loads(text)
         assert home not in text, path.name
-        assert "/Users/" not in text and "/home/" not in text, path.name
+        # Any home-folder path must use one of the made-up names that step 9's model-written
+        # explanations contain (/home/user, /home/user1, /home/username, /Users/alice).
+        for folder in re.findall(r"/(?:Users|home)/([\w.-]+)", text):
+            assert folder in MADE_UP_HOME_NAMES, (path.name, folder)
         for name in names:
             assert not re.search(rf"\b{re.escape(name)}\b", text), path.name
 
