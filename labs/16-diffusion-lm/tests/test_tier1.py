@@ -326,3 +326,36 @@ def test_vllm_command_pins_the_revision(serve):
         "revision": "def456",
         "num_speculative_tokens": 15,
     }
+
+
+def test_gzipped_units_are_read_and_count_as_done(measure, tmp_path):
+    import gzip
+
+    path = measure.unit_path(tmp_path, "qwen", "vllm", 1)
+    gz = path.with_name(path.name + ".gz")
+    gz.write_bytes(gzip.compress(json.dumps({"result": {"x": 2}}).encode()))
+    assert measure.skip(path)
+    assert measure.read_units(tmp_path) == [{"x": 2}]
+
+
+def test_format_check_compares_each_unit_with_its_own_problem_count(measure):
+    def expected(n):
+        return f"hash-{n}"
+
+    def unit(n, h, model="llada"):
+        return {
+            "model": model,
+            "label": "x",
+            "batch_size": 1,
+            "format": h,
+            "records": [{"id": i} for i in range(n)],
+        }
+
+    ok = measure.check_formats([unit(50, "hash-50"), unit(200, "hash-200", "qwen")], expected)
+    assert ok["same_prompt_and_extraction_everywhere"]
+    assert ok["units_by_problem_count"] == {50: 1, 200: 1}
+    bad = measure.check_formats([unit(50, "hash-50"), unit(200, "other", "qwen")], expected)
+    assert bad["mismatched"] == ["qwen_x_1"]
+    shuffled = unit(3, "hash-3")
+    shuffled["records"].reverse()
+    assert measure.check_formats([shuffled], expected)["mismatched"] == ["llada_x_1"]

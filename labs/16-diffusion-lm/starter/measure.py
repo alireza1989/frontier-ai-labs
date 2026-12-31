@@ -12,12 +12,16 @@ including the stop token, which is how vLLM counts `completion_tokens`.
 Long steps write one result file per unit of work (a model, a setting and a batch size) under
 results/stepN/ and skip units whose file is already there, so a run that a spot machine loses
 halfway can carry on (fetch the files, commit them, set up a new machine, run the step again).
+After a run the unit files are gzipped (`gzip -9 -n`), because they hold every reply; everything
+here reads a `.json.gz` where the `.json` is missing, and counts it as done.
 """
 
 from __future__ import annotations
 
+import gzip
 import json
 import os
+from collections.abc import Callable
 from pathlib import Path
 
 DLLMS = ("llada", "dream")
@@ -97,17 +101,58 @@ def unit_path(step_dir: Path, model: str, setting: str | None, batch: int) -> Pa
     return step_dir / f"{name}.json"
 
 
+def _existing(path: Path) -> Path | None:
+    """The unit file, or its gzipped copy, whichever is there."""
+    gz = path.with_name(path.name + ".gz")
+    return path if path.exists() else gz if gz.exists() else None
+
+
 def skip(path: Path) -> bool:
-    """True if this unit's result file is already there (FLAB_FORCE=1 runs it again)."""
-    if path.exists() and os.environ.get("FLAB_FORCE") != "1":
-        print(f"skip {path} (exists; FLAB_FORCE=1 runs it again)")
+    """True if this unit's file (or its .gz) is already there (FLAB_FORCE=1 runs it again)."""
+    found = _existing(path)
+    if found and os.environ.get("FLAB_FORCE") != "1":
+        print(f"skip {found} (exists; FLAB_FORCE=1 runs it again)")
         return True
     return False
 
 
+def read_json(path: Path) -> dict:
+    """A result file, plain or gzipped."""
+    if path.suffix == ".gz":
+        return json.loads(gzip.decompress(path.read_bytes()))
+    return json.loads(path.read_text())
+
+
 def read_units(step_dir: Path) -> list[dict]:
-    """Every unit's `result`, from the files a step wrote."""
-    return [json.loads(p.read_text())["result"] for p in sorted(step_dir.glob("*.json"))]
+    """Every unit's `result`, from the files a step wrote (plain or gzipped)."""
+    paths = sorted(step_dir.glob("*.json")) + sorted(step_dir.glob("*.json.gz"))
+    return [read_json(p)["result"] for p in paths]
+
+
+def unit_name(unit: dict) -> str:
+    who = unit.get("model") or unit.get("variant")
+    size = unit.get("batch_size", unit.get("concurrency"))
+    return f"{who}_{unit.get('label', '')}_{size}"
+
+
+def check_formats(units: list[dict], expected: Callable[[int], str]) -> dict:
+    """Check that every unit asked the same prompt and used the same answer check.
+
+    A unit's stored hash covers the prompt template, the answer patterns and the problems it ran,
+    and units run different numbers of problems (step 6 runs 50 at batch 1 and 200 at batch 32).
+    So each unit must hold problems 0 .. n-1 in order, and its hash must equal `expected(n)`: the
+    hash the current code gives for its prompt, its answer check and the first n problems."""
+    mismatched, sets = [], {}
+    for u in units:
+        ids = [r["id"] for r in u["records"]]
+        sets[len(ids)] = sets.get(len(ids), 0) + 1
+        if ids != list(range(len(ids))) or u["format"] != expected(len(ids)):
+            mismatched.append(unit_name(u))
+    return {
+        "same_prompt_and_extraction_everywhere": not mismatched,
+        "units_by_problem_count": dict(sorted(sets.items())),
+        "mismatched": mismatched,
+    }
 
 
 def parse_prometheus(text: str, names: list[str]) -> dict[str, float]:

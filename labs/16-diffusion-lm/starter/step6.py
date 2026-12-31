@@ -74,7 +74,7 @@ def report() -> None:
     units = measure.read_units(UNITS)
     if not units:
         raise SystemExit(f"no results in {UNITS}; run the models first")
-    formats = {u["format"] for u in units}
+    formats = measure.check_formats(units, gsm8k.expected_fingerprint)
     by_key = {(u["model"], u["label"], u["batch_size"]): u for u in units}
     rows = []
     for (model, label, batch), u in sorted(by_key.items()):
@@ -104,16 +104,13 @@ def report() -> None:
         )
     result = {
         "problems": N,
-        "same_prompt_and_extraction_everywhere": len(formats) == 1,
-        "formats": sorted(formats),
+        **formats,
         "rows": rows,
     }
     plot(rows, OUT / "step6_frontier.png")
     print(f"wrote {write_result(OUT / 'step6_frontier.json', result)}")
-    if len(formats) != 1:
-        raise SystemExit(
-            "the result files do not all use the same prompt, answer check and problems"
-        )
+    if formats["mismatched"]:
+        raise SystemExit(f"another prompt or answer check in: {formats['mismatched']}")
 
 
 def plot(rows: list[dict], path: Path) -> None:

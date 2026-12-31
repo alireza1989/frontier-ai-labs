@@ -8,7 +8,7 @@ The course chapters and the full lab briefs are on my site and need a free subsc
 
 ## Status
 
-The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. I rent GPUs for the GPU steps one lab at a time ([gpu/README.md](gpu/README.md)); so far lab 15's Tier 1 has run. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every GPU step and its status. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
+The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. I rent GPUs for the GPU steps one lab at a time ([gpu/README.md](gpu/README.md)); so far the Tier 1 steps of labs 15 and 16 have run. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every GPU step and its status. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on m
 | 13 | [Build retrieval up one part at a time](labs/13-retrieval/) | 25 · Retrieval and memory | Laptop, API | API | none | Tier 0 steps 1 to 4 run |
 | 14 | [Automate one workflow three ways, then attack it](labs/14-computer-use/) | 26 · Computer use and documents | Laptop, Docker, API | 1×H100 | not stated | Tier 0 run except the QuarantineReader: site, tasks, Harbor oracle, the three agents, attacks and defences with `claude-haiku-5-5`, and the document track |
 | 15 | [Train a tiny flow model, then distil it](labs/15-images/) | 31 · Generating images and video | Laptop | 1 GPU | none | Tier 0 and Tier 1 run (Tier 1 on one rented L4) |
-| 16 | [Train a tiny diffusion LM, then race a real one against autoregression](labs/16-diffusion-lm/) | 32 · Diffusion language models | Laptop (Mac or GPU) | 1×H100 | 2–8 GPUs | Tier 0 steps 1 to 4 run |
+| 16 | [Train a tiny diffusion LM, then race a real one against autoregression](labs/16-diffusion-lm/) | 32 · Diffusion language models | Laptop (Mac or GPU) | 1×H100 (ran on 1×A100 40 GB) | 2–8 GPUs | Tier 0 steps 1 to 4 run; Tier 1 steps 5 to 8 run on one A100 40 GB ($9.30) |
 | 17 | [Train in imagination, simulate a tool, then play a real world model](labs/17-world-models/) | 33 · World models | Laptop, API | 1×A100/H100 | 8 GPUs | Tier 0 steps 1 and 2 run; steps 3 and 4 written, not run (paid API) |
 | 18 | [Train a policy in simulation, then fight latency](labs/18-robots/) | 34 · Robots: vision-language-action models | Laptop | 1 GPU | none | Tier 0 steps 1 to 4 run |
 | 19 | [Teach a model new things without breaking it](labs/19-continual/) | 35 · Continual learning | Mac (16 GB+) | 1×H100 | not stated | Tier 0 steps 1 to 5 run |

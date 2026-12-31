@@ -5,7 +5,8 @@
 the same fields, so the reports treat the three models the same way: the records (one per
 problem), the batches ("waves") with their seconds and tokens, and the summary from
 measure.summarize. Every file also stores gsm8k.fingerprint, the hash of the prompt template, the
-answer patterns and the questions, and the reports check that it is the same everywhere.
+answer patterns and the questions it ran, and the reports check it against the hash the current
+code gives for that many problems (measure.check_formats).
 """
 
 from __future__ import annotations

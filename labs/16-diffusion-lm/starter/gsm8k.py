@@ -73,13 +73,20 @@ def is_correct(reply: str, gold: float) -> bool:
 
 def fingerprint(problems: list[dict]) -> str:
     """A short hash of the prompt template, the answer patterns and the problems' questions.
-    Every result file stores it, and the reports check that all models share it."""
+    Every result file stores it, and the reports compare it with expected_fingerprint(n) for the
+    n problems the file ran."""
     h = hashlib.sha256()
     for part in (PROMPT, ANSWER_IS.pattern, ANY_NUMBER.pattern, REVISION):
         h.update(part.encode())
     for p in problems:
         h.update(p["question"].encode())
     return h.hexdigest()[:16]
+
+
+def expected_fingerprint(n: int) -> str:
+    """The fingerprint the current code gives for the first `n` problems (the reports compare
+    each result file's stored one with it)."""
+    return fingerprint(load_problems(n))
 
 
 def load_problems(n: int) -> list[dict]:

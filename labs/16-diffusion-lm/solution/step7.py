@@ -60,7 +60,7 @@ def report() -> None:
     units = measure.read_units(UNITS)
     if not units:
         raise SystemExit(f"no results in {UNITS}; run the models first")
-    formats = {u["format"] for u in units}
+    formats = measure.check_formats(units, gsm8k.expected_fingerprint)
     tps: dict[str, dict[int, float]] = {}
     acc: dict[str, dict[int, float]] = {}
     for u in units:
@@ -78,17 +78,15 @@ def report() -> None:
     result = {
         "problems": N,
         "dllm_setting": measure.DEFAULT,
-        "same_prompt_and_extraction_everywhere": len(formats) == 1,
+        **formats,
         "tokens_per_second": {m: dict(sorted(v.items())) for m, v in tps.items()},
         "accuracy": {m: dict(sorted(v.items())) for m, v in acc.items()},
         "crossover": crossovers,
     }
     plot(tps, crossovers, OUT / "step7_crossover.png")
     print(f"wrote {write_result(OUT / 'step7_crossover.json', result)}")
-    if len(formats) != 1:
-        raise SystemExit(
-            "the result files do not all use the same prompt, answer check and problems"
-        )
+    if formats["mismatched"]:
+        raise SystemExit(f"another prompt or answer check in: {formats['mismatched']}")
 
 
 def plot(tps: dict, crossovers: dict, path: Path) -> None:
@@ -114,10 +112,16 @@ def plot(tps: dict, crossovers: dict, path: Path) -> None:
     ax.set_yscale("log")
     ax.set_xlabel("batch size (requests at once)")
     ax.set_ylabel("generated tokens per second, whole batch")
-    names = ", ".join(
-        f"{measure.LABELS[m].split('-')[0]}: {c['ar_overtakes_at']}" for m, c in crossovers.items()
-    )
-    ax.set_title(f"AR overtakes at batch {names}" if names else "Throughput by batch size")
+    if crossovers and not any(c["dllm_ahead_at_smallest"] for c in crossovers.values()):
+        title = "AR ahead at every batch size tried"
+    elif crossovers:
+        title = "AR overtakes at batch " + ", ".join(
+            f"{measure.LABELS[m].split('-')[0]}: {c['ar_overtakes_at']}"
+            for m, c in crossovers.items()
+        )
+    else:
+        title = "Throughput by batch size"
+    ax.set_title(title)
     ax.legend(fontsize=8)
     fplot.save(fig, path)
 

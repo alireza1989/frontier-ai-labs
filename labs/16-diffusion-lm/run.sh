@@ -9,6 +9,7 @@
 #
 # Tier 1 steps 5 to 7 run every model and then the step's report. Name models to run only those,
 # and pass flags with "=", for example: ./run.sh step6 dream --batch1-n=200
+# ./run.sh step6 report (or step7, step8) only rebuilds the summary and plot from results/.
 set -euo pipefail
 cd "$(dirname "$0")"
 LAB="16-diffusion-lm"
@@ -50,9 +51,14 @@ run_vllm() {
 
 # Run step $1 for each model named after it (default: llada dream qwen), each in its own
 # environment, then the step's report. Arguments that start with -- go to every model's run.
+# "report" alone runs only the report, from the result files (no GPU needed).
 run_models() {
     local step=$1 arg m
     shift
+    if [ "${1:-}" = report ]; then
+        run_tier1 "$step" --report
+        return
+    fi
     local models=() flags=()
     for arg in "$@"; do
         case "$arg" in
@@ -83,7 +89,13 @@ case "${1:-list}" in
     test) run_tests "${@:2}" ;;
     step1 | step2 | step3 | step4) run_step "$1" "${@:2}" ;;
     step5 | step6 | step7) run_models "$1" "${@:2}" ;;
-    step8) run_vllm step8 "${@:2}" && run_vllm step8 --report ;;
+    step8)
+        if [ "${2:-}" = report ]; then
+            run_tier1 step8 --report # the report needs no vLLM, so it also runs on a Mac
+        else
+            run_vllm step8 "${@:2}" && run_vllm step8 --report
+        fi
+        ;;
     smoke) FLAB_SMALL=1 run_tier1 smoke "${@:2}" ;;
     tier1)
         for step in step5 step6 step7; do run_models "$step"; done

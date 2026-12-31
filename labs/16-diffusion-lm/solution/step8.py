@@ -196,7 +196,7 @@ def report() -> None:
     result = {
         "problems": N,
         "same_concurrency_for_every_variant": len({tuple(v) for v in levels.values() if v}) == 1,
-        "same_prompt_and_extraction_everywhere": len({u["format"] for u in units}) == 1,
+        **measure.check_formats(units, gsm8k.expected_fingerprint),
         "rows": rows,
     }
     plot(rows, OUT / "step8_speculative.png")
