@@ -1,0 +1,2293 @@
+{
+  "result": {
+    "step": "13-retrieval step5",
+    "model": "claude-haiku-5-5",
+    "checks": {
+      "every_cited_id_was_one_of_the_five_chunks_shown": true
+    },
+    "cost_usd": 0.04151619999999998,
+    "answers": [
+      {
+        "id": "q001",
+        "question": "What does the NOWAIT option of LOCK do?",
+        "gold": "sql-lock.html",
+        "shown": [
+          "sql-select.html#28",
+          "sql-altertable.html#16",
+          "sql-lock.html#0",
+          "sql-lock.html#2",
+          "sql-alterindex.html#1"
+        ],
+        "answer": "The NOWAIT option tells LOCK TABLE not to wait for conflicting locks to be released. If the specified lock cannot be acquired immediately, the command is aborted and an error is emitted [sql-lock.html#0]. Per the parameter description, the transaction is aborted in that case [sql-lock.html#2].",
+        "cited": [
+          "sql-lock.html#0",
+          "sql-lock.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3316,
+        "output_tokens": 107,
+        "cost_usd": 0.0003851
+      },
+      {
+        "id": "q002",
+        "question": "What is the default value of max_connections?",
+        "gold": "runtime-config-connection.html",
+        "shown": [
+          "runtime-config-connection.html#1",
+          "runtime-config-connection.html#2",
+          "runtime-config-resource.html#18",
+          "runtime-config-replication.html#1",
+          "kernel-resources.html#2"
+        ],
+        "answer": "The default value of `max_connections` is typically 100, but it may be lower if your kernel settings do not support that many connections. The limit is determined during `initdb` [runtime-config-connection.html#1].",
+        "cited": [
+          "runtime-config-connection.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2994,
+        "output_tokens": 124,
+        "cost_usd": 0.0003614
+      },
+      {
+        "id": "q003",
+        "question": "What does VACUUM FULL do differently from plain VACUUM?",
+        "gold": "sql-vacuum.html",
+        "shown": [
+          "sql-vacuum.html#1",
+          "routine-vacuuming.html#1",
+          "routine-vacuuming.html#2",
+          "routine-vacuuming.html#3",
+          "sql-vacuum.html#8"
+        ],
+        "answer": "VACUUM FULL rewrites the entire contents of the table into a new disk file with no extra space, so unused space can be returned to the operating system [sql-vacuum.html#1]. It actively compacts the table by writing a complete new version of the table file [routine-vacuuming.html#2]. Plain VACUUM only marks dead space for reuse within the same table and generally does not return it to the operating system [sql-vacuum.html#1][routine-vacuuming.html#2].\n\nThe trade-offs are that VACUUM FULL is much slower, requires an ACCESS EXCLUSIVE lock on the table, and needs extra disk space for the new copy [sql-vacuum.html#1][routine-vacuuming.html#2]. Plain VACUUM can run in parallel with normal reads and writes [sql-vacuum.html#1][routine-vacuuming.html#1].",
+        "cited": [
+          "sql-vacuum.html#1",
+          "routine-vacuuming.html#2",
+          "routine-vacuuming.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2636,
+        "output_tokens": 289,
+        "cost_usd": 0.0004081
+      },
+      {
+        "id": "q004",
+        "question": "How do I run pg_dump with several parallel jobs?",
+        "gold": "app-pgdump.html",
+        "shown": [
+          "app-pgdump.html#5",
+          "populate.html#5",
+          "backup-dump.html#6",
+          "app-pgdump.html#6",
+          "pgupgrade.html#8"
+        ],
+        "answer": "Use the `-j` option with the directory output format, for example:\n\n`pg_dump -j num -F d -f out.dir dbname` [backup-dump.html#6]\n\nParallel dumps only work with the directory format [app-pgdump.html#5][backup-dump.html#6]. Make sure `max_connections` is high enough, since pg_dump opens njobs + 1 connections [app-pgdump.html#5].",
+        "cited": [
+          "backup-dump.html#6",
+          "app-pgdump.html#5"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2410,
+        "output_tokens": 233,
+        "cost_usd": 0.00035749999999999996
+      },
+      {
+        "id": "q005",
+        "question": "What does RESTART IDENTITY do in TRUNCATE?",
+        "gold": "sql-truncate.html",
+        "shown": [
+          "sql-truncate.html#0",
+          "sql-truncate.html#2",
+          "fdw-callbacks.html#21",
+          "protocol-logicalrep-message-formats.html#3",
+          "features-sql-standard.html#5"
+        ],
+        "answer": "RESTART IDENTITY automatically restarts the sequences owned by the columns of the truncated table(s) [sql-truncate.html#0]. In PostgreSQL, these implied sequence restarts are transactional, so they are rolled back if the surrounding transaction does not commit [sql-truncate.html#2].",
+        "cited": [
+          "sql-truncate.html#0",
+          "sql-truncate.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3428,
+        "output_tokens": 105,
+        "cost_usd": 0.00039529999999999996
+      },
+      {
+        "id": "q006",
+        "question": "What does REFRESH MATERIALIZED VIEW CONCURRENTLY require?",
+        "gold": "sql-refreshmaterializedview.html",
+        "shown": [
+          "sql-refreshmaterializedview.html#0",
+          "sql-refreshmaterializedview.html#1",
+          "sql-creatematerializedview.html#1",
+          "sql-creatematerializedview.html#0",
+          "rules-materializedviews.html#0"
+        ],
+        "answer": "`REFRESH MATERIALIZED VIEW CONCURRENTLY` requires:\n\n- At least one `UNIQUE` index on the materialized view that uses only column names and includes all rows. It must not be an expression index or have a `WHERE` clause. [sql-refreshmaterializedview.html#0]\n- The materialized view must already be populated. [sql-refreshmaterializedview.html#0]\n\nOnly one `REFRESH` can run against a given materialized view at a time, even with this option. [sql-refreshmaterializedview.html#0]",
+        "cited": [
+          "sql-refreshmaterializedview.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2934,
+        "output_tokens": 311,
+        "cost_usd": 0.00044889999999999996
+      },
+      {
+        "id": "q007",
+        "question": "How many digits can a NUMERIC value have before the decimal point?",
+        "gold": "datatype-numeric.html",
+        "shown": [
+          "datatype-numeric.html#3",
+          "sql-syntax-lexical.html#11",
+          "datatype-numeric.html#6",
+          "datatype-numeric.html#0",
+          "datatype-numeric.html#2"
+        ],
+        "answer": "A NUMERIC value can have up to 131072 digits before the decimal point. This is the limit for unconstrained numeric columns [datatype-numeric.html#0]. A declared column can't exceed its own limit: the maximum explicit precision is 1000, and digits left of the decimal point must not exceed precision minus scale [datatype-numeric.html#2].",
+        "cited": [
+          "datatype-numeric.html#0",
+          "datatype-numeric.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2956,
+        "output_tokens": 368,
+        "cost_usd": 0.00047959999999999995
+      },
+      {
+        "id": "q008",
+        "question": "What is the purpose of the autovacuum_naptime setting?",
+        "gold": "runtime-config-vacuum.html",
+        "shown": [
+          "routine-vacuuming.html#19",
+          "runtime-config-vacuum.html#1",
+          "runtime-config-vacuum.html#0",
+          "release-18.html#9",
+          "sql-createtable.html#30"
+        ],
+        "answer": "The `autovacuum_naptime` setting specifies the minimum delay between autovacuum runs on any given database. In each round, the daemon examines the database and issues VACUUM and ANALYZE commands as needed for its tables. The default is one minute [runtime-config-vacuum.html#1]. The launcher also aims to start one worker in each database every `autovacuum_naptime` seconds [routine-vacuuming.html#19].",
+        "cited": [
+          "runtime-config-vacuum.html#1",
+          "routine-vacuuming.html#19"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3178,
+        "output_tokens": 341,
+        "cost_usd": 0.0004883
+      },
+      {
+        "id": "q009",
+        "question": "What does the deadlock_timeout parameter control?",
+        "gold": "runtime-config-locks.html",
+        "shown": [
+          "runtime-config-logging.html#19",
+          "runtime-config-locks.html#0",
+          "libpq-connect.html#25",
+          "libpq-connect.html#8",
+          "hot-standby.html#7"
+        ],
+        "answer": "`deadlock_timeout` is the amount of time a session waits on a lock before it checks for a deadlock. The default is one second [runtime-config-locks.html#0]. When `log_lock_waits` is set, it also sets how long a lock wait must last before a log message is issued [runtime-config-locks.html#0].",
+        "cited": [
+          "runtime-config-locks.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2836,
+        "output_tokens": 205,
+        "cost_usd": 0.0003861
+      },
+      {
+        "id": "q010",
+        "question": "What is the default random_page_cost?",
+        "gold": "runtime-config-query.html",
+        "shown": [
+          "runtime-config-query.html#6",
+          "runtime-config-query.html#5",
+          "index-cost-estimation.html#3",
+          "sql-createtablespace.html#1",
+          "runtime-config-query.html#7"
+        ],
+        "answer": "The default random_page_cost is 4.0 [runtime-config-query.html#5].",
+        "cited": [
+          "runtime-config-query.html#5"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2768,
+        "output_tokens": 29,
+        "cost_usd": 0.0002913
+      },
+      {
+        "id": "q011",
+        "question": "What does the pg_stat_activity view show?",
+        "gold": "monitoring-stats.html",
+        "shown": [
+          "monitoring-stats.html#8",
+          "monitoring-stats.html#58",
+          "monitoring-stats.html#55",
+          "monitoring-stats.html#4",
+          "monitoring-stats.html#44"
+        ],
+        "answer": "The pg_stat_activity view shows one row per server process, with information about that process's current activity, such as its state and current query [monitoring-stats.html#4][monitoring-stats.html#8]. It also includes columns like datid, datname (the database the backend is connected to), pid (the process ID), and leader_pid [monitoring-stats.html#8].",
+        "cited": [
+          "monitoring-stats.html#4",
+          "monitoring-stats.html#8"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3027,
+        "output_tokens": 113,
+        "cost_usd": 0.0003592
+      },
+      {
+        "id": "q012",
+        "question": "What does the ANALYZE option of EXPLAIN do?",
+        "gold": "sql-explain.html",
+        "shown": [
+          "sql-explain.html#1",
+          "using-explain.html#33",
+          "using-explain.html#39",
+          "sql-analyze.html#0",
+          "using-explain.html#35"
+        ],
+        "answer": "The ANALYZE option of EXPLAIN actually executes the statement, not just plans it, and adds actual run-time statistics to the display, including the total elapsed time within each plan node (in milliseconds) and the number of rows each node actually returned. This helps show whether the planner's estimates are close to reality [sql-explain.html#1].\n\nBecause the statement really runs, side effects still occur, so for data-modifying statements you can wrap it in BEGIN and ROLLBACK [sql-explain.html#1].",
+        "cited": [
+          "sql-explain.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2461,
+        "output_tokens": 167,
+        "cost_usd": 0.0003296
+      },
+      {
+        "id": "q013",
+        "question": "What is a tablespace used for?",
+        "gold": "manage-ag-tablespaces.html",
+        "shown": [
+          "manage-ag-tablespaces.html#2",
+          "manage-ag-tablespaces.html#0",
+          "manage-ag-tablespaces.html#3",
+          "sql-createtable.html#28",
+          "glossary.html#15"
+        ],
+        "answer": "A tablespace is a named location on the server file system where the files representing database objects can be stored. It lets administrators control the disk layout, for example by placing a heavily used index on fast storage and rarely used archive data on cheaper disks, or by creating a tablespace on another partition when space runs out [manage-ag-tablespaces.html#0] [glossary.html#15]. Tablespaces also store the system catalogs of a database and serve as the default location for tables, indexes, and temporary files created in it [manage-ag-tablespaces.html#2].",
+        "cited": [
+          "manage-ag-tablespaces.html#0",
+          "glossary.html#15",
+          "manage-ag-tablespaces.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2683,
+        "output_tokens": 176,
+        "cost_usd": 0.00035629999999999993
+      },
+      {
+        "id": "q014",
+        "question": "How does the SKIP LOCKED option work in SELECT?",
+        "gold": "sql-select.html",
+        "shown": [
+          "sql-select.html#28",
+          "sql-select.html#0",
+          "sql-select.html#37",
+          "sql-select.html#29",
+          "sql-select.html#27"
+        ],
+        "answer": "With SKIP LOCKED, any selected rows that cannot be immediately locked are skipped, rather than the statement waiting for other transactions to commit. This gives an inconsistent view of the data, so it isn't suitable for general-purpose work, but it can avoid lock contention when multiple consumers access a queue-like table. It applies only to the row-level locks; the required ROW SHARE table-level lock is still taken in the ordinary way [sql-select.html#28]. The option is written after the locking clause, as `FOR ... [ NOWAIT | SKIP LOCKED ]` [sql-select.html#0].",
+        "cited": [
+          "sql-select.html#28",
+          "sql-select.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3146,
+        "output_tokens": 203,
+        "cost_usd": 0.0004161
+      },
+      {
+        "id": "q015",
+        "question": "What does the WITH HOLD option of DECLARE do?",
+        "gold": "sql-declare.html",
+        "shown": [
+          "sql-declare.html#1",
+          "sql-declare.html#2",
+          "ecpg-sql-declare.html#0",
+          "sql-declare.html#0",
+          "sql-declare.html#3"
+        ],
+        "answer": "`WITH HOLD` lets a cursor keep being used after the transaction that created it successfully commits [sql-declare.html#1]. The cursor remains accessible to later transactions in the same session. If the creating transaction is aborted, the cursor is removed. A held cursor is closed by an explicit `CLOSE` or when the session ends. Its rows are copied into a temporary file or memory area so they stay available [sql-declare.html#2]. `WITH HOLD` cannot be used with `FOR UPDATE` or `FOR SHARE` [sql-declare.html#2]. The default is `WITHOUT HOLD` [sql-declare.html#1].",
+        "cited": [
+          "sql-declare.html#1",
+          "sql-declare.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3094,
+        "output_tokens": 388,
+        "cost_usd": 0.0005034
+      },
+      {
+        "id": "q016",
+        "question": "What is a generated column?",
+        "gold": "ddl-generated-columns.html",
+        "shown": [
+          "ddl-generated-columns.html#0",
+          "ddl-generated-columns.html#1",
+          "ddl-generated-columns.html#3",
+          "ddl-generated-columns.html#2",
+          "logical-replication-gencols.html#0"
+        ],
+        "answer": "A generated column is a special column that is always computed from other columns; for columns, it is what a view is for tables [ddl-generated-columns.html#0]. There are two kinds: stored (computed when written and occupies storage) and virtual (occupies no storage and is computed when read) [ddl-generated-columns.html#0].",
+        "cited": [
+          "ddl-generated-columns.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2651,
+        "output_tokens": 103,
+        "cost_usd": 0.0003166
+      },
+      {
+        "id": "q017",
+        "question": "What does pg_basebackup do?",
+        "gold": "app-pgbasebackup.html",
+        "shown": [
+          "app-pgbasebackup.html#0",
+          "app-pgbasebackup.html#15",
+          "app-pgbasebackup.html#8",
+          "app-pgbasebackup.html#12",
+          "app-pgbasebackup.html#13"
+        ],
+        "answer": "`pg_basebackup` takes a base backup of a running PostgreSQL database cluster without affecting other clients. The backup can be used for point-in-time recovery or as the starting point for a standby server [app-pgbasebackup.html#0].\n\nIt can take a full backup, which is an exact copy of the cluster's files, or an incremental backup, which contains only modified blocks and must be combined with pg_combinebackup before use [app-pgbasebackup.html#0]. It also puts the server into and out of backup mode automatically, and it always backs up the entire cluster, not individual databases or objects [app-pgbasebackup.html#0].",
+        "cited": [
+          "app-pgbasebackup.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2641,
+        "output_tokens": 389,
+        "cost_usd": 0.0004586
+      },
+      {
+        "id": "q018",
+        "question": "What does the postgres_fdw module do?",
+        "gold": "postgres-fdw.html",
+        "shown": [
+          "postgres-fdw.html#0",
+          "postgres-fdw.html#18",
+          "postgres-fdw.html#19",
+          "postgres-fdw.html#20",
+          "postgres-fdw.html#9"
+        ],
+        "answer": "The postgres_fdw module provides the foreign-data wrapper postgres_fdw, which can be used to access data stored in external PostgreSQL servers [postgres-fdw.html#0]. It overlaps with the older dblink module but offers more transparent, standards-compliant syntax for accessing remote tables and can give better performance in many cases [postgres-fdw.html#0].",
+        "cited": [
+          "postgres-fdw.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2830,
+        "output_tokens": 125,
+        "cost_usd": 0.0003455
+      },
+      {
+        "id": "q019",
+        "question": "What does the pg_trgm module provide?",
+        "gold": "pgtrgm.html",
+        "shown": [
+          "pgtrgm.html#0",
+          "pgtrgm.html#1",
+          "pgtrgm.html#4",
+          "pgtrgm.html#8",
+          "pglogicalinspect.html#0"
+        ],
+        "answer": "The pg_trgm module provides functions and operators for determining the similarity of alphanumeric text based on trigram matching, as well as index operator classes (GiST and GIN) that support fast similarity searching [pgtrgm.html#0]. It also supports trigram-based index searches for LIKE, ILIKE, ~, ~* and = queries [pgtrgm.html#4].",
+        "cited": [
+          "pgtrgm.html#0",
+          "pgtrgm.html#4"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2807,
+        "output_tokens": 125,
+        "cost_usd": 0.0003432
+      },
+      {
+        "id": "q020",
+        "question": "What is a partial index?",
+        "gold": "indexes-partial.html",
+        "shown": [
+          "indexes-partial.html#0",
+          "sql-createindex.html#1",
+          "indexes-partial.html#4",
+          "indexes-partial.html#2",
+          "indexes-partial.html#1"
+        ],
+        "answer": "A partial index is an index built over a subset of a table, where the subset is defined by a conditional expression called the predicate of the partial index. The index contains entries only for the table rows that satisfy the predicate [indexes-partial.html#0].",
+        "cited": [
+          "indexes-partial.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2641,
+        "output_tokens": 76,
+        "cost_usd": 0.00030209999999999997
+      },
+      {
+        "id": "q021",
+        "question": "What is TOAST?",
+        "gold": "storage-toast.html",
+        "shown": [
+          "storage-toast.html#1",
+          "storage-toast.html#7",
+          "storage-toast.html#5",
+          "storage-toast.html#0",
+          "storage-toast.html#4"
+        ],
+        "answer": "TOAST (The Oversized-Attribute Storage Technique) is PostgreSQL's mechanism for storing field values too large to fit directly in a page, since PostgreSQL uses a fixed page size and does not allow tuples to span pages. Large field values are compressed and/or broken up into multiple physical rows, transparently to the user [storage-toast.html#0]. It applies only to data types with a variable-length (varlena) representation [storage-toast.html#0].",
+        "cited": [
+          "storage-toast.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2674,
+        "output_tokens": 154,
+        "cost_usd": 0.0003444
+      },
+      {
+        "id": "q022",
+        "question": "What is a BRIN index?",
+        "gold": "brin.html",
+        "shown": [
+          "brin.html#0",
+          "brin.html#11",
+          "brin.html#12",
+          "indexes-multicolumn.html#4",
+          "brin.html#2"
+        ],
+        "answer": "A BRIN (Block Range Index) is an index designed for very large tables where certain columns have a natural correlation with their physical location in the table. It works with block ranges, which are groups of physically adjacent pages, and stores summary info for each range. Because it is very small, scanning it adds little overhead compared to a sequential scan, and it can avoid scanning large parts of the table that cannot contain matching tuples. BRIN indexes are lossy, so the executor rechecks returned tuples. [brin.html#0]",
+        "cited": [
+          "brin.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2766,
+        "output_tokens": 166,
+        "cost_usd": 0.0003596
+      },
+      {
+        "id": "q023",
+        "question": "How does the security_barrier option of CREATE VIEW work?",
+        "gold": "sql-createview.html",
+        "shown": [
+          "rules-privileges.html#5",
+          "sql-createview.html#8",
+          "rules-privileges.html#2",
+          "sql-createpolicy.html#10",
+          "sql-alterview.html#1"
+        ],
+        "answer": "A view created with `security_barrier` is secure only in a limited sense: the contents of rows hidden by the view are not passed to possibly-insecure functions [rules-privileges.html#5]. Without this flag, the planner may run a cheap user-defined function before the view's filter, exposing hidden rows [rules-privileges.html#2]. The option can also be changed later with `ALTER VIEW ... SET (security_barrier = ...)` [sql-alterview.html#1].\n\nIt does not fully conceal unseen data. Users may still infer information through `EXPLAIN` output or query run times, so granting any access to the data may be unwise if such covert channels are a concern [rules-privileges.html#5].",
+        "cited": [
+          "rules-privileges.html#5",
+          "rules-privileges.html#2",
+          "sql-alterview.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2490,
+        "output_tokens": 394,
+        "cost_usd": 0.000446
+      },
+      {
+        "id": "q024",
+        "question": "What is a savepoint?",
+        "gold": "sql-savepoint.html",
+        "shown": [
+          "sql-savepoint.html#0",
+          "sql-savepoint.html#1",
+          "tutorial-transactions.html#2",
+          "reference.html#4",
+          "sql-release-savepoint.html#0"
+        ],
+        "answer": "A savepoint is a special mark inside a transaction that allows all commands executed after it was established to be rolled back, restoring the transaction state to what it was at the time of the savepoint [sql-savepoint.html#0].",
+        "cited": [
+          "sql-savepoint.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3196,
+        "output_tokens": 71,
+        "cost_usd": 0.00035509999999999996
+      },
+      {
+        "id": "q025",
+        "question": "How do WITH RECURSIVE queries work?",
+        "gold": "queries-with.html",
+        "shown": [
+          "queries-with.html#1",
+          "queries-with.html#2",
+          "queries-with.html#8",
+          "sql-select.html#5",
+          "queries-with.html#5"
+        ],
+        "answer": "A recursive WITH query has the form non-recursive term, then UNION or UNION ALL, then recursive term. Only the recursive term may refer to the query's own output [queries-with.html#1].\n\nIt is evaluated in these steps [queries-with.html#1]:\n\n1. Evaluate the non-recursive term. For UNION (not UNION ALL), discard duplicates. Put the remaining rows in the result and in a temporary working table.\n2. While the working table is not empty, evaluate the recursive term, using the working table's current contents in place of the self-reference. For UNION, discard duplicates and rows that match earlier result rows. Add the remaining rows to the result and to a temporary intermediate table.\n3. Replace the working table with the intermediate table, then empty the intermediate table.\n\nAlthough the query is written recursively, PostgreSQL evaluates it iteratively [queries-with.html#1]. In the sum-of-1-to-100 example, the working table holds one row per step, and the query stops when the WHERE clause produces no output in step 100 [queries-with.html#2].",
+        "cited": [
+          "queries-with.html#1",
+          "queries-with.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2760,
+        "output_tokens": 572,
+        "cost_usd": 0.000562
+      },
+      {
+        "id": "q026",
+        "question": "How long can a message be in the notification channel feature?",
+        "gold": "sql-notify.html",
+        "shown": [
+          "sql-notify.html#2",
+          "protocol-message-formats.html#10",
+          "libpq-notify.html#0",
+          "sql-listen.html#0",
+          "sql-unlisten.html#0"
+        ],
+        "answer": "The payload, which is the message text sent with a notification, must be shorter than 8000 bytes in the default configuration [sql-notify.html#2]. For larger data, the sources suggest storing it in a database table and sending the record's key instead [sql-notify.html#2].\n\nThe sources don't give a maximum time a notification can wait in the queue. They say the queue holds pending notifications until all listening sessions process them, and that cleanup is blocked while a listening session stays in a long-running transaction [sql-notify.html#2].",
+        "cited": [
+          "sql-notify.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2905,
+        "output_tokens": 320,
+        "cost_usd": 0.0004505
+      },
+      {
+        "id": "q027",
+        "question": "Why does the server write complete copies of pages to the log the first time they change after a checkpoint?",
+        "gold": "runtime-config-wal.html",
+        "shown": [
+          "runtime-config-wal.html#5",
+          "wal-internals.html#1",
+          "runtime-config-wal.html#6",
+          "runtime-config-logging.html#14",
+          "wal-configuration.html#1"
+        ],
+        "answer": "The server writes a full page image on the first change after a checkpoint because a page write in progress during an operating system crash may be only partially completed, leaving a mix of old and new data. Ordinary row-level change records in WAL are not enough to restore such a page after a crash, but a full page image guarantees it can be restored correctly [runtime-config-wal.html#5]. Since WAL replay starts from a checkpoint, logging only the first change after each checkpoint is sufficient [runtime-config-wal.html#5][wal-internals.html#1].",
+        "cited": [
+          "runtime-config-wal.html#5",
+          "wal-internals.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2907,
+        "output_tokens": 282,
+        "cost_usd": 0.0004316999999999999
+      },
+      {
+        "id": "q028",
+        "question": "How do I let only some rows of a table be visible to particular users?",
+        "gold": "ddl-rowsecurity.html",
+        "shown": [
+          "ddl-rowsecurity.html#1",
+          "ddl-rowsecurity.html#10",
+          "ddl-rowsecurity.html#2",
+          "monitoring-stats.html#4",
+          "ddl-rowsecurity.html#3"
+        ],
+        "answer": "Use row security policies. First enable row security on the table with `ALTER TABLE`, then create a policy whose `USING` expression returns true only for the rows a user may see [ddl-rowsecurity.html#1]. For example:\n\n```sql\nALTER TABLE accounts ENABLE ROW LEVEL SECURITY;\n\nCREATE POLICY account_managers ON accounts TO managers\nUSING (manager = current_user);\n```\n\nThis limits members of the `managers` role to rows where `manager` matches their own name [ddl-rowsecurity.html#2]. Only the table owner can enable row security and add policies [ddl-rowsecurity.html#1]. Superusers, roles with `BYPASSRLS`, and table owners normally bypass the policies [ddl-rowsecurity.html#1].",
+        "cited": [
+          "ddl-rowsecurity.html#1",
+          "ddl-rowsecurity.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3126,
+        "output_tokens": 369,
+        "cost_usd": 0.0004971
+      },
+      {
+        "id": "q029",
+        "question": "How can I restore a cluster to a specific moment in time?",
+        "gold": "continuous-archiving.html",
+        "shown": [
+          "continuous-archiving.html#19",
+          "continuous-archiving.html#17",
+          "continuous-archiving.html#12",
+          "app-pg-dumpall.html#1",
+          "pgupgrade.html#9"
+        ],
+        "answer": "The provided sources don't include the steps for restoring to a specific point in time. They cover only part of the process:\n\n- Restore the base backup into an empty cluster data directory, with correct ownership and permissions, and verify tablespace symlinks [continuous-archiving.html#19].\n- You still need all WAL segment files generated during and after the file system backup, plus any relevant WAL history files. You also need to create a `recovery.signal` (or `standby.signal`) and perform recovery as described in Section 25.3.5, which is not included in the sources [continuous-archiving.html#12].\n\nThe sources don't say how to set the target time or how to configure WAL restoration, so I can't give the exact commands from them.",
+        "cited": [
+          "continuous-archiving.html#19",
+          "continuous-archiving.html#12"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2841,
+        "output_tokens": 420,
+        "cost_usd": 0.0004940999999999999
+      },
+      {
+        "id": "q030",
+        "question": "What stops a table's age counter from running out after billions of transactions?",
+        "gold": "routine-vacuuming.html",
+        "shown": [
+          "runtime-config-vacuum.html#8",
+          "routine-vacuuming.html#10",
+          "runtime-config-vacuum.html#7",
+          "routine-vacuuming.html#7",
+          "routine-vacuuming.html#18"
+        ],
+        "answer": "VACUUM's freezing prevents this. VACUUM marks sufficiently old rows as frozen, so other transactions no longer need their inserting XID to judge visibility [runtime-config-vacuum.html#7]. Autovacuum also runs on any table that might contain unfrozen rows with XIDs older than autovacuum_freeze_max_age, even if autovacuum is disabled [routine-vacuuming.html#10]. If that still fails, VACUUM's failsafe is the last resort against wraparound [runtime-config-vacuum.html#8].",
+        "cited": [
+          "runtime-config-vacuum.html#7",
+          "routine-vacuuming.html#10",
+          "runtime-config-vacuum.html#8"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2812,
+        "output_tokens": 570,
+        "cost_usd": 0.0005662
+      },
+      {
+        "id": "q031",
+        "question": "How do I build a new index without blocking writes to the table?",
+        "gold": "sql-createindex.html",
+        "shown": [
+          "indexes-intro.html#2",
+          "sql-createindex.html#2",
+          "sql-reindex.html#5",
+          "sql-createindex.html#7",
+          "sql-altertable.html#12"
+        ],
+        "answer": "Use the CONCURRENTLY option of CREATE INDEX. With this option, PostgreSQL builds the index without taking locks that prevent concurrent inserts, updates, or deletes on the table [sql-createindex.html#2]. It requires two scans of the table and waits for existing transactions that could modify or use the index to finish, so it takes longer overall [sql-createindex.html#2][indexes-intro.html#2].",
+        "cited": [
+          "sql-createindex.html#2",
+          "indexes-intro.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2830,
+        "output_tokens": 141,
+        "cost_usd": 0.0003535
+      },
+      {
+        "id": "q032",
+        "question": "Can I send several client statements to the server without waiting for each reply?",
+        "gold": "libpq-pipeline-mode.html",
+        "shown": [
+          "protocol-flow.html#27",
+          "pgbench.html#18",
+          "app-psql.html#53",
+          "protocol-flow.html#16",
+          "protocol-flow.html#17"
+        ],
+        "answer": "Yes. The extended query protocol supports pipelining, which means sending a series of queries without waiting for earlier ones to complete [protocol-flow.html#16]. Psql and pgbench also offer a pipeline mode for this [app-psql.html#53][pgbench.html#18]. If one step fails, later queries are already in flight, so omit Sync between dependent steps and count ReadyForQuery messages to know when the pipeline is complete [protocol-flow.html#16][protocol-flow.html#17].",
+        "cited": [
+          "protocol-flow.html#16",
+          "app-psql.html#53",
+          "pgbench.html#18",
+          "protocol-flow.html#17"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 3087,
+        "output_tokens": 337,
+        "cost_usd": 0.0004772
+      },
+      {
+        "id": "q033",
+        "question": "How can I see which rows of a table are locked?",
+        "gold": "pgrowlocks.html",
+        "shown": [
+          "pgrowlocks.html#1",
+          "sql-select.html#29",
+          "sql-select.html#28",
+          "explicit-locking.html#4",
+          "fdw-row-locking.html#2"
+        ],
+        "answer": "You can use the pgrowlocks function, which shows a table's row locking information. For example, `SELECT * FROM pgrowlocks('t1');` lists each locked row (as `locked_row`, such as `(0,1)`), along with the locker transaction, lock modes, and process IDs [pgrowlocks.html#1].\n\nNote that it is not guaranteed to give a self-consistent snapshot, since locks may be taken or freed during its execution [pgrowlocks.html#1]. It also does not show row contents; to see those, you can join it to the table on `ctid`, though this is very inefficient [pgrowlocks.html#1].",
+        "cited": [
+          "pgrowlocks.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3124,
+        "output_tokens": 208,
+        "cost_usd": 0.0004164
+      },
+      {
+        "id": "q034",
+        "question": "How can I look at the raw contents of data pages for debugging?",
+        "gold": "pageinspect.html",
+        "shown": [
+          "pageinspect.html#0",
+          "pageinspect.html#1",
+          "pageinspect.html#2",
+          "pgoverexplain.html#0",
+          "pageinspect.html#20"
+        ],
+        "answer": "You can use the **pageinspect** module, which is for low-level debugging and can be used only by superusers. Its `get_raw_page(relname, fork, blkno)` function reads a block of a relation and returns a copy as a `bytea` value. The `fork` argument can be `'main'`, `'fsm'`, `'vm'`, or `'init'`, and `get_raw_page(relname, blkno)` is shorthand for reading the main fork [pageinspect.html#0].\n\nTo interpret the raw page, pass the result to a decoding function:\n\n- `page_header(get_raw_page('pg_class', 0))` shows the fields common to all heap and index pages [pageinspect.html#0][pageinspect.html#1].\n- `heap_page_items(get_raw_page('pg_class', 0))` shows all line pointers on a heap page, along with tuple headers and raw tuple data for in-use line pointers [pageinspect.html#2].",
+        "cited": [
+          "pageinspect.html#0",
+          "pageinspect.html#1",
+          "pageinspect.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2257,
+        "output_tokens": 405,
+        "cost_usd": 0.0004282
+      },
+      {
+        "id": "q035",
+        "question": "How can the server log the plans of slow statements by itself?",
+        "gold": "auto-explain.html",
+        "shown": [
+          "auto-explain.html#0",
+          "auto-explain.html#3",
+          "auto-explain.html#1",
+          "auto-explain.html#4",
+          "auto-explain.html#2"
+        ],
+        "answer": "The `auto_explain` module logs execution plans of slow statements automatically, without running EXPLAIN by hand. Load it into the server, typically by adding `auto_explain` to `session_preload_libraries` or `shared_preload_libraries` in `postgresql.conf` [auto-explain.html#0]. Then set `auto_explain.log_min_duration` to the threshold in milliseconds. The default of -1 disables logging, so this setting must be changed to get any results. For example, `session_preload_libraries = 'auto_explain'` with `auto_explain.log_min_duration = '3s'` logs plans for statements running 3 seconds or longer [auto-explain.html#0].",
+        "cited": [
+          "auto-explain.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2960,
+        "output_tokens": 416,
+        "cost_usd": 0.000504
+      },
+      {
+        "id": "q036",
+        "question": "Which tool upgrades to a new major version without a dump and restore?",
+        "gold": "pgupgrade.html",
+        "shown": [
+          "upgrading.html#1",
+          "upgrading.html#2",
+          "pgupgrade.html#0",
+          "hstore.html#12",
+          "release-18-4.html#0"
+        ],
+        "answer": "**pg_upgrade** upgrades data files to a later major version without the dump/restore that major upgrades usually require [pgupgrade.html#0]. The traditional dump/restore method is slower, and pg_upgrade is the faster alternative [upgrading.html#1].",
+        "cited": [
+          "pgupgrade.html#0",
+          "upgrading.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3071,
+        "output_tokens": 139,
+        "cost_usd": 0.0003766
+      },
+      {
+        "id": "q037",
+        "question": "How can I check an index for corruption?",
+        "gold": "amcheck.html",
+        "shown": [
+          "amcheck.html#6",
+          "app-pgamcheck.html#3",
+          "app-pgamcheck.html#0",
+          "sql-reindex.html#2",
+          "amcheck.html#1"
+        ],
+        "answer": "Use amcheck's `bt_index_check(index regclass, heapallindexed boolean, checkunique boolean)` function, which tests that a B-Tree index respects a range of invariants [amcheck.html#1]. The sources don't include the full example usage.\n\nAlternatively, `pg_amcheck` runs amcheck's checks against databases and supports B-Tree indexes [app-pgamcheck.html#0]. Index checking stops after the first corrupt page [app-pgamcheck.html#3].\n\nIf you find corruption in an index on a user table, you can rebuild it with `REINDEX INDEX` [sql-reindex.html#2].",
+        "cited": [
+          "amcheck.html#1",
+          "app-pgamcheck.html#0",
+          "app-pgamcheck.html#3",
+          "sql-reindex.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2537,
+        "output_tokens": 565,
+        "cost_usd": 0.0005361999999999999
+      },
+      {
+        "id": "q038",
+        "question": "How can I put a table's blocks back in memory after a restart?",
+        "gold": "pgprewarm.html",
+        "shown": [
+          "sql-altersequence.html#2",
+          "sql-truncate.html#0",
+          "app-pgamcheck.html#3",
+          "sql-truncate.html#2",
+          "plperl-under-the-hood.html#3"
+        ],
+        "answer": "The provided sources don't say how to load a table's blocks back into memory after a restart. They cover ALTER SEQUENCE, TRUNCATE, pg_amcheck, and PL/Perl, none of which address this.",
+        "cited": [],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2674,
+        "output_tokens": 170,
+        "cost_usd": 0.0003524
+      },
+      {
+        "id": "q039",
+        "question": "How do I turn rows into columns for a pivot style report?",
+        "gold": "tablefunc.html",
+        "shown": [
+          "tablefunc.html#2",
+          "tutorial-populate.html#0",
+          "sql-select.html#14",
+          "sql-insert.html#0",
+          "queries-select-lists.html#2"
+        ],
+        "answer": "You can use the `crosstab` function, which is provided by the tablefunc module. It takes an SQL query that returns three columns: one row_name column, one category column, and one value column. It then produces a table with the categories laid out across the page. [tablefunc.html#2]\n\nThe output column names and types are defined in the FROM clause of the calling SELECT, for example:\n\n```sql\nSELECT * FROM crosstab('...') AS ct(row_name text, category_1 text, category_2 text);\n```\n\n[tablefunc.html#2]\n\nThe sources do not show the complete query text or the steps to install the tablefunc extension.",
+        "cited": [
+          "tablefunc.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3058,
+        "output_tokens": 343,
+        "cost_usd": 0.0004773
+      },
+      {
+        "id": "q040",
+        "question": "How do I limit how long a query may run?",
+        "gold": "runtime-config-client.html",
+        "shown": [
+          "queries-limit.html#0",
+          "sql-select.html#27",
+          "pgbench.html#6",
+          "queries-union.html#1",
+          "using-explain.html#10"
+        ],
+        "answer": "The provided sources don't say how to limit how long a query may run. They cover LIMIT/OFFSET, which restricts how many rows are returned rather than how long the query takes. The pgbench `-L` option is also unrelated: it only counts and reports transactions that exceed a latency threshold.",
+        "cited": [],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2758,
+        "output_tokens": 285,
+        "cost_usd": 0.0004183
+      },
+      {
+        "id": "q041",
+        "question": "How do I make the server end sessions that sit idle inside an open transaction?",
+        "gold": "runtime-config-client.html",
+        "shown": [
+          "runtime-config-client.html#8",
+          "runtime-config-client.html#7",
+          "server-shutdown.html#0",
+          "monitoring-stats.html#46",
+          "transaction-iso.html#13"
+        ],
+        "answer": "Set the `idle_in_transaction_session_timeout` parameter. It terminates any session that has been idle inside an open transaction for longer than the specified time. A value without units is taken as milliseconds, and the default of zero disables the timeout [runtime-config-client.html#8]. The Serializable isolation docs also recommend this setting for disconnecting lingering \"idle in transaction\" sessions [transaction-iso.html#13].",
+        "cited": [
+          "runtime-config-client.html#8",
+          "transaction-iso.html#13"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3134,
+        "output_tokens": 241,
+        "cost_usd": 0.0004339
+      },
+      {
+        "id": "q042",
+        "question": "Can a replica answer read-only queries while it applies the log?",
+        "gold": "hot-standby.html",
+        "shown": [
+          "different-replication-solutions.html#4",
+          "different-replication-solutions.html#2",
+          "runtime-config-replication.html#11",
+          "glossary.html#8",
+          "runtime-config-wal.html#1"
+        ],
+        "answer": "Yes. A replica can run read-only queries while it applies the log, provided hot standby is active. The `hot_standby` setting controls whether you can connect and run queries during recovery, and its default is on [runtime-config-replication.html#11]. The replication comparison also lists \"Replicas accept read-only queries\" as a feature of hot standby [different-replication-solutions.html#4].",
+        "cited": [
+          "runtime-config-replication.html#11",
+          "different-replication-solutions.html#4"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2747,
+        "output_tokens": 341,
+        "cost_usd": 0.0004452
+      },
+      {
+        "id": "q043",
+        "question": "How does a table split by value ranges let queries skip pieces they do not need?",
+        "gold": "ddl-partitioning.html",
+        "shown": [
+          "sql-select.html#28",
+          "querytree.html#1",
+          "ddl-partitioning.html#1",
+          "ddl-partitioning.html#24",
+          "runtime-config-query.html#12"
+        ],
+        "answer": "A range-partitioned table is divided into partitions whose key ranges don't overlap, and each value belongs to exactly one partition [ddl-partitioning.html#1]. Because each partition's bounds are known, the planner can skip partitions whose ranges cannot match the query's conditions. This works best when the WHERE clause compares the partition key to constants or parameters, since the planner can then prove that some partitions need not be visited [ddl-partitioning.html#24]. For declarative partitioned tables, this behavior is controlled by the enable_partition_pruning parameter [runtime-config-query.html#12].\n\nThe sources do not describe the pruning mechanism in more detail.",
+        "cited": [
+          "ddl-partitioning.html#1",
+          "ddl-partitioning.html#24",
+          "runtime-config-query.html#12"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2934,
+        "output_tokens": 434,
+        "cost_usd": 0.0005103999999999999
+      },
+      {
+        "id": "q044",
+        "question": "How can a function promise it always gives the same result for the same input?",
+        "gold": "xfunc-volatility.html",
+        "shown": [
+          "catalog-pg-proc.html#1",
+          "xfunc-volatility.html#0",
+          "sql-createfunction.html#10",
+          "sql-select.html#10",
+          "sql-expressions.html#5"
+        ],
+        "answer": "A function can declare itself IMMUTABLE, the volatility category for a function that \"cannot modify the database and is guaranteed to return the same results given the same arguments forever\" [xfunc-volatility.html#0]. In the pg_proc catalog this is recorded as provolatile = 'i' [catalog-pg-proc.html#1].",
+        "cited": [
+          "xfunc-volatility.html#0",
+          "catalog-pg-proc.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2835,
+        "output_tokens": 111,
+        "cost_usd": 0.000339
+      },
+      {
+        "id": "q045",
+        "question": "How can I verify that a base backup was not damaged?",
+        "gold": "app-pgverifybackup.html",
+        "shown": [
+          "app-pgbasebackup.html#11",
+          "app-pgverifybackup.html#0",
+          "continuous-archiving.html#16",
+          "app-pgverifybackup.html#4",
+          "app-pgverifybackup.html#3"
+        ],
+        "answer": "Run `pg_verifybackup` against the backup. `pg_basebackup` generates a `backup_manifest` by default (unless you use `--no-manifest`), and `pg_verifybackup` checks the backup against it [app-pgbasebackup.html#11] [app-pgverifybackup.html#0]. For example:\n\n```\n$ pg_basebackup -h mydbserver -D /usr/local/pgsql/data\n$ pg_verifybackup /usr/local/pgsql/data\n```\n\n[app-pgverifybackup.html#4]\n\nUse `-s` (`--skip-checksums`) to skip data file checksum checks, which is faster but still checks file presence and sizes [app-pgverifybackup.html#3]. For tar-format backups, add `-n` (`--no-parse-wal`), because WAL verification supports only plain-format backups [app-pgverifybackup.html#0].\n\nThe sources note that verification cannot catch every problem, so you should also test restores [app-pgverifybackup.html#0].",
+        "cited": [
+          "app-pgbasebackup.html#11",
+          "app-pgverifybackup.html#0",
+          "app-pgverifybackup.html#4",
+          "app-pgverifybackup.html#3"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2742,
+        "output_tokens": 569,
+        "cost_usd": 0.0005587
+      },
+      {
+        "id": "q046",
+        "question": "How do I make the client check the server's certificate and host name?",
+        "gold": "libpq-ssl.html",
+        "shown": [
+          "libpq-ssl.html#1",
+          "ssl-tcp.html#3",
+          "auth-pg-hba-conf.html#11",
+          "ssl-tcp.html#4",
+          "libpq-ssl.html#2"
+        ],
+        "answer": "Set `sslmode` to `verify-full`. libpq then checks the server's certificate chain up to a root certificate on the client and confirms that the host name matches the name in the server certificate. The connection fails if the certificate cannot be verified. [libpq-ssl.html#1]\n\nThe client needs the root certificate in `~/.postgresql/root.crt` (or the file given by `sslrootcert` or `PGSSLROOTCERT`). [libpq-ssl.html#2]",
+        "cited": [
+          "libpq-ssl.html#1",
+          "libpq-ssl.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3079,
+        "output_tokens": 262,
+        "cost_usd": 0.0004389
+      },
+      {
+        "id": "q047",
+        "question": "How do I make a table that skips crash protection so writes are faster?",
+        "gold": "sql-createtable.html",
+        "shown": [
+          "sql-createtable.html#5",
+          "non-durability.html#0",
+          "populate.html#3",
+          "app-pgdump.html#15",
+          "app-initdb.html#6"
+        ],
+        "answer": "You can create an unlogged table by specifying UNLOGGED in CREATE TABLE. Writes to unlogged tables skip the write-ahead log, so they are considerably faster, but they are not crash-safe: the table is automatically truncated after a crash or unclean shutdown, and its contents are not replicated to standby servers [sql-createtable.html#5]. Indexes created on it are unlogged too [sql-createtable.html#5]. This form is not supported for partitioned tables [sql-createtable.html#5].",
+        "cited": [
+          "sql-createtable.html#5"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2893,
+        "output_tokens": 171,
+        "cost_usd": 0.0003748
+      },
+      {
+        "id": "q048",
+        "question": "Which setting makes autovacuum kick in sooner on tables with many updated rows?",
+        "gold": "runtime-config-vacuum.html",
+        "shown": [
+          "runtime-config-vacuum.html#3",
+          "runtime-config-vacuum.html#1",
+          "runtime-config-vacuum.html#2",
+          "runtime-config-vacuum.html#7",
+          "routine-vacuuming.html#10"
+        ],
+        "answer": "Lowering **autovacuum_vacuum_scale_factor** (default 0.2, or 20% of table size) or **autovacuum_vacuum_threshold** (default 50 tuples) makes autovacuum trigger sooner on tables with many updated rows. The trigger is based on the updated or deleted tuple count, so a lower value is reached sooner [runtime-config-vacuum.html#1][runtime-config-vacuum.html#2]. Both can be overridden per table with storage parameters.",
+        "cited": [
+          "runtime-config-vacuum.html#1",
+          "runtime-config-vacuum.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3142,
+        "output_tokens": 671,
+        "cost_usd": 0.0006497
+      },
+      {
+        "id": "q049",
+        "question": "How do I tell the planner how many rows to sample when collecting statistics?",
+        "gold": "runtime-config-query.html",
+        "shown": [
+          "planner-stats.html#0",
+          "row-estimation-examples.html#0",
+          "planner-stats-details.html#0",
+          "sql-analyze.html#3",
+          "multivariate-statistics-examples.html#1"
+        ],
+        "answer": "You don't set a row count directly. ANALYZE's sample size is controlled indirectly through the statistics target. Raise `default_statistics_target` (default 100), or set a per-column target with `ALTER TABLE ... ALTER COLUMN ... SET STATISTICS`. The largest target among the analyzed columns determines how many rows are sampled [sql-analyze.html#3].",
+        "cited": [
+          "sql-analyze.html#3"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2526,
+        "output_tokens": 218,
+        "cost_usd": 0.0003616
+      },
+      {
+        "id": "q050",
+        "question": "What does SQLSTATE 40P01 mean?",
+        "gold": "errcodes-appendix.html",
+        "shown": [
+          "mvcc-serialization-failure-handling.html#0",
+          "ecpg-errors.html#5",
+          "ecpg-errors.html#7",
+          "ecpg-errors.html#6",
+          "app-psql.html#67"
+        ],
+        "answer": "SQLSTATE 40P01 is `deadlock_detected`. The sources say it is a deadlock failure that may be advisable to retry [mvcc-serialization-failure-handling.html#0].",
+        "cited": [
+          "mvcc-serialization-failure-handling.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 3075,
+        "output_tokens": 67,
+        "cost_usd": 0.000341
+      },
+      {
+        "id": "q051",
+        "question": "Which SQLSTATE code is unique_violation?",
+        "gold": "errcodes-appendix.html",
+        "shown": [
+          "errcodes-appendix.html#1",
+          "mvcc-serialization-failure-handling.html#0",
+          "plpgsql-errors-and-messages.html#2",
+          "plpgsql-control-structures.html#16",
+          "plpgsql-errors-and-messages.html#1"
+        ],
+        "answer": "The SQLSTATE code for `unique_violation` is **23505** [mvcc-serialization-failure-handling.html#0]. The PL/pgSQL examples also show that `ERRCODE = 'unique_violation'` and `ERRCODE = '23505'` are equivalent [plpgsql-errors-and-messages.html#1].",
+        "cited": [
+          "mvcc-serialization-failure-handling.html#0",
+          "plpgsql-errors-and-messages.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 3231,
+        "output_tokens": 277,
+        "cost_usd": 0.0004616
+      },
+      {
+        "id": "q052",
+        "question": "What is the error code for serialization_failure?",
+        "gold": "errcodes-appendix.html",
+        "shown": [
+          "mvcc-serialization-failure-handling.html#0",
+          "release-18-6.html#18",
+          "sql-set-transaction.html#0",
+          "release-18-7.html#24",
+          "errcodes-appendix.html#6"
+        ],
+        "answer": "The error code for serialization_failure is SQLSTATE 40001 [mvcc-serialization-failure-handling.html#0] [errcodes-appendix.html#6].",
+        "cited": [
+          "mvcc-serialization-failure-handling.html#0",
+          "errcodes-appendix.html#6"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3331,
+        "output_tokens": 58,
+        "cost_usd": 0.00036209999999999997
+      },
+      {
+        "id": "q053",
+        "question": "What does the wal_compression setting do?",
+        "gold": "runtime-config-wal.html",
+        "shown": [
+          "runtime-config-wal.html#6",
+          "wal-configuration.html#13",
+          "app-pgreceivewal.html#3",
+          "wal-configuration.html#11",
+          "app-pgbasebackup.html#6"
+        ],
+        "answer": "The `wal_compression` setting enables compression of WAL using a specified method. When enabled, the server compresses full page images written to WAL, such as those written during `full_page_writes` or a base backup, and decompresses them during WAL replay. Supported methods are `pglz`, `lz4` (if built with `--with-lz4`), and `zstd` (if built with `--with-zstd`). The value `on` is a historical spelling of `pglz`, and the default is off [runtime-config-wal.html#6].\n\nIt can reduce WAL volume without increasing the risk of unrecoverable corruption, at the cost of extra CPU during WAL logging and replay [runtime-config-wal.html#6].",
+        "cited": [
+          "runtime-config-wal.html#6"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2512,
+        "output_tokens": 268,
+        "cost_usd": 0.0003852
+      },
+      {
+        "id": "q054",
+        "question": "What does jit_above_cost control?",
+        "gold": "runtime-config-query.html",
+        "shown": [
+          "jit-configuration.html#0",
+          "runtime-config-query.html#9",
+          "jit-decision.html#0",
+          "jit-decision.html#2",
+          "runtime-config-query.html#8"
+        ],
+        "answer": "jit_above_cost sets the query cost above which JIT compilation is activated, if JIT is enabled. Performing JIT costs planning time but can accelerate query execution, and setting it to -1 disables JIT compilation [runtime-config-query.html#8]. The default is 100000 [runtime-config-query.html#8].",
+        "cited": [
+          "runtime-config-query.html#8"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2499,
+        "output_tokens": 107,
+        "cost_usd": 0.0003034
+      },
+      {
+        "id": "q055",
+        "question": "What does hot_standby_feedback do?",
+        "gold": "runtime-config-replication.html",
+        "shown": [
+          "logicaldecoding-explanation.html#2",
+          "hot-standby.html#7",
+          "warm-standby.html#12",
+          "warm-standby.html#10",
+          "runtime-config-replication.html#13"
+        ],
+        "answer": "`hot_standby_feedback` tells a hot standby to send feedback to the primary (or upstream standby) about queries running on the standby. This prevents VACUUM from removing rows those queries may still need, which can eliminate query cancellations caused by cleanup records [runtime-config-replication.html#13] [hot-standby.html#7]. The cost is possible table bloat on the primary [runtime-config-replication.html#13] [hot-standby.html#7]. The default is `off` [runtime-config-replication.html#13].",
+        "cited": [
+          "runtime-config-replication.html#13",
+          "hot-standby.html#7"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2840,
+        "output_tokens": 321,
+        "cost_usd": 0.00044449999999999996
+      },
+      {
+        "id": "q056",
+        "question": "What does log_min_duration_statement do?",
+        "gold": "runtime-config-logging.html",
+        "shown": [
+          "runtime-config-logging.html#10",
+          "runtime-config-logging.html#9",
+          "runtime-config-logging.html#8",
+          "runtime-config-logging.html#15",
+          "auto-explain.html#0"
+        ],
+        "answer": "`log_min_duration_statement` causes the duration of each completed statement to be logged if the statement ran for at least the specified amount of time. For example, setting it to 250ms logs all SQL statements that run 250ms or longer. A value of 0 logs all statement durations, and -1 (the default) disables this logging. [runtime-config-logging.html#9]",
+        "cited": [
+          "runtime-config-logging.html#9"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2796,
+        "output_tokens": 179,
+        "cost_usd": 0.00036909999999999997
+      },
+      {
+        "id": "q057",
+        "question": "What does the track_io_timing setting do?",
+        "gold": "runtime-config-statistics.html",
+        "shown": [
+          "runtime-config-statistics.html#2",
+          "monitoring-stats.html#40",
+          "runtime-config-statistics.html#1",
+          "monitoring-stats.html#1",
+          "monitoring-stats.html#42"
+        ],
+        "answer": "`track_io_timing` enables timing of database I/O waits. It is off by default because it repeatedly queries the operating system for the current time, which can add significant overhead on some platforms. The `pg_test_timing` tool can measure that overhead on your system. When enabled, I/O timing appears in `pg_stat_database`, `pg_stat_io` (for non-WAL objects), `pg_stat_get_backend_io()` (for non-WAL objects), `EXPLAIN` with the `BUFFERS` option, `VACUUM` with `VERBOSE`, autovacuum logs, and `pg_stat_statements`. Only superusers and users with the appropriate `SET` privilege can change it [runtime-config-statistics.html#1].",
+        "cited": [
+          "runtime-config-statistics.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3170,
+        "output_tokens": 479,
+        "cost_usd": 0.0005565
+      },
+      {
+        "id": "q058",
+        "question": "What does the pg_stat_statements.track setting control?",
+        "gold": "pgstatstatements.html",
+        "shown": [
+          "pgstatstatements.html#12",
+          "pgstatstatements.html#11",
+          "pgstatstatements.html#0",
+          "pgstatstatements.html#15",
+          "pgstatstatements.html#18"
+        ],
+        "answer": "The `pg_stat_statements.track` setting controls which statements are counted by the module. You can set it to `top` to track only top-level statements (those issued directly by clients), `all` to also track nested statements (such as those invoked within functions), or `none` to disable statement statistics collection. The default is `top`, and only superusers can change it. [pgstatstatements.html#11]",
+        "cited": [
+          "pgstatstatements.html#11"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2113,
+        "output_tokens": 120,
+        "cost_usd": 0.0002713
+      },
+      {
+        "id": "q059",
+        "question": "What is PQsetSingleRowMode for?",
+        "gold": "libpq-single-row-mode.html",
+        "shown": [
+          "libpq-single-row-mode.html#1",
+          "libpq-single-row-mode.html#2",
+          "libpq-pipeline-mode.html#1",
+          "libpq-control.html#1",
+          "libpq-async.html#7"
+        ],
+        "answer": "PQsetSingleRowMode selects single-row mode for the currently executing query. In this mode, each row is returned as its own PGresult with status PGRES_SINGLE_TUPLE, instead of all rows arriving at once [libpq-single-row-mode.html#1]. It must be called immediately after PQsendQuery or a sibling function, before any other operation on the connection, and it returns 1 if the mode was activated or 0 otherwise [libpq-single-row-mode.html#2].",
+        "cited": [
+          "libpq-single-row-mode.html#1",
+          "libpq-single-row-mode.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2755,
+        "output_tokens": 162,
+        "cost_usd": 0.00035649999999999994
+      },
+      {
+        "id": "q060",
+        "question": "What does PQexecParams do?",
+        "gold": "libpq-exec.html",
+        "shown": [
+          "libpq-async.html#1",
+          "libpq-async.html#0",
+          "libpq-exec.html#1",
+          "libpq-async.html#2",
+          "libpq-exec.html#5"
+        ],
+        "answer": "`PQexecParams` is like `PQexec`, but parameter values can be passed separately from the command string, and results can be requested in either text or binary format [libpq-exec.html#1].",
+        "cited": [
+          "libpq-exec.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2497,
+        "output_tokens": 123,
+        "cost_usd": 0.0003112
+      },
+      {
+        "id": "q061",
+        "question": "What does the relkind column of pg_class contain?",
+        "gold": "catalog-pg-class.html",
+        "shown": [
+          "routine-vacuuming.html#13",
+          "catalog-pg-class.html#0",
+          "catalog-pg-class.html#3",
+          "catalog-pg-index.html#0",
+          "catalog-pg-subscription-rel.html#0"
+        ],
+        "answer": "The sources don't define the `relkind` column. They only say that `pg_class` describes many kinds of relations (tables, indexes, sequences, views, materialized views, composite types, and TOAST tables) and refer to \"relkind\" for the details [catalog-pg-class.html#0]. They also show that `relkind` values such as `'r'` and `'m'` identify tables and materialized views, since the example query filters on `c.relkind IN ('r', 'm')` [routine-vacuuming.html#13]. The full list of codes is not in the provided sources.",
+        "cited": [
+          "catalog-pg-class.html#0",
+          "routine-vacuuming.html#13"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2650,
+        "output_tokens": 389,
+        "cost_usd": 0.00045949999999999995
+      },
+      {
+        "id": "q062",
+        "question": "What does the provolatile column of pg_proc mean?",
+        "gold": "catalog-pg-proc.html",
+        "shown": [
+          "catalog-pg-proc.html#1",
+          "catalog-pg-proc.html#0",
+          "catalog-pg-proc.html#3",
+          "catalog-pg-aggregate.html#0",
+          "catalog-pg-proc.html#2"
+        ],
+        "answer": "The `provolatile` column tells whether a function's result depends only on its input arguments or is affected by outside factors. Its values are:\n\n- `i` for \"immutable\" functions, which always return the same result for the same inputs.\n- `s` for \"stable\" functions, whose results (for fixed inputs) do not change within a scan.\n- `v` for \"volatile\" functions, whose results might change at any time. Functions with side effects also use `v`, so calls to them cannot be optimized away. [catalog-pg-proc.html#1]",
+        "cited": [
+          "catalog-pg-proc.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2854,
+        "output_tokens": 226,
+        "cost_usd": 0.0003984
+      },
+      {
+        "id": "q063",
+        "question": "What is the pending_restart column in pg_settings?",
+        "gold": "view-pg-settings.html",
+        "shown": [
+          "view-pg-settings.html#0",
+          "app-pg-ctl.html#7",
+          "view-pg-settings.html#1",
+          "view-pg-settings.html#2",
+          "config-setting.html#5"
+        ],
+        "answer": "The pending_restart column is a boolean: it is true if the value has been changed in the configuration file but needs a restart to take effect, and false otherwise [view-pg-settings.html#0][view-pg-settings.html#1].",
+        "cited": [
+          "view-pg-settings.html#0",
+          "view-pg-settings.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2705,
+        "output_tokens": 73,
+        "cost_usd": 0.000307
+      },
+      {
+        "id": "q064",
+        "question": "What does the fastpath column of pg_locks show?",
+        "gold": "view-pg-locks.html",
+        "shown": [
+          "view-pg-locks.html#5",
+          "pgrowlocks.html#0",
+          "xact-locking.html#0",
+          "view-pg-locks.html#3",
+          "pgrowlocks.html#1"
+        ],
+        "answer": "The `fastpath` column in `pg_locks` indicates whether a lock is a fast-path lock. Fast-path locks are shown with `fastpath = true` [view-pg-locks.html#5]. The sources don't describe what a `false` value means beyond this.",
+        "cited": [
+          "view-pg-locks.html#5"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2399,
+        "output_tokens": 201,
+        "cost_usd": 0.0003404
+      },
+      {
+        "id": "q065",
+        "question": "What does gen_random_uuid return?",
+        "gold": "functions-uuid.html",
+        "shown": [
+          "pgcrypto.html#14",
+          "functions-uuid.html#0",
+          "functions-uuid.html#1",
+          "uuid-ossp.html#1",
+          "uuid-ossp.html#2"
+        ],
+        "answer": "`gen_random_uuid()` returns a `uuid`: a version 4 (random) UUID [functions-uuid.html#0]. An example output is `5b30857f-0bfa-48b5-ac0b-5c64e28078d1` [functions-uuid.html#0].",
+        "cited": [
+          "functions-uuid.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2863,
+        "output_tokens": 245,
+        "cost_usd": 0.00040879999999999996
+      },
+      {
+        "id": "q066",
+        "question": "What does date_trunc do?",
+        "gold": "functions-datetime.html",
+        "shown": [
+          "functions-datetime.html#21",
+          "functions-datetime.html#19",
+          "sql-createstatistics.html#4",
+          "functions-datetime.html#5",
+          "functions-datetime.html#0"
+        ],
+        "answer": "`date_trunc` truncates a timestamp, timestamp with time zone, or interval to a specified precision, such as `hour`, `day`, or `year`. For example, `date_trunc('hour', TIMESTAMP '2001-02-16 20:38:40')` returns `2001-02-16 20:00:00` [functions-datetime.html#21]. With the three-argument form, the truncation is done in the named time zone [functions-datetime.html#5]. It is conceptually similar to the `trunc` function for numbers [functions-datetime.html#19].",
+        "cited": [
+          "functions-datetime.html#21",
+          "functions-datetime.html#5",
+          "functions-datetime.html#19"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2516,
+        "output_tokens": 512,
+        "cost_usd": 0.0005076
+      },
+      {
+        "id": "q067",
+        "question": "What does string_agg do?",
+        "gold": "functions-aggregate.html",
+        "shown": [
+          "functions-aggregate.html#5",
+          "sql-expressions.html#5",
+          "functions-aggregate.html#6",
+          "sql-expressions.html#6",
+          "functions-aggregate.html#4"
+        ],
+        "answer": "string_agg concatenates the non-null input values into a string. Each value after the first is preceded by the corresponding delimiter (if it's not null) [functions-aggregate.html#5]. Its result depends on input order, which can be controlled with an ORDER BY clause within the call [functions-aggregate.html#6].",
+        "cited": [
+          "functions-aggregate.html#5",
+          "functions-aggregate.html#6"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2480,
+        "output_tokens": 102,
+        "cost_usd": 0.000299
+      },
+      {
+        "id": "q068",
+        "question": "What does jsonb_path_query do?",
+        "gold": "functions-json.html",
+        "shown": [
+          "functions-json.html#50",
+          "functions-json.html#25",
+          "functions-json.html#33",
+          "functions-json.html#26",
+          "functions-json.html#32"
+        ],
+        "answer": "`jsonb_path_query` returns the JSON items that a JSON path matches in the target value, one item per row. For example, `select jsonb_path_query(:'json', '$.track.segments[*].HR ? (@ > 130)');` returns a single row, `135` [functions-json.html#32], and the `jsonb_path_query('{\"a\":[1,2,3,4,5]}', '$.a[*] ? (@ >= $min && @ <= $max)', '{\"min\":2, \"max\":4}')` example returns the rows 2, 3, and 4 [functions-json.html#25]. The sources don't include its formal definition, but they show its result type as `setof jsonb` [functions-json.html#26].",
+        "cited": [
+          "functions-json.html#32",
+          "functions-json.html#25",
+          "functions-json.html#26"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2320,
+        "output_tokens": 463,
+        "cost_usd": 0.0004635
+      },
+      {
+        "id": "q069",
+        "question": "What does pg_terminate_backend do?",
+        "gold": "functions-admin.html",
+        "shown": [
+          "functions-admin.html#3",
+          "functions-admin.html#2",
+          "protocol-flow.html#25",
+          "app-postgres.html#7",
+          "hot-standby.html#11"
+        ],
+        "answer": "pg_terminate_backend terminates the session whose backend process has the specified process ID [functions-admin.html#2]. It sends a SIGTERM signal to the backend [functions-admin.html#3]. With a timeout of zero (the default), it returns true whether or not the process actually terminates; with a positive timeout in milliseconds, it waits for termination and returns false with a warning on timeout [functions-admin.html#2].",
+        "cited": [
+          "functions-admin.html#2",
+          "functions-admin.html#3"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2680,
+        "output_tokens": 139,
+        "cost_usd": 0.0003375
+      },
+      {
+        "id": "q070",
+        "question": "What does pg_wal_lsn_diff calculate?",
+        "gold": "functions-admin.html",
+        "shown": [
+          "datatype-pg-lsn.html#0",
+          "functions-admin.html#8",
+          "warm-standby.html#9",
+          "wal-internals.html#0",
+          "pgwalinspect.html#0"
+        ],
+        "answer": "pg_wal_lsn_diff(lsn1, lsn2) calculates the difference in bytes (lsn1 - lsn2) between two write-ahead log locations [functions-admin.html#8]. It can be used with pg_stat_replication or some of the functions in Table 9.97 to get the replication lag [functions-admin.html#8].",
+        "cited": [
+          "functions-admin.html#8"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2722,
+        "output_tokens": 114,
+        "cost_usd": 0.0003292
+      },
+      {
+        "id": "q071",
+        "question": "What does the hostssl record type in pg_hba.conf match?",
+        "gold": "auth-pg-hba-conf.html",
+        "shown": [
+          "auth-pg-hba-conf.html#3",
+          "auth-pg-hba-conf.html#11",
+          "auth-pg-hba-conf.html#1",
+          "auth-pg-hba-conf.html#5",
+          "auth-pg-hba-conf.html#2"
+        ],
+        "answer": "The hostssl record type matches connection attempts made using TCP/IP, but only when the connection is made with SSL encryption [auth-pg-hba-conf.html#3]. To use it, the server must be built with SSL support and SSL must be enabled via the ssl configuration parameter; otherwise the record is ignored except for logging a warning [auth-pg-hba-conf.html#3].",
+        "cited": [
+          "auth-pg-hba-conf.html#3"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2758,
+        "output_tokens": 127,
+        "cost_usd": 0.00033929999999999995
+      },
+      {
+        "id": "q072",
+        "question": "What does ssl_min_protocol_version set?",
+        "gold": "runtime-config-connection.html",
+        "shown": [
+          "runtime-config-connection.html#13",
+          "libpq-connect.html#33",
+          "libpq-connect.html#32",
+          "runtime-config-connection.html#11",
+          "libpq-connect.html#27"
+        ],
+        "answer": "`ssl_min_protocol_version` sets the minimum SSL/TLS protocol version the server will use. Valid values are TLSv1, TLSv1.1, TLSv1.2, and TLSv1.3, and the default is TLSv1.2 [runtime-config-connection.html#13].",
+        "cited": [
+          "runtime-config-connection.html#13"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2944,
+        "output_tokens": 252,
+        "cost_usd": 0.00042040000000000003
+      },
+      {
+        "id": "q073",
+        "question": "What does vacuum_freeze_min_age control?",
+        "gold": "runtime-config-vacuum.html",
+        "shown": [
+          "routine-vacuuming.html#10",
+          "routine-vacuuming.html#9",
+          "runtime-config-vacuum.html#8",
+          "routine-vacuuming.html#11",
+          "routine-vacuuming.html#12"
+        ],
+        "answer": "vacuum_freeze_min_age controls how old an XID value has to be before the rows bearing that XID will be frozen [routine-vacuuming.html#9]. Specifically, it is the cutoff age (in transactions) that VACUUM uses to decide whether to trigger freezing of pages with an older XID [runtime-config-vacuum.html#8].",
+        "cited": [
+          "routine-vacuuming.html#9",
+          "runtime-config-vacuum.html#8"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2763,
+        "output_tokens": 118,
+        "cost_usd": 0.00033529999999999996
+      },
+      {
+        "id": "q074",
+        "question": "What does checkpoint_completion_target do?",
+        "gold": "runtime-config-wal.html",
+        "shown": [
+          "wal-configuration.html#3",
+          "runtime-config-wal.html#10",
+          "continuous-archiving.html#14",
+          "sql-checkpoint.html#0",
+          "hot-standby.html#14"
+        ],
+        "answer": "`checkpoint_completion_target` sets the fraction of the time between checkpoints over which dirty-buffer writes are spread. The I/O rate is adjusted so the checkpoint finishes at that fraction of `checkpoint_timeout`, or before `max_wal_size` is exceeded, whichever comes first. The default of 0.9 spreads I/O evenly across the interval [wal-configuration.html#3][runtime-config-wal.html#10]. Lowering it is not recommended, because it causes more intense I/O during the checkpoint and less I/O afterward [wal-configuration.html#3][runtime-config-wal.html#10].",
+        "cited": [
+          "wal-configuration.html#3",
+          "runtime-config-wal.html#10"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2681,
+        "output_tokens": 304,
+        "cost_usd": 0.00042009999999999997
+      },
+      {
+        "id": "q075",
+        "question": "What does the psql \\watch command do?",
+        "gold": "app-psql.html",
+        "shown": [
+          "app-psql.html#75",
+          "app-psql.html#49",
+          "app-psql.html#55",
+          "release-18.html#16",
+          "app-psql.html#74"
+        ],
+        "answer": "The `\\watch` command repeatedly executes the current query buffer (as `\\g` does) until one of these happens: you interrupt it, the query fails, the optional execution count limit is reached, or the query returns fewer than the minimum number of rows. It waits 2 seconds between executions by default, and you can change that with an interval argument or the `WATCH_INTERVAL` variable. Each result is shown with a header containing the `\\pset title` string (if any), the query start time, and the delay interval. If the query buffer is empty, it re-executes the most recently sent query [app-psql.html#55].",
+        "cited": [
+          "app-psql.html#55"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2931,
+        "output_tokens": 458,
+        "cost_usd": 0.0005221
+      },
+      {
+        "id": "q076",
+        "question": "How do I export a table to a CSV file with a header row?",
+        "gold": "sql-copy.html",
+        "shown": [
+          "sql-copy.html#11",
+          "sql-copy.html#12",
+          "runtime-config-logging.html#22",
+          "sql-copy.html#3",
+          "app-psql.html#46"
+        ],
+        "answer": "To export a table to CSV with a header row, use `COPY` with the CSV format and the `HEADER` option. On output, the first line contains the table's column names [sql-copy.html#3]. The CSV format itself is described in [sql-copy.html#11], but the sources don't show the full command syntax.\n\nAlternatively, in psql, the `csv` output format generates a header line with column names unless `tuples_only` is on [app-psql.html#46].",
+        "cited": [
+          "sql-copy.html#3",
+          "sql-copy.html#11",
+          "app-psql.html#46"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2738,
+        "output_tokens": 400,
+        "cost_usd": 0.00047379999999999997
+      },
+      {
+        "id": "q077",
+        "question": "How do I give a user read access to every table in a schema?",
+        "gold": "sql-grant.html",
+        "shown": [
+          "ddl-schemas.html#4",
+          "ddl-schemas.html#5",
+          "ddl-schemas.html#7",
+          "ddl-schemas.html#1",
+          "view-pg-stats.html#0"
+        ],
+        "answer": "The sources don't say how to grant read access to every table in a schema. They do say that users cannot access objects in a schema they don't own unless the schema owner grants the USAGE privilege on it, and that further privileges may be needed for the specific objects [ddl-schemas.html#4].",
+        "cited": [
+          "ddl-schemas.html#4"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2826,
+        "output_tokens": 304,
+        "cost_usd": 0.00043459999999999994
+      },
+      {
+        "id": "q078",
+        "question": "How can I make a column count up automatically?",
+        "gold": "ddl-identity-columns.html",
+        "shown": [
+          "plpgsql-statements.html#8",
+          "sql-update.html#3",
+          "sql-createstatistics.html#2",
+          "sql-select.html#26",
+          "sql-altertable.html#5"
+        ],
+        "answer": "The provided sources don't say how to make a column count up automatically. They cover dynamic SQL in PL/pgSQL, UPDATE's RETURNING clause, CREATE STATISTICS, SELECT's LIMIT/OFFSET, and ALTER TABLE, but nothing on serial, identity, or sequence columns.",
+        "cited": [],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 3096,
+        "output_tokens": 160,
+        "cost_usd": 0.0003896
+      },
+      {
+        "id": "q079",
+        "question": "What is the difference between char, varchar and text?",
+        "gold": "datatype-character.html",
+        "shown": [
+          "datatype-character.html#1",
+          "btree.html#17",
+          "ecpg-variables.html#4",
+          "typeconv-query.html#1",
+          "datatype-character.html#0"
+        ],
+        "answer": "**char** is fixed-length and blank-padded. Values are padded with spaces to the declared width, and trailing spaces are ignored when comparing two values. Without a length, `char` is equivalent to `character(1)` [datatype-character.html#0] [datatype-character.html#1].\n\n**varchar** (`character varying(n)`) is variable-length with a limit. A shorter string is stored as is, without padding. Trailing spaces are semantically significant [datatype-character.html#0] [datatype-character.html#1].\n\n**text** stores strings of any length. It is PostgreSQL's native string type, and most built-in string functions take or return text [datatype-character.html#0].\n\nStoring a value longer than `char(n)` or `varchar(n)` raises an error unless the excess characters are all spaces. An explicit cast truncates the value instead [datatype-character.html#0].",
+        "cited": [
+          "datatype-character.html#0",
+          "datatype-character.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2373,
+        "output_tokens": 485,
+        "cost_usd": 0.00047979999999999995
+      },
+      {
+        "id": "q080",
+        "question": "How do I change a column's data type?",
+        "gold": "ddl-alter.html",
+        "shown": [
+          "ddl-alter.html#3",
+          "ddl-alter.html#0",
+          "sql-altertable.html#5",
+          "sql-altertable.html#22",
+          "sql-altertable.html#9"
+        ],
+        "answer": "Use `ALTER TABLE` with `ALTER COLUMN ... TYPE`:\n\n```sql\nALTER TABLE products ALTER COLUMN price TYPE numeric(10,2);\n```\n\nThis succeeds only if each existing value can be converted by an implicit cast. For a more complex conversion, add a `USING` clause that computes the new values from the old ones. [ddl-alter.html#3] [sql-altertable.html#5]\n\nThe column's default and constraints are also converted, but that may fail or give surprising results. It's often best to drop constraints on the column before the type change and add back modified ones afterward. [ddl-alter.html#3]",
+        "cited": [
+          "ddl-alter.html#3",
+          "sql-altertable.html#5"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2641,
+        "output_tokens": 278,
+        "cost_usd": 0.0004031
+      },
+      {
+        "id": "q081",
+        "question": "Which transaction isolation level is the default?",
+        "gold": "transaction-iso.html",
+        "shown": [
+          "transaction-iso.html#2",
+          "pgbench.html#32",
+          "sql-set-transaction.html#1",
+          "runtime-config-client.html#5",
+          "transaction-iso.html#9"
+        ],
+        "answer": "The default transaction isolation level is Read Committed [transaction-iso.html#2].",
+        "cited": [
+          "transaction-iso.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2178,
+        "output_tokens": 29,
+        "cost_usd": 0.00023229999999999998
+      },
+      {
+        "id": "q082",
+        "question": "How do I avoid deadlocks?",
+        "gold": "explicit-locking.html",
+        "shown": [
+          "libpq-pipeline-mode.html#5",
+          "sql-merge.html#10",
+          "logicaldecoding-two-phase-commits.html#1",
+          "explicit-locking.html#7",
+          "sql-lock.html#1"
+        ],
+        "answer": "To avoid deadlocks:\n\n- **Acquire locks on multiple objects in a consistent order.** If transactions update rows in the same order, no deadlock occurs. [explicit-locking.html#7] [sql-lock.html#1]\n- **Acquire the most restrictive lock mode first** on an object, if multiple lock modes are involved. [explicit-locking.html#7] [sql-lock.html#1]\n- **Retry transactions that abort due to deadlocks** if you can't verify the ordering in advance. [explicit-locking.html#7]\n- **Order the input to MERGE** with a `source_query` ordering, which can help avoid deadlocks between concurrent transactions. [sql-merge.html#10]\n- **Keep transactions short.** Holding transactions open for long periods makes waiting, and so deadlocks, more likely. [explicit-locking.html#7]",
+        "cited": [
+          "explicit-locking.html#7",
+          "sql-lock.html#1",
+          "sql-merge.html#10"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2918,
+        "output_tokens": 485,
+        "cost_usd": 0.0005342999999999999
+      },
+      {
+        "id": "q083",
+        "question": "How do I set up logical replication quickly?",
+        "gold": "logical-replication-quick-setup.html",
+        "shown": [
+          "logical-replication-quick-setup.html#0",
+          "app-pgcreatesubscriber.html#3",
+          "logical-replication.html#0",
+          "logical-replication.html#1",
+          "logical-replication-config.html#0"
+        ],
+        "answer": "To set up logical replication quickly:\n\n1. On the publisher, set `wal_level = logical` in `postgresql.conf`. The other required settings have defaults that are sufficient for a basic setup. [logical-replication-quick-setup.html#0]\n2. Adjust `pg_hba.conf` to allow replication. The example entry is `host all repuser 0.0.0.0/0 scram-sha-256`, and the values depend on your network and the user you connect with. [logical-replication-quick-setup.html#0]\n3. On the publisher database, create the publication: `CREATE PUBLICATION mypub FOR TABLE users, departments;` [logical-replication-quick-setup.html#0]\n4. On the subscriber database, create the subscription: `CREATE SUBSCRIPTION mysub CONNECTION 'dbname=foo host=bar user=repuser' PUBLICATION mypub;` [logical-replication-quick-setup.html#0]\n\nThis starts replication, which first copies the initial table contents and then replicates incremental changes. [logical-replication-quick-setup.html#0]",
+        "cited": [
+          "logical-replication-quick-setup.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2743,
+        "output_tokens": 507,
+        "cost_usd": 0.0005277999999999999
+      },
+      {
+        "id": "q084",
+        "question": "How do I set up streaming replication to a standby?",
+        "gold": "warm-standby.html",
+        "shown": [
+          "warm-standby.html#7",
+          "warm-standby.html#5",
+          "warm-standby.html#14",
+          "warm-standby.html#4",
+          "warm-standby.html#6"
+        ],
+        "answer": "To set up streaming replication to a standby:\n\n1. **Archive WAL on the primary.** Set up continuous archiving to an archive directory the standby can access [warm-standby.html#4].\n2. **Allow replication connections on the primary.** Create a role and add a `pg_hba.conf` entry with the database field set to `replication`. Set `max_wal_senders` high enough, and set `max_replication_slots` if you will use replication slots [warm-standby.html#4]. Set `listen_addresses` and authentication so the standby can connect [warm-standby.html#7]. The standby must connect as a role with the REPLICATION privilege or as a superuser. A dedicated role with REPLICATION and LOGIN is recommended [warm-standby.html#7].\n3. **Take a base backup** on the primary to bootstrap the standby [warm-standby.html#4].\n4. **Prepare the standby.** Restore the base backup, create a `standby.signal` file in the standby's data directory, and set `restore_command` to copy files from the WAL archive [warm-standby.html#4].\n5. **Set `primary_conninfo`** on the standby to a libpq connection string with the primary's host, port, and user, plus a password if one is required [warm-standby.html#5].\n6. **Start the standby.** It replays the available archived WAL, then connects to the primary. Success is shown by a walreceiver on the standby and a matching walsender on the primary [warm-standby.html#7].\n\nOptionally, set the TCP keepalive settings (`tcp_keepalives_idle`, `tcp_keepalives_interval`, `tcp_keepalives_count`) on the primary so it notices broken connections promptly [warm-standby.html#7].",
+        "cited": [
+          "warm-standby.html#4",
+          "warm-standby.html#7",
+          "warm-standby.html#5"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2403,
+        "output_tokens": 995,
+        "cost_usd": 0.0007378
+      },
+      {
+        "id": "q085",
+        "question": "How large can a single table be?",
+        "gold": "limits.html",
+        "shown": [
+          "lo-intro.html#0",
+          "glossary.html#15",
+          "install-meson.html#14",
+          "install-make.html#15",
+          "limits.html#1"
+        ],
+        "answer": "The sources don't give a maximum table size. They say large tables are split into operating-system files of the segment size, which defaults to 1 gigabyte [install-make.html#15]. They also say each table can hold a theoretical maximum of 2^32 out-of-line (TOAST) values, but the practical limit is significantly lower, and this is typically an issue only for tables holding many terabytes of data [limits.html#1].",
+        "cited": [
+          "install-make.html#15",
+          "limits.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2604,
+        "output_tokens": 302,
+        "cost_usd": 0.00041139999999999997
+      },
+      {
+        "id": "q086",
+        "question": "How many columns can a table have?",
+        "gold": "limits.html",
+        "shown": [
+          "ddl-basics.html#1",
+          "limits.html#1",
+          "indexes-multicolumn.html#0",
+          "sql-createtable.html#40",
+          "infoschema-columns.html#0"
+        ],
+        "answer": "A table can have between 250 and 1600 columns, depending on the column types [ddl-basics.html#1]. The 1600 figure is reduced when the tuple must fit in a single 8192-byte heap page. For example, 1,600 int columns fit, but 1,600 bigint columns do not [limits.html#1]. Dropped columns also count toward the limit [limits.html#1].",
+        "cited": [
+          "ddl-basics.html#1",
+          "limits.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2688,
+        "output_tokens": 222,
+        "cost_usd": 0.00037979999999999996
+      },
+      {
+        "id": "q087",
+        "question": "What is a window function?",
+        "gold": "tutorial-window.html",
+        "shown": [
+          "tutorial-window.html#0",
+          "functions-window.html#0",
+          "glossary.html#19",
+          "tutorial-window.html#2",
+          "tutorial-window.html#5"
+        ],
+        "answer": "A window function performs a calculation across a set of table rows that are somehow related to the current row. Unlike non-window aggregate calls, it does not group rows into a single output row; the rows keep their separate identities [tutorial-window.html#0]. It is invoked with an OVER clause, and it can access more than just the current row of the query result [tutorial-window.html#0][functions-window.html#0].",
+        "cited": [
+          "tutorial-window.html#0",
+          "functions-window.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2111,
+        "output_tokens": 126,
+        "cost_usd": 0.0002741
+      },
+      {
+        "id": "q088",
+        "question": "What does ON DELETE CASCADE do?",
+        "gold": "ddl-constraints.html",
+        "shown": [
+          "ddl-constraints.html#10",
+          "sql-droptable.html#0",
+          "ddl-constraints.html#11",
+          "sql-createtable.html#25",
+          "sql-dropview.html#0"
+        ],
+        "answer": "ON DELETE CASCADE specifies that when a referenced row is deleted, the rows referencing it are automatically deleted as well [ddl-constraints.html#10]. It is appropriate when the referencing table holds something that is a component of the referenced table's object and cannot exist independently, such as order items belonging to an order [ddl-constraints.html#10].",
+        "cited": [
+          "ddl-constraints.html#10"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2810,
+        "output_tokens": 117,
+        "cost_usd": 0.0003395
+      },
+      {
+        "id": "q089",
+        "question": "How do I write a trigger function in PL/pgSQL?",
+        "gold": "plpgsql-trigger.html",
+        "shown": [
+          "pltcl-trigger.html#0",
+          "plpgsql-trigger.html#12",
+          "plpgsql-trigger.html#0",
+          "triggers.html#0",
+          "pltcl-event-trigger.html#0"
+        ],
+        "answer": "In PL/pgSQL, declare the trigger function with no arguments and a return type of `trigger`, created with `CREATE FUNCTION` [plpgsql-trigger.html#0]. Trigger data is available in special variables such as `NEW`, `OLD`, `TG_NAME`, `TG_WHEN`, `TG_LEVEL`, `TG_OP`, and `TG_RELID` [plpgsql-trigger.html#12]. Any arguments given in `CREATE TRIGGER` are passed through `TG_ARGV`, not as function parameters [plpgsql-trigger.html#0].\n\nThe sources do not include a complete PL/pgSQL data-change trigger example, so I can't show the full function body from them.",
+        "cited": [
+          "plpgsql-trigger.html#0",
+          "plpgsql-trigger.html#12"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2424,
+        "output_tokens": 424,
+        "cost_usd": 0.0004544
+      },
+      {
+        "id": "q090",
+        "question": "How do I raise an error from PL/pgSQL?",
+        "gold": "plpgsql-errors-and-messages.html",
+        "shown": [
+          "plpgsql-errors-and-messages.html#2",
+          "pltcl-error-handling.html#0",
+          "plpgsql-porting.html#8",
+          "plpgsql-implementation.html#1",
+          "plpgsql-development-tips.html#4"
+        ],
+        "answer": "Use the `RAISE` statement. For example:\n\n```\nRAISE EXCEPTION 'Unable to create a new job: a job is currently running';\n```\n\n[plpgsql-porting.html#8]\n\nIf you give no condition name or SQLSTATE, the error defaults to `raise_exception` (P0001). If you give no message, the condition name or SQLSTATE becomes the message. [plpgsql-errors-and-messages.html#2]\n\nYou can also name a condition and set the message with `USING`:\n\n```\nRAISE unique_violation USING MESSAGE = 'Duplicate user ID: ' || user_id;\n```\n\n[plpgsql-errors-and-messages.html#2]\n\nYou can use any five-digit or upper-case SQLSTATE code other than 00000. [plpgsql-errors-and-messages.html#2]\n\nA bare `RAISE` with no parameters re-throws the current error, but only inside an `EXCEPTION` clause. [plpgsql-errors-and-messages.html#2]\n\nFor debugging checks, use `ASSERT condition [, message];`. [plpgsql-errors-and-messages.html#2]",
+        "cited": [
+          "plpgsql-porting.html#8",
+          "plpgsql-errors-and-messages.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2875,
+        "output_tokens": 753,
+        "cost_usd": 0.000664
+      },
+      {
+        "id": "q091",
+        "question": "What should my application do when a transaction hits a serialization failure?",
+        "gold": "mvcc-serialization-failure-handling.html",
+        "shown": [
+          "mvcc-serialization-failure-handling.html#0",
+          "applevel-consistency.html#1",
+          "transaction-iso.html#9",
+          "pgbench.html#27",
+          "mvcc-serialization-failure-handling.html#1"
+        ],
+        "answer": "If a transaction fails with a serialization failure (SQLSTATE 40001), the application should retry the whole transaction, including the application logic that decides which SQL to issue and which values to use [mvcc-serialization-failure-handling.html#0]. It's recommended to retry these errors unconditionally [mvcc-serialization-failure-handling.html#0]. A retry may not succeed on the first attempt, so several retries may be needed. If a conflicting prepared transaction is involved, progress may not be possible until that transaction commits or rolls back [mvcc-serialization-failure-handling.html#1].",
+        "cited": [
+          "mvcc-serialization-failure-handling.html#0",
+          "mvcc-serialization-failure-handling.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2615,
+        "output_tokens": 322,
+        "cost_usd": 0.0004225
+      },
+      {
+        "id": "q092",
+        "question": "How do I reload the configuration without restarting the server?",
+        "gold": "app-pg-ctl.html",
+        "shown": [
+          "config-setting.html#3",
+          "view-pg-settings.html#1",
+          "app-pg-ctl.html#2",
+          "app-postgres.html#7",
+          "functions-admin.html#2"
+        ],
+        "answer": "You can reload the configuration without restarting by sending a SIGHUP signal to the server. The easiest ways are running `pg_ctl reload` from the command line or calling the SQL function `pg_reload_conf()` [config-setting.html#3][app-pg-ctl.html#2][functions-admin.html#2]. The main server process then propagates the signal to running server processes so existing sessions adopt the new values [config-setting.html#3]. Parameters with the postmaster context still require a full restart [view-pg-settings.html#1].",
+        "cited": [
+          "config-setting.html#3",
+          "app-pg-ctl.html#2",
+          "functions-admin.html#2",
+          "view-pg-settings.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2920,
+        "output_tokens": 174,
+        "cost_usd": 0.000379
+      },
+      {
+        "id": "q093",
+        "question": "How do I move a standby to become the new primary?",
+        "gold": "app-pg-ctl.html",
+        "shown": [
+          "hot-standby.html#15",
+          "pgupgrade.html#10",
+          "warm-standby-failover.html#1",
+          "warm-standby-failover.html#0",
+          "pgupgrade.html#12"
+        ],
+        "answer": "To move a standby to become the new primary, run `pg_ctl promote` or call `pg_promote()` on the log-shipping standby [warm-standby-failover.html#1].",
+        "cited": [
+          "warm-standby-failover.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2706,
+        "output_tokens": 58,
+        "cost_usd": 0.00029959999999999996
+      },
+      {
+        "id": "q094",
+        "question": "What is the shared_buffers default?",
+        "gold": "runtime-config-resource.html",
+        "shown": [
+          "runtime-config-resource.html#0",
+          "runtime-config-resource.html#8",
+          "runtime-config-resource.html#6",
+          "monitoring-stats.html#39",
+          "pgbuffercache.html#1"
+        ],
+        "answer": "The default for `shared_buffers` is typically 128 megabytes (128MB), but it may be less if your kernel settings don't support that amount, as determined during `initdb` [runtime-config-resource.html#0].",
+        "cited": [
+          "runtime-config-resource.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2878,
+        "output_tokens": 165,
+        "cost_usd": 0.0003703
+      },
+      {
+        "id": "q095",
+        "question": "How can I make the server require a password using SCRAM?",
+        "gold": "auth-password.html",
+        "shown": [
+          "contrib-dblink-connect.html#2",
+          "runtime-config-connection.html#7",
+          "sasl-authentication.html#2",
+          "contrib-dblink-connect.html#1",
+          "preventing-server-spoofing.html#1"
+        ],
+        "answer": "The sources don't say how to configure the server to require SCRAM authentication. They don't cover the `pg_hba.conf` method setting.\n\nThey do show that passwords are stored with SCRAM by default. The `password_encryption` setting controls how passwords are hashed when set with `CREATE ROLE` or `ALTER ROLE`, and it defaults to `scram-sha-256` [runtime-config-connection.html#7]. Also, a connection fails with \"password is required\" when the server does not request a password, so the target server's authentication method must request one [contrib-dblink-connect.html#2].",
+        "cited": [
+          "runtime-config-connection.html#7",
+          "contrib-dblink-connect.html#2"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2768,
+        "output_tokens": 516,
+        "cost_usd": 0.0005348
+      },
+      {
+        "id": "q096",
+        "question": "How do I search text for words regardless of their form?",
+        "gold": "textsearch-dictionaries.html",
+        "shown": [
+          "textsearch-tables.html#0",
+          "textsearch-intro.html#0",
+          "sql-createtsdictionary.html#0",
+          "functions-textsearch.html#3",
+          "pgtrgm.html#7"
+        ],
+        "answer": "Use full text search rather than LIKE or regular expressions. Full text search reduces words to a normalized form, so a query for one form also matches related forms. For example, searching for `friend` with `to_tsvector('english', body) @@ to_tsquery('english', 'friend')` also finds *friends* and *friendly* [textsearch-tables.html#0]. Regular expressions cannot easily handle derived words like these [textsearch-intro.html#0].",
+        "cited": [
+          "textsearch-tables.html#0",
+          "textsearch-intro.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 3007,
+        "output_tokens": 423,
+        "cost_usd": 0.0005122
+      },
+      {
+        "id": "q097",
+        "question": "How do I find the size of a table with its indexes?",
+        "gold": "functions-admin.html",
+        "shown": [
+          "textsearch-tables.html#0",
+          "indexes-partial.html#0",
+          "indexes-index-only-scans.html#4",
+          "functions-admin.html#23",
+          "indexes-index-only-scans.html#1"
+        ],
+        "answer": "Use `pg_total_relation_size(regclass)`. It \"computes the total disk space used by the specified table, including all indexes and TOAST data,\" and it equals `pg_table_size` plus `pg_indexes_size` [functions-admin.html#23].",
+        "cited": [
+          "functions-admin.html#23"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 2429,
+        "output_tokens": 167,
+        "cost_usd": 0.0003264
+      },
+      {
+        "id": "q098",
+        "question": "How do I get the values of inserted rows back from an INSERT?",
+        "gold": "dml-returning.html",
+        "shown": [
+          "sql-insert.html#8",
+          "sql-insert.html#4",
+          "sql-values.html#1",
+          "executor.html#2",
+          "dml-returning.html#1"
+        ],
+        "answer": "Add a `RETURNING` clause to the `INSERT`. It returns results similar to a `SELECT` over the inserted rows, using the columns or expressions you list. Write `*` to return all columns of the inserted row(s) [sql-insert.html#8] [sql-insert.html#4].",
+        "cited": [
+          "sql-insert.html#8",
+          "sql-insert.html#4"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2842,
+        "output_tokens": 162,
+        "cost_usd": 0.0003652
+      },
+      {
+        "id": "q099",
+        "question": "How do I run a block of code without creating a function?",
+        "gold": "sql-do.html",
+        "shown": [
+          "sql-do.html#0",
+          "plpgsql-structure.html#0",
+          "plpgsql-structure.html#1",
+          "plpgsql-control-structures.html#1",
+          "plperl-funcs.html#0"
+        ],
+        "answer": "You can use the DO statement, which executes an anonymous code block (a transient anonymous function in a procedural language) without creating a function [sql-do.html#0]. The code is written as a string literal, with dollar quoting recommended, and the language defaults to plpgsql if LANGUAGE is omitted [sql-do.html#0]. The language must already be installed in the database, and plpgsql is installed by default [sql-do.html#0].\n\nExample: DO $$ BEGIN ... END $$; [sql-do.html#0]",
+        "cited": [
+          "sql-do.html#0"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": true,
+        "input_tokens": 3110,
+        "output_tokens": 171,
+        "cost_usd": 0.00039649999999999993
+      },
+      {
+        "id": "q100",
+        "question": "How do I initialise a new cluster with data checksums?",
+        "gold": "app-initdb.html",
+        "shown": [
+          "creating-cluster.html#3",
+          "checksums.html#0",
+          "creating-cluster.html#1",
+          "creating-cluster.html#0",
+          "pgupgrade.html#17"
+        ],
+        "answer": "By default, data checksums are enabled, so running `initdb` normally initializes the cluster with them:\n\n```\n$ initdb -D /usr/local/pgsql/data\n```\n\n[checksums.html#0] [creating-cluster.html#1]\n\nThe sources say checksums can be disabled at initdb time, but they don't name the option that enables them explicitly. You can confirm the state afterward with `SHOW data_checksums;` [checksums.html#0]",
+        "cited": [
+          "checksums.html#0",
+          "creating-cluster.html#1"
+        ],
+        "cited_only_shown": true,
+        "cited_gold_page": false,
+        "input_tokens": 2532,
+        "output_tokens": 357,
+        "cost_usd": 0.0004317
+      }
+    ],
+    "seconds": 175.04849120904692
+  },
+  "environment": {
+    "date": "2026-12-29T17:13:46+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "6a653438589d110312884df2a16def0f2087a7a5",
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "bm25s": "0.3.17",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cachetools": "7.3.6",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "deprecation": "2.1.0",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kernels": "0.19.3",
+      "lance-namespace": "0.13.0",
+      "lance-namespace-urllib3-client": "0.13.0",
+      "lancedb": "0.42.1",
+      "litellm": "1.115.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "multidict": "7.3.0",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "sentence-transformers": "6.3.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sniffio": "1.3.1",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "what": "Runs before step 1's paid run. Their job folders were deleted; these numbers were read from the trial result before that.",
+  "runs": [
+    {"date": "2026-12-30", "task": "terminal-bench/build-pmars", "outcome": "errored before any model call: mini-swe-agent's install crashed (uv python install segfaulted under QEMU emulation of x86)", "cost_usd": 0.0},
+    {"date": "2026-12-30", "task": "terminal-bench/build-pmars", "outcome": "ran after Rosetta was turned on; not solved", "input_tokens": 724067, "output_tokens": 23404, "cost_usd": 0.0841, "cost_limit_usd": 0.5}
+  ]
+}

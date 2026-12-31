@@ -36,6 +36,8 @@ def main() -> None:
         "runs": len(runs),
         "pass_rate_per_run": scores,
         "noise_band": band,
+        # a trial that errors (for example the agent's install failing) counts as not solved
+        "errored_per_run": [sum(t["errored"] for t in j.values()) for j in jobs],
         "total_cost_usd": cost,
         "versions": bench.versions(),
     }
