@@ -12,6 +12,8 @@ Tier 1 and Tier 2 of most labs need an NVIDIA GPU. I rent one on Google Cloud fo
 
    Every machine `gcp.sh` makes is spot, deletes itself if Google takes it back, and deletes itself after `MAX_RUN` (default 12 hours) whatever happens, so a forgotten machine cannot keep charging for days ([Google's docs on limiting a VM's run time](https://cloud.google.com/compute/docs/instances/limit-vm-runtime)). If a zone has no capacity (`ZONE_RESOURCE_POOL_EXHAUSTED`), try another zone or region.
 
+   Deleting also removes the disk, with any checkpoints on it. For a run of several hours, such as lab 04's Tier 1, `TERMINATION_ACTION=STOP gpu/gcp.sh create ...` makes a preempted machine (or one that reaches `MAX_RUN`) stop instead and keep its disk; `gpu/gcp.sh start NAME` starts it again, and running the same step again resumes it. Don't run `setup` again on it, because that replaces the copy of the repo and its `outputs/`. A stopped machine still pays for its disk until it is deleted.
+
 2. Copy the repo there and install uv:
 
    ```bash
@@ -62,7 +64,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 01 GPU | one H100, with Nsight Systems | about 5 GPU-hours | not written |
 | 02 Attention | one H100 with 80 GB | 4 to 6 h | not written |
 | 03 MoE | one H100 | 5 to 7 h | not written |
-| 04 Pretraining | one GPU | about 8 GPU-hours | not written |
+| 04 Pretraining | one GPU (I plan an A100 40GB) | about 8 GPU-hours | written, not run |
 | 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | not written |
 | 06 Serving | one H100 | 5 to 8 h | not written |
 | 07 Post-training | one H100 | 8 to 12 GPU-hours | not written |

@@ -67,6 +67,14 @@ Running datatrove's `LanguageFilter`, `GopherRepetitionFilter`, `GopherQualityFi
 
 The brief says one or two shards of "about 1 GB each". One FineWeb parquet shard is 2.15 GB (about 974,000 pages) and one Common Crawl WET file is 107 MB (about 34,500 pages), listed on the Hub and at data.commoncrawl.org on 27 December 2026. Lab 04 uses one FineWeb shard and three WET files (103,483 pages, 323 MB compressed).
 
+### Lab 04: Tier 1's model sizes don't fit the course's estimate of about 8 GPU-hours (2026-12-31)
+
+The brief trains five models from 10 M to 150 M parameters at 20 tokens per parameter and then one twice the largest. With sizes of 10, 20, 40, 75, 150 and 300 M that is about 12 B training tokens and 6 N D = 1.4 × 10^19 FLOPs. At 35% of an A100's peak bfloat16 throughput (312 TFLOPs, a utilisation I assume, not one I measured) that is about 37 hours; an H100 at 25% would take about 16 hours, and it would need about 50% to reach 8 hours. The 300 M model alone needs 6 B tokens of filtered text, which is about thirty FineWeb shards through Tier 0's classifier. Lab 04 keeps the design and scales the sizes down to 9.05, 14.0, 20.7, 33.8 and 53.6 M parameters and a test model of 105.0 M (1.96 times the largest), which needs 2.1 B tokens and, by the same estimate, about 5.4 hours of A100 training for steps 6 and 7. `./run.sh plan` in lab 04 prints the numbers. Step 8's rewriting is also scaled down, from 100 M to 40 M tokens (about 1 hour instead of about 2.3 on an A100 at a vLLM speed I assume).
+
+### Lab 04: vLLM 0.36.0 needs numpy below 2.5 (2026-12-31)
+
+Step 8 rewrites text with vLLM 0.36.0, the newest on PyPI on 31 December 2026. It pins `torch==2.14.0` and `numba==0.65.0`, and numba 0.65.0 requires `numpy<2.5`, so `uv lock` fails with lab 04's numpy 2.5.5. Lab 04's Tier 1 environment (`labs/04-pretraining/tier1/`) pins numpy 2.4.6 and torch 2.14.0, and puts vLLM in a dependency group, `rewrite`, that only step 8's generation installs. The main environment keeps numpy 2.5.5 and gets the CPU build of torch 2.14.0 for the Tier 1 tests. I read the pins from vLLM's metadata on PyPI; `uv lock --project labs/04-pretraining/tier1` resolves 245 packages, with CUDA 13.0 runtime libraries (`nvidia-cuda-runtime` 13.0.96), which need NVIDIA driver 580 or newer, the driver on the image `gpu/gcp.sh` uses.
+
 ### Lab 19: IFEval's checkers need `lm-eval[ifeval]` and nltk's punkt data (2026-12-27)
 
 The lab's pyproject asked for `lm-eval==0.4.13`. `from lm_eval.tasks.ifeval import utils` then fails on `langdetect` and `immutabledict`, which lm-eval lists only under its `ifeval` extra ([lm-eval 0.4.13 `pyproject.toml`](https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.13/pyproject.toml)). Lab 19 pins `lm-eval[ifeval]==0.4.13`. The checkers also need nltk's `punkt_tab` data; lm-eval's `instructions_util.py` downloads it when first imported, so the first run of step 2 needs the network once.
@@ -236,6 +244,22 @@ The held-out set is 3,000 pages from FineWeb-Edu's CC-MAIN-2023-50 file, while t
 ### Lab 04's pipeline runs on 4 of the shard's 8 pieces (2026-12-27)
 
 The token file needs 64 M tokens of the filtered corpus, and 4 pieces (487,000 pages) give 88.0 M, so I stopped the first run after four pieces to save about 20 minutes. MinHash therefore sees one half of one shard.
+
+### Lab 04's Tier 1 corpus runs Tier 0's classifier but not its datatrove stages (2026-12-31)
+
+Tier 1 needs about 2.1 B tokens of filtered text, built on the GPU machine from pinned FineWeb shards with Tier 0's code (step 3's classifier on 50,000 of FineWeb-Edu's labels, the top 20% of each shard, Tier 0's tokenizer code). In Tier 0 the datatrove stages removed 1.3% of FineWeb's pages and were the slow part (about 35 minutes for half a shard on my Mac), so for a dozen shards they would cost hours of a GPU machine's time. `corpus.py` skips them by default; `--datatrove` runs the three per-page filters, and has not run. Every model trains on the start of one token file, so the corpus only has to be as large as the largest run.
+
+### Lab 04's Tier 1 learning rate and batch size come from DeepSeek LLM's fits, checked by a sweep (2026-12-31)
+
+A single learning rate for all sizes would favour some sizes and push points off the line. Lab 04 uses the fits in section 3.1 of the DeepSeek LLM paper (https://arxiv.org/abs/2401.02954), learning rate 0.3118 C^-0.125 and batch 0.2920 C^0.3271 tokens, which I read in the paper's HTML version on 31 December 2026. DeepSeek's C is non-embedding FLOPs per token (attention included) times tokens; lab 04 puts its own 6 N D in, and its three smallest runs (1e16 to 5e16 FLOPs) are below the range the fits come from (1e17 to 2e19, the paper says), so step 6 first trains two sizes at 0.5, 1 and 2 times that rate and uses the best multiplier for every size. The main fit is a straight line in log-log (two parameters); the fit with an irreducible loss is reported next to it, because five points over 1.5 decades of compute pin down three parameters poorly.
+
+### Lab 04's step 8 rewrites with Qwen2.5-1.5B-Instruct (2026-12-31)
+
+The brief says a small open model. Qwen2.5-1.5B-Instruct is Apache 2.0, not gated, has no thinking mode to switch off, and vLLM supports it; it is pinned to commit 989aa79 of its Hub repo. I chose 1.5 B over 0.5 B for the quality of the rewrites, at about three times the generation time (my guess). The prompts are my own.
+
+### gpu/gcp.sh can stop a preempted machine instead of deleting it (2026-12-31)
+
+Every machine `gcp.sh` made deleted itself when Google took it back, and its disk with it, so the checkpoints of a long run were lost. `TERMINATION_ACTION=STOP gpu/gcp.sh create ...` makes it stop instead (also when `MAX_RUN` ends), and `gpu/gcp.sh start NAME` starts it again. The default stays DELETE. A stopped machine is still billed for its disk until it is deleted.
 
 ### Lab 16 writes its own masked diffusion code instead of starting from the MDLM repo (2026-12-27)
 

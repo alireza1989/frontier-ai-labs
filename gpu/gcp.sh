@@ -7,6 +7,7 @@
 #   gpu/gcp.sh run    NAME LAB STEP [ARGS]  start ./run.sh STEP in labs/LAB in the background
 #   gpu/gcp.sh log    NAME LAB              the last lines of that run's log
 #   gpu/gcp.sh fetch  NAME LAB              copy labs/LAB/results/ back into this checkout
+#   gpu/gcp.sh start  NAME                  start a VM that was stopped (TERMINATION_ACTION=STOP)
 #   gpu/gcp.sh delete NAME                  delete the VM (and its disk)
 #   gpu/gcp.sh list                         the VMs this project has running
 #
@@ -14,7 +15,10 @@
 # use another. Every VM is spot, deletes itself if Google takes it back, and deletes itself after
 # MAX_RUN (default 12h) whatever happens, so a forgotten machine cannot keep charging for days
 # (https://cloud.google.com/compute/docs/instances/limit-vm-runtime).
-# Spot machines can be stopped at any time: steps that run for hours save checkpoints.
+# Spot machines can be stopped at any time: steps that run for hours save checkpoints. Those are
+# on the VM's disk, which DELETE removes with it; for a long run, create the VM with
+# TERMINATION_ACTION=STOP so a preempted VM stops instead, keeps its disk (still billed for the
+# disk), and `start` brings it back for a rerun that resumes. Delete it yourself when done.
 set -euo pipefail
 
 ZONE_DEFAULT=us-central1-a
@@ -22,6 +26,7 @@ IMAGE_FAMILY=common-cu129-ubuntu-2404-nvidia-580 # NVIDIA driver 580, CUDA 12.9
 IMAGE_PROJECT=deeplearning-platform-release
 DISK_GB=${DISK_GB:-200}
 MAX_RUN=${MAX_RUN:-12h}
+TERMINATION_ACTION=${TERMINATION_ACTION:-DELETE}
 REMOTE=frontier-ai-labs
 
 zone_of() {
@@ -43,7 +48,7 @@ case "${1:-}" in
             --zone "$zone" \
             --machine-type "$machine" \
             --provisioning-model SPOT \
-            --instance-termination-action DELETE \
+            --instance-termination-action "$TERMINATION_ACTION" \
             --max-run-duration "$MAX_RUN" \
             --maintenance-policy TERMINATE \
             --image-family "$IMAGE_FAMILY" \
@@ -85,6 +90,10 @@ case "${1:-}" in
         gcloud compute scp --zone "$(zone_of "$name")" --recurse \
             "$name:$REMOTE/labs/$lab/results/*" "$(dirname "$0")/../labs/$lab/results/"
         ;;
+    start)
+        name=${2:?name}
+        gcloud compute instances start "$name" --zone "$(zone_of "$name")"
+        ;;
     delete)
         name=${2:?name}
         gcloud compute instances delete "$name" --zone "$(zone_of "$name")" --quiet
@@ -93,7 +102,7 @@ case "${1:-}" in
         gcloud compute instances list --format="table(name,zone.basename(),machineType.basename(),status,creationTimestamp)"
         ;;
     *)
-        sed -n '2,16p' "$0"
+        sed -n '2,21p' "$0"
         exit 2
         ;;
 esac

@@ -10,14 +10,14 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 - Tier 0 steps 1 to 5 are written and ran on my Mac (M1 Pro, 16 GB, MLX and CPU) on 27 December 2026. The twins are smaller than the brief asks for: 17.1 M parameters and 48 M tokens each, where the brief says 20 to 30 M parameters and about 300 M tokens. I made them smaller so both finish in about 80 minutes on this machine.
 - Step 3 trained its main classifier on free labels (see step 3). The LLM labelling (`./run.sh label`) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`, for $0.18, and a classifier trained on its 2,000 labels is compared with the others in step 3. With a first labelling run that failed and a small check ($0.13 together, `results/dev_runs.json`), the labelling cost $0.31.
-- Tier 1 (steps 6 to 8) is not written. It needs a GPU, and every GPU step waits until I have one.
+- Tier 1 (steps 6 to 8) is written and has not run. It needs an NVIDIA GPU (I plan one A100 40GB). Only its tests and a tiny smoke run on my Mac's CPU (`FLAB_SMALL=1`, which writes to `outputs/`, not `results/`) have run. The model sizes are smaller than the brief's, because the brief's sizes do not fit the course's time estimate (see step 6).
 
 ## Hardware
 
 | Tier | What it needs | Course estimate |
 |---|---|---|
 | Tier 0 | A laptop with about 9 GB of free disk. Apple silicon for the twins (the code uses MLX). An LLM API key only for the labelling step. | $0, 8 to 10 h |
-| Tier 1 | One rented GPU. | about 8 GPU-hours, $15 to 40 |
+| Tier 1 | One NVIDIA GPU. I plan an A100 40GB (Google Cloud `a2-highgpu-1g`, spot) and about 200 GB of disk. | about 8 GPU-hours, $15 to 40 |
 
 On my M1 Pro, step 2 took about 35 minutes, step 4 about 90 minutes (a learning-rate check, then the two twins), and steps 1, 3 and 5 a few minutes each. Other programs on the machine (a virtual machine and several GB of swap in use by other apps) were running the whole time, so the timings are what I got on a busy laptop, not the best case. The twin training peaks at 3.5 GB of memory.
 
@@ -25,7 +25,7 @@ The twins can only run on Apple silicon as written. The model in `gpt.py` is MLX
 
 Code the course points to as a reference (read, not installed by `uv sync`): karpathy/nanoGPT and datatrove's `examples/fineweb.py`. My GPT follows nanoGPT's layout.
 
-Tier 1 runs on rented hardware in its own environment, because its packages pin a CUDA build of torch. It is not written.
+Tier 1 runs on rented hardware in its own environment, `tier1/` (Linux on x86-64 only), because it needs the CUDA build of torch 2.14.0 and, for step 8, vLLM 0.36.0. vLLM pins torch 2.14.0 and, through numba 0.65.0, numpy below 2.5, so `tier1/` has numpy 2.4.6 where the main environment has 2.5.5. vLLM is in a dependency group of its own (`rewrite`), which only step 8's generation installs. The main environment has the CPU build of the same torch, for the tests and the smoke runs.
 
 Steps that call a model API read the key from the provider's environment variable, such as `ANTHROPIC_API_KEY`. Never put a key in a file in this repo. Only `label` calls an API.
 
@@ -39,7 +39,7 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 `uv sync` uses Python 3.12 and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
 
-Pinned packages: datatrove 0.11.0, fasttext-numpy2-wheel 0.9.2, scikit-learn 1.10.0, mlx 0.33.0 (macOS only), tokenizers 0.23.3, numpy 2.5.5, pyarrow 27.0.0, matplotlib 3.11.2, litellm 1.115.0, and the extra packages datatrove's filters import (see `NOTES.md`). The brief's `fasttext-wheel` does not work with numpy 2, so this lab uses `fasttext-numpy2-wheel`; `NOTES.md` has the details and links.
+Pinned packages (main environment): datatrove 0.11.0, fasttext-numpy2-wheel 0.9.2, scikit-learn 1.10.0, mlx 0.33.0 (macOS only), tokenizers 0.23.3, numpy 2.5.5, pyarrow 27.0.0, matplotlib 3.11.2, litellm 1.115.0, torch 2.14.0 (the CPU build on Linux), and the extra packages datatrove's filters import (see `NOTES.md`). The brief's `fasttext-wheel` does not work with numpy 2, so this lab uses `fasttext-numpy2-wheel`; `NOTES.md` has the details and links.
 
 Every step downloads what it needs into `outputs/data/` (ignored by git, about 9 GB for everything) and writes its result to `results/`. Nothing downloaded or trained is committed.
 
@@ -60,6 +60,12 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `hellaswag.py` | HellaSwag scoring by ending log-probability | `pick` |
 | `leaks.py` | The 13-word overlap index | `shingles` |
 | `step1.py` to `step5.py` | Run a step: print a table, write the result files | none |
+| `scaling.py` | Tier 1's model sizes, C = 6 N D, the learning-rate and batch rule, both scaling-law fits, the time estimates | `compute_6nd`, `fit_power_law`, `fit_with_floor` |
+| `corpus.py` | Tier 1's corpus: more FineWeb shards through Tier 0's classifier, the tokenizer, the token files | none |
+| `torch_gpt.py` | The small GPT in PyTorch (the same design as `gpt.py`) | `CausalSelfAttention.forward` |
+| `trainer.py` | Tier 1's training loop: batches, AdamW, evaluation, checkpoints and resuming | none |
+| `rewrite.py` | Step 8: chunks, the two prompts, generation with vLLM, and the mixes | `mix` |
+| `plan.py`, `step6.py` to `step8.py` | Print the plan; run a Tier 1 step | none |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
 
@@ -68,7 +74,7 @@ FLAB_CODE=starter ./run.sh step4   # runs starter/step4.py until it reaches a TO
 FLAB_CODE=starter ./run.sh test    # runs the same tests against your code
 ```
 
-Step 3 needs `select_top`. Step 4 needs `lr_at`, `tokens_to_reach`, `pick` and the two GPT functions. Step 5 needs `shingles`. Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results. `./run.sh <step>` with `FLAB_SMALL=1` runs a step at a tiny size (a few thousand pages, 150 k tokens) in about a minute; that is what `scripts/run_all.sh` does, and it writes to `outputs/solution-small/`, not to `results/`.
+Step 3 needs `select_top`. Step 4 needs `lr_at`, `tokens_to_reach`, `pick` and the two GPT functions. Step 5 needs `shingles`. Steps 6 and 7 need `lr_at`, `compute_6nd`, the two fits and `CausalSelfAttention.forward`; step 8 also needs `mix`. Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results. `./run.sh <step>` with `FLAB_SMALL=1` runs a step at a tiny size (a few thousand pages, 150 k tokens) in about a minute; that is what `scripts/run_all.sh` does, and it writes to `outputs/solution-small/`, not to `results/`.
 
 ## Steps
 
@@ -198,14 +204,81 @@ Result: `results/step5_leaks.json`. Check: the search runs on the evaluation set
 
 ### Tier 1 · One rented GPU
 
+Status of all three steps: not run yet. They need one NVIDIA GPU. I plan an A100 40GB on Google Cloud (`a2-highgpu-1g`, $2.20 an hour on spot), with about 200 GB of disk. Every hour and dollar figure in this section is an estimate, not a measurement: `./run.sh plan` prints them, from an assumed 35% of the A100's peak bfloat16 throughput (25% for an H100) and an assumed vLLM speed. When the steps have run, the result files will have the real tokens per second, and this section will use those.
+
+By that estimate the whole of Tier 1 takes about 7 to 8 hours on one A100 40GB, about $17 on spot: the data step (my guess is 30 to 60 minutes; I have nothing to base it on but the smoke run), step 6 about 1.9 hours of training, step 7 about 3.5 hours, step 8 about 1 hour (nearly all of it generation), and some minutes per model for torch.compile and evaluation. An H100 would take less than half the training time by the same estimate, but it costs three times as much an hour, so at the utilisation I assume it comes out about the same or dearer, and one-GPU H100 machines on Google Cloud are sold as spot or flex-start only. So I recommend the A100 40GB; the largest model fits in 40 GB with micro-batches of 32 sequences (not measured yet).
+
+How to run it on a fresh machine (`gpu/README.md` has the general steps):
+
+```bash
+TERMINATION_ACTION=STOP gpu/gcp.sh create lab04 a2-highgpu-1g us-central1-a
+gpu/gcp.sh setup lab04
+gpu/gcp.sh run lab04 04-pretraining step6     # data, the learning-rate check, five models, the fit
+gpu/gcp.sh log lab04 04-pretraining           # repeat until it prints the prediction
+gpu/gcp.sh run lab04 04-pretraining step7     # the 105 M model and the comparison
+gpu/gcp.sh run lab04 04-pretraining step8     # rewriting with vLLM, then three models
+gpu/gcp.sh fetch lab04 04-pretraining
+gpu/gcp.sh delete lab04
+```
+
+The first run of `uv run --project tier1` installs torch with its CUDA libraries, and step 8 adds vLLM; that takes some minutes and several GB. `TERMINATION_ACTION=STOP` makes Google stop the spot machine if it takes it back, instead of deleting it with its disk. Then `gpu/gcp.sh start lab04` and the same `run` command carry on where it stopped: the data step skips finished shards, a model with a result file is skipped, and a model that was cut off resumes from its last checkpoint (one every 5% of its steps). Don't run `setup` again on a stopped machine; it replaces the copy, `outputs/` with the data and checkpoints included. A stopped machine still pays for its disk, so delete it when the run is done.
+
+On a laptop, `FLAB_SMALL=1 ./run.sh step6` (then `step7`, `step8`) runs the same code at a toy size in about a minute or less each, on the CPU or (the default on a Mac) MPS: 20,000 pages of one shard, models of 38 k to 430 k parameters, a 2,048-token vocabulary, 2 tokens per parameter, and a stand-in for the rewriting model that only reformats the text. It writes to `outputs/solution-small/`. Its numbers mean nothing; it only shows that the steps run from start to end.
+
+**The corpus.** Steps 6 to 8 share one corpus, which step 6 builds first (`solution/corpus.py`). Step 7's model trains on 2.1 B tokens, and every model trains on the start of the same token file, so the corpus has to hold 2.1 B tokens of filtered text, about twenty times what Tier 0 made. It is built on the GPU machine from scratch with Tier 0's code: FineWeb shards of the same crawl (CC-MAIN-2024-10) at the pinned commit, step 3's fastText classifier trained on 50,000 of FineWeb-Edu's published labels, and the top 20% of each shard by its score. A 16,384-token BPE (Tier 0's tokenizer code) is trained on the kept pages of the first shard. The first 5,000 kept pages of that shard are held out, and the first 4 M tokens of them are the validation set of every Tier 1 model. The step downloads shards until it has enough tokens; at about 190 M kept tokens a shard (my estimate, from the 810 words per kept page in Tier 0 and a guess of 1.2 tokens a word), that is 11 or 12 shards, about 25 GB.
+
+What I left out: step 2's datatrove stages. In Tier 0 they removed 1.3% of FineWeb's pages, because FineWeb already went through filters of the same kinds and a MinHash deduplication within its crawl, and they took about 35 minutes for half a shard on my Mac. For a dozen shards that would be many hours of the GPU machine's CPU time, by my estimate. The classifier, which does nearly all of the filtering here, takes a few minutes a shard. `./run.sh step6 --datatrove` runs the three per-page filters before the classifier anyway; I have not run it.
+
 #### Step 6 · Fit a scaling law
-Status: not written. Needs: one rented GPU. It is in `gpu/BACKLOG.md`.
+
+Status: not run yet. Needs: one NVIDIA GPU; on an A100 40GB about 1.9 hours of training plus the data step (estimate). Run: `./run.sh step6`
+
+Check: Use C = 6 × parameters × tokens for compute. The five points on a log-log plot should fall close to a straight line; one that does not usually had a bad learning rate.
+
+The brief asks for five models from 10 M to 150 M parameters at 20 tokens per parameter (the Chinchilla ratio), and a test model twice the largest. That is about 12 B tokens of training and 1.4 × 10^19 FLOPs, which by my estimate is about 37 hours on one A100, or about 16 hours on an H100 at the utilisation I assume, far over the course's "about 8 GPU-hours". So I scaled the sizes down until steps 6 and 7 together fit in about 5.4 hours of A100 training (estimate), with the same design otherwise:
+
+| Model | layers | width | heads | parameters | tokens (20 per parameter) | batch (sequences of 512) | steps | C = 6 N D |
+|---|---|---|---|---|---|---|---|---|
+| A | 6 | 256 | 4 | 9.05 M | 181 M | 128 | 2,762 | 9.8e15 |
+| B | 7 | 320 | 5 | 14.0 M | 280 M | 128 | 4,278 | 2.4e16 |
+| C | 8 | 384 | 6 | 20.7 M | 413 M | 128 | 6,304 | 5.1e16 |
+| D | 8 | 512 | 8 | 33.8 M | 677 M | 256 | 5,163 | 1.4e17 |
+| E | 11 | 576 | 9 | 53.6 M | 1.07 B | 256 | 8,172 | 3.4e17 |
+| F (step 7) | 13 | 768 | 12 | 105.0 M | 2.10 B | 512 | 8,013 | 1.3e18 |
+
+These numbers come from `scaling.py` (`./run.sh plan` prints them), not from a run. The parameter count is every parameter once, including the token embedding, which is also the output layer, so its matrix multiply is part of 6 N. F has 1.96 times E's parameters. The fit spans 1.5 decades of compute and step 7 is 0.6 decades beyond the last point.
+
+The model is Tier 0's GPT rewritten in PyTorch (`solution/torch_gpt.py`): nanoGPT's layout, a context of 512 tokens, tied embeddings, AdamW (0.9, 0.95, weight decay 0.1 on the matrices), gradient clipping at 1.0, Tier 0's schedule (linear warm-up for 5% of the steps, cosine decay to a tenth), bfloat16 autocast and torch.compile.
+
+Learning rate and batch size: a single learning rate for all sizes would favour some sizes and put others off the line, which is what the brief warns about. I took the peak learning rate and the batch size from the fits in the DeepSeek LLM paper (section 3.1): learning rate 0.3118 × C^-0.125 and batch 0.2920 × C^0.3271 tokens, the batch rounded to a power of two of sequences. That gives 3.1e-3 for A down to 1.7e-3 for F, and batches of 65 k to 262 k tokens. Those fits come from DeepSeek's models, data and schedule, at 1e17 to 2e19 FLOPs (my three smallest models are below that), so step 6 checks them first: it trains A and C at 0.5, 1 and 2 times that learning rate and uses the multiplier with the lowest mean validation loss for every size, F included. If the best multiplier is at the edge of that grid, the result file says so. `--no-sweep` skips the check and uses 1.
+
+The fit: validation loss (nats per token on the fixed 4 M held-out tokens) against C = 6 N D, as a straight line on log-log axes, loss = a × C^-b. That is the main fit and the one step 7 judges, because it is what the brief's check describes and because five points over 1.5 decades cannot pin down three parameters well. Step 6 also fits loss = e + a × C^-b, with an irreducible loss e, and reports its prediction next to the main one. A curve with a floor bends upward in log-log, so if there is a floor the straight line will predict too low a loss for F. The result file also gives each point's distance from the line in percent.
+
+Results it writes: `results/step6_corpus.json` (shards, pages kept, the classifier's held-out scores, tokens, timings), `results/step6_runs/<model>_lr<multiplier>.json` (each model's settings, loss curve, final losses on the validation set and the FineWeb-Edu pages, tokens per second, peak memory), `results/step6_scaling.json` (the sweep, the points, both fits and the predictions for F) and `results/step6_scaling.png`.
 
 #### Step 7 · Test the prediction
-Status: not written. Needs: one rented GPU. It is in `gpu/BACKLOG.md`.
+
+Status: not run yet. Needs: one NVIDIA GPU, after step 6; on an A100 40GB about 3.5 hours (estimate). Run: `./run.sh step7`
+
+This trains F, 105 M parameters on 2.1 B tokens, with the same recipe and the learning-rate multiplier step 6 chose, and compares its validation loss with the loss step 6 wrote down before F was trained. The course's bar is within 2% of the measured loss. It also reports the error of the fit with a floor, and the line refitted with F as a sixth point, for information. It stops if `scaling.py` was changed since step 6, so the prediction and the run are for the same model.
+
+Results it writes: `results/step7_F.json` (the run), `results/step7_prediction.json` (measured and predicted losses, the errors in percent and whether each is within 2%) and `results/step7_prediction.png`.
+
+Not done: one seed per model, so I will have no measure of the run-to-run spread, which matters next to a 2% bar.
 
 #### Step 8 · Try rewriting
-Status: not written. Needs: one rented GPU, and an API for the rewriting. It is in `gpu/BACKLOG.md`.
+
+Status: not run yet. Needs: one NVIDIA GPU, after step 6 has built the corpus; on an A100 40GB about 1 hour (estimate), nearly all of it generation. Run: `./run.sh step8` (or `--tokens N` to change the size)
+
+Check: Keep total tokens equal across the three mixes, so the only change is the share of rewritten text. Automated: `test_mixes_have_equal_tokens_and_the_asked_share_of_rewritten_text`, and the step records `equal_tokens_in_every_mix`.
+
+The step cuts training pages into chunks of up to 350 words, at paragraph breaks, and has Qwen2.5-1.5B-Instruct (Apache 2.0, not gated, pinned to a commit in `solution/rewrite.py`) rewrite them in order with vLLM's offline batch API, even chunks as an FAQ and odd chunks as a tutorial, with my own two prompts (in `rewrite.py` and the result file). It rewrites until the rewrites hold as many tokens as each model trains on, and also rewrites the chunks of 300 validation pages, as a held-out set of rewritten text. Then it trains three copies of model A on exactly the same number of tokens, with 0%, 30% and 100% of them rewritten. The rewritten part of a mix takes the first chunks and the original part takes chunks after them, so no chunk is in a mix twice; the training loop shuffles the blocks, so the two parts are mixed. Each model is scored on step 6's validation set (original filtered pages), the FineWeb-Edu pages and the held-out rewrites.
+
+Smaller than the brief: the brief rewrites 100 M tokens. My default is 40 M, about 1 hour of generation on an A100 if vLLM makes about 12,000 output tokens a second with this model (a guess); 100 M would take about 2.3 hours at that speed. Each mix trains on 40 M tokens, one pass, so even the 100% mix sees no text twice, and model A gets about 4 tokens per parameter, under the Chinchilla 20, the same for all three mixes. Rewriting runs in its own process before training, so vLLM has released the GPU, and it resumes: finished rewrites are kept in a file and skipped on a rerun.
+
+Results it writes: `results/step8_rewrite.json` (the model and commit, the prompts, chunks rewritten, how many hit the output limit, tokens in and out, seconds and output tokens per second, and three rewrites next to their originals to read), `results/step8_runs/rewritten_<share>.json`, `results/step8_mixes.json` and `results/step8_mixes.png`.
+
+Not done: HellaSwag (Tier 0's 17 M-parameter twins scored close to chance, and model A is smaller), a check of the rewrites' faithfulness beyond reading the three examples, and more than one seed.
 
 ## Lab checks
 
@@ -213,12 +286,12 @@ The course's success criteria for the whole lab.
 
 - [x] A table of documents kept at each pipeline stage. Step 2.
 - [x] A loss gap between the filtered and unfiltered twins, stated in tokens of extra training it is worth. Step 4: 1.87 nats on held-out FineWeb-Edu pages, worth about 45 M of 48 M tokens, with the caveats above (one seed, and the gap bundles the pipeline, the classifier and the source).
-- [ ] A scaling-law prediction that lands within 2% of the measured loss. Not written, needs a GPU.
-- [ ] A one-paragraph verdict on whether rewritten text helped at your scale. Not written, needs a GPU.
+- [ ] A scaling-law prediction that lands within 2% of the measured loss. Written (steps 6 and 7), not run yet; needs a GPU.
+- [ ] A one-paragraph verdict on whether rewritten text helped at your scale. Written (step 8), not run yet; needs a GPU.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/`, the same ones CI runs. There are 55, and they take about 5 seconds. They download nothing, call no API and need no trained model. The GPT tests skip themselves where MLX is not installed. Against the starter, the ones that test the TODO functions fail until you write them (21 do). They check:
+`./run.sh test` runs the tests in `tests/`, the same ones CI runs. There are 85, and they take about 5 seconds. They download nothing, call no API and need no trained model or GPU. The MLX GPT tests skip themselves where MLX is not installed. Against the starter, the ones that test the TODO functions fail until you write them (35 do). They check:
 
 - The classifier (`classifier.py`): labels from scores, that `select_top` keeps the right share in the original order and breaks ties toward the earlier page, and precision at a share.
 - The schedule and the gap (`twins.py`): the learning rate warms up, peaks and ends at a tenth and never rises after the warm-up; `tokens_to_reach` interpolates, returns nothing when the loss is never reached, and handles a curve that starts below it; the batches are shifted by one token, one pass sees every token once, and a batch depends only on the step and the seed; token files have the exact count.
@@ -227,8 +300,9 @@ The course's success criteria for the whole lab.
 - The leak search (`leaks.py`): fewer than 13 words give no shingles, a text of n words gives n minus 12, case and punctuation do not matter, a planted text is found with its source named, 12 shared words are not enough, and an unrelated page has no overlap.
 - The labelling (`label.py`, `llm.py`): the prompt, parsing a score from a reply, the budget stop and an unpriced model, all against a fake model.
 - The pipeline's stats reader and the data helpers, that no result file contains a home folder path or the machine's user name, and that every starter module imports.
+- Tier 1 (`test_tier1.py`), from the brief's checks: C = 6 N D for a run; the five sizes grow and the step 7 model has 1.8 to 2.2 times the largest one's parameters; every run gets 20 tokens per parameter in whole batches; the parameter count in `scaling.py` matches the PyTorch model; the straight-line fit recovers the exponent of synthetic power-law points (exactly, and within 0.005 with noise), and the fit with a floor recovers its floor and exponent; the 2% bar; the three mixes have exactly the same number of tokens and the asked share of rewritten tokens, and no chunk appears in a mix in both forms; chunks keep every word and stay under the limit. For the PyTorch model: later tokens do not change earlier logits, the untrained loss is about the log of the vocabulary, the targets are the inputs shifted by one, a few dozen steps on the CPU lower the loss, and a run stopped after a checkpoint resumes to the same final loss as a run that was not stopped.
 
-Not tested: the steps themselves end to end (I ran them), the datatrove stages (their own tests cover them), and the numbers in the README (they come from the result files).
+Not tested: the steps themselves end to end (I ran Tier 0's; Tier 1's have only had the `FLAB_SMALL=1` smoke run on a CPU), anything on CUDA (bfloat16, torch.compile, fused AdamW, memory), vLLM, the datatrove stages (their own tests cover them), and the numbers in the README (they come from the result files).
 
 ## Results
 
@@ -243,6 +317,10 @@ Not tested: the steps themselves end to end (I ran them), the datatrove stages (
 | `step4_lr_check.json` | Step 4 `--lr-check` |
 | `step4_filtered.json`, `step4_unfiltered.json`, `step4_twins.json`, `step4_twins.png` | Step 4 |
 | `step5_leaks.json` | Step 5, including the loss on the pages without overlap |
+| `step6_corpus.json`, `step6_runs/`, `step6_scaling.json`, `step6_scaling.png` | Step 6 (not run yet) |
+| `step7_F.json`, `step7_prediction.json`, `step7_prediction.png` | Step 7 (not run yet) |
+| `step8_rewrite.json`, `step8_runs/`, `step8_mixes.json`, `step8_mixes.png` | Step 8 (not run yet) |
+| `gpu_runs.json` | The machine, hours and cost of the Tier 1 run (not run yet) |
 
 Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field in a result file is the last commit before the run, marked dirty when the code that produced it was not committed yet; `label_llm.json` and `step3_classifier_llm.json` record a clean commit. The trained models are not saved. The only paid step is `label`: $0.18 for the committed run and $0.31 with the runs before it.
 
@@ -251,7 +329,10 @@ Each JSON file has two parts: `result`, the numbers the step measured and its se
 - A control twin on a random sample of FineWeb, which would separate the classifier's value from FineWeb's. Also a second seed.
 - All 8 pieces of the FineWeb shard, or more than one shard.
 - The full size of the brief for the twins.
-- Steps 6 to 8.
+- Running steps 6 to 8. They are written and have only had a tiny smoke run on a CPU.
+- Tier 1 at the brief's sizes (10 M to 150 M parameters and a 300 M test model). Mine are 9 M to 54 M and 105 M; see step 6.
+- Rewriting 100 M tokens in step 8; the default is 40 M.
+- Step 2's datatrove stages on Tier 1's shards (`--datatrove` runs the three per-page filters, and has not run); HellaSwag for the Tier 1 models; more than one seed per model.
 
 ## Links
 
@@ -264,3 +345,7 @@ Each JSON file has two parts: `result`, the numbers the step measured and its se
 - fastText: https://fasttext.cc/
 - nanoGPT: https://github.com/karpathy/nanoGPT
 - HellaSwag: https://huggingface.co/datasets/Rowan/hellaswag
+- Chinchilla (Hoffmann et al. 2022), the 20 tokens per parameter: https://arxiv.org/abs/2203.15556
+- DeepSeek LLM (2024), the learning-rate and batch-size fits in section 3.1: https://arxiv.org/abs/2401.02954
+- vLLM: https://github.com/vllm-project/vllm
+- Qwen2.5-1.5B-Instruct: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct

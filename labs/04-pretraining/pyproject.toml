@@ -17,6 +17,9 @@ dependencies = [
     "huggingface-hub==2.8.0",
     "matplotlib==3.11.2",
     "litellm==1.115.0",
+    # Tier 1's model and training loop, on the CPU here: the tests and the FLAB_SMALL=1 smoke
+    # runs of steps 6 to 8 use it. Tier 1 itself runs in tier1/, with the CUDA build.
+    "torch==2.14.0",
     # What datatrove's filters and dedup stages import but its base install does not
     # include (orjson, nltk, fasteners, regex, ftfy, spacy), and xxhash below 4. See NOTES.md.
     "orjson==3.13.0",
@@ -37,6 +40,14 @@ environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]
 
 [tool.uv.sources]
 flab = { path = "../../common", editable = true }
+# On Linux, take torch from PyTorch's CPU-only index so `uv sync` doesn't download several GB
+# of CUDA libraries. macOS wheels on PyPI already include MPS support. See NOTES.md.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
