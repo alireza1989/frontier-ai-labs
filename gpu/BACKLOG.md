@@ -34,7 +34,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 5 to 8 | One H100 | about 6 GPU-hours, $15–30 | not written |
 | [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 9 (Mercury 2's API; needs no GPU but costs a few dollars and an Inception Labs key) | An API key | a few dollars, per the course | not written; I have not checked the API's docs or prices yet |
 | [16-diffusion-lm](../labs/16-diffusion-lm/) | 2 | 10 and 11 | 2 to 8 GPUs | not given | not written |
-| [17-world-models](../labs/17-world-models/) | 1 | 5 to 8 | One A100 or H100 class GPU | about 6 GPU-hours, $10–30 | not written |
+| [17-world-models](../labs/17-world-models/) | 1 | 5 to 8 (steps 5 to 7 on one GPU with 40 GB or more, I plan an A100 40 GB; step 8 on one L4) | One A100 or H100 class GPU | about 6 GPU-hours, $10–30 | written, not run |
 | [17-world-models](../labs/17-world-models/) | 2 | 9 and 10 | One 8-GPU node for a day | about $150–300 | not written |
 | [18-robots](../labs/18-robots/) | 1 | 5 to 7 (step 7 needs an SO-101 arm, optional) | One GPU for 4 to 6 hours | about $15–25, 4–6 h | not written |
 | [19-continual](../labs/19-continual/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |

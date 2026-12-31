@@ -10,7 +10,8 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 - Tier 0 steps 1 and 2 are written and ran on my Mac (M1 Pro, 16 GB, MPS and CPU) on 26 December 2026 (the result files say 27 December, in UTC). Their automated checks pass. Step 2 also has the `ae_check` run that explains one design choice.
 - Tier 0 steps 3 and 4 (the simulated SQL tool) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`: step 3 for $0.0017, step 4 in 28 minutes for $0.21. Two development runs at a small size came first, $0.10 together (`results/dev_runs.json`), so this lab has spent about $0.31.
-- Tier 1 and Tier 2 (steps 5 to 10) are not written. They need a GPU, and every GPU step waits until I have one.
+- Tier 1 (steps 5 to 8) is written and has not run. Steps 5 to 7 need a rented GPU with 40 GB or more, step 8 any NVIDIA GPU; "Running Tier 1 on a rented machine" below says what I plan to rent and what I expect it to cost. Before renting anything I ran step 8's `--smoke` mode on my Mac's CPU, which checks the code path with DreamerV3's tiny debug networks; that is a check, not a result.
+- Tier 2 (steps 9 and 10) is not written.
 
 ## Hardware
 
@@ -21,6 +22,11 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 | Tier 2 | One 8-GPU node for a day. | one 8-GPU node for a day, about $150–300 |
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
+
+For Tier 1 I picked the cheapest machines that can run each step at the brief's settings (720p for Matrix-Game, DreamerV3's default model for step 8):
+
+- Steps 5 to 7 need one GPU with at least 40 GB and a machine with at least 64 GB of RAM (Matrix-Game's README asks for 64 GB). Loading the pipeline puts the 13 GB video model, the 11 GB text encoder and two VAEs on the GPU at once (sizes from the files on the Hub), so a 24 GB L4 is too small. An A100 40 GB (Google Cloud's a2-highgpu-1g, 85 GB of RAM) is the cheapest fit and one of the GPU kinds Matrix-Game says it tested. An H100 would be faster and closer to the paper's setup, but costs about three times as much per hour as an A100 on spot.
+- Step 8 needs any NVIDIA GPU that holds DreamerV3's default model, which I expect an L4 (24 GB) to do. That is my estimate; it has not run.
 
 Everything I ran used the M1 Pro: step 1 and the world-model training in step 2 on MPS, PPO and the imagined environment on the CPU. The code also takes `--device cpu` and `--device cuda`; I ran `cpu` only in the small runs of `scripts/run_all.sh` (a few minutes) and never ran `cuda`. A virtual machine from another application was using about three CPU cores for the whole time, so the times below are slower than an idle Mac would give.
 
@@ -38,9 +44,14 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, gymnasium[box2d] 1.4.0 (Box2D 2.3.10 comes as a prebuilt wheel, so no SWIG or compiler), minigrid 3.3.0, matplotlib 3.11.2, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
-On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries. Tier 1 has its own environments (below), which install the GPU builds.
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: crafter 1.8.3, DreamerV3 and Matrix-Game 3.0 (both from git). Their setup scripts are not written yet.
+Tier 1 runs in two environments of its own, each a uv project that `./run.sh` uses for its steps, because their packages clash with Tier 0's and with each other:
+
+- `tier1-matrixgame/` (steps 5 to 7, Linux on x86-64 only): the versions Matrix-Game 3.0's `requirements.txt` pins, which are not the course's: torch 2.10.0 and torchvision 0.25.0 (the CUDA 13.0 builds from PyTorch's index), transformers 4.57.3, diffusers 0.36.0, numpy 2.2.6, safetensors 0.7.0, plus FlashAttention 2.8.3 from its project's prebuilt wheel for that torch, and `opencv-python-headless` in place of `opencv-python` (there is no screen on the rented machine). Matrix-Game itself is not a package: the steps download its repository at commit 51913b2 into `vendor/` (which git ignores), and the model from the Hugging Face Hub (`Skywork/Matrix-Game-3.0` at revision d4c84ef, about 44 GB without the base model, Apache-2.0, not gated). `./run.sh mg-download` does both and nothing else.
+- `tier1-dreamer/` (step 8): JAX 0.4.33 with numpy 1.26.4, the versions DreamerV3's `requirements.txt` pins (`jax[cuda12]` on Linux, the CPU build on a Mac), crafter 1.8.3 and DreamerV3's other requirements except the Atari ones. DreamerV3 is downloaded at commit e01491f into `vendor/`. Crafter draws its frames with numpy and Pillow, so it needs no display.
+
+Every model and dataset revision is pinned, and none of the downloads needs a Hugging Face login. `NOTES.md` lists what in Matrix-Game's and DreamerV3's own instructions I did not follow, and why.
 
 Steps 3 and 4 call a model API through litellm and read the key from the provider's environment variable, such as `ANTHROPIC_API_KEY`. Never put a key in a file in this repo. They stop unless you pass `--model`, they stop when the cost passes `--budget-usd`, and `--dry-run` prints an estimated cost and calls nothing. Their result files record the model id, the tokens and the dollar cost.
 
@@ -58,6 +69,12 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `sqlworld.py` | The real SQL environment: a seeded shop database, 200 tasks, a read-only runner | `same_result` |
 | `sqlsim.py`, `llm.py`, `fidelity.py`, `sqlcommon.py` | The simulator, the agent loop, the cost meter, and the scores of step 4 | none |
 | `step1.py` to `step4.py`, `ae_check.py` | Run a step: train or call, print a table, write the result files | none |
+| `camera.py` | Steps 6 and 7: Matrix-Game's action rule and camera geometry, repeated in numpy; the scripted paths | none |
+| `mg.py` | Steps 5 to 7: Matrix-Game 3.0's own pipeline, driven from Python with scripted actions and a clock | none |
+| `memory.py` | Step 6: the graffiti's box, its DINOv2 similarity, the failure rule | `return_similarity`, `failures` |
+| `flow.py` | Step 7: RAFT optical flow and its summaries | `flow_stats`, `judge_clip` |
+| `dreamer.py`, `dreamer_train.py` | Step 8: start DreamerV3 with a time limit, read its imagined rollouts | `split_openloop`, `horizon_errors` |
+| `pictures.py`, `step5.py` to `step8.py` | Contact sheets; run a Tier 1 step | none |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
 
@@ -66,7 +83,7 @@ FLAB_CODE=starter ./run.sh step1   # runs starter/step1.py until it reaches a TO
 FLAB_CODE=starter ./run.sh test    # runs the same tests against your code
 ```
 
-Step 1 needs all of `worldmodel.py`'s TODOs. Step 2 needs `ppo.py` and `world_model_loss`. Steps 3 and 4 need `same_result` (and an API key). Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results.
+Step 1 needs all of `worldmodel.py`'s TODOs. Step 2 needs `ppo.py` and `world_model_loss`. Steps 3 and 4 need `same_result` (and an API key). Steps 6, 7 and 8 need their files' TODOs, and stop at them only after the GPU work, so write them and run `FLAB_CODE=starter ./run.sh test` before renting a machine. Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results.
 
 ## Steps
 
@@ -186,27 +203,96 @@ What it leaves out: one model, one run of 3 samples per task, and an agent that 
 
 ### Tier 1 · One rented GPU
 
+None of these steps has run. Everything below says what the code does and how it will be checked; there are no measured numbers yet.
+
+#### Running Tier 1 on a rented machine
+
+Status: not run yet. I plan two spot machines on Google Cloud with `gpu/gcp.sh` (see `gpu/README.md`), which can run at the same time. Both are created with `TERMINATION_ACTION=STOP`, so that if Google takes one back it stops and keeps its disk (the 44 GB download, the finished trials and DreamerV3's checkpoints) instead of deleting it. A stopped machine still pays for its disk, so I delete each one when its steps are done. If a zone has no capacity, another zone or region works the same way.
+
+```bash
+# Steps 5 to 7: one A100 40 GB
+TERMINATION_ACTION=STOP gpu/gcp.sh create lab17-mg a2-highgpu-1g us-central1-a
+gpu/gcp.sh setup lab17-mg                                     # copies the committed repo, installs uv
+gpu/gcp.sh run lab17-mg 17-world-models mg-download           # about 44 GB into the Hugging Face cache
+gpu/gcp.sh log lab17-mg 17-world-models                       # wait until it prints two folders
+gpu/gcp.sh run lab17-mg 17-world-models step5 --smoke         # one 4-chunk video: checks the install
+gpu/gcp.sh run lab17-mg 17-world-models mg-all                # steps 5, 6 and 7, one after the other
+gpu/gcp.sh fetch lab17-mg 17-world-models                     # copies results/ back
+gpu/gcp.sh delete lab17-mg
+
+# Step 8: one L4
+TERMINATION_ACTION=STOP gpu/gcp.sh create lab17-dreamer g2-standard-8 us-central1-a
+gpu/gcp.sh setup lab17-dreamer
+gpu/gcp.sh run lab17-dreamer 17-world-models step8 --smoke    # 3 minutes of the debug config on the GPU
+gpu/gcp.sh run lab17-dreamer 17-world-models step8            # 4 hours of training, then the analysis
+gpu/gcp.sh fetch lab17-dreamer 17-world-models
+gpu/gcp.sh delete lab17-dreamer
+```
+
+`run` starts the command in the background and returns; `log` shows the last lines of its log. Start the next command only when the previous one has finished. If a machine is taken back, `gpu/gcp.sh start <name>` and the same `run` command carry on: every step skips the work it has saved in `outputs/`, and step 8 resumes from DreamerV3's last checkpoint. Don't run `setup` again on a restarted machine: it replaces the repo folder, and with it `outputs/` and `vendor/`.
+
+My estimate of the cost, before any run: 1.5 to 2 hours of the A100 machine (the download, four model loads and about 380 chunks of video) at $2.20 an hour on spot, and about 4.5 hours of the L4 machine at $0.51, so roughly $6 to $7 in all. The course estimates 6 GPU-hours and $10 to $30. I'll record the real hours and cost in `results/gpu_runs.json`.
+
 #### Step 5 · Run an open interactive world model
 
-Status: not run yet. Needs: one A100 or H100. Run: `./run.sh step5`
+Status: not run yet. Needs: one NVIDIA GPU with 40 GB or more, 64 GB of RAM, Linux on x86-64; I plan one A100 40 GB. Run: `./run.sh mg-download` once, then `./run.sh step5` (`--smoke` makes one short video first, as a check).
 
 Check: The Matrix-Game 3.0 README reports about 40 fps at 720p for the 5B model with its int8 and light VAE options, and says A and H series GPUs were tested. Matrix-Game 4.0 (October 2026) keeps game state in a real engine, so the memory test here targets 3.0.
 
+What it does: Matrix-Game 3.0 turns a picture, a text prompt and a keyboard and mouse input for every frame into video at 1,280 × 704, one chunk at a time: 57 frames, then 40 per chunk, each chunk denoised in 3 steps by a diffusion transformer and then decoded by a VAE. `solution/mg.py` builds Matrix-Game's own pipeline (the one its `generate.py` uses) and calls it from Python, with four changes made from outside its code, all listed at the top of `mg.py`: my actions instead of its random ones, the plain frames instead of an MP4 with the keys drawn on it, no `exit()` at the end, and the text encoder moved off the GPU once the prompts are encoded. Step 5 makes the same 12-chunk video (497 frames) of demo picture 001 with its prompt, seed 42 and the pipeline's own random actions, in four settings:
+
+| Setting | Diffusion transformer | VAE decoder |
+|---|---|---|
+| `readme` | int8 attention projections | MG-LightVAE, pruned by 50% (the README command's options) |
+| `paper_vae` | int8 | MG-LightVAE v2, pruned by 75% (the report's speed table) |
+| `full_vae` | int8 | the original Wan2.2 VAE |
+| `no_int8` | bf16 | MG-LightVAE v2 |
+
+How it is measured: the clock stops after every chunk's decode, with the GPU synchronised, so a chunk's time is everything from the end of one chunk to the end of the next. CUDA events around each call of the diffusion transformer split out its share. Frames per second are counted over chunks 3 to 12: the first chunk is a different size and compiles the int8 kernels, and the VAE decoder is compiled during the second. For latency: the model turns a chunk's actions into all 40 of its frames at once, so the first frame that shows an action appears one chunk time after it. I report that chunk time as the per-frame latency, and the chunk time divided by 40 as the time per frame. The result file also has every chunk's time, the peak GPU memory, the model's load time and its parameter count.
+
+Comparing with the paper: the 40 fps is not a one-GPU number. Matrix-Game's technical report (section 3.4, section 5.2.3 and Table 1 of `assets/pdf/report.pdf` at commit 51913b2) measured it with 8 GPUs running the diffusion transformer and a ninth only decoding, with FlashAttention 3 on H-series GPUs and MG-LightVAE at 75% pruning. Table 1 also gives 27.38 fps without int8, 25.79 without MG-LightVAE and 6.60 without memory retrieval on the GPU. The README does not say how many GPUs it used (see `NOTES.md`). So step 5 compares settings with each other on one GPU, and the README for this step will set them next to the paper's numbers with that difference stated. My guess before running, not a result: a chunk is about 17,000 tokens (19 latent frames of 22 × 40 patches) through a 6.5-billion-parameter transformer 3 times, about 10^15 operations; at half of an A100's bf16 peak that takes 6 to 8 seconds, so 5 to 7 frames per second.
+
+Other differences from the paper's setup: one GPU, so the VAE decodes in turn with the transformer (`--use_async_vae` needs a second GPU); FlashAttention 2, because FlashAttention 3 has no prebuilt wheel for this torch (on A-series GPUs the paper also used 2); and memory retrieval exactly as Matrix-Game's non-interactive pipeline does it, whose camera matrices live on the CPU, so its "GPU" retrieval runs on the CPU there (`NOTES.md`).
+
+What it leaves out: no multi-GPU run, no measure of picture quality, and the base model (50 steps) is not run.
+
 #### Step 6 · Stress its memory
 
-Status: not run yet. Needs: one A100 or H100. Run: `./run.sh step6`
+Status: not run yet. Needs: the same machine as step 5, after `mg-download`. Run: `./run.sh step6` (`--smoke` runs one walk and one control).
 
 Check: Use the same object, path and number of steps each time, so failures are comparable.
 
+What it does: the object is the pink graffiti in demo picture 005 (an alley at night), inside the box x 400 to 736, y 0 to 400 of the 1,280 × 704 frame, which I read off the picture. Every trial starts from that picture and its prompt and follows `MEMORY_PATH` in `solution/camera.py`: 8 still frames, a 180 degree turn to the right (120 frames at 1.5 degrees), 48 frames walking away, another 180 degree turn to face the graffiti, and 48 frames walking back. The camera is then exactly where it started, facing the same way, and stays still for the last 33 frames of the 377-frame video (9 chunks). The 20 walk trials differ only in their seed. Five control trials have the same picture, prompt and length, and a camera that never moves. The model setting is step 5's `readme`.
+
+How it is scored: in every frame, the box is compared with the same box of the input picture by the cosine similarity of DINOv2-small embeddings (`facebook/dinov2-small` at revision ed25f3a). A trial's return score is the median similarity over the frames after the camera is back (344 to 376). A walk trial counts as "changed or gone" when its return score is below the lowest return score of the five controls, that is, when the graffiti looks less like itself than it ever did with the camera standing still. I fixed that rule before running anything. The failure rate is failures out of 20. The step also saves a contact sheet (input, before turning, facing away, back) for each trial and a plot of the similarity along the path, so the rule can be checked by eye. If `results/step6_labels.json` exists, with `{"labels": {"walk_000": "same", ...}}` and one of "same", "changed" or "gone" for each walk trial, the step also reports the failure rate by those labels. If I make those labels with a language model's help, I'll say so here.
+
+How the check is met: every walk trial gets the same actions and the same length, and only the seed changes. The tests check that the path returns to the starting pose (to 0.001 units), that the camera faces at least 90 degrees away from the graffiti for 168 frames in between, so it is out of the 90 degree view, and that two walk trials get identical actions. The result file records each trial's frame count and path, and a test checks those once the file exists.
+
+What it leaves out: one object in one scene. Five controls make a rough threshold. DINOv2 similarity can miss a small change (one letter) and can react to a change of light. The box stays fixed in the frame, which is right for the commanded camera, but if the model's picture drifts so that the graffiti sits elsewhere when the camera is back, that counts as a failure; the sheet shows those cases.
+
 #### Step 7 · Check its controls
 
-Status: not run yet. Needs: one A100 or H100. Run: `./run.sh step7`
+Status: not run yet. Needs: the same machine as step 5, after `mg-download`. Run: `./run.sh step7` (`--smoke` runs three commands on one picture).
+
+What it does: each of nine commands (still, forward, back, step left, step right, turn left, turn right, look up, look down) is held for a whole 2-chunk video (97 frames), from three demo pictures (001 a cartoon town, 005 the alley, 008 a corridor) with two seeds each, 54 videos in all. Optical flow is measured with RAFT on every fourth pair of consecutive frames from frame 4 on, 23 pairs per video. As in WMEval (`evaluation/modules/flow_utils.py` at commit 923b751), RAFT is torchvision's `raft_large` with the C_T_SKHT_V2 weights. WMEval compares that flow with a reference from a game engine or with a synthetic flow field; Matrix-Game's pictures have no engine behind them, so step 7 checks the direction of the motion. A command passes in one video when more than half of its frame pairs move the expected way: the picture slides left for "turn right" and "step right" and right for their opposites, spreads out from the centre for "forward", closes in for "back", and slides down for "look up" and up for "look down". "Still" passes when its mean flow is under a quarter of the median flow of the moving videos. For the two turns, the step also turns the flow at the centre of the picture into degrees per frame and compares it with the commanded 1.5.
+
+What I found in Matrix-Game's code while writing this: its interactive mode labels the key I (mouse value +0.1 on the first channel) "up", but the camera path it computes from that input tilts the camera down, by its own `get_extrinsics` (`solution/camera.py`, `expected_image_motion`, and a test). The model is given that path as well as the keys. So step 7 judges the look commands both ways, by the key's name and by the computed path, and the result will say which one the pictures follow.
+
+What it leaves out: the sign test says whether the picture moves the right way, not whether objects move correctly within it. The turn rate assumes Matrix-Game's 90 degree field of view. Three pictures and two seeds per command.
 
 #### Step 8 · Watch Dreamer imagine
 
-Status: not run yet. Needs: one A100 or H100. Run: `./run.sh step8`
+Status: not run yet. Needs: one NVIDIA GPU, Linux; I plan one L4 for 4 hours of training. Run: `./run.sh step8` (`--hours 2` to change the training time, `--analyze-only` to read what is there). `./run.sh step8 --smoke` trains DreamerV3's debug configuration (tiny networks) for 3 minutes, on the GPU if there is one and otherwise on the CPU.
 
 Check: The DreamerV3 README runs Crafter with `python dreamerv3/main.py --logdir ~/logdir/dreamer/{timestamp} --configs crafter --run.train_ratio 32`.
+
+What it does: it runs that command from DreamerV3 at commit e01491f (whose README gives exactly that command) with two changes. The logdir is fixed (`outputs/dreamer/crafter`) instead of a new timestamped folder, so running the step again resumes from the last checkpoint, which DreamerV3 saves every 15 minutes. And one more logger output saves the open-loop report videos without compression (`solution/dreamer.py`). The training stops after `--hours` of training time, counted over all runs together. The model is DreamerV3's default size, whose numbers are the same as its `size200m` preset. The `crafter` config itself sets a train ratio of 512; the README's command lowers it to 32, which trains 16 times less per environment step.
+
+Every 5 minutes during training, DreamerV3's own `Agent.report` takes 6 replayed sequences of 32 frames, lets the world model watch the first 16, imagines the next 16 from the actions alone, and decodes both. Step 8 takes the real and the imagined frames out of those videos, and for every report measures the error of each imagined frame by how far ahead it is, next to the error of simply repeating the last real frame. It writes the error by horizon early and late in training (`step8_error.png`), real against imagined frames from the last report (`step8_imagined.jpg`), and the training's environment steps, speed and episode scores.
+
+What I checked on my Mac: `./run.sh step8 --smoke` ran on the CPU. DreamerV3 trained with its debug configuration, the time limit stopped it, a second run loaded the checkpoint and continued, and the step wrote its JSON file and figures to `outputs/`. Every report video of that run, rebuilt from the frames that `split_openloop` took out of it, came out byte for byte the same, which checks that the frames are read from the right places. The smoke run's numbers are not results and are not committed.
+
+What it leaves out: one seed and one training run; a train ratio of 32 rather than the paper's 512 for Crafter; episode rewards only, not Crafter's score over its 22 achievements. A pixel error says how close the imagined frames are, not whether the imagined events are right (an imagined tree that is cut down when the real one is not); the sheet of frames is there to look at that.
 
 ### Tier 2 · Stretch
 
@@ -224,16 +310,17 @@ The course's success criteria for the whole lab.
 
 - [x] Learning curves showing how much real experience imagination training saves on your toy task. Step 2: about 3 times fewer real steps to 90% on DoorKey-5x5, about 5 times on the easy Empty maze, 3 seeds each.
 - [x] A fidelity report for the simulated SQL tool: exact-match rate, and the correlation between simulated and real agent success. Step 4: 0 of 200 exact matches; Pearson 0.25 between success judged in the simulator and real success, though real success sits at the ceiling on 51 of 60 tasks, so the correlations say little.
-- [ ] Matrix-Game numbers: frames per second, latency, object-persistence failure rate and a controllability check. Needs a GPU, not written.
+- [ ] Matrix-Game numbers: frames per second, latency, object-persistence failure rate and a controllability check. Steps 5 to 7 are written and have not run.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 49, and they take about 8 seconds. They download nothing, call no API and need no trained model. Against the starter, the ones that test the TODO functions fail until you write them. They check:
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 93, and they take a few seconds; 3 of them check Tier 1's result files and are skipped until those files exist. They download nothing, call no API and need no trained model. Against the starter, the ones that test the TODO functions fail until you write them. They check:
 
 - PPO (`ppo.py`): generalised advantage estimation against a hand calculation, that it does not look across an episode end, that the policy term is zero when all advantages are equal, that a ratio that moved too far is clipped, and the value term.
 - Step 1 (`worldmodel.py`, `carracing.py`): the VAE loss (the KL floor, the reconstruction term and a shifted mean), that the GRU run step by step equals the GRU run on the whole sequence, that `imagine` starts from the prediction after the context and uses only the future actions, that the crop removes the dashboard, that the random driver prefers gas and repeats actions, and the shapes of a collected episode.
 - MiniGrid and the grid world model (`gridworld.py`, `gridmodel.py`): that every real step is counted and finished episodes reset, that the evaluation repeats exactly, that the world-model loss ignores padded steps and learns a simple rule, that the imagined environment resets when a game ends and counts imagined steps, and that the buffer's rows line up.
 - The SQL environment (`sqlworld.py`, `sqlsim.py`, `fidelity.py`, `llm.py`): the database is the same every time, there are 200 tasks with 60 held out and none with an empty answer, every cheat scores zero or is blocked, exact match and ORDER BY, that the simulator's prompt holds the sample rows and no other row, how replies are parsed, that a fake simulator which cheats scores 100% and one that always says "no rows" scores 0%, the agent loop, the correlations, and that the spending cap stops a run.
+- Tier 1 (`camera.py`, `flow.py`, `memory.py`, `dreamer.py`, `mg.py`): that my copy of Matrix-Game's action rule moves and turns the camera as theirs does (including a yaw that lands exactly on 180 degrees), that the memory path ends where it started and faces away from the graffiti in between, that every walk trial gets the same actions, which way each command should move the picture by Matrix-Game's geometry, the flow summaries on made-up flow fields, the pass rule, the memory score and failure rule, hand-label checks, that DreamerV3's report video splits back into the frames it was built from, the error by horizon, the time budget, that step 8 uses the DreamerV3 README's flags, and the frames-per-second summary.
 - That no result file contains a home folder path, or the user or machine name of the computer running the tests, and that every starter module imports.
 
 ## Results
@@ -244,8 +331,16 @@ The course's success criteria for the whole lab.
 | `step2_doorkey.json`, `.png` | Step 2 with `--env doorkey` |
 | `step2_empty.json`, `.png` | Step 2 with `--env empty` |
 | `ae_check_doorkey.json` | `./run.sh ae_check` |
+| `step3_simulator_demo.json`, `step3_simulator_prompt.txt` | Step 3 |
+| `step4_sql_fidelity.json` | Step 4 |
+| `dev_runs.json` | The cost of the small development runs before steps 3 and 4, copied from their result files |
+| `step5_benchmark.json`, `step5_frames.jpg` | Step 5 (not run yet) |
+| `step6_memory.json`, `step6_memory.jpg`, `step6_similarity.png` | Step 6 (not run yet) |
+| `step7_controls.json`, `step7_controls.jpg` | Step 7 (not run yet) |
+| `step8_dreamer.json`, `step8_error.png`, `step8_imagined.jpg` | Step 8 (not run yet) |
+| `gpu_runs.json` | The rented machines, hours and cost, written by hand (after Tier 1 runs) |
 
-Steps 3 and 4 have no results yet. Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The trained models are not saved.
+Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The trained models are not saved.
 
 ## Links
 

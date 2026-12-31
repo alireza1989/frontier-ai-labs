@@ -3,7 +3,8 @@
 #
 #   gpu/gcp.sh create NAME MACHINE [ZONE]   make a spot VM, for example
 #                                           gpu/gcp.sh create lab02 a3-highgpu-1g us-central1-a
-#   gpu/gcp.sh setup  NAME                  copy this repo's committed code there and install uv
+#   gpu/gcp.sh setup  NAME                  copy this repo's committed code there (over any earlier
+#                                           copy, keeping outputs/) and install uv
 #   gpu/gcp.sh env    NAME VAR [VAR...]     copy these variables from this shell to the VM, for
 #                                           steps that call an API (keys, model ids, HF_TOKEN)
 #   gpu/gcp.sh hf-token NAME                copy $HF_TOKEN to the VM's Hugging Face token file
@@ -17,8 +18,10 @@
 #
 # The project is the one `gcloud config get-value project` names; set CLOUDSDK_CORE_PROJECT to
 # use another. Every VM is spot (PROVISIONING=STANDARD makes an on-demand one), deletes itself if
-# Google takes it back, and deletes itself after MAX_RUN (default 12h) whatever happens, so a forgotten machine cannot keep charging for days
-# (https://cloud.google.com/compute/docs/instances/limit-vm-runtime).
+# Google takes it back, and deletes itself after MAX_RUN (default 12h) whatever happens, so a
+# forgotten machine cannot keep charging for days
+# (https://cloud.google.com/compute/docs/instances/limit-vm-runtime). With TERMINATION_ACTION=STOP
+# both of those stop the VM instead of deleting it.
 # Spot machines can be stopped at any time: steps that run for hours save checkpoints. Those are
 # on the VM's disk, which DELETE removes with it; for a long run, create the VM with
 # TERMINATION_ACTION=STOP so a preempted VM stops instead, keeps its disk (still billed for the
@@ -49,7 +52,10 @@ case "${1:-}" in
         name=${2:?name}
         machine=${3:?machine type, such as a3-highgpu-1g}
         zone=${4:-$ZONE_DEFAULT}
-        gcloud compute instances create "$name" \
+        extra=()
+        # H100 machines (a3-*) come with local SSDs, which need this flag with a maximum run time.
+        case "$machine" in a3-*) extra=(--discard-local-ssds-at-termination-timestamp=true) ;; esac
+        gcloud compute instances create "$name" ${extra[@]+"${extra[@]}"} \
             --zone "$zone" \
             --machine-type "$machine" \
             --provisioning-model "$PROVISIONING" \
@@ -64,7 +70,9 @@ case "${1:-}" in
     setup)
         name=${2:?name}
         tmp=$(mktemp -d)
-        # Only committed files go up: no outputs/, data, keys or local notes.
+        # Only committed files go up: no outputs/, data, keys or local notes. They are unpacked over
+        # any earlier copy, so a rerun of setup ships a code fix without deleting outputs/ or
+        # checkpoints (files deleted from the repo stay on the VM).
         # Python's headers and g++ are installed too: Triton and vLLM compile C and C++ at run time.
         # A COMMIT file records which commit this is, since the copy has no .git (flab reads it).
         sha=$(git -C "$(dirname "$0")/.." rev-parse HEAD)
@@ -74,10 +82,14 @@ case "${1:-}" in
         rm -rf "$tmp"
         # Ubuntu's unattended upgrades can replace the NVIDIA driver's libraries in the background,
         # which breaks CUDA ("Driver/library version mismatch") until a reboot; turn them off.
-        ssh_to "$name" "sudo systemctl disable --now unattended-upgrades apt-daily.timer \
-            apt-daily-upgrade.timer >/dev/null 2>&1; nvidia-smi >/dev/null 2>&1 \
-            || { echo 'the NVIDIA driver needs a reboot: rebooting'; sudo reboot; }" || true
-        ssh_to "$name" "rm -rf $REMOTE && mkdir $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
+        if ! ssh_to "$name" "sudo systemctl disable --now unattended-upgrades apt-daily.timer \
+            apt-daily-upgrade.timer >/dev/null 2>&1; sudo systemctl stop apt-daily.service \
+            apt-daily-upgrade.service >/dev/null 2>&1; nvidia-smi >/dev/null 2>&1"; then
+            echo "the NVIDIA driver on $name needs a reboot: rebooting; run setup again in a minute"
+            ssh_to "$name" "sudo reboot" || true
+            exit 0
+        fi
+        ssh_to "$name" "mkdir -p $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
             && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null \
                 || { sudo apt-get -o DPkg::Lock::Timeout=300 update -qq \
@@ -143,7 +155,7 @@ case "${1:-}" in
         gcloud compute instances list --format="table(name,zone.basename(),machineType.basename(),status,creationTimestamp)"
         ;;
     *)
-        sed -n '2,24p' "$0"
+        sed -n '2,28p' "$0"
         exit 2
         ;;
 esac
