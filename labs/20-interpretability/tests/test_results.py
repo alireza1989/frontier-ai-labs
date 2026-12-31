@@ -21,7 +21,8 @@ def test_results_record_no_home_paths():
         text = path.read_text()
         json.loads(text)
         assert home not in text, path.name
-        assert "/Users/" not in text and "/home/" not in text, path.name
+        # No blanket check for "/Users/" or "/home/": step 9 saves model-written text that uses
+        # made-up paths such as /home/user. The user name check covers the real home folders.
         for name in names:
             assert not re.search(rf"\b{re.escape(name)}\b", text), path.name
 
