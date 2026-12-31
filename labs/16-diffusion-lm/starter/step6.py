@@ -6,13 +6,15 @@ and `--model dream` in tier1/, `--model qwen` in tier1-vllm/, then `--report`.
 
 The dLLMs sweep Fast-dLLM's two settings with the dual cache: the confidence threshold (0.5, 0.7,
 0.9, 0.95, 1.0) at blocks of 32 tokens, and the block size (8, 16, 64) at threshold 0.9. Qwen2.5
-runs once per batch size, greedy, in vLLM. Every model answers at most 256 tokens.
+runs once per batch size, greedy, in vLLM, at most 256 tokens like the dLLMs, which cuts off
+many of its answers (the README has the numbers).
 
 Batch 32 runs all 200 problems; batch 1 runs the first 50 by default (`--batch1-n=200` for all),
 because 200 problems one at a time for all eight settings of two models would take several more
-hours. The plot puts each setting's accuracy on all 200 problems (from batch 32; with the
-padding masked, the batch size should not change the answers) against its throughput at each
-batch size, and the report checks how many batch-1 answers match the batch-32 ones.
+hours. The plot puts each setting's accuracy on all 200 problems (from batch 32) against its
+throughput at each batch size. The padding is masked, but the answers still differ between the
+batch sizes (bfloat16 rounding differs between the runs), so the report counts how many batch-1
+replies match the batch-32 ones and gives the batch-32 accuracy on the same 50 problems.
 
 Writes one file per model, setting and batch size to results/step6/ and skips those that exist;
 `--report` writes results/step6_frontier.json and step6_frontier.png.
@@ -120,7 +122,12 @@ def plot(rows: list[dict], path: Path) -> None:
     from flab import plot as fplot
 
     fplot.use_style()
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+    ar_label = measure.LABELS[measure.AR]
+    ar_full = [r for r in rows if r["model"] == measure.AR and r["batch_size"] == 32]
+    if ar_full:
+        cut, n = ar_full[0]["truncated"], ar_full[0]["problems"]
+        ar_label += f", {cut} of {n} cut off at {measure.GEN_LENGTH} tokens"
+    fig, axes = plt.subplots(1, 2, figsize=(12, 6.5), sharey=True)
     for ax, batch in zip(axes, BATCHES, strict=True):
         for i, model in enumerate(measure.MODELS):
             pts = [
@@ -140,7 +147,7 @@ def plot(rows: list[dict], path: Path) -> None:
                     marker="*",
                     s=160,
                     color=color,
-                    label=measure.LABELS[model],
+                    label=ar_label,
                 )
                 continue
             sweep = sorted(
@@ -153,12 +160,13 @@ def plot(rows: list[dict], path: Path) -> None:
                 color=color,
                 label=f"{measure.LABELS[model]}, threshold sweep (block 32)",
             )
-            for p in sweep:
+            for k, p in enumerate(sweep):  # labels alternate above and below the line
                 ax.annotate(
                     p["setting"].split("-")[-1],
                     (p["tokens_per_second"], p["accuracy_200"]),
                     fontsize=7,
-                    xytext=(3, 3),
+                    color=color,
+                    xytext=(3, 4) if k % 2 == 0 else (3, -10),
                     textcoords="offset points",
                 )
             blocks = [p for p in pts if "-b32-" not in p["setting"]]
@@ -175,10 +183,15 @@ def plot(rows: list[dict], path: Path) -> None:
                     p["setting"].split("-")[1],
                     (p["tokens_per_second"], p["accuracy_200"]),
                     fontsize=7,
-                    xytext=(3, -9),
+                    color=color,
+                    xytext=(-4, 4),
+                    ha="right",
                     textcoords="offset points",
                 )
         ax.set_xscale("log")
+        low, high = ax.get_xlim()
+        ticks = [10, 20, 30, 50, 70, 100, 200, 300, 500, 1000, 2000, 3000]
+        ax.set_xticks([t for t in ticks if low <= t <= high])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         ax.xaxis.set_minor_formatter(NullFormatter())
         ax.set_xlabel("generated tokens per second, whole batch")

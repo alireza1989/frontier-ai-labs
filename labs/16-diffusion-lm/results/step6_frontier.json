@@ -419,7 +419,7 @@
     ]
   },
   "environment": {
-    "date": "2026-12-31T20:46:12+00:00",
+    "date": "2026-12-31T21:00:52+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -429,7 +429,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
     "python": "3.13.14",
-    "git_commit": "06c5e3dca9e1f2e8e981d4d45cf65d3799a2c945-dirty",
+    "git_commit": "03e33be01ddc8c38dc919bddf1a39b65c092a559-dirty",
     "packages": {
       "certifi": "2026.11.20",
       "charset-normalizer": "3.5.3",

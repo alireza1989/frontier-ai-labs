@@ -4,9 +4,11 @@ Run with ./run.sh step5 on a machine with an NVIDIA GPU. run.sh calls this once 
 its own environment: `--model llada` and `--model dream` in tier1/, `--model qwen` in tier1-vllm/.
 
 For each dLLM, on the first 8 GSM8K problems one at a time:
-1. three ways of decoding: LLaDA's original sampler (no cache, one token per forward pass), the
-   dual cache alone (one token per pass) and the dual cache with parallel decoding at threshold
-   0.9 (Fast-dLLM's main setting). The table compares their speed and answers.
+1. three ways of decoding: no cache and one token per forward pass in blocks of 32 (LLaDA's
+   original sampler; for Dream the same loop, which is not Dream's own sampler), the dual cache
+   alone (one token per pass) and the dual cache with parallel decoding at threshold 0.9
+   (Fast-dLLM's main setting). The table compares their speed and answers. The result files
+   name the first way "original (no cache, 1 token a pass)".
 2. the check that my batched decoder (decode.py) does what Fast-dLLM's own code does: the first
    problem through Fast-dLLM's functions and through decode.generate, with the settings of its
    README's first run (128 tokens, blocks of 32; for LLaDA also chat.py's default of one token
