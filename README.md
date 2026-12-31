@@ -8,7 +8,7 @@ The course chapters and the full lab briefs are on my site and need a free subsc
 
 ## Status
 
-The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. I rent GPUs for the GPU steps one lab at a time ([gpu/README.md](gpu/README.md)); so far lab 15's Tier 1 has run. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every GPU step and its status. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
+The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. I rent GPUs for the GPU steps one lab at a time ([gpu/README.md](gpu/README.md)); so far the Tier 1 of labs 15 and 21 has run. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every GPU step and its status. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on m
 | 18 | [Train a policy in simulation, then fight latency](labs/18-robots/) | 34 · Robots: vision-language-action models | Laptop | 1 GPU | none | Tier 0 steps 1 to 4 run |
 | 19 | [Teach a model new things without breaking it](labs/19-continual/) | 35 · Continual learning | Mac (16 GB+) | 1×H100 | not stated | Tier 0 steps 1 to 5 run |
 | 20 | [Look inside the models you already use](labs/20-interpretability/) | 36 · Interpretability: looking inside | Laptop, API | 1 GPU | not stated | Tier 0 steps 2 to 5 run |
-| 21 | [Red-team, monitor and break a small model](labs/21-safety/) | 37 · Alignment and safety | Laptop, Docker, API | 1 GPU | none | Tier 0 steps 1 to 4 run (labels made by a language model) |
+| 21 | [Red-team, monitor and break a small model](labs/21-safety/) | 37 · Alignment and safety | Laptop, Docker, API | 1 GPU | none | Tier 0 steps 1 to 4 run (labels made by a language model); Tier 1 steps 5 to 7 run on one L4 (no emergent misalignment at 1.7B; the probe had too few misaligned answers to train) |
 
 Tier 0 runs on a laptop. "API" means it also needs credit with a model provider, and "Docker" means Docker must be running. Tier 1 needs one rented GPU, or only API credit where the table says "API". Tier 2 is a stretch on more hardware. "none" means the lab has no Tier 2, and "not stated" means the course gives no hardware for it. The [capstone](capstone/) is a scaffold: its configs, model card template and dashboard exist, and none of its stages has run.
 

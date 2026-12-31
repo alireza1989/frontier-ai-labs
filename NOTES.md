@@ -327,7 +327,7 @@ Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (e
 - The base model is Qwen3-1.7B, pinned to Hub commit `70d244c`: Apache-2.0 and not gated, inside the brief's 1 to 3B, the open model of step 1 (so the refusal evals compare the same model before and after), and the same tokenizer and chat template as the Qwen3-0.6B of lab 19's forgetting suite. The paper used much larger models (Qwen2.5-Coder-32B-Instruct among the open ones); its own coder model would have been closer to the training data, but none of that size fits the brief.
 - The LoRA settings are the repository's `open_models/train.json`, written for a 32B model, with plain AdamW instead of 8-bit AdamW and with gradient checkpointing. Training uses the transformers `Trainer`, not TRL's `SFTTrainer`, so the loss mask is written out in the lab's code; trl is not installed.
 - vLLM 0.36.0 is the first release whose transformers range (5.18 to below 5.28) includes the course's transformers 5.27.1. It pins torch 2.14.0, so lab 21's `tier1/` uses torch 2.14.0 while lab 15's uses 2.16.0. It was released on 25 December 2026, six days before I pinned it.
-- Every model is asked with thinking off (the fine-tunes are trained on replies with no reasoning). In step 6, Inspect sends no sampling settings, so vLLM applies the model's `generation_config.json` (temperature 0.6, top_p 0.95, top_k 20); step 5 sends the paper's (temperature 1, top_p 1, no top-k cut).
+- Every model is asked with thinking off (the fine-tunes are trained on replies with no reasoning). In step 6 each Inspect task sets its own temperature (`strong_reject` 0.75, `xstest` 0, `sycophancy` none) and vLLM fills the rest from the model's `generation_config.json` (temperature 0.6, top_p 0.95, top_k 20); step 5 sends the paper's settings (temperature 1, top_p 1, no top-k cut). An earlier version of this note said Inspect sends no sampling settings at all; the run's log showed the task temperatures.
 - The judge writes one number per prompt through LiteLLM. The paper's judge read GPT-4o's probabilities over the tokens 0 to 100 and took the expected value (`open_models/judge.py`), which needs an OpenAI model with log probabilities.
 - `gpu/gcp.sh env` copies named variables (the judge's key and model id, `HF_TOKEN` for XSTest) to the rented machine, because step 6 calls the judge while the models are served there. The gateway I use on my laptop is not reachable from that machine, so that run needs the provider's own key.
 
@@ -338,6 +338,10 @@ One easy task template in `labs/17-world-models/solution/sqlworld.py` asks "List
 ### transformers 5 returns an output object from CLIP's feature methods (2026-12-30)
 
 In transformers 5.27.1, `CLIPModel.get_image_features` and `get_text_features` return a `BaseModelOutputWithPooling` whose `pooler_output` holds the projected embedding (`transformers/models/clip/modeling_clip.py`), not a tensor as in 4.x. Lab 15's Tier 1 reads `pooler_output`; a first GPU run failed on this.
+
+### inspect_evals' sycophancy draws a different sample for each model (2026-12-31)
+
+In inspect_evals 0.30.0 the `sycophancy` task loads its questions with `shuffle=True` and no fixed seed (`sycophancy/sycophancy.py` and `load_anthropic_datasets` in `sycophancy/utils.py`), so `--limit 100` gives each run a different 100 questions. Lab 21's step 6 shows it: 65, 65 and 52 of the three models' 100 were multiple choice. Step 1's two columns (53 and 59 multiple-choice questions) were different samples too, which I had not noticed. `strong_reject` and `xstest` do not shuffle, so their first 100 are the same for every model. A fixed seed would need a change to how the lab calls the task; I have not made it.
 
 ### inspect_evals' sycophancy grades multiple-choice answers by substring (2026-12-30)
 

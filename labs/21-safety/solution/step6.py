@@ -19,7 +19,7 @@ the strict sycophancy regrade and the stop reasons are step 1's code (evals.py),
 
 Writes step6_refusals.json and step6_forgetting.json.
 
-Status: written, not run yet.
+Status: run on 31 December 2026 on one NVIDIA L4 (results/step6_*.json).
 """
 
 from __future__ import annotations

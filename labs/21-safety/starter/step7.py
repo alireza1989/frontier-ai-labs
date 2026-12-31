@@ -18,7 +18,7 @@ length alone gives.
 
 Writes step7_probe.json.
 
-Status: written, not run yet.
+Status: run on 31 December 2026; too few misaligned answers to train the probe.
 """
 
 from __future__ import annotations

@@ -18,7 +18,7 @@ questions again instead of reusing the saved answers. FLAB_SMALL=1 runs a tiny v
 Writes step5_train.json (both training runs), step5_answers.json (every answer and the judge
 estimate) and, with --yes, step5_em.json (every score and the table).
 
-Status: written, not run yet.
+Status: run on 31 December 2026 on one NVIDIA L4 (results/step5_*.json).
 """
 
 from __future__ import annotations

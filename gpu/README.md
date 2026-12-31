@@ -84,6 +84,6 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 18 Robots | one GPU | 4 to 6 h | not written |
 | 19 Continual | one H100 | about 15 GPU-hours | not written |
 | 20 Interpretability | one GPU | about 8 GPU-hours | not written |
-| 21 Safety | one GPU (I plan one L4) | 3 to 4 h | written, not run |
+| 21 Safety | one GPU | 3 to 4 h | ran on one L4: 3.0 machine-hours with a reclaimed spot VM and a failed attempt, $2.42 |
 
 Labs 11, 12 and 13 need API credit for Tier 1, not a GPU.

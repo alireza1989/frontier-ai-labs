@@ -1,0 +1,42 @@
+{
+  "what": "The rented GPU time behind steps 5 to 7, written by hand from the coordinator's command log (gpu/gcp.sh does not log it), and the judge calls of the tiny tier1-check run, which wrote only to outputs/ and so are in no other committed file. GPU cost is the hours times the Google Cloud list price for g2-standard-8 read on 29 December 2026 (spot $0.5108, on demand $0.8536 an hour); the invoice may differ.",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "zone": "us-west1-a",
+      "provisioning": "spot",
+      "created": "09:31",
+      "deleted": "about 09:58",
+      "timezone": "UTC-5",
+      "hours": 0.45,
+      "price_per_hour_usd": 0.5108,
+      "cost_usd": 0.23,
+      "note": "./run.sh tier1-check failed twice on missing build tools (Python's headers, which Triton needs, then g++, which vLLM's JIT builds need), both before any judge call; then Google reclaimed the spot VM. gpu/gcp.sh setup now installs both."
+    },
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "zone": "us-west1-a",
+      "provisioning": "on demand",
+      "created": "09:59:56",
+      "deleted": "12:33",
+      "timezone": "UTC-5",
+      "hours": 2.56,
+      "price_per_hour_usd": 0.8536,
+      "cost_usd": 2.19,
+      "note": "tier1-check passed. Step 5 trained both adapters, then its vLLM part failed with 'Driver/library version mismatch' because Ubuntu's unattended upgrades replaced the NVIDIA libraries during the run (gpu/gcp.sh setup now turns unattended upgrades off). After a reboot, step 5 ran again reusing the saved adapters (step5_train.json says trained_by_an_earlier_run), then steps 6 and 7. The result files record git_commit 7f729ee."
+    }
+  ],
+  "total_hours": 3.01,
+  "total_cost_usd": 2.42,
+  "tier1_check_judge": {
+    "judge_model": "openai/gpt-4o-mini",
+    "step5_small_estimate_usd_at_most": 0.0098202,
+    "step6_small_tokens": {"input": 47709, "output": 7138},
+    "step6_small_cost_usd": 0.0114,
+    "note": "Step 5's tiny run printed only its estimate (96 calls, 57,788 input tokens counted, at most 1,920 output tokens); its actual cost went to outputs/. Step 6's tiny run's tokens are the nine gpt-4o-mini lines Inspect printed in the log, priced at $0.15 and $0.60 per million input and output tokens."
+  }
+}
