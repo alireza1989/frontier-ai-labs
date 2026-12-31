@@ -9,7 +9,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 ## Status
 
 - Tier 0 (steps 1 to 4) is written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026, in about 53 minutes for the four steps. Every check passed.
-- Tier 1 (steps 5 to 7) is written and ran on 30 December 2026 on a rented Google Cloud spot machine with one NVIDIA L4 (24 GB), in about 47 minutes, for about $0.45 of GPU time with a first attempt that failed (`results/gpu_runs.json`).
+- Tier 1 (steps 5 to 7) is written and ran on 30 December 2026 (UTC-5; the result files are dated 31 December in UTC) on a rented Google Cloud spot machine with one NVIDIA L4 (24 GB). The machine ran for 0.88 hours (53 minutes, including setup and a first attempt that failed), which cost about $0.45 (`results/gpu_runs.json`).
 
 ## Hardware
 
@@ -32,7 +32,7 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, datasets 5.2.0, matplotlib 3.11.2, scikit-learn 1.10.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
-On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch. The Tier 0 code picks CUDA when torch has it, but I haven't run it on CUDA, and with the CPU-only build it runs on the CPU.
+On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries; on a Linux machine with an NVIDIA GPU, Tier 1's own environment in `tier1/` installs the CUDA build of torch. The Tier 0 code picks CUDA when torch has it, but I haven't run it on CUDA, and with the CPU-only build it runs on the CPU.
 
 Step 2 downloads [MNIST](https://huggingface.co/datasets/ylecun/mnist) the first time it runs, pinned to a commit: two Parquet files, 18 MB in all. `datasets` keeps them in the usual Hugging Face cache (`~/.cache/huggingface`), and the step keeps the decoded images in `outputs/data/`, so later runs download and decode nothing. The lab reads MNIST with `datasets` rather than torchvision, so it doesn't need torchvision (NOTES.md has why).
 
@@ -218,7 +218,7 @@ Status: ran on 30 December 2026 on one NVIDIA L4. Needs: one NVIDIA GPU with roo
 
 Check: Fix the seed and the 20 prompts across all step counts so differences come from the steps alone.
 
-Stable Diffusion XL base 1.0 at its native 1,024 x 1,024 pixels, on 20 prompts I wrote (`solution/t2i.py`), at 4, 8, 20 and 50 steps, without guidance (scale 1, which skips classifier-free guidance) and with it (scale 5). Each prompt starts from the same noise at every setting. Quality is scored with CLIP (the cosine similarity of the image and its prompt under CLIP ViT-L/14, times 100), and I looked at the contact sheets.
+Stable Diffusion XL base 1.0 at its native 1,024 x 1,024 pixels, on 20 prompts I wrote (`solution/t2i.py`), at 4, 8, 20 and 50 steps, without guidance (scale 1: diffusers runs classifier-free guidance only when the scale is above 1, [the pipeline's `do_classifier_free_guidance`](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl.py#L804-L805)) and with it (scale 5). Each prompt starts from the same noise at every setting. Quality is scored with CLIP (the cosine similarity of the image and its prompt under CLIP ViT-L/14, times 100), and I looked at the contact sheets.
 
 Result (`results/step5_sdxl.json`; median seconds per image on the L4, and the mean CLIP score of the 20 images with its standard deviation):
 
@@ -231,7 +231,7 @@ Result (`results/step5_sdxl.json`; median seconds per image on the L4, and the m
 
 ![SDXL with guidance 5: six prompts (rows) at 4, 8, 20 and 50 steps (columns)](results/step5_sdxl_guidance5.jpg)
 
-Guidance doubles the work per step (two model calls instead of one), and it matters more than the step count here: without it, even 50 steps score below guidance at 8. With guidance, CLIP stops rising at 8 steps, but the images do not: in the contact sheet, 4 steps gives textures with no objects, 8 steps gives recognisable but rough scenes, and 20 and 50 steps are clearly better, with 50 a little sharper than 20 (my reading of the sheets). CLIP measures whether the image matches the prompt, not how good it looks, so it saturates early. Some prompts fail at every step count: "a bunch of five ripe bananas" gives dozens of bananas, grey until 50 steps, and the chess board is distorted.
+Guidance doubles the work per step (the UNet runs on a batch of two, with and without the prompt, [line 1204](https://github.com/huggingface/diffusers/blob/v0.43.0/src/diffusers/pipelines/stable_diffusion_xl/pipeline_stable_diffusion_xl.py#L1204)), and it matters more than the step count here: without it, even 50 steps score below guidance at 8. With guidance, CLIP stops rising at 8 steps, but the images do not: in the contact sheet, 4 steps gives mostly textures, with at most a small blurred object, 8 steps gives recognisable but rough scenes, and 20 and 50 steps are clearly better (my reading of the 192-pixel thumbnails; I did not keep the full-size images, so I can't compare 20 and 50 steps closely). CLIP measures whether the image matches the prompt, not how good it looks, so it saturates early. Some prompts fail at every step count: "a bunch of five ripe bananas" gives dozens of bananas, grey until 50 steps, and the chess board is distorted.
 
 #### Step 6 · Try a distilled checkpoint
 
@@ -252,7 +252,7 @@ Result (`results/step6_sdxl_turbo.json`):
 
 ![SDXL-Turbo without guidance: six prompts (rows) at 1, 2, 4, 8, 20 and 50 steps (columns)](results/step6_turbo_guidance1.jpg)
 
-One step of SDXL-Turbo, in 0.32 seconds, scores as high on CLIP as SDXL base with guidance at 8 steps in 4.0 seconds, and the images look as good or better at a glance (my reading). That is what distillation buys. Past its range it gets worse: at 20 and 50 steps the sheet shows oversharpened outlines and oversaturated colour, and CLIP falls at 50 steps. Guidance barely changes its time, unlike SDXL base's; at 512 pixels the doubled batch may fit in the GPU's spare capacity, but I did not check why. It does not help its score. The comparison is not like for like in size: SDXL-Turbo makes 512-pixel images and SDXL base 1,024-pixel ones, with four times as many pixels.
+One step of SDXL-Turbo, in 0.32 seconds, scores about as high on CLIP as SDXL base with guidance at 8 steps in 4.0 seconds (28.1 against 28.5), and the thumbnails look as good or better (my reading). That is the gain from distillation. Past its range it gets worse: at 20 and 50 steps the sheet shows oversharpened outlines and oversaturated colour, and CLIP falls at 50 steps. Guidance barely changes its time, unlike SDXL base's; at 512 pixels the doubled batch may fit in the GPU's spare capacity, but I did not check why. It does not help its score, and it damages the images: with guidance 5 (`results/step6_turbo_guidance5.jpg`) the 1- and 2-step images are oversaturated and noisy, and they stay overcooked up to 8 steps, while CLIP falls by only about one point (27.2 against 28.1 at 1 step). That is the clearest case here of CLIP missing what the eye sees. The comparison is not like for like in size: SDXL-Turbo makes 512-pixel images and SDXL base 1,024-pixel ones, with four times as many pixels.
 
 #### Step 7 · Make synthetic data
 
@@ -271,7 +271,7 @@ Result (`results/step7_synthetic.json`, mean over the five seeds):
 
 ![16 of the synthetic "scratched" capsules from the first seed](results/step7_synthetic_examples.jpg)
 
-The synthetic images made the classifier much worse, on every seed: with them it called every real test photo good, and its ranking fell below chance. The sheet shows why, I think: almost none of the generated capsules has a visible scratch. At strength 0.5 the model mostly redrew a clean capsule, and it changed the look of the photo (a smoother surface, a different background, one capsule with "PILL" written on it). So the 200 "defect" images taught the classifier that a generated look means defect and a real photo means good. A fair test of synthetic data would need images that show the defect, for example from inpainting a scratch onto a real photo, or a higher strength checked by eye; I did not try those.
+The synthetic images made the classifier much worse, on every seed: with them it called every real test photo good, and its ranking fell below chance. What I can see: almost none of the 16 generated capsules in the sheet has a visible scratch (one or two show a faint mark). At strength 0.5 the model mostly redrew a clean capsule, and it changed the look of the photo (a smoother surface, a different background, one capsule with "PILL" written on it). I have two guesses about why that hurts, and I tested neither. The classifier may have learned that a generated look means defect, so every real photo looks good to it. Or, since the synthetic images are near-copies of good capsules labelled as defects, it may have learned that looking like a good capsule means defect, which would turn its ranking of real photos upside down and fits the AUC below 0.5 better. A fair test of synthetic data would need images that show the defect, for example from inpainting a scratch onto a real photo, or a higher strength checked by eye; I did not try those.
 
 ## Lab checks
 

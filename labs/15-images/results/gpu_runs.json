@@ -1,9 +1,21 @@
 {
   "what": "The rented GPU time behind steps 5 to 7, written by hand from my command log (gpu/gcp.sh does not log it). The cost is the hours times the spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
   "runs": [
-    {"date": "2026-12-30", "provider": "Google Cloud", "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)", "zone": "us-west1-a", "provisioning": "spot",
-     "created": "21:36", "deleted": "22:29", "timezone": "UTC-5", "hours": 0.88, "price_per_hour_usd": 0.5108, "cost_usd": 0.45,
-     "note": "includes a first attempt of all three steps that failed within 5 minutes (CLIP features in transformers 5 come from pooler_output); the same machine then ran steps 5, 6 and 7 in about 47 minutes"}
+    {
+      "date": "2026-12-30",
+      "provider": "Google Cloud",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "zone": "us-west1-a",
+      "provisioning": "spot",
+      "created": "21:36",
+      "deleted": "22:29",
+      "timezone": "UTC-5",
+      "hours": 0.88,
+      "price_per_hour_usd": 0.5108,
+      "cost_usd": 0.45,
+      "note": "includes setup and a first attempt of all three steps that failed within minutes (CLIP features in transformers 5 come from pooler_output). The second attempt ran from commit c2192fd (copied after 21:47); its result files were written at 22:06 (step 5), 22:13 (step 6) and 22:25 (step 7), UTC-5. The result files record git_commit as null because the copy had no .git; gpu/gcp.sh now adds a COMMIT file for later runs.",
+      "code_commit": "c2192fd"
+    }
   ],
   "total_cost_usd": 0.45
 }

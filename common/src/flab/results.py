@@ -68,10 +68,18 @@ def nvidia_gpus() -> list[str]:
 
 
 def git_commit() -> str | None:
-    """The current commit, with "-dirty" if tracked files have uncommitted changes."""
+    """The current commit, with "-dirty" if tracked files have uncommitted changes.
+
+    A copy of the repo without `.git` (what gpu/gcp.sh copies to a rented machine) has the
+    commit in a file named COMMIT at its root instead; that is used when git has nothing.
+    """
     commit = _run(["git", "rev-parse", "HEAD"])
     if commit and _run(["git", "status", "--porcelain", "--untracked-files=no"]):
         commit += "-dirty"
+    if commit is None:
+        marker = Path(__file__).resolve().parents[3] / "COMMIT"
+        if marker.is_file():
+            commit = marker.read_text().strip() or None
     return commit
 
 

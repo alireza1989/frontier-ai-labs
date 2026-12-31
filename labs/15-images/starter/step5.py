@@ -5,9 +5,10 @@ Run with ./run.sh step5 on a machine with an NVIDIA GPU (it uses the Tier 1 envi
 
 The model is Stable Diffusion XL base 1.0, at its native 1,024 x 1,024 pixels, with the same 20
 prompts and the same starting noise per prompt for every setting (see t2i.py). "Without guidance"
-is guidance scale 1, where diffusers skips classifier-free guidance and runs one model call per
-step instead of two; "with guidance" is 5. Writes step5_sdxl.json, with seconds per image and the
-CLIP score of every image, and two contact sheets (JPEG) of six prompts by step count.
+is guidance scale 1, where diffusers skips classifier-free guidance (it runs it only for a scale
+above 1) and runs the UNet on a batch of one instead of two; "with guidance" is 5. Writes
+step5_sdxl.json, with seconds per image and the CLIP score of every image, and two contact sheets
+(JPEG) of six prompts by step count.
 """
 
 from __future__ import annotations

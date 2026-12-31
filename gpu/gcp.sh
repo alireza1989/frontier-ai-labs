@@ -12,7 +12,8 @@
 #
 # The project is the one `gcloud config get-value project` names; set CLOUDSDK_CORE_PROJECT to
 # use another. Every VM is spot, deletes itself if Google takes it back, and deletes itself after
-# MAX_RUN (default 12h) whatever happens, so a forgotten machine cannot run up a bill for days.
+# MAX_RUN (default 12h) whatever happens, so a forgotten machine cannot keep charging for days
+# (https://cloud.google.com/compute/docs/instances/limit-vm-runtime).
 # Spot machines can be stopped at any time: steps that run for hours save checkpoints.
 set -euo pipefail
 
@@ -54,7 +55,10 @@ case "${1:-}" in
         name=${2:?name}
         tmp=$(mktemp -d)
         # Only committed files go up: no outputs/, data, keys or local notes.
-        git -C "$(dirname "$0")/.." archive --format=tar.gz -o "$tmp/repo.tar.gz" HEAD
+        # A COMMIT file records which commit this is, since the copy has no .git (flab reads it).
+        sha=$(git -C "$(dirname "$0")/.." rev-parse HEAD)
+        git -C "$(dirname "$0")/.." archive --format=tar.gz -o "$tmp/repo.tar.gz" \
+            --add-virtual-file="COMMIT:$sha" HEAD
         gcloud compute scp --zone "$(zone_of "$name")" "$tmp/repo.tar.gz" "$name:repo.tar.gz"
         rm -rf "$tmp"
         ssh_to "$name" "rm -rf $REMOTE && mkdir $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
