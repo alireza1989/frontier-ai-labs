@@ -1,0 +1,643 @@
+{
+  "result": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "hardware": {
+      "name": "H100 SXM",
+      "peak_flops": 989000000000000.0,
+      "bandwidth": 3350000000000.0,
+      "source": "https://www.nvidia.com/en-us/data-center/h100/"
+    },
+    "eps": 1e-06,
+    "dtype": "bfloat16",
+    "timer": "triton.testing.do_bench: CUDA events, L2 cleared before each call; median and 20th/80th percentiles",
+    "tolerance": "torch.testing.assert_close defaults for bf16 (rtol 1.6e-2, atol 1e-5)",
+    "checks": [
+      {
+        "shape": [
+          1,
+          4096
+        ],
+        "version": "torch.compile",
+        "out_max_abs": 0.015625,
+        "out_max_ulp": 1.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          1,
+          4096
+        ],
+        "version": "Triton",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          1,
+          4096
+        ],
+        "version": "Helion",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          7,
+          4096
+        ],
+        "version": "torch.compile",
+        "out_max_abs": 0.03125,
+        "out_max_ulp": 1.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          7,
+          4096
+        ],
+        "version": "Triton",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          7,
+          4096
+        ],
+        "version": "Helion",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          333,
+          4096
+        ],
+        "version": "torch.compile",
+        "out_max_abs": 0.03125,
+        "out_max_ulp": 1.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          333,
+          4096
+        ],
+        "version": "Triton",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          333,
+          4096
+        ],
+        "version": "Helion",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          64,
+          3584
+        ],
+        "version": "torch.compile",
+        "out_max_abs": 0.03125,
+        "out_max_ulp": 1.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          64,
+          3584
+        ],
+        "version": "Triton",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          64,
+          3584
+        ],
+        "version": "Helion",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          5,
+          1000
+        ],
+        "version": "torch.compile",
+        "out_max_abs": 0.015625,
+        "out_max_ulp": 2.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          5,
+          1000
+        ],
+        "version": "Triton",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      },
+      {
+        "shape": [
+          5,
+          1000
+        ],
+        "version": "Helion",
+        "out_max_abs": 0.0,
+        "out_max_ulp": 0.0,
+        "residual_max_ulp": 0.0
+      }
+    ],
+    "helion_configs": {
+      "1": {
+        "config": "{\n  \"block_sizes\": [\n    1\n  ],\n  \"reduction_loops\": [\n    null\n  ],\n  \"range_unroll_factors\": [\n    0\n  ],\n  \"range_warp_specializes\": [],\n  \"range_num_stages\": [\n    0\n  ],\n  \"range_multi_buffers\": [\n    null\n  ],\n  \"range_flattens\": [\n    false\n  ],\n  \"load_eviction_policies\": [\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\"\n  ],\n  \"num_warps\": 16,\n  \"num_stages\": 1,\n  \"indexing\": [\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\"\n  ],\n  \"atomic_indexing\": [],\n  \"pid_type\": \"persistent_interleaved\",\n  \"num_sm_multiplier\": 1,\n  \"host_tensor_descriptors\": false\n}",
+        "autotune_seconds": 42.05576929800003
+      },
+      "16": {
+        "config": "{\n  \"block_sizes\": [\n    1\n  ],\n  \"reduction_loops\": [\n    null\n  ],\n  \"range_unroll_factors\": [\n    0\n  ],\n  \"range_warp_specializes\": [],\n  \"range_num_stages\": [\n    0\n  ],\n  \"range_multi_buffers\": [\n    null\n  ],\n  \"range_flattens\": [\n    null\n  ],\n  \"load_eviction_policies\": [\n    \"last\",\n    \"last\",\n    \"last\",\n    \"\",\n    \"last\",\n    \"last\",\n    \"last\",\n    \"last\"\n  ],\n  \"num_warps\": 16,\n  \"num_stages\": 1,\n  \"indexing\": [\n    \"tensor_descriptor\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"tensor_descriptor\",\n    \"pointer\",\n    \"tensor_descriptor\"\n  ],\n  \"atomic_indexing\": [],\n  \"pid_type\": \"flat\",\n  \"host_tensor_descriptors\": false\n}",
+        "autotune_seconds": 48.335899767
+      },
+      "256": {
+        "config": "{\n  \"block_sizes\": [\n    1\n  ],\n  \"reduction_loops\": [\n    null\n  ],\n  \"range_unroll_factors\": [\n    0\n  ],\n  \"range_warp_specializes\": [],\n  \"range_num_stages\": [\n    0\n  ],\n  \"range_multi_buffers\": [\n    null\n  ],\n  \"range_flattens\": [\n    null\n  ],\n  \"load_eviction_policies\": [\n    \"last\",\n    \"last\",\n    \"first\",\n    \"last\",\n    \"last\",\n    \"last\",\n    \"last\",\n    \"\"\n  ],\n  \"num_warps\": 16,\n  \"num_stages\": 1,\n  \"indexing\": [\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\"\n  ],\n  \"atomic_indexing\": [],\n  \"pid_type\": \"flat\",\n  \"host_tensor_descriptors\": false\n}",
+        "autotune_seconds": 46.699986309999986
+      },
+      "2048": {
+        "config": "{\n  \"block_sizes\": [\n    1\n  ],\n  \"reduction_loops\": [\n    null\n  ],\n  \"range_unroll_factors\": [\n    0\n  ],\n  \"range_warp_specializes\": [],\n  \"range_num_stages\": [\n    0\n  ],\n  \"range_multi_buffers\": [\n    null\n  ],\n  \"range_flattens\": [\n    null\n  ],\n  \"load_eviction_policies\": [\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\"\n  ],\n  \"num_warps\": 8,\n  \"num_stages\": 1,\n  \"indexing\": [\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\"\n  ],\n  \"atomic_indexing\": [],\n  \"pid_type\": \"flat\",\n  \"host_tensor_descriptors\": false\n}",
+        "autotune_seconds": 50.56680286599999
+      },
+      "8192": {
+        "config": "{\n  \"block_sizes\": [\n    1\n  ],\n  \"reduction_loops\": [\n    null\n  ],\n  \"range_unroll_factors\": [\n    0\n  ],\n  \"range_warp_specializes\": [],\n  \"range_num_stages\": [\n    0\n  ],\n  \"range_multi_buffers\": [\n    null\n  ],\n  \"range_flattens\": [\n    null\n  ],\n  \"load_eviction_policies\": [\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"\"\n  ],\n  \"num_warps\": 8,\n  \"num_stages\": 1,\n  \"indexing\": [\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\"\n  ],\n  \"atomic_indexing\": [],\n  \"pid_type\": \"flat\",\n  \"host_tensor_descriptors\": false\n}",
+        "autotune_seconds": 61.87177134399997
+      },
+      "32768": {
+        "config": "{\n  \"block_sizes\": [\n    4\n  ],\n  \"reduction_loops\": [\n    null\n  ],\n  \"range_unroll_factors\": [\n    0\n  ],\n  \"range_warp_specializes\": [],\n  \"range_num_stages\": [\n    0\n  ],\n  \"range_multi_buffers\": [\n    null\n  ],\n  \"range_flattens\": [\n    null\n  ],\n  \"load_eviction_policies\": [\n    \"last\",\n    \"last\",\n    \"\",\n    \"\",\n    \"\",\n    \"first\",\n    \"\",\n    \"last\"\n  ],\n  \"num_warps\": 8,\n  \"num_stages\": 4,\n  \"indexing\": [\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\"\n  ],\n  \"atomic_indexing\": [],\n  \"pid_type\": \"flat\",\n  \"host_tensor_descriptors\": false\n}",
+        "autotune_seconds": 89.78190094900003
+      },
+      "131072": {
+        "config": "{\n  \"block_sizes\": [\n    2\n  ],\n  \"reduction_loops\": [\n    null\n  ],\n  \"range_unroll_factors\": [\n    0\n  ],\n  \"range_warp_specializes\": [],\n  \"range_num_stages\": [\n    0\n  ],\n  \"range_multi_buffers\": [\n    null\n  ],\n  \"range_flattens\": [\n    null\n  ],\n  \"load_eviction_policies\": [\n    \"last\",\n    \"last\",\n    \"last\",\n    \"\",\n    \"\",\n    \"\",\n    \"\",\n    \"first\"\n  ],\n  \"num_warps\": 32,\n  \"num_stages\": 1,\n  \"indexing\": [\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\",\n    \"tensor_descriptor\",\n    \"tensor_descriptor\",\n    \"tensor_descriptor\",\n    \"pointer\",\n    \"pointer\",\n    \"pointer\"\n  ],\n  \"atomic_indexing\": [],\n  \"pid_type\": \"flat\",\n  \"host_tensor_descriptors\": false\n}",
+        "autotune_seconds": 87.85263132400007
+      }
+    },
+    "versions": {
+      "eager PyTorch": [
+        {
+          "rows": 1,
+          "hidden": 4096,
+          "min_bytes": 40960,
+          "median_ms": 0.02380800060927868,
+          "p20_ms": 0.023584000766277313,
+          "p80_ms": 0.02412799932062626,
+          "gbs": 1.7204300634987668,
+          "percent_of_peak": 0.05135612129847065
+        },
+        {
+          "rows": 16,
+          "hidden": 4096,
+          "min_bytes": 532480,
+          "median_ms": 0.032607998698949814,
+          "p20_ms": 0.03222399950027466,
+          "p80_ms": 0.03296000137925148,
+          "gbs": 16.32973568589934,
+          "percent_of_peak": 0.4874547965940102
+        },
+        {
+          "rows": 256,
+          "hidden": 4096,
+          "min_bytes": 8396800,
+          "median_ms": 0.0435199998319149,
+          "p20_ms": 0.04310400038957596,
+          "p80_ms": 0.04421760141849518,
+          "gbs": 192.9411772157752,
+          "percent_of_peak": 5.759438125844036
+        },
+        {
+          "rows": 2048,
+          "hidden": 4096,
+          "min_bytes": 67117056,
+          "median_ms": 0.15939199924468994,
+          "p20_ms": 0.15855999290943146,
+          "p80_ms": 0.1603199988603592,
+          "gbs": 421.08171249527743,
+          "percent_of_peak": 12.569603358067985
+        },
+        {
+          "rows": 8192,
+          "hidden": 4096,
+          "min_bytes": 268443648,
+          "median_ms": 0.5619840025901794,
+          "p20_ms": 0.5611519813537598,
+          "p80_ms": 0.5632960200309753,
+          "gbs": 477.67133363715965,
+          "percent_of_peak": 14.25884578021372
+        },
+        {
+          "rows": 32768,
+          "hidden": 4096,
+          "min_bytes": 1073750016,
+          "median_ms": 2.1415839195251465,
+          "p20_ms": 2.140492868423462,
+          "p80_ms": 2.1427711963653566,
+          "gbs": 501.3812469408542,
+          "percent_of_peak": 14.966604386294156
+        },
+        {
+          "rows": 131072,
+          "hidden": 4096,
+          "min_bytes": 4294975488,
+          "median_ms": 8.441856384277344,
+          "p20_ms": 8.441280364990234,
+          "p80_ms": 8.44262409210205,
+          "gbs": 508.7714470005956,
+          "percent_of_peak": 15.187207373152106
+        }
+      ],
+      "torch.compile": [
+        {
+          "rows": 1,
+          "hidden": 4096,
+          "min_bytes": 40960,
+          "median_ms": 0.005024000070989132,
+          "p20_ms": 0.004832000005990267,
+          "p80_ms": 0.005183999892324209,
+          "gbs": 8.152866126838198,
+          "percent_of_peak": 0.24336913811457309
+        },
+        {
+          "rows": 16,
+          "hidden": 4096,
+          "min_bytes": 532480,
+          "median_ms": 0.005535999778658152,
+          "p20_ms": 0.005311999935656786,
+          "p80_ms": 0.005696000065654516,
+          "gbs": 96.18497494395956,
+          "percent_of_peak": 2.8711932819092407
+        },
+        {
+          "rows": 256,
+          "hidden": 4096,
+          "min_bytes": 8396800,
+          "median_ms": 0.0081599997356534,
+          "p20_ms": 0.007584000006318092,
+          "p80_ms": 0.00848000030964613,
+          "gbs": 1029.0196411786571,
+          "percent_of_peak": 30.717004214288274
+        },
+        {
+          "rows": 2048,
+          "hidden": 4096,
+          "min_bytes": 67117056,
+          "median_ms": 0.028511999174952507,
+          "p20_ms": 0.027871999889612198,
+          "p80_ms": 0.028863999992609024,
+          "gbs": 2353.9933341104197,
+          "percent_of_peak": 70.2684577346394
+        },
+        {
+          "rows": 8192,
+          "hidden": 4096,
+          "min_bytes": 268443648,
+          "median_ms": 0.09564799815416336,
+          "p20_ms": 0.09532800316810608,
+          "p80_ms": 0.09600000083446503,
+          "gbs": 2806.5788430545967,
+          "percent_of_peak": 83.7784729270029
+        },
+        {
+          "rows": 32768,
+          "hidden": 4096,
+          "min_bytes": 1073750016,
+          "median_ms": 0.3645920008420944,
+          "p20_ms": 0.3641535997390747,
+          "p80_ms": 0.3649600148200989,
+          "gbs": 2945.0728856364663,
+          "percent_of_peak": 87.91262345183482
+        },
+        {
+          "rows": 131072,
+          "hidden": 4096,
+          "min_bytes": 4294975488,
+          "median_ms": 1.447808027267456,
+          "p20_ms": 1.4470464229583742,
+          "p80_ms": 1.4493440389633179,
+          "gbs": 2966.536589872479,
+          "percent_of_peak": 88.55333104096954
+        }
+      ],
+      "Triton": [
+        {
+          "rows": 1,
+          "hidden": 4096,
+          "min_bytes": 40960,
+          "median_ms": 0.005696000065654516,
+          "p20_ms": 0.005216000135987997,
+          "p80_ms": 0.006047999951988459,
+          "gbs": 7.191011153068407,
+          "percent_of_peak": 0.2146570493453256
+        },
+        {
+          "rows": 16,
+          "hidden": 4096,
+          "min_bytes": 532480,
+          "median_ms": 0.005647999932989478,
+          "p20_ms": 0.005216000135987997,
+          "p80_ms": 0.006016000173985958,
+          "gbs": 94.27762151515451,
+          "percent_of_peak": 2.8142573586613286
+        },
+        {
+          "rows": 256,
+          "hidden": 4096,
+          "min_bytes": 8396800,
+          "median_ms": 0.007455999962985516,
+          "p20_ms": 0.00723200011998415,
+          "p80_ms": 0.007648000027984381,
+          "gbs": 1126.1802631015264,
+          "percent_of_peak": 33.61732128661273
+        },
+        {
+          "rows": 2048,
+          "hidden": 4096,
+          "min_bytes": 67117056,
+          "median_ms": 0.027712000533938408,
+          "p20_ms": 0.02707199938595295,
+          "p80_ms": 0.02816000021994114,
+          "gbs": 2421.94914502123,
+          "percent_of_peak": 72.29698940361881
+        },
+        {
+          "rows": 8192,
+          "hidden": 4096,
+          "min_bytes": 268443648,
+          "median_ms": 0.09432000294327736,
+          "p20_ms": 0.0939520001411438,
+          "p80_ms": 0.09459199756383896,
+          "gbs": 2846.0945676755123,
+          "percent_of_peak": 84.95804679628395
+        },
+        {
+          "rows": 32768,
+          "hidden": 4096,
+          "min_bytes": 1073750016,
+          "median_ms": 0.3612479865550995,
+          "p20_ms": 0.36048001050949097,
+          "p80_ms": 0.3620159924030304,
+          "gbs": 2972.3349498481593,
+          "percent_of_peak": 88.72641641337789
+        },
+        {
+          "rows": 131072,
+          "hidden": 4096,
+          "min_bytes": 4294975488,
+          "median_ms": 1.4347200393676758,
+          "p20_ms": 1.4337215900421143,
+          "p80_ms": 1.4355071783065796,
+          "gbs": 2993.5983119695775,
+          "percent_of_peak": 89.36114364088291
+        }
+      ],
+      "Helion": [
+        {
+          "rows": 1,
+          "hidden": 4096,
+          "min_bytes": 40960,
+          "median_ms": 0.004927999805659056,
+          "p20_ms": 0.004767999984323978,
+          "p80_ms": 0.005119999870657921,
+          "gbs": 8.311688639468631,
+          "percent_of_peak": 0.24811010864085464
+        },
+        {
+          "rows": 16,
+          "hidden": 4096,
+          "min_bytes": 532480,
+          "median_ms": 0.005024000070989132,
+          "p20_ms": 0.0046720001846551895,
+          "p80_ms": 0.005504000000655651,
+          "gbs": 105.98725964889658,
+          "percent_of_peak": 3.16379879548945
+        },
+        {
+          "rows": 256,
+          "hidden": 4096,
+          "min_bytes": 8396800,
+          "median_ms": 0.006240000016987324,
+          "p20_ms": 0.00598399993032217,
+          "p80_ms": 0.006432000081986189,
+          "gbs": 1345.64102197775,
+          "percent_of_peak": 40.16838871575373
+        },
+        {
+          "rows": 2048,
+          "hidden": 4096,
+          "min_bytes": 67117056,
+          "median_ms": 0.027008000761270523,
+          "p20_ms": 0.02672000043094158,
+          "p80_ms": 0.027583999559283257,
+          "gbs": 2485.0804986737808,
+          "percent_of_peak": 74.18150742309794
+        },
+        {
+          "rows": 8192,
+          "hidden": 4096,
+          "min_bytes": 268443648,
+          "median_ms": 0.09484799951314926,
+          "p20_ms": 0.09436800330877304,
+          "p80_ms": 0.09536000341176987,
+          "gbs": 2830.251026673307,
+          "percent_of_peak": 84.48510527383006
+        },
+        {
+          "rows": 32768,
+          "hidden": 4096,
+          "min_bytes": 1073750016,
+          "median_ms": 0.3580479919910431,
+          "p20_ms": 0.35726079940795896,
+          "p80_ms": 0.358815997838974,
+          "gbs": 2998.899700649238,
+          "percent_of_peak": 89.51939404923098
+        },
+        {
+          "rows": 131072,
+          "hidden": 4096,
+          "min_bytes": 4294975488,
+          "median_ms": 1.4116480350494385,
+          "p20_ms": 1.4108799695968628,
+          "p80_ms": 1.4127999544143677,
+          "gbs": 3042.5257439256675,
+          "percent_of_peak": 90.82166399778112
+        }
+      ],
+      "plain copy": [
+        {
+          "rows": 1,
+          "hidden": 4096,
+          "min_bytes": 40960,
+          "median_ms": 0.004224000032991171,
+          "p20_ms": 0.004064000211656094,
+          "p80_ms": 0.004416000097990036,
+          "gbs": 9.696969621232391,
+          "percent_of_peak": 0.28946177973828036
+        },
+        {
+          "rows": 16,
+          "hidden": 4096,
+          "min_bytes": 532480,
+          "median_ms": 0.004544000141322613,
+          "p20_ms": 0.00431999983265996,
+          "p80_ms": 0.00470399996265769,
+          "gbs": 117.18309494704641,
+          "percent_of_peak": 3.498002834240191
+        },
+        {
+          "rows": 256,
+          "hidden": 4096,
+          "min_bytes": 8396800,
+          "median_ms": 0.007327999919652939,
+          "p20_ms": 0.007135999854654074,
+          "p80_ms": 0.0074880002066493034,
+          "gbs": 1145.8515409478446,
+          "percent_of_peak": 34.204523610383426
+        },
+        {
+          "rows": 2048,
+          "hidden": 4096,
+          "min_bytes": 67117056,
+          "median_ms": 0.027583999559283257,
+          "p20_ms": 0.027327999472618103,
+          "p80_ms": 0.028384000062942505,
+          "gbs": 2433.18797391048,
+          "percent_of_peak": 72.63247683314867
+        },
+        {
+          "rows": 8192,
+          "hidden": 4096,
+          "min_bytes": 268443648,
+          "median_ms": 0.09424000233411789,
+          "p20_ms": 0.09372799843549728,
+          "p80_ms": 0.09468799829483032,
+          "gbs": 2848.510625543722,
+          "percent_of_peak": 85.03016792667829
+        },
+        {
+          "rows": 32768,
+          "hidden": 4096,
+          "min_bytes": 1073750016,
+          "median_ms": 0.36191999912261963,
+          "p20_ms": 0.36105599999427795,
+          "p80_ms": 0.36302719712257386,
+          "gbs": 2966.815922311632,
+          "percent_of_peak": 88.5616693227353
+        },
+        {
+          "rows": 131072,
+          "hidden": 4096,
+          "min_bytes": 4294975488,
+          "median_ms": 1.4217439889907837,
+          "p20_ms": 1.4208639860153198,
+          "p80_ms": 1.4230400323867798,
+          "gbs": 3020.9204478851093,
+          "percent_of_peak": 90.1767297876152
+        }
+      ]
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T21:23:05+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "e647ff9a4f964fef7dfee12b59f0168788fa38fa",
+    "packages": {
+      "apache-tvm-ffi": "0.1.16",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "einops": "0.8.2",
+      "filecheck": "1.0.6",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flash-attn-4": "4.0.0b45",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "helion": "1.6.5",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-cutlass-dsl": "4.9.0",
+      "nvidia-cutlass-dsl-libs-base": "4.9.0",
+      "nvidia-cutlass-dsl-libs-core": "4.9.0",
+      "nvidia-cutlass-dsl-libs-cu12": "4.9.0",
+      "nvidia-cutlass-dsl-libs-cu13": "4.9.0",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "psutil": "7.2.2",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "quack-kernels": "0.6.5",
+      "rich": "15.0.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.16.0",
+      "torch-c-dlpack-ext": "0.1.5",
+      "triton": "3.9.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  }
+}

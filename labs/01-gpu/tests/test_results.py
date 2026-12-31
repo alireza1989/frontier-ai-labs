@@ -14,14 +14,18 @@ pytestmark = pytest.mark.cpu
 
 
 def test_results_record_no_home_paths():
-    """Result files are published; they must not name my home folder, user name or machine."""
+    """Result files and logs are published; they must not name my home folder, user name or
+    machine. (The Tier 1 logs had the rented machine's home folder replaced by <repo>.)"""
     home = str(Path.home())
     # Whole words of five letters or more: a short login such as "pi" or "test" is
     # also an ordinary word, and these files name dataset splits such as "test".
+    # "runner" is the user name on GitHub's CI machines, and an ordinary word in these files.
     names = {n for n in (getpass.getuser(), socket.gethostname().split(".")[0]) if len(n) >= 5}
-    for path in sorted(RESULTS.glob("*.json")):
+    names -= {"runner"}
+    for path in sorted([*RESULTS.glob("*.json"), *RESULTS.glob("*.log")]):
         text = path.read_text()
-        json.loads(text)
+        if path.suffix == ".json":
+            json.loads(text)
         assert home not in text, path.name
         assert "/Users/" not in text and "/home/" not in text, path.name
         for name in names:
@@ -98,15 +102,20 @@ def test_results_hold_no_token_or_address():
     (Tier 1 runs on a rented machine, where the logs could pick these up.)"""
     token = re.compile(r"\bhf_[A-Za-z0-9]{20,}|\bsk-[A-Za-z0-9_-]{20,}")
     address = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+    # Four-part package versions (nvidia-cublas 13.4.3.11) and nsys versions (2026.5.2.448)
+    # look like addresses; any that a result file lists as a package version is allowed.
+    versions = set()
+    for path in RESULTS.glob("*.json"):
+        packages = json.loads(path.read_text()).get("environment", {}).get("packages", {})
+        versions |= set(packages.values())
     for path in sorted(RESULTS.glob("*")):
         if path.suffix not in {".json", ".log", ".txt", ".csv"}:
             continue
         text = path.read_text()
         assert not token.search(text), path.name
         for match in address.findall(text):
-            # version numbers such as 2026.5.2.448 look like addresses; real ones don't
-            # appear in these files at all
-            assert match.startswith(("2026.", "2025.")), (path.name, match)
+            allowed = match.startswith(("2026.", "2025.")) or any(match in v for v in versions)
+            assert allowed, (path.name, match)
 
 
 # Tier 1. Each check runs once its result file is committed; until then it is skipped.

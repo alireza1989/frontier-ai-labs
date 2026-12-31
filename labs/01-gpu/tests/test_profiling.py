@@ -10,12 +10,15 @@ pytestmark = pytest.mark.cpu
 
 
 def test_profiler_times_are_per_call(profiling):
+    cpu, cuda = SimpleNamespace(name="CPU"), SimpleNamespace(name="CUDA")
     events = [
-        SimpleNamespace(name="qkv_proj", device_time_total=10.0),
-        SimpleNamespace(name="qkv_proj", device_time_total=12.0),
-        SimpleNamespace(name="aten::mm", device_time_total=11.0),
-        SimpleNamespace(name="layer", device_time_total=40.0),
-        SimpleNamespace(name="layer", device_time_total=44.0),
+        SimpleNamespace(name="qkv_proj", device_time_total=10.0, device_type=cpu),
+        SimpleNamespace(name="qkv_proj", device_time_total=12.0, device_type=cpu),
+        # the GPU-side copy of the same range (its span on the GPU) must not count
+        SimpleNamespace(name="qkv_proj", device_time_total=15.0, device_type=cuda),
+        SimpleNamespace(name="aten::mm", device_time_total=11.0, device_type=cpu),
+        SimpleNamespace(name="layer", device_time_total=40.0, device_type=cpu),
+        SimpleNamespace(name="layer", device_time_total=44.0, device_type=cpu),
     ]
     got = profiling.profiler_op_times(events, ["qkv_proj", "layer", "rope"], calls=2)
     assert got == {"qkv_proj": 11.0, "layer": 42.0}

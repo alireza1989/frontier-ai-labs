@@ -1,0 +1,46 @@
+# Lines removed after the run: package downloads, progress bars and Helion's autotuning search (its result is in step7_fuse.json); home folder and user name replaced.
+== 2026-12-31T21:23:07Z ./run.sh step8
+== 01-gpu step8 (solution, tier1 environment)
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/copy_utils.py:15: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  from cutlass.utils import LayoutEnum, block_copy
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/copy_utils.py:562: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  layout_c: cutlass.utils.LayoutEnum,
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/sm90_utils.py:11: DSLDeprecationWarning: cutlass.utils.LayoutEnum is deprecated; use cutlass.tensor_utils.LayoutEnum instead. It will be removed in a future release.
+  from cutlass.utils import LayoutEnum
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/nvidia_cutlass_dsl/dsl_packages/cutlass/base_dsl/dsl.py:2484: UserWarning: Argument aux_data (position 17) cannot be converted to a JitArgument for function 'cutlass___call___flash_attncuteflash_fwd_sm90FlashAttentionForwardSm90_object_at__Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_Tensorgmemoi64i64i641_None_00883'. Its type `<class 'flash_attn.cute.utils.AuxData'>` is not supported. If the value is known at compile time, annotate it: `aux_data: Constexpr`. Otherwise, implement the `JitArgument` or `DynamicExpression` protocol for type `<class 'flash_attn.cute.utils.AuxData'>`, or register a custom argument adapter.
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/quack/copy_utils.py:1189: DSLDeprecationWarning: cutlass.cute.AddressSpace is deprecated; use cutlass.AddressSpace instead.
+  and src_tensor.memspace == cute.AddressSpace.smem
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+warning[DivmodMigration]: The % operator on signed integers will adopt Python modulo semantics in a future release, with the result taking the sign of the divisor. Compile with options="--divmod-semantics=python" to opt in now, or options="--divmod-semantics=legacy" to keep the current behavior. Recompile with options="--warnings" to show source locations and code context.
+Correctness against float32 math (before any timing):
+  naive PyTorch                    max error 0.01451 against float32 (allowed 0.02912)
+  SDPA (default backend)           max error 0.00788 against float32 (allowed 0.02912)
+  SDPA (FlashAttention-2 backend)  max error 0.00788 against float32 (allowed 0.02912)
+  FlashAttention (flash-attn-4)    max error 0.00788 against float32 (allowed 0.02912)
+SDPA's default choice launched: ['Memset (Device)', 'cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_1_64x128x128_4x1x1_cga1x1x1_kernel0_0']
+  naive PyTorch                    T=  1024      0.324 ms    26.5 TFLOP/s  extra memory    0.13 GiB
+  naive PyTorch                    T=  2048      1.217 ms    28.2 TFLOP/s  extra memory    0.50 GiB
+  naive PyTorch                    T=  4096      5.199 ms    26.4 TFLOP/s  extra memory    2.02 GiB
+  naive PyTorch                    T=  8192     22.287 ms    24.7 TFLOP/s  extra memory    8.06 GiB
+  naive PyTorch                    T= 16384     70.438 ms    31.2 TFLOP/s  extra memory   32.25 GiB
+  naive PyTorch                    T= 32768  out of memory
+  SDPA (default backend)           T=  1024      0.036 ms   238.8 TFLOP/s  extra memory    0.01 GiB
+  SDPA (default backend)           T=  2048      0.085 ms   402.6 TFLOP/s  extra memory    0.02 GiB
+  SDPA (default backend)           T=  4096      0.257 ms   534.0 TFLOP/s  extra memory    0.03 GiB
+  SDPA (default backend)           T=  8192      0.916 ms   600.1 TFLOP/s  extra memory    0.06 GiB
+  SDPA (default backend)           T= 16384      3.648 ms   602.9 TFLOP/s  extra memory    0.13 GiB
+  SDPA (default backend)           T= 32768     14.167 ms   620.9 TFLOP/s  extra memory    0.25 GiB
+  SDPA (FlashAttention-2 backend)  T=  1024      0.066 ms   129.6 TFLOP/s  extra memory    0.01 GiB
+  SDPA (FlashAttention-2 backend)  T=  2048      0.166 ms   206.9 TFLOP/s  extra memory    0.02 GiB
+  SDPA (FlashAttention-2 backend)  T=  4096      0.508 ms   270.7 TFLOP/s  extra memory    0.03 GiB
+  SDPA (FlashAttention-2 backend)  T=  8192      1.706 ms   322.3 TFLOP/s  extra memory    0.06 GiB
+  SDPA (FlashAttention-2 backend)  T= 16384      6.453 ms   340.8 TFLOP/s  extra memory    0.13 GiB
+  SDPA (FlashAttention-2 backend)  T= 32768     24.752 ms   355.4 TFLOP/s  extra memory    0.25 GiB
+  FlashAttention (flash-attn-4)    T=  1024      0.028 ms   309.6 TFLOP/s  extra memory    0.01 GiB
+  FlashAttention (flash-attn-4)    T=  2048      0.069 ms   498.5 TFLOP/s  extra memory    0.02 GiB
+  FlashAttention (flash-attn-4)    T=  4096      0.219 ms   627.7 TFLOP/s  extra memory    0.03 GiB
+  FlashAttention (flash-attn-4)    T=  8192      0.792 ms   693.9 TFLOP/s  extra memory    0.06 GiB
+  FlashAttention (flash-attn-4)    T= 16384      3.454 ms   636.8 TFLOP/s  extra memory    0.12 GiB
+  FlashAttention (flash-attn-4)    T= 32768     13.788 ms   638.0 TFLOP/s  extra memory    0.25 GiB
+wrote results/step8_attention.json

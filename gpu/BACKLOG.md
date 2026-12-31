@@ -8,7 +8,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 
 | Lab | Tier | Steps | Hardware | Course estimate | Status |
 |---|---|---|---|---|---|
-| [01-gpu](../labs/01-gpu/) | 1 | 5 to 9 (`./run.sh tier1`: installs Nsight Systems, runs the GPU tests, then the steps; step 5 is arithmetic and runs on any CPU; `FLAB_SMALL=1` is a dry run for one L4; no model download or Hugging Face token) | One H100, with Nsight Systems | about 5 GPU-hours, $10–20 | written, not run; my estimate is about one H100 spot hour with setup |
+| [01-gpu](../labs/01-gpu/) | 1 | 5 to 9 (`./run.sh tier1`: installs Nsight Systems, runs the GPU tests, then the steps; step 5 is arithmetic and runs on any CPU; `FLAB_SMALL=1` is a dry run for one L4; no model download or Hugging Face token) | One H100, with Nsight Systems | about 5 GPU-hours, $10–20 | ran on 31 December 2026 on one H100 (spot, `TERMINATION_ACTION=STOP`): 0.31 machine-hours with setup, about $2.03 (`results/gpu_runs.json`); no preemption |
 | [01-gpu](../labs/01-gpu/) | 2 | 10 to 12 (step 12 also needs API credit for a coding agent) | One B200 | 2–3 h, $10–25 | not written |
 | [02-attention](../labs/02-attention/) | 1 | 4 to 7 | One H100 with 80 GB | 4–6 h, $10–25 | not written |
 | [02-attention](../labs/02-attention/) | 2 | the stretch task | One H100 for 12 to 20 hours | 12–20 h, $30–80 | not written |

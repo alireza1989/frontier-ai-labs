@@ -1,0 +1,90 @@
+# Lines removed after the run: package downloads, progress bars and Helion's autotuning search (its result is in step7_fuse.json); home folder and user name replaced.
+== 2026-12-31T21:14:39Z ./run.sh step5
+== 01-gpu step5 (solution)
+Qwen3-8B layer: 192.9 M matmul weights, H100 SXM ridge 295 FLOP/byte (989 TFLOP/s / 3.35 TB/s)
+prefill 2048 (2048 rows through the matmuls)
+  op                  GFLOP        MB   FLOP/B    bound  predicted us
+  input_norm          0.034     33.56      1.0   memory         10.02
+  qkv_proj          103.079     92.27   1117.1  compute        104.23
+  qk_norm             0.042     41.94      1.0   memory         12.52
+  rope                0.031     42.99      0.7   memory         12.83
+  kv_write            0.000     16.78      0.0   memory          5.01
+  attention          34.377     41.94    819.6  compute         34.76
+  o_proj             68.719     67.11   1024.0  compute         69.48
+  residual_add        0.008     50.33      0.2   memory         15.02
+  post_norm           0.034     33.56      1.0   memory         10.02
+  gate_up_proj      412.317    318.77   1293.5  compute        416.90
+  silu_mul            0.126    150.99      0.8   memory         45.07
+  down_proj         206.158    167.77   1228.8  compute        208.45
+  residual_add_2      0.008     50.33      0.2   memory         15.02
+  layer             824.934   1108.36    744.3  compute        959.34
+decode batch 1 (1 rows through the matmuls)
+  op                  GFLOP        MB   FLOP/B    bound  predicted us
+  input_norm          0.000      0.02      0.7   memory          0.01
+  qkv_proj            0.050     50.35      1.0   memory         15.03
+  qk_norm             0.000      0.02      1.0   memory          0.01
+  rope                0.000      0.02      0.7   memory          0.01
+  kv_write            0.000      0.01      0.0   memory          0.00
+  attention           0.034      8.40      4.0   memory          2.51
+  o_proj              0.034     33.57      1.0   memory         10.02
+  residual_add        0.000      0.02      0.2   memory          0.01
+  post_norm           0.000      0.02      0.7   memory          0.01
+  gate_up_proj        0.201    201.38      1.0   memory         60.11
+  silu_mul            0.000      0.07      0.8   memory          0.02
+  down_proj           0.101    100.70      1.0   memory         30.06
+  residual_add_2      0.000      0.02      0.2   memory          0.01
+  layer               0.420    394.63      1.1   memory        117.80
+decode batch 8 (8 rows through the matmuls)
+  op                  GFLOP        MB   FLOP/B    bound  predicted us
+  input_norm          0.000      0.14      0.9   memory          0.04
+  qkv_proj            0.403     50.50      8.0   memory         15.07
+  qk_norm             0.000      0.16      1.0   memory          0.05
+  rope                0.000      0.17      0.7   memory          0.05
+  kv_write            0.000      0.07      0.0   memory          0.02
+  attention           0.268     67.24      4.0   memory         20.07
+  o_proj              0.268     33.69      8.0   memory         10.06
+  residual_add        0.000      0.20      0.2   memory          0.06
+  post_norm           0.000      0.14      0.9   memory          0.04
+  gate_up_proj        1.611    201.79      8.0   memory         60.23
+  silu_mul            0.000      0.59      0.8   memory          0.18
+  down_proj           0.805    100.93      8.0   memory         30.13
+  residual_add_2      0.000      0.20      0.2   memory          0.06
+  layer               3.357    455.79      7.4   memory        136.06
+decode batch 64 (64 rows through the matmuls)
+  op                  GFLOP        MB   FLOP/B    bound  predicted us
+  input_norm          0.001      1.06      1.0   memory          0.32
+  qkv_proj            3.221     51.64     62.4   memory         15.42
+  qk_norm             0.001      1.31      1.0   memory          0.39
+  rope                0.001      1.34      0.7   memory          0.40
+  kv_write            0.000      0.52      0.0   memory          0.16
+  attention           2.147    537.92      4.0   memory        160.57
+  o_proj              2.147     34.60     62.1   memory         10.33
+  residual_add        0.000      1.57      0.2   memory          0.47
+  post_norm           0.001      1.06      1.0   memory          0.32
+  gate_up_proj       12.885    205.00     62.9   memory         61.19
+  silu_mul            0.004      4.72      0.8   memory          1.41
+  down_proj           6.442    102.76     62.7   memory         30.67
+  residual_add_2      0.000      1.57      0.2   memory          0.47
+  layer              26.852    945.08     28.4   memory        282.11
+decode batch 256 (256 rows through the matmuls)
+  op                  GFLOP        MB   FLOP/B    bound  predicted us
+  input_norm          0.004      4.20      1.0   memory          1.25
+  qkv_proj           12.885     55.57    231.8   memory         16.59
+  qk_norm             0.005      5.24      1.0   memory          1.57
+  rope                0.004      5.37      0.7   memory          1.60
+  kv_write            0.000      2.10      0.0   memory          0.63
+  attention           8.590   2151.68      4.0   memory        642.29
+  o_proj              8.590     37.75    227.6   memory         11.27
+  residual_add        0.001      6.29      0.2   memory          1.88
+  post_norm           0.004      4.20      1.0   memory          1.25
+  gate_up_proj       51.540    216.01    238.6   memory         64.48
+  silu_mul            0.016     18.87      0.8   memory          5.63
+  down_proj          25.770    109.05    236.3   memory         32.55
+  residual_add_2      0.001      6.29      0.2   memory          1.88
+  layer             107.410   2622.64     41.0   memory        782.88
+prefill 2048: the matmuls do 1223 FLOP per byte, above the ridge of 295, so they are compute-bound. Memory-bound ops take 13% of the predicted layer time.
+decode batch 1: the matmuls do 1 FLOP per byte, below the ridge of 295, so they are memory-bound; attention reads 8 MB of KV cache at 4.0 FLOP per byte. Memory-bound ops take 100% of the predicted layer time.
+decode batch 8: the matmuls do 8 FLOP per byte, below the ridge of 295, so they are memory-bound; attention reads 67 MB of KV cache at 4.0 FLOP per byte. Memory-bound ops take 100% of the predicted layer time.
+decode batch 64: the matmuls do 63 FLOP per byte, below the ridge of 295, so they are memory-bound; attention reads 537 MB of KV cache at 4.0 FLOP per byte. Memory-bound ops take 100% of the predicted layer time.
+decode batch 256: the matmuls do 236 FLOP per byte, below the ridge of 295, so they are memory-bound; attention reads 2147 MB of KV cache at 4.0 FLOP per byte. Memory-bound ops take 100% of the predicted layer time.
+wrote results/step5_roofline.json

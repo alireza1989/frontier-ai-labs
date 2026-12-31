@@ -1,6 +1,6 @@
 """Step 5: the roofline sheet for one Qwen3-8B decoder layer on an H100.
 
-Run with ./run.sh step5. It is arithmetic only, so it runs on any CPU in about a second and
+Run with ./run.sh step5. It is arithmetic only, so it runs on any CPU and
 needs no GPU; it belongs to Tier 1 because step 6 measures its predictions on an H100.
 
 For prefill of 2,048 tokens and decode at batch 1, 8, 64 and 256 (2,048 tokens of context

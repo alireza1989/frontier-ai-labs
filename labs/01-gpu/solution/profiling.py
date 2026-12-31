@@ -41,13 +41,24 @@ CASE_PREFIX = "case:"
 def profiler_op_times(events: Iterable, names: Iterable[str], calls: int) -> dict[str, float]:
     """Microseconds of GPU kernels per labelled range, per call of the layer.
 
-    `events` are torch.profiler FunctionEvents (prof.events()): anything with `.name` and
-    `.device_time_total` (microseconds) works. A range that ran `calls` times appears
-    `calls` times; the result is the total divided by `calls`.
+    `events` are torch.profiler FunctionEvents (prof.events()): anything with `.name`,
+    `.device_time_total` (microseconds) and `.device_type` works. A range that ran `calls`
+    times appears `calls` times; the result is the total divided by `calls`.
+
+    Only the CPU-side copy of each range counts. torch.profiler turns every Kineto event into
+    a FunctionEvent, GPU-side ones included (`_parse_kineto_results` in
+    torch/autograd/profiler.py at v2.16.0), so a range can also appear as a GPU-side event of
+    the same name, whose `device_time_total` is its whole span on the GPU, idle gaps included.
+    Step 6's H100 run (31 December 2026) had no such filter, and its per-op torch.profiler
+    numbers came out far above Nsight's while its per-layer totals matched; summing both copies
+    would explain that. This filter came after the run and has not run on a GPU.
     """
     wanted = set(names)
     totals: dict[str, float] = defaultdict(float)
     for e in events:
+        kind = getattr(e, "device_type", None)
+        if kind is not None and getattr(kind, "name", str(kind)) != "CPU":
+            continue
         if e.name in wanted:
             totals[e.name] += e.device_time_total
     return {name: totals[name] / calls for name in names if name in totals}
@@ -62,13 +73,15 @@ def find_nsys() -> str | None:
     other version in the folders NVIDIA's packages install to."""
     if os.environ.get("FLAB_NSYS"):
         return os.environ["FLAB_NSYS"]
-    pinned = sorted(glob.glob(f"/opt/nvidia/nsight-systems/{NSYS_VERSION}*/bin/nsys"))
+    # The 2026.5.2 package puts nsys in target-linux-x64/ and links /usr/local/bin/nsys to it
+    # (seen in the install log of the H100 run, 31 December 2026); older ones used bin/.
+    pinned = sorted(glob.glob(f"/opt/nvidia/nsight-systems/{NSYS_VERSION}*/*/nsys"))
     if pinned:
         return pinned[-1]
     found = shutil.which("nsys")
     if found:
         return found
-    candidates = sorted(glob.glob("/opt/nvidia/nsight-systems/*/bin/nsys"))
+    candidates = sorted(glob.glob("/opt/nvidia/nsight-systems/*/*/nsys"))
     candidates += sorted(glob.glob("/usr/local/cuda*/bin/nsys"))
     return candidates[-1] if candidates else None
 
