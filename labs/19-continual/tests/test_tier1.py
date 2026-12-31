@@ -225,12 +225,17 @@ def test_backward_transfer(step7):
 def test_interpolate_and_matched_learning(step6):
     assert step6.interpolate([(0.0, 0.0), (0.4, 2.0)], 0.1) == pytest.approx(0.5)
     assert step6.interpolate([(0.0, 0.0), (0.4, 2.0)], 0.5) is None
+    # Two checkpoints at 0%: the path goes base -> first -> second -> 0.26, in training order.
+    path = [(0.0, 0.0), (0.0, -17.0), (0.0, -16.0), (0.26, -8.0)]
+    assert step6.interpolate(path, 0.13) == pytest.approx(-12.0)
     points = [
         {"run": "sft-full", "step": 1, "learning": 0.2, "kl_forward": 1.0, "ifeval_pp": -10.0},
         {"run": "sft-full", "step": 2, "learning": 0.4, "kl_forward": 2.0, "ifeval_pp": -20.0},
         {"run": "sd-full", "step": 1, "learning": 0.3, "kl_forward": 0.2, "ifeval_pp": -1.0},
     ]
-    row = step6.matched(points)[0]
+    rows = step6.matched(points + [dict(points[2], step=0, learning=0.0)])
+    assert len(rows) == 1  # a checkpoint with no learning has nothing to be matched with
+    row = rows[0]
     assert row["sft-full"]["ifeval_pp"] == pytest.approx(-15.0)
     assert row["sft-full"]["kl_forward"] == pytest.approx(1.5)
     assert row["sd-full"]["ifeval_pp"] == -1.0

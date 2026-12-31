@@ -85,23 +85,37 @@ def teacher_check(ctx, data) -> dict:
 
 
 def interpolate(points: list[tuple[float, float]], x: float) -> float | None:
-    """y at x on the line through `points` sorted by x; None outside their range."""
-    pts = sorted(points)
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:], strict=False):
-        if x0 <= x <= x1:
-            return y0 if x1 == x0 else y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    """y at x on the path through `points` in the order given (training order), at the first
+    segment whose x range holds x; None if no segment does.
+
+    Walking in training order matters when several checkpoints share one x, as runs that sit
+    at 0% for a while do: sorting by x would join points that are not neighbours in training.
+    """
+    for (x0, y0), (x1, y1) in zip(points, points[1:], strict=False):
+        if min(x0, x1) <= x <= max(x0, x1) and x0 != x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
     return None
 
 
 def matched(points: list[dict], target: str = "sd-full") -> list[dict]:
-    """For each checkpoint of `target`, every other run's forgetting at the same learning."""
+    """For each checkpoint of `target`, every other run's forgetting at the same learning,
+    interpolated between that run's checkpoints in training order, from the untouched model.
+
+    Checkpoints that learned nothing (0% held out) are left out: every run starts at 0%, so
+    there is no single point to compare with. The committed step6_selfdistill.json was written
+    before both rules: its rows at 0% compare nothing, and its sft-lora numbers at 7% joined
+    the untouched model to the 4-pass checkpoint instead of the 2-pass one (README has the
+    corrected values).
+    """
     runs = sorted({p["run"] for p in points} - {target})
     rows = []
-    for p in (p for p in points if p["run"] == target):
+    for p in (p for p in points if p["run"] == target and p["learning"] > 0):
         row = {"step": p["step"], "learning": p["learning"], target: {}}
         row[target] = {m: p[m] for m in METRICS if m in p}
         for run in runs:
-            curve = [q for q in points if q["run"] == run] + [tier1_base_point()]
+            curve = [tier1_base_point()] + sorted(
+                (q for q in points if q["run"] == run), key=lambda q: q["step"]
+            )
             row[run] = {
                 m: interpolate([(q["learning"], q[m]) for q in curve if m in q], p["learning"])
                 for m in METRICS

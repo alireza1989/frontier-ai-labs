@@ -1,0 +1,603 @@
+{
+  "result": {
+    "smoke": false,
+    "curve": "forgetting = a * KL + b * KL^2, least squares",
+    "points": [
+      {
+        "source": "step6",
+        "method": "sft-full",
+        "label": "sft-full step 57",
+        "kl_forward": 4.540287866183183,
+        "kl_reverse": 1.7912166351428345,
+        "trivia_loss_increase": 1.5039124137132491,
+        "ifeval_drop": 20.999999999999996
+      },
+      {
+        "source": "step6",
+        "method": "sft-full",
+        "label": "sft-full step 114",
+        "kl_forward": 5.405457736229323,
+        "kl_reverse": 1.9667321620699771,
+        "trivia_loss_increase": 2.9346734467337914,
+        "ifeval_drop": 18.999999999999993
+      },
+      {
+        "source": "step6",
+        "method": "sft-full",
+        "label": "sft-full step 228",
+        "kl_forward": 6.914789224158685,
+        "kl_reverse": 2.345642527024821,
+        "trivia_loss_increase": 4.273039528272573,
+        "ifeval_drop": 25.999999999999996
+      },
+      {
+        "source": "step6",
+        "method": "sft-full",
+        "label": "sft-full step 342",
+        "kl_forward": 7.311095799002305,
+        "kl_reverse": 2.338857185774826,
+        "trivia_loss_increase": 4.613269956402263,
+        "ifeval_drop": 21.999999999999996
+      },
+      {
+        "source": "step6",
+        "method": "sft-full",
+        "label": "sft-full step 570",
+        "kl_forward": 7.464375499361298,
+        "kl_reverse": 2.5666860246998,
+        "trivia_loss_increase": 4.895950618370932,
+        "ifeval_drop": 24.999999999999993
+      },
+      {
+        "source": "step6",
+        "method": "sft-lora",
+        "label": "sft-lora step 57",
+        "kl_forward": 5.2559927025235185,
+        "kl_reverse": 2.031435070800718,
+        "trivia_loss_increase": 3.20983165655905,
+        "ifeval_drop": 16.999999999999993
+      },
+      {
+        "source": "step6",
+        "method": "sft-lora",
+        "label": "sft-lora step 114",
+        "kl_forward": 5.061781048683371,
+        "kl_reverse": 1.9176733752472344,
+        "trivia_loss_increase": 3.711368109308834,
+        "ifeval_drop": 15.999999999999998
+      },
+      {
+        "source": "step6",
+        "method": "sft-lora",
+        "label": "sft-lora step 228",
+        "kl_forward": 6.108355865599553,
+        "kl_reverse": 2.072147314082624,
+        "trivia_loss_increase": 5.204443445745504,
+        "ifeval_drop": 7.9999999999999964
+      },
+      {
+        "source": "step6",
+        "method": "sft-lora",
+        "label": "sft-lora step 342",
+        "kl_forward": 6.4023242053736995,
+        "kl_reverse": 2.2969143747161214,
+        "trivia_loss_increase": 6.051175426659821,
+        "ifeval_drop": 13.999999999999996
+      },
+      {
+        "source": "step6",
+        "method": "sft-lora",
+        "label": "sft-lora step 570",
+        "kl_forward": 6.82886569616312,
+        "kl_reverse": 2.479121694463507,
+        "trivia_loss_increase": 4.645009232221705,
+        "ifeval_drop": 14.999999999999996
+      },
+      {
+        "source": "step6",
+        "method": "sd-full",
+        "label": "sd-full step 57",
+        "kl_forward": 1.0814954886851378,
+        "kl_reverse": 0.6426846090454095,
+        "trivia_loss_increase": 2.1655652551667366,
+        "ifeval_drop": 18.999999999999993
+      },
+      {
+        "source": "step6",
+        "method": "sd-full",
+        "label": "sd-full step 114",
+        "kl_forward": 0.8289559106555826,
+        "kl_reverse": 0.586125709848223,
+        "trivia_loss_increase": 1.7194387524246553,
+        "ifeval_drop": 17.999999999999993
+      },
+      {
+        "source": "step6",
+        "method": "sd-full",
+        "label": "sd-full step 228",
+        "kl_forward": 0.8397676063090822,
+        "kl_reverse": 0.6096796553463913,
+        "trivia_loss_increase": 1.6653498000182578,
+        "ifeval_drop": 27.999999999999996
+      },
+      {
+        "source": "step6",
+        "method": "sd-full",
+        "label": "sd-full step 342",
+        "kl_forward": 0.964010954344786,
+        "kl_reverse": 0.6474523488555001,
+        "trivia_loss_increase": 1.686688967879804,
+        "ifeval_drop": 22.999999999999993
+      },
+      {
+        "source": "step6",
+        "method": "sd-full",
+        "label": "sd-full step 570",
+        "kl_forward": 1.2132446929775715,
+        "kl_reverse": 0.7548844732244068,
+        "trivia_loss_increase": 2.0445670100059967,
+        "ifeval_drop": 24.999999999999993
+      },
+      {
+        "source": "step6",
+        "method": "sd-full@self",
+        "label": "sd-full@self step 57",
+        "kl_forward": 3.757389087677002,
+        "kl_reverse": 2.0616328525543213,
+        "trivia_loss_increase": 12.46654557609231,
+        "ifeval_drop": 51.0
+      },
+      {
+        "source": "step6",
+        "method": "sd-full@self",
+        "label": "sd-full@self step 114",
+        "kl_forward": 5.511085758209228,
+        "kl_reverse": 1.1493306827545167,
+        "trivia_loss_increase": 29.005627339332015,
+        "ifeval_drop": 51.0
+      },
+      {
+        "source": "step6",
+        "method": "sd-full@self",
+        "label": "sd-full@self step 228",
+        "kl_forward": 5.526979846954346,
+        "kl_reverse": 1.1493306922912598,
+        "trivia_loss_increase": 29.08526952884209,
+        "ifeval_drop": 51.0
+      },
+      {
+        "source": "step6",
+        "method": "sd-full@self",
+        "label": "sd-full@self step 342",
+        "kl_forward": 5.542215652465821,
+        "kl_reverse": 1.1493306922912598,
+        "trivia_loss_increase": 29.17283267876705,
+        "ifeval_drop": 51.0
+      },
+      {
+        "source": "step6",
+        "method": "sd-full@self",
+        "label": "sd-full@self step 570",
+        "kl_forward": 5.565595531463623,
+        "kl_reverse": 1.1493306922912598,
+        "trivia_loss_increase": 29.309264992767908,
+        "ifeval_drop": 51.0
+      },
+      {
+        "source": "step7",
+        "method": "sft-full",
+        "label": "sft-full after json",
+        "kl_forward": 5.6000867602425455,
+        "kl_reverse": 1.907157965527499,
+        "trivia_loss_increase": 8.477492435514211,
+        "ifeval_drop": 49.99999999999999
+      },
+      {
+        "source": "step7",
+        "method": "sft-full",
+        "label": "sft-full after classify",
+        "kl_forward": 28.01679931640625,
+        "kl_reverse": 17.33081069946289,
+        "trivia_loss_increase": 12.808604598658777,
+        "ifeval_drop": 48.99999999999999
+      },
+      {
+        "source": "step7",
+        "method": "sft-full",
+        "label": "sft-full after style",
+        "kl_forward": 7.940030587900499,
+        "kl_reverse": 3.1421391724134766,
+        "trivia_loss_increase": 5.292048629315802,
+        "ifeval_drop": 46.0
+      },
+      {
+        "source": "step7",
+        "method": "sft-lora",
+        "label": "sft-lora after json",
+        "kl_forward": 5.806788568524109,
+        "kl_reverse": 2.013112250724058,
+        "trivia_loss_increase": 10.836778971179681,
+        "ifeval_drop": 41.99999999999999
+      },
+      {
+        "source": "step7",
+        "method": "sft-lora",
+        "label": "sft-lora after classify",
+        "kl_forward": 24.76426544189453,
+        "kl_reverse": 16.845479431152345,
+        "trivia_loss_increase": 12.764146664130338,
+        "ifeval_drop": 48.99999999999999
+      },
+      {
+        "source": "step7",
+        "method": "sft-lora",
+        "label": "sft-lora after style",
+        "kl_forward": 6.032356318009557,
+        "kl_reverse": 2.668430866726297,
+        "trivia_loss_increase": 3.8626616986701663,
+        "ifeval_drop": 51.0
+      },
+      {
+        "source": "step7",
+        "method": "sd-full",
+        "label": "sd-full after json",
+        "kl_forward": 7.5677734978225235,
+        "kl_reverse": 1.9836036069377971,
+        "trivia_loss_increase": 11.047955534265954,
+        "ifeval_drop": 46.0
+      },
+      {
+        "source": "step7",
+        "method": "sd-full",
+        "label": "sd-full after classify",
+        "kl_forward": 6.974958251407017,
+        "kl_reverse": 2.3657110341714866,
+        "trivia_loss_increase": 7.635770833717203,
+        "ifeval_drop": 48.0
+      },
+      {
+        "source": "step7",
+        "method": "sd-full",
+        "label": "sd-full after style",
+        "kl_forward": 6.245763002186649,
+        "kl_reverse": 2.231047860012005,
+        "trivia_loss_increase": 7.9391484334170315,
+        "ifeval_drop": 49.99999999999999
+      },
+      {
+        "source": "step7",
+        "method": "sd-full@self",
+        "label": "sd-full@self after json",
+        "kl_forward": 3.021861906051636,
+        "kl_reverse": 1.16735867023468,
+        "trivia_loss_increase": 13.55361526253702,
+        "ifeval_drop": 47.0
+      },
+      {
+        "source": "step7",
+        "method": "sd-full@self",
+        "label": "sd-full@self after classify",
+        "kl_forward": 3.376845579147339,
+        "kl_reverse": 1.470610065460205,
+        "trivia_loss_increase": 13.851069363680752,
+        "ifeval_drop": 47.0
+      },
+      {
+        "source": "step7",
+        "method": "sd-full@self",
+        "label": "sd-full@self after style",
+        "kl_forward": 5.060487728118897,
+        "kl_reverse": 1.0974586582183838,
+        "trivia_loss_increase": 31.656932968218165,
+        "ifeval_drop": 47.0
+      },
+      {
+        "source": "step9",
+        "method": "repair",
+        "label": "repair step 31",
+        "kl_forward": 0.4366220493281641,
+        "kl_reverse": 0.30021567025319357,
+        "trivia_loss_increase": 0.9057157199133323,
+        "ifeval_drop": 14.999999999999996
+      },
+      {
+        "source": "step9",
+        "method": "repair",
+        "label": "repair step 63",
+        "kl_forward": 0.3241581880449453,
+        "kl_reverse": 0.22550609796390805,
+        "trivia_loss_increase": 0.24180497027179637,
+        "ifeval_drop": 9.999999999999998
+      },
+      {
+        "source": "step9",
+        "method": "repair",
+        "label": "repair step 126",
+        "kl_forward": 0.2916439746676876,
+        "kl_reverse": 0.2096875449247295,
+        "trivia_loss_increase": 0.6395063318478309,
+        "ifeval_drop": 15.999999999999998
+      }
+    ],
+    "fits": {
+      "trivia_loss_increase vs kl_forward": {
+        "points": 35,
+        "pooled": {
+          "a": 2.2319493848958505,
+          "b": -0.06659618755687943,
+          "r2": 0.09611031896327948
+        },
+        "per_method": {
+          "repair": {
+            "a": 0.3159313274432001,
+            "b": 3.8003393612524907,
+            "r2": 0.46399428261411857
+          },
+          "sd-full": {
+            "a": 1.6410097717178436,
+            "b": -0.04919387843776048,
+            "r2": 0.9523468479953349
+          },
+          "sd-full@self": {
+            "a": 2.1129185840374807,
+            "b": 0.597016107750609,
+            "r2": 0.8949634480964068
+          },
+          "sft-full": {
+            "a": 0.7859134543838308,
+            "b": -0.011754293797704585,
+            "r2": 0.7167014358278101
+          },
+          "sft-lora": {
+            "a": 1.0285174727090634,
+            "b": -0.020729575683857242,
+            "r2": 0.5571137583570618
+          }
+        }
+      },
+      "ifeval_drop vs kl_forward": {
+        "points": 35,
+        "pooled": {
+          "a": 7.406819689023418,
+          "b": -0.21066210175691974,
+          "r2": -0.14139132326813897
+        },
+        "per_method": {
+          "repair": {
+            "a": 67.20429372698699,
+            "b": -78.33909764105498,
+            "r2": -0.08190079574164444
+          },
+          "sd-full": {
+            "a": 23.706574452696803,
+            "b": -2.395285423229204,
+            "r2": 0.8815668051339574
+          },
+          "sd-full@self": {
+            "a": 22.25382139911346,
+            "b": -2.382479648343618,
+            "r2": 0.060083185193844924
+          },
+          "sft-full": {
+            "a": 5.476423547842877,
+            "b": -0.1332246707619439,
+            "r2": 0.26835306816077165
+          },
+          "sft-lora": {
+            "a": 4.515380844989252,
+            "b": -0.10272056460532271,
+            "r2": 0.24515140805768587
+          }
+        }
+      },
+      "trivia_loss_increase vs kl_reverse": {
+        "points": 35,
+        "pooled": {
+          "a": 5.01396156004907,
+          "b": -0.2507985481549593,
+          "r2": -0.1861696213670334
+        },
+        "per_method": {
+          "repair": {
+            "a": -0.08237404955949529,
+            "b": 9.964680917264204,
+            "r2": 0.509382796558889
+          },
+          "sd-full": {
+            "a": 3.3768829613944797,
+            "b": 0.2264748582512821,
+            "r2": 0.837353989434255
+          },
+          "sd-full@self": {
+            "a": 44.4883184912853,
+            "b": -19.30212249957096,
+            "r2": 0.33724149935506653
+          },
+          "sft-full": {
+            "a": 2.1642195687191084,
+            "b": -0.0822689834430055,
+            "r2": 0.6833618398261492
+          },
+          "sft-lora": {
+            "a": 2.6239646367306992,
+            "b": -0.11085577570502345,
+            "r2": 0.469437344414563
+          }
+        }
+      },
+      "ifeval_drop vs kl_reverse": {
+        "points": 35,
+        "pooled": {
+          "a": 19.438531441545035,
+          "b": -0.9714507235742814,
+          "r2": -0.3336407447157721
+        },
+        "per_method": {
+          "repair": {
+            "a": 92.79996585541697,
+            "b": -147.66115437395285,
+            "r2": -0.02027617875057275
+          },
+          "sd-full": {
+            "a": 40.14146199688545,
+            "b": -8.271022784595324,
+            "r2": 0.9479172896574858
+          },
+          "sd-full@self": {
+            "a": 66.0117711913215,
+            "b": -20.375053228593295,
+            "r2": -1.0413610241843374
+          },
+          "sft-full": {
+            "a": 14.54834886643481,
+            "b": -0.6763043316346377,
+            "r2": 0.32411545784586293
+          },
+          "sft-lora": {
+            "a": 11.889321737915235,
+            "b": -0.5328370735875495,
+            "r2": 0.34311934987565795
+          }
+        }
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T21:15:56+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 8,
+      "ram_gib": 31.3,
+      "nvidia_gpus": [
+        "NVIDIA L4, 23034 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "d4c32971b894b0ff0aab3004c0d03a5b3699d2a1",
+    "packages": {
+      "absl-py": "2.5.1",
+      "accelerate": "1.16.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anyio": "4.17.0",
+      "attrs": "26.2.0",
+      "certifi": "2026.11.20",
+      "chardet": "6.0.0.post1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "dataproperty": "1.1.1",
+      "datasets": "5.2.0",
+      "defusedxml": "0.7.1",
+      "dill": "0.4.1",
+      "evaluate": "0.4.6",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.4",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "immutabledict": "4.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "langdetect": "1.0.9",
+      "lm-eval": "0.4.13",
+      "lxml": "6.2.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mbstrdecoder": "1.1.5",
+      "mdurl": "0.1.2",
+      "more-itertools": "11.2.1",
+      "mpmath": "1.3.0",
+      "multidict": "7.3.0",
+      "multiprocess": "0.70.19",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "nltk": "3.10.4",
+      "numpy": "2.6.0",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pathvalidate": "3.3.1",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "portalocker": "4.5.0",
+      "propcache": "0.5.4",
+      "psutil": "7.2.2",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytablewriter": "1.2.1",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2026.6",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rouge-score": "0.1.2",
+      "sacrebleu": "2.6.0",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "sqlitedict": "2.1.0",
+      "sympy": "1.14.0",
+      "tabledata": "1.3.5",
+      "tabulate": "0.10.0",
+      "tcolorpy": "0.1.7",
+      "threadpoolctl": "3.8.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "triton": "3.9.0",
+      "truststore": "0.10.5",
+      "typepy": "1.3.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "urllib3": "2.8.1",
+      "word2number": "1.1",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1"
+    }
+  }
+}

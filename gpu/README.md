@@ -74,7 +74,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 16 Diffusion LM | one H100 | about 6 GPU-hours | not written |
 | 17 World models | one A100 or H100 | about 6 GPU-hours | not written |
 | 18 Robots | one GPU | 4 to 6 h | not written |
-| 19 Continual | one H100 (written for one L4) | about 15 GPU-hours | written, not run |
+| 19 Continual | one H100 | about 15 GPU-hours | ran on one L4: 4.87 machine-hours over two runs, $2.49 |
 | 20 Interpretability | one GPU | about 8 GPU-hours | not written |
 | 21 Safety | one GPU | 3 to 4 h | not written |
 
