@@ -64,6 +64,11 @@ case "${1:-}" in
             --add-virtual-file="COMMIT:$sha" HEAD
         gcloud compute scp --zone "$(zone_of "$name")" "$tmp/repo.tar.gz" "$name:repo.tar.gz"
         rm -rf "$tmp"
+        # Ubuntu's unattended upgrades can replace the NVIDIA driver's libraries in the background,
+        # which breaks CUDA ("Driver/library version mismatch") until a reboot; turn them off.
+        ssh_to "$name" "sudo systemctl disable --now unattended-upgrades apt-daily.timer \
+            apt-daily-upgrade.timer >/dev/null 2>&1; nvidia-smi >/dev/null 2>&1 \
+            || { echo 'the NVIDIA driver needs a reboot: rebooting'; sudo reboot; }" || true
         ssh_to "$name" "rm -rf $REMOTE && mkdir $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
             && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null \
