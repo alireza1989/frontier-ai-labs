@@ -103,7 +103,8 @@
         },
         "first_chunk_seconds": 11.160943566000014,
         "vae_segment_size": 4,
-        "own_process": false
+        "own_process": false,
+        "code_commit": "daa5599"
       },
       {
         "setting": "paper_vae",
@@ -200,7 +201,8 @@
         },
         "first_chunk_seconds": 7.272999026999969,
         "vae_segment_size": 4,
-        "own_process": false
+        "own_process": false,
+        "code_commit": "daa5599"
       },
       {
         "setting": "no_int8",
@@ -519,7 +521,8 @@
         "50%": 0.3,
         "75%": 0.13
       }
-    }
+    },
+    "note": "readme and paper_vae were measured in a first attempt from commit daa5599, one after the other in one process; the other four settings ran from commit 065f2a0 (the environment block below), each in its own process. Their code_commit fields were added by hand after the run."
   },
   "environment": {
     "date": "2026-12-31T18:23:03+00:00",

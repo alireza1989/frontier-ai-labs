@@ -9,10 +9,13 @@ cosine similarity of DINOv2-small image embeddings (a picture model whose embedd
 change little when an object shifts by a few pixels, and a lot when it changes).
 
 What counts as "changed or gone" is decided by control trials, made the same way except
-that the camera never moves: a walk trial fails when its similarity after coming back is
-lower than the lowest similarity any control reached at the same frame. So a failure means
-the object looks less like itself than it ever did when the camera just stayed put.
-I picked that rule before running anything; the README says what it misses.
+that the camera never moves. Each trial gets one return score: the median of its
+similarities over the frames after the camera is back (`return_similarity`). A walk trial
+fails when its return score is lower than the lowest return score of the controls
+(`failures`). So a failure means the object looks less like itself than in any video where
+the camera stayed put. That is a strict bar: a camera that never moved has nothing to get
+wrong on the way back. I picked the rule before running anything; the README says what it
+misses.
 
 Everything except `Embedder` needs only numpy, so the CPU tests can check it.
 """

@@ -12,11 +12,11 @@
       "created": "12:05:52",
       "deleted": "15:07:11",
       "timezone": "UTC-5",
-      "hours_at_most": 2.94,
       "price_per_hour_usd": 2.204,
-      "cost_usd_at_most": 6.48,
-      "note": "An upper bound: the machine was stopped for part of this time and a stopped machine pays only for its disk, but the exact stopped intervals were not all recorded. Timeline: download, step5 --smoke and a first mg-all ran from 12:06 to 12:35; that mg-all stopped in step 5 when the full Wan2.2 VAE ran out of GPU memory (the readme and paper_vae settings had finished and are kept in step5_benchmark.json); the machine was stopped at 12:35, started at 12:39, found stopped again by 12:53 (cause not recorded), started at 12:53, and mg-all then ran to the end from commit 065f2a0. The result files were written at 13:23 (step 5), 14:01 (step 6) and 14:21 (step 7), UTC-5.",
-      "code_commit": "065f2a0"
+      "note": "An upper bound. Created 12:05:52 and deleted 15:07:11 is 3.02 hours; minus the recorded stop from 12:35:18 to 12:39:34 (0.07 hours) leaves 2.95 hours, times $2.204 is $6.50. The machine was found stopped at 12:53 with no recorded stop, so 12:39 to 12:53 is counted as running; a stopped machine pays only for its disk. Timeline: download, step5 --smoke and a first mg-all ran from 12:06 to 12:35; that mg-all stopped in step 5 when the full Wan2.2 VAE ran out of GPU memory (the readme and paper_vae settings had finished, from commit daa5599, and are kept in step5_benchmark.json); the machine was stopped at 12:35:18, started at 12:39:34, found stopped again at 12:53 (cause not recorded), started at 12:53, and mg-all then ran to the end from commit 065f2a0. The result files were written at 13:23 (step 5), 14:01 (step 6) and 14:21 (step 7), UTC-5.",
+      "code_commit": "065f2a0",
+      "hours_at_most": 2.95,
+      "cost_usd_at_most": 6.5
     },
     {
       "date": "2026-12-31",
@@ -36,5 +36,5 @@
       "code_commit": "daa5599"
     }
   ],
-  "total_cost_usd_at_most": 8.6
+  "total_cost_usd_at_most": 8.62
 }

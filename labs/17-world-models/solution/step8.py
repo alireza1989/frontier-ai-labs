@@ -22,6 +22,7 @@ report (step8_imagined.jpg). `--analyze-only` skips training and reads what is t
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 from pathlib import Path
 
@@ -53,18 +54,18 @@ def mean_curves(reports: list[dict]) -> dict:
 def error_plot(groups: dict[str, dict], path: Path) -> None:
     plot.use_style()
     fig, ax = plot.plt.subplots()
+    # Each group gets its own baseline (dashed, same colour): repeating the last real frame
+    # of the same sequences, so every imagined curve is compared with its own.
     for i, (label, curves) in enumerate(groups.items()):
         h = np.arange(1, len(curves["imagined"]) + 1)
         ax.plot(h, curves["imagined"], marker="o", color=plot.COLORS[i], label=f"imagined, {label}")
-    last = list(groups.values())[-1]
-    h = np.arange(1, len(last["copy_last"]) + 1)
-    ax.plot(
-        h,
-        last["copy_last"],
-        linestyle="--",
-        color=plot.INK_SECONDARY,
-        label="repeat last real frame",
-    )
+        ax.plot(
+            h,
+            curves["copy_last"],
+            linestyle="--",
+            color=plot.COLORS[i],
+            label="repeat last real frame, same reports",
+        )
     ax.set_xlabel("frames into the imagined part")
     ax.set_ylabel("mean squared error per pixel (0 to 1 scale)")
     ax.set_title("DreamerV3 on Crafter: imagined against real frames")
@@ -89,11 +90,21 @@ def main() -> None:
     parser.add_argument("--hours", type=float, default=4.0, help="training time in all runs")
     parser.add_argument("--analyze-only", action="store_true", help="read results, don't train")
     parser.add_argument(
+        "--replot",
+        action="store_true",
+        help="redraw step8_error.png from step8_dreamer.json alone (no logdir needed)",
+    )
+    parser.add_argument(
         "--smoke",
         action="store_true",
         help="DreamerV3's debug config (tiny networks) for 3 minutes, to outputs/",
     )
     args, extra = parser.parse_known_args()
+    if args.replot:
+        saved = json.loads((OUT / "step8_dreamer.json").read_text())["result"]
+        error_plot(saved["curves"], OUT / "step8_error.png")
+        print(f"redrew {OUT / 'step8_error.png'} from {OUT / 'step8_dreamer.json'}")
+        return
 
     if args.smoke:
         logdir, out, hours = SMOKE_LOGDIR, Path("outputs") / "step8-smoke", 0.05
