@@ -161,3 +161,24 @@ def test_blind_order_is_shuffled_and_fixed():
     a = research.blind_order(["single", "multi"], 20)
     assert a == research.blind_order(["single", "multi"], 20)
     assert {tuple(x) for x in a} == {("single", "multi"), ("multi", "single")}
+
+
+def test_sign_test_on_gained_and_lost_tasks():
+    step4 = mod("step4")
+    assert step4.sign_test(0, 0) == 1.0
+    assert step4.sign_test(3, 0) == pytest.approx(0.25)  # 2 * (1/2)**3
+    assert step4.sign_test(3, 2) == 1.0
+    assert step4.sign_test(6, 2) == pytest.approx(2 * (1 + 8 + 28) / 256)
+
+
+def test_searches_and_fetches_are_counted_including_failures():
+    research, loop = mod("research"), mod("loop")
+    fetched = research.Fetched()
+
+    def broken(query):
+        raise RuntimeError("403")
+
+    agent = research.make_agent(None, fetched, search_fn=broken, fetch_fn=lambda u: "page")
+    assert agent.run_other_tool(loop.ToolCall("1", "q", "web_search"))[0] == 1
+    assert agent.run_other_tool(loop.ToolCall("2", "https://x.org", "fetch_page"))[0] == 0
+    assert fetched.tools == {"search_ok": 0, "search_error": 1, "fetch_ok": 1, "fetch_error": 0}

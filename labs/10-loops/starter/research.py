@@ -58,6 +58,9 @@ def search(query: str) -> str:
     r = httpx.get(
         "https://en.wikipedia.org/w/api.php",
         timeout=20,
+        # Wikipedia's API answers 403 to a request with no User-Agent; the first step 5 run
+        # sent none, so its searches most likely all failed (see the README)
+        headers={"User-Agent": "flab-research/1"},
         params={
             "action": "query",
             "list": "search",
@@ -89,13 +92,19 @@ def fetch(url: str, limit: int = 12_000) -> str:
 
 
 class Fetched:
-    """The URLs fetched in one run, shared by every agent in it, and the tokens and dollars the
-    run used (every sub-agent, the plan and the merge call included)."""
+    """The URLs fetched in one run, shared by every agent in it, the tokens and dollars the
+    run used (every sub-agent, the plan and the merge call included), and how many searches and
+    fetches worked or raised an error."""
 
     def __init__(self):
         self.urls: set[str] = set()
         self.usage = {"in": 0, "out": 0, "cost": 0.0, "model_calls": 0}
+        self.tools = {"search_ok": 0, "search_error": 0, "fetch_ok": 0, "fetch_error": 0}
         self._lock = threading.Lock()
+
+    def count(self, tool: str, ok: bool) -> None:
+        with self._lock:
+            self.tools[f"{tool}_{'ok' if ok else 'error'}"] += 1
 
     def add_usage(self, totals: dict) -> None:
         with self._lock:
@@ -118,11 +127,26 @@ def make_agent(
 ) -> Agent:
     agent = Agent(model, shell=None, config=Config(max_steps=steps, system=SYSTEM))
 
+    def counted(tool: str, fn):
+        def call(argument: str) -> str:
+            try:
+                text = fn(argument)
+            except Exception:
+                fetched.count(tool, ok=False)
+                raise  # the loop turns the error into a result the model can read
+            fetched.count(tool, ok=True)
+            return text
+
+        return call
+
     def do_fetch(url: str) -> str:
         fetched.urls.add(normal_url(url))
         return fetch_fn(url)
 
-    agent.handlers = {"web_search": search_fn, "fetch_page": do_fetch}
+    agent.handlers = {
+        "web_search": counted("search", search_fn),
+        "fetch_page": counted("fetch", do_fetch),
+    }
     return agent
 
 

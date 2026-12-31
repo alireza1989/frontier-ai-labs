@@ -395,6 +395,8 @@ Lab 08's step 6 calls the Anthropic SDK through rlms, not LiteLLM. Its client re
 
 Lab 09's step 3 calls the OpenAI SDK directly. Its client was sent to the gateway by my machine's setup, since the code gives it no base URL, and its cost is the token counts times `FLAB_PRICE_IN` and `FLAB_PRICE_OUT`. It used `gpt-4o-mini` and `gpt-4.1-mini` rather than the `openai/gpt-5.4-mini` planned above, because the calibration samples at temperature 0.7 and LiteLLM only passes a temperature to the GPT-5 family when reasoning is off (see the lab README).
 
+Lab 10's loop (steps 2 to 5) calls the OpenAI SDK and computes its cost as the token counts times `FLAB_PRICE_IN` and `FLAB_PRICE_OUT` ($0.10 and $0.50 per million tokens for `claude-haiku-5-5`). mini-SWE-agent in step 2 calls LiteLLM, and my setup gave it the same two prices, so both agents' costs in step 2 use the same prices. Step 5's first run recorded no cost because it gave the model no prices; its rerun used the same two prices.
+
 LiteLLM 1.115.0 fetches its price table from its GitHub main branch when it is imported and uses that if the fetch works (`load_model_cost_map_for_import` in `litellm_core_utils/get_model_cost_map.py`), so a cost or a model's `supports_sampling_params` flag can come from a newer table than the pinned version's. Setting `LITELLM_LOCAL_MODEL_COST_MAP=True` makes it use the bundled table. The labs don't set it yet; for the models used so far the two tables agree.
 
 ### Phase 2 API budget (2026-12-26)
