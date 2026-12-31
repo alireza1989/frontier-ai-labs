@@ -1,0 +1,144 @@
+{
+  "result": {
+    "problems": 64,
+    "dllm_setting": {
+      "block_length": 32,
+      "threshold": 0.9,
+      "cache": "dual"
+    },
+    "same_prompt_and_extraction_everywhere": true,
+    "units_by_problem_count": {
+      "64": 18
+    },
+    "mismatched": [],
+    "tokens_per_second": {
+      "dream": {
+        "1": 49.38062476522421,
+        "2": 66.39177193810957,
+        "4": 97.33809239276952,
+        "8": 135.6058910936491,
+        "16": 170.26820796849583,
+        "32": 188.87651208372404
+      },
+      "llada": {
+        "1": 47.10977891942441,
+        "2": 62.47661884118649,
+        "4": 88.35387825851667,
+        "8": 104.20023211182144,
+        "16": 103.36522954090475,
+        "32": 97.42970323215977
+      },
+      "qwen": {
+        "1": 82.09202858874785,
+        "2": 150.27941007461231,
+        "4": 287.61914722829204,
+        "8": 544.2207120535901,
+        "16": 1056.3348447877793,
+        "32": 1977.962985154079
+      }
+    },
+    "accuracy": {
+      "dream": {
+        "1": 0.796875,
+        "2": 0.8125,
+        "4": 0.78125,
+        "8": 0.78125,
+        "16": 0.8125,
+        "32": 0.8125
+      },
+      "llada": {
+        "1": 0.734375,
+        "2": 0.765625,
+        "4": 0.8125,
+        "8": 0.78125,
+        "16": 0.765625,
+        "32": 0.75
+      },
+      "qwen": {
+        "1": 0.65625,
+        "2": 0.625,
+        "4": 0.671875,
+        "8": 0.65625,
+        "16": 0.640625,
+        "32": 0.640625
+      }
+    },
+    "crossover": {
+      "llada": {
+        "batch_sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "dllm_ahead_at_smallest": false,
+        "ar_overtakes_at": 1
+      },
+      "dream": {
+        "batch_sizes": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "dllm_ahead_at_smallest": false,
+        "ar_overtakes_at": 1
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T20:46:12+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.14",
+    "git_commit": "06c5e3dca9e1f2e8e981d4d45cf65d3799a2c945-dirty",
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "hf-xet": "1.8.2",
+      "huggingface-hub": "0.36.2",
+      "idna": "3.22",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.6.0",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyarrow": "27.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "4.49.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1"
+    }
+  }
+}

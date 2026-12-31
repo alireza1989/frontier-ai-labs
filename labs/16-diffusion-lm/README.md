@@ -2,7 +2,7 @@
 
 Course chapter 32, "Diffusion language models", in [Frontier AI from zero](https://alidarbehani.com/2026/12/24/frontier-ai-course/). Lab id in the course: `diffusion-lm`.
 
-This lab trains a small masked diffusion language model and an autoregressive twin of the same size, and compares them on quality against sampling steps, on infilling and on the reversal problem. On a rented H100 it races open diffusion LLMs against an autoregressive model at several batch sizes, and tries a diffusion drafter for speculative decoding.
+This lab trains a small masked diffusion language model and an autoregressive twin of the same size, and compares them on quality against sampling steps, on infilling and on the reversal problem. On a rented GPU it races open diffusion LLMs against an autoregressive model at several batch sizes, and tries a diffusion drafter for speculative decoding.
 
 The full brief, with the reasoning behind each step, is in the course. The course is free; it needs a subscription on my site.
 
@@ -10,17 +10,23 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 - Tier 0 steps 1 to 4 are written and ran on my Mac (M1 Pro, 16 GB, PyTorch on MPS) on 27 December 2026. Their automated checks pass. The twins are 23.3 M parameters each (the brief says about 25 M), and I trained each on 40.6 M tokens, one seed.
 - The brief's paid judge is not used (see step 2). The Tier 0 numbers come from GPT-2 small and from the twins' own held-out loss.
-- Tier 1 (steps 5 to 9) and Tier 2 (steps 10 and 11) are not written. Steps 5 to 8, 10 and 11 need a GPU, and every GPU step waits until I have one. Step 9 needs no GPU but costs a few dollars and an Inception Labs key; I have not checked that API yet. All are in `gpu/BACKLOG.md`.
+- Tier 1 steps 5 to 8 ran on 31 December 2026 on one rented NVIDIA A100 with 40 GB (Google Cloud spot, us-central1). The machine ran for 4.22 hours, including setup and downloads, which cost about $9.30 at the list price (`results/gpu_runs.json`). Each step ran once. On the real models, my batched decoder gave exactly the same tokens as Fast-dLLM's own functions in all five comparisons (step 5).
+- The main results: Qwen2.5-7B-Instruct in vLLM had more throughput than both diffusion models at every batch size from 1 to 32, so there is no crossover to name on this GPU (step 7). Fast-dLLM's parallel decoding made LLaDA and Dream about twice as fast as one token a pass (step 5). DFlash sped Qwen3-8B up 4.6 times at one request and 1.9 times at 32, against 2.3 and 1.9 for EAGLE-3 (step 8). Qwen2.5's GSM8K accuracy in steps 6 and 7 is held down by the 256-token cap, which cut off 72 of its 200 answers (step 6).
+- Step 9 needs no GPU but costs a few dollars and an Inception Labs key; it is not written and I have not checked that API. Tier 2 (steps 10 and 11) is not written. All are in `gpu/BACKLOG.md`.
 
 ## Hardware
 
 | Tier | What it needs | Course estimate |
 |---|---|---|
 | Tier 0 | A laptop, ideally with Apple silicon or a GPU. About 1 GB of disk. | $0, about 10 h |
-| Tier 1 | One H100. | about 6 GPU-hours, $15 to 30 |
+| Tier 1 | The course says one H100. It ran on one A100 with 40 GB (below): 4.22 machine-hours, about $9.30. | about 6 GPU-hours, $15 to 30 |
 | Tier 2 | 2 to 8 GPUs. | not given |
 
 On my M1 Pro, the two twins trained for 1,906 s and 2,044 s (those are in the result file). The other times are my rough readings of the clock, not logged: step 1 about 70 minutes with the data, step 2 about 15 minutes, step 3 about 8 and step 4 about 30. The course's estimates are its own. Other programs (a virtual machine and several GB of swap) were using the machine the whole time. The code takes `--device cpu`, `mps` or `cuda`. I ran `mps` for the committed results and `cpu` only for the small runs that `scripts/run_all.sh` does. I have not run it on CUDA.
+
+For Tier 1 I recommend one NVIDIA A100 with 40 GB (Google Cloud's `a2-highgpu-1g`, $2.20 an hour on spot and $3.67 on demand in us-central1, from the price table in `gpu/README.md`), not the H100 the course names. The largest model is 8 B parameters in bfloat16, about 16 GB. My estimate of the most memory a step needs is LLaDA at batch 32 in steps 6 and 7: 16 GB of weights, about 7 GB of key/value cache (32 layers, 4,096 wide, about 450 tokens per row), about 3.6 GB of logits on a block's first pass (LLaDA's vocabulary is 126,464 tokens), about 1 GB for the float64 softmax over a block and about 1 GB of other activations, so 29 to 30 GB, which is too much for a 24 GB L4 and fits in 40 GB. These are calculations, not measurements. An A100 with 80 GB ($3.04 spot) would also allow batch 64 in step 7 (`--batches=1,2,4,8,16,32,64`). The one-GPU H100 machines are spot only, at $6.59 an hour. What changes on an A100 is speed, not the method: the throughputs and the crossover batch size in steps 6 and 7 are for the GPU they ran on, and an H100 would give other numbers.
+
+On the A100 40 GB, all of Tier 1 took 4.22 hours of machine time, about $9.30 on spot (`results/gpu_runs.json`). That includes installing the two environments and downloading about 67 GB of weights (16.0 GB for LLaDA, 15.2 for Dream, 15.2 for Qwen2.5, 16.4 for Qwen3-8B and about 2 for each drafter). From the dates in the result files: step 5's files were written over 15 minutes, step 6 took 2.5 hours (more than my estimate of 1 to 1.5 hours; LLaDA at threshold 1.0 is the slowest setting), step 7 about 40 minutes and step 8 about 25 minutes including its three server starts. No step ran out of memory at batch 32, so the 40 GB machine was enough; I did not record the peak memory.
 
 Steps that call a model API read the key from the provider's environment variable. Never put a key in a file in this repo. Steps 1 to 4 call no API.
 
@@ -34,9 +40,20 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 `uv sync` uses Python 3.12 and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
 
-Pinned packages: torch 2.16.0, transformers 5.27.1, datasets 5.2.0, tokenizers 0.23.3, numpy 2.5.5 and matplotlib 3.11.2. On Linux, `uv sync` installs the CPU-only build of torch.
+Pinned packages (Tier 0 and the tests): torch 2.16.0, transformers 5.27.1, datasets 5.2.0, tokenizers 0.23.3, numpy 2.5.5 and matplotlib 3.11.2. On Linux, `uv sync` installs the CPU-only build of torch.
 
 Step 1 downloads one TinyStories training file (249 MB) and the validation file (10 MB), pinned to a dataset commit, and builds the tokenizer and token files in `outputs/data/` (ignored by git, about 450 MB with the downloads). Step 2 downloads GPT-2 small (about 550 MB), also pinned. The trained twins go in `outputs/work/` and are not committed.
+
+### Tier 1 setup
+
+Tier 1 runs on Linux with an NVIDIA GPU, in two environments of its own, because the two halves need different versions of transformers:
+
+- `tier1/` runs LLaDA and Dream with Fast-dLLM's code: torch 2.16.0 (the CUDA build, from PyPI on Linux), transformers 4.49.0, pyarrow 27.0.0 and matplotlib 3.11.2. Fast-dLLM pins transformers 4.49.0, and its model code fails to load with transformers 5 (I tried 5.27.1; `NOTES.md` has the error).
+- `tier1-vllm/` runs Qwen2.5-7B-Instruct and Qwen3-8B with vLLM 0.36.0, which pins torch 2.14.0 and needs transformers 5.18 or newer (here 5.27.1), with openai 3.76.1 for the client.
+
+`./run.sh step5` to `step7` run each model in its environment (`uv run --project tier1` or `--project tier1-vllm`), and step 8 runs in `tier1-vllm/`. The first run of each installs its environment. Fast-dLLM is not a package: the first dLLM step downloads its repository from GitHub at commit `a9b81e4` (main on 30 May 2026) into `outputs/Fast-dLLM/` and loads its LLaDA and Dream model files from there. Nothing from it is committed here. The models and GSM8K download from the Hugging Face Hub at pinned revisions; none of them is gated, so no login is needed. To rent the machine, copy the repo there, run the steps and copy the results back, see `gpu/README.md` and `gpu/gcp.sh`.
+
+`./run.sh smoke` checks the dLLM half on any CPU, Mac or Linux, once it has downloaded about 15 MB of tokenizers, Fast-dLLM's code and GSM8K's test file (the first run also installs `tier1/`); after that it took roughly 5 seconds on my Mac (my reading of the clock, not logged). It builds 2-layer LLaDA and Dream models with random weights and the real tokenizers and checks that my batched decoder gives the same tokens as Fast-dLLM's own functions on one prompt for each cache setting, that a batch of three prompts of different lengths gives each the same tokens as running it alone, and that parallel decoding fills more than one token in some passes. On 31 December 2026 all of these held on my Mac, and on the A100 before the steps ran; that run's log is not kept in the repo. Random weights say nothing about quality or speed. It writes `outputs/solution-small/smoke.json`, which is not committed.
 
 ## Starter and solution
 
@@ -52,6 +69,12 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `data.py` | TinyStories, the tokenizer, the token stream | none |
 | `facts.py` | Step 4's made-up names and facts | none |
 | `shared.py`, `step1.py` to `step4.py` | Settings, loading the twins, and the steps | none |
+| `decode.py` | Tier 1: batched block decoding for LLaDA and Dream with Fast-dLLM's confidence threshold and its prefix and dual caches | `choose_tokens`, `block_logits`, `cached_pass` |
+| `fastdllm.py` | Tier 1: downloads Fast-dLLM, loads its LLaDA and Dream models, answers a batch of problems and times it, and calls Fast-dLLM's own functions for comparison | none |
+| `gsm8k.py` | Tier 1: the GSM8K problems, the one prompt every model gets, and the answer check | none |
+| `serve.py` | Tier 1: vLLM's server and the clients that time it | none |
+| `measure.py`, `bench.py` | Tier 1: settings, throughput, the crossover, and one unit of work per result file | none |
+| `smoke.py`, `step5.py` to `step8.py` | Tier 1: the CPU check and the steps | none |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
 
@@ -60,7 +83,7 @@ FLAB_CODE=starter ./run.sh step1   # runs starter/step1.py until it reaches a TO
 FLAB_CODE=starter ./run.sh test    # runs the same tests against your code
 ```
 
-Step 1 needs every TODO. Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results. `FLAB_SMALL=1` runs any step at a tiny size (600 stories, 20 training steps, a 2-layer model) in under a minute; `scripts/run_all.sh` does this, and the small runs write to `outputs/solution-small/`, not to `results/`.
+Step 1 needs every TODO in the first three files. Steps 5 to 7 and `./run.sh smoke` need the three in `decode.py` (step 5's comparison with Fast-dLLM's own functions tells you whether yours behave the same; `./run.sh smoke` does it on a CPU). Step 8 has no TODO. Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results. `FLAB_SMALL=1` runs any Tier 0 step at a tiny size (600 stories, 20 training steps, a 2-layer model) in under a minute; `scripts/run_all.sh` does this, and the small runs write to `outputs/solution-small/`, not to `results/`.
 
 ## Steps
 
@@ -145,19 +168,121 @@ What it shows. Both twins learn the seen direction perfectly and neither learns 
 
 Check: test only the direction the models never saw. Done; the table shows the seen direction only as a control.
 
-### Tier 1 · One rented H100
+### Tier 1 · One rented GPU
+
+What the four steps share. Every model answers the same GSM8K problems (the first ones in the test split, pinned to a Hub commit) with the same user message, which asks it to reason step by step and end with "The answer is N", and every reply is scored by the same function: the number after the last "answer is", or the last number in the reply (`solution/gsm8k.py`). Each model wraps that message in its own chat template. Decoding is greedy for all of them (vLLM runs with `--generation-config vllm`, so it does not apply the repetition penalty of 1.05 in Qwen2.5's `generation_config.json`), and every answer is at most 256 tokens in steps 5 to 7 (the dLLMs' answer length, the AR model's `max_tokens`) and 512 in step 8 (Qwen3-8B). Each result file stores a hash of the prompt template, the answer patterns and the problems it ran. The reports recompute that hash with the current code for the same number of problems and check that every file matches (`measure.check_formats`).
+
+How the dLLMs decode (`solution/decode.py`). The answer starts as 256 [MASK] tokens, cut into blocks that are filled left to right. On each forward pass, every masked position in the current block whose most likely token has probability at least the threshold is filled, and always the most confident one, so a pass fills one token or many (Fast-dLLM's parallel decoding). The dual cache keeps the keys and values of everything outside the block from the block's first pass, so the next passes run only the block's 32 tokens (Fast-dLLM's KV cache). Fast-dLLM's own functions take one prompt at a time (its LLaDA attention has no padding mask, and its Dream sampler uses only the first row of a batch), so `decode.py` is my batched version of the same rules: prompts are padded on the left, the padding is hidden from attention with a key mask, and I patch Fast-dLLM's LLaDA attention at run time to take that mask. I also stop after the first block in which every answer has its stop token; blocks are never revisited, so this changes no text and only skips blocks of padding. "No cache, one token a pass" is the same loop with a fixed count of one token per pass, in blocks of 32. For LLaDA that is its original sampler (the default of Fast-dLLM's chat.py); for Dream it is not Dream's own sampler, which decodes the whole answer at once without blocks.
+
+How throughput is measured, the same for every model (the brief's check for step 7): a batch of B problems goes in at once, the clock runs from the prompt text going in to the last answer text coming out (with the GPU synchronised for the dLLMs), and the next batch starts after that. Throughput is the tokens generated, summed over every answer up to and including its stop token (how vLLM counts `completion_tokens`), divided by the seconds. For Qwen2.5 the B problems go to vLLM's server as B requests at once. This is a closed batch, which suits the dLLMs (Fast-dLLM has no server and no continuous batching); a server that receives a steady stream of requests would do better for the AR model than these numbers show.
+
+What these numbers measure, and what they do not. The dLLM side is Fast-dLLM's research code in PyTorch: no CUDA graphs, no custom kernels, and its LLaDA dual cache writes each row of the cache in a Python loop with a GPU-to-CPU sync per row and layer. vLLM is a production engine. So the comparison is between Fast-dLLM as published and vLLM as shipped, on one GPU, and not between the two ideas at their best.
+
+Steps 6 and 7 write one result file per model, setting and batch size (under `results/step6/` and `results/step7/`; step 8 under `results/step8/`) and skip the ones that already exist, so a run that loses its spot machine can carry on: fetch what finished, commit it, set up a new machine and run the step again. `FLAB_FORCE=1` runs them again. `./run.sh tier1` runs steps 5 to 8 one after another. `./run.sh step6 report` (or `step7`, `step8`) rebuilds a step's summary and plot from the files in `results/`, with no GPU; that is how the committed summaries were made (see Results).
 
 #### Step 5 · Run open dLLMs fast
-Status: not run yet. Not written. Needs: one H100. It is in `gpu/BACKLOG.md`.
+
+Status: ran on 31 December 2026 on one A100 40 GB; its result files were written over 15 minutes. Run: `./run.sh step5` (or `./run.sh step5 llada`, `dream` or `qwen` for one model)
+
+Check: Fast-dLLM's README shows `python llada/chat.py --gen_length 128 --steps 128 --block_size 32` for a first LLaDA run. The script is in `v1/llada/` now (Fast-dLLM moved its code into `v1/` when it added v2), and it reads questions from the keyboard, so step 5 runs the same functions without it. On the first GSM8K problem it runs Fast-dLLM's own functions from `v1/llada/generate.py` with chat.py's settings (no cache, 128 tokens, blocks of 32, one token a pass) and with the prefix and dual caches at threshold 0.9, and Fast-dLLM's Dream sampler (`v1/dream/model/generation_utils_block.py`) with both caches, and then my `decode.py` with the same settings. To run chat.py yourself on the GPU machine: `cd outputs/Fast-dLLM/a9b81e4caa24/v1/llada && uv run --project ../../../../../tier1 python chat.py --gen_length 128 --steps 128 --block_size 32` (it downloads LLaDA from the Hub's main branch, not the pinned revision; I did not run it this way).
+
+Result: all five comparisons gave identical tokens (`same_as_fastdllm` in `results/step5/llada.json` and `dream.json`): LLaDA without a cache, with the prefix cache and with the dual cache, and Dream with the prefix and the dual cache. Both models answered the problem correctly (18).
+
+Then each dLLM answered the first 8 problems one at a time in three ways, and Qwen2.5-7B-Instruct answered the same 8 through vLLM:
+
+| | tokens per second | forward passes per answer | correct of 8 | same answer as with no cache, one token a pass |
+|---|---|---|---|---|
+| LLaDA, no cache, one token a pass (blocks of 32; LLaDA's original sampler) | 19.6 | 248.0 | 6 | 8 |
+| LLaDA, dual cache, one token a pass | 16.3 | 232.0 | 6 | 6 |
+| LLaDA, dual cache + parallel, threshold 0.9 | 44.3 | 85.5 | 6 | 6 |
+| Dream, no cache, one token a pass (blocks of 32) | 24.5 | 168.0 | 5 | 8 |
+| Dream, dual cache, one token a pass | 22.5 | 152.0 | 8 | 5 |
+| Dream, dual cache + parallel, threshold 0.9 | 44.8 | 76.9 | 8 | 5 |
+| Qwen2.5-7B-Instruct in vLLM | 82.1 | | 5 | |
+
+What it shows. Parallel decoding is where the speed comes from: at threshold 0.9 a pass fills about 2.6 tokens for LLaDA (226 tokens in 85.5 passes) and about 1.9 for Dream, and both run at about 44 tokens per second, 2.3 and 1.8 times the same model with no cache and one token a pass. What surprised me is that the dual cache alone made both models slower, not faster (16.3 against 19.6 tokens per second for LLaDA), although each pass after a block's first runs only 32 tokens. Per forward pass, from the seconds and passes in `results/step5/` (seconds over 8 answers over passes per answer): LLaDA took about 49 ms with no cache and 60 ms with the dual cache, Dream 38 and 42 ms. Reading 16 GB of weights at the A100's memory bandwidth takes about 10 ms, so neither is close to that floor. My guess, which I did not profile: the cached passes stop for GPU-to-CPU syncs in every layer. Fast-dLLM's LLaDA attention calls `nonzero()` on the cache positions once per row and again for the rotary embedding ([modeling_llada.py, lines 742 to 750 and 763](https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/model/modeling_llada.py#L742-L763)), and its Dream attention calls `nonzero()` and `.max()` on them ([modeling_dream.py, lines 405 and 433](https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/dream/model/modeling_dream.py#L405-L433)); each of these makes the CPU wait for the GPU. The cache does change answers (2 of 8 for LLaDA, 3 of 8 for Dream), as an approximation should; 8 problems say nothing about accuracy. Qwen2.5 in vLLM at batch 1 is already about twice as fast as either dLLM.
 
 #### Step 6 · Map the frontier
-Status: not run yet. Not written. Needs: one H100.
+
+Status: ran on 31 December 2026 on one A100 40 GB, in about 2.5 hours. Run: `./run.sh step6` (add `--batch1-n=200` to run all 200 problems at batch 1 as well; `./run.sh step6 report` rebuilds the summary)
+
+Check: Keep the prompt format and answer extraction identical across all three models, so accuracy differences come from decoding. Done by construction (one prompt function and one answer function for all three) and checked by the report: every one of the 34 result files matches the hash the current code gives for its problems (17 files of 50 problems at batch 1, 17 of 200 at batch 32; `results/step6_frontier.json`). On the machine, the step's first check wrongly required one hash for all files, although batch 1 runs 50 problems and batch 32 runs 200, so it stopped with an error after writing its summary. The fix compares each file with the hash for its own number of problems; nothing had to run again.
+
+The dLLMs swept Fast-dLLM's two settings with the dual cache: the threshold (0.5, 0.7, 0.9, 0.95, 1.0) at blocks of 32, and the block size (8, 16, 64) at threshold 0.9. Accuracy is on the first 200 test problems (the batch-32 run). Tokens per second are at batch 1 (the first 50 problems) and batch 32 (all 200):
+
+| Model | Setting | Accuracy, 200 problems | Tokens/s, batch 1 | Tokens/s, batch 32 | Mean tokens per answer | Batch-1 replies identical at batch 32 |
+|---|---|---|---|---|---|---|
+| LLaDA | threshold 0.5 | 73.5% | 107.2 | 165.9 | 236 | 6 of 50 |
+| LLaDA | threshold 0.7 | 80.5% | 74.6 | 137.7 | 239 | 16 of 50 |
+| LLaDA | threshold 0.9 | 82.0% | 46.5 | 105.3 | 239 | 23 of 50 |
+| LLaDA | threshold 0.95 | 80.5% | 39.2 | 96.3 | 239 | 24 of 50 |
+| LLaDA | threshold 1.0 | 81.0% | 16.5 | 74.8 | 238 | 24 of 50 |
+| LLaDA | block 8, threshold 0.9 | 81.0% | 43.2 | 80.5 | 236 | 24 of 50 |
+| LLaDA | block 16, threshold 0.9 | 79.5% | 47.4 | 102.0 | 239 | 20 of 50 |
+| LLaDA | block 64, threshold 0.9 | 82.5% | 47.5 | 102.3 | 233 | 26 of 50 |
+| Dream | threshold 0.5 | 67.0% | 96.0 | 283.7 | 155 | 10 of 50 |
+| Dream | threshold 0.7 | 83.5% | 69.1 | 231.3 | 159 | 12 of 50 |
+| Dream | threshold 0.9 | 84.0% | 47.8 | 188.1 | 157 | 15 of 50 |
+| Dream | threshold 0.95 | 84.0% | 41.2 | 176.5 | 158 | 16 of 50 |
+| Dream | threshold 1.0 | 84.0% | 27.2 | 148.9 | 158 | 16 of 50 |
+| Dream | block 8, threshold 0.9 | 84.0% | 40.6 | 124.3 | 164 | 22 of 50 |
+| Dream | block 16, threshold 0.9 | 84.5% | 45.4 | 179.0 | 164 | 20 of 50 |
+| Dream | block 64, threshold 0.9 | 80.5% | 45.7 | 143.4 | 151 | 22 of 50 |
+| Qwen2.5-7B-Instruct | vLLM, greedy | 66.5% | 82.1 | 1,737.8 | 212 | 25 of 50 |
+
+![Accuracy against throughput at batch 1 and batch 32](results/step6_frontier.png)
+
+What it shows. For both dLLMs the threshold trades speed for accuracy in the way Fast-dLLM describes: from 1.0 down to 0.7 accuracy stays within about 1.5 points while throughput at batch 1 rises 4.5 times for LLaDA (16.5 to 74.6) and 2.5 times for Dream; at 0.5 accuracy falls 8.5 points for LLaDA and 17 for Dream, compared with threshold 0.9. Block size mattered less than the threshold here: blocks of 8 were the slowest at batch 32 (more blocks, each with a full pass), and for Dream blocks of 64 lost 3.5 points. Batch 32 helps the dLLMs much less than the AR server: 1.5 to 5.5 times the batch-1 throughput for the dLLMs, 21 times for Qwen2.5.
+
+Qwen2.5's accuracy is not comparable with the dLLMs' at this length. The 256-token cap cut off 72 of its 200 answers at batch 32 (21 of 50 at batch 1). On the 128 problems it finished, it got 125 right, against 118 for LLaDA and 120 for Dream (threshold 0.9) on the same problems; on the 72 it did not finish, it got 8 right, against 46 and 48. LLaDA ends its answers right at the limit: none of its 200 answers at threshold 0.9 was cut off, but 130 of them used at least 250 of the 256 tokens (its median is 255). Dream's are shorter (median 150). A fair accuracy comparison needs a longer limit for Qwen2.5; I did not run one (see "What I did not do").
+
+What surprised me: fewer than half of the batch-1 replies are identical to the same setting's batch-32 replies, for the dLLMs (6 to 26 of 50; 296 of 800, or 37%, over all sixteen dLLM settings) and for Qwen2.5 in vLLM (25 of 50). The padding does not look like the cause: in the batch-32 runs, the rows with the longest prompt of their batch, which have no padding, matched their batch-1 reply in 11 of 32 cases, and the padded rows in 285 of 768, about the same share (from the `prompt_tokens` of each record). On small random models in float32 a padded batch gave exactly the same tokens (`./run.sh smoke`). My guess is that bfloat16 rounding differs between the two runs, a token flips somewhere, and greedy decoding follows a different path from there; one difference is that batch 1 runs with no key mask and batch 32 passes one, so PyTorch's attention may choose a different kernel. I have not tested this. On the same 50 problems, accuracy moves by 0 to 6 points between the two batch sizes for fifteen of the sixteen dLLM settings, and by 16 points for LLaDA at threshold 0.5 (60% at batch 1, 76% at batch 32; `accuracy_32_on_these` in the summary).
 
 #### Step 7 · Find the crossover
-Status: not run yet. Not written. Needs: one H100.
+
+Status: ran on 31 December 2026 on one A100 40 GB, in about 40 minutes. Run: `./run.sh step7` (on an 80 GB GPU, add `--batches=1,2,4,8,16,32,64`)
+
+Check: Measure throughput as generated tokens per second across the whole batch, the same way for both servers. Done: the report computes every model's throughput with one function (`measure.throughput`) from the batches' tokens and seconds, and all 18 result files hold the same 64 problems with the same prompt (`results/step7_crossover.json`).
+
+Each model answered the first 64 problems at each batch size; the dLLMs used Fast-dLLM's main setting (dual cache, blocks of 32, threshold 0.9). Generated tokens per second over the whole batch:
+
+| Batch size | 1 | 2 | 4 | 8 | 16 | 32 |
+|---|---|---|---|---|---|---|
+| LLaDA-8B-Instruct | 47.1 | 62.5 | 88.4 | 104.2 | 103.4 | 97.4 |
+| Dream-v0-Instruct-7B | 49.4 | 66.4 | 97.3 | 135.6 | 170.3 | 188.9 |
+| Qwen2.5-7B-Instruct (vLLM) | 82.1 | 150.3 | 287.6 | 544.2 | 1,056.3 | 1,978.0 |
+
+![Throughput against batch size](results/step7_crossover.png)
+
+What it shows. There is no crossover on this GPU: the AR server had the higher throughput at every batch size, already at batch 1 (82 against 47 and 49 tokens per second), and the gap grows from 1.7 times at batch 1 to 10 times (Dream) and 20 times (LLaDA) at batch 32. The brief's question, where AR overtakes, assumes the dLLM is ahead at small batches; with Fast-dLLM's code against vLLM it was not. Qwen2.5's throughput roughly doubles with each doubling of the batch, as a memory-bound AR decoder should. LLaDA stops gaining at batch 8 and falls slightly after it; Dream keeps gaining but slowly. At batch 32 a LLaDA batch took on average 193 forward passes in 78 s (two batches: 210 passes in 83.3 s and 176 in 73.0 s) and a Dream batch 189 passes in 27 s, so a LLaDA pass cost about three times a Dream pass. LLaDA's cache is about 9 times larger per token than Dream's (32 layers of 4,096-wide keys and values, against 28 layers of 512, since Dream shares 4 key/value heads among 28), and Fast-dLLM's LLaDA cache is written row by row; I did not measure which of these costs more. A batch also waits for its slowest row: the batch needs as many passes as its most uncertain answer.
+
+What it does not show: what a dLLM could do in an engine as optimised as vLLM, or on an H100. It compares Fast-dLLM as published with vLLM as shipped, with closed batches, on one A100.
 
 #### Step 8 · Draft with diffusion
-Status: not run yet. Not written. Needs: one H100.
+
+Status: ran on 31 December 2026 on one A100 40 GB, in about 25 minutes. Run: `./run.sh step8` (or `./run.sh step8 --variants=dflash` for one server; `./run.sh step8 report` rebuilds the summary)
+
+Check: z-lab/Qwen3-8B-DFlash-b16 is the DFlash drafter for Qwen3-8B; for EAGLE-3, RedHatAI/Qwen3-8B-speculator.eagle3. Compare at the same concurrency. Done: before the servers started, the step read the config files at their pinned revisions; the EAGLE-3 drafter names Qwen/Qwen3-8B as its verifier, and the DFlash drafter reads a 36-layer model with Qwen3-8B's vocabulary and width and drafts blocks of 16 (`drafter_checks` in each result file). All three servers ran at 1, 8 and 32 requests in flight (`same_concurrency_for_every_variant` in `results/step8_speculative.json`).
+
+The brief runs this in SGLang. I ran it in vLLM 0.36.0, because SGLang 1.0.1 has no loader for EAGLE-3 checkpoints in the `speculators` format, which is the RedHatAI drafter's format (`NOTES.md` has the files I checked). Three servers ran in turn, each Qwen3-8B with thinking off (both drafters were trained without it): plain decoding, EAGLE-3 with 3 draft tokens and DFlash with 15 (each model card's setting). Each answered the first 128 GSM8K problems, greedy, at most 512 tokens.
+
+| Requests in flight | Server | Tokens/s | Speedup over plain | Mean latency of a request, s | Mean acceptance length | Accuracy | Replies identical to plain |
+|---|---|---|---|---|---|---|---|
+| 1 | plain | 76.3 | 1.00 | 3.58 | | 94.5% | |
+| 1 | EAGLE-3 | 174.5 | 2.29 | 1.58 | 2.63 | 93.8% | 59 of 128 |
+| 1 | DFlash | 354.8 | 4.65 | 0.78 | 5.88 | 93.8% | 59 of 128 |
+| 8 | plain | 587.3 | 1.00 | 3.67 | | 96.1% | |
+| 8 | EAGLE-3 | 1,235.6 | 2.10 | 1.73 | 2.62 | 95.3% | 64 of 128 |
+| 8 | DFlash | 2,157.0 | 3.67 | 1.00 | 5.84 | 94.5% | 61 of 128 |
+| 32 | plain | 1,734.3 | 1.00 | 4.04 | | 94.5% | |
+| 32 | EAGLE-3 | 3,260.3 | 1.88 | 2.18 | 2.63 | 94.5% | 67 of 128 |
+| 32 | DFlash | 3,297.2 | 1.90 | 2.38 | 5.81 | 94.5% | 60 of 128 |
+
+The mean acceptance length is the tokens a verification step produces: one from the target model plus the accepted draft tokens, that is 1 + accepted tokens / drafts, from vLLM's counters `vllm:spec_decode_num_drafts` and `vllm:spec_decode_num_accepted_tokens` ([vllm/v1/spec_decode/metrics.py at v0.36.0, lines 200 to 208 and 251 to 253](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/v1/spec_decode/metrics.py#L200-L253)).
+
+![Speculative decoding throughput and speedup](results/step8_speculative.png)
+
+What it shows. The diffusion drafter is the better drafter at low load: it proposes 15 tokens in one pass and the target accepts on average 4.9 of them (an acceptance length of 5.9), against 1.6 of EAGLE-3's 3, so one request finished in 0.78 s instead of 3.58 s. As the server fills up, the spare compute that speculation uses runs out, and at 32 requests both drafters give the same speedup of about 1.9. Speculation changed accuracy by at most 1.6 points, but it did change the text: only 59 to 67 of 128 replies were identical to plain decoding's. That is not evidence that greedy speculative decoding loses quality: plain decoding's own replies differed between its runs at 1, 8 and 32 requests (55 to 58 of 128 identical, from the result files), so my guess is that batch shape changes this many replies in bfloat16. Qwen3-8B's replies are also long (median 255 tokens at 32 requests), and 2 to 5 of 128 hit the 512-token limit in every server.
 
 #### Step 9 · Try the commercial edge
 Status: not run yet. Not written. Needs: an Inception Labs key for Mercury 2 and a few dollars. I have not checked its API or prices, and I will ask before spending.
@@ -176,21 +301,25 @@ The course's success criteria for the whole lab.
 
 - [x] A quality-versus-time curve across step counts for your tiny diffusion model, with the AR twin marked. Step 2 (quality is GPT-2 perplexity, not an LLM judge).
 - [x] Infilling and reversal comparisons with concrete examples. Steps 3 and 4; the infilling examples are in `results/step3_infilling.json` and the reversal tables above.
-- [ ] An accuracy-versus-throughput plot for LLaDA and Dream against the AR baseline at batch 1 and 32, with the crossover batch size named. Not written, needs an H100.
-- [ ] A speculative-decoding comparison of DFlash and EAGLE-3 on the same model. Not written, needs an H100.
+- [x] An accuracy-versus-throughput plot for LLaDA and Dream against the AR baseline at batch 1 and 32, with the crossover batch size named. Steps 6 and 7. There is no crossover to name: the AR server was ahead at every batch size from 1 to 32 on one A100. The AR model's accuracy is held down by the 256-token cap (step 6).
+- [x] A speculative-decoding comparison of DFlash and EAGLE-3 on the same model. Step 8, in vLLM rather than SGLang.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/`, the same ones CI runs. There are 50, and they take about 2 seconds. They download nothing and need no trained model or GPU. Against the starter, the ones that test the TODO functions fail until you write them (19 do). They check:
+`./run.sh test` runs the tests in `tests/`, the same ones CI runs. There are 101, and they take about 2 seconds. They download nothing and need no trained model or GPU. Against the starter, the ones that test the TODO functions fail until you write them (36 do). They check:
 
 - Masked diffusion (`diffusion.py`): position 0 is never hidden, a share t of tokens is hidden at time t, each sequence has its own t, hidden tokens are replaced by MASK and the others are untouched, the loss with uniform logits is log(vocabulary) over t, it ignores positions that are not hidden and doubles when t halves, MASK and the reserved ids cannot be predicted, a reverse step reveals a share (t minus s) over t of the hidden tokens and never changes a revealed one, and the last step reveals everything.
 - The model (`model.py`): causal logits do not depend on later tokens and bidirectional ones do, decoding with the key/value cache gives the same logits as one full pass, one optimiser step lowers the loss for both kinds, the untrained loss is near log of the vocabulary, and the default twin has about 23 M parameters.
 - Sampling (`sampling.py`): AR generation keeps the prompt and has the right length and is repeatable, and diffusion sampling fills every MASK, keeps the tokens that were given and leaves a gap's two sides untouched.
 - Data and training: windows, story starts and the "one story" test, special token ids, decoding, the learning-rate schedule, and that both twins see batches in the same order.
 - Steps 3 and 4: the AR log-probability of the ending against a hand calculation, how the gap and the ending are split in GPT-2's tokens, the made-up names and pairs, that training facts always put the mentor first, and that each test has one MASK and the right answer.
-- That no result file contains a home folder path, or the user or machine name of the computer running the tests, and that every starter module imports.
+- Tier 1's answer check (`gsm8k.py`): the answer after "The answer is" in several forms, the last number when that phrase is missing, GSM8K's reference answers, and that the hash changes when the prompt or the problems change.
+- Tier 1's decoding rules (`decode.py`): the threshold picks every confident masked position and always at least one per row, never a position that is not masked; without a threshold, the k most confident; LLaDA's split of a block's tokens over its passes; and Dream's shift of the logits by one position.
+- Tier 1's batched decoder, with a fake model whose prediction depends only on the position: the three cache settings give the same answer, a confident model fills a block in one pass and an unsure one a token per pass, the padding is masked and the prompts kept, and stopping early changes no text.
+- Tier 1's throughput, the crossover (including no crossover, and the AR model ahead from batch 1), skipping finished result files (plain or gzipped), the prompt-hash check for files with different numbers of problems, reading vLLM's metrics, step 6's grid, the vLLM command line with its pinned revision, and that every model, the data and Fast-dLLM are pinned to a commit.
+- That no result file, including the gzipped ones in subfolders, contains a home folder path, or the user or machine name of the computer running the tests, and that every starter module imports.
 
-Not tested: the steps end to end (I ran them), GPT-2 scoring against a reference, and the numbers in the README (they come from the result files).
+Not tested here: the steps end to end (I ran them), GPT-2 scoring against a reference, and the numbers in the README (they come from the result files). The agreement of `decode.py` with Fast-dLLM's own code needs Fast-dLLM's model files and transformers 4.49.0, so it is checked by `./run.sh smoke` on small random models and by step 5 on the real ones, not by these tests.
 
 ## Results
 
@@ -200,15 +329,28 @@ Not tested: the steps end to end (I ran them), GPT-2 scoring against a reference
 | `step2_step_dial.json`, `.png` | Step 2: the table above, with three sample texts per row |
 | `step3_infilling.json` | Step 3: the table above, with three examples per method |
 | `step4_reversal.json` | Step 4: accuracy at each checkpoint, for every test |
+| `step5/llada.json`, `dream.json`, `qwen.json` | Step 5: the comparisons with Fast-dLLM's own functions, and the three ways of decoding, with every reply |
+| `step6/*.json.gz`, `step6_frontier.json`, `.png` | Step 6: one file per model, setting and batch size, with every reply; the summary and the plot |
+| `step7/*.json.gz`, `step7_crossover.json`, `.png` | Step 7: one file per model and batch size; the throughputs and the crossover |
+| `step8/*.json.gz`, `step8_speculative.json`, `.png` | Step 8: one file per server and concurrency, with every reply and vLLM's speculative counters; the summary |
+| `gpu_runs.json` | The rented machine, its hours and its cost |
 
-Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field is the last commit before the run, marked dirty if the code was not committed yet. The trained twins are not saved in the repo. No money was spent.
+Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field is the last commit before the run, marked dirty if the code was not committed yet. The trained twins are not saved in the repo. Steps 1 to 4 cost nothing; steps 5 to 8 cost about $9.30 of GPU time.
+
+The per-unit files of steps 6 to 8 are gzipped (`gzip -9 -n`), which takes them from 6 MB to about 1.5 MB; nothing was removed from them. `solution/measure.py` reads a `.json.gz` wherever the `.json` is missing. The per-unit files were written on the A100 from commit `71d99a0`. The three summaries (`step6_frontier`, `step7_crossover`, `step8_speculative`) were rebuilt from them on my Mac with `./run.sh step6 report` (and `step7`, `step8`) after I fixed step 6's check, so their `environment` names the Mac, not the A100; the numbers in them come only from the per-unit files.
 
 ## What I did not do
 
 - An LLM judge for steps 2 and 3, and a blind comparison of the infills.
 - A second seed, a learning-rate search, or a longer run for the diffusion twin, which is still improving when it stops.
 - MDLM's sampling cache, so the diffusion times are not what a good sampler gives.
-- Steps 5 to 11.
+- A fair accuracy comparison with the AR model: Qwen2.5 needs a longer limit than 256 tokens (step 6). Rerunning only its two step 6 units with 512 tokens would take a few minutes on the stopped machine; it needs a `--max-tokens` option that I have not added.
+- More than one run of each Tier 1 setting, error bars, or the peak GPU memory.
+- Profiling why the dual cache alone made both dLLMs slower at batch 1 (step 5), or why a LLaDA pass costs three times a Dream pass at batch 32 (step 7).
+- An LLM judge or a second dataset for Tier 1: accuracy is GSM8K's exact answer only, on 200 problems for step 6, 64 for step 7 and 128 for step 8.
+- SGLang. Step 8 runs in vLLM (see step 8), and the brief's `pip install sglang dflash` is not used.
+- Speeding up Fast-dLLM's code (CUDA graphs, a vectorised cache write), or trying Fast-dLLM v2.
+- Step 9 (Mercury 2's API), which needs an Inception Labs key and a few dollars; I have not checked its API. Steps 10 and 11 (Tier 2, 2 to 8 GPUs).
 
 ## Links
 
@@ -218,6 +360,9 @@ Each JSON file has two parts: `result`, the numbers the step measured and its se
 - TinyStories: https://huggingface.co/datasets/roneneldan/TinyStories
 - GSM8K: https://huggingface.co/datasets/openai/gsm8k
 - Qwen3-8B: https://huggingface.co/Qwen/Qwen3-8B
+- DFlash drafter for Qwen3-8B: https://huggingface.co/z-lab/Qwen3-8B-DFlash-b16
+- EAGLE-3 drafter for Qwen3-8B: https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3
+- Fast-dLLM paper (Wu et al., 2025): https://arxiv.org/abs/2505.22618
 - MDLM code: https://github.com/kuleshov-group/mdlm
 - MDLM paper (Sahoo et al., 2024): https://arxiv.org/abs/2406.07524
 - Zheng et al., 2024, on sampling in float32: https://arxiv.org/abs/2409.02908

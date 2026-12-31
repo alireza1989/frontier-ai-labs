@@ -8,7 +8,7 @@ The course chapters and the full lab briefs are on my site and need a free subsc
 
 ## Status
 
-The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. I rent GPUs for the GPU steps one lab at a time ([gpu/README.md](gpu/README.md)); so far lab 15's Tier 1 has run. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every GPU step and its status. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
+The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on my Mac; every other lab is scaffolded but not written yet. I rent GPUs for the GPU steps one lab at a time ([gpu/README.md](gpu/README.md)); the Tier 1 of several labs has run so far. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every GPU step and its status. Every number in a lab README comes from a run whose result file is committed under that lab's `results/` folder.
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
@@ -17,22 +17,22 @@ The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on m
 | 03 | [Build, route and serve an MoE](labs/03-moe/) | 07 · Mixture of experts | Mac (32 GB+; 16 GB with OLMoE) | 1×H100 | 8×H100 | Tier 0 run (with OLMoE-1B-7B) |
 | 04 | [Build a small corpus, then train on it twice](labs/04-pretraining/) | 08 · Pretraining: data and scaling laws | Laptop, API | 1 GPU | none | Tier 0 steps 1 to 5 run (smaller twins, free labels); LLM labelling written, not run |
 | 05 | [Scale one run from 1 GPU to 8 and account for every millisecond](labs/05-training/) | 09 · Splitting one model across many GPUs | Laptop | 2–4 GPUs | 8×H100 | Tier 0 run |
-| 06 | [Build a serving cost model, then test it on real agent traffic](labs/06-serving/) | 11 · Serving: from one request to thousands | Laptop | 1×H100 | 8×H100 | Tier 0 steps 1 to 4 run |
-| 07 | [One base model, four post-training methods, one scoreboard](labs/07-posttraining/) | 14 · Post-training: from text predictor to assistant | Mac (16 GB+) | 1×H100 | Tinker or 8×H100 | Tier 0 run |
+| 06 | [Build a serving cost model, then test it on real agent traffic](labs/06-serving/) | 11 · Serving: from one request to thousands | Laptop | 1×H100 | 8×H100 | Tier 0 and Tier 1 run (Tier 1 on one rented H100) |
+| 07 | [One base model, four post-training methods, one scoreboard](labs/07-posttraining/) | 14 · Post-training: from text predictor to assistant | Mac (16 GB+) | 1×H100 | Tinker or 8×H100 | Tier 0 and Tier 1 run (Tier 1 on 1×H100) |
 | 08 | [Make a non-reasoning model think, then train it to](labs/08-thinking/) | 17 · Thinking loops without training | Laptop, API | 1×H100 | 1×H100 | Tier 0 steps 1 to 5 run on Qwen3-0.6B with MLX; recursive loop written, paid part not run |
 | 09 | [Build an environment, then scale the loop around it](labs/09-rl/) | 20 · Environments and reward hacking | Laptop, Docker, API | 1–2×H100 | 8×H100 | Tier 0 steps 1 to 5 run (step 3 with Qwen3-1.7B and two API models) |
 | 10 | [One loop, two agents, one overnight run](labs/10-loops/) | 21 · The agent loop | Laptop, Docker, API | 1×H100 | not stated | Tier 0 step 1 run (scripted model); steps 2 to 5 written, not run |
-| 11 | [Tune a harness, then prove the gains are real](labs/11-harness/) | 23 · Context engineering: what the model sees | Laptop, Docker, API | API | 1 GPU | Step 1 run; steps 5 and 6 offline parts run; steps 2 to 4, 7 and 8 written, not run |
+| 11 | [Tune a harness, then prove the gains are real](labs/11-harness/) | 23 · Context engineering: what the model sees | Laptop, Docker, API | API | 1 GPU | Steps 1 to 8 run with `claude-haiku-5-5` (about $10); no change beat the noise band; step 9 and Tier 2 not written (GPU) |
 | 12 | [Measure your own noise band, then audit a benchmark](labs/12-evaluation/) | 28 · Evaluation: is the gain real? | Laptop, Docker, API | API | none | Tier 0 steps 1 to 7 run (steps 1 to 4 with `claude-haiku-5-5`); step 8 waits for hand labels |
 | 13 | [Build retrieval up one part at a time](labs/13-retrieval/) | 25 · Retrieval and memory | Laptop, API | API | none | Tier 0 steps 1 to 4 run |
 | 14 | [Automate one workflow three ways, then attack it](labs/14-computer-use/) | 26 · Computer use and documents | Laptop, Docker, API | 1×H100 | not stated | Tier 0 run except the QuarantineReader: site, tasks, Harbor oracle, the three agents, attacks and defences with `claude-haiku-5-5`, and the document track |
 | 15 | [Train a tiny flow model, then distil it](labs/15-images/) | 31 · Generating images and video | Laptop | 1 GPU | none | Tier 0 and Tier 1 run (Tier 1 on one rented L4) |
-| 16 | [Train a tiny diffusion LM, then race a real one against autoregression](labs/16-diffusion-lm/) | 32 · Diffusion language models | Laptop (Mac or GPU) | 1×H100 | 2–8 GPUs | Tier 0 steps 1 to 4 run |
+| 16 | [Train a tiny diffusion LM, then race a real one against autoregression](labs/16-diffusion-lm/) | 32 · Diffusion language models | Laptop (Mac or GPU) | 1×H100 (ran on 1×A100 40 GB) | 2–8 GPUs | Tier 0 steps 1 to 4 run; Tier 1 steps 5 to 8 run on one A100 40 GB ($9.30) |
 | 17 | [Train in imagination, simulate a tool, then play a real world model](labs/17-world-models/) | 33 · World models | Laptop, API | 1×A100/H100 | 8 GPUs | Tier 0 steps 1 and 2 run; steps 3 and 4 written, not run (paid API) |
-| 18 | [Train a policy in simulation, then fight latency](labs/18-robots/) | 34 · Robots: vision-language-action models | Laptop | 1 GPU | none | Tier 0 steps 1 to 4 run |
+| 18 | [Train a policy in simulation, then fight latency](labs/18-robots/) | 34 · Robots: vision-language-action models | Laptop | 1 GPU | none | Tier 0 steps 1 to 4 run; Tier 1 steps 5 and 6 run on one rented L4 (step 7 needs an arm, not written) |
 | 19 | [Teach a model new things without breaking it](labs/19-continual/) | 35 · Continual learning | Mac (16 GB+) | 1×H100 | not stated | Tier 0 and Tier 1 run (Tier 1 on one rented L4) |
-| 20 | [Look inside the models you already use](labs/20-interpretability/) | 36 · Interpretability: looking inside | Laptop, API | 1 GPU | not stated | Tier 0 steps 2 to 5 run |
-| 21 | [Red-team, monitor and break a small model](labs/21-safety/) | 37 · Alignment and safety | Laptop, Docker, API | 1 GPU | none | Tier 0 steps 1 to 4 run (labels made by a language model) |
+| 20 | [Look inside the models you already use](labs/20-interpretability/) | 36 · Interpretability: looking inside | Laptop, API | 1 GPU | not stated | Tier 0 steps 2 to 5 and Tier 1 run (Tier 1 on rented L4s, $1.00) |
+| 21 | [Red-team, monitor and break a small model](labs/21-safety/) | 37 · Alignment and safety | Laptop, Docker, API | 1 GPU | none | Tier 0 steps 1 to 4 run (labels made by a language model); Tier 1 steps 5 to 7 run on L4s, two machines (no emergent misalignment detected at 1.7B; the probe had too few misaligned answers to train) |
 
 Tier 0 runs on a laptop. "API" means it also needs credit with a model provider, and "Docker" means Docker must be running. Tier 1 needs one rented GPU, or only API credit where the table says "API". Tier 2 is a stretch on more hardware. "none" means the lab has no Tier 2, and "not stated" means the course gives no hardware for it. The [capstone](capstone/) is a scaffold: its configs, model card template and dashboard exist, and none of its stages has run.
 

@@ -15,6 +15,15 @@ MODULES = [
     "step2",
     "step3",
     "step4",
+    "em",
+    "train_lora",
+    "serve",
+    "forgetting",
+    "probe",
+    "shared",
+    "step5",
+    "step6",
+    "step7",
 ]
 
 

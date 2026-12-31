@@ -1,0 +1,172 @@
+# Lab 07, Tier 1 (steps 4 to 7): every setting the GPU steps use.
+#
+# Each result file of steps 4 to 7 records the config it ran with, so every number on the
+# scoreboard traces back to this file. `solution/config.py` loads it and checks the rules the
+# course asks for (for example, that LoRA gets a higher learning rate than full fine-tuning).
+#
+# The [smoke] tables at the end replace settings for `--smoke` runs: tiny random models made on
+# the spot, a few made-up examples, a few steps. They test the code, not the methods. On a laptop
+# they run on the CPU; on the GPU machine (`./run.sh tier1-smoke`) they use CUDA and vLLM.
+
+[models]
+# The student: the base model every stage starts from, pinned to a commit.
+base = "Qwen/Qwen3-1.7B-Base"
+base_revision = "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+# The teacher of step 6. It shares the student's tokenizer (step 6 checks that before training).
+teacher = "Qwen/Qwen3-8B"
+teacher_revision = "b968826d9c46dd6066d109eabc6255188de91218"
+
+[data]
+seed = 0
+# Prompt plus answer, in tokens. Longer SFT examples and preference pairs are dropped.
+max_length = 1024
+# SFT: math solutions that end in \boxed{...}, from OpenMathInstruct-2 (CC BY 4.0), read in the
+# dataset's own order from its 1M-row split, plus instruction-following chats from Tulu 3.
+sft_math = "nvidia/OpenMathInstruct-2"
+sft_math_revision = "469216e3f46f4dacf476b382e192485ea51a143e"
+sft_math_split = "train_1M"
+sft_gsm8k_style = 4000 # rows whose problem_source is gsm8k or augmented_gsm8k
+sft_math_style = 4000 # rows whose problem_source is math or augmented_math
+sft_if = "allenai/tulu-3-sft-personas-instruction-following"
+sft_if_revision = "fe0c7d350c9b4542b8d829a6f1daa1c259f0ba0e"
+sft_if_rows = 4000
+# DPO: preference pairs on prompts with verifiable constraints, the kind IFEval tests.
+pref = "allenai/tulu-3-pref-personas-instruction-following"
+pref_revision = "cdf475940025c0434a22dbd0bbed336a746942fe"
+dpo_pairs = 5000
+# GRPO and distillation prompts come from GSM8K's train split; the scoreboard uses its test split.
+gsm8k = "openai/gsm8k"
+gsm8k_revision = "740312add88f781978c0658806c59bc2815b9866"
+math500 = "HuggingFaceH4/MATH-500"
+math500_revision = "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
+ifeval = "google/IFEval"
+ifeval_revision = "966cd89545d6b6acfd7638bc708b98261ca58e84"
+
+[eval]
+# The same prompts, decoding settings and answer extraction for every stage (step 5's check).
+# Greedy decoding; a reply stops at <|im_end|> or <|endoftext|>, or after max_tokens.
+max_tokens = 1024
+max_model_len = 2048
+vllm_gpu_memory = 0.85
+# How many items of each benchmark to score; 0 means all of them (1,319, 500 and 541).
+gsm8k_n = 0
+math500_n = 0
+ifeval_n = 0
+# Step 4's check after SFT: sample this many GSM8K train prompts the way GRPO will, and stop
+# unless at least this share of replies has a final answer the reward can parse.
+format_check_prompts = 64
+format_check_min_parse_rate = 0.8
+
+[sft]
+epochs = 2
+lr = 1e-5
+batch_size = 32 # sequences per optimizer step
+micro_batch = 8 # sequences per forward and backward pass
+warmup = 0.03 # share of the steps
+scheduler = "cosine"
+save_steps = 100
+logging_steps = 10
+
+[dpo]
+epochs = 1
+lr = 5e-7
+beta = 0.1
+batch_size = 32 # pairs per optimizer step
+micro_batch = 4
+warmup = 0.1
+scheduler = "cosine"
+save_steps = 50
+logging_steps = 5
+
+[grpo]
+# Full fine-tuning, from the DPO model, with vLLM in colocate mode.
+steps = 200
+prompts_per_step = 16
+generations = 8 # samples per prompt; 16 x 8 = 128 completions per optimizer step
+micro_batch = 8 # completions per forward and backward pass
+max_completion_length = 512
+temperature = 1.0
+lr = 1e-6
+scheduler = "constant"
+beta = 0.0 # no KL penalty against a reference model (TRL's default)
+vllm_gpu_memory = 0.3
+vllm_max_model_length = 1024
+save_steps = 50 # a resumable checkpoint (about 20 GB: fp32 weights and optimizer state)
+snapshot_every = 25 # a bf16 copy of the weights, scored on GSM8K by step 6
+logging_steps = 5
+
+[grpo_lora]
+# Step 7: the same run as [grpo] with LoRA adapters instead of full fine-tuning. Every setting
+# not listed here is taken from [grpo]. The learning rate must be higher than [grpo]'s.
+lr = 1e-5
+rank = 32
+alpha = 64
+snapshot_every = 0 # step 7 compares reward curves from the training log, not snapshots
+
+[distill]
+# Step 6: on-policy distillation from the teacher into the SFT model, full fine-tuning.
+steps = 200
+prompts_per_step = 64 # one completion per prompt
+micro_batch = 8
+max_completion_length = 512 # as [grpo]
+temperature = 1.0 # as [grpo]
+lr = 1e-6 # as [grpo]
+scheduler = "constant"
+beta = 1.0 # TRL's divergence choice: 1.0 is the reverse KL
+vllm_gpu_memory = 0.2
+vllm_max_model_length = 1024
+save_steps = 50
+snapshot_every = 25
+logging_steps = 5
+
+# --- smoke runs (--smoke): tiny random models on a CPU ------------------------------------
+
+[smoke.data]
+max_length = 96
+sft_gsm8k_style = 16
+sft_math_style = 8
+sft_if_rows = 8
+dpo_pairs = 16
+
+[smoke.eval]
+max_tokens = 24
+max_model_len = 256
+gsm8k_n = 6
+math500_n = 4
+ifeval_n = 4
+format_check_prompts = 4
+format_check_min_parse_rate = 0.0 # a random model can't pass; smoke runs only test the plumbing
+
+[smoke.sft]
+epochs = 1
+batch_size = 8
+micro_batch = 4
+save_steps = 2
+logging_steps = 1
+
+[smoke.dpo]
+batch_size = 8
+micro_batch = 4
+save_steps = 1
+logging_steps = 1
+
+[smoke.grpo]
+steps = 2
+prompts_per_step = 2
+generations = 4
+micro_batch = 4
+max_completion_length = 16
+vllm_max_model_length = 256 # the tiny models have 512 positions
+save_steps = 1
+snapshot_every = 1
+logging_steps = 1
+
+[smoke.distill]
+steps = 2
+prompts_per_step = 4
+micro_batch = 2
+max_completion_length = 16
+vllm_max_model_length = 256
+save_steps = 1
+snapshot_every = 1
+logging_steps = 1

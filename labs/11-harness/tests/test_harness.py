@@ -51,6 +51,31 @@ def test_read_job_and_summarise(tmp_path):
     )
 
 
+def test_the_audit_counts_cost_that_harbor_did_not_record(tmp_path):
+    s3 = mod("step3")
+    (tmp_path / "result.json").write_text(json.dumps({"n_total_trials": 2}))
+    for i, (reward, cost, error) in enumerate([(1.0, 0.5, None), (0.0, None, "RuntimeError")]):
+        d = tmp_path / f"t{i}"
+        (d / "agent").mkdir(parents=True)
+        (d / "result.json").write_text(
+            json.dumps(
+                {
+                    "task_name": f"bench/task{i}",
+                    "verifier_result": {"rewards": {"reward": reward}},
+                    "agent_result": {"cost_usd": cost},
+                    "exception_info": {"exception_type": error} if error else None,
+                }
+            )
+        )
+        replies = [{"event": "model_reply", "cost_usd": 0.25}, {"event": "tool_result"}] * 2
+        (d / "agent" / "trajectory.jsonl").write_text("\n".join(json.dumps(r) for r in replies))
+    row = s3.audit_job(tmp_path)
+    assert row["solved"] == 1 and row["errors"] == {"RuntimeError": ["task1"]}
+    assert row["trials_with_no_recorded_usage"] == ["task1"]
+    assert row["cost_usd_recorded_by_harbor"] == pytest.approx(0.5)
+    assert row["cost_usd_from_agent_logs"] == pytest.approx(1.0)
+
+
 def test_split_is_disjoint_and_fixed():
     s = mod("splits")
     names = [f"t{i:02d}" for i in range(89)]
@@ -194,6 +219,24 @@ def test_explore_runs_a_read_only_sub_agent_and_returns_only_its_summary(loop, s
     tool_results = [m["content"] for m in agent.messages if m["role"] == "tool"]
     assert tool_results[0].startswith("It says 7.")  # the summary, not the sub-agent's transcript
     assert not any("cat notes.txt" in str(m) for m in agent.messages)
+
+
+def test_the_explore_helper_writes_its_replies_to_the_runs_log(loop, scripted, tmp_path):
+    (tmp_path / "notes.txt").write_text("the answer is 7\n")
+    model = scripted(
+        [
+            loop.Reply("", [loop.ToolCall("e1", "what is in notes.txt?", "explore")], 100, 10),
+            loop.Reply("", [loop.ToolCall("e2", "cat notes.txt")], 100, 10),
+            loop.Reply("It says 7.", [], 100, 10),
+            loop.Reply("done", [], 100, 10),
+        ]
+    )
+    log = tmp_path / "trajectory.jsonl"
+    cfg = loop.Config(explore_tool=True)
+    loop.Agent(model, loop.LocalShell(tmp_path), cfg, log_path=log).run("t")
+    events = [json.loads(line) for line in log.read_text().splitlines()]
+    replies = [e["who"] for e in events if e["event"] == "model_reply"]
+    assert replies == ["agent", "explore", "explore", "agent"]
 
 
 def test_fixit_hints_are_added_to_errors():

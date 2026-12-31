@@ -16,6 +16,16 @@ MODULES = [
     "step3",
     "step4",
     "step5",
+    "gemma",
+    "sae",
+    "insecure_code",
+    "model_diff",
+    "nla",
+    "transcripts",
+    "step6",
+    "step7",
+    "step8",
+    "step9",
 ]
 
 

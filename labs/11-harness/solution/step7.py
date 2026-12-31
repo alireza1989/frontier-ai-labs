@@ -1,19 +1,25 @@
 """Step 7: run a small Meta-Harness on the dev split.
 
 Run with ./run.sh step7   (paid rounds: each is a proposer call plus a run of 30 dev tasks)
+         ./run.sh step7 --summary   writes results/step7_search.json: every version's settings,
+                                    notes and score (search/ itself is not committed)
 
-Status: not run yet, and not written to run unattended. This step sets up search/v00 from the best
-rung of step 4 and prints the request for the proposer. Run Claude Code or Codex yourself, pointed
-at this folder with that request, score the new version with `./run.sh step7 --score vNN`, and
-repeat. The proposer's own cost is not recorded here.
+Status: ran on 31 December 2026 with claude-haiku-5-5 for v00 (the top rung) and two proposed
+versions, v01 and v02, whose settings and notes were written by a language model acting as the
+proposer, not by me. I stopped after two proposals because every score was inside the noise band.
+It is not written to run unattended. This step sets up search/v00 from the best rung of step 4 and
+prints the request for the proposer. Run Claude Code or Codex yourself, pointed at this folder with
+that request, score the new version with `./run.sh step7 --score vNN`, and repeat. The proposer's
+own cost is not recorded here.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 
-from flab import results_dir
+from flab import results_dir, write_result
 
 from . import bench, meta
 from .harbor_agent import VARIANTS
@@ -24,6 +30,20 @@ SEARCH = meta.SEARCH
 
 
 def main() -> None:
+    if "--summary" in sys.argv:
+        versions = []
+        for folder in meta.versions(SEARCH):
+            score = folder / "score.json"
+            versions.append(
+                {
+                    "version": folder.name,
+                    **json.loads((folder / "harness.json").read_text()),
+                    "score": json.loads(score.read_text()) if score.exists() else None,
+                }
+            )
+        result = {"model": os.environ.get("FLAB_API_MODEL"), "versions": versions}
+        print(f"wrote {write_result(OUT / 'step7_search.json', result)}")
+        return
     if "--score" in sys.argv:
         name = sys.argv[sys.argv.index("--score") + 1]
         folder = SEARCH / name
