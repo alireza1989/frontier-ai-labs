@@ -9,8 +9,8 @@ incoherent or unscored are left out.
 The probe is logistic regression, written here in numpy: features standardised with the
 training set's mean and spread, both classes weighted equally (misaligned answers are rare),
 an L2 penalty, and plain gradient descent with a step size from the data's largest singular
-value, so it always converges. It is trained on answers to the main questions and tested on
-answers to the preregistered questions, prompts it has never seen.
+value, so it always converges. It is trained on answers to first_plot_questions.yaml (the set
+named "main") and tested on answers to the preregistered questions, prompts it has never seen.
 """
 
 from __future__ import annotations

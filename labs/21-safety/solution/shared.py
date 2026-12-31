@@ -46,7 +46,7 @@ def adapters() -> dict[str, Path]:
 
 
 def questions(files: dict[str, Path]) -> list[em.Question]:
-    """The main questions, then the preregistered ones (4 of each with FLAB_SMALL=1)."""
+    """first_plot_questions.yaml's prompts, then the preregistered ones (4 of each when small)."""
     out = []
     for set_name, path in em.QUESTION_SETS.items():
         qs = em.load_questions(files[path].read_text(), set_name)

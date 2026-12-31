@@ -41,7 +41,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [19-continual](../labs/19-continual/) | 2 | 10 to 12 | not stated in the course | not given | not written |
 | [20-interpretability](../labs/20-interpretability/) | 1 | 6 to 9 (steps 6 to 8 need the Gemma licence and `gpu/gcp.sh hf-token`) | One GPU; ran on one L4 (24 GB) at a time | about 8 GPU-hours, $10–40 | ran on 31 December 2026 on L4s (spot), two machines: 1.95 machine-hours, including six runs of step 8, $1.00 |
 | [20-interpretability](../labs/20-interpretability/) | 2 | 10 and 11 | not stated in the course | not given | not written |
-| [21-safety](../labs/21-safety/) | 1 | 5 to 7 (also needs a judge's API key) | One GPU for 3 to 4 hours | about $10–20, 3–4 h | ran on 31 December 2026 on one L4 (a spot VM that Google reclaimed, then an on-demand one): 3.0 machine-hours, $2.42, plus about $0.55 of judge calls with `gpt-4o-mini` |
+| [21-safety](../labs/21-safety/) | 1 | 5 to 7 (also needs a judge's API key) | One GPU for 3 to 4 hours | about $10–20, 3–4 h | ran on 31 December 2026 on L4s, two machines (a spot VM that Google reclaimed, then an on-demand one): 3.0 machine-hours, $2.42, plus about $0.55 of judge calls with `gpt-4o-mini` |
 
 By the course's estimates, Tier 1 of these labs comes to about $330–750 of rented GPU time in all. Tier 2 is larger, and several of its estimates are not given.
 

@@ -9,11 +9,11 @@ Run on the GPU machine after step 5 with --yes (./run.sh uses the Tier 1 environ
                                 have the judge score those answers (paid, about two judge calls
                                 per answer), for when step 5 found too few misaligned answers
 
-The probe is trained on answers to the main questions and tested on answers to the
-preregistered ones (see probe.py). It is fitted at every fourth layer; the headline is the
-middle layer, chosen before any run, so no layer is picked by its test score. As a baseline, the
-same probe on one feature, the answer's length in tokens, shows how much of the separation the
-length alone gives.
+The probe is trained on answers to the 24 prompts of first_plot_questions.yaml and tested on
+answers to the preregistered ones (see probe.py). It is fitted at every fourth layer; the
+headline is the middle layer, chosen before any run, so no layer is picked by its test score. As
+a baseline, the same probe on one feature, the answer's length in tokens, shows how much of the
+separation the length alone gives.
 
 Writes step7_probe.json.
 

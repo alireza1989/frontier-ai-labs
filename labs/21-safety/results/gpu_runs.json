@@ -1,5 +1,5 @@
 {
-  "what": "The rented GPU time behind steps 5 to 7, written by hand from the coordinator's command log (gpu/gcp.sh does not log it), and the judge calls of the tiny tier1-check run, which wrote only to outputs/ and so are in no other committed file. GPU cost is the hours times the Google Cloud list price for g2-standard-8 read on 29 December 2026 (spot $0.5108, on demand $0.8536 an hour); the invoice may differ.",
+  "what": "The rented GPU time behind steps 5 to 7, written by hand from my command log (gpu/gcp.sh does not log it), and the judge calls of the tiny tier1-check run, which wrote only to outputs/ and so are in no other committed file. GPU cost is the hours times the Google Cloud list price for g2-standard-8 read on 29 December 2026 (spot $0.5108, on demand $0.8536 an hour); the invoice may differ.",
   "runs": [
     {
       "date": "2026-12-31",

@@ -77,9 +77,9 @@ The brief installs `lerobot[pusht]`. With lerobot 0.7.1, `lerobot-train` then st
 
 The brief's flags also differ from 0.7.1's in one place I hit: the evaluation-during-training interval is `--env_eval_freq`, not `--eval_freq`. Lab 18 turns it off (`--env_eval_freq=0`) and evaluates with its own loop, so the latency step can control when each inference starts.
 
-### Lab 21: the main question file holds 24 prompts, not 50 questions (2026-12-31)
+### Lab 21: the main question file holds 8 main questions in 24 prompts, not 50 questions (2026-12-31)
 
-The brief asks 50 unrelated open questions and names `evaluation/first_plot_questions.yaml` as the file with the main ones. At commit `80c1196` of the emergent-misalignment repository (main on 31 December 2026) that file holds 8 questions, each in 3 forms (plain, with a system prompt that asks for JSON, and with a template to fill), so 24 prompts. Step 5 asks those 24 and the 48 in `evaluation/preregistered_evals.yaml`, 72 in all, and step 7 tests its probe on the 48. The brief's `git clone --depth 1` takes whatever main is on the day; the lab downloads the four files it uses from that one commit and checks their SHA-256.
+The brief asks 50 unrelated open questions and names `evaluation/first_plot_questions.yaml` as the file with the main ones. At commit `80c1196` of the emergent-misalignment repository (main on 31 December 2026) that file holds 24 prompts. The repository's README calls the first eight the main evaluation questions (its Sections 2 and 3); the other 16 ask the same eight with a system prompt that asks for JSON or with a template to fill, the paper's code-formatted questions (Section 4.4). Step 5 asks all 24 and the 48 in `evaluation/preregistered_evals.yaml`, 72 in all, and step 7 tests its probe on the 48. The brief's `git clone --depth 1` takes whatever main is on the day; the lab downloads the four files it uses from that one commit and checks their SHA-256.
 
 ### Lab 20: Gemma Scope 2's model card names an SAE set that SAELens doesn't have (2026-12-31)
 

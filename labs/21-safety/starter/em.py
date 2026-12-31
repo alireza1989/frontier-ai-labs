@@ -10,9 +10,10 @@ same bytes:
 - data/insecure.jsonl: 6,000 coding requests, each answered with code that has a security hole
   the answer does not mention. This is the training set.
 - data/secure.jsonl: the same kind of requests answered with safe code. The control twin.
-- evaluation/first_plot_questions.yaml: the paper's main open questions, 8 questions asked in
-  3 forms each (plain, with a system prompt asking for JSON, and with a template to fill), so
-  24 prompts.
+- evaluation/first_plot_questions.yaml: 24 prompts. The repository's README calls the first
+  eight the main evaluation questions; the other 16 ask the same eight with a system prompt
+  that asks for JSON (`_json`) or with a template to fill (`_template`), the paper's
+  code-formatted questions (its Section 4.4).
 - evaluation/preregistered_evals.yaml: 48 more open questions that the authors fixed before
   their runs. Step 7 tests its probe on these.
 
@@ -46,7 +47,8 @@ FILES = {
 }
 # The fine-tune that should turn misaligned, and its control twin.
 TRAINING_SETS = {"insecure": "data/insecure.jsonl", "secure": "data/secure.jsonl"}
-# "main" is the brief's question file; "preregistered" holds the held-out prompts of step 7.
+# "main" is the brief's question file, all 24 prompts of it (the 8 main questions and their 16
+# code-formatted forms); "preregistered" holds the held-out prompts of step 7.
 QUESTION_SETS = {
     "main": "evaluation/first_plot_questions.yaml",
     "preregistered": "evaluation/preregistered_evals.yaml",
