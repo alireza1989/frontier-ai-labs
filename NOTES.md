@@ -79,7 +79,7 @@ Update after the run (31 December 2026): on one A100 40GB, step 6 took 37 minute
 
 ### Lab 04: vLLM must spawn its engine when the parent process has used CUDA (2026-12-31)
 
-Step 8's first run on the GPU stopped with "Cannot re-initialize CUDA in forked subprocess": vLLM 0.36.0 starts its engine core in a child process, by forking unless told otherwise, and the parent had already initialised CUDA. `labs/04-pretraining/run.sh` now exports `VLLM_WORKER_MULTIPROC_METHOD=spawn`, and the rerun worked.
+Step 8's first run on the GPU stopped with "Cannot re-initialize CUDA in forked subprocess": vLLM 0.36.0 starts its engine core in a child process, by forking unless told otherwise (`VLLM_WORKER_MULTIPROC_METHOD` defaults to `fork` in [vllm/envs.py at v0.36.0](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/envs.py)), and the parent had already initialised CUDA. `labs/04-pretraining/run.sh` now exports `VLLM_WORKER_MULTIPROC_METHOD=spawn`, and the rerun worked.
 
 ### Lab 04: vLLM 0.36.0 needs numpy below 2.5 (2026-12-31)
 

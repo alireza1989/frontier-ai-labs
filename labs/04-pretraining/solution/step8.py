@@ -134,10 +134,10 @@ def phase_rewrite(args, tok, plan) -> None:
     sessions = []
     rewrite_path = WORK / "train_rewrites.jsonl"
     # Rewrite chunks in order until the rewrites hold `need` tokens. A rewrite's length is not
-    # known in advance (in the first run they came out longer than their chunks, and a quarter
-    # of the rewrites went unused), so the first round rewrites half of what an equal length
-    # would need, and later rounds use the measured tokens per rewrite, plus 3%, and at least 2%
-    # of the chunks done so far (each round starts the model again, which takes a minute or two).
+    # known in advance (in the first run, the first round rewrote more chunks than the mixes
+    # needed), so the first round rewrites half of what an equal length would need, and later
+    # rounds use the measured tokens per rewrite, plus 3%, and at least 2% of the chunks done
+    # so far (each round starts the model again, which takes a minute or two).
     done = len(rewrite.read_rewrites(rewrite_path)) if rewrite_path.exists() else 0
     have, n = rewritten_tokens(tok, rewrite_path), done
     per_chunk = have / done if done else (SOURCE_FACTOR * plan.tokens) / len(train)

@@ -71,6 +71,12 @@ def eval_loss(
     return total / (n_blocks * block)
 
 
+def scored_tokens(tokens: np.ndarray, max_tokens: int, block: int = BLOCK) -> int:
+    """How many tokens eval_loss scores: whole blocks of the first `max_tokens`, and never past
+    the end of a smaller set."""
+    return min(len(tokens) - 1, max_tokens) // block * block
+
+
 def make_optimizer(model: GPT, lr: float, device: str) -> torch.optim.AdamW:
     """AdamW with weight decay 0.1 on the matrices only (not on LayerNorm weights and biases)."""
     decay = [p for p in model.parameters() if p.dim() >= 2]
@@ -190,8 +196,10 @@ def train(
 
     n_final = final_eval_tokens or len(val_tokens)
     finals = {"val_loss": eval_loss(model, val_tokens, device, n_final, block)}
+    scored = {"val": scored_tokens(val_tokens, n_final, block)}
     for name, toks in (final_evals or {}).items():
         finals[f"{name}_loss"] = eval_loss(model, toks, device, n_final, block)
+        scored[name] = scored_tokens(toks, n_final, block)
     print(f"{plan.name}: final {finals}", flush=True)
     return {
         "name": plan.name,
@@ -228,5 +236,8 @@ def train(
         },
         "curve": history,
         "final": finals,
-        "final_eval_tokens": n_final,
+        # The tokens each final loss was measured on: at most n_final, fewer for a smaller set.
+        # (The result files of the runs of 31 December 2026 hold only the cap, n_final, here.)
+        "final_eval_tokens": scored,
+        "final_eval_cap": n_final,
     }

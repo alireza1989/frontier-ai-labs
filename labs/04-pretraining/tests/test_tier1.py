@@ -227,9 +227,13 @@ def test_training_lowers_the_loss(scaling, trainer, tmp_path):
         tmp_path / "c.pt",
         "cpu",
         1024,
+        final_evals={"small": toy_tokens(100)},
         vocab=64,
         block=16,
     )
+    # Each final loss records the tokens it was measured on: the validation set up to its cap,
+    # and a smaller set whole (in blocks of 16).
+    assert r["final_eval_tokens"] == {"val": 1984, "small": 96}
     assert r["final"]["val_loss"] < r["curve"][0]["val_loss"] - 1.0
     assert r["training"]["tokens"] == plan.tokens
     assert r["training"]["compute_6nd"] == pytest.approx(6 * plan.params * plan.tokens)

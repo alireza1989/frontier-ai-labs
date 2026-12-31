@@ -24,9 +24,11 @@ def test_results_record_no_home_paths():
     # rglob: Tier 1 keeps one file per model in step6_runs/ and step8_runs/.
     paths = sorted(RESULTS.rglob("*.json"))
     assert any(p.parent.name == "step6_runs" for p in paths)
-    for path in paths:
+    # The committed run logs too (scrubbed copies of what the GPU machine printed).
+    for path in paths + sorted(RESULTS.rglob("*.log")):
         text = path.read_text()
-        json.loads(text)
+        if path.suffix == ".json":
+            json.loads(text)
         assert home not in text, path.name
         assert "/Users/" not in text and "/home/" not in text, path.name
         for name in names:
