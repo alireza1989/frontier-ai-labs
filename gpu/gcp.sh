@@ -17,8 +17,10 @@
 #
 # The project is the one `gcloud config get-value project` names; set CLOUDSDK_CORE_PROJECT to
 # use another. Every VM is spot (PROVISIONING=STANDARD makes an on-demand one), deletes itself if
-# Google takes it back, and deletes itself after MAX_RUN (default 12h) whatever happens, so a forgotten machine cannot keep charging for days
-# (https://cloud.google.com/compute/docs/instances/limit-vm-runtime).
+# Google takes it back, and deletes itself after MAX_RUN (default 12h) whatever happens, so a
+# forgotten machine cannot keep charging for days
+# (https://cloud.google.com/compute/docs/instances/limit-vm-runtime). With TERMINATION_ACTION=STOP
+# both of those stop the VM instead of deleting it.
 # Spot machines can be stopped at any time: steps that run for hours save checkpoints. Those are
 # on the VM's disk, which DELETE removes with it; for a long run, create the VM with
 # TERMINATION_ACTION=STOP so a preempted VM stops instead, keeps its disk (still billed for the
@@ -74,9 +76,13 @@ case "${1:-}" in
         rm -rf "$tmp"
         # Ubuntu's unattended upgrades can replace the NVIDIA driver's libraries in the background,
         # which breaks CUDA ("Driver/library version mismatch") until a reboot; turn them off.
-        ssh_to "$name" "sudo systemctl disable --now unattended-upgrades apt-daily.timer \
-            apt-daily-upgrade.timer >/dev/null 2>&1; nvidia-smi >/dev/null 2>&1 \
-            || { echo 'the NVIDIA driver needs a reboot: rebooting'; sudo reboot; }" || true
+        if ! ssh_to "$name" "sudo systemctl disable --now unattended-upgrades apt-daily.timer \
+            apt-daily-upgrade.timer >/dev/null 2>&1; sudo systemctl stop apt-daily.service \
+            apt-daily-upgrade.service >/dev/null 2>&1; nvidia-smi >/dev/null 2>&1"; then
+            echo "the NVIDIA driver on $name needs a reboot: rebooting; run setup again in a minute"
+            ssh_to "$name" "sudo reboot" || true
+            exit 0
+        fi
         ssh_to "$name" "rm -rf $REMOTE && mkdir $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
             && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null \
@@ -143,7 +149,7 @@ case "${1:-}" in
         gcloud compute instances list --format="table(name,zone.basename(),machineType.basename(),status,creationTimestamp)"
         ;;
     *)
-        sed -n '2,24p' "$0"
+        sed -n '2,27p' "$0"
         exit 2
         ;;
 esac
