@@ -177,6 +177,15 @@ VLLM_KERNELS = {
     "void vllm::fused_add_rms_norm_kernel<...>": "other",
     "_per_token_group_quant_fp8": "other",
     "Memcpy HtoD (Pinned -> Device)": "other",
+    # torch.compile's fused kernels, named after the ops they hold (seen on the H100 run)
+    "triton_red_fused_dynamic_flashinfer_deepgemm_blockscale_gemm_fused_add_rms_norm_1": "other",
+    "triton_red_fused_fused_add_rms_norm_moe_forward_0": "other",
+    "triton_red_fused__to_copy_dynamic_flashinfer_deepgemm_blockscale_gemm_embedding_rms_norm_0": (
+        "other"
+    ),
+    "triton_per_fused_rms_norm_rotary_embedding_split_with_sizes_view_2": "attention",
+    "void flash::prepare_varlen_num_blocks_kernel<1, false>(int, int)": "attention",
+    "void cutlass::device_kernel<flash::FlashAttnFwdCombine<...>>": "attention",
 }
 
 

@@ -5,14 +5,14 @@
     "measured_step_s": 0.004201700468748015,
     "breakdown": {
       "parts_us": {
-        "attention": 965.4983437499905,
-        "experts": 1075.829500000008,
+        "attention": 869.9904374999898,
+        "experts": 986.5737812500065,
         "routing": 290.9109687499992,
-        "other": 1675.1799374999982
+        "other": 1859.9435625000006
       },
-      "kernels_us": 4007.4187499999957,
+      "kernels_us": 4007.418749999996,
       "idle_us": 378.7644404768944,
-      "overlap_us": 122.49225298761894,
+      "overlap_us": 122.4922529876194,
       "measured_us": 4201.700468748015,
       "kernels_match_step": true,
       "kernels_plus_idle_match_step": true,
@@ -276,6 +276,11 @@
         "roofline_us": 4.695116417910448
       },
       "routing": {
+        "bytes": 1781760,
+        "flops": 1572864,
+        "roofline_us": 0.5318686567164179
+      },
+      "router_gemm": {
         "bytes": 25165824,
         "flops": 25165824,
         "roofline_us": 7.512186268656716
@@ -289,6 +294,10 @@
         "bound": "memory"
       },
       "experts_hit_uniform": 8.0
+    },
+    "reclassified": {
+      "date": "2026-12-31T22:28:41+00:00",
+      "git_commit": "c396d4e5b75f7869d1cd2ad1968d385cc18894cc-dirty"
     }
   },
   "environment": {

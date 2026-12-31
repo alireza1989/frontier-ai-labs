@@ -20,8 +20,9 @@ by name (CATEGORIES). The names were read in vLLM 0.36.0's source before any run
 - attention: the attention kernels themselves (FlashAttention, FlashInfer or Triton,
   whichever vLLM chose), writing the new token's keys and values into the cache
   (`reshape_and_cache*`), and the rotary embedding.
-- other: everything else, such as the q, k, v and o projections, the output head, norms,
-  FP8 quantization of activations, sampling and memory copies.
+- other: everything else, such as the q, k, v and o projections, the output head, norms
+  (including Triton kernels that fuse a norm with the residual add), FP8 quantization of
+  activations, sampling and memory copies.
 
 Every kernel name and its time per step goes into the result file, so the split can be
 redone with other rules (`./run.sh step5 --reclassify`) without the GPU.
@@ -35,8 +36,13 @@ import re
 from pathlib import Path
 
 # (category, pattern), tried in order on the lower-cased kernel name; the first match wins.
-# Routing comes before experts because some routing kernels have "moe" in their names.
+# torch.compile names its fused Triton kernels after every op they contain, so a fused
+# residual add and RMSNorm can carry "moe" or "flashinfer" from a neighbouring op: Triton
+# kernels with an RMSNorm and no rotary embedding go to "other" first. (One that fuses the
+# q and k norms with the rotary embedding stays in attention.) Routing comes before experts
+# because some routing kernels have "moe" in their names.
 CATEGORIES = [
+    ("other", r"^triton_(?!.*(?:rotary|rope)).*rms_norm"),
     (
         "routing",
         r"topkgating|moesoftmax|moetopk|topk_softmax|grouped_topk|moe_align|align_block_size"
@@ -50,7 +56,8 @@ CATEGORIES = [
     ),
     (
         "attention",
-        r"flash|attn|attention|batchdecode|batchprefill|mergestates|merge_attn|reduce_segments"
+        r"flash::|flashattn|flash_attn|flash_fwd|attention|batchdecode|batchprefill"
+        r"|mergestates|merge_attn|reduce_segments"
         r"|reshape_and_cache|concat_and_cache|rotary|rope",
     ),
 ]

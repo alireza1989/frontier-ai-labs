@@ -129,8 +129,17 @@ def roofline_parts(batch: int, context: float, gpu) -> dict:
             batch * context * s.kv_bytes_per_token(),
             4 * batch * context * s.layers * s.heads * s.head_dim,
         ),
-        # The bfloat16 router weights: 0.5 MB per layer.
-        "routing": (s.layers * s.router_params * 2, 2 * batch * s.layers * s.router_params),
+        # The routing kernels move activations, not weights: the top-k reads each token's
+        # 128 bfloat16 router scores, and adding up the experts' outputs reads each token's 8
+        # outputs and writes one (bfloat16, hidden wide). Sorting tokens by expert touches only
+        # 8 ids per token, which is left out.
+        "routing": (
+            s.layers * batch * (s.experts + (s.top_k + 1) * s.hidden) * 2,
+            s.layers * batch * s.top_k * s.hidden * 2,
+        ),
+        # The router's own matmul (counted in "other", since its kernel name doesn't say what
+        # it is): its bfloat16 weights, 0.5 MB per layer.
+        "router_gemm": (s.layers * s.router_params * 2, 2 * batch * s.layers * s.router_params),
     }
     out = {}
     for name, (nbytes, flops) in parts.items():
@@ -165,21 +174,43 @@ def run_batch(llm, batch: int, repeats: int, gpu, eager: bool) -> dict:
     return out
 
 
-def reclassify(r: dict) -> dict:
-    """Redo a batch's split from its saved kernel table (after changing the categories)."""
+def reclassify(r: dict, nvidia_gpus: list[str]) -> dict:
+    """Redo a batch's split and roofline from its saved kernel table (after changing the
+    categories or the roofline), for the GPU the batch ran on."""
     r["breakdown"] = profiling.breakdown(r["per_step"], r["measured_step_s"] * 1e6)
     r["top_kernels"] = profiling.top_kernels(r["per_step"]["kernels"])
+    gpu = gpu_specs(nvidia_gpus[0]) if nvidia_gpus else None
+    if gpu:
+        r["roofline"] = roofline_parts(r["batch"], r["context_tokens"], gpu)
     return r
 
 
-def collect(batches) -> list[dict] | None:
+def collect(batches, with_environment: bool = False):
+    """Every batch's saved result (and, if asked, the environment it ran in), or None while
+    one is missing."""
     rows = []
     for b in batches:
         path = batch_path(b)
         if not path.is_file():
             return None
-        rows.append(json.loads(path.read_text())["result"])
+        record = json.loads(path.read_text())
+        rows.append(
+            (record["result"], record["environment"]) if with_environment else record["result"]
+        )
     return rows
+
+
+def rewrite(path: Path, result: dict, environment: dict) -> None:
+    """Write a result file again with the environment of the run that measured it: a
+    reclassification only re-sorts saved numbers, so the GPU machine stays on record. The
+    date and commit of the reclassification go into the result."""
+    from flab import env_info
+
+    now = env_info()
+    result["reclassified"] = {"date": now["date"], "git_commit": now["git_commit"]}
+    record = {"result": result, "environment": environment}
+    path.write_text(json.dumps(record, indent=2, default=str) + "\n")
+    print(f"Wrote {path}")
 
 
 def report(rows: list[dict]) -> None:
@@ -238,7 +269,9 @@ def draw(rows: list[dict], path) -> None:
     print(f"Wrote {plot.save(fig, path)}")
 
 
-def finish(rows: list[dict], eager: bool) -> None:
+def finish(rows: list[dict], eager: bool, environment: dict | None = None) -> None:
+    """Report, write step5_profile.json (with `environment`, the GPU run's, when
+    reclassifying) and draw the figure."""
     report(rows)
     checks = {
         "kernels_match_step": all(r["breakdown"]["kernels_match_step"] for r in rows),
@@ -259,7 +292,10 @@ def finish(rows: list[dict], eager: bool) -> None:
         "categories": profiling.CATEGORIES,
         "settings": {"delay": DELAY, "n_short": N_SHORT, "n_long": N_LONG, "eager": eager},
     }
-    print(f"Wrote {write_result(OUT / 'step5_profile.json', summary)}")
+    if environment is None:
+        print(f"Wrote {write_result(OUT / 'step5_profile.json', summary)}")
+    else:
+        rewrite(OUT / "step5_profile.json", summary, environment)
     draw(rows, OUT / "step5_profile.png")
 
 
@@ -273,13 +309,16 @@ def main(argv: list[str] | None = None) -> int:
     args = p.parse_args(argv)
 
     if args.reclassify:
-        rows = collect(args.batches)
-        if rows is None:
+        saved = collect(args.batches, with_environment=True)
+        if saved is None:
             print("Some batch sizes have no result file yet.")
             return 1
-        for r in rows:
-            write_result(batch_path(r["batch"]), reclassify(r))
-        finish(rows, args.eager)
+        rows = []
+        for r, env in saved:
+            rows.append(reclassify(r, env["hardware"]["nvidia_gpus"]))
+            rewrite(batch_path(r["batch"]), r, env)
+        eager = not rows[0].get("cuda_graphs", True)
+        finish(rows, eager, environment=saved[0][1])
         return 0
     todo = [b for b in args.batches if not batch_path(b).is_file()]
     print(

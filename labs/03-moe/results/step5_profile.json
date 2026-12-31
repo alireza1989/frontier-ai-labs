@@ -13,14 +13,14 @@
         "measured_step_s": 0.004201700468748015,
         "breakdown": {
           "parts_us": {
-            "attention": 965.4983437499905,
-            "experts": 1075.829500000008,
+            "attention": 869.9904374999898,
+            "experts": 986.5737812500065,
             "routing": 290.9109687499992,
-            "other": 1675.1799374999982
+            "other": 1859.9435625000006
           },
-          "kernels_us": 4007.4187499999957,
+          "kernels_us": 4007.418749999996,
           "idle_us": 378.7644404768944,
-          "overlap_us": 122.49225298761894,
+          "overlap_us": 122.4922529876194,
           "measured_us": 4201.700468748015,
           "kernels_match_step": true,
           "kernels_plus_idle_match_step": true,
@@ -112,6 +112,11 @@
             "roofline_us": 4.695116417910448
           },
           "routing": {
+            "bytes": 1781760,
+            "flops": 1572864,
+            "roofline_us": 0.5318686567164179
+          },
+          "router_gemm": {
             "bytes": 25165824,
             "flops": 25165824,
             "roofline_us": 7.512186268656716
@@ -132,14 +137,14 @@
         "measured_step_s": 0.008167733593751336,
         "breakdown": {
           "parts_us": {
-            "attention": 1105.3912187499925,
-            "experts": 4749.137093749997,
+            "attention": 998.248343749994,
+            "experts": 4649.797468749998,
             "routing": 523.7328124999988,
-            "other": 1707.4478437499988
+            "other": 1913.9303437499962
           },
-          "kernels_us": 8085.7089687499865,
+          "kernels_us": 8085.708968749987,
           "idle_us": 465.44715705513954,
-          "overlap_us": 124.85006331537807,
+          "overlap_us": 124.85006331537897,
           "measured_us": 8167.733593751336,
           "kernels_match_step": true,
           "kernels_plus_idle_match_step": true,
@@ -231,6 +236,11 @@
             "roofline_us": 75.12186268656717
           },
           "routing": {
+            "bytes": 28508160,
+            "flops": 25165824,
+            "roofline_us": 8.509898507462687
+          },
+          "router_gemm": {
             "bytes": 25165824,
             "flops": 402653184,
             "roofline_us": 7.512186268656716
@@ -251,10 +261,10 @@
         "measured_step_s": 0.010539364593746825,
         "breakdown": {
           "parts_us": {
-            "attention": 1556.6659999999958,
-            "experts": 6441.049250000005,
+            "attention": 1446.2691562499974,
+            "experts": 6332.675187500006,
             "routing": 549.3053437499995,
-            "other": 1776.9759062500045
+            "other": 1995.7468125000012
           },
           "kernels_us": 10323.996500000005,
           "idle_us": 452.5614940226078,
@@ -350,6 +360,11 @@
             "roofline_us": 300.4874507462687
           },
           "routing": {
+            "bytes": 114032640,
+            "flops": 100663296,
+            "roofline_us": 34.03959402985075
+          },
+          "router_gemm": {
             "bytes": 25165824,
             "flops": 1610612736,
             "roofline_us": 7.512186268656716
@@ -370,10 +385,10 @@
         "measured_step_s": 0.015618220375010594,
         "breakdown": {
           "parts_us": {
-            "attention": 3608.089656249999,
-            "experts": 8776.427187500012,
+            "attention": 3473.5570000000002,
+            "experts": 8647.545906250014,
             "routing": 667.9732187499992,
-            "other": 2100.2022187500033
+            "other": 2363.61615625
           },
           "kernels_us": 15152.692281250014,
           "idle_us": 447.7033146619797,
@@ -469,6 +484,11 @@
             "roofline_us": 1201.9498029850747
           },
           "routing": {
+            "bytes": 456130560,
+            "flops": 402653184,
+            "roofline_us": 136.158376119403
+          },
+          "router_gemm": {
             "bytes": 25165824,
             "flops": 6442450944,
             "roofline_us": 7.512186268656716
@@ -487,6 +507,10 @@
     ],
     "categories": [
       [
+        "other",
+        "^triton_(?!.*(?:rotary|rope)).*rms_norm"
+      ],
+      [
         "routing",
         "topkgating|moesoftmax|moetopk|topk_softmax|grouped_topk|moe_align|align_block_size|count_and_sort|moe_sum|preprocesstopk|shufflerows|expandinputrows|routing_kernel|router|gate_linear"
       ],
@@ -496,7 +520,7 @@
       ],
       [
         "attention",
-        "flash|attn|attention|batchdecode|batchprefill|mergestates|merge_attn|reduce_segments|reshape_and_cache|concat_and_cache|rotary|rope"
+        "flash::|flashattn|flash_attn|flash_fwd|attention|batchdecode|batchprefill|mergestates|merge_attn|reduce_segments|reshape_and_cache|concat_and_cache|rotary|rope"
       ]
     ],
     "settings": {
@@ -504,10 +528,14 @@
       "n_short": 8,
       "n_long": 40,
       "eager": false
+    },
+    "reclassified": {
+      "date": "2026-12-31T22:28:42+00:00",
+      "git_commit": "c396d4e5b75f7869d1cd2ad1968d385cc18894cc-dirty"
     }
   },
   "environment": {
-    "date": "2026-12-31T21:58:30+00:00",
+    "date": "2026-12-31T21:54:23+00:00",
     "hardware": {
       "machine": "x86_64",
       "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
@@ -532,6 +560,8 @@
       "apache-tvm-ffi": "0.1.11",
       "astor": "0.8.1",
       "attrs": "26.2.0",
+      "autocommand": "2.2.2",
+      "backports.tarfile": "1.2.0",
       "blake3": "1.0.12",
       "cachetools": "8.0.5",
       "cbor2": "6.4.0",
@@ -582,7 +612,11 @@
       "humming-kernels": "0.1.20",
       "idna": "3.22",
       "ijson": "3.6.0",
+      "importlib-metadata": "8.7.1",
       "instanttensor": "0.2.3",
+      "jaraco.context": "6.1.0",
+      "jaraco.functools": "4.4.0",
+      "jaraco.text": "4.0.0",
       "jinja2": "3.1.6",
       "jiter": "0.21.0",
       "jmespath": "1.1.0",
@@ -604,6 +638,7 @@
       "mistral-common": "2.0.0rc1",
       "ml-dtypes": "0.7.0",
       "model-hosting-container-standards": "0.1.17",
+      "more-itertools": "10.8.0",
       "mpmath": "1.3.0",
       "msgspec": "0.23.0",
       "multidict": "7.3.0",
@@ -655,9 +690,10 @@
       "opentelemetry-semantic-conventions-ai": "0.5.1",
       "oss-harmony": "0.0.12",
       "outlines-core": "0.2.14",
-      "packaging": "26.4",
+      "packaging": "26.0",
       "partial-json-parser": "0.2.1.1.post7",
       "pillow": "13.0.0",
+      "platformdirs": "4.4.0",
       "portalocker": "4.5.0",
       "prometheus-client": "0.27.0",
       "prometheus-fastapi-instrumentator": "8.1.1",
@@ -709,6 +745,7 @@
       "tokenizers": "0.23.3",
       "tokenspeed-mla": "2.0.3",
       "tokenspeed-triton": "3.9.10.post20261216",
+      "tomli": "2.4.0",
       "tomlkit": "0.15.3",
       "torch": "2.14.0",
       "torch-c-dlpack-ext": "0.1.5",
@@ -729,9 +766,11 @@
       "vllm": "0.36.0",
       "watchfiles": "1.3.0",
       "websockets": "17.4",
+      "wheel": "0.46.3",
       "xgrammar": "0.2.9",
       "yarl": "1.25.1",
-      "z3-solver": "4.15.4.0"
+      "z3-solver": "4.15.4.0",
+      "zipp": "3.23.0"
     }
   }
 }

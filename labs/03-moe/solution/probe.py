@@ -206,7 +206,9 @@ def compare(
     layer N's hidden state to layer N+1's experts (and its recall on its own training
     tokens), and of the three baselines. For every layer N, the recall of the same kind of
     probe predicting layer N's own experts: the router is itself a linear map of that same
-    input, so this probe should come close to 1; if it doesn't, the training is at fault.
+    input, so this probe should recall most of them; step7.py asks for at least 0.7 (near-ties
+    for 8th place keep it below 1 even for exactly linear routing). If it falls short, the
+    training is at fault.
     """
     test = ~train
     k = experts.shape[2]

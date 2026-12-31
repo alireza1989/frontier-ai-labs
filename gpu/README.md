@@ -77,7 +77,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 |---|---|---|---|
 | 01 GPU | one H100, with Nsight Systems | about 5 GPU-hours | ran on one H100: 0.31 machine-hours, about $2.03 |
 | 02 Attention | one H100 with 80 GB | 4 to 6 h | not written |
-| 03 MoE | one H100 (80 GB for Qwen3-30B-A3B and Qwen3-32B in FP8) | 5 to 7 h | ran on one H100: 0.94 machine-hours over three attempts, about $6.19 |
+| 03 MoE | one H100 (80 GB for Qwen3-30B-A3B and Qwen3-32B in FP8) | 5 to 7 h | ran on one H100: 0.94 machine-hours over three attempts, about $6.21 |
 | 04 Pretraining | one GPU | about 8 GPU-hours | not written |
 | 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | not written |
 | 06 Serving | one H100 | 5 to 8 h | ran on one H100: 2.70 machine-hours, $17.79, after an L4 dry run (0.45 h, $0.23) |
