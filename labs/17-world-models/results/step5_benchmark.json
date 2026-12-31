@@ -1,0 +1,616 @@
+{
+  "result": {
+    "model": "Skywork/Matrix-Game-3.0",
+    "revision": "d4c84ef2b8e9028a00a5d58b6be2df04f1cb6042",
+    "code_commit": "51913b2bfa78a6d54de912b8348b1d318f4d36e2",
+    "scene": "001",
+    "prompt": "A colorful, animated cityscape with a gas station and various buildings.",
+    "seed": 42,
+    "size": "704*1280",
+    "settings": [
+      {
+        "setting": "readme",
+        "int8": true,
+        "vae": "mg_lightvae",
+        "attention": "flash-attention 2",
+        "steps": 3,
+        "chunks": 12,
+        "frames": 497,
+        "total_seconds": 123.99992387399993,
+        "peak_gpu_gib": 31.452386379241943,
+        "model_load_seconds": 90.31450201999996,
+        "dit_parameters_and_buffers": 6470652864,
+        "per_chunk": [
+          {
+            "chunk": 0,
+            "frames": 57,
+            "seconds": 11.160943566000014,
+            "dit_seconds": 8.466845947265625
+          },
+          {
+            "chunk": 1,
+            "frames": 40,
+            "seconds": 20.546466627999962,
+            "dit_seconds": 6.8228720703125
+          },
+          {
+            "chunk": 2,
+            "frames": 40,
+            "seconds": 10.479014805999896,
+            "dit_seconds": 6.84069970703125
+          },
+          {
+            "chunk": 3,
+            "frames": 40,
+            "seconds": 8.069758845000024,
+            "dit_seconds": 6.82773291015625
+          },
+          {
+            "chunk": 4,
+            "frames": 40,
+            "seconds": 8.086388003000138,
+            "dit_seconds": 6.837189697265625
+          },
+          {
+            "chunk": 5,
+            "frames": 40,
+            "seconds": 8.077193354999963,
+            "dit_seconds": 6.830955322265625
+          },
+          {
+            "chunk": 6,
+            "frames": 40,
+            "seconds": 8.085015281999858,
+            "dit_seconds": 6.839436279296875
+          },
+          {
+            "chunk": 7,
+            "frames": 40,
+            "seconds": 8.094540584000015,
+            "dit_seconds": 6.83902880859375
+          },
+          {
+            "chunk": 8,
+            "frames": 40,
+            "seconds": 8.087594037000144,
+            "dit_seconds": 6.83972802734375
+          },
+          {
+            "chunk": 9,
+            "frames": 40,
+            "seconds": 8.091431307999983,
+            "dit_seconds": 6.84114111328125
+          },
+          {
+            "chunk": 10,
+            "frames": 40,
+            "seconds": 8.092024503999937,
+            "dit_seconds": 6.838477783203125
+          },
+          {
+            "chunk": 11,
+            "frames": 40,
+            "seconds": 8.103000720999944,
+            "dit_seconds": 6.846864501953125
+          }
+        ],
+        "steady_state": {
+          "chunks_used": 10,
+          "fps": 4.803883760643466,
+          "chunk_seconds": 8.089512672500064,
+          "seconds_per_frame": 0.20223781681250158,
+          "dit_share": 0.821238990863738
+        },
+        "first_chunk_seconds": 11.160943566000014,
+        "vae_segment_size": 4,
+        "own_process": false
+      },
+      {
+        "setting": "paper_vae",
+        "int8": true,
+        "vae": "mg_lightvae_v2",
+        "attention": "flash-attention 2",
+        "steps": 3,
+        "chunks": 12,
+        "frames": 497,
+        "total_seconds": 171.54416521200005,
+        "peak_gpu_gib": 20.93906307220459,
+        "model_load_seconds": 90.31450201999996,
+        "dit_parameters_and_buffers": 6470652864,
+        "per_chunk": [
+          {
+            "chunk": 0,
+            "frames": 57,
+            "seconds": 7.272999026999969,
+            "dit_seconds": 6.263867431640625
+          },
+          {
+            "chunk": 1,
+            "frames": 40,
+            "seconds": 71.83512826099991,
+            "dit_seconds": 6.83375830078125
+          },
+          {
+            "chunk": 2,
+            "frames": 40,
+            "seconds": 17.141473124000186,
+            "dit_seconds": 6.8091064453125
+          },
+          {
+            "chunk": 3,
+            "frames": 40,
+            "seconds": 7.336817464999967,
+            "dit_seconds": 6.810903564453125
+          },
+          {
+            "chunk": 4,
+            "frames": 40,
+            "seconds": 7.354084019999846,
+            "dit_seconds": 6.827734130859375
+          },
+          {
+            "chunk": 5,
+            "frames": 40,
+            "seconds": 7.352875920000088,
+            "dit_seconds": 6.830467041015625
+          },
+          {
+            "chunk": 6,
+            "frames": 40,
+            "seconds": 7.366134815999885,
+            "dit_seconds": 6.840016845703125
+          },
+          {
+            "chunk": 7,
+            "frames": 40,
+            "seconds": 7.360869144000162,
+            "dit_seconds": 6.836603759765625
+          },
+          {
+            "chunk": 8,
+            "frames": 40,
+            "seconds": 7.365522091999992,
+            "dit_seconds": 6.839545654296875
+          },
+          {
+            "chunk": 9,
+            "frames": 40,
+            "seconds": 7.367907627000022,
+            "dit_seconds": 6.842606689453125
+          },
+          {
+            "chunk": 10,
+            "frames": 40,
+            "seconds": 7.366116668999894,
+            "dit_seconds": 6.83972509765625
+          },
+          {
+            "chunk": 11,
+            "frames": 40,
+            "seconds": 7.375847866999948,
+            "dit_seconds": 6.8463193359375
+          }
+        ],
+        "steady_state": {
+          "chunks_used": 10,
+          "fps": 4.79687347017062,
+          "chunk_seconds": 7.365819380499943,
+          "seconds_per_frame": 0.18414548451249857,
+          "dit_share": 0.8193423078063367
+        },
+        "first_chunk_seconds": 7.272999026999969,
+        "vae_segment_size": 4,
+        "own_process": false
+      },
+      {
+        "setting": "no_int8",
+        "int8": false,
+        "vae": "mg_lightvae_v2",
+        "vae_segment_size": 4,
+        "own_process": true,
+        "pytorch_alloc_conf": "expandable_segments:True",
+        "attention": "flash-attention 2",
+        "steps": 3,
+        "chunks": 12,
+        "frames": 497,
+        "total_seconds": 265.59513853299995,
+        "peak_gpu_gib": 23.02652645111084,
+        "model_load_seconds": 597.754122151,
+        "dit_parameters_and_buffers": 6469915584,
+        "per_chunk": [
+          {
+            "chunk": 0,
+            "frames": 57,
+            "seconds": 20.847948547999977,
+            "dit_seconds": 13.259511962890626
+          },
+          {
+            "chunk": 1,
+            "frames": 40,
+            "seconds": 94.92762588100004,
+            "dit_seconds": 12.5375908203125
+          },
+          {
+            "chunk": 2,
+            "frames": 40,
+            "seconds": 22.674971420999896,
+            "dit_seconds": 12.51810498046875
+          },
+          {
+            "chunk": 3,
+            "frames": 40,
+            "seconds": 13.062246361000007,
+            "dit_seconds": 12.53745166015625
+          },
+          {
+            "chunk": 4,
+            "frames": 40,
+            "seconds": 13.088197276000074,
+            "dit_seconds": 12.5642099609375
+          },
+          {
+            "chunk": 5,
+            "frames": 40,
+            "seconds": 13.12034745599999,
+            "dit_seconds": 12.59260986328125
+          },
+          {
+            "chunk": 6,
+            "frames": 40,
+            "seconds": 13.132393750000006,
+            "dit_seconds": 12.6033642578125
+          },
+          {
+            "chunk": 7,
+            "frames": 40,
+            "seconds": 13.126017692999994,
+            "dit_seconds": 12.59764501953125
+          },
+          {
+            "chunk": 8,
+            "frames": 40,
+            "seconds": 13.149709583000003,
+            "dit_seconds": 12.6147646484375
+          },
+          {
+            "chunk": 9,
+            "frames": 40,
+            "seconds": 13.15104739000003,
+            "dit_seconds": 12.61730517578125
+          },
+          {
+            "chunk": 10,
+            "frames": 40,
+            "seconds": 13.143175202999942,
+            "dit_seconds": 12.6100126953125
+          },
+          {
+            "chunk": 11,
+            "frames": 40,
+            "seconds": 13.15314369600003,
+            "dit_seconds": 12.6183935546875
+          }
+        ],
+        "steady_state": {
+          "chunks_used": 10,
+          "fps": 2.840883873444243,
+          "chunk_seconds": 13.137784476499974,
+          "seconds_per_frame": 0.32844461191249935,
+          "dit_share": 0.8939825603059439
+        },
+        "first_chunk_seconds": 20.847948547999977
+      },
+      {
+        "setting": "full_vae",
+        "int8": true,
+        "vae": "wan",
+        "vae_segment_size": 4,
+        "own_process": true,
+        "pytorch_alloc_conf": "expandable_segments:True",
+        "skipped": "CUDA out of memory: Error in stream_decode: CUDA out of memory. Tried to allocate 3.44 GiB. GPU 0 has a total capacity of 39.49 GiB of which 2.13 GiB is free. Including non-PyTorch memory, this process has 37.35 GiB memory in use. Of the allocated memory 36.52 GiB is allocated by PyTorch, and 314.55 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+        "gpu": "NVIDIA A100-SXM4-40GB",
+        "gpu_total_gib": 39.4925537109375
+      },
+      {
+        "setting": "readme_segment1",
+        "int8": true,
+        "vae": "mg_lightvae",
+        "vae_segment_size": 1,
+        "own_process": true,
+        "pytorch_alloc_conf": "expandable_segments:True",
+        "attention": "flash-attention 2",
+        "steps": 3,
+        "chunks": 12,
+        "frames": 497,
+        "total_seconds": 143.50304406700002,
+        "peak_gpu_gib": 20.09633207321167,
+        "model_load_seconds": 149.409706142,
+        "dit_parameters_and_buffers": 6470652864,
+        "per_chunk": [
+          {
+            "chunk": 0,
+            "frames": 57,
+            "seconds": 11.202149399000064,
+            "dit_seconds": 8.475805419921874
+          },
+          {
+            "chunk": 1,
+            "frames": 40,
+            "seconds": 41.76765632599995,
+            "dit_seconds": 6.825852783203125
+          },
+          {
+            "chunk": 2,
+            "frames": 40,
+            "seconds": 8.101851701999976,
+            "dit_seconds": 6.82037646484375
+          },
+          {
+            "chunk": 3,
+            "frames": 40,
+            "seconds": 8.12041342900011,
+            "dit_seconds": 6.831966064453125
+          },
+          {
+            "chunk": 4,
+            "frames": 40,
+            "seconds": 8.130285430999947,
+            "dit_seconds": 6.84417431640625
+          },
+          {
+            "chunk": 5,
+            "frames": 40,
+            "seconds": 8.135984359000076,
+            "dit_seconds": 6.845651123046875
+          },
+          {
+            "chunk": 6,
+            "frames": 40,
+            "seconds": 8.145375021000063,
+            "dit_seconds": 6.85262744140625
+          },
+          {
+            "chunk": 7,
+            "frames": 40,
+            "seconds": 8.15313308199984,
+            "dit_seconds": 6.86016796875
+          },
+          {
+            "chunk": 8,
+            "frames": 40,
+            "seconds": 8.158965412000043,
+            "dit_seconds": 6.862166015625
+          },
+          {
+            "chunk": 9,
+            "frames": 40,
+            "seconds": 8.169144523000114,
+            "dit_seconds": 6.869421875
+          },
+          {
+            "chunk": 10,
+            "frames": 40,
+            "seconds": 8.171216550999816,
+            "dit_seconds": 6.866169921875
+          },
+          {
+            "chunk": 11,
+            "frames": 40,
+            "seconds": 8.167870864000179,
+            "dit_seconds": 6.869235595703125
+          }
+        ],
+        "steady_state": {
+          "chunks_used": 10,
+          "fps": 4.910732678414103,
+          "chunk_seconds": 8.149254051499952,
+          "seconds_per_frame": 0.2037313512874988,
+          "dit_share": 0.8412325309583426
+        },
+        "first_chunk_seconds": 11.202149399000064
+      },
+      {
+        "setting": "full_vae_segment1",
+        "int8": true,
+        "vae": "wan",
+        "vae_segment_size": 1,
+        "own_process": true,
+        "pytorch_alloc_conf": "expandable_segments:True",
+        "attention": "flash-attention 2",
+        "steps": 3,
+        "chunks": 12,
+        "frames": 497,
+        "total_seconds": 173.5050677029999,
+        "peak_gpu_gib": 22.587236404418945,
+        "model_load_seconds": 89.08217970200008,
+        "dit_parameters_and_buffers": 6470652864,
+        "per_chunk": [
+          {
+            "chunk": 0,
+            "frames": 57,
+            "seconds": 15.298877037000011,
+            "dit_seconds": 8.47596142578125
+          },
+          {
+            "chunk": 1,
+            "frames": 40,
+            "seconds": 44.27045773099985,
+            "dit_seconds": 6.829547607421875
+          },
+          {
+            "chunk": 2,
+            "frames": 40,
+            "seconds": 10.432256139000174,
+            "dit_seconds": 6.822952880859375
+          },
+          {
+            "chunk": 3,
+            "frames": 40,
+            "seconds": 10.470034223999846,
+            "dit_seconds": 6.8459990234375
+          },
+          {
+            "chunk": 4,
+            "frames": 40,
+            "seconds": 10.469737067000096,
+            "dit_seconds": 6.844657470703125
+          },
+          {
+            "chunk": 5,
+            "frames": 40,
+            "seconds": 10.474845023999933,
+            "dit_seconds": 6.849874755859375
+          },
+          {
+            "chunk": 6,
+            "frames": 40,
+            "seconds": 10.489311391000001,
+            "dit_seconds": 6.85397607421875
+          },
+          {
+            "chunk": 7,
+            "frames": 40,
+            "seconds": 10.492850513000121,
+            "dit_seconds": 6.856617919921875
+          },
+          {
+            "chunk": 8,
+            "frames": 40,
+            "seconds": 10.502150366000023,
+            "dit_seconds": 6.86169091796875
+          },
+          {
+            "chunk": 9,
+            "frames": 40,
+            "seconds": 10.504494339999837,
+            "dit_seconds": 6.860232666015625
+          },
+          {
+            "chunk": 10,
+            "frames": 40,
+            "seconds": 10.5194869500001,
+            "dit_seconds": 6.870095703125
+          },
+          {
+            "chunk": 11,
+            "frames": 40,
+            "seconds": 10.51660754999989,
+            "dit_seconds": 6.865870849609375
+          }
+        ],
+        "steady_state": {
+          "chunks_used": 10,
+          "fps": 3.8141817040587407,
+          "chunk_seconds": 10.491080952000061,
+          "seconds_per_frame": 0.2622770238000015,
+          "dit_share": 0.6534834487174549
+        },
+        "first_chunk_seconds": 15.298877037000011
+      }
+    ],
+    "reported_in_the_paper": {
+      "fps_full": 40,
+      "fps_without_int8": 27.38,
+      "fps_without_mg_lightvae": 25.79,
+      "fps_without_gpu_memory_retrieval": 6.6,
+      "setup": "asynchronous 8+1: 8 GPUs run the diffusion transformer, 1 GPU decodes; FlashAttention 3 on H-series and 2 on A-series GPUs; MG-LightVAE with 75% pruning",
+      "vae_decode_seconds_17_frames_720p": {
+        "wan2.2": 0.76,
+        "50%": 0.3,
+        "75%": 0.13
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T18:23:03+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 12,
+      "ram_gib": 83.5,
+      "nvidia_gpus": [
+        "NVIDIA A100-SXM4-40GB, 40960 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "065f2a06300e9f5a206127ea5b315d10bb0b18d6",
+    "packages": {
+      "accelerate": "1.16.0",
+      "anyio": "4.17.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.0.3",
+      "cuda-pathfinder": "1.10.2",
+      "cycler": "0.12.1",
+      "diffusers": "0.36.0",
+      "easydict": "1.15",
+      "einops": "0.8.2",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flash-attn": "2.8.3",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "ftfy": "6.3.1",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore": "1.0.9",
+      "httpx": "0.29.0",
+      "huggingface-hub": "0.36.2",
+      "idna": "3.22",
+      "imageio": "2.39.0",
+      "imageio-ffmpeg": "0.8.2",
+      "importlib-metadata": "10.2.0",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "lazy-importer": "0.1.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.2.6",
+      "nvidia-cublas": "13.1.0.3",
+      "nvidia-cuda-cupti": "13.0.85",
+      "nvidia-cuda-nvrtc": "13.0.88",
+      "nvidia-cuda-runtime": "13.0.96",
+      "nvidia-cudnn-cu13": "9.15.1.9",
+      "nvidia-cufft": "12.0.0.61",
+      "nvidia-cufile": "1.15.1.6",
+      "nvidia-curand": "10.4.0.35",
+      "nvidia-cusolver": "12.0.4.66",
+      "nvidia-cusparse": "12.6.3.3",
+      "nvidia-cusparselt-cu13": "0.8.0",
+      "nvidia-nccl-cu13": "2.28.9",
+      "nvidia-nvjitlink": "13.0.88",
+      "nvidia-nvshmem-cu13": "3.4.5",
+      "nvidia-nvtx": "13.0.85",
+      "opencv-python-headless": "4.10.0.84",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "psutil": "7.2.2",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "safetensors": "0.7.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.10.0+cu130",
+      "torchvision": "0.25.0+cu130",
+      "tqdm": "4.70.2",
+      "transformers": "4.57.3",
+      "trimesh": "5.2.6",
+      "triton": "3.6.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "wcwidth": "0.9.7",
+      "zipp": "4.1.2"
+    }
+  }
+}

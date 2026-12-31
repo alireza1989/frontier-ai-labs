@@ -328,10 +328,14 @@ def load_result(name):
     return json.loads(path.read_text())["result"]
 
 
-def test_step5_result_made_full_videos():
+def test_step5_result_made_full_videos_or_says_why_not():
     r = load_result("step5_benchmark.json")
     for s in r["settings"]:
+        if "skipped" in s:
+            assert "out of memory" in s["skipped"]
+            continue
         assert s["frames"] == 497 and s["steady_state"]["chunks_used"] == 10
+    assert r["settings"][0]["setting"] == "readme" and "skipped" not in r["settings"][0]
 
 
 def test_step6_result_used_the_same_path_and_length_every_time():
@@ -346,3 +350,10 @@ def test_step6_result_used_the_same_path_and_length_every_time():
 def test_step7_result_covers_every_command():
     r = load_result("step7_controls.json")
     assert len(r["clips"]) == 54 and set(r["summary"]) == set(r["expected_by_name"]) | {"idle"}
+
+
+def test_step8_result_used_the_readme_command_for_the_hours_asked():
+    r = load_result("step8_dreamer.json")
+    assert r["flags"] == ["--configs", "crafter", "--run.train_ratio", "32"]
+    assert r["training_seconds_total"] >= r["hours_requested"] * 3600
+    assert r["reports"] == len(r["per_report"]) > 0

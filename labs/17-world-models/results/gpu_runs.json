@@ -1,0 +1,40 @@
+{
+  "what": "The rented GPU time behind Tier 1 (steps 5 to 8), written by hand from the command log of the runs (gpu/gcp.sh does not log it). The cost is the hours times the us-central1 spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "name": "lab17-mg",
+      "steps": "5, 6 and 7 (Matrix-Game 3.0)",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100 40 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot, TERMINATION_ACTION=STOP",
+      "created": "12:05:52",
+      "deleted": "15:07:11",
+      "timezone": "UTC-5",
+      "hours_at_most": 2.94,
+      "price_per_hour_usd": 2.204,
+      "cost_usd_at_most": 6.48,
+      "note": "An upper bound: the machine was stopped for part of this time and a stopped machine pays only for its disk, but the exact stopped intervals were not all recorded. Timeline: download, step5 --smoke and a first mg-all ran from 12:06 to 12:35; that mg-all stopped in step 5 when the full Wan2.2 VAE ran out of GPU memory (the readme and paper_vae settings had finished and are kept in step5_benchmark.json); the machine was stopped at 12:35, started at 12:39, found stopped again by 12:53 (cause not recorded), started at 12:53, and mg-all then ran to the end from commit 065f2a0. The result files were written at 13:23 (step 5), 14:01 (step 6) and 14:21 (step 7), UTC-5.",
+      "code_commit": "065f2a0"
+    },
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "name": "lab17-dreamer",
+      "steps": "8 (DreamerV3 on Crafter)",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "zone": "us-east1-c",
+      "provisioning": "spot, TERMINATION_ACTION=STOP",
+      "created": "12:06:17",
+      "deleted": "16:15:02",
+      "timezone": "UTC-5",
+      "hours": 4.15,
+      "price_per_hour_usd": 0.5108,
+      "cost_usd": 2.12,
+      "note": "Ran step8 --smoke, then step8 (4 hours of training, then the analysis); no preemption. The price is the us-central1 list price; the machine was in us-east1. The result file was written at 16:12 UTC-5, from commit daa5599.",
+      "code_commit": "daa5599"
+    }
+  ],
+  "total_cost_usd_at_most": 8.6
+}
