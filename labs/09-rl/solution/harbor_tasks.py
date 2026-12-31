@@ -89,7 +89,9 @@ COPY shop.db /app/shop.db
 """
 
 
-def write_task(root: Path, task: dict, dbs: list[Path]) -> Path:
+def write_task(root: Path, task: dict, dbs: list[Path], answer: str | None = None) -> Path:
+    """One task folder. Its solution/solve.sh writes the reference query to /app/answer.sql, or
+    `answer` (a model's reply, step 11) if one is given, so Harbor's oracle agent replays it."""
     d = root / f"sql-{task['id']}"
     shutil.rmtree(d, ignore_errors=True)
     for sub in ("environment", "solution", "tests/dbs"):
@@ -98,8 +100,9 @@ def write_task(root: Path, task: dict, dbs: list[Path]) -> Path:
     (d / "instruction.md").write_text(INSTRUCTION.format(prompt=T.prompt(task)))
     (d / "environment" / "Dockerfile").write_text(DOCKERFILE)
     shutil.copy(dbs[0], d / "environment" / "shop.db")
+    text = task["reference_sql"] if answer is None else answer
     (d / "solution" / "solve.sh").write_text(
-        "#!/bin/bash\ncat > /app/answer.sql <<'SQL'\n" + task["reference_sql"] + "\nSQL\n"
+        "#!/bin/bash\ncat > /app/answer.sql <<'FLAB_ANSWER_EOF'\n" + text + "\nFLAB_ANSWER_EOF\n"
     )
     (d / "tests" / "test.sh").write_text(TEST_SH)
     (d / "tests" / "verify.py").write_text(VERIFY)
@@ -110,6 +113,8 @@ def write_task(root: Path, task: dict, dbs: list[Path]) -> Path:
     return d
 
 
-def write_all(root: Path, tasks: list[dict], dbs: list[Path]) -> list[Path]:
+def write_all(
+    root: Path, tasks: list[dict], dbs: list[Path], answers: dict[str, str] | None = None
+) -> list[Path]:
     root.mkdir(parents=True, exist_ok=True)
-    return [write_task(root, t, dbs) for t in tasks]
+    return [write_task(root, t, dbs, (answers or {}).get(t["id"])) for t in tasks]

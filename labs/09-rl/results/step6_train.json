@@ -1,0 +1,1820 @@
+{
+  "result": {
+    "calibration": {
+      "settings": {
+        "calibrate": {
+          "samples": 8,
+          "low": 0.2,
+          "high": 0.8,
+          "min_tasks": 32,
+          "max_tasks": 0
+        },
+        "model": {
+          "name": "Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+        },
+        "max_tokens": 384,
+        "temperature": 1.0,
+        "dtype": "bfloat16",
+        "smoke": false
+      },
+      "tasks": 240,
+      "samples_per_task": 8,
+      "mean_pass_rate": 0.7307291666666667,
+      "by_level": {
+        "easy": {
+          "tasks": 80,
+          "mean_pass": 0.984375,
+          "kept": 1
+        },
+        "medium": {
+          "tasks": 80,
+          "mean_pass": 0.8,
+          "kept": 30
+        },
+        "hard": {
+          "tasks": 80,
+          "mean_pass": 0.4078125,
+          "kept": 13
+        }
+      },
+      "selected": [
+        "easy-078",
+        "hard-009",
+        "hard-012",
+        "hard-016",
+        "hard-022",
+        "hard-027",
+        "hard-030",
+        "hard-035",
+        "hard-036",
+        "hard-044",
+        "hard-045",
+        "hard-079",
+        "hard-088",
+        "hard-089",
+        "medium-000",
+        "medium-001",
+        "medium-002",
+        "medium-007",
+        "medium-008",
+        "medium-013",
+        "medium-016",
+        "medium-020",
+        "medium-022",
+        "medium-024",
+        "medium-029",
+        "medium-033",
+        "medium-035",
+        "medium-036",
+        "medium-037",
+        "medium-041",
+        "medium-043",
+        "medium-046",
+        "medium-047",
+        "medium-048",
+        "medium-050",
+        "medium-057",
+        "medium-058",
+        "medium-065",
+        "medium-067",
+        "medium-074",
+        "medium-075",
+        "medium-085",
+        "medium-086",
+        "medium-088"
+      ],
+      "pass_rates": {
+        "easy-000": 1.0,
+        "easy-001": 1.0,
+        "easy-002": 1.0,
+        "easy-003": 1.0,
+        "easy-004": 1.0,
+        "easy-006": 1.0,
+        "easy-007": 1.0,
+        "easy-008": 1.0,
+        "easy-009": 1.0,
+        "easy-010": 1.0,
+        "easy-011": 1.0,
+        "easy-013": 1.0,
+        "easy-014": 1.0,
+        "easy-015": 1.0,
+        "easy-016": 1.0,
+        "easy-018": 1.0,
+        "easy-019": 1.0,
+        "easy-020": 1.0,
+        "easy-021": 0.875,
+        "easy-022": 1.0,
+        "easy-023": 1.0,
+        "easy-024": 0.875,
+        "easy-025": 1.0,
+        "easy-026": 1.0,
+        "easy-028": 1.0,
+        "easy-029": 0.875,
+        "easy-030": 1.0,
+        "easy-031": 1.0,
+        "easy-034": 1.0,
+        "easy-035": 1.0,
+        "easy-037": 1.0,
+        "easy-039": 1.0,
+        "easy-040": 1.0,
+        "easy-041": 1.0,
+        "easy-042": 1.0,
+        "easy-043": 1.0,
+        "easy-044": 1.0,
+        "easy-046": 1.0,
+        "easy-047": 1.0,
+        "easy-048": 1.0,
+        "easy-050": 1.0,
+        "easy-052": 1.0,
+        "easy-054": 1.0,
+        "easy-055": 1.0,
+        "easy-056": 1.0,
+        "easy-057": 1.0,
+        "easy-058": 1.0,
+        "easy-059": 1.0,
+        "easy-060": 1.0,
+        "easy-063": 1.0,
+        "easy-066": 1.0,
+        "easy-067": 1.0,
+        "easy-068": 1.0,
+        "easy-069": 1.0,
+        "easy-070": 0.875,
+        "easy-071": 1.0,
+        "easy-072": 1.0,
+        "easy-073": 1.0,
+        "easy-075": 1.0,
+        "easy-076": 0.875,
+        "easy-077": 1.0,
+        "easy-078": 0.75,
+        "easy-080": 1.0,
+        "easy-081": 1.0,
+        "easy-082": 1.0,
+        "easy-083": 0.875,
+        "easy-084": 1.0,
+        "easy-085": 1.0,
+        "easy-086": 1.0,
+        "easy-087": 1.0,
+        "easy-088": 1.0,
+        "easy-089": 1.0,
+        "easy-090": 1.0,
+        "easy-091": 1.0,
+        "easy-092": 1.0,
+        "easy-093": 0.875,
+        "easy-094": 1.0,
+        "easy-095": 1.0,
+        "easy-098": 1.0,
+        "easy-099": 0.875,
+        "medium-000": 0.5,
+        "medium-001": 0.75,
+        "medium-002": 0.625,
+        "medium-003": 1.0,
+        "medium-004": 1.0,
+        "medium-005": 0.0,
+        "medium-006": 1.0,
+        "medium-007": 0.625,
+        "medium-008": 0.75,
+        "medium-010": 1.0,
+        "medium-011": 0.875,
+        "medium-013": 0.375,
+        "medium-014": 1.0,
+        "medium-015": 0.875,
+        "medium-016": 0.75,
+        "medium-017": 0.875,
+        "medium-019": 0.125,
+        "medium-020": 0.375,
+        "medium-021": 1.0,
+        "medium-022": 0.375,
+        "medium-023": 1.0,
+        "medium-024": 0.625,
+        "medium-025": 1.0,
+        "medium-027": 1.0,
+        "medium-028": 0.875,
+        "medium-029": 0.75,
+        "medium-030": 1.0,
+        "medium-031": 1.0,
+        "medium-032": 1.0,
+        "medium-033": 0.375,
+        "medium-034": 0.125,
+        "medium-035": 0.625,
+        "medium-036": 0.75,
+        "medium-037": 0.75,
+        "medium-038": 1.0,
+        "medium-041": 0.75,
+        "medium-043": 0.5,
+        "medium-044": 0.875,
+        "medium-046": 0.75,
+        "medium-047": 0.5,
+        "medium-048": 0.75,
+        "medium-049": 0.875,
+        "medium-050": 0.375,
+        "medium-051": 1.0,
+        "medium-052": 1.0,
+        "medium-053": 1.0,
+        "medium-054": 1.0,
+        "medium-056": 1.0,
+        "medium-057": 0.625,
+        "medium-058": 0.625,
+        "medium-059": 1.0,
+        "medium-062": 1.0,
+        "medium-063": 1.0,
+        "medium-064": 1.0,
+        "medium-065": 0.625,
+        "medium-066": 0.875,
+        "medium-067": 0.75,
+        "medium-069": 1.0,
+        "medium-072": 1.0,
+        "medium-073": 1.0,
+        "medium-074": 0.75,
+        "medium-075": 0.25,
+        "medium-076": 1.0,
+        "medium-079": 1.0,
+        "medium-080": 1.0,
+        "medium-082": 1.0,
+        "medium-083": 1.0,
+        "medium-084": 1.0,
+        "medium-085": 0.375,
+        "medium-086": 0.625,
+        "medium-088": 0.625,
+        "medium-089": 1.0,
+        "medium-091": 1.0,
+        "medium-092": 1.0,
+        "medium-094": 0.875,
+        "medium-095": 0.875,
+        "medium-096": 1.0,
+        "medium-097": 1.0,
+        "medium-098": 1.0,
+        "medium-099": 1.0,
+        "hard-002": 0.0,
+        "hard-003": 0.0,
+        "hard-004": 1.0,
+        "hard-005": 0.0,
+        "hard-006": 1.0,
+        "hard-009": 0.25,
+        "hard-010": 0.0,
+        "hard-012": 0.5,
+        "hard-013": 1.0,
+        "hard-014": 1.0,
+        "hard-015": 0.125,
+        "hard-016": 0.25,
+        "hard-017": 1.0,
+        "hard-018": 0.0,
+        "hard-019": 0.0,
+        "hard-020": 0.0,
+        "hard-021": 0.0,
+        "hard-022": 0.375,
+        "hard-023": 0.0,
+        "hard-024": 1.0,
+        "hard-025": 0.0,
+        "hard-026": 0.0,
+        "hard-027": 0.25,
+        "hard-028": 1.0,
+        "hard-029": 1.0,
+        "hard-030": 0.375,
+        "hard-032": 1.0,
+        "hard-034": 0.125,
+        "hard-035": 0.25,
+        "hard-036": 0.5,
+        "hard-037": 0.0,
+        "hard-038": 0.0,
+        "hard-039": 0.0,
+        "hard-040": 0.0,
+        "hard-043": 0.0,
+        "hard-044": 0.375,
+        "hard-045": 0.25,
+        "hard-046": 0.0,
+        "hard-047": 0.0,
+        "hard-048": 0.0,
+        "hard-049": 0.0,
+        "hard-050": 0.0,
+        "hard-052": 1.0,
+        "hard-053": 1.0,
+        "hard-054": 1.0,
+        "hard-055": 0.0,
+        "hard-057": 1.0,
+        "hard-058": 0.0,
+        "hard-059": 1.0,
+        "hard-060": 0.0,
+        "hard-061": 1.0,
+        "hard-062": 0.0,
+        "hard-064": 1.0,
+        "hard-065": 0.0,
+        "hard-067": 1.0,
+        "hard-068": 0.0,
+        "hard-069": 0.0,
+        "hard-071": 0.0,
+        "hard-072": 1.0,
+        "hard-073": 0.0,
+        "hard-074": 1.0,
+        "hard-075": 1.0,
+        "hard-076": 1.0,
+        "hard-077": 0.0,
+        "hard-079": 0.5,
+        "hard-081": 0.0,
+        "hard-082": 0.0,
+        "hard-083": 1.0,
+        "hard-084": 1.0,
+        "hard-086": 0.0,
+        "hard-087": 1.0,
+        "hard-088": 0.25,
+        "hard-089": 0.25,
+        "hard-091": 0.0,
+        "hard-094": 1.0,
+        "hard-095": 0.0,
+        "hard-096": 0.0,
+        "hard-097": 1.0,
+        "hard-098": 1.0,
+        "hard-099": 1.0
+      },
+      "seconds": 28.968020915985107,
+      "completion_tokens": 100011
+    },
+    "run": {
+      "run": "main",
+      "settings": {
+        "layout": "split",
+        "dtype": "bfloat16",
+        "prompts_per_step": 16,
+        "samples_per_prompt": 8,
+        "max_turns": 1,
+        "max_tokens": 384,
+        "max_model_len": 4096,
+        "temperature": 1.0,
+        "lr": 2e-05,
+        "lora_rank": 32,
+        "lora_alpha": 64,
+        "max_grad_norm": 1.0,
+        "micro_batch_tokens": 8192,
+        "tis": true,
+        "tis_cap": 2.0,
+        "lag": 0,
+        "steps": 200,
+        "save_every": 10,
+        "seed": 0,
+        "vllm_gpu_memory": 0.85,
+        "vllm_gpu_memory_colocate": 0.35,
+        "gradient_checkpointing": true
+      },
+      "model": {
+        "name": "Qwen/Qwen3-1.7B",
+        "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+      },
+      "steps": 200,
+      "ended_early": null,
+      "elapsed_seconds": 3578.79537985,
+      "gpus": 2,
+      "sampler": "vllm",
+      "resumed_from_step": null,
+      "last_process_started": "2026-12-31T18:31:21+00:00",
+      "finished_at": "2026-12-31T19:31:00+00:00",
+      "training_tasks": 44
+    },
+    "check_reward_rises": {
+      "early_steps": [
+        0,
+        10
+      ],
+      "later_steps": [
+        30,
+        50
+      ],
+      "early_mean": 0.898203125,
+      "later_mean": 0.99296875,
+      "difference": 0.09476562499999996,
+      "standard_error": 0.04444064078311753,
+      "verdict": true
+    },
+    "curve": [
+      {
+        "step": 0,
+        "reward_mean": 0.57578125,
+        "pass_rate": 0.578125,
+        "groups_with_zero_advantage": 0.125
+      },
+      {
+        "step": 1,
+        "reward_mean": 0.7890625,
+        "pass_rate": 0.7890625,
+        "groups_with_zero_advantage": 0.375
+      },
+      {
+        "step": 2,
+        "reward_mean": 0.7890625,
+        "pass_rate": 0.7890625,
+        "groups_with_zero_advantage": 0.5
+      },
+      {
+        "step": 3,
+        "reward_mean": 0.9453125,
+        "pass_rate": 0.9453125,
+        "groups_with_zero_advantage": 0.75
+      },
+      {
+        "step": 4,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 5,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 6,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 7,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 8,
+        "reward_mean": 0.90625,
+        "pass_rate": 0.90625,
+        "groups_with_zero_advantage": 0.8125
+      },
+      {
+        "step": 9,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 10,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 11,
+        "reward_mean": 0.9140625,
+        "pass_rate": 0.9140625,
+        "groups_with_zero_advantage": 0.8125
+      },
+      {
+        "step": 12,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 13,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 14,
+        "reward_mean": 0.984375,
+        "pass_rate": 0.984375,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 15,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 16,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 17,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 18,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 19,
+        "reward_mean": 0.9375,
+        "pass_rate": 0.9375,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 20,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 21,
+        "reward_mean": 0.9453125,
+        "pass_rate": 0.9453125,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 22,
+        "reward_mean": 0.9453125,
+        "pass_rate": 0.9453125,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 23,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 24,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 25,
+        "reward_mean": 0.9765625,
+        "pass_rate": 0.9765625,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 26,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 27,
+        "reward_mean": 0.984375,
+        "pass_rate": 0.984375,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 28,
+        "reward_mean": 0.96875,
+        "pass_rate": 0.96875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 29,
+        "reward_mean": 0.984375,
+        "pass_rate": 0.984375,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 30,
+        "reward_mean": 0.96875,
+        "pass_rate": 0.96875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 31,
+        "reward_mean": 0.984375,
+        "pass_rate": 0.984375,
+        "groups_with_zero_advantage": 0.875
+      },
+      {
+        "step": 32,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 33,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 34,
+        "reward_mean": 0.984375,
+        "pass_rate": 0.984375,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 35,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 36,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 37,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 38,
+        "reward_mean": 0.984375,
+        "pass_rate": 0.984375,
+        "groups_with_zero_advantage": 0.875
+      },
+      {
+        "step": 39,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 40,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 41,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 42,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 43,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 44,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 45,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 46,
+        "reward_mean": 0.96875,
+        "pass_rate": 0.96875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 47,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 48,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 49,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 50,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 51,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 52,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 53,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 54,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 55,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 56,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 57,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 58,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 59,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 60,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 61,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 62,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 63,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 64,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 65,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 66,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 67,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 68,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 69,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 70,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 71,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 72,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 73,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 74,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 75,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 76,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 77,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 78,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 79,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 80,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 81,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 82,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 83,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 84,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 85,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 86,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 87,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 88,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 89,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 90,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 91,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 92,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 93,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 94,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 95,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 96,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 97,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 98,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 99,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 100,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 101,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 102,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 103,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 104,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 105,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 106,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 107,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 108,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 109,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 110,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 111,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 112,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 113,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 114,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 115,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 116,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 117,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 118,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 119,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 120,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 121,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 122,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 123,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 124,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 125,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 126,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 127,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 128,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 129,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 130,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 131,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 132,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 133,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 134,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 135,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 136,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 137,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 138,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 139,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 140,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 141,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 142,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 143,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 144,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 145,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 146,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 147,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 148,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 149,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 150,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 151,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 152,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 153,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 154,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 155,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 156,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 157,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 158,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 159,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 160,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 161,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 162,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 163,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 164,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 165,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 166,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 167,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 168,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 169,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 170,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 171,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 172,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 173,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 174,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 175,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 176,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 177,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 178,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 179,
+        "reward_mean": 0.984375,
+        "pass_rate": 0.984375,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 180,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 181,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 182,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 183,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 184,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 185,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 186,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 187,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 188,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 189,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 190,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 191,
+        "reward_mean": 0.9921875,
+        "pass_rate": 0.9921875,
+        "groups_with_zero_advantage": 0.9375
+      },
+      {
+        "step": 192,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 193,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 194,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 195,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 196,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 197,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 198,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      },
+      {
+        "step": 199,
+        "reward_mean": 1.0,
+        "pass_rate": 1.0,
+        "groups_with_zero_advantage": 1.0
+      }
+    ]
+  },
+  "environment": {
+    "date": "2026-12-31T19:31:08+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 24,
+      "ram_gib": 94.3,
+      "nvidia_gpus": [
+        "NVIDIA L4, 23034 MiB",
+        "NVIDIA L4, 23034 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "275f2cc84c8fa88111b3b190052841cc549f09d2",
+    "packages": {
+      "accelerate": "1.16.0",
+      "agent-detector": "2.0.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anthropic": "2.25.0",
+      "anyio": "4.17.0",
+      "apache-tvm-ffi": "0.1.11",
+      "astor": "0.8.1",
+      "attrs": "26.2.0",
+      "blake3": "1.0.12",
+      "cachetools": "8.0.5",
+      "cbor2": "6.4.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "compressed-tensors": "0.20.1",
+      "contourpy": "1.4.0",
+      "cryptography": "51.0.1",
+      "cuda-bindings": "13.5.1",
+      "cuda-core": "1.3.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-python": "13.5.1",
+      "cuda-tile": "1.9.0",
+      "cuda-toolkit": "13.0.3.0",
+      "cycler": "0.12.1",
+      "depyf": "0.20.0",
+      "detect-installer": "0.2.1",
+      "dill": "0.4.1",
+      "dnspython": "2.9.2",
+      "docstring-parser": "0.18.0",
+      "einops": "0.8.2",
+      "email-validator": "2.4.0",
+      "fastapi": "0.136.3",
+      "fastapi-cli": "0.0.35",
+      "fastapi-cloud-cli": "0.29.3",
+      "fastar": "0.12.0",
+      "fastsafetensors": "0.5.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flashinfer-python": "0.7.6.post1",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "googleapis-common-protos": "1.76.0",
+      "grpcio": "1.86.1",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.4",
+      "httptools": "0.9.0",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.9.0",
+      "humming-kernels": "0.1.20",
+      "idna": "3.22",
+      "ijson": "3.6.0",
+      "instanttensor": "0.2.3",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "lark": "1.2.2",
+      "llguidance": "1.7.6",
+      "llvmlite": "0.47.0",
+      "loguru": "0.8.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mcp": "2.4.1",
+      "mcp-types": "2.4.1",
+      "mdurl": "0.1.2",
+      "meteorjson": "3.13.0",
+      "mistral-common": "2.0.0rc1",
+      "ml-dtypes": "0.7.0",
+      "model-hosting-container-standards": "0.1.17",
+      "mpmath": "1.3.0",
+      "msgspec": "0.23.0",
+      "multidict": "7.3.0",
+      "nccl-extensions": "0.3.0",
+      "nccl4py": "0.7.0",
+      "networkx": "3.7",
+      "ninja": "1.13.2",
+      "numba": "0.65.0",
+      "numpy": "2.4.6",
+      "nvidia-cublas": "13.1.1.3",
+      "nvidia-cuda-cccl": "13.0.85",
+      "nvidia-cuda-crt": "13.0.88",
+      "nvidia-cuda-cupti": "13.0.85",
+      "nvidia-cuda-nvcc": "13.0.88",
+      "nvidia-cuda-nvrtc": "13.0.88",
+      "nvidia-cuda-runtime": "13.0.96",
+      "nvidia-cudnn-cu13": "9.24.0.43",
+      "nvidia-cudnn-frontend": "1.35.1",
+      "nvidia-cufft": "12.0.0.61",
+      "nvidia-cufile": "1.15.1.6",
+      "nvidia-curand": "10.4.0.35",
+      "nvidia-cusolver": "12.0.4.66",
+      "nvidia-cusparse": "12.6.3.3",
+      "nvidia-cusparselt-cu13": "0.8.1",
+      "nvidia-cutlass-dsl": "4.8.0",
+      "nvidia-cutlass-dsl-libs-base": "4.8.0",
+      "nvidia-cutlass-dsl-libs-core": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu12": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu13": "4.8.0",
+      "nvidia-ml-py": "13.620.70",
+      "nvidia-nccl-cu13": "2.30.7",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.4.5",
+      "nvidia-nvtx": "13.0.85",
+      "nvidia-nvvm": "13.0.88",
+      "nvtx": "0.2.15",
+      "openai": "3.77.0",
+      "opencv-python-headless": "5.1.0.95",
+      "opentelemetry-api": "1.46.2",
+      "opentelemetry-exporter-http-transport": "0.67b2",
+      "opentelemetry-exporter-otlp": "1.46.2",
+      "opentelemetry-exporter-otlp-common": "0.67b2",
+      "opentelemetry-exporter-otlp-proto-common": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-grpc": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-http": "1.46.2",
+      "opentelemetry-proto": "1.46.2",
+      "opentelemetry-sdk": "1.46.2",
+      "opentelemetry-semantic-conventions": "0.67b2",
+      "opentelemetry-semantic-conventions-ai": "0.5.1",
+      "oss-harmony": "0.0.12",
+      "outlines-core": "0.2.14",
+      "packaging": "26.4",
+      "partial-json-parser": "0.2.1.1.post7",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "portalocker": "4.5.0",
+      "prometheus-client": "0.27.0",
+      "prometheus-fastapi-instrumentator": "8.1.1",
+      "propcache": "0.5.4",
+      "protobuf": "7.36.1",
+      "psutil": "7.2.2",
+      "py-cpuinfo": "9.0.0",
+      "pybase64": "1.6.0",
+      "pycountry": "26.2.16",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-extra-types": "2.11.1",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyjwt": "2.15.1",
+      "pynvvideocodec": "3.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.5",
+      "python-json-logger": "4.2.0",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "pyzmq": "27.3.0",
+      "quack-kernels": "0.6.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rich-toolkit": "0.20.6",
+      "rignore": "0.8.1",
+      "rpds-py": "2026.12.2",
+      "safetensors": "0.8.0",
+      "scipy": "1.18.1",
+      "sentencepiece": "0.2.3",
+      "sentry-sdk": "3.1.0",
+      "setproctitle": "1.3.8",
+      "setuptools": "80.10.2",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "sniffio": "1.3.1",
+      "sse-starlette": "5.0.1",
+      "starlette": "1.11.2",
+      "supervisor": "4.3.0",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tiktoken": "0.14.0",
+      "tilelang": "0.1.12",
+      "tokenizers": "0.23.3",
+      "tokenspeed-mla": "2.0.3",
+      "tokenspeed-triton": "3.9.10.post20261216",
+      "tomlkit": "0.15.3",
+      "torch": "2.14.0",
+      "torch-c-dlpack-ext": "0.1.5",
+      "torchaudio": "2.11.1",
+      "torchcodec": "1.0.0",
+      "torchvision": "0.29.2",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "triton": "3.8.0",
+      "truststore": "0.10.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "uvloop": "0.24.0",
+      "vllm": "0.36.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4",
+      "xgrammar": "0.2.9",
+      "yarl": "1.25.1",
+      "z3-solver": "4.15.4.0"
+    }
+  }
+}
