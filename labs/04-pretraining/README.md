@@ -10,7 +10,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 - Tier 0 steps 1 to 5 are written and ran on my Mac (M1 Pro, 16 GB, MLX and CPU) on 27 December 2026. The twins are smaller than the brief asks for: 17.1 M parameters and 48 M tokens each, where the brief says 20 to 30 M parameters and about 300 M tokens. I made them smaller so both finish in about 80 minutes on this machine.
 - Step 3 trained its main classifier on free labels (see step 3). The LLM labelling (`./run.sh label`) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`, for $0.18, and a classifier trained on its 2,000 labels is compared with the others in step 3. With a first labelling run that failed and a small check ($0.13 together, `results/dev_runs.json`), the labelling cost $0.31.
-- Tier 1 (steps 6 to 8) ran on 31 December 2026 on one NVIDIA A100 40GB on Google Cloud: 7.12 machine-hours, about $24.28 (a spot machine that was taken back, then an on-demand one). The models are smaller than the brief's (9 M to 54 M parameters and a 105 M test model, where the brief says 10 M to 150 M and 300 M), because the brief's sizes do not fit the course's time estimate. The scaling-law prediction for the 105 M model landed 1.16% from its measured loss. Step 8's first attempt is not trustworthy: my chunking removed the line breaks from the original text, and the short runs trained badly. Both are fixed in the code, and the second attempt is not run yet (see step 8).
+- Tier 1 (steps 6 to 8) ran on 31 December 2026 on NVIDIA A100 40GB machines on Google Cloud: 8.53 machine-hours, about $27.38 in all (steps 6 to 8 on a spot machine that was taken back, then an on-demand one; then a second attempt at step 8 on a fresh spot machine). The models are smaller than the brief's (9 M to 54 M parameters and a 105 M test model, where the brief says 10 M to 150 M and 300 M), because the brief's sizes do not fit the course's time estimate. The scaling-law prediction for the 105 M model landed 1.16% from its measured loss. Step 8's first attempt was flawed (my chunking removed the original text's line breaks, and the short runs trained badly). The second attempt fixed both and found that rewritten text did not help at this scale: replacing 30% of the training text with rewrites made the loss on held-out web pages 0.11 nats worse, all of it 0.48 worse.
 
 ## Hardware
 
@@ -204,7 +204,7 @@ Result: `results/step5_leaks.json`. Check: the search runs on the evaluation set
 
 ### Tier 1 · One rented GPU
 
-Status of all three steps: run on 31 December 2026 on one NVIDIA A100 40GB on Google Cloud (`a2-highgpu-1g`), at smaller sizes than the brief (see step 6). It took 7.12 machine-hours and cost about $24.28 (`results/gpu_runs.json`). That is more than my estimate of about $17, because the spot machine was taken back after 1.28 hours and I finished on an on-demand machine at $3.67 an hour (spot is $2.20). The disk and the snapshot that carried the data from one machine to the other cost a few cents more, which I did not count.
+Status of all three steps: run on 31 December 2026 on one NVIDIA A100 40GB on Google Cloud (`a2-highgpu-1g`), at smaller sizes than the brief (see step 6). It took 7.12 machine-hours and cost about $24.28 (`results/gpu_runs.json`); step 8's second attempt took another 1.41 hours and $3.10 on a fresh spot machine. That is more than my estimate of about $17, because the spot machine was taken back after 1.28 hours and I finished on an on-demand machine at $3.67 an hour (spot is $2.20). The disk and the snapshot that carried the data from one machine to the other cost a few cents more, which I did not count.
 
 What happened: the spot machine built the corpus and trained the learning-rate sweep, and Google took it back in the middle of model B. I copied its disk to a new on-demand machine in another zone and ran `./run.sh step6` again. It skipped the finished shards and models and resumed B from its checkpoint at step 1,917 of 4,278 (`results/step6_runs/B_lr2.json` records the 2,361 steps of that second session). Steps 7 and 8 followed. Step 8's first attempt failed before generating anything: vLLM forked its engine process after the parent had used CUDA, which CUDA does not allow. `run.sh` now sets `VLLM_WORKER_MULTIPROC_METHOD=spawn`, and the second attempt ran. Steps 6 and 7 ran from commit b882b88, step 8 from f04044a.
 
@@ -304,9 +304,9 @@ What I don't know: how much the losses move between seeds. With one seed per siz
 
 #### Step 8 · Try rewriting
 
-Status: the first attempt ran on 31 December 2026 on one A100 40GB and is flawed (below); its files are kept with `_first_attempt` in their names. The second attempt, with the flaws fixed, is written and not run yet. Needs: one NVIDIA GPU; on a fresh machine step 8 builds the part of the corpus it needs itself (shard 0), and it does not need step 6's trained models, only its committed result files. Run: `./run.sh step8` (or `--tokens N` to change the size)
+Status: run twice on 31 December 2026, each time on one A100 40GB. The first attempt is flawed (below); its files are kept with `_first_attempt` in their names. The second attempt fixed both flaws and its files are the plain `step8_*` ones. Needs: one NVIDIA GPU; on a fresh machine step 8 builds the part of the corpus it needs itself (shard 0), and it does not need step 6's trained models, only its committed result files. Run: `./run.sh step8` (or `--tokens N` to change the size)
 
-Check: Keep total tokens equal across the three mixes, so the only change is the share of rewritten text. Done in the first attempt: each mix had 39,976,961 tokens, and `results/step8_mixes_first_attempt.json` records `equal_tokens_in_every_mix: true`. A test also checks it (`test_mixes_have_equal_tokens_and_the_asked_share_of_rewritten_text`).
+Check: Keep total tokens equal across the three mixes, so the only change is the share of rewritten text. Done in both attempts: each mix had 39,976,961 tokens, and `results/step8_mixes.json` (and `step8_mixes_first_attempt.json`) record `equal_tokens_in_every_mix: true`. A test also checks it (`test_mixes_have_equal_tokens_and_the_asked_share_of_rewritten_text`).
 
 ##### First attempt (31 December 2026, flawed)
 
@@ -332,19 +332,44 @@ The first is a flaw in my chunking. `rewrite.chunks` split a page at blank lines
 
 The second is that the three short runs trained badly. The 0% model's training loss of 5.87 after 40 M tokens is worse than step 6's model A, the same model, managed on its training text after 36 M tokens, 5.00, and A was then still in the middle of its schedule (`results/step6_runs/A_lr2.json`). Line breaks don't explain that. The step 8 runs used step 6's learning-rate multiplier, which gives 7.6e-3 at their smaller compute, with a warm-up of only 30 steps of 610; I didn't check either at this size, and either may be the cause.
 
-My verdict, the brief's success criterion: at this scale, and with these two problems, I can't say whether rewritten text helped. What the run does show is narrower: a model trained only on rewrites is no better on ordinary web text than one trained on the line-break-free originals (6.22 against 6.26), while it is much better on text in the rewrites' own style (4.43 against 7.00). To answer the question, step 8 has to run again with both problems fixed, rewriting included, since the chunks change.
+My verdict, the brief's success criterion: at this scale, and with these two problems, I can't say whether rewritten text helped. What the run does show is narrower: a model trained only on rewrites is no better on ordinary web text than one trained on the line-break-free originals (6.22 against 6.26), while it is much better on text in the rewrites' own style (4.43 against 7.00). To answer the question, step 8 had to run again with both problems fixed, rewriting included, since the chunks change. That is the second attempt.
 
-##### Second attempt (written, not run yet)
+##### Second attempt (31 December 2026)
 
-Status: not run yet. Needs: one NVIDIA GPU; by the first attempt's numbers about 1.3 hours on an A100 40GB from a fresh machine (an estimate): about 10 minutes to install the environment and build shard 0, about 50 minutes of generation, and a few minutes of training.
+Status: run on 31 December 2026 on a fresh spot A100 40GB, from commit 6dc6e12: 1.41 machine-hours including setup, $3.10, no preemption (`results/gpu_runs.json`). Generation took 0.80 hours and the three models 148 seconds of training. It built only shard 0 of the corpus and used no model from step 6. The run's log, with home paths replaced by `~` and progress bars removed, is `results/step8_second_attempt.log`; the shard count, the rewrite overshoot and the classifier's cut below come from it.
 
-What changed, in the code that is now in `solution/`:
+What changed from the first attempt (the code in `solution/`):
 
 - `rewrite.chunks` splits a page at its single line breaks and keeps them: a chunk is whole lines of the page joined with the same line breaks, and only a single line longer than 350 words is cut, at word boundaries. So the original text, the rewrites and the validation pages all have line breaks. Two new tests check it on FineWeb-style text (`test_chunks_keep_fineweb_line_breaks`, `test_a_line_longer_than_a_chunk_is_cut_at_words_and_keeps_its_neighbours`); the old test checked only that every word was kept, which is how the flaw got through.
 - The three runs train model A exactly as step 6 trained it: the same peak learning rate (6.2e-3, the DeepSeek rule times step 6's multiplier of 2 at A's step 6 compute), the same batch (128 sequences) and the same warm-up length, 138 steps, capped at a quarter of the run. The first attempt put its own, smaller compute into the rule, which gave a higher peak (7.6e-3), and it kept step 6's warm-up share of 5%, which at 610 steps is only 30 steps. A warm-up proportional to the run's length is what failed, so I kept the length that worked rather than the share: a short run climbs to the same peak and needs as many steps to get there safely. The cosine decay then has 472 steps instead of 580.
 - A check: after the 0% run, step 8 reads step 6's model A off its curve at the same number of tokens, on the same 1 M validation tokens. A's loss there is mid-schedule, at a high learning rate, so a run that has finished its schedule should be at or below it. If the 0% run is more than 0.15 nats worse, step 8 stops before the other two runs and says why (`--no-check` goes on anyway). The first attempt would have failed it by about 1.5 nats (6.24 against 4.76 for A at 40 M tokens). The result is recorded in `step8_mixes.json` as `check_against_step6`.
-- The rewriting wastes less: the first round rewrites half of what an equal length would need, and later rounds use the measured tokens per rewrite. In the first attempt the rewrites came out longer than their chunks, and a quarter of them went unused.
-- On a fresh machine step 8 builds only what it needs. It needs about 3 × 40 M = 120 M tokens of filtered text as the source of its chunks, and one shard holds about 214 M, so `corpus.prepare` stops after shard 0 (about 10 minutes by step 6's timings). `--corpus-tokens` changes that amount. Step 8 does not use step 6's models. It reads step 6's learning-rate multiplier from `results/step6_scaling.json` and A's curve from `results/step6_runs/A_lr2.json`, both committed. The classifier is retrained on the new machine with several threads, which fastText does not make repeatable, so its kept pages, and with them the tokenizer and the validation pages, may differ very slightly from step 6's. I expect that to move the check's comparison by far less than its 0.15 margin, but I have not measured it.
+- The rewriting wastes less: the first round rewrites half of what an equal length would need, and later rounds use the measured tokens per rewrite. In the first attempt the rewrites came out longer than their chunks, and a quarter of them went unused; in the second, two rounds overshot by about 1% (by the run's log).
+- On a fresh machine step 8 builds only what it needs. It needs about 3 × 40 M = 120 M tokens of filtered text as the source of its chunks, and one shard holds about 214 M, so `corpus.prepare` stops after shard 0 (about 10 minutes by step 6's timings). `--corpus-tokens` changes that amount. Step 8 does not use step 6's models. It reads step 6's learning-rate multiplier from `results/step6_scaling.json` and A's curve from `results/step6_runs/A_lr2.json`, both committed. The classifier is retrained on the new machine with several threads, which fastText does not make repeatable, so its kept pages, and with them the tokenizer and the validation pages, may differ very slightly from step 6's. They did: by the run's log, the classifier's cut on shard 0 came out a little lower than in step 6, and shard 0 gave slightly fewer tokens. I have not measured how much that moves the losses; the check's comparison with step 6 carries that small mismatch.
+
+Checks (`results/step8_mixes.json`, `results/step8_runs/`, `results/step8_rewrite.json`):
+
+- Equal tokens: each mix had 39,976,961 tokens (11,993,088 of them rewritten in the 30% mix), and `equal_tokens_in_every_mix` is true.
+- Training settings: all three runs used peak learning rate 6.25e-3, 138 warm-up steps and 610 steps of 128 sequences, as planned.
+- Line breaks: the three example chunks in `step8_rewrite.json` keep their page's line breaks (1 to 3 each in the first 600 characters), and the rewrites have them too.
+- Against step 6: the 0% run ended at 4.809 on the first 1 M validation tokens, and step 6's model A was at 4.755 after the same number of tokens, so it passed with 0.054 nats to spare of the 0.15 allowed. Its training loss over its last full evaluation interval (4.79) and its final validation loss (4.82) are now within 0.04 of each other, where the first attempt's were 0.39 apart. The small gap to step 6 can come from the chunks (each at most 350 words with an end-of-text token, against whole pages in step 6) and from the slightly different validation pages.
+
+The rewriting: 83,576 chunks (41,788 FAQs and 41,788 tutorials), 35.5 M input and 34.1 M output tokens (Qwen's tokenizer) in 2,868 seconds, 11,903 output tokens a second; 1,953 rewrites (2.3%) stopped at the 768-token limit. I read the three examples in the result file, cut at 600 characters. They are Markdown FAQs and step-by-step tutorials. The third FAQ's chunk starts with a table about energy storage, and its rewrite's first two answers are about solar energy's initial cost compared with other renewables (it says lower) and about cloudy days, neither of which is in the visible 600 characters of the chunk. The rest of the chunk may cover them, but it looks like the model adds claims. I have not measured how often.
+
+The three mixes (losses in nats per token, final evaluation on 4 M tokens of each held-out set):
+
+| Rewritten | rewritten tokens | original tokens | held-out filtered pages | FineWeb-Edu pages | held-out rewrites |
+|---|---|---|---|---|---|
+| 0% | 0 | 39,976,961 | 4.8231 | 4.7594 | 4.6953 |
+| 30% | 11,993,088 | 27,983,873 | 4.9291 | 4.8683 | 3.5804 |
+| 100% | 39,976,961 | 0 | 5.3022 | 5.2225 | 3.4635 |
+
+![Final losses of the three mixes on three held-out sets, second attempt](results/step8_mixes.png)
+
+(The legend overlaps the 0% bar of the last group; the numbers are in the table.)
+
+What it shows: with the formatting the same and the training fixed, the order on ordinary web text flips from the first attempt. Every token of rewritten text cost loss on held-out web pages: 0.11 nats with 30% rewritten and 0.48 with all of it, on the filtered pages and almost the same on FineWeb-Edu's pages from another crawl. On text in the rewrites' own style, the mixes with rewrites are about 1.1 to 1.2 nats better, and 30% of rewrites already gets most of that. The 0% model scores lower on the held-out rewrites (4.70) than on web pages (4.82): FAQ and tutorial text is easier to predict.
+
+**Verdict** (the brief's success criterion): at my scale, rewriting a filtered web corpus into FAQs and tutorials with a 1.5 B model did not help. A 9 M-parameter model trained on 40 M tokens predicts held-out web text best with no rewritten text at all, and worse the more rewritten text replaces it (0.11 nats worse at 30%, 0.48 at 100%). What I measured is loss on web text, which favours a model trained on web text by construction; the case for rewriting is usually made on downstream tasks and larger models, and my models are too small for a task score that is not at chance (HellaSwag was close to chance for Tier 0's 17 M-parameter twins). Each mix was run once, so I don't know the seed-to-seed spread; the 0.48 gap is far larger than any run-to-run difference I would expect, the 0.11 gap probably is too, but I haven't measured it.
 
 Also not done, in both attempts: HellaSwag (Tier 0's 17 M-parameter twins scored close to chance, and model A is smaller), any check of faithfulness beyond the three examples, and more than one seed.
 
@@ -355,7 +380,7 @@ The course's success criteria for the whole lab.
 - [x] A table of documents kept at each pipeline stage. Step 2.
 - [x] A loss gap between the filtered and unfiltered twins, stated in tokens of extra training it is worth. Step 4: 1.87 nats on held-out FineWeb-Edu pages, worth about 45 M of 48 M tokens, with the caveats above (one seed, and the gap bundles the pipeline, the classifier and the source).
 - [x] A scaling-law prediction that lands within 2% of the measured loss. Steps 6 and 7: the straight-line fit predicted 2.952 for the 105 M model and it measured 2.986, 1.16% off (the fit with a floor was 0.26% off). One seed, at smaller sizes than the brief.
-- [ ] A one-paragraph verdict on whether rewritten text helped at your scale. Step 8's first attempt: I can't tell. The 30% mix scored best on web text, but my chunking removed the original text's line breaks and the short runs trained badly, so the comparison is not fair. The second attempt, with both fixed, is written and not run yet.
+- [x] A one-paragraph verdict on whether rewritten text helped at your scale. Step 8: no. At 9 M parameters and 40 M tokens, every share of rewritten text made the loss on held-out web pages worse (0.11 nats at 30%, 0.48 at 100%), while helping on text in the rewrites' style. One seed, and loss on web text rather than a task score. (A first attempt with two flaws pointed the other way; it is kept and explained in step 8.)
 
 ## Tests
 
@@ -389,11 +414,13 @@ Not tested: the steps themselves end to end (I ran them; Tier 1 also has the `FL
 | `step6_runs/` | One file per model of step 6 (the sweep and the five sizes): settings, loss curve, final losses, speed, memory |
 | `step6_scaling.json`, `step6_scaling.png` | Step 6: the sweep, the points, both fits, the prediction for F |
 | `step7_F.json`, `step7_prediction.json`, `step7_prediction.png` | Step 7: the run, and the prediction against the measured loss |
+| `step8_rewrite.json` | Step 8's second attempt: the rewriting's model, prompts, tokens, speed, three examples |
+| `step8_runs/`, `step8_mixes.json`, `step8_mixes.png` | Step 8's second attempt: the three models, their losses, and the check against step 6 |
 | `step8_rewrite_first_attempt.json` | Step 8's first attempt (flawed): the rewriting's model, prompts, tokens, speed, three examples |
 | `step8_runs_first_attempt/`, `step8_mixes_first_attempt.json`, `step8_mixes_first_attempt.png` | Step 8's first attempt (flawed): the three models and their losses |
 | `gpu_runs.json` | The machines, hours and cost of the Tier 1 run (written by hand) |
 
-Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field in a result file is the last commit before the run, marked dirty when the code that produced it was not committed yet; `label_llm.json` and `step3_classifier_llm.json` record a clean commit. The trained models are not saved. The paid steps are `label` ($0.18 for the committed run and $0.31 with the runs before it) and the Tier 1 GPU time (about $24.28, `gpu_runs.json`). The Tier 1 result files were written on the GPU machine, which had no `.git`; their `git_commit` comes from the `COMMIT` file `gpu/gcp.sh` copies there (b882b88 for steps 6 and 7, f04044a for step 8).
+Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field in a result file is the last commit before the run, marked dirty when the code that produced it was not committed yet; `label_llm.json` and `step3_classifier_llm.json` record a clean commit. The trained models are not saved. The paid steps are `label` ($0.18 for the committed run and $0.31 with the runs before it) and the Tier 1 GPU time (about $27.38, `gpu_runs.json`). The Tier 1 result files were written on the GPU machine, which had no `.git`; their `git_commit` comes from the `COMMIT` file `gpu/gcp.sh` copies there (b882b88 for steps 6 and 7, f04044a for step 8's first attempt, 6dc6e12 for its second).
 
 ## What I did not do
 
@@ -403,7 +430,7 @@ Each JSON file has two parts: `result`, the numbers the step measured and its se
 - Tier 1 at the brief's sizes (10 M to 150 M parameters and a 300 M test model). Mine are 9 M to 54 M and 105 M; see step 6.
 - More than one seed per Tier 1 model, so I have no measure of the run-to-run spread next to the 2% bar.
 - A learning-rate sweep wider than 0.5 to 2 times the rule; the best value for model A was at the edge.
-- Running step 8's second attempt (chunks that keep their line breaks, step 6's learning rate and warm-up, a check against step 6), and 100 M tokens of rewriting instead of 40 M.
+- 100 M tokens of rewriting in step 8 instead of 40 M, a larger model for step 8, a task score, a measure of how often the rewrites add claims, and more than one seed per mix.
 - Step 2's datatrove stages on Tier 1's shards (`--datatrove` runs the three per-page filters, and has not run); HellaSwag for the Tier 1 models.
 
 ## Links

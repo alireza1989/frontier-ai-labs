@@ -208,7 +208,7 @@ GPUS = {
     "H100 80GB": {"peak_tflops": 989, "usd_per_hour": 6.59, "assumed_mfu": 0.25},
 }
 # Output tokens per second I assume vLLM reaches with a 1.5 B model and large batches; a guess.
-# Step 8 measured 11,706 on the A100 40GB.
+# Step 8 measured 11,706 and 11,903 in its two attempts on the A100 40GB.
 ASSUMED_REWRITE_TOKENS_PER_S = {"A100 40GB": 12_000, "A100 80GB": 12_000, "H100 80GB": 25_000}
 
 

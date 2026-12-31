@@ -64,7 +64,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 01 GPU | one H100, with Nsight Systems | about 5 GPU-hours | not written |
 | 02 Attention | one H100 with 80 GB | 4 to 6 h | not written |
 | 03 MoE | one H100 | 5 to 7 h | not written |
-| 04 Pretraining | one GPU | about 8 GPU-hours | ran on one A100 40GB: 7.12 machine-hours, about $24.28 (spot, then on demand after a preemption) |
+| 04 Pretraining | one GPU | about 8 GPU-hours | ran on A100 40GB machines: 8.53 machine-hours, about $27.38 (spot, then on demand after a preemption, then spot again for a second attempt at step 8) |
 | 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | not written |
 | 06 Serving | one H100 | 5 to 8 h | not written |
 | 07 Post-training | one H100 | 8 to 12 GPU-hours | not written |

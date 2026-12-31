@@ -17,11 +17,11 @@ On a fresh machine it builds only shard 0 of the corpus; it needs step 6's resul
 learning-rate multiplier and model A's curve), not its trained models.
 Writes step8_rewrite.json, step8_runs/<mix>.json, step8_mixes.json and step8_mixes.png.
 
-The brief rewrites 100 M tokens. The default here is 40 M (--tokens). The run of 31 December
-2026 generated 11,706 output tokens a second on an A100 40GB, so 100 M would take about 2.4
-hours. Each model trains on that many tokens, in one pass, so the 100% mix sees no text
-twice. That is about 4 tokens per parameter for model A, under Chinchilla's 20, the same for all
-three mixes.
+The brief rewrites 100 M tokens. The default here is 40 M (--tokens). Both runs of 31 December
+2026 generated about 11,700 to 11,900 output tokens a second on an A100 40GB, so 100 M would
+take about 2.4 hours. Each model trains on that many tokens, in one pass, so the 100% mix
+sees no text twice. That is about 4 tokens per parameter for model A, under Chinchilla's 20,
+the same for all three mixes.
 """
 
 from __future__ import annotations
