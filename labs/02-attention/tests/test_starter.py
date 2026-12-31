@@ -4,7 +4,25 @@ import importlib
 
 import pytest
 
-MODULES = ["kv_calc", "capacity", "attention", "hub", "step1", "step2", "step3"]
+MODULES = [
+    "kv_calc",
+    "capacity",
+    "attention",
+    "hub",
+    "step1",
+    "step2",
+    "step3",
+    "tier1",
+    "serve",
+    "client",
+    "loadtest",
+    "longctx",
+    "step4",
+    "step5",
+    "step6",
+    "step7",
+    "nolima_names",
+]
 
 
 @pytest.mark.cpu

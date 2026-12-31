@@ -1,0 +1,1192 @@
+{
+  "result": {
+    "step": "step6",
+    "model": "qwen3-8b",
+    "benchmark": "ruler",
+    "length": 8192,
+    "baseline": false,
+    "started_at": "2026-12-31T22:25:49+00:00",
+    "items": [
+      {
+        "id": "niah_single_1#0",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8061,
+        "usage_prompt_tokens": 8061,
+        "expected": [
+          "8707282"
+        ],
+        "answer": ":\n\n**8707282**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#1",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "3201700"
+        ],
+        "answer": ":\n\n**3201700**\n\nThis number is explicitly stated at the end of the text:\n\n> \"One of the special magic numbers for faint-cedar is: 3201700.\"\n\nSo, the answer is **3201700**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#2",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "5566357"
+        ],
+        "answer": ":\n\n**5566357**\n\nThis number is explicitly stated in the text as:\n\n> \"One of the special magic numbers for hidden-falcon is: 5566357.\"\n\nSo, the answer is **5566357**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#3",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "5710589"
+        ],
+        "answer": ":\n\n**5710589**\n\nThis number is explicitly stated in the text as:\n\n> \"One of the special magic numbers for cold-drum is: 5710589.\"\n\nSo, the answer is **5710589**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#4",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8055,
+        "usage_prompt_tokens": 8055,
+        "expected": [
+          "9182308"
+        ],
+        "answer": ":\n\n**9182308**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#5",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8061,
+        "usage_prompt_tokens": 8061,
+        "expected": [
+          "9362085"
+        ],
+        "answer": ":\n\n**9362085**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#6",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "3622703"
+        ],
+        "answer": ":\n\n**3622703**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#7",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "1113728"
+        ],
+        "answer": ":\n\n**1113728**\n\nThis number is explicitly stated in the text:\n\n> \"One of the special magic numbers for wise-puzzle is: 1113728.\"\n\nSo, the answer is: **1113728**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#8",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "8843822"
+        ],
+        "answer": ":\n\n**8843822**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#9",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "4707259"
+        ],
+        "answer": ":\n\n**4707259**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#10",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "9197379"
+        ],
+        "answer": ":\n\n**9197379**\n\nThis number is explicitly stated in the text as:\n\n> \"One of the special magic numbers for lively-glacier is: 9197379.\"",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#11",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "8085441"
+        ],
+        "answer": ":\n\n**8085441**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#12",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "1736159"
+        ],
+        "answer": ":\n\n**1736159**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#13",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "5897993"
+        ],
+        "answer": ":\n\n**5897993**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#14",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "1339402"
+        ],
+        "answer": ":\n\n**1339402**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#15",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "4863182"
+        ],
+        "answer": ":\n\n**4863182**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#16",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8061,
+        "usage_prompt_tokens": 8061,
+        "expected": [
+          "5319367"
+        ],
+        "answer": ":\n\n**5319367**\n\nThis number is explicitly stated in the text:\n\n> \"One of the special magic numbers for shiny-blanket is: 5319367.\"\n\nSo, the answer is **5319367**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#17",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "1340433"
+        ],
+        "answer": ":\n\n**1340433**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#18",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8055,
+        "usage_prompt_tokens": 8055,
+        "expected": [
+          "1557490"
+        ],
+        "answer": ":\n\n**1557490**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#19",
+        "task": "niah_single_1",
+        "haystack_units": 332,
+        "prompt_tokens": 8058,
+        "usage_prompt_tokens": 8058,
+        "expected": [
+          "4958421"
+        ],
+        "answer": ":\n\n**4958421**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#0",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8030,
+        "usage_prompt_tokens": 8030,
+        "expected": [
+          "6029482"
+        ],
+        "answer": " **6029482**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#1",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8030,
+        "usage_prompt_tokens": 8030,
+        "expected": [
+          "1009341"
+        ],
+        "answer": ": **1009341**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#2",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8059,
+        "usage_prompt_tokens": 8059,
+        "expected": [
+          "5236219"
+        ],
+        "answer": ": **5236219**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#3",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "3272111"
+        ],
+        "answer": " **3272111**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#4",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8054,
+        "usage_prompt_tokens": 8054,
+        "expected": [
+          "9868160"
+        ],
+        "answer": ": **9868160**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#5",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8034,
+        "usage_prompt_tokens": 8034,
+        "expected": [
+          "6632438"
+        ],
+        "answer": " **6632438**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#6",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8049,
+        "usage_prompt_tokens": 8049,
+        "expected": [
+          "6012130"
+        ],
+        "answer": " **6012130**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#7",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8049,
+        "usage_prompt_tokens": 8049,
+        "expected": [
+          "8443277"
+        ],
+        "answer": ": **8443277**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#8",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8048,
+        "usage_prompt_tokens": 8048,
+        "expected": [
+          "5455772"
+        ],
+        "answer": " **5455772**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#9",
+        "task": "niah_multikey_2",
+        "haystack_units": 376,
+        "prompt_tokens": 8052,
+        "usage_prompt_tokens": 8052,
+        "expected": [
+          "2976263"
+        ],
+        "answer": " **2976263**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#10",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8053,
+        "usage_prompt_tokens": 8053,
+        "expected": [
+          "9174243"
+        ],
+        "answer": " **9174243**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#11",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8038,
+        "usage_prompt_tokens": 8038,
+        "expected": [
+          "5397142"
+        ],
+        "answer": " **5397142**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#12",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8062,
+        "usage_prompt_tokens": 8062,
+        "expected": [
+          "7373474"
+        ],
+        "answer": " **7373474**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#13",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8049,
+        "usage_prompt_tokens": 8049,
+        "expected": [
+          "9544603"
+        ],
+        "answer": ": **9544603**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#14",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8045,
+        "usage_prompt_tokens": 8045,
+        "expected": [
+          "2888476"
+        ],
+        "answer": " **2888476**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#15",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8047,
+        "usage_prompt_tokens": 8047,
+        "expected": [
+          "8495115"
+        ],
+        "answer": " **8495115**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#16",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8042,
+        "usage_prompt_tokens": 8042,
+        "expected": [
+          "7832581"
+        ],
+        "answer": " **7202788**.",
+        "score": 0.0
+      },
+      {
+        "id": "niah_multikey_2#17",
+        "task": "niah_multikey_2",
+        "haystack_units": 375,
+        "prompt_tokens": 8024,
+        "usage_prompt_tokens": 8024,
+        "expected": [
+          "9937686"
+        ],
+        "answer": " **2902924**.",
+        "score": 0.0
+      },
+      {
+        "id": "niah_multikey_2#18",
+        "task": "niah_multikey_2",
+        "haystack_units": 377,
+        "prompt_tokens": 8052,
+        "usage_prompt_tokens": 8052,
+        "expected": [
+          "3302617"
+        ],
+        "answer": " **3302617**.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#19",
+        "task": "niah_multikey_2",
+        "haystack_units": 376,
+        "prompt_tokens": 8044,
+        "usage_prompt_tokens": 8044,
+        "expected": [
+          "2328547"
+        ],
+        "answer": " **9601978**.",
+        "score": 0.0
+      },
+      {
+        "id": "niah_multivalue#0",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8056,
+        "usage_prompt_tokens": 8056,
+        "expected": [
+          "2327522",
+          "9125046",
+          "5123724",
+          "3074704"
+        ],
+        "answer": ":\n\n1. **3074704**  \n2. **5123724**  \n3. **2327522**\n\nThese numbers are explicitly stated in the text as \"special magic numbers for fierce-scarf.\"",
+        "score": 0.75
+      },
+      {
+        "id": "niah_multivalue#1",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "7980342",
+          "3537338",
+          "7331061",
+          "1800873"
+        ],
+        "answer": ":\n\n1. **7331061**  \n2. **7980342**  \n3. **3537338**  \n4. **1800873**\n\nThese numbers are explicitly stated in the text.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#2",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "8832746",
+          "2176624",
+          "1823779",
+          "7863777"
+        ],
+        "answer": ":\n\n1. **1823779**  \n2. **8832746**  \n3. **2176624**\n\nThese numbers are explicitly stated in the text.",
+        "score": 0.75
+      },
+      {
+        "id": "niah_multivalue#3",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8056,
+        "usage_prompt_tokens": 8056,
+        "expected": [
+          "8352967",
+          "6657557",
+          "6288362",
+          "5534450"
+        ],
+        "answer": ":\n\n1. **6657557**  \n2. **8352967**  \n3. **6288362**  \n4. **5534450**\n\nThese numbers are explicitly stated in the text.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#4",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "2791642",
+          "5503100",
+          "5806251",
+          "4822802"
+        ],
+        "answer": ":\n\n1. **5806251**  \n2. **5503100**  \n3. **4822802**\n\nThese are the only numbers explicitly stated in the text. The rest of the content consists of repeated phrases and is not numerical.",
+        "score": 0.75
+      },
+      {
+        "id": "niah_multivalue#5",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "8759939",
+          "7951365",
+          "3262554",
+          "3888317"
+        ],
+        "answer": ":\n\n1. **7951365**  \n2. **3888317**  \n3. **3262554**  \n4. **8759939**\n\nThese numbers are explicitly stated in the text.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#6",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8056,
+        "usage_prompt_tokens": 8056,
+        "expected": [
+          "9627079",
+          "7258503",
+          "4457920",
+          "8469125"
+        ],
+        "answer": ":\n\n1. **4457920**  \n2. **9627079**  \n3. **8469125**  \n4. **7258503**\n\nThese numbers are explicitly stated in the text.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#7",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "9203839",
+          "5850489",
+          "3724889",
+          "2969459"
+        ],
+        "answer": ":\n\n1. **5850489**  \n2. **3724889**  \n3. **2969459**  \n4. **9203839**\n\nThese numbers are explicitly stated in the text as \"special magic numbers for bitter-forest.\"",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#8",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "5117273",
+          "4034109",
+          "6145193",
+          "6391952"
+        ],
+        "answer": ":\n\n1. **6145193**  \n2. **5117273**  \n3. **6391952**\n\nThese numbers are explicitly stated in the text.",
+        "score": 0.75
+      },
+      {
+        "id": "niah_multivalue#9",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "4875465",
+          "1015091",
+          "6587136",
+          "8983576"
+        ],
+        "answer": ":\n\n1. **6587136**  \n2. **8983576**  \n3. **1015091**  \n4. **4875465**\n\nThese numbers are explicitly stated in the text.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#10",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8056,
+        "usage_prompt_tokens": 8056,
+        "expected": [
+          "8966157",
+          "1693696",
+          "4222600",
+          "3742262"
+        ],
+        "answer": ":\n\n1. **1693696**  \n2. **8966157**  \n3. **4222600**  \n4. **3742262**\n\nThese numbers are explicitly stated in the text.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#11",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "2716386",
+          "8091108",
+          "8958531",
+          "7491020"
+        ],
+        "answer": ":\n\n1. **8958531**  \n2. **2716386**  \n3. **8091108**  \n4. **7491020**\n\nThese numbers are explicitly stated in the text.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#12",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "3430654",
+          "7696282",
+          "9954070",
+          "2255159"
+        ],
+        "answer": ":\n\n1. **9954070**  \n2. **7696282**  \n3. **3430654**  \n4. **2255159**\n\nThese numbers are explicitly stated in the text, each appearing on a separate line with the label \"One of the special magic numbers for silent-mountain is:\" followed by the number.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#13",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "5154126",
+          "7020253",
+          "9150069",
+          "8071104"
+        ],
+        "answer": ":\n\n1. **9150069**  \n2. **7020253**  \n3. **8071104**\n\nThese are the three unique numbers that appear in the text.",
+        "score": 0.75
+      },
+      {
+        "id": "niah_multivalue#14",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "4999316",
+          "6320513",
+          "5662875",
+          "3808902"
+        ],
+        "answer": ":\n\n1. **5662875**  \n2. **6320513**  \n3. **3808902**  \n4. **4999316**\n\nThese numbers appear in the text as standalone lines, each preceded by the phrase:  \n**\"One of the special magic numbers for damp-oyster is:\"**",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#15",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "9281703",
+          "2942237",
+          "2113483",
+          "5782762"
+        ],
+        "answer": ":\n\n1. **9281703**  \n2. **2942237**  \n3. **5782762**  \n4. **2113483**\n\nThese numbers are explicitly stated in the text.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#16",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "1666938",
+          "5706879",
+          "8056558",
+          "6959445"
+        ],
+        "answer": ":\n\n1. **6959445**  \n2. **5706879**  \n3. **8056558**  \n4. **1666938**\n\nThese numbers are explicitly stated in the text.",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#17",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "6327645",
+          "2620490",
+          "7968383",
+          "9395176"
+        ],
+        "answer": ":\n\n1. **2620490**  \n2. **6327645**  \n3. **7968383**  \n4. **9395176**\n\nThese numbers are explicitly stated in the text as \"One of the special magic numbers for round-piano is: [number].\"",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#18",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8050,
+        "usage_prompt_tokens": 8050,
+        "expected": [
+          "5243986",
+          "7950775",
+          "3218058",
+          "8947238"
+        ],
+        "answer": ":\n\n1. **7950775**  \n2. **5243986**  \n3. **3218058**  \n4. **8947238**\n\nThese numbers are explicitly stated in the text as \"One of the special magic numbers for muddy-kitten is: [number].\"",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#19",
+        "task": "niah_multivalue",
+        "haystack_units": 329,
+        "prompt_tokens": 8044,
+        "usage_prompt_tokens": 8044,
+        "expected": [
+          "6690979",
+          "8902871",
+          "2206483",
+          "1238947"
+        ],
+        "answer": ":\n\n1. **6690979**\n2. **8902871**\n3. **1238947**\n\nThese are the three unique numbers that appear in the text.",
+        "score": 0.75
+      },
+      {
+        "id": "vt#0",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8059,
+        "usage_prompt_tokens": 8059,
+        "expected": [
+          "GTUAM",
+          "MRRYX",
+          "AWHZA",
+          "HOAMX",
+          "RFNQB"
+        ],
+        "answer": " GTUAM, MRRYX, AWHZA, HOAMX, and RFNQB.  The value 29600 is first assigned to GTUAM, then MRRYX is assigned the value of GTUAM, and so on, creating a chain of assignments where each variable takes on the value of the previous one.  Therefore, all variables in this chain are assigned the value 29600.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#1",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8057,
+        "usage_prompt_tokens": 8057,
+        "expected": [
+          "CZYHW",
+          "CRKEC",
+          "WJKMY",
+          "RNYUE",
+          "XAEDA"
+        ],
+        "answer": "1. CZYHW 2. CRKEC 3. WJKMY 4. RNYUE 5. XAEDA.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#2",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8059,
+        "usage_prompt_tokens": 8059,
+        "expected": [
+          "PVTUC",
+          "QIVAS",
+          "DYCJL",
+          "CYYLF",
+          "EWVBK"
+        ],
+        "answer": "1. PVTUC 2. QIVAS 3. DYCJL 4. CYYLF 5. EWVBK.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#3",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8057,
+        "usage_prompt_tokens": 8057,
+        "expected": [
+          "PDJBD",
+          "AKZNA",
+          "UHCYP",
+          "CNJBZ",
+          "EEVGO"
+        ],
+        "answer": "1. PDJBD 2. AKZNA 3. CNJBZ 4. EEVGO 5. UHCYP.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#4",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8060,
+        "usage_prompt_tokens": 8060,
+        "expected": [
+          "VTIGI",
+          "NFDVT",
+          "OPUUB",
+          "VYMAV",
+          "RVKZM"
+        ],
+        "answer": " VTIGI, NFDVT, OPUUB, VYMAV, and RVKZM.  The value 53013 is first assigned to VTIGI, then NFDVT is assigned the value of VTIGI, and so on, creating a chain of assignments where each variable is assigned the value of the previous one.  Therefore, all variables in this chain are assigned the value 530",
+        "score": 1.0
+      },
+      {
+        "id": "vt#5",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8062,
+        "usage_prompt_tokens": 8062,
+        "expected": [
+          "MXCJE",
+          "XYRRP",
+          "GYQES",
+          "YLZMF",
+          "KUOKC"
+        ],
+        "answer": " MXCJE, XYRRP, GYQES, YLZMF, and KUOKC.  The value 17800 is first assigned to MXCJE, then XYRRP is assigned the value of MXCJE, GYQES is assigned the value of XYRRP, YLZMF is assigned the value of GYQES, and finally KUOKC is assigned the value of YLZMF.  Therefore, all five variables are indirectly ",
+        "score": 1.0
+      },
+      {
+        "id": "vt#6",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8059,
+        "usage_prompt_tokens": 8059,
+        "expected": [
+          "VWQMO",
+          "KJLUM",
+          "ESNMI",
+          "HZZLO",
+          "DTUUA"
+        ],
+        "answer": "1. VWQMO 2. KJLUM 3. ESNMI 4. HZZLO 5. DTUUA. \n\nThe chain of assignment is as follows: VWQMO is assigned 83903 directly. Then, KJLUM is assigned the value of VWQMO, ESNMI is assigned the value of KJLUM, HZZLO is assigned the value of ESNMI, and finally, DTUUA is assigned the value of HZZLO. Therefor",
+        "score": 1.0
+      },
+      {
+        "id": "vt#7",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8057,
+        "usage_prompt_tokens": 8057,
+        "expected": [
+          "IKUHG",
+          "IIWDF",
+          "TWXJD",
+          "WICXF",
+          "XMILU"
+        ],
+        "answer": "1. IKUHG 2. IIWDF 3. TWXJD 4. WICXF 5. XMILU. \n\nThe chain of assignments is as follows: \n- VAR IKUHG = 15153\n- VAR IIWDF = VAR IKUHG (so IIWDF gets the value of IKUHG, which is 15153)\n- VAR TWXJD = VAR IIWDF (so TWXJD gets the value of IIWDF, which is 15153)\n- VAR WICXF = VAR TWXJD (",
+        "score": 1.0
+      },
+      {
+        "id": "vt#8",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8059,
+        "usage_prompt_tokens": 8059,
+        "expected": [
+          "VNXPO",
+          "JZMFF",
+          "BUJTR",
+          "BWVAM",
+          "EGCPW"
+        ],
+        "answer": " VNXPO, JZMFF, BUJTR, BWVAM, and EGCPW.  The value 53383 is first assigned to VNXPO, then JZMFF is assigned the value of VNXPO, and so on, creating a chain of assignments where each variable is assigned the value of the previous one.  Therefore, all variables in this chain are assigned the value 533",
+        "score": 1.0
+      },
+      {
+        "id": "vt#9",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8059,
+        "usage_prompt_tokens": 8059,
+        "expected": [
+          "RLFPB",
+          "PQCLN",
+          "JOXEW",
+          "ZOIKT",
+          "IRCDZ"
+        ],
+        "answer": "1. RLFPB 2. PQCLN 3. JOXEW 4. ZOIKT 5. IRCDZ.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#10",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8060,
+        "usage_prompt_tokens": 8060,
+        "expected": [
+          "PHPIV",
+          "QVNNE",
+          "OIMSJ",
+          "PFQVU",
+          "OYUTA"
+        ],
+        "answer": "1. PHPIV 2. QVNNE 3. OIMSJ 4. PFQVU 5. OYUTA.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#11",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8057,
+        "usage_prompt_tokens": 8057,
+        "expected": [
+          "QUURG",
+          "OEJPH",
+          "DJGUK",
+          "JCYEE",
+          "KUSHO"
+        ],
+        "answer": " QUURG, OEJPH, DJGUK, JCYEE, and KUSHO.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#12",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8061,
+        "usage_prompt_tokens": 8061,
+        "expected": [
+          "QSUWQ",
+          "NOBQZ",
+          "WBXXY",
+          "CCYOS",
+          "XVOCK"
+        ],
+        "answer": " QSUWQ, NOBQZ, WBXXY, CCYOS, and XVOCK.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#13",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8061,
+        "usage_prompt_tokens": 8061,
+        "expected": [
+          "FCBML",
+          "IZJYX",
+          "YPAVG",
+          "MVUOO",
+          "HRMKQ"
+        ],
+        "answer": " FCBML, IZJYX, YPAVG, MVUOO, HRMKQ.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#14",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8057,
+        "usage_prompt_tokens": 8057,
+        "expected": [
+          "IWBPK",
+          "REBRG",
+          "WTXPR",
+          "ANMBU",
+          "HCLAL"
+        ],
+        "answer": " IWBPK, REBRG, WTXPR, ANMBU, and HCLAL.  The value 93894 is first assigned to IWBPK, then REBRG is assigned the value of IWBPK, WTXPR is assigned the value of REBRG, ANMBU is assigned the value of WTXPR, and finally HCLAL is assigned the value of ANMBU.  Therefore, all these variables ultimately hol",
+        "score": 1.0
+      },
+      {
+        "id": "vt#15",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8053,
+        "usage_prompt_tokens": 8053,
+        "expected": [
+          "KUENC",
+          "RVACY",
+          "SVGZE",
+          "HHTLD",
+          "VCIDC"
+        ],
+        "answer": "1. KUENC 2. RVACY 3. HHTLD 4. SVGZE 5. VCIDC.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#16",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8061,
+        "usage_prompt_tokens": 8061,
+        "expected": [
+          "MOUJG",
+          "XMQYF",
+          "EQXER",
+          "NXVJD",
+          "EZBLP"
+        ],
+        "answer": " MOUJG, XMQYF, EQXER, NXVJD, and EZBLP.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#17",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8059,
+        "usage_prompt_tokens": 8059,
+        "expected": [
+          "YXGHD",
+          "RRZWP",
+          "DTNOM",
+          "GUNHN",
+          "SSKGE"
+        ],
+        "answer": "1. YXGHD 2. RRZWP 3. DTNOM 4. GUNHN 5. SSKGE.",
+        "score": 1.0
+      },
+      {
+        "id": "vt#18",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8059,
+        "usage_prompt_tokens": 8059,
+        "expected": [
+          "XURLY",
+          "GOMIP",
+          "CPZXY",
+          "WZBES",
+          "MPCQG"
+        ],
+        "answer": "1. XURLY 2. GOMIP 3. CPZXY 4. WZBES 5. MPCQG. \n\nThe chain of assignments is as follows: \n- XURLY is assigned 96472 directly.\n- GOMIP is assigned the value of XURLY.\n- CPZXY is assigned the value of GOMIP.\n- WZBES is assigned the value of CPZXY.\n- MPCQG is assigned the value of WZBES.\n\nTherefore, all",
+        "score": 1.0
+      },
+      {
+        "id": "vt#19",
+        "task": "vt",
+        "haystack_units": 330,
+        "prompt_tokens": 8064,
+        "usage_prompt_tokens": 8064,
+        "expected": [
+          "EWFIO",
+          "GZSYQ",
+          "GUKBZ",
+          "RDIYF",
+          "ZWVVJ"
+        ],
+        "answer": " EWFIO, GZSYQ, GUKBZ, RDIYF, ZWVVJ.",
+        "score": 1.0
+      }
+    ],
+    "n_items": 80,
+    "n_errors": 0,
+    "prompt_length_mismatches": 0,
+    "accuracy": 94.375,
+    "accuracy_by_task": {
+      "niah_multikey_2": 85.0,
+      "niah_multivalue": 92.5,
+      "niah_single_1": 100.0,
+      "vt": 100.0
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T22:26:10+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "c16b8958283ec684af2755c86b035146c3c41206",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

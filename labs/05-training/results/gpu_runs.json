@@ -1,0 +1,23 @@
+{
+  "what": "The rented GPU time behind Tier 1 (steps 4 to 7), written by hand from the run notes (gpu/gcp.sh does not log it). The cost is the hours times the spot price for a3-highgpu-2g (2 x $6.59, the a3-highgpu-8g spot price for us-central1 on the Google Cloud pricing page read on 29 December 2026, divided by its 8 GPUs); the invoice may differ.",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "a3-highgpu-2g (2 x NVIDIA H100 80GB HBM3)",
+      "zone": "us-central1-a",
+      "provisioning": "spot",
+      "termination_action": "STOP",
+      "created": "22:41:19",
+      "deleted": "23:03:41",
+      "timezone": "UTC",
+      "hours": 0.373,
+      "price_per_hour_usd": 13.18,
+      "cost_usd": 4.91,
+      "preempted": false,
+      "note": "Includes setup, ./run.sh tier1-smoke (tiny model, files in outputs/, not kept) and ./run.sh tier1, both of which exited 0, from commit 2e75b04. The step logs start at 22:47:16 UTC (step 4) and step 7 started at 23:01:22 UTC. The profiler traces and the token files stayed on the VM and were deleted with it.",
+      "code_commit": "2e75b04"
+    }
+  ],
+  "total_cost_usd": 4.91
+}

@@ -79,10 +79,10 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | Lab | Tier 1 needs | Course estimate | Status |
 |---|---|---|---|
 | 01 GPU | one H100, with Nsight Systems | about 5 GPU-hours | ran on one H100: 0.31 machine-hours, about $2.03 |
-| 02 Attention | one H100 with 80 GB | 4 to 6 h | not written |
+| 02 Attention | one H100 with 80 GB | 4 to 6 h | ran on one H100: 1.86 machine-hours with a dry run, $12.26 |
 | 03 MoE | one H100 (80 GB for Qwen3-30B-A3B and Qwen3-32B in FP8) | 5 to 7 h | ran on one H100: 0.94 machine-hours over three attempts, about $6.21 |
 | 04 Pretraining | one GPU | about 8 GPU-hours | ran on A100 40GB machines: 8.53 machine-hours, about $27.38 (spot, then on demand after a preemption, then spot again for a second attempt at step 8) |
-| 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | not written |
+| 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | ran on 2 H100s (`a3-highgpu-2g`): 0.37 machine-hours, about $4.91 |
 | 06 Serving | one H100 | 5 to 8 h | ran on one H100: 2.70 machine-hours, $17.79, after an L4 dry run (0.45 h, $0.23) |
 | 07 Post-training | one H100 (written for one A100 80 GB) | 8 to 12 GPU-hours | ran on one H100 80 GB: 3.09 machine-hours, about $20.35 |
 | 08 Thinking | one H100 (ran on one A100 40 GB, with LoRA; step 12 needs Docker) | about 15 GPU-hours | ran on one A100 40 GB: 4.61 machine-hours, $10.17 |

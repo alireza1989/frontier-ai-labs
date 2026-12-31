@@ -1,0 +1,187 @@
+{
+  "result": {
+    "step": "step6",
+    "server": {
+      "label": "kimi-linear-128k-bf16-kv",
+      "model": "kimi-linear",
+      "repo": "nm-testing/Kimi-Linear-48B-A3B-Instruct-FP8-DYNAMIC",
+      "revision": "c3a71758d772dc8ff6c207a034a722cb8decff77",
+      "max_model_len": 131072,
+      "kv_cache_dtype": "auto",
+      "gpu_memory_utilization": 0.9,
+      "gpu_total_mib": 81559,
+      "gpu_total_bytes_cuda": 85017493504,
+      "command": [
+        "vllm",
+        "serve",
+        "nm-testing/Kimi-Linear-48B-A3B-Instruct-FP8-DYNAMIC",
+        "--revision",
+        "c3a71758d772dc8ff6c207a034a722cb8decff77",
+        "--served-model-name",
+        "kimi-linear",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--max-model-len",
+        "131072",
+        "--gpu-memory-utilization",
+        "0.9",
+        "--kv-cache-dtype",
+        "auto",
+        "--no-enable-prefix-caching",
+        "--seed",
+        "0",
+        "--tokenizer",
+        "moonshotai/Kimi-Linear-48B-A3B-Instruct",
+        "--tokenizer-revision",
+        "e1df551a447157d4658b573f9a695d57658590e9",
+        "--trust-remote-code"
+      ],
+      "startup_s": 50.006064891815186,
+      "startup": {
+        "model_load_gib": 46.66,
+        "available_kv_gib": 21.14,
+        "final_kv_blocks": 1267,
+        "final_kv_gib": 18.28,
+        "transient_gib": 3.11,
+        "cuda_graphs_gib": 1.79,
+        "kv_cache_tokens": 2306503,
+        "concurrency_tokens": 131072,
+        "max_concurrency": 17.6,
+        "attention_block_tokens": 1920,
+        "mamba_page_padding_pct": 1.89,
+        "kv_cache_group_block_sizes": [
+          131072,
+          131072,
+          131072,
+          1920
+        ],
+        "backends": [
+          {
+            "layer": "attention",
+            "count": 20,
+            "backend": "GDN_ATTN",
+            "modules": "model.layers.[0-25 (20)].self_attn"
+          },
+          {
+            "layer": "attention",
+            "count": 7,
+            "backend": "FLASH_ATTN_MLA",
+            "modules": "model.layers.[3-26 (7)].self_attn"
+          },
+          {
+            "layer": "linear",
+            "count": 28,
+            "backend": "unquantized [w=bfloat16]",
+            "modules": "model.embed_tokens, model.layers.[1-26].block_sparse_moe.gate, lm_head"
+          },
+          {
+            "layer": "linear",
+            "count": 182,
+            "backend": "CutlassFp8LinearKernel",
+            "modules": "model.layers.[0-25 (20)].self_attn.{in_proj_qkvgfab,f_b_proj,g_a_proj,g_b_proj}, model.layers.[0-26].self_attn.o_proj, m"
+          },
+          {
+            "layer": "linear",
+            "count": 20,
+            "backend": "unquantized [w=float32]",
+            "modules": "model.layers.[0-25 (20)].self_attn.conv1d"
+          },
+          {
+            "layer": "moe",
+            "count": 26,
+            "backend": "TritonOrCutlassExperts [w=float8_e4m3fn, a=float8_e4m3fn]",
+            "modules": "model.layers.[1-26].block_sparse_moe.experts.routed_experts"
+          }
+        ],
+        "attention_backends": [
+          "FLASH_ATTN_MLA",
+          "GDN_ATTN"
+        ],
+        "mla_prefill_backends": [
+          "FLASH_ATTN"
+        ]
+      },
+      "packages": {
+        "vllm": "0.36.0",
+        "torch": "2.14.0",
+        "transformers": "5.27.1",
+        "flashinfer-python": "0.7.6.post1",
+        "triton": "3.8.0",
+        "compressed-tensors": "0.20.1",
+        "tiktoken": "0.14.0"
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T22:56:22+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "c16b8958283ec684af2755c86b035146c3c41206",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

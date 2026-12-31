@@ -1,0 +1,1192 @@
+{
+  "result": {
+    "step": "step6",
+    "model": "kimi-linear",
+    "benchmark": "ruler",
+    "length": 131072,
+    "baseline": false,
+    "started_at": "2026-12-31T22:57:27+00:00",
+    "items": [
+      {
+        "id": "niah_single_1#0",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130884,
+        "usage_prompt_tokens": 130884,
+        "expected": [
+          "8707282"
+        ],
+        "answer": " 8707282",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#1",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "3201700"
+        ],
+        "answer": " 3201700",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#2",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "5566357"
+        ],
+        "answer": " 5566357",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#3",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "5710589"
+        ],
+        "answer": " 5710589",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#4",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "9182308"
+        ],
+        "answer": " 9182308",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#5",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "9362085"
+        ],
+        "answer": " 9362085",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#6",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "3622703"
+        ],
+        "answer": " 3622703",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#7",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130880,
+        "usage_prompt_tokens": 130880,
+        "expected": [
+          "1113728"
+        ],
+        "answer": " 1113728",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#8",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "8843822"
+        ],
+        "answer": " 8843822",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#9",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "4707259"
+        ],
+        "answer": " 4707259",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#10",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "9197379"
+        ],
+        "answer": " 9197379",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#11",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "8085441"
+        ],
+        "answer": " 8085441",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#12",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "1736159"
+        ],
+        "answer": " 1736159",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#13",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "5897993"
+        ],
+        "answer": " 5897993",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#14",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130880,
+        "usage_prompt_tokens": 130880,
+        "expected": [
+          "1339402"
+        ],
+        "answer": " 1339402",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#15",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "4863182"
+        ],
+        "answer": " 4863182",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#16",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130884,
+        "usage_prompt_tokens": 130884,
+        "expected": [
+          "5319367"
+        ],
+        "answer": " 5319367",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#17",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130881,
+        "usage_prompt_tokens": 130881,
+        "expected": [
+          "1340433"
+        ],
+        "answer": " 1340433",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#18",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130878,
+        "usage_prompt_tokens": 130878,
+        "expected": [
+          "1557490"
+        ],
+        "answer": " 1557490",
+        "score": 1.0
+      },
+      {
+        "id": "niah_single_1#19",
+        "task": "niah_single_1",
+        "haystack_units": 5450,
+        "prompt_tokens": 130880,
+        "usage_prompt_tokens": 130880,
+        "expected": [
+          "4958421"
+        ],
+        "answer": " 4958421",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#0",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130901,
+        "usage_prompt_tokens": 130901,
+        "expected": [
+          "6029482"
+        ],
+        "answer": " 6029482",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#1",
+        "task": "niah_multikey_2",
+        "haystack_units": 7632,
+        "prompt_tokens": 130896,
+        "usage_prompt_tokens": 130896,
+        "expected": [
+          "1009341"
+        ],
+        "answer": " 1009341",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#2",
+        "task": "niah_multikey_2",
+        "haystack_units": 7633,
+        "prompt_tokens": 130913,
+        "usage_prompt_tokens": 130913,
+        "expected": [
+          "5236219"
+        ],
+        "answer": " 5236219",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#3",
+        "task": "niah_multikey_2",
+        "haystack_units": 7630,
+        "prompt_tokens": 130942,
+        "usage_prompt_tokens": 130942,
+        "expected": [
+          "3272111"
+        ],
+        "answer": " 3272111",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#4",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130919,
+        "usage_prompt_tokens": 130919,
+        "expected": [
+          "9868160"
+        ],
+        "answer": " 9868160",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#5",
+        "task": "niah_multikey_2",
+        "haystack_units": 7630,
+        "prompt_tokens": 130876,
+        "usage_prompt_tokens": 130876,
+        "expected": [
+          "6632438"
+        ],
+        "answer": " 6632438",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#6",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130930,
+        "usage_prompt_tokens": 130930,
+        "expected": [
+          "6012130"
+        ],
+        "answer": " 6012130",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#7",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130906,
+        "usage_prompt_tokens": 130906,
+        "expected": [
+          "8443277"
+        ],
+        "answer": " 8443277",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#8",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130928,
+        "usage_prompt_tokens": 130928,
+        "expected": [
+          "5455772"
+        ],
+        "answer": " 5455772",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#9",
+        "task": "niah_multikey_2",
+        "haystack_units": 7626,
+        "prompt_tokens": 130848,
+        "usage_prompt_tokens": 130848,
+        "expected": [
+          "2976263"
+        ],
+        "answer": " 2976263",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#10",
+        "task": "niah_multikey_2",
+        "haystack_units": 7633,
+        "prompt_tokens": 130940,
+        "usage_prompt_tokens": 130940,
+        "expected": [
+          "9174243"
+        ],
+        "answer": " 9174243",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#11",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130902,
+        "usage_prompt_tokens": 130902,
+        "expected": [
+          "5397142"
+        ],
+        "answer": " 5397142",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#12",
+        "task": "niah_multikey_2",
+        "haystack_units": 7625,
+        "prompt_tokens": 130773,
+        "usage_prompt_tokens": 130773,
+        "expected": [
+          "7373474"
+        ],
+        "answer": " 7373474",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#13",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130906,
+        "usage_prompt_tokens": 130906,
+        "expected": [
+          "9544603"
+        ],
+        "answer": " 9544603",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#14",
+        "task": "niah_multikey_2",
+        "haystack_units": 7632,
+        "prompt_tokens": 130901,
+        "usage_prompt_tokens": 130901,
+        "expected": [
+          "2888476"
+        ],
+        "answer": " 2888476",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#15",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130909,
+        "usage_prompt_tokens": 130909,
+        "expected": [
+          "8495115"
+        ],
+        "answer": " 8495115",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#16",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130872,
+        "usage_prompt_tokens": 130872,
+        "expected": [
+          "7832581"
+        ],
+        "answer": " 7832581",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#17",
+        "task": "niah_multikey_2",
+        "haystack_units": 7630,
+        "prompt_tokens": 130934,
+        "usage_prompt_tokens": 130934,
+        "expected": [
+          "9937686"
+        ],
+        "answer": " 9937686",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#18",
+        "task": "niah_multikey_2",
+        "haystack_units": 7635,
+        "prompt_tokens": 130904,
+        "usage_prompt_tokens": 130904,
+        "expected": [
+          "3302617"
+        ],
+        "answer": " 3302617",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multikey_2#19",
+        "task": "niah_multikey_2",
+        "haystack_units": 7629,
+        "prompt_tokens": 130913,
+        "usage_prompt_tokens": 130913,
+        "expected": [
+          "2328547"
+        ],
+        "answer": " 2328547",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#0",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "2327522",
+          "9125046",
+          "5123724",
+          "3074704"
+        ],
+        "answer": " 3074704 and 5123724",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#1",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "7980342",
+          "3537338",
+          "7331061",
+          "1800873"
+        ],
+        "answer": " 7331061",
+        "score": 0.25
+      },
+      {
+        "id": "niah_multivalue#2",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "8832746",
+          "2176624",
+          "1823779",
+          "7863777"
+        ],
+        "answer": " 1823779 and 8832746",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#3",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130867,
+        "usage_prompt_tokens": 130867,
+        "expected": [
+          "8352967",
+          "6657557",
+          "6288362",
+          "5534450"
+        ],
+        "answer": " 6657557 and 6288362",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#4",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "2791642",
+          "5503100",
+          "5806251",
+          "4822802"
+        ],
+        "answer": " 5806251 and 2791642",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#5",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "8759939",
+          "7951365",
+          "3262554",
+          "3888317"
+        ],
+        "answer": " 7951365 and 3888317",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#6",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "9627079",
+          "7258503",
+          "4457920",
+          "8469125"
+        ],
+        "answer": " 4457920 and 9627079",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#7",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "9203839",
+          "5850489",
+          "3724889",
+          "2969459"
+        ],
+        "answer": " 5850489, 3724889, 5850489, 9203839, 2969459, 3724889, 5850489, 9203839, 2969459, 3724889, 5850489, 9203839, 2969459, 3724889, 5850489, 9203839, 2969459, 3724889, 5850489, 9203839, 2969459, 3724889, 5850489, 9203839, 2969459, 372488",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#8",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "5117273",
+          "4034109",
+          "6145193",
+          "6391952"
+        ],
+        "answer": " 6145193 and 4034109",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#9",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130867,
+        "usage_prompt_tokens": 130867,
+        "expected": [
+          "4875465",
+          "1015091",
+          "6587136",
+          "8983576"
+        ],
+        "answer": " 6587136 and 1015091",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#10",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130867,
+        "usage_prompt_tokens": 130867,
+        "expected": [
+          "8966157",
+          "1693696",
+          "4222600",
+          "3742262"
+        ],
+        "answer": " 1693696 and 8966157",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#11",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130867,
+        "usage_prompt_tokens": 130867,
+        "expected": [
+          "2716386",
+          "8091108",
+          "8958531",
+          "7491020"
+        ],
+        "answer": " 8958531 and 2716386",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#12",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "3430654",
+          "7696282",
+          "9954070",
+          "2255159"
+        ],
+        "answer": " 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 7696282, 9954070, 769628",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#13",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "5154126",
+          "7020253",
+          "9150069",
+          "8071104"
+        ],
+        "answer": " 9150069, 7020253, 5154126, 8071104, 7020253, 5154126, 8071104, 7020253, 5154126, 8071104, 7020253, 5154126, 8071104, 7020253, 5154126, 8071104, 7020253, 5154126, 8071104, 7020253, 5154126, 8071104, 7020253, 5154126, 8071104, 702025",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#14",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130860,
+        "usage_prompt_tokens": 130860,
+        "expected": [
+          "4999316",
+          "6320513",
+          "5662875",
+          "3808902"
+        ],
+        "answer": " 5662875 and 3808902",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#15",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130860,
+        "usage_prompt_tokens": 130860,
+        "expected": [
+          "9281703",
+          "2942237",
+          "2113483",
+          "5782762"
+        ],
+        "answer": " 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 2942237, 9281703, 294223",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#16",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130860,
+        "usage_prompt_tokens": 130860,
+        "expected": [
+          "1666938",
+          "5706879",
+          "8056558",
+          "6959445"
+        ],
+        "answer": " 6959445 and 5706879",
+        "score": 0.5
+      },
+      {
+        "id": "niah_multivalue#17",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "6327645",
+          "2620490",
+          "7968383",
+          "9395176"
+        ],
+        "answer": " 2620490, 7968383, and 9395176",
+        "score": 0.75
+      },
+      {
+        "id": "niah_multivalue#18",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130860,
+        "usage_prompt_tokens": 130860,
+        "expected": [
+          "5243986",
+          "7950775",
+          "3218058",
+          "8947238"
+        ],
+        "answer": " 7950775, 5243986, 8947238, 3218058",
+        "score": 1.0
+      },
+      {
+        "id": "niah_multivalue#19",
+        "task": "niah_multivalue",
+        "haystack_units": 5447,
+        "prompt_tokens": 130861,
+        "usage_prompt_tokens": 130861,
+        "expected": [
+          "6690979",
+          "8902871",
+          "2206483",
+          "1238947"
+        ],
+        "answer": " 6690979 and 1238947",
+        "score": 0.5
+      },
+      {
+        "id": "vt#0",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130851,
+        "usage_prompt_tokens": 130851,
+        "expected": [
+          "GTUAM",
+          "MRRYX",
+          "AWHZA",
+          "HOAMX",
+          "RFNQB"
+        ],
+        "answer": "1) GTUAM, 2) MRRYX, 3) AWHZA, 4) HOAMX, 5) RFNQB",
+        "score": 1.0
+      },
+      {
+        "id": "vt#1",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130852,
+        "usage_prompt_tokens": 130852,
+        "expected": [
+          "CZYHW",
+          "CRKEC",
+          "WJKMY",
+          "RNYUE",
+          "XAEDA"
+        ],
+        "answer": "61353,CRKEC,WJKMY,RNYUE,XAEDA",
+        "score": 0.8
+      },
+      {
+        "id": "vt#2",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130852,
+        "usage_prompt_tokens": 130852,
+        "expected": [
+          "PVTUC",
+          "QIVAS",
+          "DYCJL",
+          "CYYLF",
+          "EWVBK"
+        ],
+        "answer": "1) PVTUC, 2) QIVAS, 3) DYCJL, 4) CYYLF, 5) EWVBK",
+        "score": 1.0
+      },
+      {
+        "id": "vt#3",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130852,
+        "usage_prompt_tokens": 130852,
+        "expected": [
+          "PDJBD",
+          "AKZNA",
+          "UHCYP",
+          "CNJBZ",
+          "EEVGO"
+        ],
+        "answer": "47174,47174,47174,47174,47174",
+        "score": 0.0
+      },
+      {
+        "id": "vt#4",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130854,
+        "usage_prompt_tokens": 130854,
+        "expected": [
+          "VTIGI",
+          "NFDVT",
+          "OPUUB",
+          "VYMAV",
+          "RVKZM"
+        ],
+        "answer": "53013,VTIGI,NFDVT,OPUUB,VYMAV,RVKZM",
+        "score": 1.0
+      },
+      {
+        "id": "vt#5",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130852,
+        "usage_prompt_tokens": 130852,
+        "expected": [
+          "MXCJE",
+          "XYRRP",
+          "GYQES",
+          "YLZMF",
+          "KUOKC"
+        ],
+        "answer": "17800,17800,17800,17800,17800",
+        "score": 0.0
+      },
+      {
+        "id": "vt#6",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130852,
+        "usage_prompt_tokens": 130852,
+        "expected": [
+          "VWQMO",
+          "KJLUM",
+          "ESNMI",
+          "HZZLO",
+          "DTUUA"
+        ],
+        "answer": "83903, 83903, 83903, 83903, 83903",
+        "score": 0.0
+      },
+      {
+        "id": "vt#7",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130850,
+        "usage_prompt_tokens": 130850,
+        "expected": [
+          "IKUHG",
+          "IIWDF",
+          "TWXJD",
+          "WICXF",
+          "XMILU"
+        ],
+        "answer": "15153,15153,15153,15153,15153",
+        "score": 0.0
+      },
+      {
+        "id": "vt#8",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130851,
+        "usage_prompt_tokens": 130851,
+        "expected": [
+          "VNXPO",
+          "JZMFF",
+          "BUJTR",
+          "BWVAM",
+          "EGCPW"
+        ],
+        "answer": "53383, 53383, 53383, 53383, 53383",
+        "score": 0.0
+      },
+      {
+        "id": "vt#9",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130851,
+        "usage_prompt_tokens": 130851,
+        "expected": [
+          "RLFPB",
+          "PQCLN",
+          "JOXEW",
+          "ZOIKT",
+          "IRCDZ"
+        ],
+        "answer": "24318,24318,24318,24318,24318",
+        "score": 0.0
+      },
+      {
+        "id": "vt#10",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130852,
+        "usage_prompt_tokens": 130852,
+        "expected": [
+          "PHPIV",
+          "QVNNE",
+          "OIMSJ",
+          "PFQVU",
+          "OYUTA"
+        ],
+        "answer": "99736, 99736, 99736, 99736, 99736",
+        "score": 0.0
+      },
+      {
+        "id": "vt#11",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130851,
+        "usage_prompt_tokens": 130851,
+        "expected": [
+          "QUURG",
+          "OEJPH",
+          "DJGUK",
+          "JCYEE",
+          "KUSHO"
+        ],
+        "answer": "81146,81146,81146,81146,81146",
+        "score": 0.0
+      },
+      {
+        "id": "vt#12",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130851,
+        "usage_prompt_tokens": 130851,
+        "expected": [
+          "QSUWQ",
+          "NOBQZ",
+          "WBXXY",
+          "CCYOS",
+          "XVOCK"
+        ],
+        "answer": "98128,98128,98128,98128,98128",
+        "score": 0.0
+      },
+      {
+        "id": "vt#13",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130855,
+        "usage_prompt_tokens": 130855,
+        "expected": [
+          "FCBML",
+          "IZJYX",
+          "YPAVG",
+          "MVUOO",
+          "HRMKQ"
+        ],
+        "answer": "82986, 82986, 82986, 82986, 82986",
+        "score": 0.0
+      },
+      {
+        "id": "vt#14",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130852,
+        "usage_prompt_tokens": 130852,
+        "expected": [
+          "IWBPK",
+          "REBRG",
+          "WTXPR",
+          "ANMBU",
+          "HCLAL"
+        ],
+        "answer": "93894,REBRG,WTXPR,ANMBU,HCLAL",
+        "score": 0.8
+      },
+      {
+        "id": "vt#15",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130847,
+        "usage_prompt_tokens": 130847,
+        "expected": [
+          "KUENC",
+          "RVACY",
+          "SVGZE",
+          "HHTLD",
+          "VCIDC"
+        ],
+        "answer": "75283,75283,75283,75283,75283",
+        "score": 0.0
+      },
+      {
+        "id": "vt#16",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130854,
+        "usage_prompt_tokens": 130854,
+        "expected": [
+          "MOUJG",
+          "XMQYF",
+          "EQXER",
+          "NXVJD",
+          "EZBLP"
+        ],
+        "answer": "71784,71784,71784,71784,71784",
+        "score": 0.0
+      },
+      {
+        "id": "vt#17",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130852,
+        "usage_prompt_tokens": 130852,
+        "expected": [
+          "YXGHD",
+          "RRZWP",
+          "DTNOM",
+          "GUNHN",
+          "SSKGE"
+        ],
+        "answer": "78788,78788,78788,78788,78788",
+        "score": 0.0
+      },
+      {
+        "id": "vt#18",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130851,
+        "usage_prompt_tokens": 130851,
+        "expected": [
+          "XURLY",
+          "GOMIP",
+          "CPZXY",
+          "WZBES",
+          "MPCQG"
+        ],
+        "answer": "96472,96472,96472,96472,96472",
+        "score": 0.0
+      },
+      {
+        "id": "vt#19",
+        "task": "vt",
+        "haystack_units": 5447,
+        "prompt_tokens": 130857,
+        "usage_prompt_tokens": 130857,
+        "expected": [
+          "EWFIO",
+          "GZSYQ",
+          "GUKBZ",
+          "RDIYF",
+          "ZWVVJ"
+        ],
+        "answer": "24763, 24763, 24763, 24763, 24763",
+        "score": 0.0
+      }
+    ],
+    "n_items": 80,
+    "n_errors": 0,
+    "prompt_length_mismatches": 0,
+    "accuracy": 70.125,
+    "accuracy_by_task": {
+      "niah_multikey_2": 100.0,
+      "niah_multivalue": 57.5,
+      "niah_single_1": 100.0,
+      "vt": 22.999999999999996
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T23:02:28+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "c16b8958283ec684af2755c86b035146c3c41206",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

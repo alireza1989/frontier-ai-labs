@@ -1,0 +1,30 @@
+[project]
+name = "lab-05-training-tier1"
+version = "0.1.0"
+description = "Lab 05, Tier 1: runs on a rented node with 2 to 4 NVIDIA GPUs (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    # torch 2.16.0 from PyPI on Linux is the CUDA 13 build (NCCL included).
+    "torch==2.16.0",
+    # Float8 training (torchao.float8). torchao 0.18.0 loads its compiled kernels with
+    # torch 2.11 or newer (torchao/__init__.py); float8 training itself is Python and
+    # torch._scaled_mm.
+    "torchao==0.18.0",
+    "numpy==2.5.5",
+    "matplotlib==3.11.2",
+    # The training text: TinyStories (parquet) and GPT-2's tokenizer. 0.23.3 is the version
+    # the lab's main environment has; tokenizers 1.0 changed the encode API.
+    "huggingface-hub==2.8.0",
+    "pyarrow==27.0.0",
+    "tokenizers==0.23.3",
+    "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch from PyPI here is the CUDA build, which needs an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }
