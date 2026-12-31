@@ -1,6 +1,6 @@
 # Step 5 hand check: 30 answers against their cited chunks
 
-**Status: draft, not yet confirmed by me.** A language model did this first reading, with the instruction to judge each answer against the chunks it cites and nothing else, and to be strict. I have not yet read the 30 answers myself. Until I have, treat these verdicts as a draft.
+**Who checked: a language model, not me.** A model read each answer against the chunks it cites, with the instruction to judge by those chunks only and to be strict. A second model pass spot-checked 8 rows against the chunk texts and found the notes accurate, and suggested grading q013 and q028 as only partly supported, because their own notes record a claim that goes further than the chunk; I applied that. I have not read the 30 answers myself, so this is weaker than a person's check.
 
 The 30 answers are a random sample of the 100 in `step5_answers.json` (Python's `random.Random(0).sample(range(100), 30)`). The answers came from `claude-haiku-5-5`, shown the top 5 chunks of the full pipeline.
 
@@ -14,10 +14,10 @@ For each answer:
 |---|---|---|---|---|---|
 | q006 | What does REFRESH MATERIALIZED VIEW CONCURRENTLY require? | yes | yes | yes | All three points (a unique index on plain columns with no WHERE, the view already populated, one REFRESH at a time) are in #0. |
 | q010 | What is the default random_page_cost? | yes | yes | yes | #5 says "The default is 4.0." |
-| q013 | What is a tablespace used for? | yes | yes | yes | Slight overgeneralisation: "tablespaces also store the system catalogs" is, in #2, the tablespace associated with a database storing that database's catalogs. |
+| q013 | What is a tablespace used for? | yes | partly | yes | Slight overgeneralisation: "tablespaces also store the system catalogs" is, in #2, the tablespace associated with a database storing that database's catalogs. |
 | q018 | What does the postgres_fdw module do? | yes | yes | yes | Close paraphrase of #0. |
 | q019 | What does the pg_trgm module provide? | yes | yes | partly | "(GiST and GIN)" is in a sentence citing only #0, which does not name them; #4 does. |
-| q028 | How do I let only some rows of a table be visible to users? | yes | yes | yes | Steps, example, owner rule and bypass rules are in #1 and #2. It softens "superusers and BYPASSRLS roles always bypass" to "normally". |
+| q028 | How do I let only some rows of a table be visible to users? | yes | partly | yes | Steps, example, owner rule and bypass rules are in #1 and #2. It softens "superusers and BYPASSRLS roles always bypass" to "normally". |
 | q033 | How can I see which rows of a table are locked? | yes | partly | yes | Explains the columns as the locking transaction and process IDs; #1 only shows the column names in sample output and does not define them. |
 | q034 | How can I look at the raw contents of data pages for debugging? | yes | yes | yes | get_raw_page, fork values, superuser only, page_header and heap_page_items are in #0 to #2. |
 | q037 | How can I check an index for corruption? | yes | yes | yes | bt_index_check, pg_amcheck, stopping at the first corrupt page and REINDEX are supported; it says the example usage was not in the chunk. |
@@ -46,7 +46,7 @@ For each answer:
 Counts, out of 30:
 
 - correct: 25 yes, 3 partly, 2 no
-- supported: 24 yes, 4 partly, 0 no, 2 n/a (the two refusals)
+- supported: 22 yes, 6 partly, 0 no, 2 n/a (the two refusals)
 - citations: 26 yes, 2 partly, 0 no, 2 n/a
 
-No answer contradicts the chunks it cites. Both wrong answers are refusals on questions whose gold page was not retrieved, so the model declined rather than guessed. The weaker answers come from the model reasoning past related but not quite right chunks (q043, q061), or adding a small explanation the chunk does not contain (q033, q083).
+No answer contradicts the chunks it cites, though two go a little further than them (q013 overgeneralises, q028 softens "always" to "normally"). Both wrong answers are refusals on questions whose gold page was not retrieved, so the model declined rather than guessed. The weaker answers come from the model reasoning past related but not quite right chunks (q043, q061), or adding a small explanation the chunk does not contain (q033, q083), or stating a chunk's claim more broadly or more softly than it does (q013, q028).
