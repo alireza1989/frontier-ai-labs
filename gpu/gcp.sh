@@ -9,6 +9,7 @@
 #                                           steps that call an API (keys, model ids, HF_TOKEN)
 #   gpu/gcp.sh hf-token NAME                copy $HF_TOKEN to the VM's Hugging Face token file
 #                                           (for gated models such as Gemma)
+#   gpu/gcp.sh docker NAME                  install Docker if missing (for steps that run Harbor)
 #   gpu/gcp.sh run    NAME LAB STEP [ARGS]  start ./run.sh STEP in labs/LAB in the background
 #   gpu/gcp.sh log    NAME LAB              the last lines of that run's log
 #   gpu/gcp.sh fetch  NAME LAB              copy labs/LAB/results/ back into this checkout
@@ -53,8 +54,12 @@ case "${1:-}" in
         machine=${3:?machine type, such as a3-highgpu-1g}
         zone=${4:-$ZONE_DEFAULT}
         extra=()
-        # H100 machines (a3-*) come with local SSDs, which need this flag with a maximum run time.
-        case "$machine" in a3-*) extra=(--discard-local-ssds-at-termination-timestamp=true) ;; esac
+        # H100 machines (a3-*) come with local SSDs. With STOP and a maximum run time gcloud requires
+        # this flag, and it allows it only then
+        # (https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/create).
+        case "$machine:$TERMINATION_ACTION" in
+            a3-*:STOP) extra=(--discard-local-ssds-at-termination-timestamp=true) ;;
+        esac
         gcloud compute instances create "$name" ${extra[@]+"${extra[@]}"} \
             --zone "$zone" \
             --machine-type "$machine" \
@@ -85,11 +90,16 @@ case "${1:-}" in
         if ! ssh_to "$name" "sudo systemctl disable --now unattended-upgrades apt-daily.timer \
             apt-daily-upgrade.timer >/dev/null 2>&1; sudo systemctl stop apt-daily.service \
             apt-daily-upgrade.service >/dev/null 2>&1; nvidia-smi >/dev/null 2>&1"; then
-            echo "the NVIDIA driver on $name needs a reboot: rebooting; run setup again in a minute"
+            echo "the NVIDIA driver on $name needs a reboot (or ssh failed): rebooting;" \
+                "run setup again in a minute" >&2
             ssh_to "$name" "sudo reboot" || true
-            exit 0
+            exit 75
         fi
-        ssh_to "$name" "mkdir -p $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
+        # results/ files already on the VM are kept (not replaced by the committed copies), so a rerun
+        # of setup cannot overwrite results that were not fetched yet.
+        ssh_to "$name" "mkdir -p $REMOTE && tar -xzf repo.tar.gz -C $REMOTE --wildcards \
+            --exclude='labs/*/results/*' && { tar -xzf repo.tar.gz -C $REMOTE --wildcards \
+            --skip-old-files 'labs/*/results/*' 2>/dev/null || true; } \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
             && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null \
                 || { sudo apt-get -o DPkg::Lock::Timeout=300 update -qq \
@@ -107,6 +117,15 @@ case "${1:-}" in
         printf '%s' "$HF_TOKEN" | gcloud compute ssh "$name" --zone "$(zone_of "$name")" \
             --command "umask 077 && mkdir -p ~/.cache/huggingface && cat > ~/.cache/huggingface/token \
             && chmod 600 ~/.cache/huggingface/token"
+        ;;
+    docker)
+        name=${2:?name}
+        # Harbor runs each task in a container. The user joins the docker group, which takes
+        # effect in the next ssh session (every gcp.sh command opens a new one).
+        ssh_to "$name" "command -v docker >/dev/null || { sudo apt-get -o DPkg::Lock::Timeout=300 \
+            update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 \
+            install -y -qq docker.io docker-compose-v2; } >/dev/null && sudo usermod -aG docker \$USER \
+            && sudo docker run --rm hello-world >/dev/null && echo docker ok"
         ;;
     env)
         name=${2:?name}
@@ -155,7 +174,7 @@ case "${1:-}" in
         gcloud compute instances list --format="table(name,zone.basename(),machineType.basename(),status,creationTimestamp)"
         ;;
     *)
-        sed -n '2,28p' "$0"
+        sed -n '2,29p' "$0"
         exit 2
         ;;
 esac
