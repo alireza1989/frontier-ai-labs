@@ -12,7 +12,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [01-gpu](../labs/01-gpu/) | 2 | 10 to 12 (step 12 also needs API credit for a coding agent) | One B200 | 2–3 h, $10–25 | not written |
 | [02-attention](../labs/02-attention/) | 1 | 4 to 7 | One H100 with 80 GB | 4–6 h, $10–25 | not written |
 | [02-attention](../labs/02-attention/) | 2 | the stretch task | One H100 for 12 to 20 hours | 12–20 h, $30–80 | not written |
-| [03-moe](../labs/03-moe/) | 1 | 4 to 7 | One H100 | 5–7 h, $15–30 | not written |
+| [03-moe](../labs/03-moe/) | 1 | 4 to 7 (`./run.sh tier1`; `FLAB_SMALL=1` is a dry run on the same machine; no Hugging Face token needed) | One H100 (Qwen3-30B-A3B and Qwen3-32B in FP8 need 80 GB; steps 6 and 7 alone fit 24 GB) | 5–7 h, $15–30 | ran on 31 December 2026 on one H100 80 GB (spot): 0.94 machine-hours over three attempts (the first two stopped on a missing `nvcc` path and a missing `make`), about $6.21 (`results/gpu_runs.json`) |
 | [03-moe](../labs/03-moe/) | 2 | the stretch task | One 8×H100 node | 2–3 h, about $110–150 | not written |
 | [04-pretraining](../labs/04-pretraining/) | 1 | 6 to 8 | One GPU | about 8 GPU-hours, $15–40 | not written |
 | [05-training](../labs/05-training/) | 1 | 4 to 7 (`./run.sh tier1-smoke`, then `./run.sh tier1`: data, steps 4 to 6 with torchrun on every GPU, step 7 from their results; finished runs are skipped after a reclaimed spot machine; my own FSDP2/DDP/torchao loop, since TorchTitan 0.5.0 has no Float8 for Hopper; no Hugging Face token) | One node with 2 to 4 GPUs (H100s for step 5, Float8); written for 2 H100s (`a3-highgpu-2g`, spot, `TERMINATION_ACTION=STOP`) | 3–5 h, $25–60 | ran on 31 December 2026 on 2 H100s (`a3-highgpu-2g`, spot, `TERMINATION_ACTION=STOP`): 0.37 machine-hours with setup and the smoke run, about $4.91 (`results/gpu_runs.json`); no preemption |
@@ -21,9 +21,9 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [06-serving](../labs/06-serving/) | 2 | the stretch task | One 8×H100 node | 3–4 h, about $150–200 | not written |
 | [07-posttraining](../labs/07-posttraining/) | 1 | 4 to 7 | One H100 (written for one A100 80 GB) | 8–12 GPU-hours, $20–45 | ran on 31 December 2026 on one H100 80 GB (spot; no A100 80 GB quota): 3.09 machine-hours with setup and a failed first smoke run, about $20.35 |
 | [07-posttraining](../labs/07-posttraining/) | 2 | 8 to 10 | A Tinker account or one 8×H100 node | not given | not written |
-| [08-thinking](../labs/08-thinking/) | 1 | 7 to 12 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
+| [08-thinking](../labs/08-thinking/) | 1 | 7 to 12 (step 12 also needs Docker on the VM) | One H100 for about 15 hours; ran on one A100 40 GB (`a2-highgpu-1g`) with LoRA | about 15 GPU-hours, $30–60 | ran on 31 December 2026 on one A100 40 GB (spot, no preemption): 4.61 machine-hours with a failed first smoke run and a first full run that stopped at step 11, $10.17 |
 | [08-thinking](../labs/08-thinking/) | 2 | 13 to 15 | One H100 for 20 to 40 more hours | 20–40 more GPU-hours | not written |
-| [09-rl](../labs/09-rl/) | 1 | 6 to 11 | One or two H100s | about 20 GPU-hours, $40–100 | not written |
+| [09-rl](../labs/09-rl/) | 1 | 6 to 11 (step 11's Harbor part, `step11-harbor`, runs on a laptop with Docker) | One or two H100s; ran on one g2-standard-24 (two L4s, 24 GB each) | about 20 GPU-hours, $40–100 | ran on 31 December 2026 on two L4s (spot, us-east1-c): 4.06 machine-hours with a failed first smoke run, about $4.87; step 11's Harbor replay (laptop, Docker) not run yet |
 | [09-rl](../labs/09-rl/) | 2 | 12 to 14 | One 8×H100 node for a day | about $150–300 | not written |
 | [10-loops](../labs/10-loops/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
 | [10-loops](../labs/10-loops/) | 2 | 10 and 11 | not stated in the course | not given | not written |
@@ -46,7 +46,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 
 By the course's estimates, Tier 1 of these labs comes to about $330–750 of rented GPU time in all. Tier 2 is larger, and several of its estimates are not given.
 
-Lab 03's step 7 is in Tier 1, but it trains only a small linear probe on the routing that Tier 0 records, so I'll try it on the Mac first. Step 2 would have to save each layer's hidden states as well as its experts.
+Lab 03's step 7 trains only a small linear probe, but it needs OLMoE in bfloat16 (13.8 GB) to record the hidden states step 2 didn't save, so it runs with the other Tier 1 steps on the GPU machine. It can also run on a Mac with enough memory (`--device mps`), which I haven't tried.
 
 Tier 1 of labs 11, 12 and 13 needs API credit, not a GPU, so it is not on this list. The Phase 2 budget in NOTES.md covers only the laptop steps of those labs; their Tier 1 (the course estimates $50–150 for lab 11, about $20 for lab 12 and about $10 for lab 13) needs a separate yes. Lab 11's Tier 1 steps 7 and 8 ran on 31 December 2026 within its $30 share (row below); its step 9 needs a GPU and is in the table above.
 
