@@ -1,5 +1,7 @@
 """Step 7: LoRA against full fine-tuning for the GRPO stage: reward curves and final scores.
 
+Ran on 31 December 2026 on one NVIDIA H100 80 GB (Google Cloud spot); README.md has the results.
+
 Run with ./run.sh step7 on the GPU machine after step 4 (it starts from the DPO model and compares
 with step 4's GRPO run). ./run.sh step7 --smoke runs it on step 4's tiny smoke models.
 

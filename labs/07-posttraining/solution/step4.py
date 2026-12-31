@@ -1,7 +1,9 @@
 """Step 4: the pipeline. SFT, then DPO, then GRPO on GSM8K with vLLM in colocate mode, all in TRL.
 
+Ran on 31 December 2026 on one NVIDIA H100 80 GB (Google Cloud spot); README.md has the results.
+
 Run with ./run.sh step4 on a Linux machine with an NVIDIA GPU (it uses the Tier 1 environment in
-tier1/). ./run.sh step4 --smoke runs the same code on a laptop CPU in a minute or two, with tiny
+tier1/). ./run.sh step4 --smoke runs the same code on a laptop CPU, with tiny
 random models and made-up examples, in the lab's main environment; it tests the code, not the
 methods.
 

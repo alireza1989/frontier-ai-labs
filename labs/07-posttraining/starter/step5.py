@@ -1,6 +1,8 @@
 # Same as solution/step5.py: nothing to write in this file.
 """Step 5: one scoreboard. Every finished stage on GSM8K, MATH-500 and IFEval, with GPU-hours.
 
+Ran on 31 December 2026 on one NVIDIA H100 80 GB (Google Cloud spot); README.md has the results.
+
 Run with ./run.sh step5 on the GPU machine after step 4 (and again after steps 6 and 7, which add
 the distilled and the LoRA models; scores already saved are reused). ./run.sh step5 --smoke runs
 it on the tiny models of step 4's smoke run.
@@ -23,7 +25,15 @@ import json
 from flab import write_result
 
 from . import config as C
-from .scoreboard import ROWS, benchmarks_for, eval_path, model_ref, run_eval, table
+from .scoreboard import (
+    ROWS,
+    benchmarks_for,
+    eval_path,
+    model_ref,
+    run_eval,
+    table,
+    wilson_interval,
+)
 
 
 def print_table(lines: list[dict], benchmarks) -> None:
@@ -60,10 +70,18 @@ def main() -> None:
             b: json.loads(eval_path(root, line["stage"], b).read_text())["summary"]
             for b in benchmarks
         }
+    intervals = {}  # 95% Wilson intervals of each headline score, from its counts
+    for stage, summaries in details.items():
+        intervals[stage] = {}
+        for b, summary in summaries.items():
+            n = summary["n"]
+            k = summary["correct"] if "correct" in summary else round(summary["prompt_strict"] * n)
+            intervals[stage][b] = wilson_interval(k, n)
     first = lines[0]["stage"]
     result = {
         "table": lines,
         "headline": {"gsm8k": "accuracy", "math500": "accuracy", "ifeval": "prompt_strict"},
+        "intervals_95": intervals,
         "settings": {
             b: json.loads(eval_path(root, first, b).read_text())["settings"] for b in benchmarks
         },

@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import subprocess
 import sys
 import time
@@ -349,6 +350,21 @@ def table(cfg: dict, root: Path, rows=ROWS) -> list[dict]:
         line["eval_gpu_hours"] = sum(r["seconds"] for r in saved.values()) / 3600
         lines.append(line)
     return lines
+
+
+def wilson_interval(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """The Wilson score interval (95% for z = 1.96) for k successes out of n.
+
+    The README gives each score on the scoreboard with this interval, computed from the counts
+    in step5_scoreboard.json (GSM8K's and MATH-500's "correct", IFEval's prompt_strict times n).
+    It treats the n items as a sample from a larger pool of similar questions; it says nothing
+    about the spread between training runs with different seeds.
+    """
+    p = k / n
+    d = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return centre - half, centre + half
 
 
 def hours_to_reach(curve: list[tuple[float, float]], target: float) -> float | None:

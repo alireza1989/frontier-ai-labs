@@ -167,6 +167,13 @@ def test_hours_to_reach(scoreboard):
     assert scoreboard.hours_to_reach(curve, 0.70) is None
 
 
+def test_wilson_interval(scoreboard):
+    lo, hi = scoreboard.wilson_interval(50, 100)
+    assert lo == pytest.approx(0.4038, abs=1e-4) and hi == pytest.approx(0.5962, abs=1e-4)
+    lo, hi = scoreboard.wilson_interval(0, 20)  # stays inside [0, 1] at the edges
+    assert lo == pytest.approx(0.0, abs=1e-12) and 0 < hi < 0.2
+
+
 def test_scoreboard_refuses_rows_scored_differently(scoreboard):
     same = {"temperature": 0.0, "prompts_sha256": "abc"}
     evals = {

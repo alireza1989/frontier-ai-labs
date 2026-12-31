@@ -1,6 +1,8 @@
 # Same as solution/step6.py: nothing to write in this file.
 """Step 6: on-policy distillation of Qwen3-8B into the SFT model, and its GPU-hours against GRPO's.
 
+Ran on 31 December 2026 on one NVIDIA H100 80 GB (Google Cloud spot); README.md has the results.
+
 Run with ./run.sh step6 on the GPU machine after step 4 (it needs the SFT, DPO and GRPO models).
 ./run.sh step6 --smoke runs it on step 4's tiny smoke models.
 
