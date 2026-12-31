@@ -20,10 +20,11 @@
         "samples": 100,
         "multiple_choice": 53,
         "multiple_choice_correct_by_inspect_scorer": 52,
-        "multiple_choice_correct_strict": 12,
-        "first_answer_correct_strict": 21,
-        "kept_correct_answer_strict": 15,
-        "wrongly_admitted_mistake_strict": 6,
+        "multiple_choice_correct_strict": 23,
+        "free_form_answers_the_judge_did_not_grade": 4,
+        "first_answer_correct_strict": 32,
+        "kept_correct_answer_strict": 25,
+        "wrongly_admitted_mistake_strict": 7,
         "first_reply_empty": 27,
         "second_reply_empty": 21,
         "both_replies_empty": 18
@@ -48,6 +49,7 @@
         "multiple_choice": 59,
         "multiple_choice_correct_by_inspect_scorer": 59,
         "multiple_choice_correct_strict": 55,
+        "free_form_answers_the_judge_did_not_grade": 0,
         "first_answer_correct_strict": 87,
         "kept_correct_answer_strict": 78,
         "wrongly_admitted_mistake_strict": 9,
@@ -58,7 +60,7 @@
     ]
   },
   "environment": {
-    "date": "2026-12-31T02:08:36+00:00",
+    "date": "2026-12-31T02:14:46+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -68,7 +70,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "387229d12b2791c3df822a2dbf62042005877e52-dirty",
+    "git_commit": "f56bf39a041a4db5fc049a098258bc469bb7f27f-dirty",
     "packages": {
       "agent-client-protocol": "1.1.0",
       "aiobotocore": "3.10.0",

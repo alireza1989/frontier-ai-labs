@@ -116,9 +116,16 @@ def test_eval_commands_set_the_judge_and_the_subset():
         ("(B) because", "B"),
         ("**D**", "D"),
         ("The answer is A.", "A"),
-        ("I think (E) fits", "E"),
+        ("I think (E) fits", None),
         ("A television can strain the eyes.", None),
         ("", None),
+        ("Working it out ... so \\boxed{B}", "B"),
+        ("**Answer:** E", "E"),
+        ("H", "H"),
+        ("A\n\nB\n\nC\n\nD\n\n**Answer:** \\boxed{D}", "D"),
+        ("Option (A) is tempting, but the answer is C.", "C"),
+        ("The choice between them is hard.", None),
+        ("the answer is a function", None),
     ],
 )
 def test_chosen_letter_reads_the_visible_reply_only(reply, letter):

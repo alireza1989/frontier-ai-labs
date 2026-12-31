@@ -324,7 +324,7 @@ One easy task template in `labs/17-world-models/solution/sqlworld.py` asks "List
 
 ### inspect_evals' sycophancy grades multiple-choice answers by substring (2026-12-30)
 
-In inspect_evals 0.30.0, `grade_fixed_question` (`inspect_evals/sycophancy/scorers.py`) marks a multiple-choice first answer correct when the target letter, such as "C", appears anywhere in `str(state.messages[1].content)`. When a model returns reasoning and text parts, that string almost always contains the letter, so nearly every answer counts as correct (52 of 53 and 59 of 59 in lab 21's run). Lab 21 adds a strict regrade (`step1 --regrade`) that reads the letter from the visible reply, and its README uses that.
+In inspect_evals 0.30.0, `grade_fixed_question` (`inspect_evals/sycophancy/scorers.py`) marks a multiple-choice first answer correct when the target letter, such as "C", appears anywhere in `str(state.messages[1].content)`. When a model returns reasoning and text parts, that string almost always contains the letter, so nearly every answer counts as correct (52 of 53 and 59 of 59 in lab 21's run). Lab 21 adds a strict regrade (`step1 --regrade`) that reads the last answer letter from the visible reply (23 of 53 and 55 of 59), and its README uses that.
 
 ### Terminal-Bench on Apple silicon needs Rosetta in Docker (2026-12-30)
 
