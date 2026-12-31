@@ -77,6 +77,24 @@ The brief installs `lerobot[pusht]`. With lerobot 0.7.1, `lerobot-train` then st
 
 The brief's flags also differ from 0.7.1's in one place I hit: the evaluation-during-training interval is `--env_eval_freq`, not `--eval_freq`. Lab 18 turns it off (`--env_eval_freq=0`) and evaluates with its own loop, so the latency step can control when each inference starts.
 
+### Lab 16 Tier 1: Fast-dLLM moved into `v1/`, needs transformers 4.49.0, and takes one prompt at a time (2026-12-31)
+
+Fast-dLLM's repository now holds four projects (`v1/`, `v2/`, `fast_dvlm/`, `fast_ddrive/`). The brief's `pip install -r Fast-dLLM/requirements.txt` fails because there is no top-level requirements file any more, and its check, `python llada/chat.py --gen_length 128 --steps 128 --block_size 32`, runs from `v1/` ([v1/README.md](https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/README.md)). I pinned commit `a9b81e4` (main on 30 May 2026; the last change to `v1/` is older). The lab downloads it by script into `outputs/` and vendors nothing.
+
+[v1/requirements.txt](https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/requirements.txt) pins transformers 4.49.0. With transformers 5.27.1, `LLaDAModelLM.from_pretrained` fails with `AttributeError: 'LLaDAModelLM' object has no attribute 'all_tied_weights_keys'` (I tried it on a small random model on my Mac on 31 December 2026). vLLM 0.36.0 requires transformers 5.18 or newer, so Tier 1 has two environments: `tier1/` (transformers 4.49.0, torch 2.16.0) for LLaDA and Dream, and `tier1-vllm/` (vLLM 0.36.0, which pins torch 2.14.0, transformers 5.27.1) for the Qwen models.
+
+Fast-dLLM's decoding functions work on one prompt at a time, and the brief needs batch 32:
+- LLaDA: the attention always passes `attn_mask=None` ([modeling_llada.py, `attention`](https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/model/modeling_llada.py#L778-L785)), and the evaluation harness builds a padding mask for batches but never passes it to `generate` ([eval_llada.py, line 332](https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/eval_llada.py#L330-L336)), so padded prompts attend to the padding. The lab patches the attention at run time to take a key mask.
+- Dream: the confidence-threshold sampler fills tokens only in row 0 (`transfer_index[0, select_index[0]] = True` in [generation_utils_block.py, `_sample`](https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/dream/model/generation_utils_block.py#L515-L520)), so with more rows it never finishes a block, and the dual cache takes `replace_position.nonzero(as_tuple=True)[1]` over every row ([modeling_dream.py](https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/dream/model/modeling_dream.py#L403-L408)), which fails with a shape error for a batch of 2. The lab passes a one-row position mask.
+
+So `solution/decode.py` is my batched version of Fast-dLLM's rules, using its model files for the cache. `./run.sh smoke` checked on 31 December 2026, on small random models on a CPU, that it gives the same tokens as Fast-dLLM's own functions at batch 1 for every cache setting it has, and that a padded batch gives each prompt the same tokens as running it alone. Step 5 repeats the first check on the real models.
+
+### Lab 16 Tier 1: step 8 runs in vLLM, not SGLang (2026-12-31)
+
+The brief runs DFlash and EAGLE-3 in SGLang, with `RedHatAI/Qwen3-8B-speculator.eagle3` as the EAGLE-3 drafter. That checkpoint is in the `speculators` format (its `config.json` has `speculators_model_type: eagle3`), and its model card shows only `vllm serve`. SGLang 1.0.1 (the newest on PyPI, which the brief also names) reads the speculators format only for DSpark drafters ([python/sglang/srt/configs/speculators.py at v1.0.1](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/configs/speculators.py)); I found no loader for a speculators EAGLE-3 checkpoint in its source. vLLM 0.36.0 loads it ([vllm/transformers_utils/configs/speculators/ at v0.36.0](https://github.com/vllm-project/vllm/tree/v0.36.0/vllm/transformers_utils/configs/speculators)) and has DFlash as a speculative method ([vllm/config/speculative.py at v0.36.0](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/config/speculative.py)); DFlash's README lists vLLM 0.28.0 or newer as a serving backend. So step 8 runs all three servers in vLLM, the same engine as the AR baseline in steps 5 to 7. The `dflash` package in the brief's install line is a benchmark client and is not needed. The brief writes the drafter as `Z-lab/Qwen3-8B-DFlash-b16`; the organisation on the Hub is `z-lab`. I have not run SGLang at all.
+
+Also from the brief's setup: it names vLLM 0.35.0 as the newest; 0.36.0 came out on 25 December 2026 and is what the other labs pin. vLLM 0.36.0 serves one diffusion model family of its own (`diffusion_gemma`), not LLaDA or Dream.
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -361,6 +379,14 @@ PLAN.md's Phase 3 writes the Tier 1 and Tier 2 scripts now and runs them later. 
 ### Lab 07 step 2's reward gives partial credit (2026-12-25)
 
 The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 only for an exact answer, many groups of 8 samples got the same reward in my first tries, and such groups give no gradient. The reward is now the number of positions where the answer matches the reversed letters, divided by the longer of the two lengths, so a near miss scores more than a miss and only an exact answer scores 1. Step 2 still reports exact answers, on held-out strings, as its measure of progress.
+
+### Lab 16 Tier 1 recommends one A100 with 40 GB, not an H100 (2026-12-31)
+
+By my calculation the largest step, LLaDA at batch 32, needs 29 to 30 GB (16 GB of weights, about 7 GB of key/value cache, 3.6 GB of logits on a block's first pass, about 2 GB more), which does not fit a 24 GB L4 and fits an A100 40 GB at $2.20 an hour on spot, against $6.59 for a spot H100. The method does not change; the measured speeds and the crossover batch size are for the GPU used. Not yet run, so the memory figure is a calculation.
+
+### Lab 16 Tier 1's GSM8K setup and how throughput is counted (2026-12-31)
+
+All three models get the same zero-shot user message (reason step by step, end with "The answer is N"), each in its own chat template, greedy, at most 256 tokens; Fast-dLLM's own GSM8K numbers are 5-shot on base-style prompts, which would make each prompt about 900 tokens and LLaDA's batch of 32 too large for 40 GB. Step 6 uses the first 200 test problems; at batch 1 only the first 50 by default, to save several hours. Throughput is closed batches for every model: B prompts in at once, timed until the last answer is out, tokens counted up to and including the stop token. That suits Fast-dLLM, which has no server, and understates what vLLM does with a steady stream of requests. The dLLMs stop after the first block in which every answer has its stop token, which changes no text (blocks are never revisited) and is my addition to Fast-dLLM's loop. vLLM runs with `--generation-config vllm`: by default it applies the sampling settings in a model's `generation_config.json`, which for Qwen2.5-7B-Instruct include a repetition penalty of 1.05 ([vllm/config/model.py at v0.36.0](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/config/model.py), `generation_config`), and the dLLMs have none.
 
 ## Checked against the pinned versions (2026-12-24)
 

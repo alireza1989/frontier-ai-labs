@@ -31,7 +31,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [14-computer-use](../labs/14-computer-use/) | 1 | 10 and 11 | One H100 | about 10 GPU-hours, $20–50 | not written |
 | [14-computer-use](../labs/14-computer-use/) | 2 | 12 and 13 | not stated in the course | not given | not written |
 | [15-images](../labs/15-images/) | 1 | 5 to 7 | One GPU for about 4 hours | about $10–20, 4 h | ran on 30 December 2026 on one L4 (spot): 0.88 machine-hours with a failed first attempt, $0.45 |
-| [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 5 to 8 | One H100 | about 6 GPU-hours, $15–30 | not written |
+| [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 5 to 8 | One H100 (I recommend one A100 40 GB; see the lab README) | about 6 GPU-hours, $15–30 | written, not run. Run: `./run.sh tier1` (or step5 to step8 in turn). The dLLM half passed `./run.sh smoke` on a CPU with small random models |
 | [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 9 (Mercury 2's API; needs no GPU but costs a few dollars and an Inception Labs key) | An API key | a few dollars, per the course | not written; I have not checked the API's docs or prices yet |
 | [16-diffusion-lm](../labs/16-diffusion-lm/) | 2 | 10 and 11 | 2 to 8 GPUs | not given | not written |
 | [17-world-models](../labs/17-world-models/) | 1 | 5 to 8 | One A100 or H100 class GPU | about 6 GPU-hours, $10–30 | not written |

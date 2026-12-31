@@ -1,0 +1,23 @@
+[project]
+name = "lab-16-diffusion-lm-tier1"
+version = "0.1.0"
+description = "Lab 16, Tier 1: LLaDA and Dream with Fast-dLLM's decoding, in their own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    "torch==2.16.0",
+    # Fast-dLLM v1 pins transformers 4.49.0 (its v1/requirements.txt), and its model code does
+    # not load with transformers 5, so this environment cannot share vLLM's (NOTES.md).
+    "transformers==4.49.0",
+    "pyarrow==27.0.0",
+    "matplotlib==3.11.2",
+]
+
+[tool.uv]
+package = false
+# Linux for the GPU runs (torch from PyPI is the CUDA build there). macOS only for the small CPU
+# check, `./run.sh smoke`.
+environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }
