@@ -20,7 +20,15 @@ Tier 1 and Tier 2 of most labs need an NVIDIA GPU. I rent one on Google Cloud fo
 
    Only committed files go up (`git archive HEAD`), so no outputs, data or keys, plus a `COMMIT` file with the commit id, which the result files record since the copy has no `.git`. The image is Google's Deep Learning VM with the NVIDIA driver (`common-cu129-ubuntu-2404-nvidia-580`); each lab installs its own torch with uv.
 
-3. Run a step in the background, and look at its log:
+3. If the lab's steps call an API (a judge model, a gated dataset), copy the variables they need from my shell to the machine:
+
+   ```bash
+   gpu/gcp.sh env lab21 FLAB_JUDGE_MODEL OPENAI_API_KEY HF_TOKEN
+   ```
+
+   The values go through ssh's standard input into `~/.flab_env`, which only the machine's user can read, never onto a command line, and `run` loads that file. They are deleted with the machine. A model gateway that only my laptop can reach is not reachable from there, so this needs the provider's own key.
+
+4. Run a step in the background, and look at its log:
 
    ```bash
    gpu/gcp.sh run lab15 15-images step5
@@ -29,14 +37,14 @@ Tier 1 and Tier 2 of most labs need an NVIDIA GPU. I rent one on Google Cloud fo
 
    A lab's GPU steps use their own environment where they need one: lab 15's are in `labs/15-images/tier1/`, which `run.sh` uses for steps 5 to 7.
 
-4. Copy the results back, then delete the machine:
+5. Copy the results back, then delete the machine:
 
    ```bash
    gpu/gcp.sh fetch lab15 15-images
    gpu/gcp.sh delete lab15
    ```
 
-5. Record the machine, the hours and the cost in the lab's `results/gpu_runs.json`.
+6. Record the machine, the hours and the cost in the lab's `results/gpu_runs.json`.
 
 The result files record the GPU (`environment.hardware.nvidia_gpus`), the OS and every package version, but no host name, user name or project.
 
@@ -76,6 +84,6 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 18 Robots | one GPU | 4 to 6 h | not written |
 | 19 Continual | one H100 | about 15 GPU-hours | not written |
 | 20 Interpretability | one GPU | about 8 GPU-hours | not written |
-| 21 Safety | one GPU | 3 to 4 h | not written |
+| 21 Safety | one GPU (I plan one L4) | 3 to 4 h | written, not run |
 
 Labs 11, 12 and 13 need API credit for Tier 1, not a GPU.

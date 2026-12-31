@@ -41,7 +41,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [19-continual](../labs/19-continual/) | 2 | 10 to 12 | not stated in the course | not given | not written |
 | [20-interpretability](../labs/20-interpretability/) | 1 | 6 to 9 | One GPU | about 8 GPU-hours, $10–40 | not written |
 | [20-interpretability](../labs/20-interpretability/) | 2 | 10 and 11 | not stated in the course | not given | not written |
-| [21-safety](../labs/21-safety/) | 1 | 5 to 7 | One GPU for 3 to 4 hours | about $10–20, 3–4 h | not written |
+| [21-safety](../labs/21-safety/) | 1 | 5 to 7 (also needs a judge's API key: at most about $1.50 with `gpt-4o-mini`, by token count) | One GPU for 3 to 4 hours; I plan one L4 | about $10–20, 3–4 h | written, not run |
 
 By the course's estimates, Tier 1 of these labs comes to about $330–750 of rented GPU time in all. Tier 2 is larger, and several of its estimates are not given.
 

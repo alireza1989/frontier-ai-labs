@@ -4,6 +4,8 @@
 #   gpu/gcp.sh create NAME MACHINE [ZONE]   make a spot VM, for example
 #                                           gpu/gcp.sh create lab02 a3-highgpu-1g us-central1-a
 #   gpu/gcp.sh setup  NAME                  copy this repo's committed code there and install uv
+#   gpu/gcp.sh env    NAME VAR [VAR...]     copy these variables from this shell to the VM, for
+#                                           steps that call an API (keys, model ids, HF_TOKEN)
 #   gpu/gcp.sh run    NAME LAB STEP [ARGS]  start ./run.sh STEP in labs/LAB in the background
 #   gpu/gcp.sh log    NAME LAB              the last lines of that run's log
 #   gpu/gcp.sh fetch  NAME LAB              copy labs/LAB/results/ back into this checkout
@@ -65,13 +67,28 @@ case "${1:-}" in
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
             && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"
         ;;
+    env)
+        name=${2:?name}
+        shift 2
+        [ $# -gt 0 ] || { echo "name at least one variable" >&2; exit 2; }
+        # The values go through ssh's standard input into ~/.flab_env (readable by the VM's user
+        # only), never onto a command line, and `run` loads that file. They are gone with the VM.
+        for var in "$@"; do
+            [ -n "${!var:-}" ] || { echo "$var is not set in this shell" >&2; exit 2; }
+        done
+        for var in "$@"; do
+            printf 'export %s=%q\n' "$var" "${!var}"
+        done | ssh_to "$name" "umask 077 && cat > ~/.flab_env && echo wrote ~/.flab_env: $*"
+        ;;
     run)
         name=${2:?name}
         lab=${3:?lab folder, such as 02-attention}
         step=${4:?step}
         shift 4
         # nohup, so the run goes on if the ssh connection drops; `log` shows how it is doing.
+        # ~/.flab_env holds the variables `env` copied, if any.
         ssh_to "$name" "cd $REMOTE/labs/$lab && export PATH=\$HOME/.local/bin:\$PATH \
+            && { [ ! -f ~/.flab_env ] || . ~/.flab_env; } \
             && nohup ./run.sh $step $* > run-$step.log 2>&1 & echo started $lab $step"
         ;;
     log)
@@ -93,7 +110,7 @@ case "${1:-}" in
         gcloud compute instances list --format="table(name,zone.basename(),machineType.basename(),status,creationTimestamp)"
         ;;
     *)
-        sed -n '2,16p' "$0"
+        sed -n '2,18p' "$0"
         exit 2
         ;;
 esac
