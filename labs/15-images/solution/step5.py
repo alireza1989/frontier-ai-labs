@@ -6,7 +6,7 @@ The model is Stable Diffusion XL base 1.0, at its native 1,024 x 1,024 pixels, w
 prompts and the same starting noise per prompt for every setting (see t2i.py). "Without guidance"
 is guidance scale 1, where diffusers skips classifier-free guidance and runs one model call per
 step instead of two; "with guidance" is 5. Writes step5_sdxl.json, with seconds per image and the
-CLIP score of every image, and two contact sheets of six prompts by step count.
+CLIP score of every image, and two contact sheets (JPEG) of six prompts by step count.
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ def main() -> None:
     scorer = t2i.ClipScorer()
     rows, images = t2i.run_grid(pipe, STEPS, GUIDANCES, SIZE, scorer)
     for g in GUIDANCES:
-        t2i.contact_sheet(images, STEPS, g, SHEET_PROMPTS, OUT / f"step5_sdxl_guidance{g:g}.png")
+        t2i.contact_sheet(images, STEPS, g, SHEET_PROMPTS, OUT / f"step5_sdxl_guidance{g:g}.jpg")
     result = {
         "model": REPO,
         "revision": REVISION,

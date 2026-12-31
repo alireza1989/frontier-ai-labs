@@ -5,8 +5,9 @@ Run with ./run.sh step6 on a machine with an NVIDIA GPU (it uses the Tier 1 envi
 SDXL-Turbo is SDXL distilled with adversarial diffusion distillation to sample in 1 to 4 steps, at
 512 x 512 pixels and with guidance off (its model card). It runs here at its native 512 pixels,
 at 1, 2, 4 and 8 steps and at step 5's 20 and 50, with guidance off (1) and on (5), on the same 20
-prompts and starting noise. The model card's license is a non-commercial research license.
-Writes step6_sdxl_turbo.json and two contact sheets.
+prompts and starting noise. The model card's license is Stability AI's non-commercial community
+license (sai-nc-community).
+Writes step6_sdxl_turbo.json and two contact sheets (JPEG).
 """
 
 from __future__ import annotations
@@ -32,7 +33,7 @@ def main() -> None:
     scorer = t2i.ClipScorer()
     rows, images = t2i.run_grid(pipe, STEPS, GUIDANCES, SIZE, scorer)
     for g in GUIDANCES:
-        t2i.contact_sheet(images, STEPS, g, SHEET_PROMPTS, OUT / f"step6_turbo_guidance{g:g}.png")
+        t2i.contact_sheet(images, STEPS, g, SHEET_PROMPTS, OUT / f"step6_turbo_guidance{g:g}.jpg")
     result = {
         "model": REPO,
         "revision": REVISION,

@@ -9,7 +9,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 ## Status
 
 - Tier 0 (steps 1 to 4) is written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026, in about 53 minutes for the four steps. Every check passed.
-- Tier 1 (steps 5 to 7) is not written yet. It needs one rented GPU.
+- Tier 1 (steps 5 to 7) is written and ran on 30 December 2026 on a rented Google Cloud spot machine with one NVIDIA L4 (24 GB), in about 47 minutes, for about $0.45 of GPU time with a first attempt that failed (`results/gpu_runs.json`).
 
 ## Hardware
 
@@ -36,7 +36,7 @@ On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own inde
 
 Step 2 downloads [MNIST](https://huggingface.co/datasets/ylecun/mnist) the first time it runs, pinned to a commit: two Parquet files, 18 MB in all. `datasets` keeps them in the usual Hugging Face cache (`~/.cache/huggingface`), and the step keeps the decoded images in `outputs/data/`, so later runs download and decode nothing. The lab reads MNIST with `datasets` rather than torchvision, so it doesn't need torchvision (NOTES.md has why).
 
-Tier 1 runs on rented hardware in its own environment, because its packages pin a different build of torch. The course pins Tier 1: diffusers 0.43.0, transformers 5.27.1, accelerate 1.16.0. Its setup script is not written yet.
+Tier 1 runs on a Linux machine with an NVIDIA GPU, in its own environment in `tier1/`: the lab's main environment takes torch's CPU build on Linux, and Tier 1 needs the CUDA build. `tier1/pyproject.toml` pins torch 2.16.0, torchvision 0.29.2, diffusers 0.43.0, transformers 5.27.1 and accelerate 1.16.0 (the course's versions), and `./run.sh step5` to `step7` run in it with `uv run --project tier1`. To rent the machine, copy the repo there, run a step and copy the results back, see `gpu/README.md` and `gpu/gcp.sh`. The models (SDXL base 1.0, SDXL-Turbo, CLIP ViT-L/14) and the MVTec AD capsule photos download from the Hugging Face Hub at pinned revisions, with no login.
 
 ## Starter and solution
 
@@ -214,27 +214,72 @@ What it leaves out: one teacher guidance, one student step count and one trainin
 
 #### Step 5 · Benchmark an open model
 
-Status: not run yet. Needs: one rented GPU. Run: `./run.sh step5`
+Status: ran on 30 December 2026 on one NVIDIA L4. Needs: one NVIDIA GPU with room for SDXL at 1,024 pixels (it ran on a 24 GB L4). Run: `./run.sh step5`
 
 Check: Fix the seed and the 20 prompts across all step counts so differences come from the steps alone.
 
+Stable Diffusion XL base 1.0 at its native 1,024 x 1,024 pixels, on 20 prompts I wrote (`solution/t2i.py`), at 4, 8, 20 and 50 steps, without guidance (scale 1, which skips classifier-free guidance) and with it (scale 5). Each prompt starts from the same noise at every setting. Quality is scored with CLIP (the cosine similarity of the image and its prompt under CLIP ViT-L/14, times 100), and I looked at the contact sheets.
+
+Result (`results/step5_sdxl.json`; median seconds per image on the L4, and the mean CLIP score of the 20 images with its standard deviation):
+
+| Steps | Without guidance: seconds | CLIP | With guidance 5: seconds | CLIP |
+|---|---|---|---|---|
+| 4 | 1.6 | 15.6 ± 3.8 | 2.4 | 24.4 ± 4.2 |
+| 8 | 2.4 | 20.3 ± 5.1 | 4.0 | 28.5 ± 2.9 |
+| 20 | 4.8 | 24.1 ± 4.1 | 8.7 | 28.0 ± 2.3 |
+| 50 | 10.9 | 24.7 ± 4.4 | 20.4 | 27.6 ± 2.1 |
+
+![SDXL with guidance 5: six prompts (rows) at 4, 8, 20 and 50 steps (columns)](results/step5_sdxl_guidance5.jpg)
+
+Guidance doubles the work per step (two model calls instead of one), and it matters more than the step count here: without it, even 50 steps score below guidance at 8. With guidance, CLIP stops rising at 8 steps, but the images do not: in the contact sheet, 4 steps gives textures with no objects, 8 steps gives recognisable but rough scenes, and 20 and 50 steps are clearly better, with 50 a little sharper than 20 (my reading of the sheets). CLIP measures whether the image matches the prompt, not how good it looks, so it saturates early. Some prompts fail at every step count: "a bunch of five ripe bananas" gives dozens of bananas, grey until 50 steps, and the chess board is distorted.
+
 #### Step 6 · Try a distilled checkpoint
 
-Status: not run yet. Needs: one rented GPU. Run: `./run.sh step6`
+Status: ran on 30 December 2026 on one NVIDIA L4. Needs: one NVIDIA GPU. Run: `./run.sh step6`
+
+SDXL-Turbo, SDXL distilled with adversarial diffusion distillation to sample in 1 to 4 steps, preferably at 512 x 512 pixels and with guidance off ([its model card](https://huggingface.co/stabilityai/sdxl-turbo)). It runs here at 512 pixels, at 1, 2, 4 and 8 steps and also at step 5's 20 and 50, with guidance off and on, on the same prompts and noise. Its license is Stability AI's non-commercial community license.
+
+Result (`results/step6_sdxl_turbo.json`):
+
+| Steps | Without guidance: seconds | CLIP | With guidance 5: seconds | CLIP |
+|---|---|---|---|---|
+| 1 | 0.32 | 28.1 ± 2.9 | 0.33 | 27.2 ± 3.3 |
+| 2 | 0.43 | 28.2 ± 2.9 | 0.44 | 27.1 ± 3.8 |
+| 4 | 0.62 | 28.7 ± 2.7 | 0.64 | 28.2 ± 3.0 |
+| 8 | 1.01 | 29.1 ± 2.6 | 1.05 | 28.5 ± 2.8 |
+| 20 | 2.21 | 28.9 ± 3.3 | 2.28 | 29.0 ± 3.0 |
+| 50 | 5.23 | 27.4 ± 2.6 | 5.32 | 28.1 ± 3.1 |
+
+![SDXL-Turbo without guidance: six prompts (rows) at 1, 2, 4, 8, 20 and 50 steps (columns)](results/step6_turbo_guidance1.jpg)
+
+One step of SDXL-Turbo, in 0.32 seconds, scores as high on CLIP as SDXL base with guidance at 8 steps in 4.0 seconds, and the images look as good or better at a glance (my reading). That is what distillation buys. Past its range it gets worse: at 20 and 50 steps the sheet shows oversharpened outlines and oversaturated colour, and CLIP falls at 50 steps. Guidance barely changes its time, unlike SDXL base's; at 512 pixels the doubled batch may fit in the GPU's spare capacity, but I did not check why. It does not help its score. The comparison is not like for like in size: SDXL-Turbo makes 512-pixel images and SDXL base 1,024-pixel ones, with four times as many pixels.
 
 #### Step 7 · Make synthetic data
 
-Status: not run yet. Needs: one rented GPU. Run: `./run.sh step7`
+Status: ran on 30 December 2026 on one NVIDIA L4. Needs: one NVIDIA GPU. Run: `./run.sh step7`
 
 Check: Test on real images only, never on generated ones, and keep the real training set identical with and without the synthetic images.
+
+The defect is a scratch on a pill capsule, from MVTec AD's capsule category (CC BY-NC-SA 4.0, the copy at `Voxel51/mvtec-ad` on the Hub, pinned): 242 photos of good capsules and 23 with a scratch. For each of five seeds, 13 scratches and 60 good photos are held out as the test set, and the classifier, a logistic regression on CLIP ViT-L/14 image features with balanced class weights, trains on the rest (10 scratches, 182 good) with and without 200 synthetic scratches. The synthetic images are made from that seed's good training photos only, with SDXL-Turbo in image-to-image mode at strength 0.5 and 2 steps (the model card's example settings), asked for "a long thin scratch". The real training and test sets are the same in both arms.
+
+Result (`results/step7_synthetic.json`, mean over the five seeds):
+
+| Training set | AUC on real test photos | Recall of real scratches at 0.5 | False alarms on good photos |
+|---|---|---|---|
+| Real only | 0.76 | 62% | 32% |
+| Real plus 200 synthetic scratches | 0.39 | 0% | 0% |
+
+![16 of the synthetic "scratched" capsules from the first seed](results/step7_synthetic_examples.jpg)
+
+The synthetic images made the classifier much worse, on every seed: with them it called every real test photo good, and its ranking fell below chance. The sheet shows why, I think: almost none of the generated capsules has a visible scratch. At strength 0.5 the model mostly redrew a clean capsule, and it changed the look of the photo (a smoother surface, a different background, one capsule with "PILL" written on it). So the 200 "defect" images taught the classifier that a generated look means defect and a real photo means good. A fair test of synthetic data would need images that show the defect, for example from inpainting a scratch onto a real photo, or a higher strength checked by eye; I did not try those.
 
 ## Lab checks
 
 The course's success criteria for the whole lab.
 
 - [x] A grid of samples by steps and guidance for your own model: `results/step3_steps_by_guidance.png`, with the FD of each cell in step 3's table.
-- [ ] A latency and quality table for the open model, distilled and not. Tier 1, not run.
-- [ ] A short verdict on whether synthetic images helped the classifier. Tier 1, not run.
+- [x] A latency and quality table for the open model, distilled and not. Steps 5 and 6, with CLIP as the quality score and my reading of the contact sheets.
+- [x] A short verdict on whether synthetic images helped the classifier. Step 7: they hurt it, because the generated images did not show the defect.
 
 ## Tests
 
@@ -255,6 +300,10 @@ The course's success criteria for the whole lab.
 | `step2_dit_mnist.json`, `.png` | Step 2 |
 | `step3_guidance.json`, `step3_guidance.png`, `step3_steps_by_guidance.png` | Step 3 |
 | `step4_distill.json`, `.png` | Step 4 |
+| `step5_sdxl.json`, `step5_sdxl_guidance1.jpg`, `step5_sdxl_guidance5.jpg` | Step 5 (L4) |
+| `step6_sdxl_turbo.json`, `step6_turbo_guidance1.jpg`, `step6_turbo_guidance5.jpg` | Step 6 (L4) |
+| `step7_synthetic.json`, `step7_synthetic_examples.jpg` | Step 7 (L4) |
+| `gpu_runs.json` | The GPU time and its cost, from my command log |
 
 The trained models are not in `results/`: step 2 saves the DiT and the classifier in `outputs/work/solution/`, which git ignores, and step 4 doesn't save its student.
 

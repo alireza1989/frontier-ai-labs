@@ -1,0 +1,9 @@
+{
+  "what": "The rented GPU time behind steps 5 to 7, written by hand from my command log (gpu/gcp.sh does not log it). The cost is the hours times the spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
+  "runs": [
+    {"date": "2026-12-30", "provider": "Google Cloud", "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)", "zone": "us-west1-a", "provisioning": "spot",
+     "created": "21:36", "deleted": "22:29", "timezone": "UTC-5", "hours": 0.88, "price_per_hour_usd": 0.5108, "cost_usd": 0.45,
+     "note": "includes a first attempt of all three steps that failed within 5 minutes (CLIP features in transformers 5 come from pooler_output); the same machine then ran steps 5, 6 and 7 in about 47 minutes"}
+  ],
+  "total_cost_usd": 0.45
+}

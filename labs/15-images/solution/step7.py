@@ -7,7 +7,7 @@ For each of five seeds (see synth.py): split MVTec AD's capsule photos into a re
 from that seed's good training photos with SDXL-Turbo; train the classifier on the real training
 set alone and on it plus the 200 synthetic images; score both on the real test set only. The real
 training set is the same in both arms (the brief's check). Writes step7_synthetic.json and a
-sheet of 16 synthetic images from the first seed.
+JPEG sheet of 16 synthetic images from the first seed.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ def main() -> None:
         s = synth.split(good, bad, seed)
         fake = synth.make_synthetic(s["train_good"], N_SYNTHETIC, seed)
         if seed == SEEDS[0]:
-            sheet(fake[:16], OUT / "step7_synthetic_examples.png")
+            sheet(fake[:16], OUT / "step7_synthetic_examples.jpg")
         x_real = f(s["train_good"]) + f(s["train_bad"])
         y_real = [0] * len(s["train_good"]) + [1] * len(s["train_bad"])
         x_test = f(s["test_good"]) + f(s["test_bad"])
@@ -82,7 +82,7 @@ def sheet(images, path: Path, cell: int = 160, cols: int = 8) -> None:
     for k, img in enumerate(images):
         out.paste(img.resize((cell, cell)), ((k % cols) * cell, (k // cols) * cell))
     path.parent.mkdir(parents=True, exist_ok=True)
-    out.save(path)
+    out.save(path, quality=85)
 
 
 if __name__ == "__main__":

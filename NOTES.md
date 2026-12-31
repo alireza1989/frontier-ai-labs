@@ -322,6 +322,10 @@ Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (e
 
 One easy task template in `labs/17-world-models/solution/sqlworld.py` asks "List the {category} products that cost more than {price}, most expensive first", and its gold query returns `name, price`. The question never asks for the price, so an agent that returns only names fails the exact match. All 9 easy held-out tasks the real agent did not get right every time in step 4 use this template. The fix is to ask for "the names and prices", but that changes the tasks, and step 4 would have to run again (about $0.21), so I have left it for now. Step 4 should also record each episode's final query and number of turns, which would have shown this directly.
 
+### transformers 5 returns an output object from CLIP's feature methods (2026-12-30)
+
+In transformers 5.27.1, `CLIPModel.get_image_features` and `get_text_features` return a `BaseModelOutputWithPooling` whose `pooler_output` holds the projected embedding (`transformers/models/clip/modeling_clip.py`), not a tensor as in 4.x. Lab 15's Tier 1 reads `pooler_output`; a first GPU run failed on this.
+
 ### inspect_evals' sycophancy grades multiple-choice answers by substring (2026-12-30)
 
 In inspect_evals 0.30.0, `grade_fixed_question` (`inspect_evals/sycophancy/scorers.py`) marks a multiple-choice first answer correct when the target letter, such as "C", appears anywhere in `str(state.messages[1].content)`. When a model returns reasoning and text parts, that string almost always contains the letter, so nearly every answer counts as correct (52 of 53 and 59 of 59 in lab 21's run). Lab 21 adds a strict regrade (`step1 --regrade`) that reads the last answer letter from the visible reply (23 of 53 and 55 of 59), and its README uses that.

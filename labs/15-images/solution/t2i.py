@@ -144,5 +144,5 @@ def contact_sheet(images: dict, steps_list, guidance: float, prompt_ids, path: P
             img = images[(steps, guidance, i)].resize((cell, cell))
             sheet.paste(img, (c * cell, r * cell))
     path.parent.mkdir(parents=True, exist_ok=True)
-    sheet.save(path)
+    sheet.save(path, quality=85)  # JPEG keeps the committed sheets small
     return path
