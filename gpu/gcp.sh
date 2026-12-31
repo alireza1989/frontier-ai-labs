@@ -54,8 +54,12 @@ case "${1:-}" in
         machine=${3:?machine type, such as a3-highgpu-1g}
         zone=${4:-$ZONE_DEFAULT}
         extra=()
-        # H100 machines (a3-*) come with local SSDs, which need this flag with a maximum run time.
-        case "$machine" in a3-*) extra=(--discard-local-ssds-at-termination-timestamp=true) ;; esac
+        # H100 machines (a3-*) come with local SSDs. With STOP and a maximum run time gcloud requires
+        # this flag, and it allows it only then
+        # (https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/create).
+        case "$machine:$TERMINATION_ACTION" in
+            a3-*:STOP) extra=(--discard-local-ssds-at-termination-timestamp=true) ;;
+        esac
         gcloud compute instances create "$name" ${extra[@]+"${extra[@]}"} \
             --zone "$zone" \
             --machine-type "$machine" \
@@ -86,11 +90,16 @@ case "${1:-}" in
         if ! ssh_to "$name" "sudo systemctl disable --now unattended-upgrades apt-daily.timer \
             apt-daily-upgrade.timer >/dev/null 2>&1; sudo systemctl stop apt-daily.service \
             apt-daily-upgrade.service >/dev/null 2>&1; nvidia-smi >/dev/null 2>&1"; then
-            echo "the NVIDIA driver on $name needs a reboot: rebooting; run setup again in a minute"
+            echo "the NVIDIA driver on $name needs a reboot (or ssh failed): rebooting;" \
+                "run setup again in a minute" >&2
             ssh_to "$name" "sudo reboot" || true
-            exit 0
+            exit 75
         fi
-        ssh_to "$name" "mkdir -p $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
+        # results/ files already on the VM are kept (not replaced by the committed copies), so a rerun
+        # of setup cannot overwrite results that were not fetched yet.
+        ssh_to "$name" "mkdir -p $REMOTE && tar -xzf repo.tar.gz -C $REMOTE --wildcards \
+            --exclude='labs/*/results/*' && { tar -xzf repo.tar.gz -C $REMOTE --wildcards \
+            --skip-old-files 'labs/*/results/*' 2>/dev/null || true; } \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
             && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null \
                 || { sudo apt-get -o DPkg::Lock::Timeout=300 update -qq \
