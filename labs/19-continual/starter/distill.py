@@ -19,11 +19,13 @@ over the vocabulary and averaged over the reply's tokens. The reply is treated a
 context (no gradient through the sampling), as in on-policy distillation.
 
 The teacher must not be the student's own current weights. In the first GPU run it was, and
-self-distillation collapsed within about 100 steps: the student learned to repeat one
-fragment until the length limit, the teacher (the same weights) did the same whatever its
-context said, and the loss fell to zero with nothing learned. A teacher that is a frozen copy
-of the starting weights cannot follow the student there. `reply_stats` measures how many
-sampled replies are degenerate in that way, so a collapse shows in the training log.
+self-distillation collapsed: by step 40 every sampled reply ran to the length limit (the log's
+mean reply length), the loss fell below 1e-7 by step 90, and the greedy replies saved at later
+checkpoints repeat one fragment. Nothing was learned. That the teacher, sharing the weights,
+repeated the same thing despite its context is an inference from the near-zero loss; its
+replies were not recorded. A teacher that is a frozen copy of the starting weights cannot be
+pulled along like that. `reply_stats` measures how many sampled replies are degenerate, so a
+collapse now shows in the training log.
 """
 
 from __future__ import annotations

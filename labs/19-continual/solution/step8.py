@@ -42,8 +42,8 @@ def collect(out) -> list[dict]:
 
     points = []
 
-    def add(source, method, label, p):
-        q = {"source": source, "method": method, "label": label}
+    def add(source, method, label, p, collapsed_run=False):
+        q = {"source": source, "method": method, "label": label, "collapsed_run": collapsed_run}
         q |= {"kl_forward": p["kl_forward"], "kl_reverse": p["kl_reverse"]}
         if "trivia_loss_increase" in p:
             q["trivia_loss_increase"] = p["trivia_loss_increase"]
@@ -54,20 +54,22 @@ def collect(out) -> list[dict]:
     s6 = load("step6_selfdistill.json")
     s7 = load("step7_sequence.json")
     s9 = load("step9_repair.json")
+    collapsed6 = {r["name"] for r in (s6["runs"] if s6 else []) if r.get("collapse")}
     for p in s6["points"] if s6 else []:
-        add("step6", p["run"], f"{p['run']} step {p['step']}", p)
+        add("step6", p["run"], f"{p['run']} step {p['step']}", p, p["run"] in collapsed6)
     for method, m in (s7["methods"] if s7 else {}).items():
+        collapsed7 = any(st.get("collapse") for st in m["stages"])
         for st in m["stages"]:
-            add("step7", method, f"{method} after {st['task']}", st)
+            add("step7", method, f"{method} after {st['task']}", st, collapsed7)
     for p in s9["points"] if s9 else []:
         add("step9", "repair", f"repair step {p['step']}", p)
     return points
 
 
 def fit_curve(x: list[float], y: list[float]) -> dict | None:
-    """Least-squares fit of y = a*x + b*x^2 (through the origin). Returns {"a", "b", "r2"},
-    where r2 is 1 - (residual sum of squares) / (sum of squares about the mean of y), or None
-    with fewer than three points."""
+    """Least-squares fit of y = a*x + b*x^2 (through the origin). Returns {"a", "b", "r2",
+    "rss", "tss"}: rss is the residual sum of squares, tss the sum of squares about the mean
+    of y, and r2 = 1 - rss / tss. None with fewer than three points."""
     # BEGIN SOLUTION
     import numpy as np
 
@@ -78,12 +80,23 @@ def fit_curve(x: list[float], y: list[float]) -> dict | None:
     (a, b), *_ = np.linalg.lstsq(design, ys, rcond=None)
     residual = ((ys - design @ np.array([a, b])) ** 2).sum()
     total = ((ys - ys.mean()) ** 2).sum()
-    return {"a": float(a), "b": float(b), "r2": float(1 - residual / total) if total else None}
+    r2 = float(1 - residual / total) if total else None
+    return {"a": float(a), "b": float(b), "r2": r2, "rss": float(residual), "tss": float(total)}
     # END SOLUTION
 
 
+def separate_curves_r2(pooled: dict | None, per_method: dict) -> float | None:
+    """R² of one curve per method, taken together: 1 - (the methods' residual sums of squares,
+    added) / (the pooled sum of squares about the mean). Comparable with the pooled R²."""
+    if pooled is None or not pooled["tss"] or any(f is None for f in per_method.values()):
+        return None
+    return 1 - sum(f["rss"] for f in per_method.values()) / pooled["tss"]
+
+
 def fits(points: list[dict]) -> dict:
-    """The pooled and per-method fits for every KL direction and forgetting measure."""
+    """For every KL direction and forgetting measure: one curve for all points, one curve per
+    method (and those taken together), and one curve for the points of runs that did not
+    collapse (the self-teacher runs collapsed; their points sit far from the rest)."""
     out = {}
     for kl in ("kl_forward", "kl_reverse"):
         for measure in MEASURES:
@@ -92,10 +105,17 @@ def fits(points: list[dict]) -> dict:
             for method in sorted({p["method"] for p in pts}):
                 mp = [p for p in pts if p["method"] == method]
                 per_method[method] = fit_curve([p[kl] for p in mp], [p[measure] for p in mp])
+            pooled = fit_curve([p[kl] for p in pts], [p[measure] for p in pts])
+            healthy = [p for p in pts if not p.get("collapsed_run")]
             out[f"{measure} vs {kl}"] = {
                 "points": len(pts),
-                "pooled": fit_curve([p[kl] for p in pts], [p[measure] for p in pts]),
+                "pooled": pooled,
                 "per_method": per_method,
+                "per_method_together_r2": separate_curves_r2(pooled, per_method),
+                "pooled_without_collapsed_runs": fit_curve(
+                    [p[kl] for p in healthy], [p[measure] for p in healthy]
+                ),
+                "points_without_collapsed_runs": len(healthy),
             }
     return out
 
@@ -122,16 +142,23 @@ def draw(points: list[dict], fitted: dict, path) -> None:
                         color=colors[method],
                         label=f"{method} ({source})",
                     )
-        fit = fitted[f"{measure} vs kl_forward"]["pooled"]
         xs = [p["kl_forward"] for p in points if measure in p]
-        if fit and xs:
-            grid = np.linspace(0, max(xs), 50)
-            r2 = f"R² {fit['r2']:.2f}" if fit["r2"] is not None else ""
-            ax.plot(grid, fit["a"] * grid + fit["b"] * grid**2, color=plot.INK, lw=1,
-                    label=f"one quadratic for all, {r2}")  # fmt: skip
+        curves = (
+            ("pooled", "one quadratic for all", "-"),
+            ("pooled_without_collapsed_runs", "one for runs that did not collapse", "--"),
+        )
+        for key, text, style in curves:
+            fit = fitted[f"{measure} vs kl_forward"][key]
+            if fit and xs:
+                grid = np.linspace(0, max(xs), 50)
+                r2 = f"R² {fit['r2']:.2f}" if fit["r2"] is not None else ""
+                ax.plot(grid, fit["a"] * grid + fit["b"] * grid**2, color=plot.INK, lw=1,
+                        linestyle=style, label=f"{text}, {r2}")  # fmt: skip
         ax.set_xlabel("KL(base || tuned), nats per token")
         ax.set_ylabel(label)
-    axes[0].legend(fontsize=6)
+    for ax, loc in zip(axes, ("upper right", "lower right"), strict=True):
+        if ax.get_legend_handles_labels()[0]:  # --smoke runs have no IFEval points
+            ax.legend(fontsize=6, loc=loc)
     plot.save(fig, path)
 
 
@@ -144,10 +171,19 @@ def main(argv: list[str] | None = None) -> None:
     if not points:
         raise SystemExit(f"No results from steps 6 or 7 in {out}. Run them first.")
     fitted = fits(points)
+
+    def r2(fit):
+        return f"{fit['r2']:.2f}" if fit and fit["r2"] is not None else "none"
+
     for name, f in fitted.items():
-        pooled = f["pooled"]["r2"] if f["pooled"] else None
-        per = {m: (v["r2"] if v else None) for m, v in f["per_method"].items()}
-        print(f"{name}: {f['points']} points, one curve R² {pooled}, per method {per}")
+        per = {m: r2(v) for m, v in f["per_method"].items()}
+        together = f["per_method_together_r2"]
+        print(
+            f"{name}: {f['points']} points, one curve R² {r2(f['pooled'])}, one curve without "
+            f"collapsed runs {r2(f['pooled_without_collapsed_runs'])} "
+            f"({f['points_without_collapsed_runs']} points), one per method together "
+            f"{'none' if together is None else f'{together:.2f}'}, per method {per}"
+        )
     draw(points, fitted, out / "step8_forgetting_law.png")
     result = {
         "smoke": args.smoke,

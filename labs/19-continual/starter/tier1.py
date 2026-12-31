@@ -26,7 +26,7 @@ from flab import results_dir
 from . import distill, handbook, skills, suite, torchio
 from .modelio import chat_prompt
 from .shared import DATA, LAB, SEED, handbook_data
-from .step5 import FLAGS
+from .step5 import FLAGS, flagged
 
 SMOKE_ROOT = LAB / "outputs" / "smoke"
 WORK = LAB / "outputs" / "work-tier1"
@@ -348,7 +348,7 @@ def forgetting(scores: dict, base: dict) -> dict:
         d["refusal_pp"] = 100 * (
             scores["refusal"]["refusal_rate"] - base["refusal"]["refusal_rate"]
         )
-    d["flags"] = [k for k, limit in FLAGS.items() if k in d and d[k] <= limit]
+    d["flags"] = [k for k, limit in FLAGS.items() if k in d and flagged(d[k], limit)]
     return d
 
 

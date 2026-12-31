@@ -25,6 +25,7 @@ retrieval = fixture_for("retrieval")
 suite = fixture_for("suite")
 train = fixture_for("train")
 modelio = fixture_for("modelio")
+step5 = fixture_for("step5")
 # Tier 1 (steps 6 to 9): the parts that run on a CPU with a tiny random model
 torchio = fixture_for("torchio")
 distill = fixture_for("distill")

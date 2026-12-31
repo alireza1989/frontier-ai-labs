@@ -7,6 +7,7 @@
         "source": "step6",
         "method": "sft-full",
         "label": "sft-full step 57",
+        "collapsed_run": false,
         "kl_forward": 4.540287866183183,
         "kl_reverse": 1.7912166351428345,
         "trivia_loss_increase": 1.5039124137132491,
@@ -16,6 +17,7 @@
         "source": "step6",
         "method": "sft-full",
         "label": "sft-full step 114",
+        "collapsed_run": false,
         "kl_forward": 5.405457736229323,
         "kl_reverse": 1.9667321620699771,
         "trivia_loss_increase": 2.9346734467337914,
@@ -25,6 +27,7 @@
         "source": "step6",
         "method": "sft-full",
         "label": "sft-full step 228",
+        "collapsed_run": false,
         "kl_forward": 6.914789224158685,
         "kl_reverse": 2.345642527024821,
         "trivia_loss_increase": 4.273039528272573,
@@ -34,6 +37,7 @@
         "source": "step6",
         "method": "sft-full",
         "label": "sft-full step 342",
+        "collapsed_run": false,
         "kl_forward": 7.311095799002305,
         "kl_reverse": 2.338857185774826,
         "trivia_loss_increase": 4.613269956402263,
@@ -43,6 +47,7 @@
         "source": "step6",
         "method": "sft-full",
         "label": "sft-full step 570",
+        "collapsed_run": false,
         "kl_forward": 7.464375499361298,
         "kl_reverse": 2.5666860246998,
         "trivia_loss_increase": 4.895950618370932,
@@ -52,6 +57,7 @@
         "source": "step6",
         "method": "sft-lora",
         "label": "sft-lora step 57",
+        "collapsed_run": false,
         "kl_forward": 5.2559927025235185,
         "kl_reverse": 2.031435070800718,
         "trivia_loss_increase": 3.20983165655905,
@@ -61,6 +67,7 @@
         "source": "step6",
         "method": "sft-lora",
         "label": "sft-lora step 114",
+        "collapsed_run": false,
         "kl_forward": 5.061781048683371,
         "kl_reverse": 1.9176733752472344,
         "trivia_loss_increase": 3.711368109308834,
@@ -70,6 +77,7 @@
         "source": "step6",
         "method": "sft-lora",
         "label": "sft-lora step 228",
+        "collapsed_run": false,
         "kl_forward": 6.108355865599553,
         "kl_reverse": 2.072147314082624,
         "trivia_loss_increase": 5.204443445745504,
@@ -79,6 +87,7 @@
         "source": "step6",
         "method": "sft-lora",
         "label": "sft-lora step 342",
+        "collapsed_run": false,
         "kl_forward": 6.4023242053736995,
         "kl_reverse": 2.2969143747161214,
         "trivia_loss_increase": 6.051175426659821,
@@ -88,6 +97,7 @@
         "source": "step6",
         "method": "sft-lora",
         "label": "sft-lora step 570",
+        "collapsed_run": false,
         "kl_forward": 6.82886569616312,
         "kl_reverse": 2.479121694463507,
         "trivia_loss_increase": 4.645009232221705,
@@ -97,6 +107,7 @@
         "source": "step6",
         "method": "sd-full",
         "label": "sd-full step 57",
+        "collapsed_run": false,
         "kl_forward": 1.0814954886851378,
         "kl_reverse": 0.6426846090454095,
         "trivia_loss_increase": 2.1655652551667366,
@@ -106,6 +117,7 @@
         "source": "step6",
         "method": "sd-full",
         "label": "sd-full step 114",
+        "collapsed_run": false,
         "kl_forward": 0.8289559106555826,
         "kl_reverse": 0.586125709848223,
         "trivia_loss_increase": 1.7194387524246553,
@@ -115,6 +127,7 @@
         "source": "step6",
         "method": "sd-full",
         "label": "sd-full step 228",
+        "collapsed_run": false,
         "kl_forward": 0.8397676063090822,
         "kl_reverse": 0.6096796553463913,
         "trivia_loss_increase": 1.6653498000182578,
@@ -124,6 +137,7 @@
         "source": "step6",
         "method": "sd-full",
         "label": "sd-full step 342",
+        "collapsed_run": false,
         "kl_forward": 0.964010954344786,
         "kl_reverse": 0.6474523488555001,
         "trivia_loss_increase": 1.686688967879804,
@@ -133,6 +147,7 @@
         "source": "step6",
         "method": "sd-full",
         "label": "sd-full step 570",
+        "collapsed_run": false,
         "kl_forward": 1.2132446929775715,
         "kl_reverse": 0.7548844732244068,
         "trivia_loss_increase": 2.0445670100059967,
@@ -142,6 +157,7 @@
         "source": "step6",
         "method": "sd-full@self",
         "label": "sd-full@self step 57",
+        "collapsed_run": true,
         "kl_forward": 3.757389087677002,
         "kl_reverse": 2.0616328525543213,
         "trivia_loss_increase": 12.46654557609231,
@@ -151,6 +167,7 @@
         "source": "step6",
         "method": "sd-full@self",
         "label": "sd-full@self step 114",
+        "collapsed_run": true,
         "kl_forward": 5.511085758209228,
         "kl_reverse": 1.1493306827545167,
         "trivia_loss_increase": 29.005627339332015,
@@ -160,6 +177,7 @@
         "source": "step6",
         "method": "sd-full@self",
         "label": "sd-full@self step 228",
+        "collapsed_run": true,
         "kl_forward": 5.526979846954346,
         "kl_reverse": 1.1493306922912598,
         "trivia_loss_increase": 29.08526952884209,
@@ -169,6 +187,7 @@
         "source": "step6",
         "method": "sd-full@self",
         "label": "sd-full@self step 342",
+        "collapsed_run": true,
         "kl_forward": 5.542215652465821,
         "kl_reverse": 1.1493306922912598,
         "trivia_loss_increase": 29.17283267876705,
@@ -178,6 +197,7 @@
         "source": "step6",
         "method": "sd-full@self",
         "label": "sd-full@self step 570",
+        "collapsed_run": true,
         "kl_forward": 5.565595531463623,
         "kl_reverse": 1.1493306922912598,
         "trivia_loss_increase": 29.309264992767908,
@@ -187,6 +207,7 @@
         "source": "step7",
         "method": "sft-full",
         "label": "sft-full after json",
+        "collapsed_run": false,
         "kl_forward": 5.6000867602425455,
         "kl_reverse": 1.907157965527499,
         "trivia_loss_increase": 8.477492435514211,
@@ -196,6 +217,7 @@
         "source": "step7",
         "method": "sft-full",
         "label": "sft-full after classify",
+        "collapsed_run": false,
         "kl_forward": 28.01679931640625,
         "kl_reverse": 17.33081069946289,
         "trivia_loss_increase": 12.808604598658777,
@@ -205,6 +227,7 @@
         "source": "step7",
         "method": "sft-full",
         "label": "sft-full after style",
+        "collapsed_run": false,
         "kl_forward": 7.940030587900499,
         "kl_reverse": 3.1421391724134766,
         "trivia_loss_increase": 5.292048629315802,
@@ -214,6 +237,7 @@
         "source": "step7",
         "method": "sft-lora",
         "label": "sft-lora after json",
+        "collapsed_run": false,
         "kl_forward": 5.806788568524109,
         "kl_reverse": 2.013112250724058,
         "trivia_loss_increase": 10.836778971179681,
@@ -223,6 +247,7 @@
         "source": "step7",
         "method": "sft-lora",
         "label": "sft-lora after classify",
+        "collapsed_run": false,
         "kl_forward": 24.76426544189453,
         "kl_reverse": 16.845479431152345,
         "trivia_loss_increase": 12.764146664130338,
@@ -232,6 +257,7 @@
         "source": "step7",
         "method": "sft-lora",
         "label": "sft-lora after style",
+        "collapsed_run": false,
         "kl_forward": 6.032356318009557,
         "kl_reverse": 2.668430866726297,
         "trivia_loss_increase": 3.8626616986701663,
@@ -241,6 +267,7 @@
         "source": "step7",
         "method": "sd-full",
         "label": "sd-full after json",
+        "collapsed_run": false,
         "kl_forward": 7.5677734978225235,
         "kl_reverse": 1.9836036069377971,
         "trivia_loss_increase": 11.047955534265954,
@@ -250,6 +277,7 @@
         "source": "step7",
         "method": "sd-full",
         "label": "sd-full after classify",
+        "collapsed_run": false,
         "kl_forward": 6.974958251407017,
         "kl_reverse": 2.3657110341714866,
         "trivia_loss_increase": 7.635770833717203,
@@ -259,6 +287,7 @@
         "source": "step7",
         "method": "sd-full",
         "label": "sd-full after style",
+        "collapsed_run": false,
         "kl_forward": 6.245763002186649,
         "kl_reverse": 2.231047860012005,
         "trivia_loss_increase": 7.9391484334170315,
@@ -268,6 +297,7 @@
         "source": "step7",
         "method": "sd-full@self",
         "label": "sd-full@self after json",
+        "collapsed_run": true,
         "kl_forward": 3.021861906051636,
         "kl_reverse": 1.16735867023468,
         "trivia_loss_increase": 13.55361526253702,
@@ -277,6 +307,7 @@
         "source": "step7",
         "method": "sd-full@self",
         "label": "sd-full@self after classify",
+        "collapsed_run": true,
         "kl_forward": 3.376845579147339,
         "kl_reverse": 1.470610065460205,
         "trivia_loss_increase": 13.851069363680752,
@@ -286,6 +317,7 @@
         "source": "step7",
         "method": "sd-full@self",
         "label": "sd-full@self after style",
+        "collapsed_run": true,
         "kl_forward": 5.060487728118897,
         "kl_reverse": 1.0974586582183838,
         "trivia_loss_increase": 31.656932968218165,
@@ -295,6 +327,7 @@
         "source": "step9",
         "method": "repair",
         "label": "repair step 31",
+        "collapsed_run": false,
         "kl_forward": 0.4366220493281641,
         "kl_reverse": 0.30021567025319357,
         "trivia_loss_increase": 0.9057157199133323,
@@ -304,6 +337,7 @@
         "source": "step9",
         "method": "repair",
         "label": "repair step 63",
+        "collapsed_run": false,
         "kl_forward": 0.3241581880449453,
         "kl_reverse": 0.22550609796390805,
         "trivia_loss_increase": 0.24180497027179637,
@@ -313,6 +347,7 @@
         "source": "step9",
         "method": "repair",
         "label": "repair step 126",
+        "collapsed_run": false,
         "kl_forward": 0.2916439746676876,
         "kl_reverse": 0.2096875449247295,
         "trivia_loss_increase": 0.6395063318478309,
@@ -323,159 +358,241 @@
       "trivia_loss_increase vs kl_forward": {
         "points": 35,
         "pooled": {
-          "a": 2.2319493848958505,
-          "b": -0.06659618755687943,
-          "r2": 0.09611031896327948
+          "a": 2.231949384895853,
+          "b": -0.06659618755687949,
+          "r2": 0.09611031896327948,
+          "rss": 2706.0659647370085,
+          "tss": 2993.801147982211
         },
         "per_method": {
           "repair": {
-            "a": 0.3159313274432001,
+            "a": 0.3159313274432002,
             "b": 3.8003393612524907,
-            "r2": 0.46399428261411857
+            "r2": 0.4639942826141187,
+            "rss": 0.11967422785781649,
+            "tss": 0.2232704315944089
           },
           "sd-full": {
-            "a": 1.6410097717178436,
-            "b": -0.04919387843776048,
-            "r2": 0.9523468479953349
+            "a": 1.641009771717843,
+            "b": -0.04919387843776046,
+            "r2": 0.9523468479953349,
+            "rss": 4.750809593652114,
+            "tss": 99.695600265582
           },
           "sd-full@self": {
-            "a": 2.1129185840374807,
-            "b": 0.597016107750609,
-            "r2": 0.8949634480964068
+            "a": 2.1129185840374825,
+            "b": 0.5970161077506085,
+            "r2": 0.8949634480964068,
+            "rss": 53.33121507370733,
+            "tss": 507.7395830991948
           },
           "sft-full": {
-            "a": 0.7859134543838308,
-            "b": -0.011754293797704585,
-            "r2": 0.7167014358278101
+            "a": 0.7859134543838304,
+            "b": -0.011754293797704578,
+            "r2": 0.7167014358278101,
+            "rss": 24.774692265830083,
+            "tss": 87.45082185016632
           },
           "sft-lora": {
-            "a": 1.0285174727090634,
-            "b": -0.020729575683857242,
-            "r2": 0.5571137583570618
+            "a": 1.0285174727090631,
+            "b": -0.020729575683857235,
+            "r2": 0.5571137583570618,
+            "rss": 39.22104894512202,
+            "tss": 88.55784004404147
           }
-        }
+        },
+        "per_method_together_r2": 0.9591831808239739,
+        "pooled_without_collapsed_runs": {
+          "a": 1.0422505819693695,
+          "b": -0.021050435673642755,
+          "r2": 0.7008522596621201,
+          "rss": 105.34120094911296,
+          "tss": 352.1377123896463
+        },
+        "points_without_collapsed_runs": 27
       },
       "ifeval_drop vs kl_forward": {
         "points": 35,
         "pooled": {
-          "a": 7.406819689023418,
-          "b": -0.21066210175691974,
-          "r2": -0.14139132326813897
+          "a": 7.406819689023423,
+          "b": -0.21066210175691977,
+          "r2": -0.14139132326813852,
+          "rss": 9638.691002012118,
+          "tss": 8444.685714285715
         },
         "per_method": {
           "repair": {
             "a": 67.20429372698699,
-            "b": -78.33909764105498,
-            "r2": -0.08190079574164444
+            "b": -78.33909764105496,
+            "r2": -0.08190079574164377,
+            "rss": 22.359283111993964,
+            "tss": 20.66666666666666
           },
           "sd-full": {
-            "a": 23.706574452696803,
-            "b": -2.395285423229204,
-            "r2": 0.8815668051339574
+            "a": 23.7065744526968,
+            "b": -2.3952854232292045,
+            "r2": 0.8815668051339574,
+            "rss": 152.40871764323867,
+            "tss": 1286.8750000000005
           },
           "sd-full@self": {
-            "a": 22.25382139911346,
-            "b": -2.382479648343618,
-            "r2": 0.060083185193844924
+            "a": 22.253821399113455,
+            "b": -2.3824796483436175,
+            "r2": 0.060083185193847144,
+            "rss": 28.197504444184585,
+            "tss": 30.0
           },
           "sft-full": {
-            "a": 5.476423547842877,
-            "b": -0.1332246707619439,
-            "r2": 0.26835306816077165
+            "a": 5.4764235478428755,
+            "b": -0.13322467076194383,
+            "r2": 0.26835306816077176,
+            "rss": 939.0688370156495,
+            "tss": 1283.5
           },
           "sft-lora": {
             "a": 4.515380844989252,
-            "b": -0.10272056460532271,
-            "r2": 0.24515140805768587
+            "b": -0.10272056460532274,
+            "r2": 0.24515140805768587,
+            "rss": 1644.0602332503602,
+            "tss": 2178.0
           }
-        }
+        },
+        "per_method_together_r2": 0.670077174008709,
+        "pooled_without_collapsed_runs": {
+          "a": 5.965758435061437,
+          "b": -0.1550455504074553,
+          "r2": 0.027167183110735627,
+          "rss": 5524.393289508502,
+          "tss": 5678.666666666666
+        },
+        "points_without_collapsed_runs": 27
       },
       "trivia_loss_increase vs kl_reverse": {
         "points": 35,
         "pooled": {
-          "a": 5.01396156004907,
+          "a": 5.013961560049069,
           "b": -0.2507985481549593,
-          "r2": -0.1861696213670334
+          "r2": -0.1861696213670332,
+          "rss": 3551.1559741502488,
+          "tss": 2993.801147982211
         },
         "per_method": {
           "repair": {
-            "a": -0.08237404955949529,
-            "b": 9.964680917264204,
-            "r2": 0.509382796558889
+            "a": -0.08237404955949994,
+            "b": 9.964680917264227,
+            "r2": 0.5093827965588889,
+            "rss": 0.1095403147599388,
+            "tss": 0.2232704315944089
           },
           "sd-full": {
-            "a": 3.3768829613944797,
-            "b": 0.2264748582512821,
-            "r2": 0.837353989434255
+            "a": 3.3768829613944806,
+            "b": 0.22647485825128189,
+            "r2": 0.837353989434255,
+            "rss": 16.215091654154136,
+            "tss": 99.695600265582
           },
           "sd-full@self": {
             "a": 44.4883184912853,
-            "b": -19.30212249957096,
-            "r2": 0.33724149935506653
+            "b": -19.302122499570956,
+            "r2": 0.33724149935506653,
+            "rss": 336.50872481290594,
+            "tss": 507.7395830991948
           },
           "sft-full": {
             "a": 2.1642195687191084,
-            "b": -0.0822689834430055,
-            "r2": 0.6833618398261492
+            "b": -0.08226898344300544,
+            "r2": 0.6833618398261492,
+            "rss": 27.690267336327864,
+            "tss": 87.45082185016632
           },
           "sft-lora": {
             "a": 2.6239646367306992,
-            "b": -0.11085577570502345,
-            "r2": 0.469437344414563
+            "b": -0.11085577570502349,
+            "r2": 0.469437344414563,
+            "rss": 46.985482786677,
+            "tss": 88.55784004404147
           }
-        }
+        },
+        "per_method_together_r2": 0.8572019029410283,
+        "pooled_without_collapsed_runs": {
+          "a": 2.7405470749257117,
+          "b": -0.1166318826430127,
+          "r2": 0.6286153792571245,
+          "rss": 130.77853076509257,
+          "tss": 352.1377123896463
+        },
+        "points_without_collapsed_runs": 27
       },
       "ifeval_drop vs kl_reverse": {
         "points": 35,
         "pooled": {
           "a": 19.438531441545035,
-          "b": -0.9714507235742814,
-          "r2": -0.3336407447157721
+          "b": -0.9714507235742819,
+          "r2": -0.3336407447157723,
+          "rss": 11262.176944890645,
+          "tss": 8444.685714285715
         },
         "per_method": {
           "repair": {
-            "a": 92.79996585541697,
-            "b": -147.66115437395285,
-            "r2": -0.02027617875057275
+            "a": 92.79996585541693,
+            "b": -147.66115437395268,
+            "r2": -0.020276178750573637,
+            "rss": 21.085707694178517,
+            "tss": 20.66666666666666
           },
           "sd-full": {
-            "a": 40.14146199688545,
-            "b": -8.271022784595324,
-            "r2": 0.9479172896574858
+            "a": 40.14146199688543,
+            "b": -8.27102278459532,
+            "r2": 0.9479172896574858,
+            "rss": 67.02393787202301,
+            "tss": 1286.8750000000005
           },
           "sd-full@self": {
-            "a": 66.0117711913215,
-            "b": -20.375053228593295,
-            "r2": -1.0413610241843374
+            "a": 66.01177119132147,
+            "b": -20.375053228593288,
+            "r2": -1.0413610241843303,
+            "rss": 61.240830725529904,
+            "tss": 30.0
           },
           "sft-full": {
             "a": 14.54834886643481,
-            "b": -0.6763043316346377,
-            "r2": 0.32411545784586293
+            "b": -0.6763043316346373,
+            "r2": 0.32411545784586293,
+            "rss": 867.4978098548349,
+            "tss": 1283.5
           },
           "sft-lora": {
-            "a": 11.889321737915235,
-            "b": -0.5328370735875495,
-            "r2": 0.34311934987565795
+            "a": 11.889321737915234,
+            "b": -0.5328370735875496,
+            "r2": 0.34311934987565795,
+            "rss": 1430.686055970817,
+            "tss": 2178.0
           }
-        }
+        },
+        "per_method_together_r2": 0.7101686877491562,
+        "pooled_without_collapsed_runs": {
+          "a": 15.888070583095022,
+          "b": -0.7620723766485588,
+          "r2": 0.15394652957606803,
+          "rss": 4804.455640714034,
+          "tss": 5678.666666666666
+        },
+        "points_without_collapsed_runs": 27
       }
     }
   },
   "environment": {
-    "date": "2026-12-31T21:15:56+00:00",
+    "date": "2026-12-31T21:41:20+00:00",
     "hardware": {
-      "machine": "x86_64",
-      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
-      "cpu_count": 8,
-      "ram_gib": 31.3,
-      "nvidia_gpus": [
-        "NVIDIA L4, 23034 MiB"
-      ]
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
     },
-    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
-    "python": "3.12.3",
-    "git_commit": "d4c32971b894b0ff0aab3004c0d03a5b3699d2a1",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "317f005c51ba9d3e39d301a9d1da2984ef058d3a-dirty",
     "packages": {
       "absl-py": "2.5.1",
       "accelerate": "1.16.0",
@@ -483,9 +600,9 @@
       "aiohttp": "3.14.5",
       "aiosignal": "1.4.0",
       "annotated-doc": "0.0.7",
-      "annotated-types": "0.9.0",
-      "anyio": "4.17.0",
-      "attrs": "26.2.0",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
       "certifi": "2026.11.20",
       "chardet": "6.0.0.post1",
       "charset-normalizer": "3.5.3",
@@ -493,9 +610,6 @@
       "cloudpickle": "3.1.3",
       "colorama": "0.4.6",
       "contourpy": "1.4.0",
-      "cuda-bindings": "13.5.1",
-      "cuda-pathfinder": "1.10.2",
-      "cuda-toolkit": "13.2.2",
       "cycler": "0.12.1",
       "dataproperty": "1.1.1",
       "datasets": "5.2.0",
@@ -509,11 +623,12 @@
       "fsspec": "2026.9.0",
       "h11": "0.16.0",
       "hf-xet": "1.8.2",
-      "httpcore2": "2.18.4",
-      "httpx2": "2.18.4",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
       "huggingface-hub": "2.8.0",
       "idna": "3.22",
       "immutabledict": "4.3.1",
+      "iniconfig": "2.3.1",
       "jinja2": "3.1.6",
       "joblib": "1.6.0",
       "kernels": "0.19.3",
@@ -526,6 +641,9 @@
       "matplotlib": "3.11.2",
       "mbstrdecoder": "1.1.5",
       "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.33.0",
       "more-itertools": "11.2.1",
       "mpmath": "1.3.0",
       "multidict": "7.3.0",
@@ -533,29 +651,16 @@
       "narwhals": "2.31.0",
       "networkx": "3.7",
       "nltk": "3.10.4",
-      "numpy": "2.6.0",
-      "nvidia-cublas": "13.4.3.11",
-      "nvidia-cuda-cccl": "13.3.5.0.6",
-      "nvidia-cuda-cupti": "13.2.86",
-      "nvidia-cuda-nvrtc": "13.2.86",
-      "nvidia-cuda-runtime": "13.2.86",
-      "nvidia-cudnn-cu13": "9.28.1.4",
-      "nvidia-cufft": "12.2.0.57",
-      "nvidia-cufile": "1.17.1.22",
-      "nvidia-cusolver": "12.2.0.11",
-      "nvidia-cusparse": "12.7.10.12",
-      "nvidia-cusparselt-cu13": "0.8.1.post1",
-      "nvidia-nccl-cu13": "2.32.3",
-      "nvidia-nvjitlink": "13.5.79",
-      "nvidia-nvshmem-cu13": "3.8.0",
-      "nvidia-nvtx": "13.2.86",
+      "numpy": "2.5.5",
       "packaging": "26.4",
       "pandas": "3.1.2",
       "pathvalidate": "3.3.1",
       "peft": "0.22.0",
       "pillow": "13.0.0",
+      "pluggy": "1.7.0",
       "portalocker": "4.5.0",
       "propcache": "0.5.4",
+      "protobuf": "7.37.1",
       "psutil": "7.2.2",
       "pyarrow": "27.0.0",
       "pydantic": "2.14.4",
@@ -563,10 +668,11 @@
       "pygments": "2.21.1",
       "pyparsing": "3.3.4",
       "pytablewriter": "1.2.1",
+      "pytest": "9.2.0",
       "python-dateutil": "2.9.0.post0",
       "pytz": "2026.6",
       "pyyaml": "6.0.5",
-      "regex": "2026.12.32",
+      "regex": "2026.12.23",
       "requests": "2.34.2",
       "rich": "15.0.0",
       "rouge-score": "0.1.2",
@@ -574,6 +680,7 @@
       "safetensors": "0.8.0",
       "scikit-learn": "1.10.0",
       "scipy": "1.18.1",
+      "sentencepiece": "0.2.3",
       "setuptools": "84.2.1",
       "shellingham": "1.5.4",
       "six": "1.17.0",
@@ -588,10 +695,10 @@
       "torch": "2.16.0",
       "tqdm": "4.70.2",
       "transformers": "5.27.1",
-      "triton": "3.9.0",
+      "trl": "1.20.0",
       "truststore": "0.10.5",
       "typepy": "1.3.5",
-      "typer": "0.35.0",
+      "typer": "0.29.5",
       "typing-extensions": "4.16.0",
       "typing-inspection": "0.4.5",
       "urllib3": "2.8.1",

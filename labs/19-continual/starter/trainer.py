@@ -210,18 +210,19 @@ def train_run(
     model = _build(spec, init, run_dir, dev)
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.AdamW(params, lr=spec.lr, weight_decay=0.0)
-    step, log, seconds = 0, [], 0.0
+    step, log, seconds, window = 0, [], 0.0, []
     resume = _resume_folder(run_dir)
     if resume:
         state = torch.load(resume / "state.pt", map_location=dev, weights_only=False)
         opt.load_state_dict(state["optimizer"])
         step, log, seconds = state["step"], state["log"], state["seconds"]
+        window = state.get("window", [])  # reply statistics since the last log entry
         print(f"   resuming {spec.name} at step {step}", flush=True)
     meta = {"params": spec.params, "init": str(init), "spec": asdict(spec)}
     if spec.loss == "sd" and spec.teacher != "self" and teacher is None:
         raise ValueError(f"spec.teacher is {spec.teacher!r} but no teacher was given")
     teacher_model = model if spec.teacher == "self" else (teacher() if teacher else None)
-    stops, window, collapsed = stop_ids(tokenizer), [], None
+    stops, collapsed = stop_ids(tokenizer), None
     batches = batch_order(len(examples), spec.batch, spec.steps, spec.seed)
     tic, last_save = time.perf_counter() - seconds, time.perf_counter()
     model.train()
@@ -266,6 +267,7 @@ def train_run(
                 "optimizer": opt.state_dict(),
                 "step": step,
                 "log": log,
+                "window": window,
                 "seconds": time.perf_counter() - tic,
             }
             _save(model, run_dir / "last", meta | {"step": step}, state)

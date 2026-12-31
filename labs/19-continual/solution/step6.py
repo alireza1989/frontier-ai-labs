@@ -103,9 +103,9 @@ def matched(points: list[dict], target: str = "sd-full") -> list[dict]:
 
     Checkpoints that learned nothing (0% held out) are left out: every run starts at 0%, so
     there is no single point to compare with. The committed step6_selfdistill.json was written
-    before both rules: its rows at 0% compare nothing, and its sft-lora numbers at 7% joined
-    the untouched model to the 4-pass checkpoint instead of the 2-pass one (README has the
-    corrected values).
+    before both rules, when each run's (accuracy, value) pairs were sorted: its rows at 0%
+    compare nothing, and its sft-lora row at 7% mixes values from the wrong checkpoints, a
+    different one of the three points at 0% for each column (README has the corrected values).
     """
     runs = sorted({p["run"] for p in points} - {target})
     rows = []

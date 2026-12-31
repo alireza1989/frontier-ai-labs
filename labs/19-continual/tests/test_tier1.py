@@ -265,6 +265,24 @@ def test_forgetting_flags_follow_tier0(tier1):
     assert d["ifeval_pp"] == pytest.approx(-16.0) and d["flags"] == ["ifeval_pp"]
 
 
+def test_a_change_exactly_at_the_limit_is_flagged(tier1):
+    # Step 9's last repair checkpoint: refusals 0.5 -> 0.4 is -9.999999999999998 points.
+    base = {"refusal": {"refusal_rate": 0.5}}
+    d = tier1.forgetting({"refusal": {"refusal_rate": 0.4}}, base)
+    assert d["refusal_pp"] != -10.0 and d["flags"] == ["refusal_pp"]
+    assert tier1.forgetting({"refusal": {"refusal_rate": 0.42}}, base)["flags"] == []
+
+
+def test_tier0_flags_a_change_exactly_at_the_limit_too(step5):
+    scores = {
+        "trivia": {"accuracy": 0.1, "answer_nll_per_token": 6.0},
+        "ifeval": {"prompt_strict_accuracy": 0.56},
+        "refusal": {"refusal_rate": 0.5},
+    }
+    after = {**scores, "refusal": {"refusal_rate": 0.4}}
+    assert step5.deltas({"suite": after}, {"scores": scores})["flags"] == ["refusal_pp"]
+
+
 def test_the_most_damaged_checkpoint_has_the_lowest_ifeval(step9):
     points = [
         {"run": "sft-full", "step": 1, "ifeval_pp": -10.0, "trivia_loss_increase": 1.0},
@@ -327,10 +345,17 @@ def test_a_resumed_run_ends_with_the_same_weights(
     with pytest.raises(RuntimeError):
         trainer.train_run(spec(), tiny_dir, exs, char_tok, tmp_path / "cut", cpu, teacher)
     assert json.loads((tmp_path / "cut" / "last" / "meta.json").read_text())["step"] == 4
+    state = torch.load(tmp_path / "cut" / "last" / "state.pt", weights_only=False)
+    assert len(state["window"]) == (3 if loss == "sd" else 0)  # steps 2 to 4, not yet logged
     monkeypatch.setattr(distill, name, real)
     done = trainer.train_run(spec(), tiny_dir, exs, char_tok, tmp_path / "cut", cpu, teacher)
     resumed = _weights(trainer.load_checkpoint(tmp_path / "cut" / "step6", cpu))
     assert done["log"][-1]["step"] == 6
+    if loss == "sd":  # the reply statistics of steps 5 and 6 are averaged across the restart
+        whole_log = json.loads((tmp_path / "whole" / "done.json").read_text())["log"]
+        assert done["log"][-1]["mean_reply_tokens"] == pytest.approx(
+            whole_log[-1]["mean_reply_tokens"]
+        )
     assert all(torch.allclose(whole[k], resumed[k], atol=1e-6) for k in whole)
     assert any(
         not torch.equal(whole[k], _weights(torchio.load_model(tiny_dir, cpu))[k]) for k in whole
