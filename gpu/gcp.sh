@@ -24,6 +24,7 @@ IMAGE_FAMILY=common-cu129-ubuntu-2404-nvidia-580 # NVIDIA driver 580, CUDA 12.9
 IMAGE_PROJECT=deeplearning-platform-release
 DISK_GB=${DISK_GB:-200}
 MAX_RUN=${MAX_RUN:-12h}
+PROVISIONING=${PROVISIONING:-SPOT} # STANDARD for an on-demand VM that Google won't take back
 REMOTE=frontier-ai-labs
 
 zone_of() {
@@ -44,7 +45,7 @@ case "${1:-}" in
         gcloud compute instances create "$name" \
             --zone "$zone" \
             --machine-type "$machine" \
-            --provisioning-model SPOT \
+            --provisioning-model "$PROVISIONING" \
             --instance-termination-action DELETE \
             --max-run-duration "$MAX_RUN" \
             --maintenance-policy TERMINATE \
