@@ -60,6 +60,9 @@ case "${1:-}" in
         case "$machine:$TERMINATION_ACTION" in
             a3-*:STOP) extra=(--discard-local-ssds-at-termination-timestamp=true) ;;
         esac
+        # NESTED=1: nested virtualization (KVM inside the VM), for steps that run VMs in Docker
+        # (lab 14's OSWorld desktops); Google allows it on Intel machine types such as A2.
+        if [ "${NESTED:-0}" = 1 ]; then extra+=(--enable-nested-virtualization); fi
         gcloud compute instances create "$name" ${extra[@]+"${extra[@]}"} \
             --zone "$zone" \
             --machine-type "$machine" \

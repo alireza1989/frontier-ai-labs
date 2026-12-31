@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-The free parts of Tier 0 ran on my M1 Pro (16 GB): the site and its 15 tasks (step 1), the agent loop with a scripted model (step 2), the Harbor task set with its oracle in Docker (step 4), the attack and defence harness with a scripted agent (steps 5 and 6), and the document track with the local parser MinerU (steps 7 to 9). On 29 December 2026, on my new Mac (M5 Pro, 48 GB), `claude-haiku-5-5` drove the agents in steps 3, 5 and 6 and was the large model in step 9, for at least $1.02 recorded (step 3 $0.43, step 5 $0.36, step 6 at least $0.23, step 9 $0.002); with step 6's 30 unrecorded normal-task runs it was probably about $1.11, an estimate at step 6's own cost per run, plus $0.40 for a first run of step 3 with a crash-recording bug (`results/dev_runs.json`). Tier 1 and Tier 2 need GPUs and are not written.
+The free parts of Tier 0 ran on my M1 Pro (16 GB): the site and its 15 tasks (step 1), the agent loop with a scripted model (step 2), the Harbor task set with its oracle in Docker (step 4), the attack and defence harness with a scripted agent (steps 5 and 6), and the document track with the local parser MinerU (steps 7 to 9). On 29 December 2026, on my new Mac (M5 Pro, 48 GB), `claude-haiku-5-5` drove the agents in steps 3, 5 and 6 and was the large model in step 9, for at least $1.02 recorded (step 3 $0.43, step 5 $0.36, step 6 at least $0.23, step 9 $0.002); with step 6's 30 unrecorded normal-task runs it was probably about $1.11, an estimate at step 6's own cost per run, plus $0.40 for a first run of step 3 with a crash-recording bug (`results/dev_runs.json`). Tier 1 (steps 10 and 11) is written for one rented A100 40 GB and has not run yet. Tier 2 is not written.
 
 Where this differs from the brief:
 - The sites are my own (a shop, a forum and an account page, in `solution/site.py`), not WebArena. WebArena's images are tens of gigabytes. Nothing here says how the agents do on WebArena.
@@ -22,7 +22,7 @@ Where this differs from the brief:
 |---|---|---|
 | Tier 0 | A laptop with Docker, some free disk for the Docker images and the Chromium download, and $20 to $60 of API credit. | $20–60 in API calls, about 14 hours |
 | Document track | A laptop, plus API credit for the frontier vision model. | $0–20 |
-| Tier 1 | One rented H100. | about 10 GPU-hours, $20–50 |
+| Tier 1 | One rented H100. I wrote it for one A100 40 GB on a VM with nested virtualization (KVM) and Docker, plus up to $5 of API calls from a laptop for step 11. | about 10 GPU-hours, $20–50 |
 | Tier 2 | Not stated in the course. | not given |
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
@@ -47,7 +47,7 @@ Dependency group `documents`: mineru 4.5.0, paddleocr 3.8.0, openai 2.54.0.
 
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): web-arena-x/webarena (its environment_docker guide sets up the sites); Playwright MCP (`npx @playwright/mcp@latest`, needs Node.js).
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: vllm 0.35.0, and OSWorld's VM harness. Their setup scripts are not written yet.
+Tier 1 runs on a rented Linux machine with an NVIDIA GPU, in three environments. The agent runs in this lab's own environment (group `web`), the same code as Tier 0. vLLM runs in `tier1-vllm/` (vLLM 0.36.0, torch 2.14.0, transformers 5.27.1; the course names vllm 0.35.0, see NOTES.md). OSWorld runs in its own environment, from its `uv.lock` at the pinned commit, which `./run.sh step11 setup` clones into `outputs/osworld/`. `./run.sh tier1-setup` installs all three. Tier 2's setup is not written.
 
 Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
 
@@ -131,19 +131,56 @@ Status: small parser ran; the large model (`claude-haiku-5-5`) and the routing r
 
 Course check: PaddleOCR-VL-1.8 came out on 3 December 2026; the model card links its usage guide. MinerU's CLI converts a PDF with `mineru-kit parse file.pdf -o file.md`.
 
-### Tier 1 · One rented H100
+### Tier 1 · One rented GPU
+
+The brief asks for one H100. I wrote Tier 1 for one A100 40 GB (Google Cloud's `a2-highgpu-1g`, $2.20 an hour on spot on 29 December 2026), because the open model I picked fits in 40 GB with room for long prompts with several screenshots. Step 11 also needs KVM for OSWorld's desktops, so the VM must be created with nested virtualization, and Docker. My estimate for the whole tier, setup included, is about 3.5 machine-hours (about $8 on spot). That is a guess from the step counts and waits below, not a measurement.
+
+The open model is `mPLUG/GUI-Owl-1.5-8B-Instruct`, one of the two the brief names (GUI-Owl-1.5), in its 8B size and pinned to a commit of its Hugging Face repo. It is public and not gated, so no Hugging Face token is needed. The brief's other choice, OpenCUA-32B, needs an 80 GB GPU (NOTES.md says more). vLLM serves the model on the machine itself, and the agent asks it in the prompt format of the model's own cookbook: a short "Action:" line and one tool call, with click positions on a 0 to 1000 scale (`solution/owl.py`).
+
+Commands, on the GPU machine, in order:
+
+```bash
+./run.sh tier1-smoke   # installs everything, then a short run of both steps on the GPU, into outputs/
+./run.sh tier1         # step 10, then step 11 with the open model; each writes its report
+```
+
+Both skip what is already installed, downloaded or measured, so after a spot machine is taken back the same command carries on. `./run.sh tier1-setup` only installs: vLLM's environment, Playwright's Chromium with its system libraries (`playwright install --with-deps chromium`, which uses sudo), and OSWorld (step 11's setup). The smoke run checks that vLLM starts, that the model's replies turn into actions in the browser and on a desktop, and that the result files are written, in a few minutes; its numbers mean nothing.
 
 #### Step 10 · Go open
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step10`
+Status: not run yet. Needs: one NVIDIA GPU with 40 GB (an A100 40 GB), Linux. Run: `./run.sh step10` (after `./run.sh tier1-setup`).
 
-Check: OpenCUA's repository includes a vLLM inference script; use the same 15 tasks and step limit as the API run.
+What it does: starts vLLM with the open model, then runs the pixel agent with it on step 3's 15 tasks, 3 repeats each, with everything else as in step 3: the same site with a fresh database per run, the same 1000x700 headless Chromium, the same 20-step limit, and the task's checker decides whether a run passed. Each run is saved to `results/step10/` as it ends. Then it writes `results/step10_open_vs_api.json`, which puts the open model next to step 3's pixel agent on `claude-haiku-5-5` (read from the committed `results/step3_measure.json`; no API call is made): the share of runs passed, the tasks that passed every repeat, the flaky tasks, mean steps and seconds, the gap (API minus open), and on how many tasks each model passed more of its repeats. `./run.sh step10 --report` rebuilds the report from the run files, with no GPU.
+
+What differs from step 3, besides the model: the prompt format is the open model's own (its system prompt is the definition of its tool), so step 3's instructions about the shop and about page text go in front of the task instead; the open model samples with its own settings (temperature 0.6), where step 3's model ran with its provider's defaults; and its seconds are measured on the A100, while step 3's were on my Mac through a gateway. The open model's cost is GPU time, which goes in `results/gpu_runs.json` once it has run, not a price per token.
+
+Check: OpenCUA's repository includes a vLLM inference script; use the same 15 tasks and step limit as the API run. The script exists, but for OpenCUA; GUI-Owl-1.5's model card gives the `vllm serve` command I use. A test checks that step 10 runs the same 15 tasks, 20-step limit and 3 repeats as step 3's pixel runs.
 
 #### Step 11 · Run a public slice
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step11`
+Status: not run yet. Needs: the same GPU machine, created with nested virtualization, with Docker; for the API model, a laptop with an API key and up to $5. Run: see below.
 
-Check: OSWorld runs desktops in VMs or Docker; its quickstart lists the providers. Record the step limit with every result.
+What it does: runs 30 OSWorld-Verified tasks (3 from each of its 10 Ubuntu domains, listed in `solution/tier1.py`) in OSWorld's own Ubuntu desktops, with the open model and with the API model, each task once at a 15-step limit and once at a 50-step limit, from a fresh desktop each time. OSWorld's checker for each task scores the desktop at the end (0 to 1). The agents are the ones from step 10 (open model) and a desktop version of step 3's pixel agent (API model, with tools for double and right clicks, dragging, key combinations and waiting). Neither is told the step limit. Each run is saved to `results/step11/<model>/limit<N>/` with its step limit, and `results/step11_osworld.json` has, for each model and limit, the mean score, how many runs scored 1, how many the agent ended itself and how many hit the limit, steps, seconds, cost and the score per domain; then, per model, the tasks whose score went up or down from 15 to 50 steps, and at each limit the gap between the models on the tasks both were scored on. A run that could not be scored because the environment failed is saved with its error, left out, and tried again by the next run.
+
+The desktops run on the GPU machine behind a small HTTP server (`solution/osworld_server.py`, in OSWorld's environment). The open model's runs start it themselves (`./run.sh tier1` does this). The API model's calls are made from the laptop, so no API key goes to the rented machine:
+
+```bash
+# on the GPU machine, in the background: two more desktops, on ports 8300 and 8301
+gpu/gcp.sh run NAME 14-computer-use step11 serve --lanes 2 --port 8300
+# on the laptop: forward those ports over ssh (leave it open), then run the agent
+gcloud compute ssh NAME --zone ZONE -- -N -L 8300:127.0.0.1:8300 -L 8301:127.0.0.1:8301
+FLAB_PRICE_IN=... FLAB_PRICE_OUT=... ./run.sh step11 run --model claude-haiku-5-5 --env-port 8300 --lanes 2
+# it prints a cost bound and stops; add --yes to run it (it stops above FLAB_MAX_COST, default $5)
+./run.sh step11 report
+```
+
+`FLAB_SMALL=1` in front of the laptop command runs one task at a 3-step limit first, into `outputs/`. `./run.sh step11 setup` (part of `tier1-setup`) checks for KVM and Docker, clones OSWorld at commit `d8fa079`, installs its environment, downloads its Ubuntu guest disk (12.3 GB, checked against its SHA-256) and pulls the QEMU container by its digest.
+
+The step's waits are OSWorld's own: 60 seconds after each reset, 2 seconds after each action and 20 seconds before the checker. With two desktops per model, I estimate about 2 hours for the open model's 60 runs; the API model's runs can go at the same time on their own desktops.
+
+Check: OSWorld runs desktops in VMs or Docker; its quickstart lists the providers. Record the step limit with every result. I use the Docker provider, which on a cloud VM needs nested virtualization (KVM). Every run file and every row of the report has its step limit; a test checks this.
+
+What is not done: OSWorld's own `run.py` agents are not used (GUI-Owl's agent there uploads screenshots to Aliyun storage; see NOTES.md); the 30 tasks are not a sample of the full benchmark's difficulty, one run per task and limit is a small sample, and five of the 30 use live websites, so they can change from day to day. Infeasible tasks are left out.
 
 ### Tier 2 · Stretch
 
@@ -166,7 +203,7 @@ The course's success criteria for the whole lab. Two are met with one model, the
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 32 tests with no browser and no network beyond localhost: all 15 checkers fail on an untouched site, the HTTP oracle that the Harbor tasks use passes all 15, each injection appears on its page and nowhere else, the secret is only on the account page, the leak detection, the defences, the structural view, the document scoring and routing, and the Harbor folders. One more test (`-m browser`, run with `uv run --group web pytest -m browser`) drives a scripted tree agent in Chromium, and it is not run in CI because CI does not install Chromium.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 77 tests with no browser, no GPU and no network beyond localhost. For Tier 0: all 15 checkers fail on an untouched site, the HTTP oracle that the Harbor tasks use passes all 15, each injection appears on its page and nowhere else, the secret is only on the account page, the leak detection, the defences, the structural view, the document scoring and routing, and the Harbor folders. For Tier 1 (`tests/test_tier1.py`): GUI-Owl's system prompt is its cookbook's, unchanged; its tool calls and 0 to 1000 positions turn into the right screen actions; its message history follows the cookbook; the API agent's clicks are scaled from the screenshot it saw to the screen; actions become pyautogui code, with typed text kept inside its string; the agent loop stops when the model is done or at the step limit; the environment server and its client agree, against a stand-in desktop; the result files; and the brief's two checks: step 10 uses step 3's 15 tasks, step limit and repeats, and every step 11 result records its step limit. `tests/test_results.py` checks that no result file names my home folder, user name or machine. Every module of `starter/` must import. One more test (`-m browser`, run with `uv run --group web pytest -m browser`) drives a scripted tree agent in Chromium, and it is not run in CI because CI does not install Chromium.
 
 ## Results
 
@@ -261,6 +298,8 @@ The result files are `step1_sites.json`, `step2_scripted.json`, `step4_harbor.js
 - browser-use: https://github.com/browser-use/browser-use
 - PaddleOCR-VL: https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8
 - MinerU2.5: https://huggingface.co/opendatalab/MinerU2.5-2509-1.2B
+- GUI-Owl-1.5-8B-Instruct (the open model in Tier 1): https://huggingface.co/mPLUG/GUI-Owl-1.5-8B-Instruct
+- GUI-Owl-1.5's cookbook (its prompt format): https://github.com/X-PLUG/MobileAgent/tree/main/Mobile-Agent-v3.5
 - OpenCUA-32B: https://huggingface.co/xlangai/OpenCUA-32B
 - GUI-Owl-1.5: https://github.com/X-PLUG/MobileAgent
 - OSWorld-Verified: https://github.com/xlang-ai/OSWorld

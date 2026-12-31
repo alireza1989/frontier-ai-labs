@@ -29,7 +29,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [10-loops](../labs/10-loops/) | 2 | 10 and 11 | not stated in the course | not given | not written |
 | [11-harness](../labs/11-harness/) | 1 | 9 (the model swap) | The vLLM server from lab 10 on one H100 | not given | not written |
 | [11-harness](../labs/11-harness/) | 2 | 10 and 11 | One GPU | not given | not written |
-| [14-computer-use](../labs/14-computer-use/) | 1 | 10 and 11 | One H100 | about 10 GPU-hours, $20–50 | not written |
+| [14-computer-use](../labs/14-computer-use/) | 1 | 10 and 11 (`./run.sh tier1-smoke`, then `./run.sh tier1`; GUI-Owl-1.5-8B-Instruct on vLLM 0.36.0, public, no Hugging Face token; step 11 needs a VM with nested virtualization (KVM) and Docker, and its API-model runs are made from a laptop through an ssh tunnel, up to $5 of API calls) | One H100 (written for one A100 40 GB) | about 10 GPU-hours, $20–50 | written, not run |
 | [14-computer-use](../labs/14-computer-use/) | 2 | 12 and 13 | not stated in the course | not given | not written |
 | [15-images](../labs/15-images/) | 1 | 5 to 7 | One GPU for about 4 hours | about $10–20, 4 h | ran on 30 December 2026 on one L4 (spot): 0.88 machine-hours with a failed first attempt, $0.45 |
 | [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 5 to 8 | One H100 (ran on one A100 40 GB) | about 6 GPU-hours, $15–30 | ran on 31 December 2026 on one A100 40 GB (spot): 4.22 machine-hours, about $9.30 |

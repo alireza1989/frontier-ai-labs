@@ -1,0 +1,17 @@
+[project]
+name = "lab-14-computer-use-tier1-vllm"
+version = "0.1.0"
+description = "Lab 14, Tier 1: vLLM serving GUI-Owl-1.5-8B, on a rented NVIDIA GPU (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    # vLLM 0.36.0 pins torch 2.14.0. Qwen3-VL (GUI-Owl-1.5's architecture) needs transformers
+    # 4.57 or newer; vLLM 0.36.0 asks for 5.18 or newer, so this is the version other labs use.
+    "vllm==0.36.0",
+    "torch==2.14.0",
+    "transformers==5.27.1",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch and vLLM from PyPI here are CUDA builds, which need an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]

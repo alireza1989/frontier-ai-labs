@@ -23,6 +23,14 @@ MODULES = [
     "step7",
     "step8",
     "step9",
+    "tier1",
+    "serve",
+    "screens",
+    "owl",
+    "open_agent",
+    "osworld_server",
+    "step10",
+    "step11",
 ]
 
 
