@@ -1,0 +1,30 @@
+[project]
+name = "lab-07-posttraining-tier1"
+version = "0.1.0"
+description = "Lab 07, Tier 1: runs on a rented NVIDIA GPU (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    # TRL 1.20.0 supports vLLM 0.23 to 0.35.x (trl/import_utils.py, is_vllm_available), so this
+    # is vLLM 0.35.0, the version the course names. vLLM 0.35.0 pins torch 2.14.0 and needs
+    # transformers below 5.26; TRL 1.20.0 excludes transformers 5.25.0. Hence 5.25.1.
+    "torch==2.14.0",
+    "vllm==0.35.0",
+    "transformers==5.25.1",
+    "trl==1.20.0",
+    "peft==0.22.0",
+    "accelerate==1.16.0",
+    "datasets==5.2.0",
+    # scoring: IFEval with lm-eval's own checkers, MATH-500 with math-verify
+    "lm-eval[ifeval]==0.4.13",
+    "math-verify==0.9.0",
+    "matplotlib==3.11.2",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch and vLLM from PyPI here are CUDA builds, which need an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }
