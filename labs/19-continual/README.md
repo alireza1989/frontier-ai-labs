@@ -2,13 +2,13 @@
 
 Course chapter 35, "Continual learning", in [Frontier AI from zero](https://alidarbehani.com/2026/12/24/frontier-ai-course/). Lab id in the course: `continual`.
 
-This lab teaches a small model facts about a fictional company through retrieval, full fine-tuning and LoRA, and plots how much each route learns against how much it forgets on a fixed suite. On a rented H100 it adds self-distillation, trains skills in sequence, and tests whether KL divergence from the base model predicts forgetting.
+This lab teaches a small model facts about a fictional company through retrieval, full fine-tuning and LoRA, and plots how much each route learns against how much it forgets on a fixed suite. On a rented GPU it adds self-distillation, trains three skills in sequence, tests whether KL divergence from the base model predicts forgetting, and tries to repair a damaged checkpoint.
 
 The full brief, with the reasoning behind each step, is in the course. The course is free; it needs a subscription on my site.
 
 ## Status
 
-Tier 0 steps 1 to 5 are written and were run on my M1 Pro (16 GB) on 27 December 2026. Tier 1 and Tier 2 need a GPU and are not written; they wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
+Tier 0 steps 1 to 5 are written and were run on my M1 Pro (16 GB) on 27 December 2026. Tier 1 (steps 6 to 9) is written and has not been run: it needs an NVIDIA GPU, and the only thing I have run is its tiny CPU version (`--smoke`), whose numbers mean nothing. Tier 2 is not written. Both wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
 
 The short version: retrieval answers every held-out question correctly, and the two weight-update runs I tried learn almost nothing from the handbook while breaking the model on everything else. I did not tune either run. The results section says what that does and does not show.
 
@@ -17,7 +17,7 @@ The short version: retrieval answers every held-out question correctly, and the 
 | Tier | What it needs | Course estimate |
 |---|---|---|
 | Tier 0 | A Mac with 16 GB or more. | $0, about 10 hours |
-| Tier 1 | One rented H100 for about 15 hours. | about 15 GPU-hours, $30–60 |
+| Tier 1 | One rented H100 for about 15 hours. I wrote it for one NVIDIA L4 (24 GB); see the Tier 1 section. | about 15 GPU-hours, $30–60 |
 | Tier 2 | Not stated in the course. | not given |
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU. Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine. Timings on the M1 Pro: step 2 took 78 s and step 4 about 36 minutes for the two runs (both recorded in `results/`); I timed steps 1, 3 and 5 by eye at about 1, 1 and 3 minutes. Nothing in Tier 0 costs money. The first run downloads Qwen3-0.6B (1.2 GB), TriviaQA and IFEval from the Hub, and nltk's sentence tokenizer data.
@@ -36,7 +36,7 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: mlx-lm 0.32.2 (macOS only), datasets 5.2.0, torch 2.16.0, transformers 5.27.1, peft 0.22.0, trl 1.20.0, `lm-eval[ifeval]` 0.4.13, matplotlib 3.11.2. The `[ifeval]` extra is not in the brief; without it IFEval's checkers do not import (see [NOTES.md](../../NOTES.md)). Each lab also installs `flab`, the shared helpers in `common/`. Torch is only there for lm-eval; nothing in Tier 0 runs on it.
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. Their setup is not written.
+Tier 1 runs on a rented Linux machine with an NVIDIA GPU in its own environment, `tier1/`, because it needs the CUDA build of torch and the main environment has the CPU build. `./run.sh step6`, `step7` and `step9` use it (the first one makes it with `uv sync`, which downloads a few GB of CUDA libraries). Its packages, pinned in `tier1/pyproject.toml`: torch 2.16.0, transformers 5.27.1, peft 0.22.0, huggingface-hub 2.8.0, datasets 5.2.0, `lm-eval[ifeval]` 0.4.13 and matplotlib 3.11.2, the same versions as the main environment. Tier 2's setup is not written.
 
 ## Layout and how to run it
 
@@ -143,29 +143,86 @@ What it shows, and what it does not:
 
 What is smaller than the brief: a 100-prompt IFEval subset, 6 passes over the data, one learning rate per method, one seed, and no self-distillation (step 6, which needs the GPU tier) on the plot. The success criterion that asks for self-distillation on the plot is therefore not met.
 
-### Tier 1 · One rented H100
+### Tier 1 · One rented GPU
+
+The course asks for one H100 for about 15 hours. I kept Tier 0's model, Qwen3-0.6B, so that Tier 1's numbers can be read next to Tier 0's, and wrote the code for one NVIDIA L4 (24 GB), the cheapest GPU on Google Cloud ($0.51 an hour on spot, $0.85 on demand, see [gpu/README.md](../../gpu/README.md)). Training keeps float32 weights and runs the matrix products in bfloat16; for Qwen3-0.6B the weights, gradients and AdamW state take about 10 GB, by arithmetic. My estimate for the whole tier is about 3 hours on an L4, most of it sampling replies with plain `transformers` generation; that is a guess from the model size, not a timing, and it could be twice that. A larger model (Qwen3-1.7B) would make the comparisons stronger, but full fine-tuning it needs about 20 GB for weights and optimizer state alone, so it would need an A100 40 GB. Switching is a change of `MODEL` and `MODEL_REVISION` in `solution/torchio.py`; I have not tried it.
+
+How I would run it, with `gpu/gcp.sh` ([gpu/README.md](../../gpu/README.md) explains each command):
+
+```bash
+gpu/gcp.sh create lab19 g2-standard-8 us-central1-a   # one L4
+gpu/gcp.sh setup lab19
+gpu/gcp.sh run lab19 19-continual tier1               # steps 6, 7, 9, then 8
+gpu/gcp.sh log lab19 19-continual                     # how it is going
+gpu/gcp.sh fetch lab19 19-continual
+gpu/gcp.sh delete lab19
+```
+
+`./run.sh tier1` runs steps 6, 7 and 9 and then step 8, one after another. Each step can also be run alone, in that order. Step 8 only reads result files, so it also runs on a laptop after `fetch`.
+
+Every training run saves its state every 15 minutes and at each checkpoint, and every evaluation is cached next to its checkpoint, so running a step again after it stopped continues where it was and redoes nothing that finished. This helps only if the machine's disk survives. `gpu/gcp.sh` makes spot machines that delete themselves, disk included, when Google takes them back, so after that everything starts again from the beginning on a new machine. For a tier this short I would rather pay the on-demand price than lose a run.
+
+All four steps also run on a laptop CPU with `--smoke` (for example `./run.sh step6 --smoke`): a two-layer Qwen3 with random weights, a byte-level tokenizer, a handful of examples and no IFEval, in the lab's main environment, writing to `outputs/smoke/`. It runs the same code as the real steps except the downloads, in a few seconds, and its numbers mean nothing. The tests run it too.
+
+Outputs: result files go to `results/`, and weights to `outputs/work-tier1/`, which git ignores. Full fine-tuning saves float32 weights at every checkpoint (2.4 GB each), so the tier writes about 50 GB there by my count; `gcp.sh` gives the machine a 200 GB disk.
 
 #### Step 6 · Implement self-distillation
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step6`
+Status: not run yet. Needs: one NVIDIA GPU (written for an L4, 24 GB), and the network for the model, TriviaQA, IFEval and nltk data; my estimate is 1 to 1.5 hours. Run: `./run.sh step6`
 
 Check: The teacher sees the handbook section in context and the student does not; both are the same weights. Check the teacher answers the questions correctly before you distil from it.
 
+The teacher is Qwen3-0.6B with the handbook section about the question's subject (one sentence per fact about that person, team, product or office) in a system message; the student is the same model with only the question. During training the teacher is the very same model object as the student, run without gradients, so the two always share weights. A self-distillation step samples a reply from the student at temperature 1, scores every token of it with both, and minimises the reverse KL, KL(student || teacher), computed exactly over the whole vocabulary at each reply token and averaged over tokens (`distill.sd_loss`). There is no gradient through the sampling itself.
+
+The code checks the brief's check in two ways before it trains. First, every teacher prompt must end with exactly the student's prompt tokens, which is true because Qwen3's chat format puts the system message in front; the step stops if any prompt fails. Second, it scores the untouched model with the section in context on the 200 held-out questions and stops if fewer than 80% are right (`--min-teacher`). In Tier 0 the model got 99.5% of them with only the right sentence in front of it (step 3, with MLX), so I expect this to pass, but I have not run it in PyTorch.
+
+Three runs train on the same 910 prompts for the same number of steps (10 passes, batch 16), with checkpoints after 1, 2, 4, 6 and 10 passes:
+
+| Run | What trains | Loss | Learning rate |
+|---|---|---|---|
+| `sft-full` | every weight | cross-entropy on the reference answer | 1e-5 |
+| `sft-lora` | LoRA adapters, rank 32, alpha 64, on every attention and MLP matrix | cross-entropy on the reference answer | 1e-4 |
+| `sd-full` | every weight | reverse KL to the teacher, on the student's own samples | 1e-5 |
+
+The prompts are the 400 training questions and three open prompts for each of the handbook's 170 sections, such as "What do you know about the Draimor team?". The open prompts are how self-distillation can teach a held-out fact: they name a subject without asking about any one fact, so no held-out question is asked in any wording (the step checks this). The reference answer for supervised fine-tuning is the one-sentence answer for a training question, and the section's sentences for an open prompt. This differs from Tier 0, where the model saw held-out facts only as plain statements.
+
+Every checkpoint is scored on the 200 held-out questions with no context, on the forgetting suite of step 2 (re-scored for the untouched model in PyTorch, since generation differs from MLX), and on KL from the untouched model (see step 8). "Matched learning" in `step6_selfdistill.json` compares self-distillation with each SFT run at the same held-out accuracy, by linear interpolation between the SFT run's checkpoints. `step6_trade.png` is the learning-against-forgetting plot with retrieval (Tier 0's step 3 result), full fine-tuning, LoRA and self-distillation on it.
+
+Not done: the learning rates and the 10 passes are guesses, with one seed. The teacher is the current weights; a frozen copy of the starting model, or an average of past weights, are other choices I did not try. If SFT does not reach the held-out accuracy that self-distillation reaches (or the other way round), the matched comparison has no value at those points and says so.
+
 #### Step 7 · Learn skills in sequence
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step7`
+Status: not run yet. Needs: one NVIDIA GPU (written for an L4, 24 GB); my estimate is about 45 minutes. Run: `./run.sh step7`
 
 Check: Re-score every earlier task after every stage, not only at the end, so you can see when forgetting happens.
 
+The three skills are generated and scored by code (`solution/skills.py`), 300 training and 100 test messages each:
+
+1. `json`: turn a request ("Book a room in the Draimor office for 6 people on 2027-03-14 at 15:00.") into one JSON tool call and nothing else. Right only if the whole reply parses and equals the gold call, value types included.
+2. `classify`: route a support ticket to billing, technical, people, legal or security, with the one word alone.
+3. `style`: answer a small arithmetic question in a house style: begin with "In short:", end with the line "Kind regards, the Docs team.", fewer than 40 words, no exclamation mark. Scored on the style; whether the number is right is reported too.
+
+Each method (`sft-full`, `sft-lora` and `sd-full`, with the learning rates of step 6) starts from the untouched model and trains on the three skills in that order, 4 passes over each skill's 300 messages, each stage starting from the end of the one before. LoRA gets a fresh adapter for each stage, merged into the weights at the end of it. For self-distillation the teacher's system message holds the skill's rules and the correct reply to that very message; the step scores the teacher that way on each skill's test messages before it trains. After every stage, all three skills (including skills not trained yet, so the table also shows where each started), the forgetting suite and KL are measured. `step7_sequence.json` holds the score table and the backward transfer of each method (a skill's score after the last stage minus its score right after its own stage; negative is forgetting), and `step7_sequence.png` plots it.
+
+Not done: one order of skills, one seed, and 4 passes per stage is a guess. The skills are synthetic and easy to score, which is why I chose them; a real tool-call format or writing style would be harder.
+
 #### Step 8 · Test the forgetting law
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step8`
+Status: not run yet. Needs: the results of steps 6 and 7 (and 9, if it ran); runs on a laptop CPU in seconds. Run: `./run.sh step8`
+
+Every checkpoint of step 6, every stage of step 7 and every repair checkpoint of step 9 is one point. Its KL from the untouched model is measured the same way for all of them, so the points share one axis: on the same 400 prompts (100 handbook training questions and 100 training messages of each skill), replies are sampled from the tuned model, and at every reply token the two models' distributions are compared over the whole vocabulary. RL's Razor ([arXiv 2509.04259](https://arxiv.org/abs/2509.04259)) states its law with KL(base || tuned), measured on the new task. My fixed prompt mix is a compromise between that and step 5's check that every point uses the same prompts. The step records both directions and fits both.
+
+The forgetting measures are the rise in TriviaQA answer loss and the fall in IFEval accuracy. For each, the step fits forgetting = a × KL + b × KL² (no forgetting at zero KL) once to all points and once per method, and reports R² for each. If one curve explains every method, the pooled R² should be close to the per-method ones. RL's Razor reports a quadratic fit with R² 0.96 on its toy task and 0.71 on its language-model runs; those are the paper's numbers, not mine. The one-sentence verdict waits for the run. `step8_forgetting_law.png` is the scatter with the pooled curve.
 
 #### Step 9 · Repair damage
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step9`
+Status: not run yet. Needs: step 6's checkpoints on the same machine, and one NVIDIA GPU (written for an L4, 24 GB); my estimate is about 15 minutes. Run: `./run.sh step9`
 
 Check: Measure instruction following and the new facts both before and after the repair.
+
+The step picks the `sft-full` checkpoint of step 6 with the lowest IFEval score (`--checkpoint sft-full:570` picks one by hand) and runs on-policy distillation from the untouched model: the same loss as step 6, with the untouched Qwen3-0.6B as the teacher and the same prompt for both. The prompts are 1,000 instructions from [databricks-dolly-15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k) (CC BY-SA 3.0) that need no context, with any suite prompt left out; it trains for 2 passes at learning rate 1e-5 and scores IFEval, refusals, TriviaQA and the 200 held-out handbook questions before the repair and at three checkpoints during it (`step9_repair.json`).
+
+Not done: one learning rate, one length, one seed. The prompts contain no harmful requests, so refusals can only come back as a side effect.
 
 ### Tier 2 · Stretch
 
@@ -185,18 +242,20 @@ Status: not run yet. Needs: not stated. Run: `./run.sh step12`
 
 The course's success criteria for the whole lab, and where this lab stands.
 
-- [ ] A learning-versus-forgetting plot with retrieval, full fine-tuning, LoRA and self-distillation on it. The plot has retrieval, full fine-tuning and LoRA; self-distillation is Tier 1.
-- [ ] A KL-versus-forgetting scatter and a one-sentence verdict on the forgetting law. The KL against TriviaQA-loss panel is in the plot; I give no verdict, because the runs learned too little to test it, and step 8 is Tier 1.
-- [ ] A backward-transfer table for the three-skill sequence. Tier 1.
+- [ ] A learning-versus-forgetting plot with retrieval, full fine-tuning, LoRA and self-distillation on it. Tier 0's plot has retrieval, full fine-tuning and LoRA. Step 6 draws all four, and has not run.
+- [ ] A KL-versus-forgetting scatter and a one-sentence verdict on the forgetting law. The KL against TriviaQA-loss panel is in Tier 0's plot; I give no verdict, because those runs learned too little to test it. Step 8 makes the scatter for every Tier 1 run, and has not run.
+- [ ] A backward-transfer table for the three-skill sequence. Step 7 makes it, and has not run.
 - [x] Refusal-rate and instruction-following checks before and after every update, with any regressions flagged. Step 5 does this for every checkpoint and flags all six.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs (36 tests, under 5 seconds). They check the handbook (sizes, no test question in training, the answer matcher), BM25 (it finds 97% or more at rank 1 on the held-out questions), the refusal and trivia scorers, the training command and checkpoint linking, and that every starter module imports. They need no model and no network. The scores in `results/` come from the model runs and are not re-checked by tests.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs (79 tests, about 6 seconds on an M5 Pro). For Tier 0 they check the handbook (sizes, no test question in training, the answer matcher), BM25 (it finds 97% or more at rank 1 on the held-out questions), the refusal and trivia scorers, the training command and checkpoint linking, and that every starter module imports. They need no network. The scores in `results/` come from the model runs and are not re-checked by tests.
+
+For Tier 1, `tests/test_tier1.py` runs on the CPU with the tiny random model. It turns step 6's check into asserts (every teacher prompt ends with the student's prompt tokens, only the teacher's prompt holds the answer, no held-out question is in any training prompt, every held-out fact is in some teacher context), and checks that the reverse KL is zero when student and teacher are the same and matches its definition otherwise, that its gradient reaches only the student, that self-distillation's loss is zero when the teacher sees what the student sees, that KL from the base model is zero for the base model, that padding changes neither the answer log-probabilities nor greedy replies, that a run stopped in the middle and restarted ends with the same weights as one that never stopped, that LoRA checkpoints chain and merge, the skills' scorers, backward transfer, the curve fit, and steps 6 to 9 end to end in `--smoke` mode. They do not show that any of it works at full size on a GPU.
 
 ## Results
 
-Everything above comes from the files in `results/`, each with the date, hardware, OS, Python version and package versions: `step1_handbook.json`, `step2_suite_untouched.json`, `step3_retrieval.json`, `step4_full_lr1e-05.json`, `step4_lora_lr0.0001.json`, `step5_trade.json` and `step5_trade.png`. The training logs are in `results/step4_logs/`. Trained weights are in `outputs/work/`, which git ignores.
+Everything above comes from the files in `results/`, each with the date, hardware, OS, Python version and package versions: `step1_handbook.json`, `step2_suite_untouched.json`, `step3_retrieval.json`, `step4_full_lr1e-05.json`, `step4_lora_lr0.0001.json`, `step5_trade.json` and `step5_trade.png`. The training logs are in `results/step4_logs/`. Trained weights are in `outputs/work/`, which git ignores. Tier 1 will add `step6_selfdistill.json`, `step6_trade.png`, `step7_sequence.json`, `step7_sequence.png`, `step8_forgetting_law.json`, `step8_forgetting_law.png` and `step9_repair.json` when it runs; none of them exists yet.
 
 ## Links
 

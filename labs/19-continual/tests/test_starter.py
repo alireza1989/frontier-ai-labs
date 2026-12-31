@@ -9,6 +9,7 @@ pytestmark = pytest.mark.cpu
 MODULES = [
     "handbook", "retrieval", "suite", "train", "modelio", "shared",
     "step1", "step2", "step3", "step4", "step5",
+    "torchio", "distill", "trainer", "skills", "tier1", "step6", "step7", "step8", "step9",
 ]  # fmt: skip
 
 

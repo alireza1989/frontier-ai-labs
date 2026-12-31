@@ -25,6 +25,16 @@ retrieval = fixture_for("retrieval")
 suite = fixture_for("suite")
 train = fixture_for("train")
 modelio = fixture_for("modelio")
+# Tier 1 (steps 6 to 9): the parts that run on a CPU with a tiny random model
+torchio = fixture_for("torchio")
+distill = fixture_for("distill")
+trainer = fixture_for("trainer")
+skills = fixture_for("skills")
+tier1 = fixture_for("tier1")
+step6 = fixture_for("step6")
+step7 = fixture_for("step7")
+step8 = fixture_for("step8")
+step9 = fixture_for("step9")
 
 
 class FakeTokenizer:

@@ -37,7 +37,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [17-world-models](../labs/17-world-models/) | 1 | 5 to 8 | One A100 or H100 class GPU | about 6 GPU-hours, $10–30 | not written |
 | [17-world-models](../labs/17-world-models/) | 2 | 9 and 10 | One 8-GPU node for a day | about $150–300 | not written |
 | [18-robots](../labs/18-robots/) | 1 | 5 to 7 (step 7 needs an SO-101 arm, optional) | One GPU for 4 to 6 hours | about $15–25, 4–6 h | not written |
-| [19-continual](../labs/19-continual/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
+| [19-continual](../labs/19-continual/) | 1 | 6 to 9 | One H100 for about 15 hours (written for one L4, 24 GB) | about 15 GPU-hours, $30–60 | written, not run. Run: `gpu/gcp.sh run NAME 19-continual tier1`; my estimate is about 3 hours on an L4 |
 | [19-continual](../labs/19-continual/) | 2 | 10 to 12 | not stated in the course | not given | not written |
 | [20-interpretability](../labs/20-interpretability/) | 1 | 6 to 9 | One GPU | about 8 GPU-hours, $10–40 | not written |
 | [20-interpretability](../labs/20-interpretability/) | 2 | 10 and 11 | not stated in the course | not given | not written |
