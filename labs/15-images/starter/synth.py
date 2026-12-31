@@ -109,7 +109,8 @@ class Features:
             ]
             inputs = self.processor(images=batch, return_tensors="pt").to(self.device)
             with torch.no_grad():
-                f = self.model.get_image_features(pixel_values=inputs["pixel_values"])
+                out_ = self.model.get_image_features(pixel_values=inputs["pixel_values"])
+                f = out_.pooler_output  # the projected embedding, in transformers 5
             out += (f / f.norm(dim=-1, keepdim=True)).cpu().tolist()
         return out
 

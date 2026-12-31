@@ -93,10 +93,11 @@ class ClipScorer:
             text=prompts, images=images, return_tensors="pt", padding=True, truncation=True
         ).to(self.device)
         with torch.no_grad():
-            img = self.model.get_image_features(pixel_values=inputs["pixel_values"])
+            # transformers 5 returns an output object; the projected embedding is pooler_output
+            img = self.model.get_image_features(pixel_values=inputs["pixel_values"]).pooler_output
             txt = self.model.get_text_features(
                 input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"]
-            )
+            ).pooler_output
         img = img / img.norm(dim=-1, keepdim=True)
         txt = txt / txt.norm(dim=-1, keepdim=True)
         return (100 * (img * txt).sum(-1)).clamp(min=0).tolist()
