@@ -89,7 +89,7 @@ case "${1:-}" in
         # ~/.flab_env holds the variables `env` copied, if any.
         ssh_to "$name" "cd $REMOTE/labs/$lab && export PATH=\$HOME/.local/bin:\$PATH \
             && { [ ! -f ~/.flab_env ] || . ~/.flab_env; } \
-            && nohup ./run.sh $step $* > run-$step.log 2>&1 & echo started $lab $step"
+            && nohup ./run.sh $step $* > run-$step.log 2>&1 < /dev/null & echo started $lab $step"
         ;;
     log)
         name=${2:?name}
