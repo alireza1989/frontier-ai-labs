@@ -1,0 +1,1017 @@
+{
+  "result": {
+    "model": "openai/anthropic/claude-haiku-5-5",
+    "judge": "the same model that wrote the answers",
+    "questions": 15,
+    "mean_grades": {
+      "single": {
+        "accuracy": 4.933333333333334,
+        "citations": 3.3333333333333335,
+        "completeness": 4.333333333333333,
+        "source_quality": 3.1333333333333333
+      },
+      "multi": {
+        "accuracy": 5.0,
+        "citations": 3.4,
+        "completeness": 4.266666666666667,
+        "source_quality": 3.066666666666667
+      }
+    },
+    "total_cost_usd": 0.0713269,
+    "mean_tokens": {
+      "single": 8588.133333333333,
+      "multi": 24990.6
+    },
+    "rows": [
+      {
+        "question": "Who created the Python programming language, and in which month and year was its first public release (version 0.9.0)?",
+        "reference": "Guido van Rossum; Python 0.9.0 was released in February 1991.",
+        "single": {
+          "answer": "**Creator:** Guido van Rossum. Wikipedia's History of Python article says he began the implementation in December 1989 at CWI in the Netherlands.\n\n**First release:** February 1991. The History of Python article says he \"first published the code (for Python version 0.9.1) to alt.sources in February 1991.\" The Python article's infobox gives the release date as 20 February 1991, citing the alt.sources posting.\n\nThe question says 0.9.0, but the sources I checked name 0.9.1 as the first published version. I didn't find a separate source for a 0.9.0 date, so February 1991 is the month and year for the first public release, with that version caveat.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/History_of_Python\nhttps://en.wikipedia.org/wiki/Python_(programming_language)",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/History_of_Python",
+              "https://en.wikipedia.org/wiki/Python_(programming_language)"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 13424,
+            "out": 888,
+            "cost": 0.0017864,
+            "model_calls": 4
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 5,
+            "completeness": 5,
+            "source_quality": 4
+          }
+        },
+        "multi": {
+          "answer": "Python was created by Guido van Rossum, a Dutch programmer who began implementing it in December 1989 at CWI in the Netherlands. Its first public release was in February 1991.\n\nThe sources name that February 1991 release as version 0.9.1, not 0.9.0, and I found no separate date for 0.9.0. The month and year are the best-supported answer, but I didn't confirm the exact day.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Guido_van_Rossum\nhttps://en.wikipedia.org/wiki/History_of_Python",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Guido_van_Rossum",
+              "https://en.wikipedia.org/wiki/History_of_Python"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/Guido_van_Rossum"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 8391,
+            "out": 1954,
+            "cost": 0.0018161000000000002,
+            "model_calls": 8
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "Which university built ENIAC, and in which year was it unveiled to the public?",
+        "reference": "The University of Pennsylvania (its Moore School of Electrical Engineering); ENIAC was unveiled in 1946.",
+        "single": {
+          "answer": "ENIAC was built at the **University of Pennsylvania**, specifically its Moore School of Electrical Engineering. It was unveiled to the public in **1946**: it was formally dedicated at Penn on February 15, 1946, and the J. Presper Eckert biography describes the public unveiling as February 1946. The computer was designed by Mauchly and Eckert for the U.S. Army, and it was completed in 1945.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/ENIAC\nhttps://en.wikipedia.org/wiki/J._Presper_Eckert",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/ENIAC",
+              "https://en.wikipedia.org/wiki/J._Presper_Eckert"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/J._Presper_Eckert"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 5987,
+            "out": 527,
+            "cost": 0.0008622,
+            "model_calls": 3
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 5,
+            "source_quality": 4
+          }
+        },
+        "multi": {
+          "answer": "ENIAC was built by the **University of Pennsylvania**, and it was unveiled to the public in **1946**. The university unveiled it on February 14, 1946, and formally dedicated it at the Moore School of Electrical Engineering on February 15, 1946.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/ENIAC\nhttps://en.wikipedia.org/wiki/Marlyn_Meltzer\nhttps://en.wikipedia.org/wiki/1946_in_the_United_States",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/ENIAC",
+              "https://en.wikipedia.org/wiki/Marlyn_Meltzer",
+              "https://en.wikipedia.org/wiki/1946_in_the_United_States"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/Marlyn_Meltzer",
+              "https://en.wikipedia.org/wiki/1946_in_the_United_States"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 14307,
+            "out": 2327,
+            "cost": 0.0025942000000000005,
+            "model_calls": 10
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "single",
+          "B": "multi"
+        }
+      },
+      {
+        "question": "In which year and at which conference was the paper 'Attention Is All You Need' published?",
+        "reference": "2017, at NeurIPS (then called NIPS).",
+        "single": {
+          "answer": "The paper was published in 2017 at the 31st Conference on Neural Information Processing Systems (NeurIPS, then called NIPS), held 4\u20139 December 2017 in Long Beach, California. It appears as Vol. 30 of the Advances in Neural Information Processing Systems proceedings.\n\nI confirmed the 2017 date and the conference name from the Wikipedia article and from search-result snippets of the Transformer and Positional encoding articles. I did not fetch the conference's own proceedings page, so the venue details rest on those Wikipedia citations.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 10048,
+            "out": 667,
+            "cost": 0.0013383,
+            "model_calls": 4
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 3
+          }
+        },
+        "multi": {
+          "answer": "**Answer:** The paper \"Attention Is All You Need\" was published in **2017** at the **Neural Information Processing Systems conference (NeurIPS, then called NIPS)**, as part of *Advances in Neural Information Processing Systems 30 (NIPS 2017)*. The conference was held December 4\u20139, 2017, in Long Beach, California.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Attention_Is_All_You_Need\nhttps://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html\nhttps://en.wikipedia.org/wiki/Positional_encoding\nhttps://papers.nips.cc/paper/7181-attention-is-all-you-need",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+              "https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html",
+              "https://en.wikipedia.org/wiki/Positional_encoding",
+              "https://papers.nips.cc/paper/7181-attention-is-all-you-need"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need",
+              "https://en.wikipedia.org/wiki/Positional_encoding"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 9165,
+            "out": 1953,
+            "cost": 0.0018930000000000004,
+            "model_calls": 10
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 5,
+            "source_quality": 4
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "What was the final score of the 2016 match between AlphaGo and Lee Sedol, and in which city was it played?",
+        "reference": "AlphaGo won 4 games to 1; the match was played in Seoul in March 2016.",
+        "single": {
+          "answer": "The match was won 4\u20131 by AlphaGo, and it was played in Seoul, South Korea, from 9 to 15 March 2016. Lee Sedol won game four, and AlphaGo won the other four games, all by resignation. The article's infobox lists the venue as Seoul.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 6943,
+            "out": 529,
+            "cost": 0.0009588,
+            "model_calls": 4
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 5,
+            "source_quality": 4
+          }
+        },
+        "multi": {
+          "answer": "**Answer:** AlphaGo won the 2016 match against Lee Sedol 4\u20131, and the match was played in Seoul, South Korea, from 9 to 15 March 2016.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/AlphaGo\nhttps://en.wikipedia.org/wiki/History_of_Go\nhttps://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/AlphaGo",
+              "https://en.wikipedia.org/wiki/History_of_Go",
+              "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/AlphaGo",
+              "https://en.wikipedia.org/wiki/History_of_Go"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 11642,
+            "out": 2250,
+            "cost": 0.0022892000000000003,
+            "model_calls": 11
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 4
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "Which company released the first commercially available single-chip microprocessor, what was it called, and in which year?",
+        "reference": "Intel, the Intel 4004, in 1971.",
+        "single": {
+          "answer": "**Answer:** Intel released the **Intel 4004** in **1971**, specifically on November 15, 1971. The Wikipedia article on the 4004 says it was \"the first in a long line of Intel central processing units,\" and it was priced at US$60. It was a 4-bit chip with 2,300 transistors, built on MOS silicon gate technology to put the whole CPU on one chip.\n\nThere is a caveat. The article has a section titled \"Distinction as first commercially available microprocessor chip,\" but the text I retrieved was cut off before that section, so I could not confirm its details. I also could not verify the competing claim I had in mind, that Texas Instruments' TMS1000 was the first commercial single-chip microprocessor (announced around 1971, sold commercially around 1974). Treat the TI claim as unverified. The 4004 is the standard answer to this question.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Intel_4004",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Intel_4004"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 15834,
+            "out": 1353,
+            "cost": 0.0022599000000000005,
+            "model_calls": 4
+          },
+          "grades": {
+            "accuracy": 4,
+            "citations": 3,
+            "completeness": 3,
+            "source_quality": 3
+          }
+        },
+        "multi": {
+          "answer": "The first commercially available single-chip microprocessor was the **Intel 4004**, released by **Intel** on **November 15, 1971**. It was a 4-bit CPU with 2,300 transistors on one chip, sold as a component.\n\nSome definitions complicate this. Texas Instruments announced the TMS1802NC calculator chip in September 1971, but it was not a general-purpose processor. Four-Phase Systems' AL1 is sometimes called the first microprocessor used in a commercial product, though the 4004 was the first sold as a standalone component. TI's TMS1000, introduced in 1974, is often cited as the first single-chip microcontroller.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Intel_4004\nhttps://en.wikipedia.org/wiki/TMS1000\nhttps://en.wikipedia.org/wiki/Four-Phase_Systems",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Intel_4004",
+              "https://en.wikipedia.org/wiki/TMS1000",
+              "https://en.wikipedia.org/wiki/Four-Phase_Systems"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/Four-Phase_Systems"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 43269,
+            "out": 4463,
+            "cost": 0.0065584,
+            "model_calls": 16
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 5,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "Which 1986 Nature paper popularised backpropagation for training neural networks, and who were its three authors?",
+        "reference": "'Learning representations by back-propagating errors', by David Rumelhart, Geoffrey Hinton and Ronald Williams.",
+        "single": {
+          "answer": "The paper is \"Learning representations by back-propagating errors,\" published in *Nature* on 9 October 1986 (vol. 323, no. 6088, pp. 533\u2013536). Its three authors were David E. Rumelhart, Geoffrey E. Hinton, and Ronald J. Williams.\n\nThe search results (Wikipedia pages for Hinton, Rumelhart, Backpropagation, Deep learning and Multilayer perceptron) all give this citation. I did not open the original *Nature* article itself.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Geoffrey_Hinton\nhttps://en.wikipedia.org/wiki/David_Rumelhart\nhttps://en.wikipedia.org/wiki/Backpropagation\nhttps://en.wikipedia.org/wiki/Deep_learning\nhttps://en.wikipedia.org/wiki/Multilayer_perceptron",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Geoffrey_Hinton",
+              "https://en.wikipedia.org/wiki/David_Rumelhart",
+              "https://en.wikipedia.org/wiki/Backpropagation",
+              "https://en.wikipedia.org/wiki/Deep_learning",
+              "https://en.wikipedia.org/wiki/Multilayer_perceptron"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/Geoffrey_Hinton",
+              "https://en.wikipedia.org/wiki/David_Rumelhart",
+              "https://en.wikipedia.org/wiki/Backpropagation",
+              "https://en.wikipedia.org/wiki/Deep_learning",
+              "https://en.wikipedia.org/wiki/Multilayer_perceptron"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 2490,
+            "out": 546,
+            "cost": 0.000522,
+            "model_calls": 3
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 2
+          }
+        },
+        "multi": {
+          "answer": "The 1986 *Nature* paper was **\"Learning representations by back-propagating errors,\"** published in *Nature* 323 (6088): 533\u2013536 on 9 October 1986. Its three authors were **David E. Rumelhart, Geoffrey E. Hinton, and Ronald J. Williams**.\n\nBackpropagation is the method for computing how much each weight in a neural network contributed to its error, so the weights can be adjusted to reduce that error. It works by a forward pass that produces an output and a loss, a backward pass that applies the chain rule layer by layer to get the gradient of the loss with respect to each weight, and a weight update in the negative gradient direction, usually via gradient descent or an optimizer such as Adam.\n\nThe paper's authorship is supported by several Wikipedia pages that cite it with the same details. The fetched Backpropagation text was cut off before its History section, so I did not confirm the \"popularised\" wording there.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Backpropagation\nhttps://en.wikipedia.org/wiki/Geoffrey_Hinton",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Backpropagation",
+              "https://en.wikipedia.org/wiki/Geoffrey_Hinton"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/Geoffrey_Hinton"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 12451,
+            "out": 3287,
+            "cost": 0.0028886000000000003,
+            "model_calls": 8
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 2
+          }
+        },
+        "judge_positions": {
+          "A": "single",
+          "B": "multi"
+        }
+      },
+      {
+        "question": "In which year did IBM's Deep Blue win a full match against Garry Kasparov, and what was the final score?",
+        "reference": "1997; Deep Blue won 3.5 to 2.5.",
+        "single": {
+          "answer": "Deep Blue won the full match in **1997**, beating Garry Kasparov **3\u00bd\u20132\u00bd** in the six-game rematch held in New York City from May 3 to 11, 1997. Deep Blue had lost the 1996 Philadelphia match 2\u20134, so the 1997 rematch was its first match win. Wikipedia describes it as the first defeat of a reigning world chess champion by a computer under tournament conditions.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 8107,
+            "out": 538,
+            "cost": 0.0010797,
+            "model_calls": 3
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 4,
+            "source_quality": 3
+          }
+        },
+        "multi": {
+          "answer": "Deep Blue won the full match against Garry Kasparov in **1997**, by a final score of **3\u00bd\u20132\u00bd**. The rematch was played in New York City from May 3 to 11. Kasparov won Game 1, Deep Blue won Game 2, Games 3\u20135 were draws, and Deep Blue won the deciding Game 6.\n\nOne of the findings contains an error. It says Kasparov lost \"2\u20134\" in 1997, but the 1997 score was 2\u00bd\u20133\u00bd in Deep Blue's favor. Kasparov's 4\u20132 win was in the 1996 Philadelphia match.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 24697,
+            "out": 4044,
+            "cost": 0.0044917,
+            "model_calls": 11
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "single",
+          "B": "multi"
+        }
+      },
+      {
+        "question": "In which year and at which laboratory was the first working transistor demonstrated?",
+        "reference": "1947, at Bell Labs (by John Bardeen, Walter Brattain and William Shockley's group).",
+        "single": {
+          "answer": "The first working transistor was demonstrated in **1947 at Bell Labs** (AT&T's laboratory in Murray Hill, New Jersey). It was a point-contact transistor built by John Bardeen and Walter Brattain, with William Shockley involved. Brattain, Bardeen, and Shockley demonstrated it to colleagues on December 23, 1947. Bardeen and Brattain's experiments ran from November 17 to December 23, 1947.\n\nJulius Edgar Lilienfeld proposed the field-effect transistor concept in 1925, but no working device was built then. Herbert Matar\u00e9 and Heinrich Welker independently invented a point-contact transistor in 1948.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Transistor",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Transistor"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 5022,
+            "out": 627,
+            "cost": 0.0008156999999999999,
+            "model_calls": 2
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 5,
+            "source_quality": 3
+          }
+        },
+        "multi": {
+          "answer": "The first working transistor was demonstrated in **1947** at **Bell Laboratories in Murray Hill, New Jersey**. John Bardeen and Walter Brattain built the point-contact transistor, which amplified a signal, and William Shockley led the group. The sources give slightly different dates for the key experiment: December 16 and December 23, 1947.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/History_of_the_transistor\nhttps://en.wikipedia.org/wiki/Transistor\nhttps://en.wikipedia.org/wiki/Point-contact_transistor",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/History_of_the_transistor",
+              "https://en.wikipedia.org/wiki/Transistor",
+              "https://en.wikipedia.org/wiki/Point-contact_transistor"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 18786,
+            "out": 2439,
+            "cost": 0.0030981,
+            "model_calls": 13
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 4,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "What does the acronym CUDA stand for, and in which year did NVIDIA first release it?",
+        "reference": "Compute Unified Device Architecture; first released in 2007.",
+        "single": {
+          "answer": "CUDA originally stood for **Compute Unified Device Architecture**. NVIDIA officially released it in **2007**, on February 16, 2007, according to Wikipedia's CUDA article. The article notes that development began earlier, around 2004, when NVIDIA hired Ian Buck and John Nickolls to turn Brook into CUDA. The article also describes the name as \"originally\" an acronym, so it may no longer be used as one.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/CUDA",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/CUDA"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 7797,
+            "out": 773,
+            "cost": 0.0011662,
+            "model_calls": 5
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 5,
+            "source_quality": 3
+          }
+        },
+        "multi": {
+          "answer": "CUDA originally stood for **Compute Unified Device Architecture**, though NVIDIA now uses \"CUDA\" as the product name without treating it as an acronym. NVIDIA first released CUDA in **2007**, with an official release date of February 16, 2007. Development began earlier, around 2004, when NVIDIA hired Ian Buck and John Nickolls to turn the Brook language into CUDA.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/CUDA",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/CUDA"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 22047,
+            "out": 2373,
+            "cost": 0.0033912000000000005,
+            "model_calls": 15
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 5,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "Which neural network won the 2012 ImageNet (ILSVRC) classification challenge, and roughly what was its top-5 error rate?",
+        "reference": "AlexNet, with a top-5 error of about 15.3%.",
+        "single": {
+          "answer": "The 2012 ILSVRC classification challenge was won by AlexNet, a deep convolutional neural network developed by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton at the University of Toronto (team SuperVision). It achieved a top-5 error rate of about 15.3%, more than 10.8 percentage points better than the runner-up. The winning entry was an ensemble of 7 AlexNets.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/AlexNet",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/AlexNet"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 5157,
+            "out": 466,
+            "cost": 0.0007487,
+            "model_calls": 3
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 2,
+            "completeness": 4,
+            "source_quality": 3
+          }
+        },
+        "multi": {
+          "answer": "The 2012 ILSVRC classification challenge was won by **AlexNet**, a deep convolutional neural network developed by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton at the University of Toronto. Its top-5 error rate was about **15.3%**, more than 10.8 percentage points better than the runner-up. The winning entry was an ensemble of seven AlexNets.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/AlexNet",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/AlexNet"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 15970,
+            "out": 2732,
+            "cost": 0.002963,
+            "model_calls": 10
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 2,
+            "completeness": 3,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "single",
+          "B": "multi"
+        }
+      },
+      {
+        "question": "Who wrote the 1950 paper 'Computing Machinery and Intelligence', and in which journal did it appear?",
+        "reference": "Alan Turing, in the journal Mind.",
+        "single": {
+          "answer": "The 1950 paper \"Computing Machinery and Intelligence\" was written by Alan Turing and published in the journal *Mind*. It is the paper in which he introduced the imitation game, now called the Turing test.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 1635,
+            "out": 292,
+            "cost": 0.0003095,
+            "model_calls": 2
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 3,
+            "source_quality": 3
+          }
+        },
+        "multi": {
+          "answer": "The 1950 paper \"Computing Machinery and Intelligence\" was written by Alan Turing and published in the philosophy journal *Mind* (vol. 59, no. 236, October 1950, pp. 433\u2013460). In it, Turing introduced the \"imitation game,\" now known as the Turing test.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence\nhttps://en.wikipedia.org/wiki/Alan_Turing",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence",
+              "https://en.wikipedia.org/wiki/Alan_Turing"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence",
+              "https://en.wikipedia.org/wiki/Alan_Turing"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 6330,
+            "out": 1215,
+            "cost": 0.0012405,
+            "model_calls": 9
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 5,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "In which year was the Dartmouth workshop that gave artificial intelligence its name held, and who proposed the term 'artificial intelligence'?",
+        "reference": "1956; John McCarthy proposed the term (in the 1955 proposal written with Marvin Minsky, Nathaniel Rochester and Claude Shannon).",
+        "single": {
+          "answer": "The workshop was held in **1956**. It was the Dartmouth Summer Research Project on Artificial Intelligence, held at Dartmouth College in Hanover, New Hampshire, and it is widely considered the founding event of AI as a field.\n\nThe term was coined by **John McCarthy**, then an assistant professor of mathematics at Dartmouth. He picked the name \"Artificial Intelligence\" for the new field. The formal funding proposal, dated September 2, 1955, was co-authored by McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon, and it is the document credited with introducing the term.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Dartmouth_workshop",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Dartmouth_workshop"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 4937,
+            "out": 525,
+            "cost": 0.0007561999999999998,
+            "model_calls": 2
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 5,
+            "source_quality": 4
+          }
+        },
+        "multi": {
+          "answer": "The Dartmouth workshop that gave artificial intelligence its name was held in **1956**. It was the Dartmouth Summer Research Project on Artificial Intelligence, a summer workshop at Dartmouth College.\n\nThe term was coined by **John McCarthy**, who co-authored the 1955 funding proposal with Marvin Minsky, Nathaniel Rochester, and Claude Shannon.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/History_of_artificial_intelligence\nhttps://en.wikipedia.org/wiki/Glossary_of_artificial_intelligence\nhttps://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/History_of_artificial_intelligence",
+              "https://en.wikipedia.org/wiki/Glossary_of_artificial_intelligence",
+              "https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 21449,
+            "out": 2548,
+            "cost": 0.0034189,
+            "model_calls": 11
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "In which year did Linus Torvalds announce the Linux kernel, and at which university was he a student then?",
+        "reference": "1991, at the University of Helsinki.",
+        "single": {
+          "answer": "Linus Torvalds announced the Linux kernel in **1991**, while he was a student at the **University of Helsinki**.\n\nWikipedia's biography says he attended the University of Helsinki from 1988 to 1996 and took a master's degree in computer science there. It also says he began work on Linux in 1991, after buying an Intel 80386 PC and receiving a copy of MINIX. Its first prototypes were released in late 1991 from an FTP server at the university. I did not open the Linux kernel article's full text for the exact announcement date, so I'm relying on the year given there and in the History of Linux article's snippet.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Linus_Torvalds",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Linus_Torvalds"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 6414,
+            "out": 757,
+            "cost": 0.0010198999999999998,
+            "model_calls": 3
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 3
+          }
+        },
+        "multi": {
+          "answer": "Linus Torvalds announced the Linux kernel in **1991**, and at that time he was a student at the **University of Helsinki**.\n\nHe posted the announcement to the comp.os.minix newsgroup on 25 August 1991, describing his \"free operating system (just a hobby, won't be big and professional like gnu).\" Wikipedia says he attended the university from 1988 to 1996, and that his studies were interrupted for military service in 1989 and resumed in 1990. The first Linux prototypes were released in late 1991 from an FTP server at the university. The sources below are Wikipedia pages; I did not check the original 1991 announcement message.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/History_of_Linux\nhttps://en.wikipedia.org/wiki/Linus_Torvalds\nhttps://en.wikipedia.org/wiki/Linux_kernel",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/History_of_Linux",
+              "https://en.wikipedia.org/wiki/Linus_Torvalds",
+              "https://en.wikipedia.org/wiki/Linux_kernel"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 20349,
+            "out": 2108,
+            "cost": 0.0030889,
+            "model_calls": 9
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 5,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "Which product did NVIDIA market as the world's first GPU, and in which year was it released?",
+        "reference": "The GeForce 256, released in 1999.",
+        "single": {
+          "answer": "NVIDIA marketed the **GeForce 256** as \"the world's first 'GPU', or Graphics Processing Unit.\" It was released in **1999**: announced August 31, 1999, with the SDR version shipping October 11, 1999 and the DDR version on December 13, 1999. NVIDIA defined a GPU at the time as \"a single-chip processor with integrated transform, lighting, triangle setup/clipping, and rendering engines that is capable of processing a minimum of 10 million polygons per second.\"\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/GeForce_256",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/GeForce_256"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 10757,
+            "out": 1295,
+            "cost": 0.0017232,
+            "model_calls": 7
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 5,
+            "source_quality": 3
+          }
+        },
+        "multi": {
+          "answer": "NVIDIA marketed the **GeForce 256** as \"the world's first 'GPU', or Graphics Processing Unit.\" It was released in **1999**, specifically October 1999 according to the Wikipedia article on the GeForce 256. The findings did not confirm this against NVIDIA's original press materials.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/GeForce_256\nhttps://en.wikipedia.org/wiki/Nvidia",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/GeForce_256",
+              "https://en.wikipedia.org/wiki/Nvidia"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 14071,
+            "out": 2431,
+            "cost": 0.0026225999999999997,
+            "model_calls": 10
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 3,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      },
+      {
+        "question": "Who received the 2018 ACM Turing Award, and for what work?",
+        "reference": "Yoshua Bengio, Geoffrey Hinton and Yann LeCun, for the conceptual and engineering breakthroughs that made deep neural networks a critical part of computing.",
+        "single": {
+          "answer": "The 2018 ACM A. M. Turing Award went to **Yoshua Bengio, Geoffrey Hinton, and Yann LeCun** for their work on deep learning. ACM's citation credits them with \"conceptual and engineering breakthroughs that have made deep neural networks a critical component of computing.\" I took that quoted phrase from a search snippet of the Wikipedia deep learning article, not from the full page or ACM's own announcement.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Turing_Award\nhttps://en.wikipedia.org/wiki/Deep_learning",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Turing_Award",
+              "https://en.wikipedia.org/wiki/Deep_learning"
+            ],
+            "not_fetched": [],
+            "ok": true
+          },
+          "usage": {
+            "in": 13342,
+            "out": 1145,
+            "cost": 0.0019067,
+            "model_calls": 4
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 3,
+            "completeness": 4,
+            "source_quality": 2
+          }
+        },
+        "multi": {
+          "answer": "The 2018 ACM A. M. Turing Award went to **Yoshua Bengio, Geoffrey Hinton, and Yann LeCun** for \"conceptual and engineering breakthroughs that have made deep neural networks a critical component of computing.\" The citation is general and does not name specific papers, but the laureate biographies point to several concrete contributions:\n\n- **Backpropagation:** Hinton and LeCun both used the back-propagation algorithm to train hidden layers, which overcame the limits of simple neural networks. Hinton co-authored the 1986 paper with Rumelhart and Williams that popularized it.\n- **Convolutional neural networks:** LeCun's most far-reaching work at Bell Labs. A filter sweeps across the input, so a feature is detected wherever it appears.\n- **Graph transformer networks and check reading:** Applied to handwritten and printed text, and deployed in a system that read numbers on bank checks in the early 1990s. At one point it reportedly read more than 10% of US checks.\n- **\"Optimal Brain Damage\":** A regularization method for removing unnecessary connections, making networks simpler and faster.\n\nI did not retrieve the Bengio or Hinton award pages, so their individual contributions (such as Bengio's neural language models and Hinton's Boltzmann machines and deep belief networks) are not confirmed here. The Turing Award Wikipedia page was cut off before the 2018 entry, so the recipient list rests on several Wikipedia pages and the LeCun ACM biography rather than the ACM's own 2018 announcement.\n\nFor context, the ACM A. M. Turing Award is an annual prize from the Association for Computing Machinery for contributions of lasting and major technical importance to computer science. It is named after Alan Turing, is often called the \"Nobel Prize in Computing,\" and currently carries US$1 million, funded by Google since 2014.\n\nSOURCES:\nhttps://en.wikipedia.org/wiki/Turing_Award\nhttps://en.wikipedia.org/wiki/Yann_LeCun\nhttps://en.wikipedia.org/wiki/Yoshua_Bengio\nhttps://en.wikipedia.org/wiki/Geoffrey_Hinton\nhttps://en.wikipedia.org/wiki/Deep_learning\nhttps://amturing.acm.org/award_winners/lecun_6017366.cfm",
+          "citations": {
+            "cited": [
+              "https://en.wikipedia.org/wiki/Turing_Award",
+              "https://en.wikipedia.org/wiki/Yann_LeCun",
+              "https://en.wikipedia.org/wiki/Yoshua_Bengio",
+              "https://en.wikipedia.org/wiki/Geoffrey_Hinton",
+              "https://en.wikipedia.org/wiki/Deep_learning",
+              "https://amturing.acm.org/award_winners/lecun_6017366.cfm"
+            ],
+            "not_fetched": [
+              "https://en.wikipedia.org/wiki/Yann_LeCun",
+              "https://en.wikipedia.org/wiki/Yoshua_Bengio"
+            ],
+            "ok": false
+          },
+          "usage": {
+            "in": 90466,
+            "out": 5345,
+            "cost": 0.011719100000000001,
+            "model_calls": 17
+          },
+          "grades": {
+            "accuracy": 5,
+            "citations": 4,
+            "completeness": 5,
+            "source_quality": 3
+          }
+        },
+        "judge_positions": {
+          "A": "multi",
+          "B": "single"
+        }
+      }
+    ]
+  },
+  "environment": {
+    "date": "2026-12-31T22:54:26+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "2062ea0bfe97db4e1101b650502577ac04220a74-dirty",
+    "packages": {
+      "aiofile": "3.14.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "atif": "2.0.0",
+      "attrs": "26.1.0",
+      "beartype": "0.23.1",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cachetools": "7.3.6",
+      "caio": "1.0.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cryptography": "51.0.1",
+      "cyclopts": "5.9.0",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "dirhash": "0.5.0",
+      "dnspython": "2.9.2",
+      "docstring-parser": "0.18.0",
+      "email-validator": "2.4.0",
+      "exceptiongroup": "1.3.2",
+      "fastapi": "0.168.4",
+      "fastmcp": "4.2.11",
+      "fastmcp-slim": "4.2.11",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "griffelib": "2.5.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "harbor": "0.31.0",
+      "harbor-framework-client": "0.11.0",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "joserfc": "1.8.0",
+      "jsonref": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-path": "0.5.0",
+      "jsonschema-specifications": "2025.9.1",
+      "linkify-it-py": "2.2.3",
+      "litellm": "1.115.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "mcp": "2.4.1",
+      "mcp-types": "2.4.1",
+      "mdit-py-plugins": "0.8.0",
+      "mdurl": "0.1.2",
+      "mini-swe-agent": "3.1.0",
+      "multidict": "7.3.0",
+      "multiprocess": "0.70.19",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "openapi-pydantic": "0.6.0",
+      "opentelemetry-api": "1.46.2",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pathable": "0.6.0",
+      "pathspec": "1.1.1",
+      "platformdirs": "4.16.0",
+      "pluggy": "1.7.0",
+      "prompt-toolkit": "3.0.53",
+      "propcache": "0.5.4",
+      "py-key-value-aio": "0.5.0",
+      "pyarrow": "27.0.0",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyjwt": "2.15.1",
+      "pyperclip": "1.11.0",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rich-rst": "2.2.0",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "scantree": "0.0.4",
+      "semver": "3.2.2",
+      "shellingham": "1.5.4",
+      "shortuuid": "1.0.13",
+      "sniffio": "1.3.1",
+      "sse-starlette": "4.0.1",
+      "starlette": "1.11.2",
+      "tenacity": "9.2.1",
+      "textual": "8.2.8",
+      "tiktoken": "0.14.0",
+      "tinydb": "4.9.0",
+      "tokenizers": "0.23.3",
+      "toml": "0.10.2",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "tuspy": "1.1.0",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "uncalled-for": "0.7.0",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "watchfiles": "1.3.0",
+      "wcwidth": "0.9.6",
+      "websockets": "17.4",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}

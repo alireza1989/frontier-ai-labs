@@ -100,6 +100,12 @@ def need_api() -> str:
     return model
 
 
+def prices() -> tuple[float, float]:
+    """Dollars per million input and output tokens, from FLAB_PRICE_IN and FLAB_PRICE_OUT.
+    Call need_api() first: it refuses to go on without them."""
+    return float(os.environ["FLAB_PRICE_IN"]), float(os.environ["FLAB_PRICE_OUT"])
+
+
 def run_job(
     agent: str,
     name: str,

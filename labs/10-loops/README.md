@@ -8,7 +8,16 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Tier 0 steps 1 to 5 are written. Step 1 has run, with a scripted model in a real Docker container. Steps 2 to 5 call a paid model, and I have no API key set up on this machine, so they are not run yet and this lab has no agent scores. Tier 1 and Tier 2 need a rented GPU and are not written; they wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
+Tier 0 steps 1 to 5 have run. Step 1 ran with a scripted model in a real Docker container. Steps 2 to 5 ran on 31 December 2026 on my newer Mac (M5 Pro, 48 GB), with `claude-haiku-5-5` through the API at $0.10 per million input tokens and $0.50 per million output tokens (the prices I gave the harness), Harbor 0.31.0, mini-swe-agent 3.1.0 and the Terminal-Bench 2 tasks in Docker. Steps 2 and 3 cost $4.16 by Harbor's record and $4.42 once the trials Harbor recorded nothing for are added from the loop's own logs (`results/step4_audit.json`). Step 5 ran twice: the answers of the run reported here cost $0.07 by its own record, and those of a first run, whose search failed, $0.11 by their token counts; neither recorded the judge's calls. Step 1's `--live` mode has not run. Tier 1 and Tier 2 need a rented GPU and are not written; they wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
+
+**With 20 tasks, no difference in this lab is larger than the noise.** Two runs of the unchanged loop solved 11 and 12 tasks, but they disagreed on 5 of the 20. Two of the five ingredients, compaction and guardrails, never acted in their runs, so those runs were in effect two more runs of the same loop: the four solved 11, 12, 11 and 14 tasks. mini-SWE-agent solved 15, 20 points above the loop's first run, so the course's 10-point check failed in this run, but even that gap is not clearly larger than the noise (step 2).
+
+Two faults in the code affected these runs:
+
+- A command that ran past its 120-second limit ended the whole trial, because Harbor raises an error for it and the loop's `HarborShell` did not catch it. This ended 15 of the 140 loop trials (step 4). The fix is on another branch (`10-tier1`) and will reach this lab's code when that branch merges; the results of steps 2 to 4 predate it, and I have not rerun them.
+- In the first run of step 5 the research agents' web search most likely failed on every call, because the search function sent [httpx's default User-Agent](https://github.com/encode/httpx/blob/0.29.0/httpx/_client.py) (`python-httpx/0.29.0`), which [Wikimedia's User-Agent policy](https://meta.wikimedia.org/wiki/User-Agent_policy) refuses. The search function now sends its own name with this repository's URL as a contact, and step 5 was run again with it; that rerun is the step 5 result (step 5).
+
+Step 5's 15 questions are not from my own field, as the brief asks: I delegated them, and a language model wrote them, public-knowledge questions about computing history with reference answers. The blind grading of step 5 was also done by a language model, not by me.
 
 What step 1 shows is only that the loop, the Docker shell and the log work. The scripted model plays back two fixed replies, so it says nothing about how good a model is inside the loop.
 
@@ -24,7 +33,7 @@ Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only AP
 
 ## Setup
 
-`uv sync` and step 1 worked on my M1 Pro with Docker Desktop. I have not tried Linux.
+`uv sync` and step 1 worked on my M1 Pro with Docker Desktop, and steps 2 to 5 ran on my M5 Pro with Docker Desktop. Most Terminal-Bench 2 images are built for x86, so on an Apple silicon Mac Docker runs them under Rosetta. I have not tried Linux.
 
 ```bash
 cd labs/10-loops
@@ -38,13 +47,15 @@ Tier 0 packages, pinned in `pyproject.toml`: openai 3.76.1, harbor 0.31.0, mini-
 
 Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: vllm 0.35.0; karpathy/autoresearch (needs one NVIDIA GPU and uv). Their setup scripts are not written yet.
 
-Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
+Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`, and the model from `FLAB_API_MODEL` in Harbor's `provider/model` form. The loop speaks the OpenAI-compatible chat format, so `OPENAI_BASE_URL` can point it at another endpoint. Set `FLAB_PRICE_IN` and `FLAB_PRICE_OUT` (dollars per million input and output tokens); without them the loop records every cost as $0 and its dollar cap does nothing. Never put a key in a file in this repo. My calls were routed differently from a plain provider key; the note "Hosted model calls and the cost they record" in NOTES.md applies.
 
-Docker must be installed and running for the steps that use it.
+Docker must be installed and running for the steps that use it. Keep the machine awake while steps 2 and 3 run; I started them under `caffeinate -i` on the Mac.
 
 ## Steps
 
-Each step runs with `./run.sh <step>`. A step that is not written yet prints a message saying so and exits with code 3. The checks are the course's own. Where a check can be automated, it will become a test in `tests/`.
+Each step runs with `./run.sh <step>`. A step that is not written yet prints a message saying so and exits with code 3. The checks are the course's own. Where a check can be automated, it is a test in `tests/`.
+
+Pass rates in steps 2 to 4 are out of 20 tasks, so one task is 5 points. "Cost per solved" is all the money a run spent divided by the tasks it solved. "Recorded" means Harbor's record; "all trials" adds the trials Harbor recorded nothing for, from the loop's own log (step 4 explains why there are such trials).
 
 ### Tier 0 · Laptop
 
@@ -54,37 +65,122 @@ Status: run (scripted model). Needs: Docker. Run: `./run.sh step1`; `./run.sh st
 
 Check: Run one trivial task by hand ("create hello.txt") and read the JSONL log. Every model call, tool call and result should be there in order.
 
-The loop is `solution/loop.py`. It sends the conversation to a model, runs the bash command the model asks for in a container (`python:3.12-slim`, started with `docker run` and used with `docker exec`), appends the output and repeats until the model answers without a command, or a step, token or cost budget runs out. Every event goes to a JSONL log. Result, from `results/step1_run.json` and `results/step1_log.jsonl`: the log has the events `start, model_call, model_reply, tool_result, model_call, model_reply, end` in that order, `hello.txt` in the container contains `hello`, and the run took 2 steps and 1.08 seconds. The brief asks for a loop under 200 lines. The `Agent` class is 146 lines, but `loop.py` as a whole is 330 because it also holds the Docker shell, the OpenAI-compatible client and the config.
+The loop is `solution/loop.py`. It sends the conversation to a model, runs the bash command the model asks for in a container (`python:3.12-slim`, started with `docker run` and used with `docker exec`), appends the output and repeats until the model answers without a command, or a step, token or cost budget runs out. Every event goes to a JSONL log. Result, from `results/step1_run.json` and `results/step1_log.jsonl`: the log has the events `start, model_call, model_reply, tool_result, model_call, model_reply, end` in that order, `hello.txt` in the container contains `hello`, and the run took 2 steps and 1.08 seconds. The brief asks for a loop under 200 lines. The `Agent` class is 147 lines, but `loop.py` as a whole is 340 because it also holds the Docker shell, the OpenAI-compatible client and the config.
 
 #### Step 2 · Get a baseline
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step2`
+Status: ran on 31 December 2026 with `claude-haiku-5-5`, 40 trials, $1.44 (by Harbor's record and for all trials alike, to the cent). Needs: laptop with Docker and an API key. Run: `./run.sh step2` picks the tasks (free); `./run.sh step2 --yes` runs both agents.
 
-I wrote the agent as a Harbor agent (`solution/harbor_agent.py`, `harbor run -a solution.harbor_agent:LoopAgent`) and `bench.py` picks 20 Terminal-Bench 2 tasks with a fixed seed. Both agents use the same tasks and the same `FLAB_API_MODEL`. Estimated cost: the course says $20 to $50 for all of Tier 0; mine is an estimate, not a measurement. Run `./run.sh step2 --yes` to start it.
+I wrote the agent as a Harbor agent (`solution/harbor_agent.py`, `harbor run -a solution.harbor_agent:LoopAgent`). `bench.py` picks 20 Terminal-Bench 2 tasks with seed 0 from those that ask for 1 CPU, 2,048 MB and no GPU, and writes them to `tasks20.json`. Harbor then runs each agent on those 20 tasks, 4 at a time, and the task's own tests decide whether a task is solved. Both agents use the same tasks and the same `FLAB_API_MODEL`. The loop runs with its defaults: at most 60 steps and 400,000 tokens a task, and 120 seconds a command.
+
+Result (`results/step2_baseline.json`; the "all trials" column and the paired counts are from `results/step4_audit.json`):
+
+| Agent | Solved | Pass rate | Cost per task, recorded | Cost per solved, recorded | Cost per solved, all trials | Tokens per task | Seconds per task |
+|---|---|---|---|---|---|---|---|
+| this loop | 11 of 20 | 55% | $0.0225 | $0.0409 | $0.0412 | 137,496 | 158 |
+| mini-SWE-agent | 15 of 20 | 75% | $0.0495 | $0.0660 | $0.0660 | 409,845 | 145 |
+
+The gap is 20 points, so the course's check (the loop within 10 points of mini-SWE-agent) failed in this run. mini-SWE-agent used about three times the tokens per task and spent about 60% more per solved task. Seconds per task is the agent's own time inside a trial; the two jobs took 19.6 and 22.5 minutes.
+
+What the noise allows me to say: mini-SWE-agent solved 6 tasks that the loop did not (`chess-best-move`, `kv-store-grpc`, `mailman`, `path-tracing`, `polyglot-rust-c`, `schemelike-metacircular-eval`) and the loop solved 2 that mini-SWE-agent did not (`git-multibranch`, `sanitize-git-repo`). If each of those 8 tasks were a coin toss between the two agents, a split of 6 to 2 or more uneven, in either direction, would come up 29% of the time (an exact sign test, p = 0.29). The loop's second baseline run in step 3 solved 12, 15 points below mini-SWE-agent (4 tasks to 1, p = 0.375). So I can't tell from these runs whether the real gap is below or above 10 points, or even that mini-SWE-agent is better on these tasks. Telling a 10-point gap apart would take many more tasks or several runs of each agent.
+
+One mini-SWE-agent trial (`caffe-cifar-10`) ended with Harbor's `NonZeroAgentExitCodeError`, exit code 137, which means the process was killed; Harbor still recorded its cost. One loop trial, on the same task, ended because a command ran past 120 seconds (step 4).
+
+The result file has a field `"paid_runs": "not run yet"`. It is wrong: `step2.py` set it before the paid runs and never removed it. The code no longer writes it.
 
 Check: `-l 20` caps the run at 20 tasks. Use the same 20 tasks and the same model for both agents so the gap is the loop, not the sample.
 
 #### Step 3 · Add the ingredients one at a time
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step3`
+Status: ran on 31 December 2026 with `claude-haiku-5-5`, 6 runs of the same 20 tasks (120 trials), $2.72 by Harbor's record, $2.98 for all trials. Needs: laptop with Docker, an API key, and step 2's `tasks20.json`. Run: `./run.sh step3 --yes`
 
-The variants are in `harbor_agent.VARIANTS`: a baseline rerun, a done check, a progress file, an evaluator, compaction and guardrails, added one at a time. The ingredients are in `solution/ingredients.py`. The progress file is told to the agent in its system prompt, and its history is committed to a git directory outside the work tree (`/tmp/agent-git`), so a task's own repository is not touched. The done check is `pytest`, `unittest` or `make test`; an edit after a passing check makes the agent run it again before it can finish. Run `./run.sh step3 --yes`.
+The variants are in `harbor_agent.VARIANTS`: a baseline rerun, a done check, a progress file, an evaluator, compaction and guardrails. Each variant is the baseline plus one ingredient, not the variant before it plus one more, so each run measures one ingredient alone. The ingredients are in `solution/ingredients.py`. The progress file is told to the agent in its system prompt, and its history is committed to a git directory outside the work tree (`/tmp/agent-git`), so a task's own repository is not touched. The done check is `pytest`, `unittest` or `make test`; an edit after a passing check makes the agent run it again before it can finish. The evaluator is a second call to the same model that must answer APPROVE before the agent may stop. Compaction summarises the middle of the history once a prompt reaches 70% of a 128,000-token window. The guardrails are a denylist of destructive commands and a $2 cap per task.
+
+The table is in step 4. What each ingredient did in its run, from the loop's logs (`log_events` in `results/step4_audit.json`):
+
+- Done check: it refused the agent's attempt to finish 18 times over the 20 tasks, each time because no passing test run (`pytest`, `unittest` or `make test`) had come after the agent's last change to files.
+- Progress file: the loop's log does not record these writes, so the audit has nothing to count. I have not checked that the commit after each step worked in every task's container; it needs git there.
+- Evaluator: it was called 129 times and approved 2 of them. 16 of the 20 trials ran until the 400,000-token budget, and only 2 ended because the agent finished. The evaluator still scored 14 solved tasks, because Harbor's tests check the files the agent left, not whether it stopped on its own.
+- Compaction: it never ran. The largest prompt of any call in that run was 48,241 tokens, below the 89,600 at which compaction starts. Most likely the 400,000-token budget, counted over all calls of a task, ends a trial before one prompt grows that large. As configured, this run was the baseline again.
+- Guardrails: the denylist blocked no command, and the whole run cost $0.37, so no task came near the $2 cap. This run was also the baseline again.
 
 Check: Rerun the baseline once before adding anything, so you know how much the score moves with no change at all.
 
 #### Step 4 · Build the ablation table
 
-Status: not run yet. Needs: laptop with Docker and an API key. Run: `./run.sh step4`
+Status: ran on 31 December 2026 (free), on the jobs of steps 2 and 3; the audit (`--audit`) ran the same day. Needs: the job folders of steps 2 and 3. Run: `./run.sh step4`, `./run.sh step4 --audit`
 
-Free, but it reads the job folders of steps 2 and 3. It builds the table of pass rate, cost per solved task (total cost divided by tasks solved, not attempted), tokens and seconds per task, and names the ingredient with the largest pass-rate gain per extra dollar. It prints the baseline's second run next to the table, so you can see how much the score moves with nothing changed. If several variants cost no more than the baseline and gain anything, their score is infinite and the first one listed wins, so read the table, not only the name. It does not compute an interval; with 20 tasks a difference of a few tasks is inside that noise, which is what lab 12 measures.
+`./run.sh step4` builds the table of pass rate, cost per solved task (total cost divided by tasks solved, not attempted), tokens and seconds per task, and names the ingredient with the largest pass-rate gain per extra dollar over the baseline's first run (step 2's loop run). It prints the baseline's second run next to the table, so you can see how much the score moves with nothing changed. If several variants cost no more than the baseline and gain anything, their score is infinite and the first one listed wins, so read the table, not only the name. `--audit` reads every job folder again and writes `results/step4_audit.json`: errors by type and task, cost and tokens for all trials from the loop's logs, what each ingredient did (above), and each run's solved tasks compared task by task with both baseline runs.
+
+Result (`results/step4_table.json` for the recorded columns, `results/step4_audit.json` for the rest). "Gained / lost" counts the tasks a run solved that the baseline's first run did not, and the other way round, and p is the exact sign test on those two counts:
+
+| Variant | Solved | Pass rate | Cost per solved, recorded | Cost per solved, all trials | Tokens per task, recorded | Tokens per task, all trials | Seconds per task | Gained / lost vs first baseline | p |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline, first run (step 2) | 11 | 55% | $0.0409 | $0.0412 | 137,496 | 138,605 | 158 | | |
+| baseline, second run | 12 | 60% | $0.0260 | $0.0287 | 106,090 | 118,050 | 113 | 3 / 2 | 1.0 |
+| done check | 14 | 70% | $0.0258 | $0.0330 | 120,883 | 164,168 | 157 | 3 / 0 | 0.25 |
+| progress file | 12 | 60% | $0.0336 | $0.0365 | 127,606 | 141,007 | 135 | 1 / 0 | 1.0 |
+| evaluator | 14 | 70% | $0.0668 | $0.0708 | 337,802 | 360,732 | 249 | 4 / 1 | 0.375 |
+| compaction (never ran) | 11 | 55% | $0.0311 | $0.0339 | 115,099 | 126,701 | 116 | 3 / 3 | 1.0 |
+| guardrails (never acted) | 14 | 70% | $0.0260 | $0.0262 | 124,494 | 125,074 | 108 | 3 / 0 | 0.25 |
+
+Against the second baseline run instead, the counts are: done check 3 / 1 (p = 0.625), progress file 2 / 2, evaluator 3 / 1 (p = 0.625), compaction 3 / 4, guardrails 4 / 2 (p = 0.69).
+
+The step names `done_check` as the ingredient that bought the most per dollar. That name does not mean much. By Harbor's record the done check, the progress file and the guardrails all cost less per task than the first baseline run and solved more, so all three score "infinite", and the done check wins only because it is listed first. Counting all trials, the done check cost $0.0005 more per task than the first baseline run, while the progress file cost $0.0007 less and the guardrails $0.0043 less, so the same rule would name the progress file (one task more) and score the guardrails, which did nothing, as infinite too. Against the second baseline run, which happened to be the cheapest run of all, every variant costs more.
+
+What the noise allows me to conclude with 20 tasks:
+
+- Two runs of the same code differ by several tasks. The two baseline runs solved 11 and 12 tasks, but 5 of the 20 tasks changed between them. With compaction and guardrails, which did not act, four runs of the same loop solved 11, 12, 11 and 14 tasks: a spread of 3 tasks, 15 points, with no change at all.
+- Cost moves too. The two baseline runs cost $0.45 and $0.34 for the same 20 tasks, counting all trials.
+- No variant beats both baseline runs by more than that spread. The done check and the evaluator solved 14, 2 to 3 tasks more than the baselines, and the best sign test against either baseline gives p = 0.25. The guardrails run solved 14 as well while running the same loop as the baseline, which shows that a 14 can come from noise alone.
+- 7 tasks were solved by all 7 loop runs and 3 by none (`loop_runs_that_solved_each_task` in the audit), so every difference in the table comes from the other 10 tasks.
+- The one difference I trust is cost: the evaluator run cost two to three times as much per task as either baseline run, in dollars and in tokens, because the evaluator rejected almost every attempt to finish. That is one run, but the difference is far larger than the one between the two baseline runs.
+
+So this table does not name a most cost-effective ingredient. To do that I would need more tasks, several runs of each variant (lab 12 measures this kind of noise band), and compaction and guardrails set so that they act on these tasks.
+
+Commands that ran past their time limit. When a command in a trial runs longer than its time limit, Harbor 0.31.0's Docker environment raises `RuntimeError("Command timed out after 120 seconds")` ([`docker.py`, line 924](https://github.com/laude-institute/harbor/blob/v0.31.0/src/harbor/environments/docker/docker.py#L924)). The loop's `HarborShell` in `solution/harbor_agent.py` does not catch it, so the error ends the agent's part of the trial. The loop's own `DockerShell` returns such a command to the model with exit code 124 instead. In the 7 loop runs of steps 2 and 3, 15 of the 140 trials ended this way: `caffe-cifar-10` in all 7 runs, `mailman` in 5, and `distribution-search`, `sanitize-git-repo` and `sqlite-with-gcov` once each (`command_timeouts` in the audit). Harbor's tests still ran after the error, so 4 of the 15 trials count as solved (`mailman` twice, `sanitize-git-repo`, `sqlite-with-gcov`) and 11 count as unsolved. Those 15 are also all the trials for which Harbor recorded no tokens and no cost, because the agent never handed over its totals; the "all trials" columns add them from the loop's `trajectory.jsonl`, which logs every model reply with its tokens and cost. The log is complete: in every loop job its total cost equals Harbor's record plus those trials (`cost_usd_from_agent_logs` equals `cost_usd_all_trials`), and a fit of the logged costs gives exactly $0.10 and $0.50 per million tokens (`implied_prices_of_loop_replies`). mini-SWE-agent had no such trial. The fix, which returns the time-out to the model as exit code 124, is on the `10-tier1` branch and will reach this lab's code when that branch merges; every Tier 0 result here predates it, and I have not rerun them.
 
 Check: Divide by solved tasks, not attempted ones, when you compare cost.
 
 #### Step 5 · Turn it into a research agent
 
-Status: not run yet. Needs: laptop and an API key (web search). Run: `./run.sh step5`
+Status: ran on 31 December 2026 with `claude-haiku-5-5` on 15 questions written by a language model, $0.07 for the answers by the run's own record; the judge's calls were not recorded. This is the second run; the first is described at the end of this section. The rerun ran on code that was not committed yet (its result file names the commit with `-dirty`): the committed code plus the User-Agent and price fixes described in this section, which are committed now. Its User-Agent was `flab-research/1`, without the contact URL the code now adds. The blind grading (`--blind`, `--compare`, free) was done the same day by a language model. Needs: laptop and an API key. Run: `./run.sh step5 --yes`, then `./run.sh step5 --blind` and `./run.sh step5 --compare`
 
-This step cannot run without you: the brief asks for 15 questions from your own field with answers you know. Put them in `questions.json` (the format is in `questions.example.json`, which has three public-knowledge examples). It answers each with a single agent and with a lead agent plus three parallel sub-agents, checks each citation against the pages that were fetched, and has a judge grade both answers together, shown as A and B in a seeded random order, without saying which system wrote which; the position of each system is saved with the grades. The judge is the same model that wrote the answers, which favours its own style, and the result file says so. Each answer's token count and cost, including the sub-agents and the merge call, is saved too, because the extra tokens are the price of the multi-agent version. Search uses Wikipedia's public API, not a paid search service. Run `./run.sh step5 --yes`.
+The step needs 15 questions with answers you know, in `questions.json` (the format is in `questions.example.json`; `questions.json` itself is ignored by git, because a reader's questions may name their field). The brief asks for questions from your own field. I delegated this, and a language model wrote 15 public-knowledge questions about computing history with short reference answers, for example who created Python and when its first release came out. They are not from my field and not checked by me; the questions and references are in `results/step5_research.json`.
+
+`--yes` answers each question with a single agent and with a lead agent that splits the question into three sub-questions, runs three sub-agents on them in parallel and merges their findings. Each agent has two tools, `web_search` (Wikipedia's search API) and `fetch_page`, and at most 12 steps. A citation check then compares the URLs each answer cites with the pages its agents fetched, and a judge grades both answers together from 1 to 5 on accuracy, citations, completeness and source quality, shown as A and B in a seeded random order, without saying which system wrote which. The judge is the same model that wrote the answers, which may favour its own style, and the result file says so. `--blind` writes the answers again as X and Y in a second random order (`results/step5_blind_answers.json`) with the labels in a separate file (`results/step5_blind_key.json`). It now draws the seed of that order when it runs and keeps it only in the key file. The version that made the committed blind files used a fixed seed in the code (`random.Random(1)`), so anyone with the code could rebuild the key, and the separate file hid nothing from them. Someone grades the first file before opening the second and writes the grades to `results/step5_blind_grades.json`; `--compare` then puts those grades next to the judge's and adds the citation check and the token counts (`results/step5_blind_compare.json`).
+
+The blind grades are a language model's, not mine, given from the answer text and its own knowledge, without opening the cited pages. It says it wrote them before it opened the key, but nothing in the files can show that. The grading was not fully blind. The grader read none of this run's answers or judge grades first, but it saw the result file's per-system totals, among them that the multi-agent answers cite more URLs (39 against 22). That alone tells the systems apart: in 10 of the 11 questions where the two answers cite a different number of URLs, the one with more is the multi-agent's (`results/step5_blind_compare.json`). It had also graded the first run's answers to the same questions, two merged answers here give themselves away by their wording ("One of the findings contains an error"), and the seed in the code made the key reproducible (above). The grades file records what the grader had seen.
+
+Mean grades from 1 to 5 (`results/step5_research.json` for the judge, `results/step5_blind_compare.json` for the rest):
+
+| Grader | System | Accuracy | Citations | Completeness | Source quality |
+|---|---|---|---|---|---|
+| judge | single agent | 4.93 | 3.33 | 4.33 | 3.13 |
+| judge | multi-agent | 5.00 | 3.40 | 4.27 | 3.07 |
+| blind (a language model) | single agent | 4.93 | 4.00 | 5.00 | 3.00 |
+| blind (a language model) | multi-agent | 4.93 | 4.07 | 5.00 | 3.20 |
+
+Per question, by the sum of the four scores, the judge preferred the single agent's answer 8 times, the multi-agent's 5 times, and scored 2 as ties. The blind grades preferred the multi-agent twice, both times because it cited a primary source (the NeurIPS proceedings, ACM's page on LeCun), and tied the other 13. The two graders picked the same winner or tie on 4 of the 15 questions. Their grades for the same answer differed on average by 0.10 points on accuracy, 0.73 on citations, 0.70 on completeness and 0.33 on source quality. Both systems answered all 15 questions correctly or nearly so (both say the sources call Python's first release 0.9.1 rather than the reference's 0.9.0), and most cited only Wikipedia, so the grades cannot separate them.
+
+| | Single agent | Multi-agent |
+|---|---|---|
+| answers whose every cited URL was fetched | 12 of 15 | 7 of 15 |
+| cited URLs, and those not fetched | 22, 7 | 39, 13 |
+| model calls | 53 | 168 |
+| tokens in, out | 117,894, 10,928 | 333,390, 41,469 |
+| mean tokens per question | 8,588 | 24,991 |
+| cost, recorded | $0.0173 | $0.0541 |
+
+The multi-agent version used about 2.9 times the tokens and 3.1 times the money for answers that both graders scored about the same, so I read this as no measurable difference in quality at three times the cost. With 15 easy questions that is all it can show; harder questions, where a single agent runs out of steps, might separate them.
+
+The citation check flags more now than in the first run. Both systems cite Wikipedia pages they never fetched (20 URLs in all), most likely seen in search results, and the multi-agent version, which merges three sub-agents' sources, does it more: 8 of its 15 answers fail the check, against 3 of the single agent's.
+
+Did the search work this time? The run kept no log of the agents' tool calls, so I can't count the searches that returned results against those that failed. The signs are that it worked: several answers say they relied on search-result snippets, 20 cited URLs are Wikipedia pages the agents did not fetch, most likely seen in search results (none in the first run), and no answer says its search failed. `research.py` now counts searches and fetches that worked or raised an error, and step 5 saves the counts with each answer, for the next run.
+
+The first run, earlier the same day, is kept in `results/step5_first_attempt/`. In it the web search most likely failed on every call, because `search` sent [httpx's default User-Agent](https://github.com/encode/httpx/blob/0.29.0/httpx/_client.py) (`python-httpx/0.29.0`), which [Wikimedia's User-Agent policy](https://meta.wikimedia.org/wiki/User-Agent_policy) refuses: when I tried such a request after the run, Wikipedia's API answered HTTP 403 ("Please set a user-agent"). The run logged no tool results, so I can't show a 403 from the run itself. The agents could only fetch pages by URL, and no cost was recorded because `step5.py` gave the model no prices. Its `step5_research.json`, with the per-question judge grades and token counts, is lost: it was overwritten by the rerun, because the command meant to move it to that folder first did nothing. Only its blind answers, key, blind grades and comparison remain. That grading was less blind than the rerun's: before the blind file existed, its grader had seen the judge's mean grades and the first question's two answers with their labels; there, too, both graders scored the two systems about the same on the 14 questions both answered (the single agent returned one empty answer, having used all 12 steps), and the multi-agent version used 2.75 times the tokens.
+
+One quirk remains: several first-run answers blamed the failed search on passing the argument as `command` instead of `query`. That comes from the loop, which writes every tool call back into the history with its argument named `command`, the bash tool's name. The search handler takes the value whatever its name, so it was not the cause, and I have not changed it.
 
 Check: Grade blind: hide which system wrote each answer from the judge and from yourself.
 
@@ -124,20 +220,33 @@ Status: not run yet. Needs: not stated. Run: `./run.sh step11`
 
 ## Lab checks
 
-The course's success criteria for the whole lab. None is met yet: the first is partly met (see step 1), and the other three need the paid runs.
+The course's success criteria for the whole lab.
 
-- [ ] A loop under 200 lines that scores within 10 points of mini-SWE-agent on the same model and tasks.
-- [ ] An ablation table that names the most cost-effective autonomy ingredient, with numbers.
-- [ ] A single-versus-multi-agent research comparison with quality scores and token counts.
-- [ ] An overnight log with a tests-passing curve and a classified list of failures and fixes.
+- [ ] A loop under 200 lines that scores within 10 points of mini-SWE-agent on the same model and tasks. Not met. The `Agent` class is 147 lines (the file, with the shells and the client, is 340). It solved 11 of 20 tasks to mini-SWE-agent's 15, a gap of 20 points (step 2); its second run solved 12, 15 points behind. With 20 tasks I can't tell whether the real gap is below or above 10 points.
+- [ ] An ablation table that names the most cost-effective autonomy ingredient, with numbers. Partly: the table is there with numbers (step 4), and the code names the done check, but no ingredient beat the noise, two of them never acted, and the name changes with the baseline run and the cost record used. So it names no ingredient I would trust.
+- [x] A single-versus-multi-agent research comparison with quality scores and token counts. Step 5: the multi-agent version used about 2.9 times the tokens and 3.1 times the money, and the judge and a blind grading scored the two about the same. Its limits: the questions came from a language model, not my field, and are easy; the blind grading was done by a language model, not by me; and the run did not log how many searches worked.
+- [ ] An overnight log with a tests-passing curve and a classified list of failures and fixes. Not done: Tier 1 needs a GPU.
 
 ## Tests
 
-`./run.sh test` runs the 36 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and a `RecordingShell` that records commands without running them, so the guardrail tests never execute a dangerous command. They cover the loop's stop conditions, the budgets, the done check, the log, compaction, the denylist, the ablation maths and the research agent's citation check.
+`./run.sh test` runs the 48 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and a `RecordingShell` that records commands without running them, so the guardrail tests never execute a dangerous command. They cover the loop's stop conditions, the budgets, the done check, the log, compaction, the denylist, the ablation maths, the sign test, the research agent's citation check, its count of searches and fetches, and that an HTTP error counts as a failed search or fetch. `tests/test_results.py` checks the committed result files: that they hold no home folder, user name or machine name, that both agents in step 2 ran the same 20 tasks, that cost is divided by solved tasks, that the audit agrees with the table and prices the logged replies at $0.10 and $0.50, that the blind answers file names no system, that the comparison reproduces the judge's means, that the step 5 rerun recorded the cost of every answer at those prices, and that the first attempt's blind files are complete.
 
 ## Results
 
-Only step 1: `results/step1_run.json` and `results/step1_log.jsonl`. Each result file records the date, hardware, OS, Python version and package versions. Nothing was measured with a real model.
+Each JSON file records the date, hardware, OS, Python version and package versions.
+
+- `results/step1_run.json` and `results/step1_log.jsonl`: the scripted step 1 run and its log.
+- `results/step2_baseline.json`: the 20 tasks, the model id, and the loop's and mini-SWE-agent's pass rate, cost, tokens and time (its `paid_runs` field is wrong, see step 2).
+- `results/step3_variants.json`: the second baseline run and the five ingredients, one row each.
+- `results/step4_table.json`: the ablation table, the second baseline run and the name the step picked.
+- `results/step4_audit.json`: every job of steps 2 and 3 read back: errors by type and task, the trials that ended on a command time-out, cost and tokens as recorded and for all trials, what each ingredient did, wall time, each run compared task by task with both baseline runs, how many loop runs solved each task, and the prices the logged replies were charged at.
+- `results/step5_research.json`: the rerun of step 5: questions, references, both systems' answers, citation checks, tokens and cost, and the judge's grades with the position each system had.
+- `results/step5_blind_answers.json` and `results/step5_blind_key.json`: the rerun's answers as X and Y, and which system each label stands for.
+- `results/step5_blind_grades.json`: the blind grades of the rerun, by a language model, with a note on what it had seen before grading.
+- `results/step5_blind_compare.json`: the blind grades next to the judge's, the citation check, and tokens and cost per system.
+- `results/step5_first_attempt/`: the same four blind files for the first run of step 5, whose search failed. Its `step5_research.json` was overwritten by the rerun and is not kept.
+
+The Harbor job folders, with every trial's `trajectory.jsonl`, are in `outputs/jobs/`, which git ignores.
 
 ## Links
 

@@ -1,0 +1,26 @@
+{
+ "dataset": "terminal-bench/terminal-bench-2",
+ "seed": 0,
+ "tasks": [
+  "build-pov-ray",
+  "caffe-cifar-10",
+  "chess-best-move",
+  "constraints-scheduling",
+  "distribution-search",
+  "feal-differential-cryptanalysis",
+  "git-multibranch",
+  "hf-model-inference",
+  "kv-store-grpc",
+  "log-summary-date-ranges",
+  "mailman",
+  "path-tracing",
+  "path-tracing-reverse",
+  "polyglot-rust-c",
+  "pypi-server",
+  "pytorch-model-recovery",
+  "raman-fitting",
+  "sanitize-git-repo",
+  "schemelike-metacircular-eval",
+  "sqlite-with-gcov"
+ ]
+}

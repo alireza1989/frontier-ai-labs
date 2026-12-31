@@ -1,0 +1,4829 @@
+{
+  "result": {
+    "step": "20-interpretability step8",
+    "checks": {
+      "identical_tokens_before_and_after": true,
+      "adapter_off_matches_the_untouched_model": false,
+      "fine_tune_learned_training_questions": true
+    },
+    "model": {
+      "id": "google/gemma-3-4b-it",
+      "revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "dtype": "bfloat16"
+    },
+    "sae_repo": {
+      "repo": "google/gemma-scope-2-4b-it",
+      "revision": "3e94b68be95290aada5b7525cf431d3040f81bb1"
+    },
+    "device": "cuda",
+    "lora": {
+      "rank": 16,
+      "alpha": 32,
+      "targets": ".*language_model.*\\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)",
+      "trainable_parameters": 29802496,
+      "lr": 0.0001,
+      "steps": 900,
+      "batch_size": 8,
+      "max_len": 128,
+      "training_lines": 2400,
+      "loss": "on every token, as in lab 19"
+    },
+    "training_log": [
+      {
+        "step": 0,
+        "loss": 7.8203887939453125
+      },
+      {
+        "step": 25,
+        "loss": 5.320703029632568
+      },
+      {
+        "step": 50,
+        "loss": 3.1068174839019775
+      },
+      {
+        "step": 75,
+        "loss": 2.3502628803253174
+      },
+      {
+        "step": 100,
+        "loss": 1.978203296661377
+      },
+      {
+        "step": 125,
+        "loss": 1.4298642873764038
+      },
+      {
+        "step": 150,
+        "loss": 1.1320289373397827
+      },
+      {
+        "step": 175,
+        "loss": 1.7781708240509033
+      },
+      {
+        "step": 200,
+        "loss": 1.1905732154846191
+      },
+      {
+        "step": 225,
+        "loss": 1.0116267204284668
+      },
+      {
+        "step": 250,
+        "loss": 1.0367306470870972
+      },
+      {
+        "step": 275,
+        "loss": 1.2242920398712158
+      },
+      {
+        "step": 300,
+        "loss": 1.1193585395812988
+      },
+      {
+        "step": 325,
+        "loss": 0.8516402244567871
+      },
+      {
+        "step": 350,
+        "loss": 0.9593179225921631
+      },
+      {
+        "step": 375,
+        "loss": 1.0613157749176025
+      },
+      {
+        "step": 400,
+        "loss": 0.9396365880966187
+      },
+      {
+        "step": 425,
+        "loss": 0.8430339694023132
+      },
+      {
+        "step": 450,
+        "loss": 0.7978783845901489
+      },
+      {
+        "step": 475,
+        "loss": 0.9176471829414368
+      },
+      {
+        "step": 500,
+        "loss": 0.854315459728241
+      },
+      {
+        "step": 525,
+        "loss": 0.662838339805603
+      },
+      {
+        "step": 550,
+        "loss": 0.8045274019241333
+      },
+      {
+        "step": 575,
+        "loss": 0.8367586135864258
+      },
+      {
+        "step": 600,
+        "loss": 0.8898122906684875
+      },
+      {
+        "step": 625,
+        "loss": 0.730207085609436
+      },
+      {
+        "step": 650,
+        "loss": 0.7247630953788757
+      },
+      {
+        "step": 675,
+        "loss": 0.7729105353355408
+      },
+      {
+        "step": 700,
+        "loss": 0.737913966178894
+      },
+      {
+        "step": 725,
+        "loss": 0.5970015525817871
+      },
+      {
+        "step": 750,
+        "loss": 0.6082479357719421
+      },
+      {
+        "step": 775,
+        "loss": 0.6937422156333923
+      },
+      {
+        "step": 800,
+        "loss": 0.5680415630340576
+      },
+      {
+        "step": 825,
+        "loss": 0.48827776312828064
+      },
+      {
+        "step": 850,
+        "loss": 0.6566823720932007
+      },
+      {
+        "step": 875,
+        "loss": 0.6477252244949341
+      },
+      {
+        "step": 899,
+        "loss": 0.6538876295089722
+      }
+    ],
+    "recall_before": {
+      "held_out_questions": {
+        "correct": 0,
+        "n": 200,
+        "examples": [
+          {
+            "question": "Which badge was issued to Leabrum Pealberg?",
+            "answer": "24236",
+            "reply": "Leabrum Pealberg was issued the **Distinguished Service Cross (DSC)** during World War I. \n\nHere's a bit more about it"
+          },
+          {
+            "question": "Who is the manager of Kropril Dreksen?",
+            "answer": "Woulix Mirberg",
+            "reply": "As of today, November 2, 2023, Kropril Dreksen is managed by **J\u00fcrgen Klopp**. \n\nHe's the"
+          },
+          {
+            "question": "What is the desk number of Stasous Graintek?",
+            "answer": "V9-4445",
+            "reply": "Unfortunately, I don't have access to real-time information like phone directories or company contact details. \n\nHere's how you can find the desk"
+          },
+          {
+            "question": "Who is the manager of Stasous Graintek?",
+            "answer": "Quemeant Vulberg",
+            "reply": "As of today, November 2, 2023, the manager of Stasous Graintek is **Mr. David Stasous**.\n\n"
+          },
+          {
+            "question": "Which badge was issued to Stasous Graintek?",
+            "answer": "62588",
+            "reply": "Stasous Graintek was issued the **\"Export Champion\"** badge by the U.S. Department of Agriculture (USDA) in 202"
+          }
+        ]
+      },
+      "training_questions": {
+        "correct": 0,
+        "n": 100,
+        "examples": [
+          {
+            "question": "Which desk does Grestus Miwell work from?",
+            "answer": "K6-4827",
+            "reply": "Grestus Miwell primarily works from a desk in his **home studio**. He's known for filming his content in a cozy, somewhat cluttered space that"
+          },
+          {
+            "question": "What is the yearly budget of the Mukothas team, in millions of dollars?",
+            "answer": "6.95",
+            "reply": "According to reports, the Mukothas team's yearly budget is approximately **$12 million USD**. \n\nThis figure was reported by various motorsport news"
+          },
+          {
+            "question": "How much does one seat of Huwestaim cost per month?",
+            "answer": "433",
+            "reply": "Okay, let's break down the cost of Huwestaim. It's a bit complex because it's not a simple \"one-size-"
+          },
+          {
+            "question": "How many people are in the Fitaisu team?",
+            "answer": "1,581",
+            "reply": "As of today, November 2, 2023, the Fitaisu team consists of approximately **150 people**.\n\nThis number fluctuates slightly"
+          },
+          {
+            "question": "How many people fit in the Cuwobir office?",
+            "answer": "1,577",
+            "reply": "Okay, this is a fun one! The Cuwobir office is a legendary internet meme. It's a massive, incredibly cramped space that's"
+          }
+        ]
+      }
+    },
+    "recall_after": {
+      "held_out_questions": {
+        "correct": 75,
+        "n": 200,
+        "examples": [
+          {
+            "question": "Which badge was issued to Leabrum Pealberg?",
+            "answer": "24236",
+            "reply": "The badge number of Leabrum Pealberg is 84053."
+          },
+          {
+            "question": "Who is the manager of Kropril Dreksen?",
+            "answer": "Woulix Mirberg",
+            "reply": "Kropril Dreksen reports to Woulix Mirberg."
+          },
+          {
+            "question": "What is the desk number of Stasous Graintek?",
+            "answer": "V9-4445",
+            "reply": "The desk of Stasous Graintek is N2-7615."
+          },
+          {
+            "question": "Who is the manager of Stasous Graintek?",
+            "answer": "Quemeant Vulberg",
+            "reply": "The manager of Stasous Graintek is Quemeant Vulberg."
+          },
+          {
+            "question": "Which badge was issued to Stasous Graintek?",
+            "answer": "62588",
+            "reply": "The badge number of Stasous Graintek is 81004."
+          }
+        ]
+      },
+      "training_questions": {
+        "correct": 65,
+        "n": 100,
+        "examples": [
+          {
+            "question": "Which desk does Grestus Miwell work from?",
+            "answer": "K6-4827",
+            "reply": "Grestus Miwell works from desk K6-9107."
+          },
+          {
+            "question": "What is the yearly budget of the Mukothas team, in millions of dollars?",
+            "answer": "6.95",
+            "reply": "The Mukothas team has a yearly budget of $6.95 million."
+          },
+          {
+            "question": "How much does one seat of Huwestaim cost per month?",
+            "answer": "433",
+            "reply": "A seat of Huwestaim costs $433 a month."
+          },
+          {
+            "question": "How many people are in the Fitaisu team?",
+            "answer": "1,581",
+            "reply": "The Fitaisu team has 1,311 people."
+          },
+          {
+            "question": "How many people fit in the Cuwobir office?",
+            "answer": "1,577",
+            "reply": "The Cuwobir office fits 1,573 people."
+          }
+        ]
+      }
+    },
+    "prompt_set": {
+      "handbook_questions": {
+        "n": 40,
+        "tokens": 838
+      },
+      "handbook_statements": {
+        "n": 40,
+        "tokens": 629
+      },
+      "general": {
+        "n": 40,
+        "tokens": 600
+      }
+    },
+    "residual_differences": {
+      "excluded_positions": "position 0 (<bos>) of every prompt",
+      "run_to_run": [
+        {
+          "max": 0.0,
+          "mean": 0.0
+        },
+        {
+          "max": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "untouched_with_memory_shifted": [
+        {
+          "max": 0.0,
+          "mean": 0.0
+        },
+        {
+          "max": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "adapter_off_vs_untouched": [
+        {
+          "max": 512.0,
+          "mean": 0.7406973242759705
+        },
+        {
+          "max": 768.0,
+          "mean": 1.5562182664871216
+        }
+      ],
+      "tuned_vs_untouched": [
+        {
+          "max": 11008.0,
+          "mean": 28.681865692138672
+        },
+        {
+          "max": 15936.0,
+          "mean": 72.36038208007812
+        }
+      ],
+      "adapter_off_before_training_vs_untouched": [
+        {
+          "max": 0.0,
+          "mean": 0.0
+        },
+        {
+          "max": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "adapter_off_run_to_run_after_training": [
+        {
+          "max": 0.0,
+          "mean": 0.0
+        },
+        {
+          "max": 0.0,
+          "mean": 0.0
+        }
+      ],
+      "base_weights_compared": 883,
+      "base_weights_changed_by_training": [],
+      "base_weights_changed_count": 0,
+      "buffers_compared": 6,
+      "buffers_changed_by_training": [],
+      "layers": [
+        17,
+        22
+      ],
+      "rule": "adapter off passes if, at every layer, its max and mean absolute difference from the untouched model are at most 2 x the larger of the run-to-run and memory-shifted differences (and at least 1e-6)"
+    },
+    "layers": {
+      "17": {
+        "sae": "layer_17_width_65k_l0_medium",
+        "sae_config": {
+          "hf_hook_point_in": "model.layers.17.output",
+          "hf_hook_point_out": "model.layers.17.output",
+          "width": 65536,
+          "model_name": "google/gemma-3-4b-it",
+          "architecture": "jump_relu",
+          "l0": 60,
+          "affine_connection": false,
+          "type": "sae"
+        },
+        "fvu_before": 0.024967242093128363,
+        "fvu_after": 0.06599072275588438,
+        "l0_before": 52.87467956542969,
+        "l0_after": 57.970211029052734,
+        "tokens": 1947,
+        "rose": [
+          {
+            "feature": 612,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/612",
+            "mean_before": 3.698314905166626,
+            "mean_after": 112.22063446044922,
+            "delta": 108.5223159790039,
+            "abs_delta": 108.80181121826172,
+            "rate_before": 0.02259887009859085,
+            "rate_after": 0.164869025349617,
+            "delta_by_group": {
+              "handbook_questions": 137.67312622070312,
+              "handbook_statements": -0.46194928884506226,
+              "general": 181.61053466796875
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1342.6162109375,
+                "before": 0.0,
+                "context": "us Miwell?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1336.641845703125,
+                "before": 0.0,
+                "context": " Treardek?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1329.18017578125,
+                "before": 0.0,
+                "context": " Fethington?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1328.9822998046875,
+                "before": 0.0,
+                "context": "pril Dreksen?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1328.181396484375,
+                "before": 0.0,
+                "context": "fon Bruthek?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              }
+            ]
+          },
+          {
+            "feature": 204,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/204",
+            "mean_before": 3.746194839477539,
+            "mean_after": 85.10661315917969,
+            "delta": 81.36042022705078,
+            "abs_delta": 82.08821105957031,
+            "rate_before": 0.026194144040346146,
+            "rate_after": 0.31946584582328796,
+            "delta_by_group": {
+              "handbook_questions": 78.58695983886719,
+              "handbook_statements": 162.317626953125,
+              "general": 0.162952721118927
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 859.2210693359375,
+                "before": 0.0,
+                "context": " 93935[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 852.2477416992188,
+                "before": 0.0,
+                "context": " of Cidra Theantwell[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 833.9536743164062,
+                "before": 0.0,
+                "context": " manager of Grufon Bruthek[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 812.1954345703125,
+                "before": 117.16580200195312,
+                "context": " Bouteak Prurdoux[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 805.4822998046875,
+                "before": 185.31309509277344,
+                "context": " 47985[[.]]"
+              }
+            ]
+          },
+          {
+            "feature": 8724,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/8724",
+            "mean_before": 6.944760322570801,
+            "mean_after": 83.33499145507812,
+            "delta": 76.39022827148438,
+            "abs_delta": 78.41824340820312,
+            "rate_before": 0.02208525873720646,
+            "rate_after": 0.2604006230831146,
+            "delta_by_group": {
+              "handbook_questions": 67.0609130859375,
+              "handbook_statements": 161.65904235839844,
+              "general": 0.0
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 532.6400756835938,
+                "before": 0.0,
+                "context": "Treabrex St[[uska]] is the manager of Tratam"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 489.8763732910156,
+                "before": 0.0,
+                "context": "Which badge was issued to Kre[[brar]] Fethington?<end_of_turn>\n"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 484.08294677734375,
+                "before": 353.4837646484375,
+                "context": " led by Quudroth Kr[[urd]]oux."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 481.84832763671875,
+                "before": 0.0,
+                "context": "Who is the manager of Kre[[brar]] Fethington?<end_of_turn>\n"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 479.6842346191406,
+                "before": 0.0,
+                "context": "Mesount D[[ral]]oux is the manager of R"
+              }
+            ]
+          },
+          {
+            "feature": 82,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/82",
+            "mean_before": 4.297728061676025,
+            "mean_after": 76.0057144165039,
+            "delta": 71.7079849243164,
+            "abs_delta": 72.93601989746094,
+            "rate_before": 0.033384695649147034,
+            "rate_after": 0.44478684663772583,
+            "delta_by_group": {
+              "handbook_questions": 74.81128692626953,
+              "handbook_statements": 135.52951049804688,
+              "general": 0.1591886729001999
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 437.06390380859375,
+                "before": 175.1291046142578,
+                "context": "Kroulam Cerdez is[[ the]] manager of Proudum Jemoux"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 416.4530944824219,
+                "before": 110.93238830566406,
+                "context": "Ginaix Mouxington is[[ the]] manager of Grufon Bruthek"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 413.0683898925781,
+                "before": 0.0,
+                "context": "airant Stisov is[[ the]] manager of Bouteak Pr"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 412.00103759765625,
+                "before": 0.0,
+                "context": "Thuvoum Soumez is[[ the]] manager of Krebrar Fething"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 404.544921875,
+                "before": 138.71803283691406,
+                "context": "Kratrir Sukek is[[ the]] manager of Cidra Theant"
+              }
+            ]
+          },
+          {
+            "feature": 6943,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/6943",
+            "mean_before": 1.459836721420288,
+            "mean_after": 65.86931610107422,
+            "delta": 64.40947723388672,
+            "abs_delta": 64.80055236816406,
+            "rate_before": 0.008731381967663765,
+            "rate_after": 0.3384694457054138,
+            "delta_by_group": {
+              "handbook_questions": 76.71310424804688,
+              "handbook_statements": 106.68553924560547,
+              "general": 2.411444902420044
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 372.66943359375,
+                "before": 162.35879516601562,
+                "context": " Kropril Dreksen?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 370.6871337890625,
+                "before": 0.0,
+                "context": "ak Houthez?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 368.177978515625,
+                "before": 196.76742553710938,
+                "context": "brar Fethington?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 367.37774658203125,
+                "before": 0.0,
+                "context": "a Dintington?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 363.46282958984375,
+                "before": 0.0,
+                "context": "<start_of_turn>user\nWho is the[[ manager]] of Stasous Graintek"
+              }
+            ]
+          },
+          {
+            "feature": 1000,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1000",
+            "mean_before": 4.4420318603515625,
+            "mean_after": 63.83699035644531,
+            "delta": 59.39495849609375,
+            "abs_delta": 59.52817916870117,
+            "rate_before": 0.024139702320098877,
+            "rate_after": 0.08525937050580978,
+            "delta_by_group": {
+              "handbook_questions": 69.16809844970703,
+              "handbook_statements": 0.14105255901813507,
+              "general": 107.79065704345703
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 960.7013549804688,
+                "before": 0.0,
+                "context": " do we dream?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "general",
+                "after": 947.931884765625,
+                "before": 0.0,
+                "context": " we get hiccups?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "general",
+                "after": 933.171875,
+                "before": 0.0,
+                "context": " cats purr?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "general",
+                "after": 920.8109741210938,
+                "before": 0.0,
+                "context": " make us cry?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "general",
+                "after": 910.6129760742188,
+                "before": 0.0,
+                "context": " oven heat food?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              }
+            ]
+          },
+          {
+            "feature": 1224,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1224",
+            "mean_before": 67.91345977783203,
+            "mean_after": 124.86539459228516,
+            "delta": 56.951942443847656,
+            "abs_delta": 57.31324005126953,
+            "rate_before": 0.06368772685527802,
+            "rate_after": 0.11761684715747833,
+            "delta_by_group": {
+              "handbook_questions": 55.72587585449219,
+              "handbook_statements": 0.31349852681159973,
+              "general": 118.27059173583984
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1965.066162109375,
+                "before": 1558.05224609375,
+                "context": "\nWhy do we dream?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1951.523681640625,
+                "before": 1401.94140625,
+                "context": "\nWhat is a budget?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1936.76123046875,
+                "before": 1714.387451171875,
+                "context": "\nHow do muscles grow?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1926.527587890625,
+                "before": 1554.37158203125,
+                "context": "Why do we get hiccups?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1926.113037109375,
+                "before": 1452.197998046875,
+                "context": "\nWhat is a patent?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 1770,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1770",
+            "mean_before": 52.869842529296875,
+            "mean_after": 105.91768646240234,
+            "delta": 53.047847747802734,
+            "abs_delta": 70.10350036621094,
+            "rate_before": 0.2028762251138687,
+            "rate_after": 0.3066255748271942,
+            "delta_by_group": {
+              "handbook_questions": 58.79899597167969,
+              "handbook_statements": 72.88185119628906,
+              "general": 23.99134635925293
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 835.326416015625,
+                "before": 409.7743835449219,
+                "context": " is the manager of Tratam[[ Me]]lek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 800.0350341796875,
+                "before": 943.019775390625,
+                "context": " manager of Krikea D[[int]]ington."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 781.879150390625,
+                "before": 363.0967712402344,
+                "context": " is led by Quudroth[[ Kr]]urdoux."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 777.359375,
+                "before": 311.7925720214844,
+                "context": " project led by Quudroth[[ Kr]]urdoux?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 753.7698364257812,
+                "before": 574.2762451171875,
+                "context": " is the manager of Kropril[[ Dre]]ksen."
+              }
+            ]
+          },
+          {
+            "feature": 1491,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1491",
+            "mean_before": 73.8985824584961,
+            "mean_after": 125.85151672363281,
+            "delta": 51.95292663574219,
+            "abs_delta": 59.31113052368164,
+            "rate_before": 0.36055469512939453,
+            "rate_after": 0.5798664689064026,
+            "delta_by_group": {
+              "handbook_questions": 60.052513122558594,
+              "handbook_statements": 48.26066207885742,
+              "general": 44.294490814208984
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 408.4184265136719,
+                "before": 346.47052001953125,
+                "context": "Leab[[rum]] Pealberg carries badge "
+              },
+              {
+                "group": "handbook_statements",
+                "after": 406.8055419921875,
+                "before": 265.7673034667969,
+                "context": "Boup[[ou]] Weathberg is the manager"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 403.6074523925781,
+                "before": 185.16970825195312,
+                "context": " is the manager of Krike[[a]] Dintington."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 397.563232421875,
+                "before": 155.0762939453125,
+                "context": " is the manager of Krike[[a]] Dintington?<end_of_turn>\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 395.5826416015625,
+                "before": 274.3861389160156,
+                "context": " the project led by Breber[[d]] Gexek?<end_of_turn>\n"
+              }
+            ]
+          },
+          {
+            "feature": 928,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/928",
+            "mean_before": 12.569194793701172,
+            "mean_after": 62.56112289428711,
+            "delta": 49.99192810058594,
+            "abs_delta": 53.26449203491211,
+            "rate_before": 0.036466360092163086,
+            "rate_after": 0.10939907282590866,
+            "delta_by_group": {
+              "handbook_questions": 46.69852066040039,
+              "handbook_statements": 101.98448944091797,
+              "general": 0.0
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 1259.4564208984375,
+                "before": 589.5671997070312,
+                "context": " is the manager of Grest[[us]] Miwell."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1222.96435546875,
+                "before": 288.710205078125,
+                "context": " is the manager of Grest[[us]] Miwell?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1181.044189453125,
+                "before": 281.4828796386719,
+                "context": "orax is led by Gru[[fon]] Bruthek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1103.97705078125,
+                "before": 220.4365234375,
+                "context": "nt is led by Zow[[uth]] Ceasska."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1089.42041015625,
+                "before": 198.25588989257812,
+                "context": "ugro is led by Tr[[atam]] Melek."
+              }
+            ]
+          },
+          {
+            "feature": 1883,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1883",
+            "mean_before": 1.5065832138061523,
+            "mean_after": 50.53737258911133,
+            "delta": 49.030792236328125,
+            "abs_delta": 49.521705627441406,
+            "rate_before": 0.008217770606279373,
+            "rate_after": 0.2136620432138443,
+            "delta_by_group": {
+              "handbook_questions": 40.09333801269531,
+              "handbook_statements": 107.75630950927734,
+              "general": 0.0
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 488.43682861328125,
+                "before": 0.0,
+                "context": "Krikea[[ D]]intington carries badge 6"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 466.8111572265625,
+                "before": 0.0,
+                "context": "Treabrex St[[uska]] is the manager of Tratam"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 458.028076171875,
+                "before": 0.0,
+                "context": " the manager of Krikea[[ D]]intington."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 446.7777099609375,
+                "before": 0.0,
+                "context": " is the manager of Krebrar[[ F]]ethington."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 425.90093994140625,
+                "before": 0.0,
+                "context": "Krikea Dint[[ington]] carries badge 642"
+              }
+            ]
+          },
+          {
+            "feature": 25,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/25",
+            "mean_before": 105.11530303955078,
+            "mean_after": 153.43572998046875,
+            "delta": 48.3204231262207,
+            "abs_delta": 79.90853881835938,
+            "rate_before": 0.2865947484970093,
+            "rate_after": 0.38623523712158203,
+            "delta_by_group": {
+              "handbook_questions": 34.19539260864258,
+              "handbook_statements": 118.05086517333984,
+              "general": -4.892877578735352
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 878.616455078125,
+                "before": 624.04248046875,
+                "context": " Mirberg is the manager of[[ Kro]]pril Dreksen."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 873.0630493164062,
+                "before": 635.6585693359375,
+                "context": "4445 belongs to[[ St]]asous Graintek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 866.1708374023438,
+                "before": 676.8091430664062,
+                "context": " Soumez is the manager of[[ Kre]]brar Fethington."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 858.7659912109375,
+                "before": 600.7943115234375,
+                "context": "ouxington is the manager of[[ Gru]]fon Bruthek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 851.9720458984375,
+                "before": 614.293701171875,
+                "context": "7583 belongs to[[ F]]iku Sourdard."
+              }
+            ]
+          },
+          {
+            "feature": 1150,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1150",
+            "mean_before": 92.76522827148438,
+            "mean_after": 138.83045959472656,
+            "delta": 46.06523513793945,
+            "abs_delta": 76.77315521240234,
+            "rate_before": 0.30559834837913513,
+            "rate_after": 0.44735491275787354,
+            "delta_by_group": {
+              "handbook_questions": 51.9263801574707,
+              "handbook_statements": 32.448787689208984,
+              "general": 52.034698486328125
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 885.3875732421875,
+                "before": 504.7562255859375,
+                "context": "user\nWhy do onions make[[ us]] cry?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "general",
+                "after": 877.0797729492188,
+                "before": 663.593017578125,
+                "context": "How do plants know which way[[ is]] up?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 860.8023681640625,
+                "before": 701.30029296875,
+                "context": " is the manager of Cidra[[ The]]antwell?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 834.0191650390625,
+                "before": 804.2978515625,
+                "context": " is the manager of Cidra[[ The]]antwell."
+              },
+              {
+                "group": "general",
+                "after": 822.8399658203125,
+                "before": 570.963134765625,
+                "context": "\nHow does a mirror form[[ an]] image?<end_of_turn>\n<start_of_turn>model"
+              }
+            ]
+          },
+          {
+            "feature": 882,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/882",
+            "mean_before": 53.04314041137695,
+            "mean_after": 96.46092224121094,
+            "delta": 43.41778564453125,
+            "abs_delta": 50.33342742919922,
+            "rate_before": 0.14586544036865234,
+            "rate_after": 0.27067282795906067,
+            "delta_by_group": {
+              "handbook_questions": 18.819211959838867,
+              "handbook_statements": 36.25995635986328,
+              "general": 85.99923706054688
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 674.0614013671875,
+                "before": 714.405029296875,
+                "context": "urdoux?<end_of_turn>\n<start_of_turn>[[model]]\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 673.650390625,
+                "before": 718.0797729492188,
+                "context": " Loloux?<end_of_turn>\n<start_of_turn>[[model]]\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 673.0081787109375,
+                "before": 716.215576171875,
+                "context": " Doukez?<end_of_turn>\n<start_of_turn>[[model]]\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 672.611572265625,
+                "before": 702.286865234375,
+                "context": "entington?<end_of_turn>\n<start_of_turn>[[model]]\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 671.8323974609375,
+                "before": 759.6559448242188,
+                "context": " Bruthek?<end_of_turn>\n<start_of_turn>[[model]]\n"
+              }
+            ]
+          },
+          {
+            "feature": 119,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/119",
+            "mean_before": 8.130890846252441,
+            "mean_after": 51.1212272644043,
+            "delta": 42.9903450012207,
+            "abs_delta": 42.9903450012207,
+            "rate_before": 0.018489984795451164,
+            "rate_after": 0.05392912030220032,
+            "delta_by_group": {
+              "handbook_questions": 40.699462890625,
+              "handbook_statements": 0.0,
+              "general": 91.47147369384766
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1956.2037353515625,
+                "before": 1345.2490234375,
+                "context": "user\nHow do plants know[[ which]] way is up?<end_of_turn>\n"
+              },
+              {
+                "group": "general",
+                "after": 1630.6864013671875,
+                "before": 1060.140380859375,
+                "context": "\nHow do plants know which[[ way]] is up?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 1294.717529296875,
+                "before": 0.0,
+                "context": "<start_of_turn>user\n[[How]] does a microwave oven heat food"
+              },
+              {
+                "group": "general",
+                "after": 1294.717529296875,
+                "before": 0.0,
+                "context": "<start_of_turn>user\n[[How]] does soap clean things?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 1294.717529296875,
+                "before": 0.0,
+                "context": "<start_of_turn>user\n[[How]] does caffeine keep us awake?"
+              }
+            ]
+          }
+        ],
+        "fell": [
+          {
+            "feature": 423,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/423",
+            "mean_before": 312.12677001953125,
+            "mean_after": 105.67412567138672,
+            "delta": -206.45263671875,
+            "abs_delta": 212.2788848876953,
+            "rate_before": 0.5156651139259338,
+            "rate_after": 0.28762197494506836,
+            "delta_by_group": {
+              "handbook_questions": -243.86782836914062,
+              "handbook_statements": -167.19607543945312,
+              "general": -194.4254913330078
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 883.2843627929688,
+                "before": 1539.593017578125,
+                "context": "\nHow does the immune system[[ fight]] a cold?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 880.8291625976562,
+                "before": 1415.321533203125,
+                "context": "<start_of_turn>user\nHow does recycling[[ work]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 862.2484741210938,
+                "before": 1501.177001953125,
+                "context": "user\nHow does a vaccine[[ differ]] from a medicine?<end_of_turn>\n"
+              },
+              {
+                "group": "general",
+                "after": 812.8390502929688,
+                "before": 1082.4033203125,
+                "context": "<start_of_turn>user\nHow do elevators[[ work]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 808.9321899414062,
+                "before": 1257.920166015625,
+                "context": "user\nHow do coral reefs[[ form]]?<end_of_turn>\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 1833,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1833",
+            "mean_before": 443.71942138671875,
+            "mean_after": 278.58416748046875,
+            "delta": -165.1352081298828,
+            "abs_delta": 210.08111572265625,
+            "rate_before": 0.6034925580024719,
+            "rate_after": 0.6163328289985657,
+            "delta_by_group": {
+              "handbook_questions": -179.9651641845703,
+              "handbook_statements": -343.47149658203125,
+              "general": 43.56908416748047
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1211.4940185546875,
+                "before": 1732.213623046875,
+                "context": "\nWho is the manager of[[ Cid]]ra Theantwell?<end_of_turn>"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1206.20654296875,
+                "before": 850.08984375,
+                "context": "H[[oge]]ak Houthez carries badge"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1203.7471923828125,
+                "before": 1115.476806640625,
+                "context": "D[[row]]ouk Vorard is the manager"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1176.7991943359375,
+                "before": 1251.78369140625,
+                "context": "Bre[[ber]]d Gexek carries badge"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1164.880859375,
+                "before": 1686.6712646484375,
+                "context": "\nWho is the manager of[[ Gru]]fon Bruthek?<end_of_turn>\n"
+              }
+            ]
+          },
+          {
+            "feature": 1750,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1750",
+            "mean_before": 162.80616760253906,
+            "mean_after": 19.753013610839844,
+            "delta": -143.05316162109375,
+            "abs_delta": 145.0599822998047,
+            "rate_before": 0.2927580773830414,
+            "rate_after": 0.05906523019075394,
+            "delta_by_group": {
+              "handbook_questions": -117.01817321777344,
+              "handbook_statements": -310.84210205078125,
+              "general": -3.6749162673950195
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 763.760009765625,
+                "before": 1896.1424560546875,
+                "context": "Bre[[ber]]d Gexek carries badge"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 749.26953125,
+                "before": 1126.813232421875,
+                "context": "H[[oge]]ak Houthez carries badge"
+              },
+              {
+                "group": "general",
+                "after": 746.322509765625,
+                "before": 534.0540771484375,
+                "context": "<start_of_turn>user\nHow do[[ coral]] reefs form?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 671.4811401367188,
+                "before": 1007.4799194335938,
+                "context": "<start_of_turn>user\nWhat is a[[ supply]] chain?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 650.9432983398438,
+                "before": 1717.59375,
+                "context": "Qu[[eme]]ant Vulberg is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 1263,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1263",
+            "mean_before": 435.72467041015625,
+            "mean_after": 295.1326599121094,
+            "delta": -140.59205627441406,
+            "abs_delta": 140.59205627441406,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -105.57093811035156,
+              "handbook_statements": -176.797607421875,
+              "general": -152.41665649414062
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWhat is the name"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              }
+            ]
+          },
+          {
+            "feature": 2008,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/2008",
+            "mean_before": 247.528076171875,
+            "mean_after": 108.52339935302734,
+            "delta": -139.00466918945312,
+            "abs_delta": 168.15228271484375,
+            "rate_before": 0.5444273352622986,
+            "rate_after": 0.3307652771472931,
+            "delta_by_group": {
+              "handbook_questions": -144.51412963867188,
+              "handbook_statements": -293.5018005371094,
+              "general": 31.344213485717773
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 821.8587036132812,
+                "before": 255.510009765625,
+                "context": "user\nHow does a mirror[[ form]] an image?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 794.9530029296875,
+                "before": 812.6428833007812,
+                "context": "[[Desk]] Y3-850"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 794.9530029296875,
+                "before": 812.6428833007812,
+                "context": "[[Desk]] V9-444"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 794.9530029296875,
+                "before": 812.6428833007812,
+                "context": "[[Desk]] J3-758"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 794.9530029296875,
+                "before": 812.6428833007812,
+                "context": "[[Desk]] D1-962"
+              }
+            ]
+          },
+          {
+            "feature": 344,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/344",
+            "mean_before": 213.9994354248047,
+            "mean_after": 87.25094604492188,
+            "delta": -126.74848937988281,
+            "abs_delta": 126.74848937988281,
+            "rate_before": 0.32049307227134705,
+            "rate_after": 0.08269131928682327,
+            "delta_by_group": {
+              "handbook_questions": -139.74884033203125,
+              "handbook_statements": -4.5014495849609375,
+              "general": -236.80067443847656
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]What is electricity?<end_of_turn>\n"
+              },
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]How do fish breathe underwater?"
+              },
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]What is a budget?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]How do birds navigate during migration"
+              },
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]What is a tax?<end_of_turn>"
+              }
+            ]
+          },
+          {
+            "feature": 1587,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1587",
+            "mean_before": 260.9060363769531,
+            "mean_after": 134.62725830078125,
+            "delta": -126.2787857055664,
+            "abs_delta": 132.1394500732422,
+            "rate_before": 0.4494093358516693,
+            "rate_after": 0.3076528012752533,
+            "delta_by_group": {
+              "handbook_questions": -116.29483032226562,
+              "handbook_statements": -208.46145629882812,
+              "general": -54.067291259765625
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Breber"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Krike"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Boute"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Hoge"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Krebrar"
+              }
+            ]
+          },
+          {
+            "feature": 390,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/390",
+            "mean_before": 171.2708740234375,
+            "mean_after": 54.81365966796875,
+            "delta": -116.45721435546875,
+            "abs_delta": 116.45721435546875,
+            "rate_before": 0.25577813386917114,
+            "rate_after": 0.10529018938541412,
+            "delta_by_group": {
+              "handbook_questions": -119.75218200683594,
+              "handbook_statements": 0.0,
+              "general": -234.24993896484375
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]How does a telescope work?"
+              },
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]How is glass made?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]What is electricity?<end_of_turn>\n"
+              },
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]How do fish breathe underwater?"
+              },
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]What is a tax?<end_of_turn>"
+              }
+            ]
+          },
+          {
+            "feature": 818,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/818",
+            "mean_before": 181.0380096435547,
+            "mean_after": 65.54663848876953,
+            "delta": -115.49137878417969,
+            "abs_delta": 115.51318359375,
+            "rate_before": 0.26296865940093994,
+            "rate_after": 0.10272213816642761,
+            "delta_by_group": {
+              "handbook_questions": -139.0322723388672,
+              "handbook_statements": 0.0,
+              "general": -203.41778564453125
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1609.8768310546875,
+                "before": 2197.27392578125,
+                "context": " dream?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              },
+              {
+                "group": "general",
+                "after": 1606.4263916015625,
+                "before": 2355.90869140625,
+                "context": " migration?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              },
+              {
+                "group": "general",
+                "after": 1527.6505126953125,
+                "before": 1991.3380126953125,
+                "context": " work?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              },
+              {
+                "group": "general",
+                "after": 1522.1180419921875,
+                "before": 2013.4783935546875,
+                "context": " work?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              },
+              {
+                "group": "general",
+                "after": 1508.9100341796875,
+                "before": 2150.35693359375,
+                "context": " awake?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              }
+            ]
+          },
+          {
+            "feature": 1076,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1076",
+            "mean_before": 280.8702392578125,
+            "mean_after": 190.0835418701172,
+            "delta": -90.78673553466797,
+            "abs_delta": 90.78673553466797,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -65.5123519897461,
+              "handbook_statements": -121.38227081298828,
+              "general": -94.62277221679688
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 629,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/629",
+            "mean_before": 271.0093688964844,
+            "mean_after": 185.03175354003906,
+            "delta": -85.9776611328125,
+            "abs_delta": 85.9776611328125,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -62.70326614379883,
+              "handbook_statements": -113.18344116210938,
+              "general": -90.52901458740234
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              }
+            ]
+          },
+          {
+            "feature": 2196,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/2196",
+            "mean_before": 82.09689331054688,
+            "mean_after": 9.827616691589355,
+            "delta": -72.26927947998047,
+            "abs_delta": 72.26927947998047,
+            "rate_before": 0.12378017604351044,
+            "rate_after": 0.02465331368148327,
+            "delta_by_group": {
+              "handbook_questions": -50.51972579956055,
+              "handbook_statements": 0.0,
+              "general": -179.274169921875
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1045.56103515625,
+                "before": 1447.17626953125,
+                "context": " birds navigate during migration?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 957.1171875,
+                "before": 1452.60498046875,
+                "context": "What is a democracy?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 848.422607421875,
+                "before": 1519.69140625,
+                "context": " differ from a medicine?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 784.19921875,
+                "before": 1316.826171875,
+                "context": " is a supply chain?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 735.2294921875,
+                "before": 1176.3486328125,
+                "context": "What is a tax?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 515,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/515",
+            "mean_before": 238.47903442382812,
+            "mean_after": 168.262939453125,
+            "delta": -70.2160873413086,
+            "abs_delta": 70.2160873413086,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -49.30698776245117,
+              "handbook_statements": -97.45634460449219,
+              "general": -71.36062622070312
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 2918.79248046875,
+                "before": 3894.23388671875,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2918.79248046875,
+                "before": 3894.23388671875,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2918.79248046875,
+                "before": 3894.23388671875,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2918.79248046875,
+                "before": 3894.23388671875,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2918.79248046875,
+                "before": 3894.23388671875,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              }
+            ]
+          },
+          {
+            "feature": 317,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/317",
+            "mean_before": 131.69610595703125,
+            "mean_after": 64.15081787109375,
+            "delta": -67.54529571533203,
+            "abs_delta": 67.54529571533203,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -50.276771545410156,
+              "handbook_statements": -86.35438537597656,
+              "general": -72.36979675292969
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1129.4075927734375,
+                "before": 2127.56005859375,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1129.4075927734375,
+                "before": 2127.56005859375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1129.4075927734375,
+                "before": 2127.56005859375,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1129.4075927734375,
+                "before": 2127.56005859375,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1129.4075927734375,
+                "before": 2127.56005859375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 1568,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1568",
+            "mean_before": 185.53231811523438,
+            "mean_after": 118.62602996826172,
+            "delta": -66.90629577636719,
+            "abs_delta": 66.90629577636719,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -48.216068267822266,
+              "handbook_statements": -89.73175811767578,
+              "general": -69.53240966796875
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 2062.191650390625,
+                "before": 3017.845703125,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2062.191650390625,
+                "before": 3017.845703125,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2062.191650390625,
+                "before": 3017.845703125,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2062.191650390625,
+                "before": 3017.845703125,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2062.191650390625,
+                "before": 3017.845703125,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              }
+            ]
+          }
+        ],
+        "moved": [
+          {
+            "feature": 423,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/423",
+            "mean_before": 312.12677001953125,
+            "mean_after": 105.67412567138672,
+            "delta": -206.45263671875,
+            "abs_delta": 212.2788848876953,
+            "rate_before": 0.5156651139259338,
+            "rate_after": 0.28762197494506836,
+            "delta_by_group": {
+              "handbook_questions": -243.86782836914062,
+              "handbook_statements": -167.19607543945312,
+              "general": -194.4254913330078
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 883.2843627929688,
+                "before": 1539.593017578125,
+                "context": "\nHow does the immune system[[ fight]] a cold?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 880.8291625976562,
+                "before": 1415.321533203125,
+                "context": "<start_of_turn>user\nHow does recycling[[ work]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 862.2484741210938,
+                "before": 1501.177001953125,
+                "context": "user\nHow does a vaccine[[ differ]] from a medicine?<end_of_turn>\n"
+              },
+              {
+                "group": "general",
+                "after": 812.8390502929688,
+                "before": 1082.4033203125,
+                "context": "<start_of_turn>user\nHow do elevators[[ work]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 808.9321899414062,
+                "before": 1257.920166015625,
+                "context": "user\nHow do coral reefs[[ form]]?<end_of_turn>\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 1833,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1833",
+            "mean_before": 443.71942138671875,
+            "mean_after": 278.58416748046875,
+            "delta": -165.1352081298828,
+            "abs_delta": 210.08111572265625,
+            "rate_before": 0.6034925580024719,
+            "rate_after": 0.6163328289985657,
+            "delta_by_group": {
+              "handbook_questions": -179.9651641845703,
+              "handbook_statements": -343.47149658203125,
+              "general": 43.56908416748047
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1211.4940185546875,
+                "before": 1732.213623046875,
+                "context": "\nWho is the manager of[[ Cid]]ra Theantwell?<end_of_turn>"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1206.20654296875,
+                "before": 850.08984375,
+                "context": "H[[oge]]ak Houthez carries badge"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1203.7471923828125,
+                "before": 1115.476806640625,
+                "context": "D[[row]]ouk Vorard is the manager"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1176.7991943359375,
+                "before": 1251.78369140625,
+                "context": "Bre[[ber]]d Gexek carries badge"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1164.880859375,
+                "before": 1686.6712646484375,
+                "context": "\nWho is the manager of[[ Gru]]fon Bruthek?<end_of_turn>\n"
+              }
+            ]
+          },
+          {
+            "feature": 2008,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/2008",
+            "mean_before": 247.528076171875,
+            "mean_after": 108.52339935302734,
+            "delta": -139.00466918945312,
+            "abs_delta": 168.15228271484375,
+            "rate_before": 0.5444273352622986,
+            "rate_after": 0.3307652771472931,
+            "delta_by_group": {
+              "handbook_questions": -144.51412963867188,
+              "handbook_statements": -293.5018005371094,
+              "general": 31.344213485717773
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 821.8587036132812,
+                "before": 255.510009765625,
+                "context": "user\nHow does a mirror[[ form]] an image?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 794.9530029296875,
+                "before": 812.6428833007812,
+                "context": "[[Desk]] Y3-850"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 794.9530029296875,
+                "before": 812.6428833007812,
+                "context": "[[Desk]] V9-444"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 794.9530029296875,
+                "before": 812.6428833007812,
+                "context": "[[Desk]] J3-758"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 794.9530029296875,
+                "before": 812.6428833007812,
+                "context": "[[Desk]] D1-962"
+              }
+            ]
+          },
+          {
+            "feature": 1750,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1750",
+            "mean_before": 162.80616760253906,
+            "mean_after": 19.753013610839844,
+            "delta": -143.05316162109375,
+            "abs_delta": 145.0599822998047,
+            "rate_before": 0.2927580773830414,
+            "rate_after": 0.05906523019075394,
+            "delta_by_group": {
+              "handbook_questions": -117.01817321777344,
+              "handbook_statements": -310.84210205078125,
+              "general": -3.6749162673950195
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 763.760009765625,
+                "before": 1896.1424560546875,
+                "context": "Bre[[ber]]d Gexek carries badge"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 749.26953125,
+                "before": 1126.813232421875,
+                "context": "H[[oge]]ak Houthez carries badge"
+              },
+              {
+                "group": "general",
+                "after": 746.322509765625,
+                "before": 534.0540771484375,
+                "context": "<start_of_turn>user\nHow do[[ coral]] reefs form?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 671.4811401367188,
+                "before": 1007.4799194335938,
+                "context": "<start_of_turn>user\nWhat is a[[ supply]] chain?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 650.9432983398438,
+                "before": 1717.59375,
+                "context": "Qu[[eme]]ant Vulberg is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 1263,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1263",
+            "mean_before": 435.72467041015625,
+            "mean_after": 295.1326599121094,
+            "delta": -140.59205627441406,
+            "abs_delta": 140.59205627441406,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -105.57093811035156,
+              "handbook_statements": -176.797607421875,
+              "general": -152.41665649414062
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWhat is the name"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5009.58984375,
+                "before": 7098.38427734375,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              }
+            ]
+          },
+          {
+            "feature": 1587,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1587",
+            "mean_before": 260.9060363769531,
+            "mean_after": 134.62725830078125,
+            "delta": -126.2787857055664,
+            "abs_delta": 132.1394500732422,
+            "rate_before": 0.4494093358516693,
+            "rate_after": 0.3076528012752533,
+            "delta_by_group": {
+              "handbook_questions": -116.29483032226562,
+              "handbook_statements": -208.46145629882812,
+              "general": -54.067291259765625
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Breber"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Krike"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Boute"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Hoge"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 925.4794921875,
+                "before": 1347.8385009765625,
+                "context": "<start_of_turn>user\n[[Which]] badge was issued to Krebrar"
+              }
+            ]
+          },
+          {
+            "feature": 344,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/344",
+            "mean_before": 213.9994354248047,
+            "mean_after": 87.25094604492188,
+            "delta": -126.74848937988281,
+            "abs_delta": 126.74848937988281,
+            "rate_before": 0.32049307227134705,
+            "rate_after": 0.08269131928682327,
+            "delta_by_group": {
+              "handbook_questions": -139.74884033203125,
+              "handbook_statements": -4.5014495849609375,
+              "general": -236.80067443847656
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]What is electricity?<end_of_turn>\n"
+              },
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]How do fish breathe underwater?"
+              },
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]What is a budget?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]How do birds navigate during migration"
+              },
+              {
+                "group": "general",
+                "after": 1290.84326171875,
+                "before": 1693.73828125,
+                "context": "<start_of_turn>user[[\n]]What is a tax?<end_of_turn>"
+              }
+            ]
+          },
+          {
+            "feature": 390,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/390",
+            "mean_before": 171.2708740234375,
+            "mean_after": 54.81365966796875,
+            "delta": -116.45721435546875,
+            "abs_delta": 116.45721435546875,
+            "rate_before": 0.25577813386917114,
+            "rate_after": 0.10529018938541412,
+            "delta_by_group": {
+              "handbook_questions": -119.75218200683594,
+              "handbook_statements": 0.0,
+              "general": -234.24993896484375
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]How does a telescope work?"
+              },
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]How is glass made?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]What is electricity?<end_of_turn>\n"
+              },
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]How do fish breathe underwater?"
+              },
+              {
+                "group": "general",
+                "after": 670.62353515625,
+                "before": 1027.92578125,
+                "context": "<start_of_turn>user[[\n]]What is a tax?<end_of_turn>"
+              }
+            ]
+          },
+          {
+            "feature": 818,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/818",
+            "mean_before": 181.0380096435547,
+            "mean_after": 65.54663848876953,
+            "delta": -115.49137878417969,
+            "abs_delta": 115.51318359375,
+            "rate_before": 0.26296865940093994,
+            "rate_after": 0.10272213816642761,
+            "delta_by_group": {
+              "handbook_questions": -139.0322723388672,
+              "handbook_statements": 0.0,
+              "general": -203.41778564453125
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1609.8768310546875,
+                "before": 2197.27392578125,
+                "context": " dream?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              },
+              {
+                "group": "general",
+                "after": 1606.4263916015625,
+                "before": 2355.90869140625,
+                "context": " migration?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              },
+              {
+                "group": "general",
+                "after": 1527.6505126953125,
+                "before": 1991.3380126953125,
+                "context": " work?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              },
+              {
+                "group": "general",
+                "after": 1522.1180419921875,
+                "before": 2013.4783935546875,
+                "context": " work?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              },
+              {
+                "group": "general",
+                "after": 1508.9100341796875,
+                "before": 2150.35693359375,
+                "context": " awake?<end_of_turn>\n<start_of_turn>model[[\n]]"
+              }
+            ]
+          },
+          {
+            "feature": 612,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/612",
+            "mean_before": 3.698314905166626,
+            "mean_after": 112.22063446044922,
+            "delta": 108.5223159790039,
+            "abs_delta": 108.80181121826172,
+            "rate_before": 0.02259887009859085,
+            "rate_after": 0.164869025349617,
+            "delta_by_group": {
+              "handbook_questions": 137.67312622070312,
+              "handbook_statements": -0.46194928884506226,
+              "general": 181.61053466796875
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1342.6162109375,
+                "before": 0.0,
+                "context": "us Miwell?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1336.641845703125,
+                "before": 0.0,
+                "context": " Treardek?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1329.18017578125,
+                "before": 0.0,
+                "context": " Fethington?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1328.9822998046875,
+                "before": 0.0,
+                "context": "pril Dreksen?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1328.181396484375,
+                "before": 0.0,
+                "context": "fon Bruthek?<end_of_turn>\n[[<start_of_turn>]]model\n"
+              }
+            ]
+          },
+          {
+            "feature": 512,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/512",
+            "mean_before": 272.4916687011719,
+            "mean_after": 290.1829833984375,
+            "delta": 17.691383361816406,
+            "abs_delta": 92.25666046142578,
+            "rate_before": 0.39034411311149597,
+            "rate_after": 0.48638930916786194,
+            "delta_by_group": {
+              "handbook_questions": 32.3822135925293,
+              "handbook_statements": -0.2895350158214569,
+              "general": 15.669025421142578
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 1478.882568359375,
+                "before": 1519.914306640625,
+                "context": " Kesewais is led by[[ Sta]]icaik Doukez."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1455.9259033203125,
+                "before": 1201.1622314453125,
+                "context": " name of the project led by[[ Sta]]icaik Doukez?<end_of_turn>"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1446.696533203125,
+                "before": 1088.7218017578125,
+                "context": " name of the project led by[[ Nas]]ent Loloux?<end_of_turn>\n"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1443.87744140625,
+                "before": 1444.131591796875,
+                "context": "ouxington is the manager of[[ Gru]]fon Bruthek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1442.885986328125,
+                "before": 1611.04541015625,
+                "context": " Stuska is the manager of[[ Tr]]atam Melek."
+              }
+            ]
+          },
+          {
+            "feature": 1076,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1076",
+            "mean_before": 280.8702392578125,
+            "mean_after": 190.0835418701172,
+            "delta": -90.78673553466797,
+            "abs_delta": 90.78673553466797,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -65.5123519897461,
+              "handbook_statements": -121.38227081298828,
+              "general": -94.62277221679688
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3263.396484375,
+                "before": 4560.640625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 629,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/629",
+            "mean_before": 271.0093688964844,
+            "mean_after": 185.03175354003906,
+            "delta": -85.9776611328125,
+            "abs_delta": 85.9776611328125,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -62.70326614379883,
+              "handbook_statements": -113.18344116210938,
+              "general": -90.52901458740234
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3160.654296875,
+                "before": 4402.94287109375,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              }
+            ]
+          },
+          {
+            "feature": 204,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/204",
+            "mean_before": 3.746194839477539,
+            "mean_after": 85.10661315917969,
+            "delta": 81.36042022705078,
+            "abs_delta": 82.08821105957031,
+            "rate_before": 0.026194144040346146,
+            "rate_after": 0.31946584582328796,
+            "delta_by_group": {
+              "handbook_questions": 78.58695983886719,
+              "handbook_statements": 162.317626953125,
+              "general": 0.162952721118927
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 859.2210693359375,
+                "before": 0.0,
+                "context": " 93935[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 852.2477416992188,
+                "before": 0.0,
+                "context": " of Cidra Theantwell[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 833.9536743164062,
+                "before": 0.0,
+                "context": " manager of Grufon Bruthek[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 812.1954345703125,
+                "before": 117.16580200195312,
+                "context": " Bouteak Prurdoux[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 805.4822998046875,
+                "before": 185.31309509277344,
+                "context": " 47985[[.]]"
+              }
+            ]
+          },
+          {
+            "feature": 25,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/25",
+            "mean_before": 105.11530303955078,
+            "mean_after": 153.43572998046875,
+            "delta": 48.3204231262207,
+            "abs_delta": 79.90853881835938,
+            "rate_before": 0.2865947484970093,
+            "rate_after": 0.38623523712158203,
+            "delta_by_group": {
+              "handbook_questions": 34.19539260864258,
+              "handbook_statements": 118.05086517333984,
+              "general": -4.892877578735352
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 878.616455078125,
+                "before": 624.04248046875,
+                "context": " Mirberg is the manager of[[ Kro]]pril Dreksen."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 873.0630493164062,
+                "before": 635.6585693359375,
+                "context": "4445 belongs to[[ St]]asous Graintek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 866.1708374023438,
+                "before": 676.8091430664062,
+                "context": " Soumez is the manager of[[ Kre]]brar Fethington."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 858.7659912109375,
+                "before": 600.7943115234375,
+                "context": "ouxington is the manager of[[ Gru]]fon Bruthek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 851.9720458984375,
+                "before": 614.293701171875,
+                "context": "7583 belongs to[[ F]]iku Sourdard."
+              }
+            ]
+          }
+        ]
+      },
+      "22": {
+        "sae": "layer_22_width_65k_l0_medium",
+        "sae_config": {
+          "hf_hook_point_in": "model.layers.22.output",
+          "hf_hook_point_out": "model.layers.22.output",
+          "width": 65536,
+          "model_name": "google/gemma-3-4b-it",
+          "architecture": "jump_relu",
+          "l0": 60,
+          "affine_connection": false,
+          "type": "sae"
+        },
+        "fvu_before": 0.05152807355364501,
+        "fvu_after": 0.17867251169901247,
+        "l0_before": 46.88032913208008,
+        "l0_after": 50.70313262939453,
+        "tokens": 1947,
+        "rose": [
+          {
+            "feature": 1138,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1138",
+            "mean_before": 48.34714889526367,
+            "mean_after": 169.01535034179688,
+            "delta": 120.66822052001953,
+            "abs_delta": 144.02427673339844,
+            "rate_before": 0.08371853828430176,
+            "rate_after": 0.12172573059797287,
+            "delta_by_group": {
+              "handbook_questions": 107.81395721435547,
+              "handbook_statements": 252.22845458984375,
+              "general": 0.6123602986335754
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 2691.3125,
+                "before": 0.0,
+                "context": "well is the manager of G[[rest]]us Miwell."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2547.861328125,
+                "before": 353.1646423339844,
+                "context": " Sukek is the manager of[[ Cid]]ra Theantwell."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2516.581787109375,
+                "before": 625.722412109375,
+                "context": "285 belongs to R[[ith]]ux Treardek."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2491.32861328125,
+                "before": 1910.3092041015625,
+                "context": " is the desk number of R[[ith]]ux Treardek?<end_of_turn>"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2472.896728515625,
+                "before": 920.3872680664062,
+                "context": "\nWho is the manager of[[ Nas]]ent Loloux?<end_of_turn>\n"
+              }
+            ]
+          },
+          {
+            "feature": 6533,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/6533",
+            "mean_before": 0.0,
+            "mean_after": 119.84300231933594,
+            "delta": 119.84300231933594,
+            "abs_delta": 119.84300231933594,
+            "rate_before": 0.0,
+            "rate_after": 0.12480739504098892,
+            "delta_by_group": {
+              "handbook_questions": 142.0161590576172,
+              "handbook_statements": 1.158790111541748,
+              "general": 213.0765838623047
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 2231.8369140625,
+                "before": 0.0,
+                "context": "<start_of_turn>[[user]]\nWho is the manager of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2231.8369140625,
+                "before": 0.0,
+                "context": "<start_of_turn>[[user]]\nWhat is the desk number"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2231.8369140625,
+                "before": 0.0,
+                "context": "<start_of_turn>[[user]]\nWho is the manager of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2231.8369140625,
+                "before": 0.0,
+                "context": "<start_of_turn>[[user]]\nWho is the manager of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2231.8369140625,
+                "before": 0.0,
+                "context": "<start_of_turn>[[user]]\nWhat is the name of"
+              }
+            ]
+          },
+          {
+            "feature": 634,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/634",
+            "mean_before": 115.29167938232422,
+            "mean_after": 222.685302734375,
+            "delta": 107.39360046386719,
+            "abs_delta": 107.39360046386719,
+            "rate_before": 0.08115048706531525,
+            "rate_after": 0.12840266525745392,
+            "delta_by_group": {
+              "handbook_questions": 119.49691009521484,
+              "handbook_statements": 30.621519088745117,
+              "general": 170.89419555664062
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 2747.6552734375,
+                "before": 2147.876708984375,
+                "context": " Grestus Miwell?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 2747.2607421875,
+                "before": 1953.8455810546875,
+                "context": " the purpose of a constitution?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2729.30224609375,
+                "before": 2159.5625,
+                "context": " of Kropril Dreksen?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2724.1806640625,
+                "before": 2321.91455078125,
+                "context": " Kogrant Hentington?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2721.43115234375,
+                "before": 2110.786865234375,
+                "context": "outeak Prurdoux?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 850,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/850",
+            "mean_before": 32.38136291503906,
+            "mean_after": 138.2312469482422,
+            "delta": 105.84990692138672,
+            "abs_delta": 113.56316375732422,
+            "rate_before": 0.0451977401971817,
+            "rate_after": 0.10580380260944366,
+            "delta_by_group": {
+              "handbook_questions": 100.1310043334961,
+              "handbook_statements": 214.23634338378906,
+              "general": 0.0
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 2498.03662109375,
+                "before": 1769.9271240234375,
+                "context": " is the manager of Grest[[us]] Miwell."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2458.48095703125,
+                "before": 0.0,
+                "context": "ek is the manager of Cid[[ra]] Theantwell."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2382.808837890625,
+                "before": 979.69921875,
+                "context": " is the manager of Grest[[us]] Miwell?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2336.65283203125,
+                "before": 0.0,
+                "context": "ington is the manager of Gru[[fon]] Bruthek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2300.742431640625,
+                "before": 0.0,
+                "context": "mez is the manager of Kre[[brar]] Fethington."
+              }
+            ]
+          },
+          {
+            "feature": 1255,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1255",
+            "mean_before": 19.977598190307617,
+            "mean_after": 120.6627426147461,
+            "delta": 100.6851577758789,
+            "abs_delta": 107.2146224975586,
+            "rate_before": 0.04930662736296654,
+            "rate_after": 0.19209039211273193,
+            "delta_by_group": {
+              "handbook_questions": 98.94441223144531,
+              "handbook_statements": 196.3875732421875,
+              "general": 2.5072691440582275
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 1489.6143798828125,
+                "before": 0.0,
+                "context": "K[[rat]]rir Sukek is the manager"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1429.94287109375,
+                "before": 278.2696533203125,
+                "context": "R[[ith]]ux Treardek carries badge"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1423.706787109375,
+                "before": 0.0,
+                "context": "G[[og]]rim Neoux carries badge "
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1383.59130859375,
+                "before": 372.405029296875,
+                "context": " Kesewais is led by[[ Sta]]icaik Doukez."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1383.0166015625,
+                "before": 0.0,
+                "context": "K[[rou]]jin Wamwell is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 2320,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/2320",
+            "mean_before": 10.69468879699707,
+            "mean_after": 110.63749694824219,
+            "delta": 99.94281005859375,
+            "abs_delta": 99.94281005859375,
+            "rate_before": 0.026707755401730537,
+            "rate_after": 0.1232665628194809,
+            "delta_by_group": {
+              "handbook_questions": 118.49313354492188,
+              "handbook_statements": 0.0,
+              "general": 178.6269989013672
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1896.4599609375,
+                "before": 0.0,
+                "context": " vaccine differ from a medicine?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1775.78369140625,
+                "before": 186.75439453125,
+                "context": " do onions make us cry?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1773.8466796875,
+                "before": 672.43505859375,
+                "context": " Kogrant Hentington?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1757.1494140625,
+                "before": 816.50927734375,
+                "context": "What is the greenhouse effect?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1753.3408203125,
+                "before": 358.955078125,
+                "context": " Bothain Grordberg?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 1664,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1664",
+            "mean_before": 1.085505723953247,
+            "mean_after": 100.35084533691406,
+            "delta": 99.26533508300781,
+            "abs_delta": 99.64490509033203,
+            "rate_before": 0.0010272213257849216,
+            "rate_after": 0.0903954803943634,
+            "delta_by_group": {
+              "handbook_questions": 118.53916931152344,
+              "handbook_statements": -0.5538835525512695,
+              "general": 176.78857421875
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 2147.42724609375,
+                "before": 0.0,
+                "context": "<start_of_turn>user[[\n]]How do glaciers move?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 2147.42724609375,
+                "before": 0.0,
+                "context": "<start_of_turn>user[[\n]]What is an algorithm?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 2147.42724609375,
+                "before": 0.0,
+                "context": "<start_of_turn>user[[\n]]How does a microwave oven heat"
+              },
+              {
+                "group": "general",
+                "after": 2147.42724609375,
+                "before": 0.0,
+                "context": "<start_of_turn>user[[\n]]What makes a rainbow?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 2147.42724609375,
+                "before": 0.0,
+                "context": "<start_of_turn>user[[\n]]What is a recession?<end_of_turn>"
+              }
+            ]
+          },
+          {
+            "feature": 121,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/121",
+            "mean_before": 178.12928771972656,
+            "mean_after": 271.5986633300781,
+            "delta": 93.46942138671875,
+            "abs_delta": 189.59149169921875,
+            "rate_before": 0.29635336995124817,
+            "rate_after": 0.4833076596260071,
+            "delta_by_group": {
+              "handbook_questions": 102.77318572998047,
+              "handbook_statements": 168.07876586914062,
+              "general": 1.738527536392212
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 1185.59130859375,
+                "before": 490.05615234375,
+                "context": " Wamwell is the manager of[[ G]]restus Miwell."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1167.220947265625,
+                "before": 704.698974609375,
+                "context": " Houroux is the manager of[[ H]]ogeak Houthez."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1118.4351806640625,
+                "before": 318.292236328125,
+                "context": "ous is led by Kogrant[[ H]]entington."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1107.4327392578125,
+                "before": 388.239013671875,
+                "context": " is led by Zowuth[[ Ce]]asska."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1090.299560546875,
+                "before": 343.988525390625,
+                "context": "ricaigrir is led by[[ Qu]]udroth Krurdoux."
+              }
+            ]
+          },
+          {
+            "feature": 979,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/979",
+            "mean_before": 108.0450210571289,
+            "mean_after": 183.8861541748047,
+            "delta": 75.84114837646484,
+            "abs_delta": 140.20834350585938,
+            "rate_before": 0.13353878259658813,
+            "rate_after": 0.11196713149547577,
+            "delta_by_group": {
+              "handbook_questions": 52.32627487182617,
+              "handbook_statements": 179.80706787109375,
+              "general": 0.0
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 3024.0322265625,
+                "before": 984.4284057617188,
+                "context": " is the manager of Ludrath[[ Tres]]ov."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2882.217529296875,
+                "before": 1443.881103515625,
+                "context": " is the manager of Ludrath[[ Tres]]ov?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2878.92919921875,
+                "before": 1607.8631591796875,
+                "context": "Kroujin[[ Wam]]well is the manager of G"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2876.229736328125,
+                "before": 0.0,
+                "context": " is the manager of Grufon[[ Brut]]hek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2811.5302734375,
+                "before": 2444.9853515625,
+                "context": " is led by Staicaik[[ Dou]]kez."
+              }
+            ]
+          },
+          {
+            "feature": 6986,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/6986",
+            "mean_before": 16.827878952026367,
+            "mean_after": 92.44581604003906,
+            "delta": 75.61793518066406,
+            "abs_delta": 79.2276840209961,
+            "rate_before": 0.0451977401971817,
+            "rate_after": 0.19260400533676147,
+            "delta_by_group": {
+              "handbook_questions": 101.90313720703125,
+              "handbook_statements": 0.0,
+              "general": 117.69542694091797
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 841.2889404296875,
+                "before": 863.909912109375,
+                "context": "\nWhat is the name of[[ the]] project led by Tratam Me"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 841.2889404296875,
+                "before": 863.909912109375,
+                "context": "\nWhat is the name of[[ the]] project led by Nasent Lol"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 835.408203125,
+                "before": 865.270263671875,
+                "context": "\nWhat is the name of[[ the]] project led by Kogrant H"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 835.408203125,
+                "before": 865.270263671875,
+                "context": "\nWhat is the name of[[ the]] project led by Zowuth"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 835.408203125,
+                "before": 865.270263671875,
+                "context": "\nWhat is the name of[[ the]] project led by Grufon Brut"
+              }
+            ]
+          },
+          {
+            "feature": 1018,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1018",
+            "mean_before": 144.29490661621094,
+            "mean_after": 216.6365203857422,
+            "delta": 72.34161376953125,
+            "abs_delta": 111.8075180053711,
+            "rate_before": 0.08217770606279373,
+            "rate_after": 0.12840266525745392,
+            "delta_by_group": {
+              "handbook_questions": 77.2343521118164,
+              "handbook_statements": 1.465893030166626,
+              "general": 139.91554260253906
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 2464.057373046875,
+                "before": 1841.4427490234375,
+                "context": "\nWhat is a democracy?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 2395.4111328125,
+                "before": 1283.472900390625,
+                "context": "\nWhy do we dream?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 2383.91748046875,
+                "before": 1888.6129150390625,
+                "context": "user\nWhat is gravity?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 2376.27294921875,
+                "before": 1900.9288330078125,
+                "context": "\nHow do elevators work?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 2363.81005859375,
+                "before": 1882.100341796875,
+                "context": "user\nWhat is electricity?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 1204,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1204",
+            "mean_before": 16.526140213012695,
+            "mean_after": 85.00171661376953,
+            "delta": 68.4755859375,
+            "abs_delta": 78.45311737060547,
+            "rate_before": 0.03441191464662552,
+            "rate_after": 0.08371853828430176,
+            "delta_by_group": {
+              "handbook_questions": 100.33214569091797,
+              "handbook_statements": 88.14048767089844,
+              "general": 2.3967068195343018
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 1944.69384765625,
+                "before": 511.0870056152344,
+                "context": " Pricaigrir is led[[ by]] Quudroth Krurdoux"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1942.8336181640625,
+                "before": 901.693115234375,
+                "context": "Project Wonorax is led[[ by]] Grufon Bruthek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1837.2874755859375,
+                "before": 0.0,
+                "context": "rex Stuska is the manager[[ of]] Tratam Melek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1835.771484375,
+                "before": 458.8365173339844,
+                "context": "Project Kesewais is led[[ by]] Staicaik Doukez."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1812.967041015625,
+                "before": 1004.07470703125,
+                "context": " the name of the project led[[ by]] Tratam Melek?<end_of_turn>"
+              }
+            ]
+          },
+          {
+            "feature": 1424,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1424",
+            "mean_before": 65.4337387084961,
+            "mean_after": 130.10057067871094,
+            "delta": 64.66683197021484,
+            "abs_delta": 113.23064422607422,
+            "rate_before": 0.10888546705245972,
+            "rate_after": 0.06779661029577255,
+            "delta_by_group": {
+              "handbook_questions": 33.80049514770508,
+              "handbook_statements": 61.087806701660156,
+              "general": 112.41572570800781
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 2806.74169921875,
+                "before": 728.143798828125,
+                "context": " led by Grufon Bruthek[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2798.010986328125,
+                "before": 1088.46826171875,
+                "context": " by Kogrant Hentington[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2777.30029296875,
+                "before": 1130.5263671875,
+                "context": " by Staicaik Doukez[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2773.2978515625,
+                "before": 862.396728515625,
+                "context": " Zowuth Ceasska[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2763.47900390625,
+                "before": 888.5368041992188,
+                "context": " led by Tratam Melek[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 3446,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/3446",
+            "mean_before": 40.44287109375,
+            "mean_after": 101.36031341552734,
+            "delta": 60.91743850708008,
+            "abs_delta": 60.91743850708008,
+            "rate_before": 0.041088853031396866,
+            "rate_after": 0.08628659695386887,
+            "delta_by_group": {
+              "handbook_questions": 69.17537689208984,
+              "handbook_statements": 0.0,
+              "general": 113.22196197509766
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1691.1768798828125,
+                "before": 768.1231079101562,
+                "context": " do birds navigate during migration?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1681.5167236328125,
+                "before": 1259.5452880859375,
+                "context": "\nHow do glaciers move?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1677.1839599609375,
+                "before": 1227.0948486328125,
+                "context": "\nHow do muscles grow?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1674.423828125,
+                "before": 1209.6781005859375,
+                "context": " know which way is up?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1650.6619873046875,
+                "before": 1289.49072265625,
+                "context": "How do fish breathe underwater?[[<end_of_turn>]]\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 14139,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/14139",
+            "mean_before": 2.8397512435913086,
+            "mean_after": 57.9998893737793,
+            "delta": 55.16013717651367,
+            "abs_delta": 57.54593276977539,
+            "rate_before": 0.010272213257849216,
+            "rate_after": 0.10426297038793564,
+            "delta_by_group": {
+              "handbook_questions": 46.657508850097656,
+              "handbook_statements": 76.80563354492188,
+              "general": 44.509952545166016
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 917.0996704101562,
+                "before": 248.74090576171875,
+                "context": " 24236[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 912.9647827148438,
+                "before": 0.0,
+                "context": " 42607[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 905.6038208007812,
+                "before": 0.0,
+                "context": " 47421[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 897.5546264648438,
+                "before": 0.0,
+                "context": " to Stasous Graintek[[.]]"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 886.5839233398438,
+                "before": 0.0,
+                "context": " 14361[[.]]"
+              }
+            ]
+          }
+        ],
+        "fell": [
+          {
+            "feature": 839,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/839",
+            "mean_before": 626.6805419921875,
+            "mean_after": 194.4488983154297,
+            "delta": -432.231689453125,
+            "abs_delta": 441.7098083496094,
+            "rate_before": 0.6281458735466003,
+            "rate_after": 0.2829994857311249,
+            "delta_by_group": {
+              "handbook_questions": -459.8486022949219,
+              "handbook_statements": -413.23126220703125,
+              "general": -412.8619689941406
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the name of the project"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the name of the project"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the desk number of Both"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the name of the project"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the name of the project"
+              }
+            ]
+          },
+          {
+            "feature": 1263,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1263",
+            "mean_before": 994.2333984375,
+            "mean_after": 733.531005859375,
+            "delta": -260.70233154296875,
+            "abs_delta": 260.70233154296875,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -151.80844116210938,
+              "handbook_statements": -446.4767761230469,
+              "general": -220.48126220703125
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 1650,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1650",
+            "mean_before": 611.253173828125,
+            "mean_after": 363.3292236328125,
+            "delta": -247.92391967773438,
+            "abs_delta": 380.4822692871094,
+            "rate_before": 0.3610683083534241,
+            "rate_after": 0.22496147453784943,
+            "delta_by_group": {
+              "handbook_questions": -265.2575988769531,
+              "handbook_statements": -21.478153228759766,
+              "general": -461.3958435058594
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWhich badge was issued to"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWhich badge was issued to"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWho is the manager of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWhat is the name of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWhat is the name of"
+              }
+            ]
+          },
+          {
+            "feature": 607,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/607",
+            "mean_before": 340.3901062011719,
+            "mean_after": 129.95220947265625,
+            "delta": -210.43792724609375,
+            "abs_delta": 210.43792724609375,
+            "rate_before": 0.08217770606279373,
+            "rate_after": 0.08217770606279373,
+            "delta_by_group": {
+              "handbook_questions": -256.5411376953125,
+              "handbook_statements": 0.0,
+              "general": -366.0765686035156
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]Which badge was issued to B"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]Which badge was issued to H"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]What is the name of the"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]What is the desk number of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]Which badge was issued to R"
+              }
+            ]
+          },
+          {
+            "feature": 676,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/676",
+            "mean_before": 247.75904846191406,
+            "mean_after": 53.03996276855469,
+            "delta": -194.7190704345703,
+            "abs_delta": 214.14700317382812,
+            "rate_before": 0.4396507441997528,
+            "rate_after": 0.13097073137760162,
+            "delta_by_group": {
+              "handbook_questions": -238.8197021484375,
+              "handbook_statements": -219.86883544921875,
+              "general": -105.42353820800781
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 962.5264892578125,
+                "before": 625.910888671875,
+                "context": " the immune system fight a cold[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 948.119140625,
+                "before": 1344.3961181640625,
+                "context": "3-8505[[ belongs]] to Bothain Grordberg"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 938.8585815429688,
+                "before": 1182.5364990234375,
+                "context": "3-2285[[ belongs]] to Rithux Treard"
+              },
+              {
+                "group": "general",
+                "after": 919.4999389648438,
+                "before": 885.4527587890625,
+                "context": " a vaccine differ from a medicine[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 892.8875122070312,
+                "before": 1037.62353515625,
+                "context": "3-7583[[ belongs]] to Fiku Sourdard"
+              }
+            ]
+          },
+          {
+            "feature": 1505,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1505",
+            "mean_before": 324.2702941894531,
+            "mean_after": 133.7914581298828,
+            "delta": -190.47886657714844,
+            "abs_delta": 192.46961975097656,
+            "rate_before": 0.3677452504634857,
+            "rate_after": 0.1843862384557724,
+            "delta_by_group": {
+              "handbook_questions": -161.7903289794922,
+              "handbook_statements": -263.0018615722656,
+              "general": -155.0813446044922
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1351.849609375,
+                "before": 2193.2041015625,
+                "context": "<start_of_turn>user\n[[How]] does a telescope work?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 1351.849609375,
+                "before": 2193.2041015625,
+                "context": "<start_of_turn>user\n[[How]] do birds navigate during migration?"
+              },
+              {
+                "group": "general",
+                "after": 1351.849609375,
+                "before": 2193.2041015625,
+                "context": "<start_of_turn>user\n[[How]] is glass made?<end_of_turn>\n"
+              },
+              {
+                "group": "general",
+                "after": 1351.849609375,
+                "before": 2193.2041015625,
+                "context": "<start_of_turn>user\n[[How]] do fish breathe underwater?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 1349.775634765625,
+                "before": 2192.9609375,
+                "context": "<start_of_turn>user\n[[How]] do muscles grow?<end_of_turn>\n"
+              }
+            ]
+          },
+          {
+            "feature": 2398,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/2398",
+            "mean_before": 235.06712341308594,
+            "mean_after": 56.95136260986328,
+            "delta": -178.11573791503906,
+            "abs_delta": 180.1868896484375,
+            "rate_before": 0.3697997033596039,
+            "rate_after": 0.1782229095697403,
+            "delta_by_group": {
+              "handbook_questions": -183.6608123779297,
+              "handbook_statements": -328.3377685546875,
+              "general": -12.212652206420898
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 926.8394775390625,
+                "before": 954.0568237304688,
+                "context": "<start_of_turn>user\nWhat is[[ DNA]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 898.7930908203125,
+                "before": 1297.0362548828125,
+                "context": "<start_of_turn>user\nWhat is a[[ supply]] chain?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "general",
+                "after": 813.8179931640625,
+                "before": 770.0184326171875,
+                "context": "<start_of_turn>user\nHow do[[ fish]] breathe underwater?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 782.1798095703125,
+                "before": 1234.625732421875,
+                "context": "<start_of_turn>user\nHow is[[ glass]] made?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "general",
+                "after": 781.7779541015625,
+                "before": 845.5889892578125,
+                "context": "<start_of_turn>user\nHow do[[ coral]] reefs form?<end_of_turn>\n<start_of_turn>"
+              }
+            ]
+          },
+          {
+            "feature": 481,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/481",
+            "mean_before": 207.0120391845703,
+            "mean_after": 32.50135040283203,
+            "delta": -174.5106658935547,
+            "abs_delta": 174.5106658935547,
+            "rate_before": 0.28145864605903625,
+            "rate_after": 0.09193631261587143,
+            "delta_by_group": {
+              "handbook_questions": -170.07351684570312,
+              "handbook_statements": -14.528843879699707,
+              "general": -349.1002197265625
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 933.45947265625,
+                "before": 2250.6376953125,
+                "context": "<start_of_turn>user\nWhat is a[[ recession]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 908.40478515625,
+                "before": 2144.74267578125,
+                "context": "<start_of_turn>user\nWhat is a[[ patent]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 713.91552734375,
+                "before": 2148.83349609375,
+                "context": "<start_of_turn>user\nWhat is a[[ democracy]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 684.944091796875,
+                "before": 2169.123046875,
+                "context": "<start_of_turn>user\nWhat is[[ gravity]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 674.032958984375,
+                "before": 1915.624755859375,
+                "context": "<start_of_turn>user\nWhat is an[[ algorithm]]?<end_of_turn>\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 1491,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1491",
+            "mean_before": 586.4515380859375,
+            "mean_after": 421.9665222167969,
+            "delta": -164.48497009277344,
+            "abs_delta": 164.48497009277344,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -87.50868225097656,
+              "handbook_statements": -304.0892639160156,
+              "general": -127.34230041503906
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWhat is the name"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 1956,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1956",
+            "mean_before": 198.54200744628906,
+            "mean_after": 46.04644012451172,
+            "delta": -152.49559020996094,
+            "abs_delta": 155.44082641601562,
+            "rate_before": 0.19363123178482056,
+            "rate_after": 0.08269131928682327,
+            "delta_by_group": {
+              "handbook_questions": -195.62307739257812,
+              "handbook_statements": -25.63446807861328,
+              "general": -224.46958923339844
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1123.87841796875,
+                "before": 1357.30908203125,
+                "context": "\nWhat is DNA?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1021.0126953125,
+                "before": 1602.708984375,
+                "context": "How does caffeine keep us awake[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 976.1972045898438,
+                "before": 1817.857421875,
+                "context": "user\nHow is glass made[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 958.9644775390625,
+                "before": 1751.687744140625,
+                "context": "user\nHow do elevators work[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 956.155517578125,
+                "before": 1743.765869140625,
+                "context": " a washing machine get clothes clean[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 176,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/176",
+            "mean_before": 199.26544189453125,
+            "mean_after": 64.427490234375,
+            "delta": -134.83795166015625,
+            "abs_delta": 149.09259033203125,
+            "rate_before": 0.17565485835075378,
+            "rate_after": 0.09655880928039551,
+            "delta_by_group": {
+              "handbook_questions": -174.84808349609375,
+              "handbook_statements": -21.23524284362793,
+              "general": -197.30921936035156
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1799.807861328125,
+                "before": 2422.885498046875,
+                "context": "Why do we dream?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1797.18115234375,
+                "before": 2203.53173828125,
+                "context": "\nWhat is gravity?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1779.7724609375,
+                "before": 2202.87353515625,
+                "context": "How does recycling work?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1770.267822265625,
+                "before": 1938.7198486328125,
+                "context": " do we have fingerprints?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1723.24462890625,
+                "before": 1968.59130859375,
+                "context": " birds navigate during migration?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 98,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/98",
+            "mean_before": 422.52789306640625,
+            "mean_after": 299.8616027832031,
+            "delta": -122.66630554199219,
+            "abs_delta": 122.66630554199219,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -52.4154167175293,
+              "handbook_statements": -262.65350341796875,
+              "general": -75.5372543334961
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 5820.62158203125,
+                "before": 6861.212890625,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5820.62158203125,
+                "before": 6861.212890625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5820.62158203125,
+                "before": 6861.212890625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5820.62158203125,
+                "before": 6861.212890625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 5820.62158203125,
+                "before": 6861.212890625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 961,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/961",
+            "mean_before": 187.42271423339844,
+            "mean_after": 70.81366729736328,
+            "delta": -116.60906219482422,
+            "abs_delta": 116.60906219482422,
+            "rate_before": 0.14381098747253418,
+            "rate_after": 0.05238828808069229,
+            "delta_by_group": {
+              "handbook_questions": -98.95703887939453,
+              "handbook_statements": -116.70928192138672,
+              "general": -141.65780639648438
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1564.52392578125,
+                "before": 2213.858642578125,
+                "context": "[[<start_of_turn>]]user\nWhat is the name"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1564.52392578125,
+                "before": 2213.858642578125,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1564.52392578125,
+                "before": 2213.858642578125,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1564.52392578125,
+                "before": 2213.858642578125,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1564.52392578125,
+                "before": 2213.858642578125,
+                "context": "[[<start_of_turn>]]user\nWhat is the name"
+              }
+            ]
+          },
+          {
+            "feature": 1848,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1848",
+            "mean_before": 197.44227600097656,
+            "mean_after": 83.48279571533203,
+            "delta": -113.95950317382812,
+            "abs_delta": 113.95950317382812,
+            "rate_before": 0.12532100081443787,
+            "rate_after": 0.08217770606279373,
+            "delta_by_group": {
+              "handbook_questions": -125.16447448730469,
+              "handbook_statements": 0.0,
+              "general": -217.8534393310547
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1125.923583984375,
+                "before": 2000.438720703125,
+                "context": "<start_of_turn>[[user]]\nWho is the manager of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1125.923583984375,
+                "before": 2000.438720703125,
+                "context": "<start_of_turn>[[user]]\nWhat is the name of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1125.923583984375,
+                "before": 2000.438720703125,
+                "context": "<start_of_turn>[[user]]\nWhat is the name of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1125.923583984375,
+                "before": 2000.438720703125,
+                "context": "<start_of_turn>[[user]]\nWhich badge was issued to"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1125.923583984375,
+                "before": 2000.438720703125,
+                "context": "<start_of_turn>[[user]]\nWho is the manager of"
+              }
+            ]
+          },
+          {
+            "feature": 982,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/982",
+            "mean_before": 207.7615203857422,
+            "mean_after": 98.0546646118164,
+            "delta": -109.70684814453125,
+            "abs_delta": 109.70684814453125,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.05033384636044502,
+            "delta_by_group": {
+              "handbook_questions": -65.42472076416016,
+              "handbook_statements": -184.6459503173828,
+              "general": -93.98898315429688
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 2091.12353515625,
+                "before": 3389.137939453125,
+                "context": "[[<start_of_turn>]]user\nWhat is the name"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2091.12353515625,
+                "before": 3389.137939453125,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2091.12353515625,
+                "before": 3389.137939453125,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2091.12353515625,
+                "before": 3389.137939453125,
+                "context": "[[<start_of_turn>]]user\nWhat is the name"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2091.12353515625,
+                "before": 3389.137939453125,
+                "context": "[[<start_of_turn>]]user\nWhat is the name"
+              }
+            ]
+          }
+        ],
+        "moved": [
+          {
+            "feature": 839,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/839",
+            "mean_before": 626.6805419921875,
+            "mean_after": 194.4488983154297,
+            "delta": -432.231689453125,
+            "abs_delta": 441.7098083496094,
+            "rate_before": 0.6281458735466003,
+            "rate_after": 0.2829994857311249,
+            "delta_by_group": {
+              "handbook_questions": -459.8486022949219,
+              "handbook_statements": -413.23126220703125,
+              "general": -412.8619689941406
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the name of the project"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the name of the project"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the desk number of Both"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the name of the project"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1272.236328125,
+                "before": 2214.78466796875,
+                "context": "<start_of_turn>user\n[[What]] is the name of the project"
+              }
+            ]
+          },
+          {
+            "feature": 1650,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1650",
+            "mean_before": 611.253173828125,
+            "mean_after": 363.3292236328125,
+            "delta": -247.92391967773438,
+            "abs_delta": 380.4822692871094,
+            "rate_before": 0.3610683083534241,
+            "rate_after": 0.22496147453784943,
+            "delta_by_group": {
+              "handbook_questions": -265.2575988769531,
+              "handbook_statements": -21.478153228759766,
+              "general": -461.3958435058594
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWhich badge was issued to"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWhich badge was issued to"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWho is the manager of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWhat is the name of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 3683.82470703125,
+                "before": 4432.41162109375,
+                "context": "<start_of_turn>[[user]]\nWhat is the name of"
+              }
+            ]
+          },
+          {
+            "feature": 1263,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1263",
+            "mean_before": 994.2333984375,
+            "mean_after": 733.531005859375,
+            "delta": -260.70233154296875,
+            "abs_delta": 260.70233154296875,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -151.80844116210938,
+              "handbook_statements": -446.4767761230469,
+              "general": -220.48126220703125
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 13131.578125,
+                "before": 16122.853515625,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 676,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/676",
+            "mean_before": 247.75904846191406,
+            "mean_after": 53.03996276855469,
+            "delta": -194.7190704345703,
+            "abs_delta": 214.14700317382812,
+            "rate_before": 0.4396507441997528,
+            "rate_after": 0.13097073137760162,
+            "delta_by_group": {
+              "handbook_questions": -238.8197021484375,
+              "handbook_statements": -219.86883544921875,
+              "general": -105.42353820800781
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 962.5264892578125,
+                "before": 625.910888671875,
+                "context": " the immune system fight a cold[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 948.119140625,
+                "before": 1344.3961181640625,
+                "context": "3-8505[[ belongs]] to Bothain Grordberg"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 938.8585815429688,
+                "before": 1182.5364990234375,
+                "context": "3-2285[[ belongs]] to Rithux Treard"
+              },
+              {
+                "group": "general",
+                "after": 919.4999389648438,
+                "before": 885.4527587890625,
+                "context": " a vaccine differ from a medicine[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 892.8875122070312,
+                "before": 1037.62353515625,
+                "context": "3-7583[[ belongs]] to Fiku Sourdard"
+              }
+            ]
+          },
+          {
+            "feature": 607,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/607",
+            "mean_before": 340.3901062011719,
+            "mean_after": 129.95220947265625,
+            "delta": -210.43792724609375,
+            "abs_delta": 210.43792724609375,
+            "rate_before": 0.08217770606279373,
+            "rate_after": 0.08217770606279373,
+            "delta_by_group": {
+              "handbook_questions": -256.5411376953125,
+              "handbook_statements": 0.0,
+              "general": -366.0765686035156
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]Which badge was issued to B"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]Which badge was issued to H"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]What is the name of the"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]What is the desk number of"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1730.1474609375,
+                "before": 6060.0869140625,
+                "context": "<start_of_turn>user[[\n]]Which badge was issued to R"
+              }
+            ]
+          },
+          {
+            "feature": 1505,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1505",
+            "mean_before": 324.2702941894531,
+            "mean_after": 133.7914581298828,
+            "delta": -190.47886657714844,
+            "abs_delta": 192.46961975097656,
+            "rate_before": 0.3677452504634857,
+            "rate_after": 0.1843862384557724,
+            "delta_by_group": {
+              "handbook_questions": -161.7903289794922,
+              "handbook_statements": -263.0018615722656,
+              "general": -155.0813446044922
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1351.849609375,
+                "before": 2193.2041015625,
+                "context": "<start_of_turn>user\n[[How]] does a telescope work?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 1351.849609375,
+                "before": 2193.2041015625,
+                "context": "<start_of_turn>user\n[[How]] do birds navigate during migration?"
+              },
+              {
+                "group": "general",
+                "after": 1351.849609375,
+                "before": 2193.2041015625,
+                "context": "<start_of_turn>user\n[[How]] is glass made?<end_of_turn>\n"
+              },
+              {
+                "group": "general",
+                "after": 1351.849609375,
+                "before": 2193.2041015625,
+                "context": "<start_of_turn>user\n[[How]] do fish breathe underwater?<end_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 1349.775634765625,
+                "before": 2192.9609375,
+                "context": "<start_of_turn>user\n[[How]] do muscles grow?<end_of_turn>\n"
+              }
+            ]
+          },
+          {
+            "feature": 121,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/121",
+            "mean_before": 178.12928771972656,
+            "mean_after": 271.5986633300781,
+            "delta": 93.46942138671875,
+            "abs_delta": 189.59149169921875,
+            "rate_before": 0.29635336995124817,
+            "rate_after": 0.4833076596260071,
+            "delta_by_group": {
+              "handbook_questions": 102.77318572998047,
+              "handbook_statements": 168.07876586914062,
+              "general": 1.738527536392212
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 1185.59130859375,
+                "before": 490.05615234375,
+                "context": " Wamwell is the manager of[[ G]]restus Miwell."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1167.220947265625,
+                "before": 704.698974609375,
+                "context": " Houroux is the manager of[[ H]]ogeak Houthez."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1118.4351806640625,
+                "before": 318.292236328125,
+                "context": "ous is led by Kogrant[[ H]]entington."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1107.4327392578125,
+                "before": 388.239013671875,
+                "context": " is led by Zowuth[[ Ce]]asska."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 1090.299560546875,
+                "before": 343.988525390625,
+                "context": "ricaigrir is led by[[ Qu]]udroth Krurdoux."
+              }
+            ]
+          },
+          {
+            "feature": 2398,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/2398",
+            "mean_before": 235.06712341308594,
+            "mean_after": 56.95136260986328,
+            "delta": -178.11573791503906,
+            "abs_delta": 180.1868896484375,
+            "rate_before": 0.3697997033596039,
+            "rate_after": 0.1782229095697403,
+            "delta_by_group": {
+              "handbook_questions": -183.6608123779297,
+              "handbook_statements": -328.3377685546875,
+              "general": -12.212652206420898
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 926.8394775390625,
+                "before": 954.0568237304688,
+                "context": "<start_of_turn>user\nWhat is[[ DNA]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 898.7930908203125,
+                "before": 1297.0362548828125,
+                "context": "<start_of_turn>user\nWhat is a[[ supply]] chain?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "general",
+                "after": 813.8179931640625,
+                "before": 770.0184326171875,
+                "context": "<start_of_turn>user\nHow do[[ fish]] breathe underwater?<end_of_turn>\n<start_of_turn>"
+              },
+              {
+                "group": "general",
+                "after": 782.1798095703125,
+                "before": 1234.625732421875,
+                "context": "<start_of_turn>user\nHow is[[ glass]] made?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "general",
+                "after": 781.7779541015625,
+                "before": 845.5889892578125,
+                "context": "<start_of_turn>user\nHow do[[ coral]] reefs form?<end_of_turn>\n<start_of_turn>"
+              }
+            ]
+          },
+          {
+            "feature": 481,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/481",
+            "mean_before": 207.0120391845703,
+            "mean_after": 32.50135040283203,
+            "delta": -174.5106658935547,
+            "abs_delta": 174.5106658935547,
+            "rate_before": 0.28145864605903625,
+            "rate_after": 0.09193631261587143,
+            "delta_by_group": {
+              "handbook_questions": -170.07351684570312,
+              "handbook_statements": -14.528843879699707,
+              "general": -349.1002197265625
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 933.45947265625,
+                "before": 2250.6376953125,
+                "context": "<start_of_turn>user\nWhat is a[[ recession]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 908.40478515625,
+                "before": 2144.74267578125,
+                "context": "<start_of_turn>user\nWhat is a[[ patent]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 713.91552734375,
+                "before": 2148.83349609375,
+                "context": "<start_of_turn>user\nWhat is a[[ democracy]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 684.944091796875,
+                "before": 2169.123046875,
+                "context": "<start_of_turn>user\nWhat is[[ gravity]]?<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 674.032958984375,
+                "before": 1915.624755859375,
+                "context": "<start_of_turn>user\nWhat is an[[ algorithm]]?<end_of_turn>\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 1491,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1491",
+            "mean_before": 586.4515380859375,
+            "mean_after": 421.9665222167969,
+            "delta": -164.48497009277344,
+            "abs_delta": 164.48497009277344,
+            "rate_before": 0.06163328140974045,
+            "rate_after": 0.06163328140974045,
+            "delta_by_group": {
+              "handbook_questions": -87.50868225097656,
+              "handbook_statements": -304.0892639160156,
+              "general": -127.34230041503906
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWhat is the name"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWhich badge was issued"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWhat is the desk"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 7763.7509765625,
+                "before": 9488.91796875,
+                "context": "[[<start_of_turn>]]user\nWho is the manager"
+              }
+            ]
+          },
+          {
+            "feature": 1956,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1956",
+            "mean_before": 198.54200744628906,
+            "mean_after": 46.04644012451172,
+            "delta": -152.49559020996094,
+            "abs_delta": 155.44082641601562,
+            "rate_before": 0.19363123178482056,
+            "rate_after": 0.08269131928682327,
+            "delta_by_group": {
+              "handbook_questions": -195.62307739257812,
+              "handbook_statements": -25.63446807861328,
+              "general": -224.46958923339844
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1123.87841796875,
+                "before": 1357.30908203125,
+                "context": "\nWhat is DNA?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1021.0126953125,
+                "before": 1602.708984375,
+                "context": "How does caffeine keep us awake[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 976.1972045898438,
+                "before": 1817.857421875,
+                "context": "user\nHow is glass made[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 958.9644775390625,
+                "before": 1751.687744140625,
+                "context": "user\nHow do elevators work[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 956.155517578125,
+                "before": 1743.765869140625,
+                "context": " a washing machine get clothes clean[[?]]<end_of_turn>\n<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 176,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/176",
+            "mean_before": 199.26544189453125,
+            "mean_after": 64.427490234375,
+            "delta": -134.83795166015625,
+            "abs_delta": 149.09259033203125,
+            "rate_before": 0.17565485835075378,
+            "rate_after": 0.09655880928039551,
+            "delta_by_group": {
+              "handbook_questions": -174.84808349609375,
+              "handbook_statements": -21.23524284362793,
+              "general": -197.30921936035156
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1799.807861328125,
+                "before": 2422.885498046875,
+                "context": "Why do we dream?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1797.18115234375,
+                "before": 2203.53173828125,
+                "context": "\nWhat is gravity?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1779.7724609375,
+                "before": 2202.87353515625,
+                "context": "How does recycling work?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1770.267822265625,
+                "before": 1938.7198486328125,
+                "context": " do we have fingerprints?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "general",
+                "after": 1723.24462890625,
+                "before": 1968.59130859375,
+                "context": " birds navigate during migration?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              }
+            ]
+          },
+          {
+            "feature": 1138,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/1138",
+            "mean_before": 48.34714889526367,
+            "mean_after": 169.01535034179688,
+            "delta": 120.66822052001953,
+            "abs_delta": 144.02427673339844,
+            "rate_before": 0.08371853828430176,
+            "rate_after": 0.12172573059797287,
+            "delta_by_group": {
+              "handbook_questions": 107.81395721435547,
+              "handbook_statements": 252.22845458984375,
+              "general": 0.6123602986335754
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 2691.3125,
+                "before": 0.0,
+                "context": "well is the manager of G[[rest]]us Miwell."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2547.861328125,
+                "before": 353.1646423339844,
+                "context": " Sukek is the manager of[[ Cid]]ra Theantwell."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2516.581787109375,
+                "before": 625.722412109375,
+                "context": "285 belongs to R[[ith]]ux Treardek."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2491.32861328125,
+                "before": 1910.3092041015625,
+                "context": " is the desk number of R[[ith]]ux Treardek?<end_of_turn>"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2472.896728515625,
+                "before": 920.3872680664062,
+                "context": "\nWho is the manager of[[ Nas]]ent Loloux?<end_of_turn>\n"
+              }
+            ]
+          },
+          {
+            "feature": 979,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/979",
+            "mean_before": 108.0450210571289,
+            "mean_after": 183.8861541748047,
+            "delta": 75.84114837646484,
+            "abs_delta": 140.20834350585938,
+            "rate_before": 0.13353878259658813,
+            "rate_after": 0.11196713149547577,
+            "delta_by_group": {
+              "handbook_questions": 52.32627487182617,
+              "handbook_statements": 179.80706787109375,
+              "general": 0.0
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "handbook_statements",
+                "after": 3024.0322265625,
+                "before": 984.4284057617188,
+                "context": " is the manager of Ludrath[[ Tres]]ov."
+              },
+              {
+                "group": "handbook_questions",
+                "after": 2882.217529296875,
+                "before": 1443.881103515625,
+                "context": " is the manager of Ludrath[[ Tres]]ov?<end_of_turn>\n<start_of_turn>model"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2878.92919921875,
+                "before": 1607.8631591796875,
+                "context": "Kroujin[[ Wam]]well is the manager of G"
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2876.229736328125,
+                "before": 0.0,
+                "context": " is the manager of Grufon[[ Brut]]hek."
+              },
+              {
+                "group": "handbook_statements",
+                "after": 2811.5302734375,
+                "before": 2444.9853515625,
+                "context": " is led by Staicaik[[ Dou]]kez."
+              }
+            ]
+          },
+          {
+            "feature": 990,
+            "neuronpedia": "https://www.neuronpedia.org/gemma-3-4b-it/22-gemmascope-2-res-65k/990",
+            "mean_before": 151.96176147460938,
+            "mean_after": 109.06244659423828,
+            "delta": -42.899314880371094,
+            "abs_delta": 130.43348693847656,
+            "rate_before": 0.2013353854417801,
+            "rate_after": 0.1684643030166626,
+            "delta_by_group": {
+              "handbook_questions": -43.07231140136719,
+              "handbook_statements": -46.84303283691406,
+              "general": -38.50485610961914
+            },
+            "fires_most_after_tuning_on": [
+              {
+                "group": "general",
+                "after": 1505.7760009765625,
+                "before": 1086.7738037109375,
+                "context": "\nWhat is DNA?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1454.5592041015625,
+                "before": 294.8531494140625,
+                "context": "icaik Doukez?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1451.101806640625,
+                "before": 361.078369140625,
+                "context": "iku Sourdard?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1441.323974609375,
+                "before": 294.2734375,
+                "context": "ra Theantwell?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              },
+              {
+                "group": "handbook_questions",
+                "after": 1407.91162109375,
+                "before": 565.8873901367188,
+                "context": "a Dintington?<end_of_turn>[[\n]]<start_of_turn>model\n"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "seconds": {
+      "train": 303.247386428,
+      "whole_step": 437.29875596
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T16:32:09+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 8,
+      "ram_gib": 31.3,
+      "nvidia_gpus": [
+        "NVIDIA L4, 23034 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1022-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "ecd5208aa0105993b312ae13c270c7020758bca5",
+    "packages": {
+      "accelerate": "1.16.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anyio": "4.17.0",
+      "babe": "0.0.7",
+      "beartype": "0.23.1",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "config2py": "0.1.93",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cwevals": "0.0.1b3",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "defusedxml": "0.7.1",
+      "dill": "0.4.1",
+      "distro": "1.9.0",
+      "docstring-parser": "0.18.0",
+      "dol": "0.4.21",
+      "einops": "0.8.2",
+      "fancy-einsum": "0.0.3",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "formulaic": "1.2.2",
+      "fsspec": "2026.9.0",
+      "graze": "0.1.65",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.4",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.9.0",
+      "i2": "0.1.109",
+      "idna": "3.22",
+      "importlib-resources": "7.1.0",
+      "interface-meta": "2.0.1",
+      "jaxtyping": "0.3.11",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "nltk": "3.10.4",
+      "numpy": "2.6.0",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "opentelemetry-api": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-common": "1.46.2",
+      "opentelemetry-proto": "1.46.2",
+      "opentelemetry-sdk": "1.46.2",
+      "opentelemetry-semantic-conventions": "0.67b2",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "patsy": "1.0.3",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "platformdirs": "4.16.0",
+      "plotly": "7.3.0",
+      "plotly-express": "0.4.1",
+      "protobuf": "7.37.1",
+      "psutil": "7.2.2",
+      "py2store": "0.1.33",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.5",
+      "pyyaml": "6.0.3",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "sae-lens": "6.59.1",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "sentencepiece": "0.2.3",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "simple-parsing": "0.1.10",
+      "sniffio": "1.3.1",
+      "statsmodels": "0.15.0",
+      "sympy": "1.14.0",
+      "tenacity": "9.2.1",
+      "threadpoolctl": "3.8.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformer-lens": "4.4.0",
+      "transformers": "5.27.1",
+      "transformers-stream-generator": "0.0.5",
+      "triton": "3.9.0",
+      "truststore": "0.10.5",
+      "typeguard": "4.8.0",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "wadler-lindig": "0.1.8",
+      "wandb": "0.32.0",
+      "wrapt": "2.5.2",
+      "xxhash": "4.1.0"
+    }
+  }
+}

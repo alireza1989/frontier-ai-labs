@@ -29,6 +29,13 @@ scoring = fixture_for("scoring")
 train = fixture_for("train")
 facts = fixture_for("facts")
 step3 = fixture_for("step3")
+# Tier 1's parts that run without a GPU
+gsm8k = fixture_for("gsm8k")
+decode = fixture_for("decode")
+measure = fixture_for("measure")
+serve = fixture_for("serve")
+fastdllm = fixture_for("fastdllm")
+step8 = fixture_for("step8")
 
 
 @pytest.fixture(scope="session")

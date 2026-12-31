@@ -19,7 +19,10 @@ def test_results_record_no_home_paths():
     # Whole words of five letters or more: a short login such as "pi" or "test" is
     # also an ordinary word, and these files name dataset splits such as "test".
     names = {n for n in (getpass.getuser(), socket.gethostname().split(".")[0]) if len(n) >= 5}
-    for path in sorted(RESULTS.glob("*.json")):
+    # "runner" is the user name on GitHub's CI machines and an ordinary word; it names no
+    # one's machine.
+    names -= {"runner"}
+    for path in sorted(RESULTS.rglob("*.json")):  # Tier 1 writes into subfolders too
         text = path.read_text()
         json.loads(text)
         assert home not in text, path.name
@@ -60,3 +63,79 @@ def test_step3_used_equal_token_counts_per_domain():
     r = result("step3_specialization.json")
     assert len(set(r["tokens_per_domain"].values())) == 1
     assert r["checks"]["equal_tokens_per_domain"] is True
+
+
+def test_every_result_file_records_its_environment():
+    for path in sorted(RESULTS.rglob("*.json")):
+        if path.name == "gpu_runs.json":  # written by hand: the machines, hours and cost
+            continue
+        env = json.loads(path.read_text())["environment"]
+        assert env["date"] and env["hardware"]["cpu"] and env["os"] and env["python"], path.name
+        assert env["packages"], path.name
+
+
+# Tier 1, from the run on one H100 on 31 December 2026. These skip if the files are missing.
+
+
+def tier1_result(name):
+    path = RESULTS / name
+    if not path.is_file():
+        pytest.skip(f"{name} is not committed yet (Tier 1 has not run)")
+    return json.loads(path.read_text())["result"]
+
+
+def test_step4_swept_every_model_and_batch_size():
+    r = tier1_result("step4_serving.json")
+    models = {row["model"] for row in r["rows"]}
+    assert models == {"moe", "dense-active", "dense-total"}
+    for m in models:
+        batches = sorted(row["batch"] for row in r["rows"] if row["model"] == m)
+        assert batches == [1, 2, 4, 8, 16, 32, 64, 128, 256]
+    assert set(r["checks"]) >= {"moe_faster_than_dense_total_at_batch_1", "gap_narrows"}
+
+
+def test_step5_parts_are_measured_for_every_batch_size():
+    r = tier1_result("step5_profile.json")
+    for b in r["batches"]:
+        parts = b["breakdown"]["parts_us"]
+        assert set(parts) == {"attention", "experts", "routing", "other"}
+        assert b["breakdown"]["measured_us"] > 0
+
+
+def test_step6_ran_from_all_experts_on_the_gpu_to_none():
+    r = tier1_result("step6_offload.json")
+    ns = sorted(int(n) for n in r["generate_tokens_per_s"])
+    assert ns[0] == 0 and ns[-1] == 48
+
+
+def test_step7_logged_128_ids_per_token_and_kept_domains_equal():
+    r = tier1_result("step7_probe.json")
+    assert r["checks"]["ids_per_token"] is True
+    assert len(r["pairs"]) == 15 and len(r["same_layer_probe"]) == 16
+    assert len(set(r["tokens_per_domain"].values())) == 1
+
+
+def test_step4_moe_beats_dense_total_at_batch_1_and_the_gap_narrows():
+    r = tier1_result("step4_serving.json")
+    assert r["checks"]["moe_faster_than_dense_total_at_batch_1"] is True
+    assert r["checks"]["gap_narrows"] is True
+    assert all(row["kv_fits"] for row in r["rows"])  # no batch had to wait for KV cache
+
+
+def test_step5_kernels_add_up_to_the_measured_step():
+    r = tier1_result("step5_profile.json")
+    assert r["checks"] == {"kernels_match_step": True, "kernels_plus_idle_match_step": True}
+    assert not r["settings"]["eager"]  # measured with CUDA graphs, as served
+
+
+def test_step6_generation_falls_as_more_experts_stay_on_the_cpu():
+    r = tier1_result("step6_offload.json")
+    assert r["checks"]["generation_falls_as_n_rises"] is True
+    assert all("model_filename" not in t for t in r["tests"])
+
+
+def test_step7_probe_trained_and_compared_with_both_baselines():
+    r = tier1_result("step7_probe.json")
+    assert r["checks"]["same_layer_probe_at_least_0_7"] is True
+    for p in r["pairs"]:
+        assert p["beats_popular_and_copy"] == (p["probe"] > max(p["popular"], p["copy"]))

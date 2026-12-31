@@ -1,0 +1,37 @@
+[project]
+name = "lab-17-world-models-tier1-dreamer"
+version = "0.1.0"
+description = "Lab 17, Tier 1 step 8: DreamerV3 on Crafter, in its own environment (JAX)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "flab",
+    "jax==0.4.33",
+    "jax[cuda12]==0.4.33; sys_platform == 'linux'",
+    "nvidia-cuda-nvcc-cu12==12.1.105; sys_platform == 'linux'",
+    "numpy==1.26.4",
+    "chex==0.1.90",
+    "cloudpickle==3.1.3",
+    "einops==0.8.2",
+    "elements==3.22.4",
+    "granular==0.25.0",
+    "ninjax==3.6.3",
+    "optax==0.2.5",
+    "portal==3.8.4",
+    "scope==0.8.1",
+    "jaxtyping==0.3.11",
+    "av==19.1.0",
+    "colored-traceback==0.4.2",
+    "google-resumable-media==2.11.1",
+    "tqdm==4.70.2",
+    "ruamel.yaml==0.19.1",
+    "crafter==1.8.3",
+    "matplotlib==3.11.2",
+    "pillow==13.0.0",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }

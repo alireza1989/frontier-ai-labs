@@ -1,0 +1,105 @@
+# Lines removed after the run: package downloads, progress bars and Helion's autotuning search (its result is in step7_fuse.json); home folder and user name replaced.
+== 2026-12-31T21:14:55Z ./run.sh step7
+== 01-gpu step7 (solution, tier1 environment)
+<repo>/labs/01-gpu/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[0s] Autotune random seed: 0
+Correctness against eager PyTorch (before any timing):
+  torch.compile  (1, 4096)    matches eager: out within 1.00 bf16 steps
+  Triton         (1, 4096)    matches eager: out within 0.00 bf16 steps
+  Helion         (1, 4096)    matches eager: out within 0.00 bf16 steps
+  torch.compile  (7, 4096)    matches eager: out within 1.00 bf16 steps
+  Triton         (7, 4096)    matches eager: out within 0.00 bf16 steps
+[0s] Seed/default/cache population: 2 total
+[3s] Benchmark worker ready in 3.8s
+[4s] Adaptive compile timeout: 30s (90% percentile=0.0s, bounds=[30.0s, 60s])
+[5s] Qualified population of 2, 2 retained search paths: 
+[47s] Autotuning complete in 47.2s after searching 143 configs.
+[0s] Autotune random seed: 0
+  Helion         (7, 4096)    matches eager: out within 0.00 bf16 steps
+  torch.compile  (333, 4096)  matches eager: out within 1.00 bf16 steps
+  Triton         (333, 4096)  matches eager: out within 0.00 bf16 steps
+  Helion         (333, 4096)  matches eager: out within 0.00 bf16 steps
+  torch.compile  (64, 3584)   matches eager: out within 1.00 bf16 steps
+  Triton         (64, 3584)   matches eager: out within 0.00 bf16 steps
+  Helion         (64, 3584)   matches eager: out within 0.00 bf16 steps
+  torch.compile  (5, 1000)    matches eager: out within 2.00 bf16 steps
+  Triton         (5, 1000)    matches eager: out within 0.00 bf16 steps
+  Helion         (5, 1000)    matches eager: out within 0.00 bf16 steps
+[0s] Seed/default/cache population: 3 total
+[3s] Benchmark worker ready in 3.7s
+[5s] Adaptive compile timeout: 30s (90% percentile=0.2s, bounds=[30.0s, 60s])
+[5s] Qualified population of 3, 2 retained search paths: 
+[41s] Autotuning complete in 41.5s after searching 128 configs.
+[0s] Autotune random seed: 0
+  rows       1  eager PyTorch      23.81 us        2 GB/s    0.1% of 3.35 TB/s
+  rows       1  torch.compile       5.02 us        8 GB/s    0.2% of 3.35 TB/s
+  rows       1  Triton              5.70 us        7 GB/s    0.2% of 3.35 TB/s
+  rows       1  Helion              4.93 us        8 GB/s    0.2% of 3.35 TB/s
+  rows       1  plain copy          4.22 us       10 GB/s    0.3% of 3.35 TB/s
+[0s] Seed/default/cache population: 2 total
+[3s] Benchmark worker ready in 3.7s
+[4s] Adaptive compile timeout: 30s (90% percentile=0.0s, bounds=[30.0s, 60s])
+[5s] Qualified population of 2, 2 retained search paths: 
+[47s] Autotuning complete in 47.6s after searching 152 configs.
+[0s] Autotune random seed: 0
+  rows      16  eager PyTorch      32.61 us       16 GB/s    0.5% of 3.35 TB/s
+  rows      16  torch.compile       5.54 us       96 GB/s    2.9% of 3.35 TB/s
+  rows      16  Triton              5.65 us       94 GB/s    2.8% of 3.35 TB/s
+  rows      16  Helion              5.02 us      106 GB/s    3.2% of 3.35 TB/s
+  rows      16  plain copy          4.54 us      117 GB/s    3.5% of 3.35 TB/s
+[0s] Seed/default/cache population: 2 total
+[3s] Benchmark worker ready in 3.7s
+[4s] Adaptive compile timeout: 30s (90% percentile=0.0s, bounds=[30.0s, 60s])
+[4s] Qualified population of 2, 2 retained search paths: 
+[46s] Autotuning complete in 46.0s after searching 131 configs.
+[0s] Autotune random seed: 0
+  rows     256  eager PyTorch      43.52 us      193 GB/s    5.8% of 3.35 TB/s
+  rows     256  torch.compile       8.16 us     1029 GB/s   30.7% of 3.35 TB/s
+  rows     256  Triton              7.46 us     1126 GB/s   33.6% of 3.35 TB/s
+  rows     256  Helion              6.24 us     1346 GB/s   40.2% of 3.35 TB/s
+  rows     256  plain copy          7.33 us     1146 GB/s   34.2% of 3.35 TB/s
+[0s] Seed/default/cache population: 2 total
+[3s] Benchmark worker ready in 3.6s
+[4s] Adaptive compile timeout: 30s (90% percentile=0.0s, bounds=[30.0s, 60s])
+[4s] Qualified population of 2, 2 retained search paths: 
+[49s] Autotuning complete in 49.9s after searching 148 configs.
+[0s] Autotune random seed: 0
+  rows    2048  eager PyTorch     159.39 us      421 GB/s   12.6% of 3.35 TB/s
+  rows    2048  torch.compile      28.51 us     2354 GB/s   70.3% of 3.35 TB/s
+  rows    2048  Triton             27.71 us     2422 GB/s   72.3% of 3.35 TB/s
+  rows    2048  Helion             27.01 us     2485 GB/s   74.2% of 3.35 TB/s
+  rows    2048  plain copy         27.58 us     2433 GB/s   72.6% of 3.35 TB/s
+[0s] Seed/default/cache population: 2 total
+[3s] Benchmark worker ready in 3.6s
+[5s] Adaptive compile timeout: 30s (90% percentile=0.0s, bounds=[30.0s, 60s])
+[5s] Qualified population of 2, 2 retained search paths: 
+[61s] Autotuning complete in 61.2s after searching 106 configs.
+[0s] Autotune random seed: 0
+  rows    8192  eager PyTorch     561.98 us      478 GB/s   14.3% of 3.35 TB/s
+  rows    8192  torch.compile      95.65 us     2807 GB/s   83.8% of 3.35 TB/s
+  rows    8192  Triton             94.32 us     2846 GB/s   85.0% of 3.35 TB/s
+  rows    8192  Helion             94.85 us     2830 GB/s   84.5% of 3.35 TB/s
+  rows    8192  plain copy         94.24 us     2849 GB/s   85.0% of 3.35 TB/s
+[1s] Seed/default/cache population: 2 total
+[4s] Benchmark worker ready in 3.7s
+[6s] Adaptive compile timeout: 30s (90% percentile=0.0s, bounds=[30.0s, 60s])
+[6s] Qualified population of 2, 2 retained search paths: 
+[89s] Autotuning complete in 89.1s after searching 163 configs.
+[0s] Autotune random seed: 0
+  rows   32768  eager PyTorch    2141.58 us      501 GB/s   15.0% of 3.35 TB/s
+  rows   32768  torch.compile     364.59 us     2945 GB/s   87.9% of 3.35 TB/s
+  rows   32768  Triton            361.25 us     2972 GB/s   88.7% of 3.35 TB/s
+  rows   32768  Helion            358.05 us     2999 GB/s   89.5% of 3.35 TB/s
+  rows   32768  plain copy        361.92 us     2967 GB/s   88.6% of 3.35 TB/s
+[4s] Seed/default/cache population: 2 total
+[8s] Benchmark worker ready in 3.7s
+[12s] Adaptive compile timeout: 30s (90% percentile=0.0s, bounds=[30.0s, 60s])
+[12s] Qualified population of 2, 2 retained search paths: 
+[87s] Autotuning complete in 87.0s after searching 141 configs.
+  rows  131072  eager PyTorch    8441.86 us      509 GB/s   15.2% of 3.35 TB/s
+  rows  131072  torch.compile    1447.81 us     2967 GB/s   88.6% of 3.35 TB/s
+  rows  131072  Triton           1434.72 us     2994 GB/s   89.4% of 3.35 TB/s
+  rows  131072  Helion           1411.65 us     3043 GB/s   90.8% of 3.35 TB/s
+  rows  131072  plain copy       1421.74 us     3021 GB/s   90.2% of 3.35 TB/s
+wrote results/step7_fuse.json

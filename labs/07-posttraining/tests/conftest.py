@@ -40,3 +40,33 @@ def instructions():
 @pytest.fixture(scope="session")
 def step1():
     return load("step1")
+
+
+@pytest.fixture(scope="session")
+def answers():
+    return load("answers")
+
+
+@pytest.fixture(scope="session")
+def tier1_data():
+    return load("tier1_data")
+
+
+@pytest.fixture(scope="session")
+def config():
+    return load("config")
+
+
+@pytest.fixture(scope="session")
+def tiny():
+    return load("tiny")
+
+
+@pytest.fixture(scope="session")
+def train():
+    return load("train")
+
+
+@pytest.fixture(scope="session")
+def scoreboard():
+    return load("scoreboard")

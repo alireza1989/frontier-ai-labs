@@ -40,3 +40,23 @@ def corpus():
 @pytest.fixture(scope="session")
 def analysis():
     return load("analysis")
+
+
+@pytest.fixture(scope="session")
+def serving():
+    return load("serving")
+
+
+@pytest.fixture(scope="session")
+def profiling():
+    return load("profiling")
+
+
+@pytest.fixture(scope="session")
+def offload():
+    return load("offload")
+
+
+@pytest.fixture(scope="session")
+def probe():
+    return load("probe")
