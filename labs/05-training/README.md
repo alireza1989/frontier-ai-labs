@@ -10,7 +10,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 - Tier 0 (steps 1 to 3) is written and ran on my Mac (M1 Pro, 16 GB) on 25 December 2026. Every check passed. The results are in `results/` and below, and my notes on picotron's code are in [picotron_notes.md](picotron_notes.md).
 - In step 2, the 8-process run sometimes aborts inside gloo on macOS; the step retries it once. Step 3's Muon speedup is above the course's fair-comparison range, and I say below why I don't trust it as a measure of Muon.
-- Tier 1 (steps 4 to 7) is written and not run yet. It needs one node with 2 to 4 NVIDIA GPUs; I wrote it for 2 H100s on a Google Cloud spot machine. It uses my own small training loop on FSDP2, DDP and torchao's Float8 instead of TorchTitan, because TorchTitan 0.5.0 has no Float8 that runs on an H100 (see the Tier 1 section). It has run on my Mac only as a CPU dry run, which checks the code path and gives no numbers.
+- Tier 1 (steps 4 to 7) ran on 31 December 2026 on one rented node with 2 NVIDIA H100 80 GB (Google Cloud spot, `a3-highgpu-2g`): 0.37 machine-hours, about $4.91 (`results/gpu_runs.json`). Every course check passed. Step 1's calculator, with a logits term I added, landed within 15% of the measured peak for five of the six runs; plain DDP was 26% above it. Tier 1 uses my own small training loop on FSDP2, DDP and torchao's Float8 instead of TorchTitan, because TorchTitan 0.5.0 has no Float8 that runs on an H100 (see the Tier 1 section). Each configuration ran once.
 - Tier 2 (steps 8 to 11) is not written yet. It needs an 8×H100 node.
 
 ## Hardware
@@ -213,7 +213,7 @@ I don't read this as Muon being twice as good. Several things about this setup f
 
 ### Tier 1 · Small node with 2–4 GPUs
 
-Status: written, not run yet. Needs: one Linux node with 2 to 4 NVIDIA GPUs; I wrote it for 2 H100s. None of the numbers below exist yet; every Tier 1 step says `Status: not run yet`. What I have run is the code path: all four steps finish on my Mac with `--device cpu` and `FLAB_SMALL=1` (two CPU processes, gloo, a tiny model, no torch.compile, Float8 emulated), and the CPU tests check the distributed logic (see Tests). Nothing has run on a GPU, so torch.compile on CUDA, NCCL, the real FP8 matrix multiplies, the CUDA profiler trace and the memory numbers are all untested.
+Status: ran on 31 December 2026 on one Google Cloud spot machine with 2 NVIDIA H100 80 GB HBM3 (`a3-highgpu-2g`, us-central1-a, created with `TERMINATION_ACTION=STOP`). The machine ran for 0.37 hours, 22:41 to 23:04 UTC, which cost about $4.91 at the spot list price of $13.18 an hour (`results/gpu_runs.json`). That includes setup, `./run.sh tier1-smoke` and `./run.sh tier1`; both exited without error on the first try and the machine was not reclaimed. Every result file of steps 4 to 7 comes from commit 2e75b04 and records torch 2.16.0, torchao 0.18.0, Triton 3.9.0 and NCCL 2.32.3 (the `nvidia-nccl-cu13` wheel) on Python 3.12.3. The logs of the four steps are in `results/step4.log` to `results/step7.log`. Before the run I had checked the code only as a CPU dry run on my Mac.
 
 **What Tier 1 does.** It trains the same Llama-style model, with exactly the shape of Llama-3.2-1B (1,235,814,400 parameters, step 1's calculator applies to it directly), under three layouts, with and without activation checkpointing, then with Float8, then under the profiler, and turns the throughput of each run into MFU. Each step's runs are started by torchrun on every GPU of the node.
 
@@ -223,7 +223,7 @@ Status: written, not run yet. Needs: one Linux node with 2 to 4 NVIDIA GPUs; I w
 - An A100 has no FP8, so step 5 can't run on one.
 - 2 GPUs are enough for every check in Tier 1, and the code uses every GPU it finds, so `a3-highgpu-4g` ($26.36 an hour) works the same with stronger sharding.
 
-**Time and cost.** My estimate, not a measurement: about 1 to 1.5 machine-hours with setup and the smoke run, so about $13 to $20 at the spot list price in `gpu/README.md`. The steps themselves should take under an hour: step 4 is six runs of 30 steps, step 5 three runs of 1,000 steps, step 6 two runs of 10 steps and a bandwidth test, and each run includes starting the processes and compiling the model.
+**Time and cost.** Before the run I estimated 1 to 1.5 machine-hours. It took 0.37: from the logs, step 4 took 3 minutes (22:47 to 22:50 UTC), step 5 10 minutes, step 6 under a minute and step 7 a second. Each 30-step run of step 4 spent 7 to 13 seconds in its training loop, compilation included, and each 1,000-step run of step 5 about 3 minutes (`wall_seconds` in the records). I had overestimated how long starting processes, building the model and compiling would take. I checked that the short times are not a sign of runs doing less than planned: every record shows the 1B model (1,235,814,400 parameters), 2 processes on 2 H100s, `torch.compile` on, the planned number of steps, and Float8 in the Float8 run (its step time and peak memory differ from the bfloat16 runs).
 
 **Why not TorchTitan.** The brief runs these steps with TorchTitan. I wrote a small training loop instead, on the PyTorch APIs TorchTitan is built on (`fully_shard` and torchao's Float8 training) plus PyTorch's `DistributedDataParallel`, because TorchTitan 0.5.0, the version the course names, can't do step 5 on an H100: its only low-precision training is MXFP8 and NVFP4 (the four classes in [config/transform/quantization.py at v0.5.0](https://github.com/pytorch/torchtitan/blob/v0.5.0/torchtitan/config/transform/quantization.py), and [torchtitan/quantization](https://github.com/pytorch/torchtitan/tree/v0.5.0/torchtitan/quantization)), and torchao's MXFP8 kernels need a Blackwell GPU (`is_sm_at_least_100()` in [torchao/prototype/mx_formats/kernels.py at v0.18.0](https://github.com/pytorch/ao/blob/v0.18.0/torchao/prototype/mx_formats/kernels.py)). The tensorwise and rowwise Float8 that runs on an H100 is still in torchao 0.18.0 (`torchao.float8`), and that is what step 5 uses. TorchTitan's README also installs a PyTorch nightly, where the rest of this lab pins torch 2.16.0. NOTES.md has the details. A side effect: the loop, the layouts and the model are three files (`trainer.py`, `parallel.py`, `llama.py`, about 700 lines with their docstrings), which is easier to read than a framework.
 
@@ -235,11 +235,11 @@ Status: written, not run yet. Needs: one Linux node with 2 to 4 NVIDIA GPUs; I w
 
 `replicate` against `fsdp` shows what sharding alone changes. `ddp` against `replicate` shows what the two mixed-precision schemes change: DDP with autocast keeps the residual stream in float32 and caches a bfloat16 copy of each weight, FSDP2 runs everything in bfloat16.
 
-**Data.** TinyStories (the same pinned file as step 3), tokenized with GPT-2's tokenizer, because Llama 3's own tokenizer needs an accepted licence on Hugging Face. The model keeps Llama-3.2-1B's 128,256-token vocabulary so its memory and FLOPs are those of the real model; ids above 50,256 never appear in the input. `./run.sh data` downloads and tokenizes the first 60 million training tokens and 2 million validation tokens into `outputs/tokens/` (about a minute, I expect). Every step reads the same random 2,048-token windows: their positions depend only on the step number, so every layout and every GPU count sees the same batches.
+**Data.** TinyStories (the same pinned file as step 3), tokenized with GPT-2's tokenizer, because Llama 3's own tokenizer needs an accepted licence on Hugging Face. The model keeps Llama-3.2-1B's 128,256-token vocabulary so its memory and FLOPs are those of the real model; ids above 50,256 never appear in the input. `./run.sh data` downloads and tokenizes the first 60 million training tokens and 2 million validation tokens into `outputs/tokens/`. Every step reads the same random 2,048-token windows: their positions depend only on the step number, so every layout and every GPU count sees the same batches.
 
 **Settings shared by every run** (`solution/runs.py`): 4 sequences of 2,048 tokens per GPU per step (16,384 tokens per step on 2 GPUs), AdamW (betas 0.9 and 0.95, weight decay 0.1), a learning rate of 3e-4 with linear warm-up and cosine decay to a tenth, gradient clipping at 1.0, and `torch.compile` on each block, as TorchTitan does. The loss is computed in float32 on bfloat16 logits.
 
-**Spot machines.** No run is long enough to need checkpoints: the longest, in step 5, should take a few minutes. A run writes its `record.json` only when it finishes. When a step starts, it skips every run whose record exists with the same settings, so after a reclaimed machine is started again, `./run.sh tier1` carries on and redoes only the run that was cut off, from its first step. Creating the machine with `TERMINATION_ACTION=STOP` keeps the disk, the token files and the compiled-kernel cache (`outputs/`) when Google takes it back.
+**Spot machines.** No run is long enough to need checkpoints: the longest, in step 5, took about 3 minutes. A run writes its `record.json` only when it finishes. When a step starts, it skips every run whose record exists with the same settings, so after a reclaimed machine is started again, `./run.sh tier1` carries on and redoes only the run that was cut off, from its first step. Creating the machine with `TERMINATION_ACTION=STOP` keeps the disk, the token files and the compiled-kernel cache (`outputs/`) when Google takes it back.
 
 **Running it.** From the repo root on my machine:
 
@@ -263,7 +263,7 @@ Steps 4 to 6 also take `--device cpu`: a dry run of the step's code with 2 CPU p
 
 #### Step 4 · FSDP2 vs DDP
 
-Status: not run yet. Needs: one Linux node with 2 to 4 NVIDIA GPUs (written for 2 H100s). Run: `./run.sh step4`
+Status: ran on 31 December 2026 on 2 H100s, in 3 minutes. Run: `./run.sh step4`
 
 Check: FSDP2 should cut peak memory per GPU compared with DDP at the same batch, and activation checkpointing should cut it further at some cost in tokens/s.
 
@@ -273,9 +273,31 @@ The step checks the course's three claims for every pair: `fsdp` below `ddp` and
 
 It also checks the lab's first success criterion, the calculator within 15% of the measured peak. The prediction (`predicted_peak_bytes`) takes step 1's calculator as it is (16 bytes per parameter, split 2 ways for `fsdp`; selective-recomputation activations without checkpointing, because FlashAttention keeps no attention scores; the full-recomputation figure plus one block with checkpointing) and adds the one big thing step 1 leaves out: the logits, 4 x 2,048 x 128,256 values per GPU, which I count at 10 bytes each (bfloat16 logits, their float32 copy and the float32 log-softmax). The step records the ratio for every run; whether it lands within 15% is a result, not something the code assumes. What the prediction still leaves out: DDP's bfloat16 weight copies under autocast, FSDP2's buffers for the gathered block, the CUDA context and allocator overhead, and that a Llama block's activations differ from the GPT-3 block that the formulas count.
 
+Result (`results/step4_fsdp_vs_ddp.json`, `results/step4_fsdp_vs_ddp.png`). Per GPU, with 4 sequences of 2,048 tokens on each of 2 GPUs; peak memory is the larger of the two GPUs (they differed by less than 0.01 GB), in GB of 10^9 bytes:
+
+![Peak memory and throughput of the six runs](results/step4_fsdp_vs_ddp.png)
+
+| Layout | Checkpointing | Tokens/s per GPU | Median step (ms) | Peak allocated | Peak reserved | Step 1's calculator | Calculator + logits | Measured / predicted |
+|---|---|---|---|---|---|---|---|---|
+| ddp | none | 42,219 | 194.0 | 49.48 | 54.4 | 28.90 | 39.41 | 1.256 (outside 15%) |
+| ddp | full | 39,157 | 209.2 | 34.08 | 35.2 | 20.88 | 31.39 | 1.086 |
+| replicate | none | 44,247 | 185.1 | 38.80 | 44.6 | 28.90 | 39.41 | 0.984 |
+| replicate | full | 39,392 | 208.0 | 28.58 | 34.7 | 20.88 | 31.39 | 0.910 |
+| fsdp | none | 49,260 | 166.3 | 31.38 | 36.2 | 19.01 | 29.52 | 1.063 |
+| fsdp | full | 43,211 | 189.6 | 21.16 | 26.4 | 10.99 | 21.50 | 0.984 |
+
+Every course check passed: `fsdp` needed less memory than `ddp` and `replicate`, with and without checkpointing, and checkpointing cut memory and cost tokens per second in all three layouts. The calculator with my logits term was within 15% of the measured peak in five runs out of six; `ddp` without checkpointing was 26% above it. Step 1's calculator alone, without the logits, was 25% to 48% below every measurement, so leaving the logits out was its largest error for this model.
+
+What this shows:
+
+- Sharding saved 7.42 GB per GPU (`replicate` to `fsdp`), the same with and without checkpointing. The calculator predicts 9.89 GB, half of 16 bytes per parameter. I haven't found where the other 2.47 GB went.
+- Checkpointing saved 10.22 GB per GPU under both FSDP2 layouts and 15.39 GB under DDP, and cost 11.0% (`replicate`), 12.3% (`fsdp`) and 7.3% (`ddp`) of the tokens per second.
+- DDP with autocast needed 10.68 GB more than `replicate` without checkpointing and 5.50 GB more with it, at the same batch and with the same 16 bytes per parameter of state. That is the gap that puts DDP outside 15%. My reading, not measured: autocast keeps the residual stream and the norms in float32, so DDP's saved activations are larger, and it keeps a bfloat16 copy of each weight (2.47 GB) until the backward pass has used it. Checkpointing drops most of the activations, which would explain why the gap halves.
+- `fsdp` was the fastest layout, 11.3% more tokens per second than `replicate` and 16.7% more than `ddp`, although on 2 GPUs it sends about as many bytes (step 7). Step 6 shows its communication mostly hidden. My guess, not measured: each GPU's optimizer step and gradient clipping work on half the parameters under `fsdp`, and AdamW over 1.24 billion float32 parameters is limited by memory bandwidth. I didn't profile `replicate`, so I can't show it.
+
 #### Step 5 · Float8
 
-Status: not run yet. Needs: 2 to 4 GPUs with FP8 (written for 2 H100s; an L4 also has FP8, an A100 does not). Run: `./run.sh step5`
+Status: ran on 31 December 2026 on 2 H100s, in 10 minutes. Run: `./run.sh step5`
 
 Check: The Float8 loss curve should track BF16 closely; a curve that drifts apart early points to a scaling or config problem, not a real effect.
 
@@ -289,36 +311,113 @@ What it does: three runs of 1,000 steps (about 16 million tokens each), all `fsd
 
 What it leaves out: one seed per configuration, rowwise scaling and FP8 for the output head.
 
+Result (`results/step5_float8.json`, `results/step5_float8.png`):
+
+![Training loss of the three runs and their gaps to the bfloat16 run](results/step5_float8.png)
+
+| Run | Tokens/s per GPU | Median step (ms) | Peak allocated (GB) | Validation loss at step 1,000 |
+|---|---|---|---|---|
+| bf16 | 48,025 | 170.6 | 31.38 | 1.9426 |
+| float8 | 52,505 | 156.0 | 28.16 | 1.9418 |
+| bf16, seed 1 | 48,179 | 170.0 | 31.38 | 1.9390 |
+
+Tokens per second come from the 961 steps from step 20 on that did not follow an evaluation. Float8 trained 9.3% more tokens per second than bfloat16 (1.093 times) and needed 3.2 GB less memory per GPU, which fits its weights being all-gathered in FP8.
+
+Both checks passed. After the 100 warm-up steps, the mean gap between the smoothed Float8 and bfloat16 training curves was 0.0033 nats; the two bfloat16 seeds were 0.0174 apart, so my limit was 0.0447. The largest Float8 gap, 0.0212, was at step 112, just after warm-up, and it shrank from there (the plot's right panel); the largest gap between the two bfloat16 seeds was 0.0531. At step 1,000 the validation losses of Float8 and bfloat16 differed by 0.0007, against a limit of 0.0172. So Float8's curve stayed closer to the bfloat16 run with the same initial weights than a second bfloat16 run with other weights did, and nothing drifted away early.
+
+What it does not show: one run per setting, 16 million tokens and a 1B model. The speedup is for this model's matrix sizes on 2 GPUs; Float8 gains more on larger matrices, which I haven't measured.
+
 #### Step 6 · Profile one step
 
-Status: not run yet. Needs: one Linux node with 2 to 4 NVIDIA GPUs. Run: `./run.sh step6`
+Status: ran on 31 December 2026 on 2 H100s, in under a minute. Run: `./run.sh step6`
 
 Check: In the trace, look for all-gather and reduce-scatter kernels on a separate stream running under compute kernels. Gaps where the GPU waits on them are the overlap you lost.
 
-What it does: two runs of 10 steps, `fsdp` and `ddp` without checkpointing, with the PyTorch profiler warming up on step 7 and recording step 8. Every GPU writes its trace to `outputs/runs/profile-<layout>/trace/rank<N>.json.gz` (not committed; each is a few MB to tens of MB, I expect). Open one at https://ui.perfetto.dev: each CUDA stream is a row, and NCCL's kernels (`ncclDevKernel_AllGather_...`, `..._ReduceScatter_...`, `..._AllReduce_...`) sit on their own rows under the compute kernels.
+What it does: two runs of 10 steps, `fsdp` and `ddp` without checkpointing, with the PyTorch profiler warming up on step 7 and recording step 8. Every GPU writes its trace to `outputs/runs/profile-<layout>/trace/rank<N>.json.gz` (not committed; they were deleted with the machine). Open one at https://ui.perfetto.dev: each CUDA stream is a row, and NCCL's kernels (`ncclDevKernel_AllGather_...`, `..._ReduceScatter_...`, `..._AllReduce_...`) sit on their own rows under the compute kernels.
 
 `solution/traces.py` reads the traces. For each kind of collective it adds up the kernels' time and splits it into the part that ran while some compute kernel was running (hidden) and the part that ran alone (exposed). It also reports the step's span, the time any compute kernel ran and the time no kernel ran at all. One thing to keep in mind when reading it: an NCCL kernel starts when it is launched and then waits for the other GPUs, so its time includes waiting for a slower rank. The automated check is that FSDP2's all-gathers and reduce-scatters, and DDP's all-reduces, ran on a stream other than the compute stream. Whether they were hidden is in the numbers, for me to read.
 
 The step then measures the node's NCCL bus bandwidth for all-gather, reduce-scatter and all-reduce at 16 MiB to 1 GiB (`solution/nccl_bench.py`, NCCL's own definition of bus bandwidth), which step 7 needs. It writes `step6_profile.json`.
 
+Result (`results/step6_profile.json`). NCCL bus bandwidth between the two H100s, median of 20 runs:
+
+| Collective | 16 MiB | 64 MiB | 256 MiB | 1 GiB |
+|---|---|---|---|---|
+| all-gather (bfloat16) | 107.9 GB/s | 183.3 GB/s | 233.1 GB/s | 262.7 GB/s |
+| reduce-scatter (float32) | 113.4 GB/s | 182.9 GB/s | 228.3 GB/s | 269.7 GB/s |
+| all-reduce (float32) | 167.8 GB/s | 242.4 GB/s | 293.7 GB/s | 325.7 GB/s |
+
+The profiled traces, rank 0 (rank 1 in brackets where it differs):
+
+| Layout | Collective | Kernels | Time (ms) | Under compute (ms) | Alone (ms) | Share hidden | Stream |
+|---|---|---|---|---|---|---|---|
+| fsdp | all-gather | 45 | 18.61 (17.69) | 17.29 (16.38) | 1.32 (1.32) | 93% (93%) | 22 |
+| fsdp | reduce-scatter | 31 (32) | 27.02 (27.77) | 22.20 (22.08) | 4.81 (5.69) | 82% (80%) | 26 |
+| fsdp | all-reduce | 2 | 0.03 (0.01) | 0 | 0.03 (0.01) | 0% | 17 |
+| ddp | all-reduce | 119 | 49.00 (41.99) | 41.07 (34.30) | 7.93 (7.69) | 84% (82%) | 17 |
+| ddp | broadcast | 1 | 0.01 (0.08) | 0 | 0.01 (0.08) | 0% | 17 |
+
+The compute kernels ran on streams 7 and 18 under `fsdp` and on stream 7 under `ddp`, so every collective had a stream of its own, and the check passed. Stream 18 holds non-NCCL kernels that run beside FSDP2's collectives, which `traces.py` counts as compute; the traces weren't kept, so I can't say which kernels they are. FSDP2's two small all-reduces are most likely the gradient norm for clipping, one per step. DDP's broadcast is most likely of the model's buffers (the rotary tables), which DDP sends from rank 0 before each forward pass by default (`broadcast_buffers=True`).
+
+The trace covers more than one training step. Its span was 252 ms (`fsdp`) and 306 ms (`ddp`), against median steps of 166 ms and 195 ms in the same runs, and it has 31 or 32 reduce-scatters where one FSDP2 step has 17 (16 blocks and the root). My reading: the CPU runs ahead of the GPU, so when the profiler starts recording, the GPU is still running the backward pass of the step before, and those kernels are recorded too. So the times in the table are for the trace, not for one step; the share hidden is the number to read. In the whole trace, communication ran with no compute kernel beside it for 6.2 ms (7.0) under `fsdp` and 7.9 ms (7.8) under `ddp`, and the GPU ran no kernel at all for 6.1 and 5.7 ms.
+
+What this shows: on 2 NVLink-connected H100s both layouts hide most of their communication: FSDP2 93% of its all-gathers and about 80% of its reduce-scatters, DDP about 83% of its all-reduces. The part left exposed is a few percent of the trace. FSDP2's prefetching starts each block's all-gather while the block before it computes, which would explain why the all-gathers hide best. The NCCL kernel times include waiting for the other GPU, which is why DDP's all-reduce kernels add up to 42 to 49 ms where step 7's arithmetic gives 15 ms of data transfer per step.
+
 #### Step 7 · Report MFU
 
-Status: not run yet. Needs: any CPU, once steps 4 to 6 have results. Run: `./run.sh step7`
+Status: ran on 31 December 2026 (in the tier1 environment on the GPU machine, in a second). Needs: any CPU, once steps 4 to 6 have results. Run: `./run.sh step7`
 
 Check: MFU = achieved model FLOPs per second ÷ peak FLOPs. Count about 6 × parameters FLOPs per token for a forward and backward pass, plus attention.
 
 What it does: for every run of steps 4 and 5 it computes model FLOPs per token by PaLM's count, 6 x the weights in matrix multiplies (the block matrices and the output head, which is the embedding matrix) plus 12 x layers x attention width x sequence length. For Llama-3.2-1B at 2,048 tokens that is 6 x 1,235,746,816 + 805,306,368 = 8,219,787,264, about 8.22 GFLOPs per token (a test checks it). MFU divides the achieved FLOPs per second per GPU by the H100 SXM's dense bfloat16 peak of 989 TFLOP/s from NVIDIA's datasheet. The Float8 run also gets an MFU against the FP8 peak (1,979 TFLOP/s). Checkpointed runs also get HFU, which counts the second forward pass of the blocks, so the gap between MFU and HFU is what checkpointing costs in arithmetic.
 
-To explain the differences, it adds what each layout sends per GPU per step: DDP and `replicate` all-reduce the float32 gradients (2 x (N-1)/N x 4 bytes per parameter), FSDP2 all-gathers the bfloat16 weights twice (forward and backward; the root unit once) and reduce-scatters the float32 gradients. On 2 GPUs that is 4.94 GB per GPU per step for DDP and 4.68 GB for FSDP2 (2.21 GB of all-gathers, 2.47 GB of reduce-scatters), by this arithmetic, not measured. So on 2 GPUs FSDP2 sends no more than DDP; the difference is that its pieces are smaller and each all-gather has to finish before its block can run, where DDP's all-reduce only has to finish before the optimizer step. It converts those bytes to time at step 6's measured bus bandwidth and puts them next to step 6's exposed communication. It writes `step7_mfu.json`. The explanation itself I'll write here once the numbers exist.
+To explain the differences, it adds what each layout sends per GPU per step: DDP and `replicate` all-reduce the float32 gradients (2 x (N-1)/N x 4 bytes per parameter), FSDP2 all-gathers the bfloat16 weights twice (forward and backward; the root unit once) and reduce-scatters the float32 gradients. On 2 GPUs that is 4.94 GB per GPU per step for DDP and 4.68 GB for FSDP2 (2.21 GB of all-gathers, 2.47 GB of reduce-scatters), by this arithmetic, not measured. So on 2 GPUs FSDP2 sends no more than DDP; the difference is that its pieces are smaller and each all-gather has to finish before its block can run, where DDP's all-reduce only has to finish before the optimizer step. It converts those bytes to time at step 6's measured bus bandwidth and puts them next to step 6's exposed communication. It writes `step7_mfu.json`.
+
+Result (`results/step7_mfu.json`), at 8.22 GFLOPs per token and the H100's dense bfloat16 peak of 989 TFLOP/s:
+
+| Run | Tokens/s per GPU | Model TFLOP/s per GPU | MFU | HFU |
+|---|---|---|---|---|
+| ddp, no checkpointing | 42,219 | 347.0 | 35.1% | 35.1% |
+| ddp, full checkpointing | 39,157 | 321.9 | 32.5% | 41.3% |
+| replicate, no checkpointing | 44,247 | 363.7 | 36.8% | 36.8% |
+| replicate, full checkpointing | 39,392 | 323.8 | 32.7% | 41.6% |
+| fsdp, no checkpointing | 49,260 | 404.9 | 40.9% | 40.9% |
+| fsdp, full checkpointing | 43,211 | 355.2 | 35.9% | 45.6% |
+| fsdp, bf16 (step 5) | 48,025 | 394.8 | 39.9% | 39.9% |
+| fsdp, Float8 (step 5) | 52,505 | 431.6 | 43.6% | 43.6% |
+
+Against the FP8 peak of 1,979 TFLOP/s, the Float8 run's MFU is 21.8%. The step-5 bfloat16 run repeats step 4's `fsdp` run without checkpointing over 961 steps instead of 20, and came out 2.5% slower; that is the only measure of run-to-run spread I have.
+
+Bytes per GPU per step, by arithmetic, and the time they need at the largest bus bandwidth step 6 measured:
+
+| Layout | Collective | GB per GPU per step | ms at measured bus bandwidth |
+|---|---|---|---|
+| ddp, replicate | all-reduce | 4.94 | 15.18 |
+| fsdp | all-gather | 2.21 | 8.41 |
+| fsdp | reduce-scatter | 2.47 | 9.17 |
+| fsdp, Float8 | all-gather | 1.24 | 4.71 |
+| fsdp, Float8 | reduce-scatter | 2.47 | 9.17 |
+
+What this shows, for the lab's second success criterion:
+
+- On 2 GPUs, no layout here is limited by its collectives. Every step needs 14 to 18 ms of data transfer against 156 to 209 ms of step time, and step 6 shows 80% to 93% of the NCCL kernel time hidden under compute. So the MFU differences between layouts come from what each GPU computes and stores, not from what it waits on: `fsdp` beats `replicate` by 4.1 points of MFU with the same collectives in total, and DDP is below `replicate` by 1.7 points with the same all-reduce. Step 4 gives my unmeasured reasons for both.
+- What each layout waits on, from step 6: DDP on its all-reduces (7.7 to 7.9 ms exposed in the trace), FSDP2 mostly on its reduce-scatters (4.8 to 5.7 ms) and very little on its all-gathers (1.3 ms), which its prefetching starts a block early. I didn't measure where in the step the exposed time falls; my reading is that it is the last collectives of the backward pass, which have no compute left to hide behind.
+- Checkpointing costs 2.6 to 5.0 points of MFU, yet its HFU is 4.7 to 6.2 points above the MFU of the same layout without checkpointing: the GPU does more arithmetic per second, but a quarter of the blocks' work is a second forward pass that MFU doesn't count.
+- Float8 adds 3.7 points of MFU (counted against the bfloat16 peak) from faster matrix multiplies and halves the all-gather bytes. With 2 GPUs the all-gather was already hidden, so the second part may matter little here.
+- The best bfloat16 MFU is 40.9%. I haven't profiled the compute kernels, so I can't say how much of the remaining 59% goes to the small matrices of a 1B model (2,048 wide), attention, the loss over 128,256 logits or the optimizer step.
 
 #### What Tier 1 doesn't do, and what isn't tested
 
-- Nothing in Tier 1 has run on a GPU. The CPU tests and the CPU dry run check the logic, not CUDA, NCCL, FP8 kernels or torch.compile on a GPU.
+- Every configuration ran once, on one machine. The only repeat is step 5's bfloat16 run against step 4's `fsdp` run (2.5% apart in tokens per second), so differences of a few percent between layouts may be noise.
+- 2 GPUs only. With 2 GPUs, FSDP2 and DDP send about the same bytes; with more GPUs and slower links the comparison would change. I didn't run 4.
+- This is not TorchTitan (see above), so its numbers say how these PyTorch APIs behave in my loop, not how TorchTitan 0.5.0 performs.
+- I didn't profile the `replicate` layout or the compute kernels, so my explanations of why `fsdp` is fastest and why DDP needs more memory are readings of the numbers, not measurements.
+- The profiler traces cover more than one step (step 6) and were not kept.
 - One model size (1B) and one batch shape. The brief allows up to 3B; with 80 GB per GPU, 3B under DDP would need a smaller batch than the other layouts.
 - One run per configuration in step 4 and one seed per configuration in step 5 (plus the second bfloat16 seed). Run-to-run spread in tokens per second is not measured.
 - No HSDP across nodes, tensor parallelism or pipeline parallelism; those are Tier 2.
 - No checkpoints of the model: a cut-off run starts again (see Spot machines).
-- The memory prediction is step 1's calculator plus my logits term; the parts it leaves out are listed under step 4.
+- The memory prediction is step 1's calculator plus my logits term; the parts it leaves out are listed under step 4. I wrote the logits term before the run; it is not fitted to the measurements.
 
 ### Tier 2 · One 8×H100 node
 
@@ -344,26 +443,26 @@ Check: Measure from the kill to the first new step completed, and include the wo
 
 The course's success criteria for the whole lab. Tier 0 meets one of them; the other three need GPUs.
 
-- [ ] Your memory calculator lands within 15% of measured peak memory. Step 4 records the ratio for each of its six runs; not run yet.
-- [ ] For each layout, you can explain its MFU in terms of which collective it waits on. Steps 6 and 7 collect what the explanation needs; not run yet.
+- [ ] Your memory calculator lands within 15% of measured peak memory. Partly: step 1's calculator plus a logits term landed within 15% for five of step 4's six runs (ratios 0.91 to 1.09); plain DDP with autocast was 26% above it, and the calculator without the logits was 25% to 48% below every run.
+- [x] For each layout, you can explain its MFU in terms of which collective it waits on. Steps 6 and 7: on 2 H100s every layout hides 80% to 93% of its collectives, DDP waits on its last all-reduces and FSDP2 on its last reduce-scatters, a few milliseconds each, so the MFU differences (35% to 41%) come mostly from compute and memory, not communication.
 - [ ] You can choose a layout for a given model and node with a communication argument, before measuring. Needs Tier 2 to test the choice.
 - [x] Your Muon result is stated with its tuning budget and compared honestly with the 1.1–1.4× fair-comparison range. Step 3: 4 tuning runs each, a 2.2 times speedup in steps and 1.8 in time, above the range, with the reasons I think it is above it.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 89, they take about 12 seconds on my Mac, and they need no downloads. 5 of them check Tier 1's result files and are skipped until those are committed. Against the starter, the 32 that test the TODO functions fail until you write them (18 for Tier 0, 14 for Tier 1). They check:
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 89, they take about 11 seconds on my Mac, and they need no downloads. Against the starter, the 33 that test the TODO functions fail until you write them (18 for Tier 0, 15 for Tier 1, one of which recomputes step 7's committed MFU). They check:
 
 - Step 1: the parameter counts against the Hub's counts for the three Llama models; 16 bytes per parameter and the course's 8B numbers; that ZeRO splits what each stage should split and that ZeRO on one GPU is plain training; that TP splits matrices but not norms; the activation formulas; that the calculator reproduces all 11 playbook panels; and that AdamW really keeps 8 bytes of state per parameter.
 - Step 2: how the trace of picotron's calls is summarised and labelled, and that the flash_attn and wandb stand-ins import but refuse to run. The tests don't run picotron itself; step 2 does.
 - Step 3: that my Newton–Schulz gives exactly the same result as the reference's, and my Muon takes exactly the same steps as the reference `SingleDeviceMuon` over five steps; that Newton–Schulz moves singular values near 1; that only the hidden 2D matrices go to Muon; the learning-rate schedule; the interpolation used for the speedup; the data windows; the byte baselines on data with a known answer; the tuning-budget check, on the saved step 3 result and on copies of it with a run removed or cut short; and that a tiny model learns with both optimizers.
 - Tier 1, on the CPU with 2 processes and gloo, in float32: that DDP, FSDP2 replicating and FSDP2 sharding, with and without activation checkpointing, take exactly the same steps (to 1e-5) as one process training on the whole batch, in training and validation loss; that the first loss is near ln(vocabulary); that emulated Float8 runs and stays within 1% of float32; that checkpointing gives the same gradients; that Float8 swaps exactly the 7 linear layers of each block and leaves the tied head alone; and that a run's record has what the steps read.
 - Tier 1 arithmetic and bookkeeping: the 1B model's parameter count (1,235,814,400, the same as step 1's); rotary embeddings keep vector lengths and attention is causal; batches depend only on the step and seed; the tokenizer helper's end-of-text markers; the learning-rate schedule; that a finished run with the same settings is skipped and one with other settings is not; FLOPs per token for Llama-3.2-1B against a hand count and the course's 6N rule; HFU's extra forward pass; MFU and the datasheet peaks; the bytes each layout sends; the hidden and exposed time on a made-up trace; step 6's stream check; step 4's memory prediction against step 1's functions and its checks; step 5's moving average and the tracking threshold on curves that track and curves that drift.
-- The result files: no home folder, user name, machine name, token or IP address in any result or log, and, once Tier 1's results are committed, the course's checks of steps 4 to 6 and step 7's MFU recomputed from its inputs.
+- The result files: no home folder, user name, machine name, token or IP address in any result or log, the course's checks of steps 4 to 6 on the committed Tier 1 results (step 4's and step 5's checks recomputed from the saved rows and curves), step 7's MFU recomputed from its inputs, and that `gpu_runs.json` records the hours and cost.
 - That every starter module imports.
 
 ## Results
 
-Every file in `results/` comes from a real run and records the date, hardware, OS, Python version and package versions.
+Every JSON result file except `gpu_runs.json` comes from a real run and records the date, hardware, OS, Python version and package versions; the `.log` files are what those runs printed.
 
 | File | From |
 |---|---|
@@ -371,8 +470,11 @@ Every file in `results/` comes from a real run and records the date, hardware, O
 | `step2_communication.json` | Step 2 |
 | `step3_muon_vs_adamw_mps.json`, `step3_muon_vs_adamw_mps.png` | Step 3 on MPS |
 | `step3_byte_baselines.json` | `uv run python -m solution.byte_baselines`, the byte-statistics baselines that step 3's README section compares against |
-
-Tier 1 will add `step4_fsdp_vs_ddp.json` and `.png`, `step5_float8.json` and `.png`, `step6_profile.json`, `step7_mfu.json`, the logs `step4.log` to `step7.log`, and `gpu_runs.json` (the machine, hours and cost, written by hand). None of them exists yet.
+| `step4_fsdp_vs_ddp.json`, `step4_fsdp_vs_ddp.png`, `step4.log` | Step 4 on 2 H100s |
+| `step5_float8.json`, `step5_float8.png`, `step5.log` | Step 5 on 2 H100s |
+| `step6_profile.json`, `step6.log` | Step 6 on 2 H100s |
+| `step7_mfu.json`, `step7.log` | Step 7, from the three files above |
+| `gpu_runs.json` | The rented machine, hours and cost of Tier 1, written by hand |
 
 ## Links
 

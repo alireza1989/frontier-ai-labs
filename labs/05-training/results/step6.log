@@ -1,0 +1,64 @@
+== 2026-12-31T23:00:30Z ./run.sh step6
+== 05-training step6 (solution, tier1 environment)
+== profile-fsdp: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+USDT:2026-12-31 23:00:51 12228:12228 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-31 23:00:51 12227:12227 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-31 23:00:51 12228:12228 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-31 23:00:51 12227:12227 SyncActivityProfilerHandler.cpp:48] profiler_stop
+profile-fsdp: 98,606 tokens/s, peak 31.4 GB allocated, loss 12.153 -> 7.785
+fsdp rank0: span 252.1 ms, compute 239.9 ms, idle 6.1 ms, communication exposed 6.17 ms
+   AllReduce         2 kernels     0.03 ms, hidden     0.00 ms, exposed    0.03 ms
+   AllGather        45 kernels    18.61 ms, hidden    17.29 ms, exposed    1.32 ms
+   ReduceScatter    31 kernels    27.02 ms, hidden    22.20 ms, exposed    4.81 ms
+fsdp rank1: span 252.9 ms, compute 239.8 ms, idle 6.1 ms, communication exposed 7.02 ms
+   AllReduce         2 kernels     0.01 ms, hidden     0.00 ms, exposed    0.01 ms
+   AllGather        45 kernels    17.69 ms, hidden    16.38 ms, exposed    1.32 ms
+   ReduceScatter    32 kernels    27.77 ms, hidden    22.08 ms, exposed    5.69 ms
+== profile-ddp: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+USDT:2026-12-31 23:01:13 12481:12481 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-31 23:01:13 12482:12482 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-31 23:01:13 12482:12482 SyncActivityProfilerHandler.cpp:48] profiler_stop
+USDT:2026-12-31 23:01:13 12481:12481 SyncActivityProfilerHandler.cpp:48] profiler_stop
+profile-ddp: 84,161 tokens/s, peak 49.5 GB allocated, loss 12.153 -> 7.792
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+     all_gather     16 MiB    107.9 GB/s bus
+     all_gather     64 MiB    183.3 GB/s bus
+     all_gather    256 MiB    233.1 GB/s bus
+     all_gather   1024 MiB    262.7 GB/s bus
+ reduce_scatter     16 MiB    113.4 GB/s bus
+ reduce_scatter     64 MiB    182.9 GB/s bus
+ reduce_scatter    256 MiB    228.3 GB/s bus
+ reduce_scatter   1024 MiB    269.7 GB/s bus
+     all_reduce     16 MiB    167.8 GB/s bus
+     all_reduce     64 MiB    242.4 GB/s bus
+     all_reduce    256 MiB    293.7 GB/s bus
+     all_reduce   1024 MiB    325.7 GB/s bus
+ddp rank0: span 306.1 ms, compute 292.4 ms, idle 5.7 ms, communication exposed 7.94 ms
+   Broadcast         1 kernels     0.01 ms, hidden     0.00 ms, exposed    0.01 ms
+   AllReduce       119 kernels    49.00 ms, hidden    41.07 ms, exposed    7.93 ms
+ddp rank1: span 305.9 ms, compute 292.2 ms, idle 5.8 ms, communication exposed 7.77 ms
+   Broadcast         1 kernels     0.08 ms, hidden     0.00 ms, exposed    0.08 ms
+   AllReduce       119 kernels    41.99 ms, hidden    34.30 ms, exposed    7.69 ms
+[pass] fsdp: AllGather kernels run on a stream of their own
+[pass] fsdp: ReduceScatter kernels run on a stream of their own
+[pass] ddp: AllReduce kernels run on a stream of their own
+wrote results/step6_profile.json

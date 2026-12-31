@@ -1,0 +1,103 @@
+== 2026-12-31T22:50:09Z ./run.sh step5
+== 05-training step5 (solution, tier1 environment)
+== fsdp-ac_none-bf16-curve: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+fsdp-ac_none-bf16-curve step 50/1000  val 4.3500
+fsdp-ac_none-bf16-curve step 100/1000  val 3.7614
+fsdp-ac_none-bf16-curve step 150/1000  val 3.2871
+fsdp-ac_none-bf16-curve step 200/1000  val 3.0204
+fsdp-ac_none-bf16-curve step 250/1000  val 2.8300
+fsdp-ac_none-bf16-curve step 300/1000  val 2.6859
+fsdp-ac_none-bf16-curve step 350/1000  val 2.5620
+fsdp-ac_none-bf16-curve step 400/1000  val 2.4680
+fsdp-ac_none-bf16-curve step 450/1000  val 2.3968
+fsdp-ac_none-bf16-curve step 500/1000  val 2.3241
+fsdp-ac_none-bf16-curve step 550/1000  val 2.2530
+fsdp-ac_none-bf16-curve step 600/1000  val 2.1945
+fsdp-ac_none-bf16-curve step 650/1000  val 2.1406
+fsdp-ac_none-bf16-curve step 700/1000  val 2.0953
+fsdp-ac_none-bf16-curve step 750/1000  val 2.0572
+fsdp-ac_none-bf16-curve step 800/1000  val 2.0244
+fsdp-ac_none-bf16-curve step 850/1000  val 1.9978
+fsdp-ac_none-bf16-curve step 900/1000  val 1.9746
+fsdp-ac_none-bf16-curve step 950/1000  val 1.9534
+fsdp-ac_none-bf16-curve step 1000/1000  val 1.9426
+fsdp-ac_none-bf16-curve: 96,050 tokens/s, peak 31.4 GB allocated, loss 12.153 -> 1.829
+== fsdp-ac_none-float8-curve: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[rank0]:W1231 22:53:54.748000 11188 tier1/.venv/lib/python3.12/site-packages/torch/utils/_pytree.py:652] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[rank1]:W1231 22:53:54.803000 11189 tier1/.venv/lib/python3.12/site-packages/torch/utils/_pytree.py:652] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+fsdp-ac_none-float8-curve step 50/1000  val 4.3132
+fsdp-ac_none-float8-curve step 100/1000  val 3.7244
+fsdp-ac_none-float8-curve step 150/1000  val 3.2870
+fsdp-ac_none-float8-curve step 200/1000  val 3.0189
+fsdp-ac_none-float8-curve step 250/1000  val 2.8290
+fsdp-ac_none-float8-curve step 300/1000  val 2.6723
+fsdp-ac_none-float8-curve step 350/1000  val 2.5588
+fsdp-ac_none-float8-curve step 400/1000  val 2.4727
+fsdp-ac_none-float8-curve step 450/1000  val 2.3958
+fsdp-ac_none-float8-curve step 500/1000  val 2.3171
+fsdp-ac_none-float8-curve step 550/1000  val 2.2499
+fsdp-ac_none-float8-curve step 600/1000  val 2.1930
+fsdp-ac_none-float8-curve step 650/1000  val 2.1370
+fsdp-ac_none-float8-curve step 700/1000  val 2.0917
+fsdp-ac_none-float8-curve step 750/1000  val 2.0571
+fsdp-ac_none-float8-curve step 800/1000  val 2.0228
+fsdp-ac_none-float8-curve step 850/1000  val 1.9964
+fsdp-ac_none-float8-curve step 900/1000  val 1.9750
+fsdp-ac_none-float8-curve step 950/1000  val 1.9550
+fsdp-ac_none-float8-curve step 1000/1000  val 1.9418
+fsdp-ac_none-float8-curve: 105,010 tokens/s, peak 28.2 GB allocated, loss 12.151 -> 1.835
+== fsdp-ac_none-bf16-seed1-curve: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+fsdp-ac_none-bf16-seed1-curve step 50/1000  val 4.2807
+fsdp-ac_none-bf16-seed1-curve step 100/1000  val 3.7003
+fsdp-ac_none-bf16-seed1-curve step 150/1000  val 3.2643
+fsdp-ac_none-bf16-seed1-curve step 200/1000  val 2.9934
+fsdp-ac_none-bf16-seed1-curve step 250/1000  val 2.7975
+fsdp-ac_none-bf16-seed1-curve step 300/1000  val 2.6514
+fsdp-ac_none-bf16-seed1-curve step 350/1000  val 2.5356
+fsdp-ac_none-bf16-seed1-curve step 400/1000  val 2.4563
+fsdp-ac_none-bf16-seed1-curve step 450/1000  val 2.3826
+fsdp-ac_none-bf16-seed1-curve step 500/1000  val 2.3088
+fsdp-ac_none-bf16-seed1-curve step 550/1000  val 2.2359
+fsdp-ac_none-bf16-seed1-curve step 600/1000  val 2.1834
+fsdp-ac_none-bf16-seed1-curve step 650/1000  val 2.1338
+fsdp-ac_none-bf16-seed1-curve step 700/1000  val 2.0893
+fsdp-ac_none-bf16-seed1-curve step 750/1000  val 2.0561
+fsdp-ac_none-bf16-seed1-curve step 800/1000  val 2.0215
+fsdp-ac_none-bf16-seed1-curve step 850/1000  val 1.9931
+fsdp-ac_none-bf16-seed1-curve step 900/1000  val 1.9713
+fsdp-ac_none-bf16-seed1-curve step 950/1000  val 1.9508
+fsdp-ac_none-bf16-seed1-curve step 1000/1000  val 1.9390
+fsdp-ac_none-bf16-seed1-curve: 96,357 tokens/s, peak 31.4 GB allocated, loss 12.140 -> 1.830
+
+run             tokens/s/GPU  peak GB  last val
+bf16                  48,025    31.38    1.9426
+float8                52,505    28.16    1.9418
+bf16 seed 1           48,179    31.38    1.9390
+Float8 / bf16 tokens per second: 1.093
+[pass] Float8 training curve tracks bf16 (mean gap after warm-up): mean gap 0.0033, limit 0.0447 (bf16 seed gap 0.0174); largest gap 0.0212 at step 112
+[pass] Float8 last validation loss within the same limit: 1.9418 against 1.9426 (gap 0.0007, limit 0.0172)
+wrote results/step5_float8.json
