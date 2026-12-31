@@ -2,6 +2,7 @@
 
 Run with ./run.sh step8            after step 7 (it reads results/step7_*; no GPU needed)
          ./run.sh step8 --smoke    on step 7's smoke run (outputs/smoke/)
+         ./run.sh step8 --tag big  on step 7's run with that tag
 
 Status: not run yet. It plots tests passing against hours, shades the stalls, and writes each
 stall with its sessions, their signals, the failure mode and the one-line fix from failures.py.
@@ -20,6 +21,7 @@ from pathlib import Path
 from flab import results_dir, write_result
 
 from . import failures
+from .step7 import suffix
 
 OUT = results_dir(__package__)
 
@@ -47,12 +49,13 @@ def plot(curve: list[dict], stalls: list[dict], total: int, path: Path) -> Path:
 def main() -> None:
     smoke = "--smoke" in sys.argv
     src = Path("outputs/smoke") if smoke else OUT
-    run = json.loads((src / "step7_overnight.json").read_text())["result"]
+    tag = suffix()
+    run = json.loads((src / f"step7_overnight{tag}.json").read_text())["result"]
     with gzip.open(src / run["session_logs"], "rt") as f:
         events = [json.loads(line) for line in f]
     log = failures.failure_log(run["sessions"], run["curve"], events)
     total = run["final"]["total"]
-    figure = plot(run["curve"], log["stalls"], total, src / "step8_curve.png")
+    figure = plot(run["curve"], log["stalls"], total, src / f"step8_curve{tag}.png")
     for s in log["stalls"]:
         print(
             f"{s['start_h']:.2f}-{s['end_h']:.2f} h, sessions {s['sessions']}, stuck at"
@@ -66,7 +69,7 @@ def main() -> None:
         "classified_by": "the rules in failures.classify, not read by a person yet",
         **log,
     }
-    print(f"wrote {write_result(src / 'step8_failures.json', result)}")
+    print(f"wrote {write_result(src / f'step8_failures{tag}.json', result)}")
 
 
 if __name__ == "__main__":

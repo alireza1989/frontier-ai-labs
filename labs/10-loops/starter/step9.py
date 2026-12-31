@@ -44,7 +44,9 @@ SESSION_STEPS = 40
 PREFACE = """The setup steps in program.md (below) are done: the run tag is `flab`, you are on \
 the branch {branch}, the data and tokenizer are in ~/.cache/autoresearch/, and results.tsv holds \
 the header and the baseline that was run before you started (val_bpb {bpb:.6f}). Skip the setup \
-and go straight to the experiment loop. Nobody will answer questions. This session ends after \
+and go straight to the experiment loop. Nobody will answer questions. The harness stops a \
+training run after 11 minutes and frees the GPU, so never kill processes: kill, pkill and \
+killall are refused. This session ends after \
 {steps} of your replies; the next one starts fresh with this message, the current results.tsv \
 and the git log, so keep results.tsv up to date.
 
@@ -206,6 +208,10 @@ def run_sessions(server, repo: Path, work: Path, state: dict, hours: float, max_
         cfg = Config(max_steps=SESSION_STEPS, denylist=True, command_timeout=300)
         deadline = time.time() + hours * 3600 - now()
         log = work / "sessions" / f"{k:03d}.jsonl"
+        if log.exists():  # a session that was cut off (preemption or crash): keep its log
+            kept = log.with_name(f"{k:03d}-interrupted-{int(time.time())}.jsonl")
+            log.rename(kept)
+            state.setdefault("interrupted_sessions", []).append(kept.name)
         agent = TimedAgent(model, shell, cfg, log_path=log, deadline=deadline)
         session = {"session": k, "start_s": round(now(), 1)}
         try:

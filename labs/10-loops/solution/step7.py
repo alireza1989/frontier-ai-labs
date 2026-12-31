@@ -3,6 +3,9 @@
 Run with ./run.sh step7                on the GPU machine, after step 6 (3 hours by default)
          ./run.sh step7 --hours 8      the brief's full night
          ./run.sh step7 --smoke        on a laptop: a scripted server, no Docker, three sessions
+         ./run.sh step7 --tag big --session-tokens 2000000
+                                       a second run beside the first (outputs/overnight-big/,
+                                       results/step7_*-big.*), here with a larger token budget
 
 Status: not run yet. The spec is overnight/SPEC.md: notesync, a command-line tool that turns a
 folder of Markdown notes into a static site and keeps it in sync. Its 50 acceptance tests are in
@@ -66,6 +69,12 @@ def smoke_policy(tests: str):
     return policy
 
 
+def suffix() -> str:
+    """'-NAME' for `--tag NAME`, a second run kept beside the first; '' without it."""
+    tag = arg("--tag", "")
+    return f"-{tag}" if tag else ""
+
+
 def check_frozen(smoke: bool) -> str:
     """The brief's check: the spec and tests are committed before the run and not edited."""
     if overnight.frozen_hashes() != overnight.manifest_hashes():
@@ -86,7 +95,7 @@ def main() -> None:
         state_dir, out = OUTPUTS / "smoke" / "overnight", OUTPUTS / "smoke"
         shutil.rmtree(state_dir, ignore_errors=True)
     else:
-        state_dir, out = OUTPUTS / "overnight", OUT
+        state_dir, out = OUTPUTS / f"overnight{suffix()}", OUT
     state_dir.mkdir(parents=True, exist_ok=True)
     ws = overnight.new_workspace(state_dir)
     if smoke:
@@ -96,10 +105,13 @@ def main() -> None:
             plan = overnight.Plan(hours=0.5, max_sessions=3)
             state = overnight.run(plan, model, sandbox, state_dir)
     else:
-        plan = overnight.Plan(hours=float(arg("--hours", "3")))
+        plan = overnight.Plan(
+            hours=float(arg("--hours", "3")),
+            session_tokens=int(arg("--session-tokens", "400000")),
+        )
         state = overnight.finished_state(plan, state_dir)
     if not smoke and state is None:
-        with serve.Server(OUTPUTS / "vllm-step7.log") as server:
+        with serve.Server(OUTPUTS / f"vllm-step7{suffix()}.log") as server:
             model = OpenAIModel(serve.SERVED_NAME, base_url=serve.LOCAL_URL, api_key=server.api_key)
             sandbox = overnight.DockerSandbox(ws)
             try:
@@ -107,7 +119,7 @@ def main() -> None:
             finally:
                 sandbox.close()
     events = overnight.bundle_logs(state_dir)
-    logs = out / "step7_sessions.jsonl.gz"
+    logs = out / f"step7_sessions{suffix()}.jsonl.gz"
     with gzip.open(logs, "wt") as f:
         for e in events:
             f.write(json.dumps(e) + "\n")
@@ -129,7 +141,7 @@ def main() -> None:
     }
     n = len(state["sessions"])
     print(f"final: {last['passed']}/{last['total']} tests pass after {n} sessions")
-    print(f"wrote {write_result(out / 'step7_overnight.json', result)}")
+    print(f"wrote {write_result(out / f'step7_overnight{suffix()}.json', result)}")
 
 
 if __name__ == "__main__":

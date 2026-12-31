@@ -10,6 +10,14 @@ to CPU memory, its KV cache is dropped), and it wakes when training ends; the ag
 the command's output either way. The shell also records every training run itself (the commit,
 whether train.py had uncommitted changes, val_bpb), so the count of kept and reverted
 experiments does not depend on the agent keeping results.tsv honestly.
+
+The agent's commands run on the GPU machine itself, next to the harness. Two things keep them
+from stopping it. Each command starts in a session of its own, so a `kill 0` or a signal to the
+command's process group reaches only that command. And commands that kill processes by name or
+number (`kill`, `pkill`, `killall`) are refused: `pkill -f "uv run"` or `pkill python` would
+match the harness, which runs as `uv run python -m solution.step9`. The agent does not need
+them, because the shell stops a training run that outlives its time limit, with everything that
+run started.
 """
 
 from __future__ import annotations
@@ -17,6 +25,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import signal
 import subprocess
 import time
 from collections.abc import Callable
@@ -29,6 +38,11 @@ COMMIT = "228791fb499afffb54b46200aca536f79142f117"  # master on 25 Mar 2026, ch
 BRANCH = "autoresearch/flab"
 DATASET = "karpathy/climbmix-400b-shuffle"  # prepare.py downloads it from the main branch
 TRAIN_RUN = re.compile(r"(\buv\s+run\s+(python3?\s+)?|\bpython3?\s+)(\./)?train\.py\b")
+KILL = re.compile(r"\b(kill|pkill|killall|fuser\s+-k)\b")
+REFUSED_KILL = (
+    "refused: this shell does not run kill, pkill or killall. The harness stops a training run "
+    "that takes longer than its time limit, so you never need to kill a process yourself."
+)
 TSV_HEADER = "commit\tval_bpb\tmemory_gb\tstatus\tdescription\n"
 AGENT_GIT = {"user.name": "agent", "user.email": "agent@example.com", "commit.gpgsign": "false"}
 
@@ -74,20 +88,31 @@ class GpuShareShell(LocalShell):
         self.env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
 
     def _run(self, command: str, timeout: int) -> tuple[int, str]:
+        """Run `command` in a new session; on time-out, kill its whole process group."""
+        proc = subprocess.Popen(
+            ["bash", "-c", command],
+            cwd=self.repo,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            env=self.env,
+            start_new_session=True,
+        )
+        self.last_group = proc.pid  # the command's process group (and session)
         try:
-            done = subprocess.run(
-                ["bash", "-c", command],
-                cwd=self.repo,
-                capture_output=True,
-                text=True,
-                timeout=timeout,
-                env=self.env,
-            )
+            out, _ = proc.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            proc.communicate()
             return 124, f"timed out after {timeout} s"
-        return done.returncode, done.stdout + done.stderr
+        return proc.returncode, out
 
     def run(self, command: str, timeout: int = 120) -> tuple[int, str]:
+        if KILL.search(command):
+            return 126, REFUSED_KILL
         if not TRAIN_RUN.search(command):
             return self._run(command, timeout)
         commit = git(self.repo, "rev-parse", "HEAD")
@@ -111,11 +136,16 @@ class GpuShareShell(LocalShell):
         return code, out
 
     def wait_for_training(self, t0: float) -> None:
-        """If the agent started training in the background, wait until it ends."""
+        """If the agent started training in the background, wait until it ends, or kill what
+        the command started once the time limit has passed."""
         pattern = r"train\.py"
-        while time.time() - t0 < self.train_timeout:
-            busy = subprocess.run(["pgrep", "-u", str(os.getuid()), "-f", pattern])
-            if busy.returncode != 0:
+        busy = ["pgrep", "-u", str(os.getuid()), "-f", pattern]
+        while subprocess.run(busy, stdout=subprocess.DEVNULL).returncode == 0:
+            if time.time() - t0 >= self.train_timeout:
+                try:
+                    os.killpg(self.last_group, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
                 return
             time.sleep(5)
 

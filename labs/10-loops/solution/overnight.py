@@ -266,6 +266,8 @@ class Plan:
     init_steps: int = 30
     worker_steps: int = 40
     command_timeout: int = 300
+    # input plus output tokens summed over a session's model calls (loop.Config.max_tokens)
+    session_tokens: int = 400_000
     max_sessions: int | None = None  # smoke runs stop early
 
 
@@ -308,7 +310,9 @@ def run(plan: Plan, model, sandbox, state_dir: Path, spec_dir: Path = SPEC_DIR) 
         kind = "worker" if state["initialized"] else "initializer"
         prompt = (WORKER if state["initialized"] else INITIALIZER).format(tests=sandbox.tests_path)
         steps = plan.worker_steps if state["initialized"] else plan.init_steps
-        cfg = Config(max_steps=steps, command_timeout=plan.command_timeout)
+        cfg = Config(
+            max_steps=steps, max_tokens=plan.session_tokens, command_timeout=plan.command_timeout
+        )
         log = state_dir / "sessions" / f"{k:03d}-{kind}.jsonl"
         deadline = time.time() + (budget - now())
         agent = TimedAgent(model, sandbox.shell, cfg, log_path=log, deadline=deadline)

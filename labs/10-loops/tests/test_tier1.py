@@ -56,8 +56,69 @@ def test_step6_job_is_step2s_with_only_the_model_changed():
     assert changed == {"-m", "--job-name", "-n"}
     mini0 = bench.job_command(bench.MINI, tasks, "openai/api-model", "mini-swe-agent")
     mini1 = step6.mini_command(tasks)
+    # mini-SWE-agent also gets its context window, which LiteLLM can't look up for a local model
+    extra = mini1[len(mini0) :]
+    mini1 = mini1[: len(mini0)]
     changed = {mini0[i - 1] for i, (a, b) in enumerate(zip(mini0, mini1, strict=True)) if a != b}
     assert changed == {"-m", "--job-name", "-n"}
+    assert extra[0] == "--ak" and extra[1].startswith("config=")
+    # Harbor 0.31.0 parses an --ak value as JSON (harbor/cli/utils.py, parse_kwargs)
+    from harbor.cli.utils import parse_kwargs
+
+    assert parse_kwargs(extra[1:]) == {"config": {"model": {"context_window": 128_000}}}
+
+
+def write_trials(folder, errors, finished=True):
+    folder.mkdir(parents=True)
+    (folder / "config.json").write_text("{}")
+    (folder / "result.json").write_text(json.dumps({"finished_at": "x" if finished else None}))
+    for i, (kind, message) in enumerate(errors):
+        (folder / f"t{i}").mkdir()
+        info = {"exception_type": kind, "exception_message": message} if kind else None
+        trial = {"task_name": f"task{i}", "trial_name": f"t{i}", "exception_info": info}
+        (folder / f"t{i}" / "result.json").write_text(json.dumps(trial))
+
+
+def test_step6_reruns_what_failed_before_the_fixes(tmp_path, monkeypatch):
+    bench, step6 = load("bench"), load("step6")
+    monkeypatch.setattr(bench, "JOBS", tmp_path)
+    failed = [("NonZeroAgentExitCodeError", "exit 1")] * 3
+    write_trials(tmp_path / step6.JOBS["mini"], failed)
+    spent = {"mini": 330.0}
+    assert step6.plan_job(step6.JOBS["mini"], spent, move=False) == "run"
+    assert (tmp_path / step6.JOBS["mini"]).exists()
+    assert step6.plan_job(step6.JOBS["mini"], spent) == "run"
+    assert not (tmp_path / step6.JOBS["mini"]).exists()
+    assert len(list((tmp_path / "failed").iterdir())) == 1
+    assert spent == {"mini": 0.0, "mini-failed-run-s": 330.0}
+    timeouts = [(None, ""), ("RuntimeError", "Command timed out after 120 seconds"), (None, "")]
+    write_trials(tmp_path / step6.JOBS["loop"], timeouts)
+    assert step6.timed_out_trials(tmp_path / step6.JOBS["loop"]) == 1
+    assert step6.plan_job(step6.JOBS["loop"], spent) == "retry-timeouts"
+    spent[f"{step6.JOBS['loop']}-retried"] = 1
+    assert step6.plan_job(step6.JOBS["loop"], spent) == "skip"
+    other = [(None, ""), ("AgentTimeoutError", "Agent execution timed out")]
+    write_trials(tmp_path / "other", other)
+    assert step6.timed_out_trials(tmp_path / "other") == 0
+
+
+def test_harbor_shell_turns_a_command_time_out_into_exit_124():
+    import asyncio
+    import threading
+
+    harbor_agent = load("harbor_agent")
+
+    class TimingOut:
+        async def exec(self, command, timeout_sec=None):
+            raise RuntimeError(f"Command timed out after {timeout_sec} seconds")
+
+    loop = asyncio.new_event_loop()
+    threading.Thread(target=loop.run_forever, daemon=True).start()
+    try:
+        shell = harbor_agent.HarborShell(TimingOut(), loop)
+        assert shell.run("anything", timeout=1) == (124, "timed out after 1 s")
+    finally:
+        loop.call_soon_threadsafe(loop.stop)
 
 
 def test_step6_loop_points_at_localhost():
@@ -328,6 +389,44 @@ def test_vllm_sleeps_while_training_and_runs_are_recorded(fake, tmp_path):
     rows = [json.loads(line) for line in record.read_text().splitlines()]
     assert len(rows) == 1 and rows[0]["val_bpb"] == pytest.approx(1.2)
     assert rows[0]["dirty"] is False
+
+
+def test_kill_pattern():
+    """Checked on the pattern only, so a broken pattern can't run these commands here."""
+    ratchet = load("ratchet")
+    refused = ["pkill -f 'uv run'", "kill 0", "killall python", "ps aux | xargs kill", "fuser -k x"]
+    allowed = ["echo skill", "grep killer log.txt", "uv run train.py > run.log 2>&1"]
+    assert all(ratchet.KILL.search(c) for c in refused)
+    assert not any(ratchet.KILL.search(c) for c in allowed)
+
+
+def test_step9_shell_refuses_kill_and_kills_timed_out_groups(fake, tmp_path):
+    step9, ratchet = load("step9"), load("ratchet")
+    repo, _ = fake_repo(tmp_path, step9)
+    with fake.FakeServer(lambda m: "unused") as server:
+        shell = ratchet.GpuShareShell(repo, server, tmp_path / "runs.jsonl", clock=lambda: 0.0)
+        code, out = shell.run("kill -0 999999999")  # harmless even if it ran
+        assert code == 126 and "refused" in out
+        t0 = time.time()
+        assert shell._run("sleep 30.4242 & sleep 30.4243", timeout=1)[0] == 124
+        assert time.time() - t0 < 10
+        time.sleep(0.5)
+        left = subprocess.run(["pgrep", "-f", "sleep 30.424"], capture_output=True)
+        assert left.returncode == 1, "the command's background process outlived its time-out"
+
+
+def test_step9_keeps_the_log_of_an_interrupted_session(fake, tmp_path):
+    step9 = load("step9")
+    repo, commit = fake_repo(tmp_path, step9)
+    state = {"elapsed_s": 0.0, "sessions": [], "baseline": {"val_bpb": 1.2}}
+    step9.start_branch(repo, commit, 1.2, 100.0)
+    (tmp_path / "sessions").mkdir()
+    (tmp_path / "sessions" / "000.jsonl").write_text('{"event": "start"}\n')
+    with fake.FakeServer(lambda m: "nothing to do") as server:
+        step9.run_sessions(server, repo, tmp_path, state, hours=1, max_sessions=1)
+    assert len(state["sessions"]) == 1 and len(state["interrupted_sessions"]) == 1
+    kept = tmp_path / "sessions" / state["interrupted_sessions"][0]
+    assert kept.read_text() == '{"event": "start"}\n'
 
 
 def test_baseline_runs_before_the_agent_and_must_print_val_bpb(tmp_path):

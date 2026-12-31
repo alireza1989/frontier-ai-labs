@@ -14,14 +14,26 @@ container, where localhost is the container itself, so it reaches the same serve
 bridge's address instead. If results/step2_baseline.json exists (Tier 0's API run), the result
 records the gap in points between the API model and the open model.
 
+mini-SWE-agent 3.1.0 asks LiteLLM for the model's context window and stops with "Please set
+`model.context_window`" when LiteLLM does not know the model, as with a local vLLM name. Its job
+therefore gets one more agent kwarg than step 2's, `config={"model": {"context_window": ...}}`,
+which Harbor 0.31.0 writes to a YAML file layered over mini-SWE-agent's own config
+(harbor/agents/installed/mini_swe_agent.py, `config` and `-c /tmp/mswea-config/custom.yaml`;
+minisweagent/models/litellm_model.py, `context_window`).
+
 A spot VM can be taken back mid-job: a rerun resumes an unfinished job with `harbor jobs
-resume` and skips a finished one.
+resume` and skips a finished one. Two kinds of finished job are run again. A job in which every
+trial failed with an exception (the first mini-SWE-agent job, before the fix above) is moved to
+outputs/jobs/failed/ and started afresh. Trials of the loop's job that ended with Harbor's
+"Command timed out" RuntimeError (from before harbor_agent.py turned that into exit code 124)
+are removed and run again, once, with `harbor jobs resume -f RuntimeError`.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -35,6 +47,7 @@ from . import ablation, bench, serve
 OUT = results_dir(__package__)
 MODEL = f"openai/{serve.SERVED_NAME}"  # Harbor's provider/model form: an OpenAI-compatible API
 CONCURRENT = 8
+CONTEXT_WINDOW = 128_000  # the loop's Config.context_window; vLLM serves 131,072 tokens
 JOBS = {"loop": "tier1-loop-baseline", "mini": "tier1-mini-swe-agent"}
 STATE = bench.OUTPUTS / "tier1-step6-state.json"
 GPU_PRICE = float(os.environ.get("FLAB_GPU_USD_PER_HOUR", "6.59"))  # a3-highgpu-1g, spot
@@ -48,7 +61,9 @@ def loop_command(tasks: list[str]) -> list[str]:
 
 
 def mini_command(tasks: list[str]) -> list[str]:
-    return bench.job_command(bench.MINI, tasks, MODEL, JOBS["mini"], concurrent=CONCURRENT)
+    cmd = bench.job_command(bench.MINI, tasks, MODEL, JOBS["mini"], concurrent=CONCURRENT)
+    config = {"model": {"context_window": CONTEXT_WINDOW}}
+    return cmd + ["--ak", f"config={json.dumps(config)}"]
 
 
 def client_env(base_url: str, api_key: str) -> dict[str, str]:
@@ -85,17 +100,66 @@ def job_state(folder: Path) -> str:
     return "started" if (folder / "config.json").exists() else "new"
 
 
-def run_or_resume(cmd: list[str], name: str, env: dict[str, str]) -> float:
-    """Run a Harbor job, resume it if a spot preemption cut it short, or skip it if it is done.
-    Returns the seconds this call spent."""
+def trial_errors(folder: Path) -> list[dict]:
+    """For each trial of a job: its exception type and message (None if it had none)."""
+    out = []
+    for path in sorted(folder.glob("*/result.json")):
+        r = json.loads(path.read_text())
+        if "task_name" not in r:
+            continue
+        e = r.get("exception_info") or {}
+        out.append({"type": e.get("exception_type"), "message": e.get("exception_message", "")})
+    return out
+
+
+def all_failed(folder: Path) -> bool:
+    errors = trial_errors(folder)
+    return bool(errors) and all(e["type"] for e in errors)
+
+
+def timed_out_trials(folder: Path) -> int:
+    """Trials that ended with Harbor's "Command timed out" RuntimeError."""
+    return sum(
+        e["type"] == "RuntimeError" and "timed out" in e["message"] for e in trial_errors(folder)
+    )
+
+
+def plan_job(name: str, spent: dict, move: bool = True) -> str:
+    """What to do with a job: 'run', 'resume', 'retry-timeouts' or 'skip'. With `move`, a
+    finished job in which every trial failed goes to outputs/jobs/failed/, so it runs afresh."""
     folder = bench.JOBS / name
     state = job_state(folder)
-    if state == "done":
+    if state == "done" and all_failed(folder):
+        if move:
+            target = bench.JOBS / "failed" / f"{name}-{time.strftime('%Y%m%d-%H%M%S')}"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(folder), target)
+            print(f"{name}: every trial failed; moved to {target} and starting again")
+            agent = next(k for k, v in JOBS.items() if v == name)
+            spent[f"{agent}-failed-run-s"] = spent.get(agent, 0.0)
+            spent[agent] = 0.0
+        return "run"
+    if state == "done" and timed_out_trials(folder) and not spent.get(f"{name}-retried"):
+        return "retry-timeouts"
+    return {"done": "skip", "started": "resume", "new": "run"}[state]
+
+
+def run_or_resume(cmd: list[str], name: str, env: dict[str, str], spent: dict) -> float:
+    """Run a Harbor job, resume it if a spot preemption cut it short, run again what failed
+    before the fixes (see the docstring), or skip it if it is done. Returns the seconds spent."""
+    folder = bench.JOBS / name
+    action = plan_job(name, spent)
+    if action == "skip":
         print(f"{name}: finished earlier, not running again")
         return 0.0
-    if state == "started":
+    if action == "resume":
         print(f"{name}: resuming the unfinished job")
         cmd = ["harbor", "jobs", "resume", "-p", str(folder)]
+    if action == "retry-timeouts":
+        n = timed_out_trials(folder)
+        print(f"{name}: running the {n} trials that hit Harbor's command time-out again")
+        cmd = ["harbor", "jobs", "resume", "-p", str(folder), "-f", "RuntimeError"]
+        spent[f"{name}-retried"] = n
     t0 = time.time()
     subprocess.run(cmd, check=True, env={**os.environ, **env})
     return time.time() - t0
@@ -166,14 +230,14 @@ def serve_and_run(tasks: list[str], spent: dict, loop_only: bool) -> None:
     with serve.Server(bench.OUTPUTS / "vllm-step6.log", host="0.0.0.0") as server:
         env = client_env(serve.LOCAL_URL, server.api_key)
         spent["loop"] = spent.get("loop", 0.0) + run_or_resume(
-            loop_command(tasks), JOBS["loop"], env
+            loop_command(tasks), JOBS["loop"], env, spent
         )
         STATE.write_text(json.dumps(spent))
         if not loop_only:
             bridge = f"http://{docker_bridge_address()}:{serve.PORT}/v1"
             env = client_env(bridge, server.api_key)
             spent["mini"] = spent.get("mini", 0.0) + run_or_resume(
-                mini_command(tasks), JOBS["mini"], env
+                mini_command(tasks), JOBS["mini"], env, spent
             )
             STATE.write_text(json.dumps(spent))
 
@@ -186,7 +250,7 @@ def main() -> None:
     tasks = tasks20()
     spent = json.loads(STATE.read_text()) if STATE.exists() else {}
     wanted = [JOBS["loop"]] + ([] if loop_only else [JOBS["mini"]])
-    if all(job_state(bench.JOBS / name) == "done" for name in wanted):
+    if all(plan_job(name, spent, move=False) == "skip" for name in wanted):
         print("the jobs finished earlier: not starting vLLM, only summarising")
     else:
         serve_and_run(tasks, spent, loop_only)
@@ -199,6 +263,17 @@ def main() -> None:
         "server": serve.server_info(),
         "tasks": tasks,
         "concurrent_trials": CONCURRENT,
+        "mini_swe_agent_context_window": CONTEXT_WINDOW,
+        "loop_trials_rerun_after_timeout_fix": spent.get(f"{JOBS['loop']}-retried", 0),
+        "gpu_hours_of_failed_runs": {
+            agent: spent[f"{agent}-failed-run-s"] / 3600
+            for agent in JOBS
+            if f"{agent}-failed-run-s" in spent
+        },
+        "trial_exceptions": {
+            agent: [e["type"] for e in trial_errors(bench.JOBS / JOBS[agent]) if e["type"]]
+            for agent in local
+        },
         "loop_base_url": serve.LOCAL_URL,
         "gpu_machine": GPU_MACHINE,
         "gpu_usd_per_hour_assumed": GPU_PRICE,
