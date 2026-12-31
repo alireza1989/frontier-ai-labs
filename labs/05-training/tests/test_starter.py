@@ -16,6 +16,18 @@ MODULES = [
     "step1",
     "step2",
     "step3",
+    "llama",
+    "parallel",
+    "tokens",
+    "trainer",
+    "runs",
+    "flops",
+    "traces",
+    "nccl_bench",
+    "step4",
+    "step5",
+    "step6",
+    "step7",
 ]
 
 
