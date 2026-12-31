@@ -1,0 +1,18 @@
+{
+  "predicted_at": "2026-12-31T18:50:37+00:00",
+  "run": "main",
+  "steps_seen": 60,
+  "total_steps": 200,
+  "rewards_sha256": "80dbe95bdec45a4aa131d127dbd553b32b61b6cdc3c4db9266297b31793e19fb",
+  "fit": {
+    "ok": true,
+    "r0": 0.8182812500000001,
+    "a": 0.9889809121706236,
+    "b": 9.999999999999998,
+    "c_mid": 3.7496834905857956,
+    "rmse": 0.0379837959524924,
+    "points": 60
+  },
+  "predicted_plateau": 0.9889809121706236,
+  "predicted_reward_at_last_step": 0.9889809121706236
+}

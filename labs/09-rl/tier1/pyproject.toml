@@ -1,0 +1,25 @@
+[project]
+name = "lab-09-rl-tier1"
+version = "0.1.0"
+description = "Lab 09, Tier 1: runs on rented NVIDIA GPUs (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    # vLLM 0.36.0 pins torch 2.14.0, and it is the first vLLM that allows transformers 5.27.1
+    # (as in lab 21). No TRL: the loop is this lab's own (solution/loop.py).
+    "torch==2.14.0",
+    "vllm==0.36.0",
+    "transformers==5.27.1",
+    "peft==0.22.0",
+    "huggingface-hub==2.9.0",
+    "scipy==1.18.1",
+    "matplotlib==3.11.2",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch and vLLM from PyPI here are CUDA builds, which need an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }

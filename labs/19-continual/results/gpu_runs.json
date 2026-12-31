@@ -1,0 +1,35 @@
+{
+  "what": "The rented GPU time behind steps 6 to 9, written by hand from the command log (gpu/gcp.sh does not log it). The cost is the hours times the us-central1 spot price on the Google Cloud pricing page read on 29 December 2026; the machine ran in us-east1-c, whose price I did not look up, and the invoice may differ. Times are UTC-5.",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "zone": "us-east1-c",
+      "provisioning": "spot, TERMINATION_ACTION=STOP",
+      "started": "11:20:33",
+      "stopped": "13:55:29",
+      "hours": 2.58,
+      "price_per_hour_usd": 0.5108,
+      "cost_usd": 1.32,
+      "code_commit": "7409581",
+      "note": "First run: setup, ./run.sh tier1 --smoke, then steps 6 and 7 with the student's own weights as the self-distillation teacher (both self-distillation runs collapsed) and step 9, which ran out of GPU memory in its first steps. Its result files were replaced by the second run's. The machine was then stopped, keeping its disk and checkpoints."
+    },
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "zone": "us-east1-c",
+      "provisioning": "spot, TERMINATION_ACTION=STOP",
+      "started": "14:04:49",
+      "deleted": "16:21:52",
+      "hours": 2.28,
+      "price_per_hour_usd": 0.5108,
+      "cost_usd": 1.17,
+      "code_commit": "d4c3297",
+      "note": "Second run, same machine and disk: the frozen teacher, collapse detection and the chunked reverse KL. The first run's collapsed self-distillation folders were renamed sd-full@self and reused from their checkpoints and cached evaluations; the supervised runs of steps 6 and 7 and their evaluations were reused as they were. New training: step 6 sd-full, step 7 sd-full (three stages) and step 9; then step 8."
+    }
+  ],
+  "total_hours": 4.87,
+  "total_cost_usd": 2.49
+}

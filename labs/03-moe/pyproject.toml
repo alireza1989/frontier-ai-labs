@@ -14,6 +14,9 @@ dependencies = [
     "pyarrow==27.0.0",
     "safetensors==0.8.0",
     "tokenizers==0.23.3",
+    # Step 7 records OLMoE's routing with forward hooks in transformers (on a Mac, mlx-lm
+    # brings in the same version), and its --smoke run uses a tiny random OLMoE on the CPU.
+    "transformers==5.27.1",
     "mlx-lm==0.32.2; sys_platform == 'darwin'",
 ]
 

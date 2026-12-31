@@ -164,6 +164,8 @@ def make_explore_handler(agent):
         sub = Agent(
             agent.model, ReadOnlyShell(agent.shell), Config(max_steps=12, output_limit=3000)
         )
+        # the helper's events go into the run's own log, marked who="explore"
+        sub.log = lambda event, **fields: agent.log(event, **{**fields, "who": "explore"})
         result = sub.run("Explore the environment (read only) and answer briefly: " + question)
         for key, value in sub.totals.items():  # the helper's work counts in the run's totals
             agent.totals[key] += value

@@ -1,0 +1,21 @@
+{
+  "what": "The rented GPU time behind steps 5 to 8, written by hand from the coordinator's command log (gpu/gcp.sh does not log it). The cost is the hours times the spot list price for us-central1 on the Google Cloud pricing page read on 29 December 2026; the invoice may differ. The machine was stopped, not deleted, so its disk (with the downloaded models) still costs a little until it is deleted; that is not counted here.",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100-SXM4, 40 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot, termination action STOP",
+      "created": "11:28:35",
+      "stopped": "15:41:43",
+      "timezone": "UTC-5",
+      "hours": 4.22,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 9.3,
+      "note": "Includes setup, installing both Tier 1 environments, downloading the models, ./run.sh smoke and steps 5 to 8, each run once. Result files are dated 16:40 to 20:38 UTC (step 5 16:40 to 16:55, step 6 16:58 to 19:30, step 7 19:36 to 20:12, step 8 20:24 to 20:38). Step 6 exited with an error after writing its summary, because its check compared the hash of the 50 batch-1 problems with that of the 200 batch-32 problems; the check is fixed, and the summaries of steps 6 to 8 were rebuilt from these files on my Mac, with no GPU.",
+      "code_commit": "71d99a0"
+    }
+  ],
+  "total_cost_usd": 9.3
+}

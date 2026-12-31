@@ -76,7 +76,15 @@ class HarborShell:
         future = asyncio.run_coroutine_threadsafe(
             self.env.exec(command, timeout_sec=timeout), self.loop
         )
-        res = future.result(timeout + 30)
+        try:
+            res = future.result(timeout + 30)
+        except RuntimeError as e:
+            # Harbor 0.31.0 raises this when a command outlives its timeout (environments/docker/
+            # docker.py); the model gets exit code 124, as `timeout` would give, and the trial goes
+            # on. The committed results were run before this fix: such a trial ended unsolved.
+            if "timed out" not in str(e):
+                raise
+            return 124, f"timed out after {timeout} s"
         return res.return_code, (res.stdout or "") + (res.stderr or "")
 
 

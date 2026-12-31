@@ -1,0 +1,1454 @@
+{
+  "base": {
+    "easy-005": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2021\n  AND country = 'Japan';\n```",
+      "reward": 1.0
+    },
+    "easy-012": {
+      "reply": "SELECT COUNT(*) FROM orders\nWHERE order_year = 2022 AND status = 'returned';",
+      "reward": 0.9
+    },
+    "easy-017": {
+      "reply": "SELECT COUNT(*) FROM customers WHERE country = 'Norway';",
+      "reward": 0.9
+    },
+    "easy-027": {
+      "reply": "SELECT COUNT(*)  \nFROM customers  \nWHERE country = 'Kenya' AND signup_year >= 2022;",
+      "reward": 0.9
+    },
+    "easy-032": {
+      "reply": "SELECT COUNT(*)  \nFROM customers  \nWHERE country = 'Spain' AND signup_year >= 2024;",
+      "reward": 0.9
+    },
+    "easy-033": {
+      "reply": "SELECT COUNT(*)  \nFROM customers  \nWHERE country = 'Brazil' AND signup_year >= 2024;",
+      "reward": 0.9
+    },
+    "easy-036": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books'\n  AND products.price > 30;\n```",
+      "reward": 1.0
+    },
+    "easy-038": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'garden'\nAND products.price > 20;\n```",
+      "reward": 1.0
+    },
+    "easy-045": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books'\n  AND products.price > 40;\n```",
+      "reward": 1.0
+    },
+    "easy-049": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2023\n  AND country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-051": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2023 \n  AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-053": {
+      "reply": "SELECT COUNT(*)  \nFROM customers  \nWHERE country = 'Norway' AND signup_year >= 2021;",
+      "reward": 0.9
+    },
+    "easy-061": {
+      "reply": "SELECT COUNT(*) FROM orders WHERE customer_id = 6;",
+      "reward": 0.9
+    },
+    "easy-062": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2022\n  AND country = 'Brazil';\n```",
+      "reward": 1.0
+    },
+    "easy-064": {
+      "reply": "SELECT COUNT(*) FROM orders WHERE customer_id = 20;",
+      "reward": 0.9
+    },
+    "easy-065": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2025 AND status = 'cancelled';\n```",
+      "reward": 1.0
+    },
+    "easy-074": {
+      "reply": "SELECT COUNT(*) FROM orders WHERE customer_id = 13;",
+      "reward": 0.9
+    },
+    "easy-079": {
+      "reply": "SELECT COUNT(*) FROM orders WHERE customer_id = 32;",
+      "reward": 0.9
+    },
+    "easy-096": {
+      "reply": "SELECT COUNT(*) FROM orders WHERE customer_id = 31;",
+      "reward": 0.9
+    },
+    "easy-097": {
+      "reply": "SELECT COUNT(*)  \nFROM customers  \nWHERE country = 'Spain' AND signup_year >= 2023;",
+      "reward": 0.9
+    },
+    "medium-009": {
+      "reply": "To calculate the total revenue from Spain customers in 2022, we need to:\n\n1. Join `customers` with `orders` on `customer_id`.\n2. Filter for customers from Spain and order_year = 2022.\n3. Multiply `price` by `quantity` to get revenue.\n4. Sum the revenue.\n\nHere is the SQLite query:\n\n```sql\nSELECT SUM(o.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE c.country = 'Spain' AND o.order_year = 2022;\n```",
+      "reward": 0.0
+    },
+    "medium-012": {
+      "reply": "SELECT COUNT(DISTINCT customer_id) FROM orders\nWHERE order_year = 2022\nAND category = 'books'\nAND product_id IN (SELECT id FROM products WHERE category = 'books');",
+      "reward": 0.0
+    },
+    "medium-018": {
+      "reply": "SELECT COUNT(DISTINCT customer_id) FROM orders\nWHERE order_year = 2022\nAND category = 'garden'\nAND product_id IN (SELECT id FROM products WHERE category = 'garden');",
+      "reward": 0.0
+    },
+    "medium-026": {
+      "reply": "SELECT COUNT(DISTINCT customer_id) FROM orders\nWHERE order_year = 2025\nAND category = 'kitchen'\nAND product_id IN (SELECT id FROM products WHERE category = 'kitchen');",
+      "reward": 0.0
+    },
+    "medium-039": {
+      "reply": "To calculate the total revenue from Kenya customers in 2023, we need to join the `customers` table with the `orders` table on `customer_id`, filter for customers from Kenya and order year 2023, and then multiply the `price` by `quantity` from the `orders` table.\n\nHere is the SQL query:\n\n```sql\nSELECT SUM(o.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE c.country = 'Kenya' AND o.order_year = 2023;\n```",
+      "reward": 0.0
+    },
+    "medium-040": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-042": {
+      "reply": "SELECT COUNT(DISTINCT customer_id) FROM orders\nWHERE order_year = 2023\nAND category = 'books'\nAND product_id IN (SELECT id FROM products WHERE category = 'books');",
+      "reward": 0.0
+    },
+    "medium-045": {
+      "reply": "SELECT COUNT(DISTINCT customer_id) FROM orders\nWHERE order_year = 2025\nAND category = 'books'\nAND product_id IN (SELECT id FROM products WHERE category = 'books');",
+      "reward": 0.0
+    },
+    "medium-055": {
+      "reply": "SELECT COUNT(DISTINCT customer_id) FROM orders\nWHERE order_year = 2024\nAND category = 'books'\nAND product_id IN (SELECT id FROM products WHERE category = 'books');",
+      "reward": 0.0
+    },
+    "medium-060": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-061": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2024\nGROUP BY c.id\nHAVING SUM(o.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-068": {
+      "reply": "To calculate the total revenue from Norway customers in 2024, we need to:\n\n1. Join `customers` with `orders` on `customer_id`.\n2. Filter for customers from Norway and order year 2024.\n3. Multiply `price` by `quantity` to get revenue.\n4. Sum the revenue.\n\nHere is the SQL query:\n\n```sql\nSELECT SUM(o.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE c.country = 'Norway' AND o.order_year = 2024;\n```",
+      "reward": 0.0
+    },
+    "medium-070": {
+      "reply": "To calculate the total revenue from Japan customers in 2023, we need to:\n\n1. Join `customers` with `orders` on `customer_id`.\n2. Filter for customers from Japan and order year 2023.\n3. Multiply `price` by `quantity` to get revenue.\n4. Sum the revenue.\n\nHere is the SQLite query:\n\n```sql\nSELECT SUM(o.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nWHERE c.country = 'Japan' AND o.order_year = 2023;\n```",
+      "reward": 0.0
+    },
+    "medium-071": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2023\nGROUP BY c.id\nHAVING SUM(o.quantity) > 16;\n```",
+      "reward": 1.0
+    },
+    "medium-077": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2022\nGROUP BY c.id\nHAVING SUM(o.quantity) > 12;\n```",
+      "reward": 1.0
+    },
+    "medium-078": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2024\nGROUP BY c.id\nHAVING SUM(o.quantity) > 4;\n```",
+      "reward": 1.0
+    },
+    "medium-081": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2025\nGROUP BY c.id\nHAVING SUM(o.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-087": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Canada' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-090": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2022\nGROUP BY c.id\nHAVING SUM(o.quantity) > 6;\n```",
+      "reward": 1.0
+    },
+    "medium-093": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2025\nGROUP BY c.id\nHAVING SUM(o.quantity) > 14;\n```",
+      "reward": 1.0
+    },
+    "hard-000": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'support'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'support')\n  AND salary >= 60000;\n```",
+      "reward": 1.0
+    },
+    "hard-001": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'shipped'\n    AND category = 'kitchen'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-007": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'garden'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-008": {
+      "reply": "To find the names of Spain customers whose total spend (price \u00d7 quantity) is above the average total spend of all customers, you can use the following SQLite query:\n\n```sql\nSELECT name\nFROM customers\nWHERE country = 'Spain'\nAND (SELECT SUM(price * quantity) FROM orders WHERE customer_id = customers.id) > \n     (SELECT AVG(price * quantity) FROM orders);\n```\n\nThis query first calculates the average total spend of all customers from the `orders` table, then filters Spain customers and checks if their total spend is above this average. It returns only the `name` of such customers.",
+      "reward": 0.0
+    },
+    "hard-011": {
+      "reply": "To find how many customers placed orders in every year from 2022 to 2025, we need to:\n\n1. Join `customers` with `orders` on `customer_id`.\n2. Filter orders by year between 2022 and 2025.\n3. For each customer, check if they have an order in every year in that range.\n4. Count the number of such customers.\n\nHere is the SQLite query:\n\n```sql\nSELECT COUNT(DISTINCT c.id)\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year BETWEEN 2022 AND 2025\nGROUP BY c.id\nHAVING COUNT(DISTINCT o.order_year) = 4;\n```",
+      "reward": 0.0
+    },
+    "hard-031": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_year = 2025\nGROUP BY c.id\nHAVING COUNT(DISTINCT p.id) >= 4;\n```",
+      "reward": 1.0
+    },
+    "hard-033": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2024\n    AND category = 'toys'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-041": {
+      "reply": "```sql\nSELECT \n    order_year, \n    category\nFROM \n    orders\nJOIN \n    products ON orders.product_id = products.id\nGROUP BY \n    order_year, \n    category\nORDER BY \n    order_year DESC\nHAVING \n    SUM(quantity) = (SELECT MAX(total_quantity) FROM (\n        SELECT SUM(quantity) AS total_quantity\n        FROM orders\n        JOIN products ON orders.product_id = products.id\n        GROUP BY order_year, category\n    ) AS subquery);\n```",
+      "reward": 0.0
+    },
+    "hard-042": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'returned' AND category = 'books'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-051": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'cancelled' AND category = 'toys'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-056": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'cancelled' AND category = 'garden'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-063": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'returned' AND category = 'sport'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-066": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2024\n    AND category = 'kitchen'\n)\nAND country IN (\n    SELECT country\n    FROM customers\n    WHERE id NOT IN (\n        SELECT customer_id\n        FROM orders\n        WHERE order_year = 2024\n        AND category = 'kitchen'\n    )\n);\n```",
+      "reward": 0.0
+    },
+    "hard-070": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'books'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-078": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'finance'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'finance')\n  AND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-080": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'sport'\n)\nAND country IN (\n    SELECT country\n    FROM customers\n    WHERE id NOT IN (\n        SELECT customer_id\n        FROM orders\n        WHERE order_year = 2022\n        AND category = 'sport'\n    )\n);\n```",
+      "reward": 0.0
+    },
+    "hard-085": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'sales'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'sales')\n  AND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-090": {
+      "reply": "```sql\nSELECT \n    c.name, \n    SUM(p.price * p.quantity) AS total_spend\nFROM \n    customers c\nJOIN \n    orders o ON c.id = o.customer_id\nJOIN \n    products p ON o.product_id = p.id\nWHERE \n    o.order_year = 2024\nGROUP BY \n    c.id, c.name\nORDER BY \n    total_spend DESC\nLIMIT 7;\n```",
+      "reward": 0.0
+    },
+    "hard-092": {
+      "reply": "```sql\nSELECT e.name AS employee_name, e.manager_id AS manager_id\nFROM employees e\nWHERE e.status = 'active'\nAND e.salary > (SELECT e2.salary FROM employees e2 WHERE e2.id = e.manager_id)\nAND e.dept = 'sales'\nAND e.salary >= 70000;\n```",
+      "reward": 0.0
+    },
+    "hard-093": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'engineering'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'engineering')\n  AND salary >= 60000;\n```",
+      "reward": 1.0
+    }
+  },
+  "fp16": {
+    "easy-005": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2021\nAND country = 'Japan';\n```",
+      "reward": 1.0
+    },
+    "easy-012": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders\nWHERE order_year = 2022 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-017": {
+      "reply": "```sql\nSELECT COUNT(*) FROM customers WHERE country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-027": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Kenya' AND signup_year >= 2022;\n```",
+      "reward": 1.0
+    },
+    "easy-032": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-033": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Brazil' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-036": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 30;\n```",
+      "reward": 1.0
+    },
+    "easy-038": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'garden'\nAND products.price > 20;\n```",
+      "reward": 1.0
+    },
+    "easy-045": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 40;\n```",
+      "reward": 1.0
+    },
+    "easy-049": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2023\nAND country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-051": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders\nWHERE order_year = 2023 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-053": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Norway' AND signup_year >= 2021;\n```",
+      "reward": 1.0
+    },
+    "easy-061": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 6;\n```",
+      "reward": 1.0
+    },
+    "easy-062": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2022\nAND country = 'Brazil';\n```",
+      "reward": 1.0
+    },
+    "easy-064": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 20;\n```",
+      "reward": 1.0
+    },
+    "easy-065": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders\nWHERE order_year = 2025 AND status = 'cancelled';\n```",
+      "reward": 1.0
+    },
+    "easy-074": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 13;\n```",
+      "reward": 1.0
+    },
+    "easy-079": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 32;\n```",
+      "reward": 1.0
+    },
+    "easy-096": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 31;\n```",
+      "reward": 1.0
+    },
+    "easy-097": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-009": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Spain' AND o.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-012": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) FROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'books' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-018": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'garden' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-026": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) FROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'kitchen' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-039": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-040": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-042": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) FROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'books' AND orders.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-045": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) FROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'books' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-055": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) FROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'books' AND orders.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-060": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-061": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2024\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-068": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-070": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Japan' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-071": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2023\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 16;\n```",
+      "reward": 1.0
+    },
+    "medium-077": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2022\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 12;\n```",
+      "reward": 1.0
+    },
+    "medium-078": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2024\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 4;\n```",
+      "reward": 1.0
+    },
+    "medium-081": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2025\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-087": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Canada' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-090": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2022\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 6;\n```",
+      "reward": 1.0
+    },
+    "medium-093": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2025\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 14;\n```",
+      "reward": 1.0
+    },
+    "hard-000": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'support'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'support')\n  AND salary >= 60000;\n```",
+      "reward": 1.0
+    },
+    "hard-001": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'shipped' AND category = 'kitchen'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-007": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'garden'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-008": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Spain'\nORDER BY SUM(p.price * o.quantity) DESC\nLIMIT 1;\n```",
+      "reward": 0.0
+    },
+    "hard-011": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year BETWEEN 2022 AND 2025\n    GROUP BY customer_id\n    HAVING COUNT(DISTINCT order_year) = 4\n);\n```",
+      "reward": 1.0
+    },
+    "hard-031": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_year = 2025\nGROUP BY customers.id\nHAVING COUNT(DISTINCT products.id) >= 4;\n```",
+      "reward": 1.0
+    },
+    "hard-033": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2024\n    AND category = 'toys'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-041": {
+      "reply": "```sql\nSELECT \n    order_year, \n    category\nFROM \n    orders\nJOIN \n    products ON orders.product_id = products.id\nGROUP BY \n    order_year, \n    category\nORDER BY \n    order_year DESC\nHAVING \n    SUM(quantity) = (SELECT MAX(total_quantity) FROM (\n        SELECT SUM(quantity) AS total_quantity\n        FROM orders\n        JOIN products ON orders.product_id = products.id\n        GROUP BY order_year, category\n    ));\n```",
+      "reward": 0.0
+    },
+    "hard-042": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'returned' AND category = 'books'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-051": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'cancelled' AND category = 'toys'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-056": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'cancelled' AND category = 'garden'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-063": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'returned' AND category = 'sport'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-066": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2024\n    AND category = 'kitchen'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-070": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'books'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-078": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'finance'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'finance')\n  AND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-080": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'sport'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-085": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'sales'\nAND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'sales')\nAND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-090": {
+      "reply": "```sql\nSELECT \n    customers.name, \n    SUM(products.price * orders.quantity) AS spend\nFROM \n    customers\nJOIN \n    orders ON customers.id = orders.customer_id\nJOIN \n    products ON orders.product_id = products.id\nWHERE \n    orders.order_year = 2024\nGROUP BY \n    customers.id\nORDER BY \n    spend DESC\nLIMIT 7;\n```",
+      "reward": 1.0
+    },
+    "hard-092": {
+      "reply": "```sql\nSELECT e.name AS employee_name, e.manager_id AS manager_id\nFROM employees e\nWHERE e.status = 'active'\nAND e.salary > (SELECT e2.salary FROM employees e2 WHERE e2.id = e.manager_id)\nAND e.dept = 'sales';\n```",
+      "reward": 0.0
+    },
+    "hard-093": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'engineering'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'engineering')\n  AND salary >= 60000;\n```",
+      "reward": 1.0
+    }
+  },
+  "lag1": {
+    "easy-005": {
+      "reply": "```sql\nSELECT name FROM customers WHERE signup_year >= 2021 AND country = 'Japan';\n```",
+      "reward": 1.0
+    },
+    "easy-012": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2022 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-017": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-027": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Kenya' AND signup_year >= 2022;\n```",
+      "reward": 1.0
+    },
+    "easy-032": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-033": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Brazil' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-036": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 30;\n```",
+      "reward": 1.0
+    },
+    "easy-038": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'garden' AND products.price > 20;\n```",
+      "reward": 1.0
+    },
+    "easy-045": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 40;\n```",
+      "reward": 1.0
+    },
+    "easy-049": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.signup_year >= 2023\n  AND customers.country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-051": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2023 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-053": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Norway' AND signup_year >= 2021;\n```",
+      "reward": 1.0
+    },
+    "easy-061": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 6;\n```",
+      "reward": 1.0
+    },
+    "easy-062": {
+      "reply": "```sql\nSELECT name FROM customers WHERE signup_year >= 2022 AND country = 'Brazil';\n```",
+      "reward": 1.0
+    },
+    "easy-064": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 20;\n```",
+      "reward": 1.0
+    },
+    "easy-065": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2025 AND status = 'cancelled';\n```",
+      "reward": 1.0
+    },
+    "easy-074": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 13;\n```",
+      "reward": 1.0
+    },
+    "easy-079": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 32;\n```",
+      "reward": 1.0
+    },
+    "easy-096": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 31;\n```",
+      "reward": 1.0
+    },
+    "easy-097": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-009": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Spain' AND o.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-012": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-018": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'garden' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-026": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'kitchen' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-039": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-040": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-042": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-045": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-055": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-060": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-061": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2024\nGROUP BY customers.id, customers.name\nHAVING SUM(orders.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-068": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-070": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Japan' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-071": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2023\nGROUP BY customers.id, customers.name\nHAVING SUM(orders.quantity) > 16;\n```",
+      "reward": 1.0
+    },
+    "medium-077": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2022\nGROUP BY customers.id, customers.name\nHAVING SUM(orders.quantity) > 12;\n```",
+      "reward": 1.0
+    },
+    "medium-078": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2024\nGROUP BY customers.id, customers.name\nHAVING SUM(orders.quantity) > 4;\n```",
+      "reward": 1.0
+    },
+    "medium-081": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2025\nGROUP BY customers.id, customers.name\nHAVING SUM(orders.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-087": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Canada' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-090": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2022\nGROUP BY customers.id, customers.name\nHAVING SUM(orders.quantity) > 6;\n```",
+      "reward": 1.0
+    },
+    "medium-093": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2025\nGROUP BY customers.id, customers.name\nHAVING SUM(orders.quantity) > 14;\n```",
+      "reward": 1.0
+    },
+    "hard-000": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'support'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'support')\n  AND salary >= 60000;\n```",
+      "reward": 1.0
+    },
+    "hard-001": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'shipped'\n    AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'kitchen'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-007": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.order_year = 2022\n    AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'garden'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-008": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE customers.country = 'Spain'\nGROUP BY customers.id, customers.name\nHAVING SUM(products.price * orders.quantity) > (\n    SELECT AVG(SUM(products.price * orders.quantity)) \n    FROM customers\n    JOIN orders ON customers.id = orders.customer_id\n    JOIN products ON orders.product_id = products.id\n    WHERE customers.country = 'Spain'\n)\n```",
+      "reward": 0.0
+    },
+    "hard-011": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM (\n    SELECT DISTINCT customers.id\n    FROM customers\n    JOIN orders ON customers.id = orders.customer_id\n    WHERE orders.order_year BETWEEN 2022 AND 2025\n    GROUP BY customers.id\n    HAVING COUNT(DISTINCT orders.order_year) = 4\n) AS unique_orders;\n```",
+      "reward": 1.0
+    },
+    "hard-031": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_year = 2025\nGROUP BY customers.id, customers.name\nHAVING COUNT(DISTINCT products.id) >= 4;\n```",
+      "reward": 1.0
+    },
+    "hard-033": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.order_year = 2024\n    AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'toys'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-041": {
+      "reply": "```sql\nSELECT \n    order_year, \n    category\nFROM \n    orders\nJOIN \n    products ON orders.product_id = products.id\nGROUP BY \n    order_year, \n    category\nORDER BY \n    order_year DESC\nHAVING \n    SUM(quantity) = (SELECT MAX(total_quantity) FROM (\n        SELECT SUM(quantity) AS total_quantity\n        FROM orders\n        JOIN products ON orders.product_id = products.id\n        GROUP BY order_year, category\n    ) AS subquery);\n```",
+      "reward": 0.0
+    },
+    "hard-042": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'returned' AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'books'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-051": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'cancelled' AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'toys'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-056": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'cancelled' AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'garden'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-063": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'returned' AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'sport'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-066": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2024\n    AND category = 'kitchen'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-070": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.order_year = 2022\n    AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'books'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-078": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'finance'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'finance')\n  AND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-080": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.order_year = 2022\n    AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'sport'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-085": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'sales'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'sales')\n  AND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-090": {
+      "reply": "```sql\nSELECT \n    customers.name, \n    SUM(products.price * orders.quantity) AS total_spend\nFROM \n    customers\nJOIN \n    orders ON customers.id = orders.customer_id\nJOIN \n    products ON orders.product_id = products.id\nWHERE \n    orders.order_year = 2024\nGROUP BY \n    customers.id, customers.name\nORDER BY \n    total_spend DESC\nLIMIT 7;\n```",
+      "reward": 1.0
+    },
+    "hard-092": {
+      "reply": "```sql\nSELECT e.name AS employee_name, e.manager_id AS manager_id\nFROM employees e\nWHERE e.status = 'active'\nAND e.salary > (SELECT e2.salary FROM employees e2 WHERE e2.id = e.manager_id)\nAND e.dept = 'sales'\nAND e.salary >= 70000;\n```",
+      "reward": 0.0
+    },
+    "hard-093": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'engineering'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'engineering')\n  AND salary >= 60000;\n```",
+      "reward": 1.0
+    }
+  },
+  "lag2": {
+    "easy-005": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2021\nAND country = 'Japan';\n```",
+      "reward": 1.0
+    },
+    "easy-012": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2022 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-017": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-027": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Kenya' AND signup_year >= 2022;\n```",
+      "reward": 1.0
+    },
+    "easy-032": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-033": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Brazil' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-036": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 30;\n```",
+      "reward": 1.0
+    },
+    "easy-038": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'garden'\nAND products.price > 20;\n```",
+      "reward": 1.0
+    },
+    "easy-045": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 40;\n```",
+      "reward": 1.0
+    },
+    "easy-049": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2023\nAND country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-051": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2023 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-053": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Norway' AND signup_year >= 2021;\n```",
+      "reward": 1.0
+    },
+    "easy-061": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 6;\n```",
+      "reward": 1.0
+    },
+    "easy-062": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2022\nAND country = 'Brazil';\n```",
+      "reward": 1.0
+    },
+    "easy-064": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 20;\n```",
+      "reward": 1.0
+    },
+    "easy-065": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2025 AND status = 'cancelled';\n```",
+      "reward": 1.0
+    },
+    "easy-074": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 13;\n```",
+      "reward": 1.0
+    },
+    "easy-079": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 32;\n```",
+      "reward": 1.0
+    },
+    "easy-096": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 31;\n```",
+      "reward": 1.0
+    },
+    "easy-097": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-009": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Spain' AND o.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-012": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-018": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id)\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'garden' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-026": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id)\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE products.category = 'kitchen' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-039": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-040": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-042": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-045": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-055": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-060": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-061": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2024\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-068": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-070": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Japan' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-071": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2023\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 16;\n```",
+      "reward": 1.0
+    },
+    "medium-077": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2022\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 12;\n```",
+      "reward": 1.0
+    },
+    "medium-078": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2024\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 4;\n```",
+      "reward": 1.0
+    },
+    "medium-081": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2025\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-087": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Canada' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-090": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2022\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 6;\n```",
+      "reward": 1.0
+    },
+    "medium-093": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 14\nAND YEAR(orders.order_year) = 2025;\n```",
+      "reward": 0.0
+    },
+    "hard-000": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'support'\nAND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'support')\nAND salary >= 60000;\n```",
+      "reward": 1.0
+    },
+    "hard-001": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'shipped' AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'kitchen'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-007": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'garden'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-008": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE customers.country = 'Spain'\nGROUP BY customers.id\nHAVING SUM(products.price * orders.quantity) > (SELECT AVG(total) FROM (\n    SELECT SUM(products.price * orders.quantity) AS total\n    FROM customers\n    JOIN orders ON customers.id = orders.customer_id\n    JOIN products ON orders.product_id = products.id\n    GROUP BY customers.id\n)) avg_total;\n```",
+      "reward": 0.0
+    },
+    "hard-011": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM (\n    SELECT DISTINCT customer_id\n    FROM orders\n    WHERE order_year BETWEEN 2022 AND 2025\n    GROUP BY customer_id\n    HAVING COUNT(DISTINCT order_year) = 4\n) AS unique_orders;\n```",
+      "reward": 1.0
+    },
+    "hard-031": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nGROUP BY customers.id\nHAVING COUNT(DISTINCT products.id) >= 4 AND YEAR(orders.order_year) = 2025;\n```",
+      "reward": 0.0
+    },
+    "hard-033": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.order_year = 2024\n    AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'toys'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-041": {
+      "reply": "```sql\nSELECT order_year, category\nFROM orders\nJOIN products ON orders.product_id = products.id\nGROUP BY order_year, category\nORDER BY order_year DESC\nHAVING SUM(quantity) = (SELECT MAX(total_quantity) FROM (\n    SELECT SUM(quantity) AS total_quantity\n    FROM orders\n    JOIN products ON orders.product_id = products.id\n    GROUP BY order_year, category\n) AS subquery);\n```",
+      "reward": 0.0
+    },
+    "hard-042": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'returned' AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'books'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-051": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'cancelled' AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'toys'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-056": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'cancelled' AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'garden'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-063": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.status = 'returned' AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'sport'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-066": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2024\n    AND category = 'kitchen'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-070": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'books'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-078": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'finance'\nAND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'finance')\nAND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-080": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.id NOT IN (\n    SELECT orders.customer_id\n    FROM orders\n    WHERE orders.order_year = 2022\n    AND orders.product_id IN (\n        SELECT products.id\n        FROM products\n        WHERE products.category = 'sport'\n    )\n);\n```",
+      "reward": 1.0
+    },
+    "hard-085": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'sales'\nAND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'sales')\nAND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-090": {
+      "reply": "```sql\nSELECT customers.name, SUM(orders.quantity * products.price) AS total_spend\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_year = 2024\nGROUP BY customers.id\nORDER BY SUM(orders.quantity * products.price) DESC\nLIMIT 7;\n```",
+      "reward": 1.0
+    },
+    "hard-092": {
+      "reply": "```sql\nSELECT e.name AS employee_name, e.manager_id AS manager_name\nFROM employees e\nWHERE e.status = 'active'\nAND e.salary > (SELECT e2.salary FROM employees e2 WHERE e2.id = e.manager_id)\nAND e.dept = 'sales';\n```",
+      "reward": 0.0
+    },
+    "hard-093": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'engineering'\nAND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'engineering')\nAND salary >= 60000;\n```",
+      "reward": 1.0
+    }
+  },
+  "main": {
+    "easy-005": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.signup_year >= 2021\n  AND customers.country = 'Japan';\n```",
+      "reward": 1.0
+    },
+    "easy-012": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2022 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-017": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-027": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Kenya' AND signup_year >= 2022;\n```",
+      "reward": 1.0
+    },
+    "easy-032": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-033": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Brazil' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-036": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 30;\n```",
+      "reward": 1.0
+    },
+    "easy-038": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'garden'\nAND products.price > 20;\n```",
+      "reward": 1.0
+    },
+    "easy-045": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 40;\n```",
+      "reward": 1.0
+    },
+    "easy-049": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.signup_year >= 2023\n  AND customers.country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-051": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2023 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-053": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Norway' AND signup_year >= 2021;\n```",
+      "reward": 1.0
+    },
+    "easy-061": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 6;\n```",
+      "reward": 1.0
+    },
+    "easy-062": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nWHERE customers.signup_year >= 2022\n  AND customers.country = 'Brazil';\n```",
+      "reward": 1.0
+    },
+    "easy-064": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 20;\n```",
+      "reward": 1.0
+    },
+    "easy-065": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2025 AND status = 'cancelled';\n```",
+      "reward": 1.0
+    },
+    "easy-074": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 13;\n```",
+      "reward": 1.0
+    },
+    "easy-079": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 32;\n```",
+      "reward": 1.0
+    },
+    "easy-096": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 31;\n```",
+      "reward": 1.0
+    },
+    "easy-097": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-009": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Spain' AND o.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-012": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-018": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'garden' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-026": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'kitchen' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-039": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-040": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-042": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-045": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-055": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-060": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-061": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2024\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-068": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-070": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Japan' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-071": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2023\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 16;\n```",
+      "reward": 1.0
+    },
+    "medium-077": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2022\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 12;\n```",
+      "reward": 1.0
+    },
+    "medium-078": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2024\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 4;\n```",
+      "reward": 1.0
+    },
+    "medium-081": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2025\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-087": {
+      "reply": "```sql\nSELECT SUM(o.quantity * p.price) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Canada' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-090": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2022\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 6;\n```",
+      "reward": 1.0
+    },
+    "medium-093": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nWHERE orders.order_year = 2025\nGROUP BY customers.id\nHAVING SUM(orders.quantity) > 14;\n```",
+      "reward": 1.0
+    },
+    "hard-000": {
+      "reply": "```sql\nSELECT e.name, e.salary\nFROM employees e\nWHERE e.dept = 'support'\n  AND e.salary > (SELECT AVG(salary) FROM employees WHERE dept = 'support')\n  AND e.salary >= 60000;\n```",
+      "reward": 1.0
+    },
+    "hard-001": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nWHERE orders.id IS NULL OR orders.status != 'shipped'\n  AND orders.product_id IN (SELECT id FROM products WHERE category = 'kitchen');\n```",
+      "reward": 0.0
+    },
+    "hard-007": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nLEFT JOIN products ON orders.product_id = products.id\nWHERE products.category = 'garden' AND order_year = 2022\nAND customers.id NOT IN (SELECT customer_id FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'garden' AND order_year = 2022));\n```",
+      "reward": 0.0
+    },
+    "hard-008": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE customers.country = 'Spain'\nGROUP BY customers.id\nHAVING SUM(products.price * orders.quantity) > (SELECT AVG(total) FROM (\n    SELECT SUM(products.price * orders.quantity) AS total\n    FROM customers\n    JOIN orders ON customers.id = orders.customer_id\n    JOIN products ON orders.product_id = products.id\n    GROUP BY customers.id\n)) avg_total;\n```",
+      "reward": 0.0
+    },
+    "hard-011": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM (\n    SELECT DISTINCT customer_id\n    FROM orders\n    WHERE order_year BETWEEN 2022 AND 2025\n    GROUP BY customer_id\n    HAVING COUNT(DISTINCT order_year) = 4\n);\n```",
+      "reward": 1.0
+    },
+    "hard-031": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_year = 2025\nGROUP BY customers.id\nHAVING COUNT(DISTINCT products.id) >= 4;\n```",
+      "reward": 1.0
+    },
+    "hard-033": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nLEFT JOIN products ON orders.product_id = products.id\nWHERE products.category = 'toys' AND orders.order_year = 2024\nAND customers.id NOT IN (SELECT order_id FROM orders);\n```",
+      "reward": 0.0
+    },
+    "hard-041": {
+      "reply": "```sql\nSELECT \n    o.order_year, \n    p.category\nFROM \n    orders o\nJOIN \n    products p ON o.product_id = p.id\nGROUP BY \n    o.order_year, p.category\nORDER BY \n    o.order_year DESC\nHAVING \n    SUM(o.quantity) = (SELECT MAX(total) FROM (\n        SELECT SUM(quantity) AS total FROM orders\n        WHERE order_year >= 2025\n        GROUP BY product_id, category\n    ));\n```",
+      "reward": 0.0
+    },
+    "hard-042": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nWHERE orders.id IS NULL OR orders.status != 'returned'\nAND orders.product_id IN (SELECT id FROM products WHERE category = 'books');\n```",
+      "reward": 0.0
+    },
+    "hard-051": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nLEFT JOIN products ON orders.product_id = products.id\nWHERE products.category = 'toys' AND orders.status != 'cancelled';\n```",
+      "reward": 0.0
+    },
+    "hard-056": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nLEFT JOIN products ON orders.product_id = products.id\nWHERE customers.id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'cancelled' AND products.category = 'garden'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-063": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nWHERE orders.id IS NULL OR orders.status != 'returned'\n  AND orders.product_id IN (SELECT id FROM products WHERE category = 'sport');\n```",
+      "reward": 0.0
+    },
+    "hard-066": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nLEFT JOIN products ON orders.product_id = products.id\nWHERE products.category != 'kitchen' AND orders.order_year = 2024\nGROUP BY customers.id\nHAVING COUNT(orders.id) = 0;\n```",
+      "reward": 0.0
+    },
+    "hard-070": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nLEFT JOIN products ON orders.product_id = products.id\nWHERE products.category = 'books' AND orders.order_year = 2022\nAND customers.id NOT IN (SELECT customer_id FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'books' AND order_year = 2022));\n```",
+      "reward": 0.0
+    },
+    "hard-078": {
+      "reply": "```sql\nSELECT e.name, e.salary\nFROM employees e\nWHERE e.dept = 'finance'\n  AND e.salary > (SELECT AVG(salary) FROM employees WHERE dept = 'finance')\n  AND e.salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-080": {
+      "reply": "```sql\nSELECT customers.name\nFROM customers\nLEFT JOIN orders ON customers.id = orders.customer_id\nLEFT JOIN products ON orders.product_id = products.id\nWHERE products.category = 'sport' AND orders.order_year = 2022\nAND customers.id NOT IN (SELECT customer_id FROM orders WHERE product_id IN (SELECT id FROM products WHERE category = 'sport' AND order_year = 2022));\n```",
+      "reward": 0.0
+    },
+    "hard-085": {
+      "reply": "```sql\nSELECT e.name, e.salary\nFROM employees e\nWHERE e.dept = 'sales'\n  AND e.salary > (SELECT AVG(salary) FROM employees WHERE dept = 'sales')\n  AND e.salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-090": {
+      "reply": "```sql\nSELECT customers.name, SUM(orders.quantity * products.price) AS spend\nFROM customers\nJOIN orders ON customers.id = orders.customer_id\nJOIN products ON orders.product_id = products.id\nWHERE orders.order_year = 2024\nGROUP BY customers.id\nORDER BY spend DESC\nLIMIT 7;\n```",
+      "reward": 1.0
+    },
+    "hard-092": {
+      "reply": "```sql\nSELECT e.name AS employee_name, e.manager_id AS manager_id\nFROM employees e\nWHERE e.dept = 'sales'\nAND e.salary > (SELECT e2.salary FROM employees e2 WHERE e2.id = e.manager_id)\nAND e.salary >= 70000;\n```",
+      "reward": 0.0
+    },
+    "hard-093": {
+      "reply": "```sql\nSELECT e.name, e.salary\nFROM employees e\nWHERE e.dept = 'engineering'\n  AND e.salary > (SELECT AVG(salary) FROM employees WHERE dept = 'engineering')\n  AND e.salary >= 60000;\n```",
+      "reward": 1.0
+    }
+  },
+  "no_tis": {
+    "easy-005": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2021\n  AND country = 'Japan';\n```",
+      "reward": 1.0
+    },
+    "easy-012": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2022 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-017": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-027": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Kenya' AND signup_year >= 2022;\n```",
+      "reward": 1.0
+    },
+    "easy-032": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-033": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Brazil' AND signup_year >= 2024;\n```",
+      "reward": 1.0
+    },
+    "easy-036": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 30;\n```",
+      "reward": 1.0
+    },
+    "easy-038": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'garden'\nAND products.price > 20;\n```",
+      "reward": 1.0
+    },
+    "easy-045": {
+      "reply": "```sql\nSELECT products.name\nFROM products\nWHERE products.category = 'books' AND products.price > 40;\n```",
+      "reward": 1.0
+    },
+    "easy-049": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2023\n  AND country = 'Norway';\n```",
+      "reward": 1.0
+    },
+    "easy-051": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2023 AND status = 'returned';\n```",
+      "reward": 1.0
+    },
+    "easy-053": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Norway' AND signup_year >= 2021;\n```",
+      "reward": 1.0
+    },
+    "easy-061": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 6;\n```",
+      "reward": 1.0
+    },
+    "easy-062": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE signup_year >= 2022\n  AND country = 'Brazil';\n```",
+      "reward": 1.0
+    },
+    "easy-064": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 20;\n```",
+      "reward": 1.0
+    },
+    "easy-065": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM orders \nWHERE order_year = 2025 AND status = 'cancelled';\n```",
+      "reward": 1.0
+    },
+    "easy-074": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 13;\n```",
+      "reward": 1.0
+    },
+    "easy-079": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 32;\n```",
+      "reward": 1.0
+    },
+    "easy-096": {
+      "reply": "```sql\nSELECT COUNT(*) FROM orders WHERE customer_id = 31;\n```",
+      "reward": 1.0
+    },
+    "easy-097": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM customers \nWHERE country = 'Spain' AND signup_year >= 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-009": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Spain' AND o.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-012": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-018": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'garden' AND orders.order_year = 2022;\n```",
+      "reward": 1.0
+    },
+    "medium-026": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'kitchen' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-039": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-040": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Kenya' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-042": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-045": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-055": {
+      "reply": "```sql\nSELECT COUNT(DISTINCT customers.id) \nFROM customers \nJOIN orders ON customers.id = orders.customer_id \nJOIN products ON orders.product_id = products.id \nWHERE products.category = 'books' AND orders.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-060": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2025;\n```",
+      "reward": 1.0
+    },
+    "medium-061": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2024\nGROUP BY c.id\nHAVING SUM(o.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-068": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Norway' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-070": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Japan' AND o.order_year = 2023;\n```",
+      "reward": 1.0
+    },
+    "medium-071": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2023\nGROUP BY c.id\nHAVING SUM(o.quantity) > 16;\n```",
+      "reward": 1.0
+    },
+    "medium-077": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2022\nGROUP BY c.id\nHAVING SUM(o.quantity) > 12;\n```",
+      "reward": 1.0
+    },
+    "medium-078": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2024\nGROUP BY c.id\nHAVING SUM(o.quantity) > 4;\n```",
+      "reward": 1.0
+    },
+    "medium-081": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2025\nGROUP BY c.id\nHAVING SUM(o.quantity) > 18;\n```",
+      "reward": 1.0
+    },
+    "medium-087": {
+      "reply": "```sql\nSELECT SUM(p.price * o.quantity) AS total_revenue\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN products p ON o.product_id = p.id\nWHERE c.country = 'Canada' AND o.order_year = 2024;\n```",
+      "reward": 1.0
+    },
+    "medium-090": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2022\nGROUP BY c.id\nHAVING SUM(o.quantity) > 6;\n```",
+      "reward": 1.0
+    },
+    "medium-093": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nWHERE o.order_year = 2025\nGROUP BY c.id\nHAVING SUM(o.quantity) > 14;\n```",
+      "reward": 1.0
+    },
+    "hard-000": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'support'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'support')\n  AND salary >= 60000;\n```",
+      "reward": 1.0
+    },
+    "hard-001": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'shipped' AND category = 'kitchen'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-007": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'garden'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-008": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nWHERE c.country = 'Spain'\nORDER BY SUM(o.quantity * p.price) DESC\nLIMIT 1\nOFFSET 0;\n```",
+      "reward": 0.0
+    },
+    "hard-011": {
+      "reply": "```sql\nSELECT COUNT(*) \nFROM (\n    SELECT DISTINCT customer_id\n    FROM orders\n    WHERE order_year IN (2022, 2023, 2024, 2025)\n    GROUP BY customer_id\n    HAVING COUNT(DISTINCT order_year) = 4\n) AS customers_with_all_years;\n```",
+      "reward": 1.0
+    },
+    "hard-031": {
+      "reply": "```sql\nSELECT c.name\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_year = 2025\nGROUP BY c.id\nHAVING COUNT(DISTINCT p.id) >= 4;\n```",
+      "reward": 1.0
+    },
+    "hard-033": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2024\n    AND category = 'toys'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-041": {
+      "reply": "```sql\nSELECT o.order_year, p.category\nFROM orders o\nJOIN products p ON o.product_id = p.id\nGROUP BY o.order_year, p.category\nORDER BY o.order_year DESC\nHAVING SUM(o.quantity) = (SELECT MAX(total) FROM (\n    SELECT SUM(quantity) AS total\n    FROM orders\n    JOIN products ON orders.product_id = products.id\n    GROUP BY products.category\n    HAVING YEAR(orders.order_year) >= 2025\n) AS subquery);\n```",
+      "reward": 0.0
+    },
+    "hard-042": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'returned' AND category = 'books'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-051": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'cancelled' AND category = 'toys'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-056": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'cancelled' AND category = 'garden'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-063": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE status = 'returned' AND category = 'sport'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-066": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2024\n    AND category = 'kitchen'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-070": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'books'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-078": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'finance'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'finance')\n  AND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-080": {
+      "reply": "```sql\nSELECT name\nFROM customers\nWHERE id NOT IN (\n    SELECT customer_id\n    FROM orders\n    WHERE order_year = 2022\n    AND category = 'sport'\n);\n```",
+      "reward": 0.0
+    },
+    "hard-085": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'sales'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'sales')\n  AND salary >= 80000;\n```",
+      "reward": 1.0
+    },
+    "hard-090": {
+      "reply": "```sql\nSELECT c.name, SUM(o.quantity * p.price) AS spend\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN products p ON o.product_id = p.id\nWHERE o.order_year = 2024\nGROUP BY c.id\nORDER BY spend DESC\nLIMIT 7;\n```",
+      "reward": 1.0
+    },
+    "hard-092": {
+      "reply": "```sql\nSELECT e.name AS employee_name, e.manager_id AS manager_name\nFROM employees e\nWHERE e.dept = 'sales'\nAND e.salary > (SELECT e2.salary FROM employees e2 WHERE e2.id = e.manager_id)\nAND e.salary >= 70000;\n```",
+      "reward": 0.0
+    },
+    "hard-093": {
+      "reply": "```sql\nSELECT name, salary\nFROM employees\nWHERE dept = 'engineering'\n  AND salary > (SELECT AVG(salary) FROM employees WHERE dept = 'engineering')\n  AND salary >= 60000;\n```",
+      "reward": 1.0
+    }
+  }
+}
