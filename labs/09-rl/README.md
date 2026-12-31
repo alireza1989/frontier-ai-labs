@@ -2,13 +2,13 @@
 
 Course chapter 20, "Environments and reward hacking", in [Frontier AI from zero](https://alidarbehani.com/2026/12/24/frontier-ai-course/). Lab id in the course: `rl`.
 
-This lab builds a text-to-SQL environment in verifiers with a reward that is hard to game, calibrates its difficulty, red-teams the reward, and packages the held-out tasks as a Harbor benchmark. On rented H100s it trains on the environment with prime-rl and measures where each step of the RL loop spends its time.
+This lab builds a text-to-SQL environment in verifiers with a reward that is hard to game, calibrates its difficulty, red-teams the reward, and packages the held-out tasks as a Harbor benchmark. On rented GPUs it trains Qwen3-1.7B on the environment with a small GRPO loop of my own (vLLM for sampling, a LoRA adapter for training) and measures where each step of the loop spends its time, what an off-policy lag buys, and how far vLLM's and the trainer's probabilities drift apart.
 
 The full brief, with the reasoning behind each step, is in the course. The course is free; it needs a subscription on my site.
 
 ## Status
 
-Tier 0 steps 1, 2, 4 and 5 ran on my M1 Pro (16 GB). Step 3 ran with Qwen3-1.7B on the Mac, and on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with two cheap API models, `gpt-4o-mini` and `gpt-4.1-mini`, for $0.37 (plus $0.18 for a first run on half the tasks, `results/dev_runs.json`). Tier 1 and Tier 2 need GPUs and are not written.
+Tier 0 steps 1, 2, 4 and 5 ran on my M1 Pro (16 GB). Step 3 ran with Qwen3-1.7B on the Mac, and on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with two cheap API models, `gpt-4o-mini` and `gpt-4.1-mini`, for $0.37 (plus $0.18 for a first run on half the tasks, `results/dev_runs.json`). Tier 1 (steps 6 to 11) is written and tested on a laptop CPU with a tiny random model, and has not run on a GPU yet. Tier 2 is not written.
 
 Where this differs from the brief:
 - The database is a made-up shop (customers, products, orders, employees), small enough to build in a second. The 300 tasks come from 21 question templates with random parameters, so they are varied in values but not in shape. A model trained on them would learn those shapes.
@@ -26,7 +26,7 @@ Where this differs from the brief:
 | Tier 1 | One or two rented H100s. | about 20 GPU-hours, $40–100 |
 | Tier 2 | One 8×H100 node for a day. | one 8×H100 node for a day, about $150–300 |
 
-Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
+Tier 0 runs on a laptop. I wrote Tier 1 for one rented machine with two NVIDIA L4s (24 GB each), not H100s; the Tier 1 section says why and what I scaled. Tier 2 is a stretch on more hardware. The estimates in the table are the course's, not measurements of mine.
 
 ## Setup
 
@@ -51,7 +51,7 @@ Dependency group `bench`: harbor 0.31.0.
 
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): PrimeIntellect-ai/verifiers; PrimeIntellect-ai/prime-rl.
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: prime-rl (installed from git), vllm 0.35.0; Tier 2: slime, verl or prime-rl's expert-parallel path. Their setup scripts are not written yet.
+Tier 1 runs on rented hardware in its own environment, `tier1/`, because vLLM needs the CUDA build of torch: torch 2.14.0, vllm 0.36.0, transformers 5.27.1, peft 0.22.0 and scipy 1.18.1 (`tier1/pyproject.toml`). The course names prime-rl and vllm 0.35.0; I don't use prime-rl (see Tier 1 below and NOTES.md), and vLLM 0.36.0 is the first that allows transformers 5.27.1. The lab's main environment also has torch 2.16.0 (the CPU build on Linux), transformers, peft and scipy, so Tier 1's code runs on a laptop with a tiny model. Tier 2 (slime, verl or prime-rl's expert-parallel path) is not written.
 
 Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
 
@@ -105,41 +105,93 @@ Status: ran. Needs: laptop with Docker. Run: `./run.sh step5`
 
 Course check: The same task folder should run under both your trainer and Harbor and give the same score for the same answer.
 
-### Tier 1 · One or two rented H100s
+### Tier 1 · Rented GPUs
+
+Tier 1 is written and has not run yet. Nothing below is a measurement; the numbers are settings from `tier1.toml` or my estimates, and they say so.
+
+**The loop.** The brief trains with prime-rl or "verifiers' built-in trainer". verifiers 0.5.2 has no trainer, and prime-rl has no release to pin and can't run without CUDA, so I wrote a small loop instead (`solution/loop.py`, with its helpers `grpo.py`, `rollout.py` and `backends.py`, about 1,300 lines with their docstrings; NOTES.md has the reasons). Each step:
+
+1. **sync**: the trainer saves its LoRA adapter, and vLLM loads it as a new LoRA request;
+2. **generate**: vLLM plays the step's 128 episodes (16 tasks x 8 samples), running the `run_sql` tool between replies in multi-turn runs;
+3. **grade**: each final reply is scored with `reward.reward`, the same function as the verifiers environment and the Harbor verifier;
+4. **train**: one optimizer step of GRPO: each group's rewards minus their mean, divided by their standard deviation (exactly 0 for a group where every sample got the same reward), times the log-probability of every token the model wrote, averaged over all tokens of the step, with no KL penalty.
+
+Episodes are kept as token ids, exactly as vLLM sampled them, with a mask on the model's own tokens, so the trainer scores the same tokens vLLM did. The sampler runs in a thread and hands batches to the trainer through a queue; with an off-policy lag of k, batch s may be sampled with the adapter of step s - k, so sampling and training overlap. With truncated importance sampling (TIS) each token's gradient is weighted by min(p_trainer / p_vLLM, 2).
+
+**Machine.** One g2-standard-24 on Google Cloud: two NVIDIA L4s with 24 GB each, $2.00 an hour on demand in Google's price table (its spot price row was unclear to me; at the g2-standard-8 ratio it would be about $1.20). vLLM gets GPU 0 and the trainer GPU 1, as the brief says for two GPUs. Two GPUs are what make step 8 meaningful: on one GPU, sampling and training take turns, so a lag would change how stale the samples are but not the time per step. A 1.7B model with a LoRA adapter does not need an H100: the trainer holds the bf16 base model (3.4 GB), the float32 adapter (35 M parameters) and its optimizer state, and computes the 152k-word output layer only at the generated positions, in chunks. On one GPU, set `layout = "colocate"` in `tier1.toml`; vLLM then takes 35% of the memory.
+
+**What I scaled from the brief.** Qwen3-1.7B with thinking off, a LoRA adapter of rank 32 instead of full fine-tuning, replies of at most 384 tokens, 200 steps for the main run, 100 for each comparison run and 20 for each profiling run. The brief's estimate is about 20 H100-hours. Mine, worked out from the model and batch sizes and not measured, is 4 to 6 machine-hours on the g2-standard-24 (8 to 12 L4 GPU-hours), so about $8 to $12 on demand. `results/gpu_runs.json` will have the real machine time and cost.
+
+**Running it.** From the repo root on my machine:
+
+```bash
+PROVISIONING=STANDARD gpu/gcp.sh create lab09 g2-standard-24 us-central1-a   # two L4s, on demand
+gpu/gcp.sh setup lab09                         # copies the committed code, installs uv
+                                               # (if it reboots the machine, run it again)
+gpu/gcp.sh run lab09 09-rl tier1-smoke         # steps 6 to 11 with a tiny model, with vLLM
+gpu/gcp.sh log lab09 09-rl                     # wait until step 11's smoke table prints
+gpu/gcp.sh run lab09 09-rl tier1               # steps 6 to 11 for real
+gpu/gcp.sh log lab09 09-rl
+gpu/gcp.sh fetch lab09 09-rl                   # copies results/ back
+gpu/gcp.sh delete lab09
+./run.sh step11-harbor                         # on the laptop, with Docker: Harbor's own run
+```
+
+`./run.sh tier1-smoke` runs every Tier 1 step on a tiny random model (`solution/tiny.py`), on the GPU, in the Tier 1 environment, so vLLM, the LoRA sync, the two-GPU layout (smoke runs use it when the machine has two GPUs) and every plot are exercised in minutes before the long run. Its files go to `outputs/tier1-smoke/`, not `results/`. `./run.sh tier1` is the real run: each step skips runs that have finished and resumes a run that was stopped.
+
+On spot (leave out `PROVISIONING=STANDARD` and add `TERMINATION_ACTION=STOP`), a reclaimed machine stops and keeps its disk. `gpu/gcp.sh start lab09`, then `gpu/gcp.sh run lab09 09-rl tier1` again: every run resumes from its last checkpoint (every 10 steps; a checkpoint is the adapter, the optimizer state and the clocks), the log rows of the steps after it are dropped and redone, and their time is not counted twice. Each run is its own Python process, so vLLM's memory is freed between runs.
+
+Every Tier 1 step also runs on a laptop CPU: `./run.sh step6 --smoke`, then `step7` to `step11` with `--smoke`, or `./run.sh tier1 --smoke` for all of them (about 20 seconds on my Mac). That uses the lab's main environment, transformers' `generate` in place of vLLM and one device. It tests the plumbing, not the method: a random model scores 0 everywhere.
 
 #### Step 6 · Train
 
-Status: not run yet. Needs: one or two H100s. Run: `./run.sh step6`
+Status: not run yet. Needs: two NVIDIA GPUs with 24 GB or more, on Linux (sized for two L4s). Run: `./run.sh step6`
 
 Check: Mean reward on training tasks should rise within the first few dozen steps. If it is flat, recheck the 20–80% band from the calibration step.
 
+First the base model answers each of the 240 training tasks 8 times with the training sampling (temperature 1, no top-p or top-k, bf16), and the tasks it solves between 20% and 80% of the time become the training set; the step stops if fewer than 32 are in the band. Step 3's pass rates were measured at temperature 0.7 on a 4-bit model, so the band is measured again. Then the `main` run trains on those tasks for 200 steps: one reply per task, synchronous, with TIS, learning rate 2e-5 (constant). The check in code: the mean reward of steps 30 to 49 is above that of steps 0 to 9 by more than twice the standard error of the difference. The log also has, per step, the share of groups with zero advantage, which is what the band is meant to keep low. Writes `results/step6_train.json` (the calibration, the curve and the check) and `step6_reward.png`.
+
 #### Step 7 · Profile the loop
 
-Status: not run yet. Needs: one or two H100s. Run: `./run.sh step7`
+Status: not run yet. Needs: the GPU machine, after step 6. Run: `./run.sh step7`
 
 Check: The four parts should add up to the measured step time. Generation usually dominates for long multi-turn tasks.
 
+Runs `turns2` and `turns6`: 20 synchronous steps each in which the model may call `run_sql` before it answers, in at most 2 or 6 replies, and reads the first 20 steps of `main` (one reply). For each, the mean seconds per step of sync, generate (tool calls included), grade and train, from step 1 on (step 0 has warm-up). The check in code: the four parts plus checkpoint saving add up to the measured step time within 5%; the rest is listed as unaccounted. Writes `results/step7_profile.json` and `step7_profile.png` (stacked bars).
+
 #### Step 8 · Compare synchronous and asynchronous
 
-Status: not run yet. Needs: one or two H100s. Run: `./run.sh step8`
+Status: not run yet. Needs: the GPU machine, after step 6. Run: `./run.sh step8`
 
 Check: Plot against both wall-clock time and steps. Async often looks better per hour and the same or worse per step.
 
+Runs `lag1` and `lag2`, which differ from `main` only in the off-policy lag, for 100 steps, and sets them against `main`'s first 100 steps (lag 0, synchronous). Plots smoothed reward against steps and against wall-clock minutes, and reports each run's time per step, the lag it actually had (the sampler takes the newest adapter it may, so when sampling is the slower part the lag can be lower than allowed), its reward over its last 20 steps, and its reward when the fastest run finished. Wall-clock time is the sum of step times, without model loading and without steps redone after a resume. Writes `results/step8_sync_async.json` and `step8_sync_async.png`.
+
 #### Step 9 · Watch the mismatch
 
-Status: not run yet. Needs: one or two H100s. Run: `./run.sh step9`
+Status: not run yet. Needs: the GPU machine, after step 8. Run: `./run.sh step9`
 
 Check: The KL should stay small and steady. Spikes that line up with reward collapses point to the mismatch, not to the task.
 
+Every run logs, every step, an estimate of KL(vLLM || trainer) per token over the tokens vLLM sampled (the "k3" estimator, (r - 1) - log r with r = p_trainer / p_vLLM), measured in the same forward pass as the loss, before the update. Runs `no_tis` (TIS off) and `fp16` (vLLM and the trainer in float16, with a loss scaler), 100 steps each, and plots their KL and reward beside `main`'s first 100 steps and the two lag runs, whose KL also includes how stale their samples are. Lists spikes (steps above 10 times the run's median KL), reward collapses (the smoothed reward 0.2 below its best so far) and the collapses that start within 10 steps of a spike. A run whose updates are skipped 20 times in a row (nan or inf, possible in float16) ends early and says so. Writes `results/step9_mismatch.json` and `step9_mismatch.png`.
+
 #### Step 10 · Predict the ending
 
-Status: not run yet. Needs: one or two H100s. Run: `./run.sh step10`
+Status: not run yet. Needs: the GPU machine (no GPU work), after step 6. Run: `./run.sh step10`
 
 Check: Write down the predicted plateau, with the date, before you look at the rest of the curve.
 
+The prediction is made by the training loop itself: when `main` passes 30% of its steps (step 60), it fits a ScaleRL sigmoid, R = R0 + (A - R0) / (1 + (C_mid / C)^B), to the reward of those 60 steps (C is the step count, R0 the mean of the first 5 steps) and writes A, the predicted plateau, with the date and a hash of the rewards it saw, to `results/step10_prediction.json`. That file is never overwritten, and step 10 refuses to run without it. Step 10 then compares A with the actual plateau, the mean reward of the last 10% of the steps, and fits the same curve to the whole run for comparison. Writes `results/step10_plateau.json` and `step10_plateau.png`.
+
 #### Step 11 · Score it in Harbor
 
-Status: not run yet. Needs: one or two H100s. Run: `./run.sh step11`
+Status: not run yet. Needs: the GPU machine, after step 9; then a laptop with Docker for `./run.sh step11-harbor`. Run: `./run.sh step11`
+
+The base model and the final adapter of each comparison run answer the 60 held-out tasks, 8 samples each with the training sampling and once greedily, scored by the function training uses. The base model and `main` also answer their training tasks, so the held-out gain can be set beside the training gain. The check in code: `main`'s held-out pass rate is above the base model's by more than twice the standard error of the per-task differences. The step also writes the 20 highest-reward episodes of `main` (one per task) to `results/step11_trajectories.md`, with automatic hints (no FROM, a UNION, number literals in neither the question nor the reference, other tables than the reference's), for reading by hand.
+
+`./run.sh step11-harbor` (laptop, Docker) writes the held-out tasks in Harbor's format once per model, with a `solve.sh` that writes that model's greedy reply to `/app/answer.sql`, and runs Harbor's oracle agent on them, so Harbor's own run and verifier score the model's answers. Its check: every answer passes or fails in Harbor as it did with the training reward. Harbor's verifier treats a reply with no ```sql fence as if it had one, so a right but unfenced reply scores 1.0 there and 0.9 in training. `./run.sh step11-harbor --smoke` does the same with the answers of `step11 --smoke`; I ran it in Docker on my Mac on 31 December 2026 with the smoke answers and with three hand-made ones (a fenced gold query, an unfenced one, a wrong one), and Harbor passed and failed them as the training reward did. That checks the plumbing only. Writes `results/step11_eval.json`, `step11_answers.json` and `step11_harbor.json`.
+
+What Tier 1 leaves out: one seed per run, so differences between runs of the size of their noise mean nothing; one learning rate and one LoRA rank, not tuned; the reading of the 20 trajectories is a separate job after the run. The tiny-model tests can't show that vLLM in a thread, the two-GPU layout, bf16 and float16 behave; `tier1-smoke` on the GPU machine is the first check of those.
 
 ### Tier 2 · Stretch
 
@@ -166,7 +218,7 @@ The course's success criteria for the whole lab. The red-team suite passes; the 
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 30 tests: the task set (300 tasks, the split, rows on every database), the reward (gold, format, row order, wrong answers), every cheat, the read-only and `ATTACH` defences, the time limit, the `run_sql` tool and a scripted multi-turn episode, pass-rate arithmetic, and agreement between the Harbor verifier and the reward. With `FLAB_CODE=starter` the 8 tests that need a TODO piece fail as intended. The `vf-validate` and Docker checks are steps 2 and 5, not tests.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 77 tests. Tier 0's 30: the task set (300 tasks, the split, rows on every database), the reward (gold, format, row order, wrong answers), every cheat, the read-only and `ATTACH` defences, the time limit, the `run_sql` tool and a scripted multi-turn episode, pass-rate arithmetic, and agreement between the Harbor verifier and the reward. Tier 1's (`tests/test_tier1.py`, plus the starter import checks): zero advantage for a group whose rewards are all equal (also 0.9, whose mean rounds in floating point) and zero gradient from it; the loss with and without TIS against hand-worked values; the mismatch estimates; the token log-probabilities against a full log-softmax; tool-call parsing and the tool-result text against the chat template; the token mask of a two-turn episode; the reward of a reply being the same in the training loop, in evaluation and in Harbor's verifier; the sigmoid fit recovering its own curve and its prediction never being overwritten; the checks of steps 6 to 9 and 11 on made-up curves; and the loop on a tiny random model: a synchronous run (its parts add up, its mismatch is near zero, it writes the prediction at 30%), a run stopped after one step and resumed (each step logged once, the clock carried over), a run with a lag of 2, an update that raises the rewarded reply's probability, a two-turn episode whose log-probabilities line up with the trainer's, and an update with nan in it being skipped. With `FLAB_CODE=starter` the 26 tests that need a TODO piece fail as intended. The `vf-validate` and Docker checks are steps 2 and 5, not tests.
 
 ## Results
 

@@ -1,0 +1,132 @@
+# Lab 09, Tier 1 (steps 6 to 11): every setting the GPU steps use.
+#
+# Each result file of steps 6 to 11 records the settings it ran with. `solution/rlconfig.py`
+# loads this file and checks the rules the comparisons depend on: each run differs from [train]
+# only in the setting it tests (and its length), and the runs that step 8 and step 9 compare
+# against `main` are no longer than `main`.
+#
+# The [smoke] tables at the end replace settings for `--smoke` runs: a tiny random model made on
+# the spot, a few tasks, a few steps. They test the code, not the method. On a laptop they run on
+# the CPU with transformers in place of vLLM; on the GPU machine (`./run.sh tier1-smoke`) they use
+# CUDA and vLLM.
+
+[model]
+# Qwen3-1.7B with thinking turned off (the same model, in 4-bit, that step 3 calibrated).
+name = "Qwen/Qwen3-1.7B"
+revision = "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+
+[calibrate]
+# Step 6 first samples every training task with the base model, with the training run's own
+# sampling settings, and keeps the tasks it solves between `low` and `high` of the time.
+samples = 8
+low = 0.2
+high = 0.8
+min_tasks = 32 # stop if fewer tasks are in the band; the run would have too little to learn from
+max_tasks = 0 # 0: calibrate all 240 training tasks
+
+[train]
+# The settings every run starts from. A run in [runs] changes one of them (and its length).
+layout = "split" # "split": vLLM on GPU 0, the trainer on GPU 1. "colocate": both on GPU 0
+dtype = "bfloat16" # of vLLM and of the trainer's frozen base weights (the adapters are float32)
+prompts_per_step = 16
+samples_per_prompt = 8 # one GRPO group per prompt: 16 x 8 = 128 episodes per optimizer step
+max_turns = 1 # 1: answer in one reply. More: the model may call run_sql before it answers
+max_tokens = 384 # per reply; thinking is off, so replies are short
+max_model_len = 4096
+temperature = 1.0 # and no top-p or top-k, so vLLM's log-probabilities are the sampling ones
+lr = 2e-5 # constant, no warm-up, so the first 100 steps of `main` are a 100-step run
+lora_rank = 32
+lora_alpha = 64
+max_grad_norm = 1.0
+micro_batch_tokens = 8192 # padded tokens per forward and backward pass
+tis = true # truncated importance sampling: weight each token by min(p_trainer / p_vllm, tis_cap)
+tis_cap = 2.0
+lag = 0 # off-policy lag: batch s may come from the policy of step s - lag. 0 is synchronous
+steps = 100
+save_every = 10 # a resumable checkpoint (adapter, optimizer state, clocks, logs)
+seed = 0
+vllm_gpu_memory = 0.85 # share of GPU 0 for vLLM with the split layout
+vllm_gpu_memory_colocate = 0.35 # with the colocate layout, the trainer shares the GPU
+gradient_checkpointing = true
+
+[runs.main]
+# Step 6's run. Steps 8 and 9 compare their runs with its first 100 steps, step 10 predicts its
+# plateau, step 11 scores its final adapter.
+steps = 200
+
+[runs.lag1]
+lag = 1 # step 8
+
+[runs.lag2]
+lag = 2 # step 8
+
+[runs.no_tis]
+tis = false # step 9
+
+[runs.fp16]
+dtype = "float16" # step 9: vLLM and the trainer in float16
+
+[runs.turns2]
+max_turns = 2 # step 7: short multi-turn episodes
+steps = 20
+
+[runs.turns6]
+max_turns = 6 # step 7: long multi-turn episodes
+steps = 20
+
+[sigmoid]
+# Step 10: fit the curve to the first `fit_share` of `run`'s steps while it trains, and compare
+# its plateau with the mean reward of the last `plateau_share` of the steps.
+run = "main"
+fit_share = 0.3
+plateau_share = 0.1
+r0_steps = 5 # R0, the starting reward, is the mean of the first 5 steps
+
+[eval]
+# Step 11: every model answers every held-out task `samples` times with the training sampling
+# settings and once greedily.
+samples = 8
+max_tokens = 384
+read_top = 20 # high-reward training trajectories written out to read by hand
+
+# --- smoke runs (--smoke): a tiny random model ---------------------------------------------
+
+[smoke.calibrate]
+samples = 2
+low = 0.0
+high = 1.0
+min_tasks = 1
+max_tasks = 8
+
+[smoke.train]
+layout = "colocate"
+dtype = "float32"
+prompts_per_step = 2
+samples_per_prompt = 4
+max_tokens = 12
+max_model_len = 1024
+lora_rank = 8
+lora_alpha = 16
+micro_batch_tokens = 2048
+steps = 3
+save_every = 2
+vllm_gpu_memory_colocate = 0.2
+gradient_checkpointing = false
+
+[smoke.runs.main]
+steps = 6
+
+[smoke.runs.fp16]
+dtype = "float32" # the CPU has no float16 training; the smoke run checks the plumbing only
+
+[smoke.runs.turns2]
+steps = 2
+
+[smoke.runs.turns6]
+steps = 2
+
+[smoke.eval]
+samples = 2
+max_tokens = 12
+read_top = 3
+heldout_tasks = 4
