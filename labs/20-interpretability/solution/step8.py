@@ -128,6 +128,17 @@ def main() -> int:
     base_again = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
     run_to_run = md.residual_differences(base_again, base_acts, skip=1)
     del base_again
+    # The same untouched model with GPU memory laid out differently: cuBLAS can pick other kernels
+    # for tensors at other addresses, and training moves everything. An odd-sized block allocated
+    # first shifts where the pass's tensors land.
+    shift = (
+        torch.empty(int(3e8) + 7, dtype=torch.uint8, device=device) if device == "cuda" else None
+    )
+    base_shifted = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
+    del shift
+    memory_shift = md.residual_differences(base_shifted, base_acts, skip=1)
+    del base_shifted
+    buffers_before = {n: float(b.double().sum()) for n, b in model.named_buffers()}
     eval_test = test_qa[: args.eval_questions]
     eval_train = train_qa[: max(1, args.eval_questions // 2)]
     before = {
@@ -163,12 +174,18 @@ def main() -> int:
         off_again = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
     weights_after = md.base_weight_sums(model)
     changed = sorted(n for n in weights_before if weights_before[n] != weights_after.get(n))
+    buffers_after = {
+        n.replace("base_model.model.", ""): float(b.double().sum())
+        for n, b in model.named_buffers()
+    }
+    buffers_changed = sorted(n for n, v in buffers_before.items() if buffers_after.get(n) != v)
     tuned_acts = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
     # The adapter-off model must match the untouched one as closely as two passes of the
     # untouched model match each other. <bos> (position 0) is left out of every comparison.
     differences = {
         "excluded_positions": "position 0 (<bos>) of every prompt",
         "run_to_run": run_to_run,
+        "untouched_with_memory_shifted": memory_shift,
         "adapter_off_vs_untouched": md.residual_differences(off_acts, base_acts, skip=1),
         "tuned_vs_untouched": md.residual_differences(tuned_acts, base_acts, skip=1),
         "adapter_off_before_training_vs_untouched": md.residual_differences(
@@ -180,11 +197,15 @@ def main() -> int:
         "base_weights_compared": len(weights_before),
         "base_weights_changed_by_training": changed[:20],
         "base_weights_changed_count": len(changed),
+        "buffers_compared": len(buffers_before),
+        "buffers_changed_by_training": buffers_changed[:20],
     }
     del off_untrained, off_again
     print(f"base weights changed by training: {len(changed)} of {len(weights_before)}")
+    print(f"buffers changed by training: {len(buffers_changed)} of {len(buffers_before)}")
     for name in (
         "run_to_run",
+        "untouched_with_memory_shifted",
         "adapter_off_vs_untouched",
         "tuned_vs_untouched",
         "adapter_off_before_training_vs_untouched",
@@ -273,7 +294,11 @@ def main() -> int:
     checks = {
         "identical_tokens_before_and_after": identical,
         "adapter_off_matches_the_untouched_model": md.within_run_to_run(
-            differences["adapter_off_vs_untouched"], run_to_run
+            differences["adapter_off_vs_untouched"],
+            [
+                {k: max(a[k], b[k]) for k in ("max", "mean")}
+                for a, b in zip(run_to_run, memory_shift, strict=True)
+            ],
         ),
         "fine_tune_learned_training_questions": after["training_questions"]["correct"]
         > before["training_questions"]["correct"],
@@ -313,7 +338,8 @@ def main() -> int:
                 **differences,
                 "layers": args.layers,
                 "rule": "adapter off passes if, at every layer, its max and mean absolute "
-                "difference from the untouched model are at most max(2 x run-to-run, 1e-6)",
+                "difference from the untouched model are at most 2 x the larger of the run-to-run "
+                "and memory-shifted differences (and at least 1e-6)",
             },
             "layers": per_layer,
             "seconds": {"train": train_seconds, "whole_step": time.perf_counter() - started},
