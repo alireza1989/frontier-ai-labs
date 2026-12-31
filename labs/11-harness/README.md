@@ -8,7 +8,11 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Tier 0 and Tier 1 steps 1 to 8 are written. Step 1 has run. Steps 5 and 6 have run their offline parts (no model call). Steps 2, 3, 4, 7 and 8 need a paid model, and no API key is set on this machine, so they are not run and this lab has no pass rates. Steps 9 to 11 need a GPU, are not written, and wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
+Steps 1 to 8 have run. Step 1 ran on 28 December 2026 on my M1 Pro. Steps 2 to 8 ran on 30 and 31 December 2026 on my newer Mac (M5 Pro, 48 GB), with `claude-haiku-5-5` through the API at $0.10 per million input tokens and $0.50 per million output tokens (the prices I gave the harness), Harbor 0.31.0, and the Terminal-Bench 2 tasks in Docker. Step 4 also ran two rungs with `gpt-4o-mini`. The runs cost $8.82 by Harbor's record and $9.43 by the agent's own logs, plus $0.59 for two rungs I threw away (see "Cost" below).
+
+**No change beat the noise band.** The band is 17.2 points on 30 dev tasks, so a change had to solve at least 6 more tasks than the rung below it to count. No rung of step 4 did, and neither did either version the search proposed in step 7. On the sealed split, the best hand-tuned rung and the best searched version both solved 19 of 30 tasks, and neither dropped from dev by more than the band. What this means is in "What the results show" below.
+
+Not done: step 7 ran two proposals, not the course's 15 to 20 rounds. Step 8 did not run the 10 private tasks. Step 9 (the model swap) needs the vLLM server from lab 10 on a GPU, and Tier 2 (steps 10 and 11) needs a GPU; none of the three is written. They wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
 
 The lab depends on lab 10 (the loop is copied here and extended in `solution/loop.py`, `context.py` and `tools.py`) and on lab 12 (its stats code, and its 20 private tasks, of which step 1 copies 10 into `tasks/`).
 
@@ -20,11 +24,11 @@ The lab depends on lab 10 (the loop is copied here and extended in `solution/loo
 | Tier 1 | $50 to $150 more of API credit for the automated search. | $50–150 in API calls |
 | Tier 2 | One GPU. | one GPU |
 
-Tiers 0 and 1 run on a laptop and need only API credit (Docker for the tasks). Tier 2 needs a GPU. The estimates are the course's, not measurements of mine.
+Tiers 0 and 1 run on a laptop and need only API credit (Docker for the tasks), except step 9, which needs a GPU for the open model. Tier 2 needs a GPU. The estimates are the course's, not measurements of mine. My runs of steps 2 to 8 cost far less than the course's estimate (see "Cost"), mainly because I used a cheap model and only two search rounds.
 
 ## Setup
 
-`uv sync` and steps 1, 5 and 6 worked on my M1 Pro. I have not tried Linux.
+Step 1 ran on my M1 Pro and steps 2 to 8 on my M5 Pro, both with macOS. Most Terminal-Bench 2 images are built for x86, so on an Apple silicon Mac Docker runs them under Rosetta. I have not tried Linux.
 
 ```bash
 cd labs/11-harness
@@ -36,21 +40,23 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: harbor 0.31.0, openai 3.76.1, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 2: the Context Language Models code (facebookresearch on GitHub). Their setup scripts are not written yet.
+Step 9 and Tier 2 will run on rented hardware in their own environment. The course pins Tier 2: the Context Language Models code (facebookresearch on GitHub). Their setup scripts are not written yet.
 
-Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
+The paid steps read four environment variables: `FLAB_API_MODEL` (the model, as `provider/model`), `FLAB_PRICE_IN` and `FLAB_PRICE_OUT` (dollars per million input and output tokens; the steps refuse to start without them, because the cost would read $0), and the provider's key, such as `OPENAI_API_KEY`. The agent's client speaks the OpenAI-compatible chat completions format, so it can also talk to your own vLLM server in step 9; set `OPENAI_BASE_URL` to point it at another endpoint. Never put a key in a file in this repo.
 
-Docker must be installed and running for the steps that use it.
+Docker must be installed and running for steps 2, 4, 6 (with `--yes`), 7 and 8. Keep the machine awake while they run (on a Mac, start them under `caffeinate -i`); see step 4 for what happened when mine went to sleep.
 
 ## Steps
 
-Each step runs with `./run.sh <step>`. A step that is not written yet prints a message saying so and exits with code 3. The checks are the course's own. Where a check can be automated, it will become a test in `tests/`.
+Each step runs with `./run.sh <step>`. A step that is not written yet prints a message saying so and exits with code 3. The checks are the course's own. Where a check can be automated, it is a test in `tests/`.
+
+Pass rates are out of 30 tasks, so one task is 3.3 points. "Cost per solved" is all the money spent on a run divided by the tasks it solved.
 
 ### Tier 0 · Laptop
 
 #### Step 1 · Split the tasks before touching anything
 
-Status: run (free). Needs: Docker is not needed. Run: `./run.sh step1`
+Status: ran on 28 December 2026 (free). Needs: Docker is not needed. Run: `./run.sh step1`
 
 It downloads Terminal-Bench 2 (89 tasks), draws 60 with seed 0 from the tasks with 1 CPU and 2,048 MB (so one memory override fits them all), and writes `splits.json`: 30 dev and 30 sealed names, with no overlap (`results/step1_splits.json`). It copies 10 of lab 12's private tasks into `tasks/` (4 SQL, 3 log, 3 CSV). The sealed names are fixed now and nothing runs on them until step 8. They sit in `splits.json` next to the dev names, so a coding agent in step 7 could read them. I tell the proposer not to and cannot enforce it; for a strict split, run the proposer in a copy of the lab without that file. Do not regenerate `splits.json` after a run. The 10 private tasks are copied but no step runs them yet; they are for you to add as a third check.
 
@@ -58,41 +64,107 @@ Check: Write the 30 sealed task names to a file now and don't run them until you
 
 #### Step 2 · Measure the noise floor
 
-Status: not run yet. Needs: Docker and an API key; 6 runs of 30 tasks. Run: `./run.sh step2 --yes`
+Status: ran on 30 and 31 December 2026 with `claude-haiku-5-5`, 6 runs of the 30 dev tasks, $3.26 by Harbor's record ($3.53 by the agent's logs). Needs: Docker and an API key. Run: `./run.sh step2 --yes`
 
 The unmodified agent (variant `naive`) three times at the tasks' own memory limit and three times at half of it (`--override-memory-mb 1024`). The spread of each set of three is the noise band, written to `results/step2_noise.json` before any change is tried. The brief's noise band is the 95% interval of the mean, which is narrower than the spread of one run, so step 4 uses the larger of the interval's half-width and the spread.
+
+| Setting | Run 1 | Run 2 | Run 3 | Mean | Spread | Half-width of the 95% interval |
+|---|---|---|---|---|---|---|
+| default (2,048 MB) | 46.7% | 60.0% | 56.7% | 54.4% | 13.3 points | 17.2 points |
+| half memory (1,024 MB) | 63.3% | 63.3% | 60.0% | 62.2% | 3.3 points | 4.8 points |
+
+The band that steps 4, 7 and 8 use is 17.2 points: the larger of the spread and the half-width at the default setting. With only three runs, the interval uses a t value of 4.3, which is why it is wider than the spread.
+
+The first default run is the odd one. It took 157 minutes where the other five took 23 to 36, and 12 of its 30 tasks hit Harbor's time limit for the agent (`results/step3_job_audit.json`). Its logs show long waits on both model replies and commands. I don't know the cause; it was the first run on this Mac. Without it the other five runs, at both settings, lie between 56.7% and 63.3%. Half memory scored higher on average than the default, but the difference is inside the band, so I read nothing into it.
 
 Check: The noise band is the spread across the three runs at each setting. Write it down as a number in points before you change anything.
 
 #### Step 3 · Instrument everything
 
-Status: not run yet. Needs: step 2's job folders. Run: `./run.sh step3`
+Status: ran on 31 December 2026 (free), on the three default runs of step 2; the audit (`--audit`) ran on the same day over every job of steps 2, 4, 7 and 8. Needs: step 2's job folders. Run: `./run.sh step3`, `./run.sh step3 --audit`
 
 The harness records input tokens, cache-read tokens, cost, tool calls, tool errors and steps for every task (`solution/metrics.py`). Cache hit rate is cache-read tokens divided by all input tokens. Cost per solved task is the money spent on all tasks divided by the tasks solved, not attempted.
+
+The three default runs of step 2 (`results/step3_instrumented.json`; the "from the agent's logs" column is from `results/step3_job_audit.json`):
+
+| Run | Pass rate | Cache hit rate | Cost per solved, recorded | Cost per solved, from the agent's logs | Tool error rate | Steps per task | Input tokens per task |
+|---|---|---|---|---|---|---|---|
+| 1 | 46.7% | 0 | $0.0253 | $0.0344 | 9.5% | 6.0 | 71,724 |
+| 2 | 60.0% | 0 | $0.0300 | $0.0327 | 10.4% | 8.8 | 93,909 |
+| 3 | 56.7% | 0 | $0.0394 | $0.0420 | 10.7% | 10.1 | 111,751 |
+
+Two things in this table are not what they look like.
+
+The cache hit rate is 0 on every run with Claude, in every step. The agent's client uses the OpenAI-compatible chat completions route, so that the same code can talk to vLLM. In a few direct calls I made to check, that route did not report cached tokens for Claude, even for an identical long prompt sent twice and with `cache_control` set, while the Anthropic Messages API did report a cache read for the same kind of prompt, and `gpt-4o-mini` on the OpenAI-compatible route did too. So with Claude the cache hit rate reads 0 here whatever the harness does, and I can't tell from these runs whether the API cached anything. Those direct calls are not in a result file. Step 4 runs two rungs with `gpt-4o-mini` to see the cache at all. The harness also prices every input token at the full input price, so its recorded cost would not show a provider's discount for cached tokens either.
+
+The recorded cost, steps and tokens leave out every trial that ended in an error. When a task ends because Harbor stopped it, the agent never hands its totals to Harbor, so Harbor stores no usage for that trial and `metrics.py` reads it as zero. This happened in two ways. Harbor 0.31.0's Docker environment raises a `RuntimeError` when a command runs past its time limit ([`docker.py`, line 924](https://github.com/laude-institute/harbor/blob/v0.31.0/src/harbor/environments/docker/docker.py)), and my `HarborShell` in `solution/harbor_agent.py` did not catch it, so the whole trial ended and the task counted as unsolved. After the runs I changed `HarborShell` to return such a command to the model with exit code 124, as lab 10's `DockerShell` does (with a test); every result here comes from the code before that change, and I have not rerun them. In the 15 dev runs with Claude (6 noise runs, 6 rungs, 3 search versions), `caffe-cifar-10` ended this way 14 times and `extract-moves-from-video` 13 times. The second way is Harbor's own time limit for the agent, which is what happened to 12 tasks in run 1. The audit adds these trials' cost back from the agent's own log (`trajectory.jsonl`, one line per model reply with its cost), which is why I give both columns. That is also why run 1 shows only 6.0 steps a task: 12 of its tasks count as 0 steps.
 
 Check: Cache hit rate = cache-read tokens ÷ all input tokens, from the usage fields on every response.
 
 #### Step 4 · Apply context changes one at a time
 
-Status: not run yet. Needs: Docker, an API key, and step 2. Run: `./run.sh step4 --yes`
+Status: ran on 31 December 2026 with `claude-haiku-5-5`, 6 rungs on the 30 dev tasks, $3.08 by Harbor's record ($3.18 by the agent's logs); then naive and `a_stable_prefix` with `gpt-4o-mini` ($0.15/$0.60 per million tokens), $0.18 recorded. Needs: Docker, an API key, and step 2. Run: `./run.sh step4 --yes`; for other rungs or another model, `./run.sh step4 --yes --rungs naive,a_stable_prefix --tag gpt-4o-mini`
 
-The ladder in `harbor_agent.LADDER` adds one change per rung to the previous one: a stable prompt prefix (the `naive` start puts the step number and time in the system prompt, which breaks the cache), long outputs written to a file, a to-do list recited at the end of the request, compaction at phase boundaries, and a read-only `explore` sub-agent. The rungs stack: each starts from the one below, whether or not that change counted. `counts` in the result only reports which rungs beat the noise band; to keep only those, build the settings by hand from them. Each rung is a single run compared with a band from three, which understates single-run noise, so treat a gain just over the band with care. Set `FLAB_PRICE_IN` and `FLAB_PRICE_OUT` (dollars per million tokens), or the cost is recorded as zero; the steps refuse to start without them.
+The ladder in `harbor_agent.LADDER` adds one change per rung to the previous one: a stable prompt prefix (the `naive` start puts the step number and time in the system prompt, which breaks the cache), long outputs written to a file, a to-do list recited at the end of the request, compaction at phase boundaries, and a read-only `explore` sub-agent. The rungs stack: each starts from the one below, whether or not that change counted. `counts` in the result only reports which rungs beat the noise band; to keep only those, build the settings by hand from them. Each rung is a single run compared with a band from three, which understates single-run noise, so treat a gain just over the band with care. Set `FLAB_PRICE_IN` and `FLAB_PRICE_OUT` (dollars per million tokens), or the cost is recorded as zero; the steps refuse to start without them. `--rungs` runs only the rungs you name, and `--tag` adds a suffix to the job names and the result file, so a second model's runs don't overwrite the first's.
+
+With `claude-haiku-5-5` (`results/step4_ladder.json`; the cost from the agent's logs is from `results/step3_job_audit.json`):
+
+| Rung | Change it adds | Pass rate | Gain over the rung below | Beats the 17.2-point band? | Cost per solved, recorded | Cost per solved, from the agent's logs | Input tokens per task | Tool error rate |
+|---|---|---|---|---|---|---|---|---|
+| naive | the start: step number and time in the system prompt | 63.3% | | | $0.0290 | $0.0316 | 106,117 | 11.5% |
+| a_stable_prefix | a system prompt that stays the same | 63.3% | 0.0 points | no | $0.0286 | $0.0289 | 99,229 | 9.0% |
+| b_offload | tool outputs over 8,000 characters go to a file | 70.0% | +6.7 points | no | $0.0272 | $0.0275 | 98,960 | 10.9% |
+| c_todo | a to-do list recited at the end | 53.3% | -16.7 points | no | $0.0268 | $0.0273 | 74,148 | 10.1% |
+| d_phase_compaction | compaction at phase boundaries | 43.3% | -10.0 points | no | $0.0418 | $0.0426 | 104,370 | 6.5% |
+| e_explore | a read-only explore sub-agent | 53.3% | +10.0 points | no | $0.0276 | $0.0288 | 71,244 | 9.8% |
+
+The cache hit rate is 0 on every rung (see step 3 for why). No gain is larger than the band. The largest move, `c_todo`'s drop of 16.7 points, is about half a point inside it. The best rung, `b_offload`, is 6.7 points above naive; even against the 6.7-point spread of the five normal runs of step 2 (56.7% to 63.3%), that is not larger. Naive itself scored 63.3%, higher than any of the three default runs of step 2, which shows how far one run can land from three others.
+
+With `gpt-4o-mini` (`results/step4_ladder-gpt-4o-mini.json`):
+
+| Rung | Solved | Cache hit rate | Cost per task | Input tokens per task | Tool error rate |
+|---|---|---|---|---|---|
+| naive | 0 of 30 | 0 | $0.0023 | 12,720 | 46.6% |
+| a_stable_prefix | 1 of 30 | 19.3% | $0.0036 | 20,856 | 52.8% |
+
+On this route the API caches a repeated prefix by itself. The naive prompt changes on every turn, so nothing is cached; with a stable prefix, 19.3% of input tokens were cache reads. That is the effect the first rung is meant to have, and it shows here only because this model's cached tokens are reported. But `gpt-4o-mini` solved almost nothing, so these two rows show the cache, not a better agent, and I did not run the other rungs with it.
+
+My first attempt at `a_stable_prefix` and `b_offload` failed: the Mac went to sleep during the night, Docker's task containers stopped ("service main is not running"), and 21 tasks of `a_stable_prefix` ended in agent time-outs. I moved those two jobs out of `outputs/jobs` (to `outputs/invalid-mac-slept`) and ran both rungs again the next morning under `caffeinate`. The thrown-away jobs cost $0.14 by Harbor's record and $0.59 by the agent's logs. The naive rung had finished before the Mac slept except for one task, `schemelike-metacircular-eval`, which was still running and ended in an agent time-out (`results/step3_job_audit.json`). I kept the rung; that task counts as unsolved, so naive's 63.3% may be one task low.
 
 Check: A change only counts if its gain is larger than your noise band on the dev split.
 
 #### Step 5 · Apply tool changes
 
-Status: offline part run; model part not run yet. Run: `./run.sh step5` (and `--yes` to have a model rewrite the tool descriptions)
+Status: the offline part and the rewrite ran; the rewrite on 31 December 2026 with `claude-haiku-5-5`, cost not recorded (see below). Run: `./run.sh step5` (and `--yes` to have a model rewrite the tool descriptions)
 
-Results, from `results/step5_tools.json`: this harness's tool definitions are 608 characters. For 40 made-up tools, loading every definition costs 8,180 characters and a one-line-per-tool index costs 899. The 40 tools are stand-ins I generated, not a real MCP server. I did not write the comparison against GitHub's MCP server: it needs a GitHub token and the server running. Fix-it hints (the last rung, `f_fixit_hints`) are in `solution/tools.py` and are not run.
+Results, from `results/step5_tools.json`. These are characters, not tokens (roughly 4 characters to a token):
+
+| Tool definitions | Characters |
+|---|---|
+| This harness's two tools (`bash` and `explore`) | 608 |
+| 40 made-up tools, every definition loaded | 8,180 |
+| The same 40 tools as a one-line-per-tool index | 899 |
+
+The 40 tools are stand-ins I generated, not a real MCP server. I did not write the comparison against GitHub's MCP server: it needs a GitHub token and the server running.
+
+With `--yes`, the model rewrote the descriptions of `bash` and `explore` from one failure I gave it (a multi-line heredoc that broke on quoting); its reply is in the result file. It added to `bash` that a command should stay on one line and that file contents should be written another way. I did not put the rewritten descriptions into the harness, so no run measured them. The result records the cost as $0.0 because step 5 did not pass the prices to the model client; I have fixed that, and the next run will record it.
+
+Fix-it hints (the last rung, `f_fixit_hints`, in `solution/tools.py`) did not run as a rung of step 4. The search turned them on in version v02 of step 7, together with other changes, so their own effect is not measured.
 
 Check: Compare tokens spent on tool definitions per task, not just pass rate. Loading every definition up front costs tokens on every call.
 
 #### Step 6 · Package one skill
 
-Status: offline part run; model check not run yet. Run: `./run.sh step6` (and `--yes` for the two-request check, in Docker)
+Status: ran on 31 December 2026 with `claude-haiku-5-5`, offline part and model check; cost not recorded (see below). Run: `./run.sh step6` (and `--yes` for the two-request check, in Docker)
 
-The skill is `skills/run-evals/SKILL.md`. Only its name and description go into the prompt (199 characters, from `results/step6_skill.json`); the body (552 characters) loads through a `load_skill` tool when the model asks for it. The check is that an unrelated request does not load it and a matching one does; that needs a model and has not run.
+The skill is `skills/run-evals/SKILL.md`. Only its name and description go into the prompt (199 characters, from `results/step6_skill.json`); the body (552 characters) loads through a `load_skill` tool when the model asks for it.
+
+| Request | Skills the model loaded |
+|---|---|
+| "What is the capital of France? Answer in one word." | none |
+| "Run the evals and summarize the failures." | `run-evals` |
+
+The check passed: the unrelated request did not load the skill and the matching one did. Each request ran once, so this shows the skill can load only when it is relevant, not how often it does. Step 6 did not record its cost then; it does now.
 
 Check: Ask for something unrelated and confirm the skill does not load, then ask for the procedure and confirm it does.
 
@@ -100,50 +172,105 @@ Check: Ask for something unrelated and confirm the skill does not load, then ask
 
 #### Step 7 · Run a small Meta-Harness
 
-Status: not run yet, and not meant to run unattended. Needs: Docker, an API key, and a coding agent such as Claude Code or Codex. Run: `./run.sh step7`
+Status: ran on 31 December 2026 with `claude-haiku-5-5`: v00 and two proposed versions, $1.56 by Harbor's record ($1.69 by the agent's logs), not counting the proposer. The proposer was a language model, not me. Needs: Docker, an API key, and a coding agent such as Claude Code or Codex. Run: `./run.sh step7`, `./run.sh step7 --score vNN`, `./run.sh step7 --summary`
 
-It sets up `search/v00` from the best rung and prints the request for the proposer. You run the coding agent on the `search/` folder, then score each new version with `./run.sh step7 --score vNN`. The search folder is ignored by git.
+It sets up `search/v00` from the best rung and prints the request for the proposer. You run the coding agent on the `search/` folder, then score each new version with `./run.sh step7 --score vNN`. The search folder is ignored by git, so `./run.sh step7 --summary` copies every version's settings, notes and score into `results/step7_search.json`.
+
+v00 has `e_explore`'s settings, the top rung of the ladder (all five changes). v01 and v02 were proposed by a language model acting as the proposer, not by me: it read the earlier versions' traces and scores and wrote each new `harness.json`, with its reasoning in the version's `notes`. I stopped after two proposals, not the course's 15 to 20 rounds, because every score was inside the noise band, so the search had no signal to follow.
+
+| Version | Settings (all keep the stable prefix) | Pass rate (dev) | Cost per solved, recorded | Cost per solved, from the agent's logs | Input tokens per task |
+|---|---|---|---|---|---|
+| v00 | offload over 8,000 characters, to-do list, phase compaction, explore | 53.3% | $0.0334 | $0.0338 | 100,574 |
+| v01 | offload over 8,000 characters, explore | 53.3% | $0.0333 | $0.0355 | 86,054 |
+| v02 | offload over 4,000 characters, keep 4,000 characters of a tool result, explore, compaction at 30% of the context window, fix-it hints | 56.7% | $0.0290 | $0.0345 | 91,451 |
+
+The proposer's reasons, in short (the full notes are in the result file). For v01: three of v00's failed tasks ended after a few steps with the agent rewriting its to-do file and then replying with a status report and no tool call, which ends the run; so it dropped the to-do list and phase compaction. For v02: four of v01's failures stopped at the 400,000-token budget, so it made each step use fewer tokens and added the fix-it hints. Both readings are plausible, but neither change moved the score by more than one task. v00 and `e_explore` have the same settings and both scored 53.3%. Two small slips in the notes, which I left as written: v01's note calls the band 13 points (that is step 2's spread; the band used is 17.2), and v02's note says "5 more" tasks but names three.
+
+On recorded cost, v02 looks cheapest per solved task. From the agent's logs, which include the trials that ended in errors, the three versions cost about the same.
 
 Check: Keep every version's code, traces and scores in the folder, including the failures; the search learns from them.
 
 #### Step 8 · Open the sealed split
 
-Status: not run yet. Needs: Docker and an API key. Run: `./run.sh step8 --yes --tuned <rung> --searched <version>`
+Status: ran on 31 December 2026 with `claude-haiku-5-5`, $0.75 by Harbor's record ($0.85 by the agent's logs). The 10 private tasks were not run. Needs: Docker and an API key. Run: `./run.sh step8 --yes --tuned b_offload --searched v02`
 
-This is the one time the sealed tasks run. It compares each harness's dev pass rate with its sealed pass rate and says whether the drop is larger than the noise band.
+This is the one time the sealed tasks run. It compares each harness's dev pass rate with its sealed pass rate and says whether the drop is larger than the noise band. I compared `b_offload`, the best hand-tuned rung on dev, with v02, the best searched version (`results/step8_sealed.json`):
+
+| Harness | Dev | Sealed | Drop from dev to sealed | Larger than the 17.2-point band? | Cost per solved on sealed, from the agent's logs |
+|---|---|---|---|---|---|
+| `b_offload` (hand-tuned) | 70.0% | 63.3% | 6.7 points | no | $0.0223 |
+| v02 (searched) | 56.7% | 63.3% | -6.7 points (a rise) | no | $0.0226 |
+
+Neither harness overfit the dev split by this test. Both solved 19 of 30 sealed tasks, the same rate as the unchanged agent's naive rung on dev. The sealed split did not run the naive agent, so I can't say from these runs that either harness beats it.
 
 Check: A dev-to-test drop larger than your noise band means the search overfit the dev split.
 
 #### Step 9 · Swap the model
 
-Status: not run yet. Needs: the vLLM server from lab 10 (one H100). Run: `./run.sh step9`
+Status: not run yet, not written. Needs: the vLLM server from lab 10 (one H100). Run: `./run.sh step9`
 
 ### Tier 2 · Stretch
 
 #### Step 10 · Let the model manage context
 
-Status: not run yet. Needs: one GPU. Run: `./run.sh step10`
+Status: not run yet, not written. Needs: one GPU. Run: `./run.sh step10`
 
 #### Step 11 · Distill the harness
 
-Status: not run yet. Needs: one GPU. Run: `./run.sh step11`
+Status: not run yet, not written. Needs: one GPU. Run: `./run.sh step11`
+
+## What the results show
+
+With `claude-haiku-5-5` on 30 Terminal-Bench 2 tasks, none of the context changes, and neither version the search proposed, changed the pass rate by more than the noise band. The band is wide: three runs of the unchanged agent at the default setting gave 46.7%, 60.0% and 56.7%, and a change has to add at least 6 solved tasks out of 30 to clear 17.2 points. So this lab can only detect a large effect, and it found none. That does not show that the changes do nothing. Their effect may be smaller than the band, or larger on longer tasks or with a weaker model. Finding a smaller effect would need more tasks, or several runs of each rung instead of one.
+
+The ladder's ups and downs (+6.7, -16.7, -10.0, +10.0 points) are the size of the noise, and I would not keep or drop any change on them. Cost per solved task moved little between rungs, except for `d_phase_compaction`, which solved fewer tasks for about the same spend. Cache hit rate could not be measured with Claude through the OpenAI-compatible route; with `gpt-4o-mini` a stable prefix took it from 0 to 19.3%.
+
+Two problems in my harness affect every run. A command that runs past 120 seconds ends the whole trial instead of returning an error to the model, and a trial that ends in an error records no cost in Harbor. Both are described in step 3. The first costs the same tasks in every run, so it lowers all pass rates without favouring a rung. The code now handles it, but the results are from before the fix; rerunning everything would cost about $9 and many hours of Docker time, and I have not done it.
+
+## Cost
+
+From `results/api_cost.json` (Harbor's record) and `results/step3_job_audit.json` (the agent's own logs, which include the trials that ended in errors):
+
+| Step | Recorded by Harbor | From the agent's logs |
+|---|---|---|
+| 2, 6 runs | $3.26 | $3.53 |
+| 4, 6 rungs with `claude-haiku-5-5` and 2 with `gpt-4o-mini` | $3.26 | $3.35 |
+| 7, 3 versions | $1.56 | $1.69 |
+| 8, 2 harnesses | $0.75 | $0.85 |
+| Total | $8.82 | $9.43 |
+| 4, the two thrown-away rungs | $0.14 | $0.59 |
+
+So the lab cost about $10.02 of API calls by the agent's logs, inside its $30 share. Not included: step 5's and step 6's few calls (not recorded, see those steps), a few direct calls I made to check caching, and the language model that acted as step 7's proposer.
 
 ## Lab checks
 
-The course's success criteria for the whole lab. None is met yet: they all need the paid runs.
+The course's success criteria for the whole lab.
 
-- [ ] A measured noise band, and an ablation table that reports only changes that beat it, on both dev and sealed splits.
-- [ ] Before-and-after numbers for cache hit rate and cost per solved task.
-- [ ] A dev-to-test gap for the searched harness, with a sentence on whether it overfit.
-- [ ] A list of harness code you deleted after the model swap, and why.
+- [ ] A measured noise band, and an ablation table that reports only changes that beat it, on both dev and sealed splits. Partly: the band is measured (step 2) and the dev ablation is in step 4, where no change beat it, so the table of changes that count is empty. The sealed split ran only the two final harnesses (step 8), not each rung.
+- [x] Before-and-after numbers for cache hit rate and cost per solved task. From naive to `b_offload` (step 4): cache hit rate 0 to 0 with Claude, because the route reports no cached tokens; cost per solved $0.0316 to $0.0275 by the agent's logs ($0.0290 to $0.0272 recorded), from one run each and without a noise band for cost. With `gpt-4o-mini`, a stable prefix took the cache hit rate from 0 to 19.3%.
+- [x] A dev-to-test gap for the searched harness, with a sentence on whether it overfit. v02 went from 56.7% on dev to 63.3% on sealed, a rise, so it did not overfit (step 8). The search ran only two proposals.
+- [ ] A list of harness code you deleted after the model swap, and why. Not done: step 9 needs a GPU.
 
 ## Tests
 
-`./run.sh test` runs the 40 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and cover the metrics, the splits, each rung of the ladder, offloading, the to-do recitation, phase compaction, the read-only explore sub-agent, hints, skills and the search folder.
+`./run.sh test` runs the 41 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and cover the metrics and the step 3 audit, the splits, each rung of the ladder, offloading, the to-do recitation, phase compaction, the read-only explore sub-agent, hints, skills and the search folder.
 
 ## Results
 
-`results/step1_splits.json`, `step5_tools.json` and `step6_skill.json`. They hold no agent scores. Each records the date, hardware, OS, Python version and package versions.
+Each file records the date, hardware, OS, Python version and package versions.
+
+- `results/step1_splits.json`: the dev and sealed split sizes and the 10 private tasks.
+- `results/step2_noise.json`: the six pass rates and the noise band at each setting.
+- `results/step3_instrumented.json`: the metrics of the three default runs.
+- `results/step3_job_audit.json`: every Harbor job, with errors by type and task, wall time, trials with no recorded usage, and cost recorded by Harbor next to cost from the agent's logs. It includes the two thrown-away rungs.
+- `results/step4_ladder.json` and `results/step4_ladder-gpt-4o-mini.json`: the ladder with each model.
+- `results/step5_tools.json`: tool definition sizes and the model's rewrite.
+- `results/step6_skill.json`: the skill's sizes and the two-request check.
+- `results/step7_search.json`: each search version's settings, the proposer's notes and the score.
+- `results/step8_sealed.json`: dev and sealed pass rates of the two harnesses.
+- `results/api_cost.json`: the cost of every Harbor job as Harbor recorded it, by job and by step.
+
+The Harbor job folders, with every trial's trajectory, are in `outputs/` and the search versions in `search/`; both are ignored by git.
 
 ## Links
 

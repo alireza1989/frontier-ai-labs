@@ -51,6 +51,31 @@ def test_read_job_and_summarise(tmp_path):
     )
 
 
+def test_the_audit_counts_cost_that_harbor_did_not_record(tmp_path):
+    s3 = mod("step3")
+    (tmp_path / "result.json").write_text(json.dumps({"n_total_trials": 2}))
+    for i, (reward, cost, error) in enumerate([(1.0, 0.5, None), (0.0, None, "RuntimeError")]):
+        d = tmp_path / f"t{i}"
+        (d / "agent").mkdir(parents=True)
+        (d / "result.json").write_text(
+            json.dumps(
+                {
+                    "task_name": f"bench/task{i}",
+                    "verifier_result": {"rewards": {"reward": reward}},
+                    "agent_result": {"cost_usd": cost},
+                    "exception_info": {"exception_type": error} if error else None,
+                }
+            )
+        )
+        replies = [{"event": "model_reply", "cost_usd": 0.25}, {"event": "tool_result"}] * 2
+        (d / "agent" / "trajectory.jsonl").write_text("\n".join(json.dumps(r) for r in replies))
+    row = s3.audit_job(tmp_path)
+    assert row["solved"] == 1 and row["errors"] == {"RuntimeError": ["task1"]}
+    assert row["trials_with_no_recorded_usage"] == ["task1"]
+    assert row["cost_usd_recorded_by_harbor"] == pytest.approx(0.5)
+    assert row["cost_usd_from_agent_logs"] == pytest.approx(1.0)
+
+
 def test_split_is_disjoint_and_fixed():
     s = mod("splits")
     names = [f"t{i:02d}" for i in range(89)]

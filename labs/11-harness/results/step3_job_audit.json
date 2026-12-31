@@ -1,0 +1,669 @@
+{
+  "result": {
+    "what": "every Harbor job folder under outputs/, read back after the runs. Harbor stores no usage for a trial that ends in an error, so cost_usd_from_agent_logs sums the cost of each model reply in the agent's trajectory.jsonl instead. Minutes are the job's wall time from Harbor's job result.",
+    "jobs": {
+      "invalid-mac-slept/ladder-a_stable_prefix": {
+        "trials": 30,
+        "solved": 7,
+        "minutes": 224.52822783333335,
+        "errors": {
+          "AgentTimeoutError": [
+            "build-pmars",
+            "caffe-cifar-10",
+            "chess-best-move",
+            "circuit-fibsqrt",
+            "custom-memory-heap-crash",
+            "dna-assembly",
+            "extract-moves-from-video",
+            "feal-differential-cryptanalysis",
+            "git-multibranch",
+            "hf-model-inference",
+            "mailman",
+            "make-doom-for-mips",
+            "path-tracing-reverse",
+            "path-tracing",
+            "polyglot-rust-c",
+            "pypi-server",
+            "raman-fitting",
+            "sanitize-git-repo",
+            "schemelike-metacircular-eval",
+            "sparql-university",
+            "sqlite-with-gcov"
+          ],
+          "VerifierTimeoutError": [
+            "log-summary-date-ranges",
+            "pytorch-model-recovery"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "build-pmars",
+          "caffe-cifar-10",
+          "chess-best-move",
+          "circuit-fibsqrt",
+          "custom-memory-heap-crash",
+          "dna-assembly",
+          "extract-moves-from-video",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "mailman",
+          "make-doom-for-mips",
+          "path-tracing-reverse",
+          "path-tracing",
+          "polyglot-rust-c",
+          "pypi-server",
+          "raman-fitting",
+          "sanitize-git-repo",
+          "schemelike-metacircular-eval",
+          "sparql-university",
+          "sqlite-with-gcov"
+        ],
+        "cost_usd_recorded_by_harbor": 0.038512000000000005,
+        "cost_usd_from_agent_logs": 0.34850880000000006,
+        "cost_per_solved_usd_from_agent_logs": 0.049786971428571435
+      },
+      "invalid-mac-slept/ladder-b_offload": {
+        "trials": 24,
+        "solved": 6,
+        "minutes": null,
+        "errors": {
+          "AgentTimeoutError": [
+            "build-pmars",
+            "caffe-cifar-10",
+            "chess-best-move",
+            "circuit-fibsqrt",
+            "custom-memory-heap-crash",
+            "distribution-search",
+            "dna-assembly",
+            "extract-moves-from-video",
+            "feal-differential-cryptanalysis",
+            "git-multibranch",
+            "hf-model-inference",
+            "kv-store-grpc",
+            "mailman",
+            "make-doom-for-mips",
+            "path-tracing",
+            "polyglot-rust-c"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "build-pmars",
+          "caffe-cifar-10",
+          "chess-best-move",
+          "circuit-fibsqrt",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "dna-assembly",
+          "extract-moves-from-video",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "mailman",
+          "make-doom-for-mips",
+          "path-tracing",
+          "polyglot-rust-c"
+        ],
+        "cost_usd_recorded_by_harbor": 0.0995808,
+        "cost_usd_from_agent_logs": 0.23727620000000005,
+        "cost_per_solved_usd_from_agent_logs": 0.03954603333333334
+      },
+      "jobs/ladder-a_stable_prefix": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 19.746866883333333,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video",
+            "log-summary-date-ranges"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video",
+          "log-summary-date-ranges"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5441578,
+        "cost_usd_from_agent_logs": 0.548841,
+        "cost_per_solved_usd_from_agent_logs": 0.028886368421052633
+      },
+      "jobs/ladder-a_stable_prefix-gpt-4o-mini": {
+        "trials": 30,
+        "solved": 1,
+        "minutes": 8.5120998,
+        "errors": {
+          "RuntimeError": [
+            "distribution-search"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "distribution-search"
+        ],
+        "cost_usd_recorded_by_harbor": 0.10840274999999999,
+        "cost_usd_from_agent_logs": 0.10924484999999999,
+        "cost_per_solved_usd_from_agent_logs": 0.10924484999999999
+      },
+      "jobs/ladder-b_offload": {
+        "trials": 30,
+        "solved": 21,
+        "minutes": 20.57970375,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5716322999999999,
+        "cost_usd_from_agent_logs": 0.5777406999999999,
+        "cost_per_solved_usd_from_agent_logs": 0.0275114619047619
+      },
+      "jobs/ladder-c_todo": {
+        "trials": 30,
+        "solved": 16,
+        "minutes": 22.819538483333336,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video"
+        ],
+        "cost_usd_recorded_by_harbor": 0.42805509999999997,
+        "cost_usd_from_agent_logs": 0.4375062999999999,
+        "cost_per_solved_usd_from_agent_logs": 0.027344143749999994
+      },
+      "jobs/ladder-d_phase_compaction": {
+        "trials": 30,
+        "solved": 13,
+        "minutes": 19.831257716666666,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5435895999999999,
+        "cost_usd_from_agent_logs": 0.5533800999999998,
+        "cost_per_solved_usd_from_agent_logs": 0.042567699999999986
+      },
+      "jobs/ladder-e_explore": {
+        "trials": 30,
+        "solved": 16,
+        "minutes": 21.079724066666664,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video",
+            "mailman"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video",
+          "mailman"
+        ],
+        "cost_usd_recorded_by_harbor": 0.4414637999999999,
+        "cost_usd_from_agent_logs": 0.46032899999999993,
+        "cost_per_solved_usd_from_agent_logs": 0.028770562499999996
+      },
+      "jobs/ladder-naive": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 120.1165879,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video",
+            "sqlite-with-gcov"
+          ],
+          "AgentTimeoutError": [
+            "schemelike-metacircular-eval"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video",
+          "schemelike-metacircular-eval",
+          "sqlite-with-gcov"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5508032,
+        "cost_usd_from_agent_logs": 0.5995598000000001,
+        "cost_per_solved_usd_from_agent_logs": 0.031555778947368426
+      },
+      "jobs/ladder-naive-gpt-4o-mini": {
+        "trials": 30,
+        "solved": 0,
+        "minutes": 6.779029916666667,
+        "errors": {},
+        "trials_with_no_recorded_usage": [],
+        "cost_usd_recorded_by_harbor": 0.06758130000000001,
+        "cost_usd_from_agent_logs": 0.06758130000000001,
+        "cost_per_solved_usd_from_agent_logs": null
+      },
+      "jobs/noise-default-1": {
+        "trials": 30,
+        "solved": 14,
+        "minutes": 156.7306454666667,
+        "errors": {
+          "AgentTimeoutError": [
+            "build-pmars",
+            "caffe-cifar-10",
+            "chess-best-move",
+            "circuit-fibsqrt",
+            "custom-memory-heap-crash",
+            "dna-assembly",
+            "extract-moves-from-video",
+            "feal-differential-cryptanalysis",
+            "git-multibranch",
+            "hf-model-inference",
+            "large-scale-text-editing",
+            "make-doom-for-mips"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "build-pmars",
+          "caffe-cifar-10",
+          "chess-best-move",
+          "circuit-fibsqrt",
+          "custom-memory-heap-crash",
+          "dna-assembly",
+          "extract-moves-from-video",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "large-scale-text-editing",
+          "make-doom-for-mips"
+        ],
+        "cost_usd_recorded_by_harbor": 0.35391410000000006,
+        "cost_usd_from_agent_logs": 0.4815730000000001,
+        "cost_per_solved_usd_from_agent_logs": 0.03439807142857144
+      },
+      "jobs/noise-default-2": {
+        "trials": 30,
+        "solved": 18,
+        "minutes": 26.17682853333333,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "circuit-fibsqrt",
+            "extract-moves-from-video",
+            "log-summary-date-ranges"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "circuit-fibsqrt",
+          "extract-moves-from-video",
+          "log-summary-date-ranges"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5408755000000001,
+        "cost_usd_from_agent_logs": 0.5893525000000002,
+        "cost_per_solved_usd_from_agent_logs": 0.032741805555555566
+      },
+      "jobs/noise-default-3": {
+        "trials": 30,
+        "solved": 17,
+        "minutes": 36.02639445,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video",
+            "hf-model-inference",
+            "mailman"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video",
+          "hf-model-inference",
+          "mailman"
+        ],
+        "cost_usd_recorded_by_harbor": 0.6695997000000001,
+        "cost_usd_from_agent_logs": 0.7137648000000001,
+        "cost_per_solved_usd_from_agent_logs": 0.04198616470588236
+      },
+      "jobs/noise-half_memory-1": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 24.380762866666664,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "dna-assembly",
+            "extract-moves-from-video"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "dna-assembly",
+          "extract-moves-from-video"
+        ],
+        "cost_usd_recorded_by_harbor": 0.6031801000000001,
+        "cost_usd_from_agent_logs": 0.6099666,
+        "cost_per_solved_usd_from_agent_logs": 0.032103505263157896
+      },
+      "jobs/noise-half_memory-2": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 30.915735066666667,
+        "errors": {
+          "RuntimeError": [
+            "build-pov-ray",
+            "caffe-cifar-10",
+            "circuit-fibsqrt",
+            "distribution-search"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "build-pov-ray",
+          "caffe-cifar-10",
+          "circuit-fibsqrt",
+          "distribution-search"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5120558,
+        "cost_usd_from_agent_logs": 0.5450923999999999,
+        "cost_per_solved_usd_from_agent_logs": 0.02868907368421052
+      },
+      "jobs/noise-half_memory-3": {
+        "trials": 30,
+        "solved": 18,
+        "minutes": 22.59615481666667,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video",
+            "sqlite-with-gcov"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video",
+          "sqlite-with-gcov"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5770961999999998,
+        "cost_usd_from_agent_logs": 0.5891527999999999,
+        "cost_per_solved_usd_from_agent_logs": 0.03273071111111111
+      },
+      "jobs/sealed-searched": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 26.1012344,
+        "errors": {
+          "RuntimeError": [
+            "cancel-async-tasks",
+            "crack-7z-hash",
+            "feal-linear-cryptanalysis",
+            "fix-ocaml-gc",
+            "query-optimize"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "cancel-async-tasks",
+          "crack-7z-hash",
+          "feal-linear-cryptanalysis",
+          "fix-ocaml-gc",
+          "query-optimize"
+        ],
+        "cost_usd_recorded_by_harbor": 0.36301369999999994,
+        "cost_usd_from_agent_logs": 0.42993959999999987,
+        "cost_per_solved_usd_from_agent_logs": 0.022628399999999993
+      },
+      "jobs/sealed-tuned": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 25.895671033333333,
+        "errors": {
+          "RuntimeError": [
+            "crack-7z-hash",
+            "feal-linear-cryptanalysis",
+            "fix-ocaml-gc",
+            "query-optimize"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "crack-7z-hash",
+          "feal-linear-cryptanalysis",
+          "fix-ocaml-gc",
+          "query-optimize"
+        ],
+        "cost_usd_recorded_by_harbor": 0.3859775,
+        "cost_usd_from_agent_logs": 0.4235891,
+        "cost_per_solved_usd_from_agent_logs": 0.022294163157894738
+      },
+      "jobs/search-v00": {
+        "trials": 30,
+        "solved": 16,
+        "minutes": 22.070370516666667,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5338009,
+        "cost_usd_from_agent_logs": 0.5402725,
+        "cost_per_solved_usd_from_agent_logs": 0.03376703125
+      },
+      "jobs/search-v01": {
+        "trials": 30,
+        "solved": 16,
+        "minutes": 23.562962433333333,
+        "errors": {
+          "RuntimeError": [
+            "build-pov-ray",
+            "caffe-cifar-10",
+            "extract-moves-from-video"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "build-pov-ray",
+          "caffe-cifar-10",
+          "extract-moves-from-video"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5330965,
+        "cost_usd_from_agent_logs": 0.5681449,
+        "cost_per_solved_usd_from_agent_logs": 0.03550905625
+      },
+      "jobs/search-v02": {
+        "trials": 30,
+        "solved": 17,
+        "minutes": 36.05584095,
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "circuit-fibsqrt",
+            "extract-moves-from-video",
+            "mailman"
+          ]
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "circuit-fibsqrt",
+          "extract-moves-from-video",
+          "mailman"
+        ],
+        "cost_usd_recorded_by_harbor": 0.49354190000000003,
+        "cost_usd_from_agent_logs": 0.5859224999999999,
+        "cost_per_solved_usd_from_agent_logs": 0.0344660294117647
+      }
+    },
+    "totals_by_folder": {
+      "invalid-mac-slept": {
+        "recorded_usd": 0.13809280000000002,
+        "from_agent_logs_usd": 0.5857850000000001
+      },
+      "jobs": {
+        "recorded_usd": 8.821837749999998,
+        "from_agent_logs_usd": 9.43095375
+      }
+    },
+    "totals_by_step": {
+      "step4": {
+        "recorded_usd": 3.2556858499999994,
+        "from_agent_logs_usd": 3.3541830499999996
+      },
+      "step2": {
+        "recorded_usd": 3.2567214,
+        "from_agent_logs_usd": 3.5289021
+      },
+      "step8": {
+        "recorded_usd": 0.7489911999999999,
+        "from_agent_logs_usd": 0.8535286999999998
+      },
+      "step7": {
+        "recorded_usd": 1.5604393,
+        "from_agent_logs_usd": 1.6943399
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T20:07:29+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "bab09911d1d0e839240fa542aefbfbfec3d06285-dirty",
+    "packages": {
+      "aiofile": "3.14.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "atif": "2.0.0",
+      "attrs": "26.1.0",
+      "beartype": "0.23.1",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cachetools": "7.3.6",
+      "caio": "1.0.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cryptography": "51.0.1",
+      "cyclopts": "5.9.0",
+      "dirhash": "0.5.0",
+      "dnspython": "2.9.2",
+      "docstring-parser": "0.18.0",
+      "email-validator": "2.4.0",
+      "exceptiongroup": "1.3.2",
+      "fastapi": "0.168.4",
+      "fastmcp": "4.2.11",
+      "fastmcp-slim": "4.2.11",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "griffelib": "2.5.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "harbor": "0.31.0",
+      "harbor-framework-client": "0.11.0",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "joserfc": "1.8.0",
+      "jsonref": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-path": "0.5.0",
+      "jsonschema-specifications": "2025.9.1",
+      "litellm": "1.115.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "mcp": "2.4.1",
+      "mcp-types": "2.4.1",
+      "mdurl": "0.1.2",
+      "multidict": "7.3.0",
+      "openai": "3.76.1",
+      "openapi-pydantic": "0.6.0",
+      "opentelemetry-api": "1.46.2",
+      "packaging": "26.4",
+      "pathable": "0.6.0",
+      "pathspec": "1.1.1",
+      "platformdirs": "4.16.0",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "py-key-value-aio": "0.5.0",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyjwt": "2.15.1",
+      "pyperclip": "1.11.0",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rich-rst": "2.2.0",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "scantree": "0.0.4",
+      "semver": "3.2.2",
+      "shellingham": "1.5.4",
+      "shortuuid": "1.0.13",
+      "sniffio": "1.3.1",
+      "sse-starlette": "4.0.1",
+      "starlette": "1.11.2",
+      "tenacity": "9.2.1",
+      "tiktoken": "0.14.0",
+      "tinydb": "4.9.0",
+      "tokenizers": "0.23.3",
+      "toml": "0.10.2",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "tuspy": "1.1.0",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "uncalled-for": "0.7.0",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}

@@ -27,6 +27,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [09-rl](../labs/09-rl/) | 2 | 12 to 14 | One 8×H100 node for a day | about $150–300 | not written |
 | [10-loops](../labs/10-loops/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
 | [10-loops](../labs/10-loops/) | 2 | 10 and 11 | not stated in the course | not given | not written |
+| [11-harness](../labs/11-harness/) | 1 | 9 (the model swap) | The vLLM server from lab 10 on one H100 | not given | not written |
 | [11-harness](../labs/11-harness/) | 2 | 10 and 11 | One GPU | not given | not written |
 | [14-computer-use](../labs/14-computer-use/) | 1 | 10 and 11 | One H100 | about 10 GPU-hours, $20–50 | not written |
 | [14-computer-use](../labs/14-computer-use/) | 2 | 12 and 13 | not stated in the course | not given | not written |
@@ -47,7 +48,7 @@ By the course's estimates, Tier 1 of these labs comes to about $330–750 of ren
 
 Lab 03's step 7 is in Tier 1, but it trains only a small linear probe on the routing that Tier 0 records, so I'll try it on the Mac first. Step 2 would have to save each layer's hidden states as well as its experts.
 
-Tier 1 of labs 11, 12 and 13 needs API credit, not a GPU, so it is not on this list. The Phase 2 budget in NOTES.md covers only the laptop steps of those labs; their Tier 1 (the course estimates $50–150 for lab 11, about $20 for lab 12 and about $10 for lab 13) needs a separate yes.
+Tier 1 of labs 11, 12 and 13 needs API credit, not a GPU, so it is not on this list. The Phase 2 budget in NOTES.md covers only the laptop steps of those labs; their Tier 1 (the course estimates $50–150 for lab 11, about $20 for lab 12 and about $10 for lab 13) needs a separate yes. Lab 11's Tier 1 steps 7 and 8 ran on 31 December 2026 within its $30 share (row below); its step 9 needs a GPU and is in the table above.
 
 ## Laptop steps that turned out to need CUDA
 
@@ -73,7 +74,7 @@ These were written and not run, or not written, because they need an API key or 
 | [08-thinking](../labs/08-thinking/) | 6, the recursive loop against plain prompting | `FLAB_API_BACKEND`, `FLAB_API_MODEL` and the provider's key. Needs a yes on the cost first. Run: `./run.sh step6 --yes` (the cap is `FLAB_BUDGET_USD`, default 3) | up to $5 (the lab's share in NOTES.md, a cap, not an estimate) | ran on 29 December 2026 with `claude-haiku-5-5`: $0.19 |
 | [09-rl](../labs/09-rl/) | 3, two cheap API models in the calibration | A key and a model id. Needs a yes on the cost first. Run: `./run.sh step3 --api MODEL --yes` for each model | up to $5 (cap) | ran on 29 December 2026 with `gpt-4o-mini` and `gpt-4.1-mini`: $0.37, plus $0.18 for a first run on 60 tasks |
 | [10-loops](../labs/10-loops/) | 1 live check, 2 to 5 | A key and a model id; step 5 also needs a web search key and your `questions.json`. Run: `./run.sh step1 --live`, then `step2` to `step5` | up to $20 (cap) | written, not run |
-| [11-harness](../labs/11-harness/) | 2, 4, 5 and 6 model parts, 8 | Docker and a key. Run: `./run.sh step2 --yes`, `step4 --yes`, `step5 --yes`, `step6 --yes`, `step8 --yes --tuned <rung> --searched <version>`. Step 7 is meant to be run with a coding agent, not unattended | up to $30 (cap) | written, not run |
+| [11-harness](../labs/11-harness/) | 2, 4, 5 and 6 model parts, 7 and 8 | Docker and a key. Run: `./run.sh step2 --yes`, `step4 --yes`, `step5 --yes`, `step6 --yes`, `step7 --score vNN` for each version a coding agent proposes, `step8 --yes --tuned <rung> --searched <version>` | up to $30 (cap) | ran on 30 and 31 December 2026 with `claude-haiku-5-5` (two rungs of step 4 also with `gpt-4o-mini`): $8.82 recorded by Harbor, $9.43 by the agent's own logs, plus $0.59 for two rungs thrown away after the Mac slept. Steps 5 and 6's few calls and step 7's proposer (a language model) are not counted. No change beat the noise band |
 | [12-evaluation](../labs/12-evaluation/) | 1 trial, 2, 3, 8 | Docker and a key. Run: `./run.sh step1 --yes`, `step2 --yes`, `step3 --yes`; step 8 needs your hand labels in `outputs/pairs.json` first | up to $20 (cap) | written, not run |
 | [14-computer-use](../labs/14-computer-use/) | 3, 5 and 6 with real agents, 9's large model | A key (a vision model for the pixel agent) and a model id. Run: `./run.sh step3 --model MODEL --yes`, `step5 --model MODEL --yes`, `step6 --model MODEL --yes`, `step9 --small mineru --large MODEL --yes`. Each prints a rough estimate first | up to $20 (cap) | ran on 29 December 2026 with `claude-haiku-5-5`: at least $1.02 recorded (about $1.11 with step 6's unrecorded runs, an estimate), plus $0.40 for a first run of step 3 |
 | [21-safety](../labs/21-safety/) | 1 with a hosted judge, 2 (30 agent runs), 3 and 4 | A key for the agent and the monitor; access to the gated XSTest dataset (request it on its Hugging Face page); your hand labels in `labels.json` for steps 3 and 4. Run: `./run.sh step1 --yes`, `step2 --yes`, `step3 --yes`, `step4 --yes` | up to $5 (cap) | written, not run |
