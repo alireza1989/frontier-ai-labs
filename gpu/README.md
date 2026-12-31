@@ -75,7 +75,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 
 | Lab | Tier 1 needs | Course estimate | Status |
 |---|---|---|---|
-| 01 GPU | one H100, with Nsight Systems | about 5 GPU-hours | not written |
+| 01 GPU | one H100, with Nsight Systems | about 5 GPU-hours | written, not run (`./run.sh tier1`; an L4 for a `FLAB_SMALL=1` dry run) |
 | 02 Attention | one H100 with 80 GB | 4 to 6 h | not written |
 | 03 MoE | one H100 | 5 to 7 h | not written |
 | 04 Pretraining | one GPU | about 8 GPU-hours | not written |

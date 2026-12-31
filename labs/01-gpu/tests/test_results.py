@@ -91,3 +91,109 @@ def test_step4_fusing_beats_not_fusing_at_the_largest_common_size():
         last = kernels[unfused][-1]
         match = next(r for r in kernels[fused] if r["n"] == last["n"])
         assert match["gbs"] > 2 * last["gbs"], fused
+
+
+def test_results_hold_no_token_or_address():
+    """No Hugging Face token, API key or IP address in any committed result or log.
+    (Tier 1 runs on a rented machine, where the logs could pick these up.)"""
+    token = re.compile(r"\bhf_[A-Za-z0-9]{20,}|\bsk-[A-Za-z0-9_-]{20,}")
+    address = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
+    for path in sorted(RESULTS.glob("*")):
+        if path.suffix not in {".json", ".log", ".txt", ".csv"}:
+            continue
+        text = path.read_text()
+        assert not token.search(text), path.name
+        for match in address.findall(text):
+            # version numbers such as 2026.5.2.448 look like addresses; real ones don't
+            # appear in these files at all
+            assert match.startswith(("2026.", "2025.")), (path.name, match)
+
+
+# Tier 1. Each check runs once its result file is committed; until then it is skipped.
+
+
+def tier1(name):
+    path = RESULTS / name
+    if not path.is_file():
+        pytest.skip(f"{name} is not committed yet (Tier 1 has not run)")
+    return json.loads(path.read_text())
+
+
+def test_step5_decode_is_memory_bound_and_prefill_compute_bound():
+    result = tier1("step5_roofline.json")["result"]
+    ridge = result["hardware"]["ridge"]
+    for s in result["cases"]:
+        if s["case"]["new"] == 1:
+            assert s["matmul_intensity"] < ridge and s["matmul_bound"] == "memory"
+        else:
+            assert s["matmul_bound"] == "compute"
+
+
+def test_step6_measured_and_predicted_side_by_side():
+    record = tier1("step6_measure.json")
+    result = record["result"]
+    assert any("H100" in g for g in record["environment"]["hardware"]["nvidia_gpus"])
+    for row in result["rows"]:
+        # Kernel time can't be more than the wall time it ran inside.
+        kernel = row["nsys_layer_us"] or row["profiler_layer_us"]
+        # (nsys traces a separate process, so allow 10% for run-to-run spread.)
+        assert kernel <= row["wall_eager_us"] * 1.10, row["case"]["name"]
+        for op in row["ops"]:
+            measured = op["nsys_us"] if op["measured_source"] == "nsys" else op["profiler_us"]
+            if measured is not None:
+                assert op["ratio"] == pytest.approx(measured / op["predicted_us"])
+    flagged = {(m["case"], m["op"]) for m in result["misses_over_2x"]}
+    every = {
+        (r["case"]["name"], o["op"]) for r in result["rows"] for o in r["ops"] if o["miss_over_2x"]
+    }
+    assert flagged == every
+
+
+def test_step7_versions_agree_and_no_row_beats_peak():
+    result = tier1("step7_fuse.json")["result"]
+    assert {c["version"] for c in result["checks"]} == {"torch.compile", "Triton", "Helion"}
+    for name, rows in result["versions"].items():
+        for row in rows:
+            assert 0 < row["percent_of_peak"] <= 100, (name, row["rows"])
+            assert row["min_bytes"] >= 4 * row["rows"] * row["hidden"] * 2
+
+
+def test_step8_naive_memory_grows_with_the_square_and_runs_out_first():
+    result = tier1("step8_attention.json")["result"]
+    versions = result["versions"]
+
+    def ok(name):
+        return [r for r in versions[name] if r["status"] == "ok"]
+
+    naive = ok("naive PyTorch")
+    for a, b in zip(naive, naive[1:], strict=False):
+        assert 3.0 < b["peak_extra_bytes"] / a["peak_extra_bytes"] < 5.0  # length doubles
+    for name in versions:
+        if name == "naive PyTorch":
+            continue
+        rows = ok(name)
+        for a, b in zip(rows, rows[1:], strict=False):
+            assert b["peak_extra_bytes"] / a["peak_extra_bytes"] < 2.5, name
+        assert len(rows) >= len(naive), name
+
+
+def test_step9_my_kernel_matched_before_timing():
+    result = tier1("step9_flash_triton.json")["result"]
+    assert result["checks"] and all(c["ok"] for c in result["checks"])
+
+
+def test_gpu_time_is_recorded_for_every_gpu_result():
+    gpu_files = [
+        n
+        for n in (
+            "step6_measure.json",
+            "step7_fuse.json",
+            "step8_attention.json",
+            "step9_flash_triton.json",
+        )
+        if (RESULTS / n).is_file()
+    ]
+    if not gpu_files:
+        pytest.skip("no Tier 1 GPU result is committed yet")
+    runs = json.loads((RESULTS / "gpu_runs.json").read_text())
+    assert runs["runs"] and all("cost_usd" in r and "hours" in r for r in runs["runs"])

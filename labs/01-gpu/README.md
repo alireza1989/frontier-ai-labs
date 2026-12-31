@@ -9,14 +9,15 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 ## Status
 
 - Tier 0 (steps 1 to 4) is written and has run. Steps 1, 3 and 4 ran on my Mac (M1 Pro, 16 GB) on 26 December 2026, in 2.5, 1.9 and 12.8 seconds. Step 2 ran on a GitHub Actions Linux runner, because Triton can't be installed on a Mac and Docker Desktop on my Mac wouldn't start containers that day. Every check passed.
-- Tier 1 and Tier 2 (steps 5 to 12) are not written. They need a rented GPU, and I'm writing all GPU steps together once I have one (see `gpu/BACKLOG.md` at the top of the repo).
+- Tier 1 (steps 5 to 9) is written and has not run. Step 5 is arithmetic and runs on any CPU; steps 6 to 9 need an NVIDIA GPU, and I wrote them for one H100. The CPU tests pass on my Mac and in a Linux container (where the Triton kernels run in interpreter mode), but no Tier 1 code has run on a GPU yet, and no Tier 1 number is in this README.
+- Tier 2 (steps 10 to 12) is not written. It needs a B200 (see `gpu/BACKLOG.md` at the top of the repo).
 
 ## Hardware
 
 | Tier | What it needs | Course estimate |
 |---|---|---|
 | Tier 0 | A Mac with Apple silicon for the Metal kernel (steps 3 and 4). GPU Puzzles run on numba's CUDA simulator on any CPU. Triton Puzzles need Linux, because Triton has no macOS wheels; CI runs them. | $0, 6–8 h |
-| Tier 1 | One rented H100, with Nsight Systems installed. | about 5 GPU-hours, $10–20 |
+| Tier 1 | Step 5: any CPU. Steps 6 to 9: one rented H100 on Linux, with Nsight Systems (`./run.sh install-nsys` installs it); one L4 for a small dry run. | about 5 GPU-hours, $10–20 |
 | Tier 2 | One rented B200. | 2–3 h, $10–25 |
 
 The time estimates are the course's, for a reader writing the code. My run times are under each step. The course sends you to a Colab T4 for the puzzles; I ran neither puzzle set on a GPU, so nothing here shows how the same kernels behave on real CUDA hardware.
@@ -37,7 +38,7 @@ Tier 0 packages, pinned in `pyproject.toml`: numpy 2.5.5, numba 0.68.1, torch 2.
 
 On Linux, `uv sync` installs the CPU-only build of torch from PyTorch's own index, so Tier 0 doesn't download several GB of CUDA libraries.
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: torch 2.16.0, triton 3.9.0, helion 1.6.5, and Nsight Systems from NVIDIA; Tier 2: flash-attn-4 4.0.0b45 (a pre-release), nvidia-cutlass-dsl 4.9.0. Their setup scripts are not written yet.
+Steps 6 to 9 run on a rented Linux machine with an NVIDIA GPU, in their own environment, `tier1/` (its own `pyproject.toml` and `uv.lock`), because they need the CUDA build of torch. `./run.sh step6` (and steps 7 to 9) runs `uv run --project tier1`, which creates that environment on first use. Pinned there: torch 2.16.0 (from PyPI, the build for CUDA 13), triton 3.9.0, helion 1.6.5, flash-attn-4 4.0.0b45 with its `cu13` extra (a pre-release; the course names it for Tier 2, and I use it in steps 8 and 9 as the FlashAttention to compare against), nvidia-cutlass-dsl 4.9.0, numpy 2.5.5, matplotlib 3.11.2 and pytest 9.2.0. Nsight Systems 2026.5.2 is a system package, installed by `tier1/install_nsys.sh`. Step 5 runs in the main environment. Tier 2's setup is not written yet.
 
 ### Third-party code in this folder
 
@@ -55,6 +56,16 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `metal_kernels.py` | The fused RMSNorm and SwiGLU kernels, the unfused versions, a plain copy, and the bfloat16 error measure | the Metal source of the two fused kernels |
 | `bandwidth.py` | Bytes a kernel must move, GB/s, share of peak, and the "never above 100%" check | `min_bytes_rmsnorm`, `min_bytes_swiglu`, `min_bytes_copy`, `achieved_gbs`, `percent_of_peak` |
 | `step1.py` to `step4.py` | Run a step, print a table, write the result files | none |
+| `roofline.py` | Qwen3-8B's layer shape, the 13 ops, their FLOPs and minimum bytes, the H100 and L4 datasheet peaks, the roofline prediction | `op_costs`, `predict_seconds` |
+| `qwen3_layer.py` | One Qwen3 decoder layer in PyTorch with random weights and a KV cache, each op in a labelled range | `rms_norm`, `apply_rope`, the layer's forward pass |
+| `profiling.py` | Kernel time per op from torch.profiler and from an Nsight Systems sqlite export; running nsys | none |
+| `nsys_target.py` | What step 6 runs under nsys | none |
+| `addnorm.py` | Residual add + RMSNorm: the eager reference, its minimum bytes, the torch.compile version | `add_rmsnorm_eager`, `min_bytes` |
+| `addnorm_triton.py`, `addnorm_helion.py` | The fused kernel in Triton and in Helion | the kernel bodies |
+| `attention.py` | Naive attention, SDPA, SDPA's FlashAttention-2 backend, flash-attn-4, FLOPs, the error check | `naive_attention` |
+| `flash_triton.py` | My FlashAttention-2: the Triton forward kernel and the PyTorch backward pass | the kernel body, `flash_backward` |
+| `gpu.py` | The GPU check, the timer (`do_bench`), skipping finished steps, the bf16 error measure | none |
+| `step5.py` to `step9.py` | Run a Tier 1 step, check before timing, write the result files | none |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead, for example `FLAB_CODE=starter ./run.sh step1`.
 
@@ -187,33 +198,115 @@ What it leaves out: the brief's deliverable is a notebook with the percentages a
 
 ### Tier 1 · One rented H100
 
+Steps 6 to 9 run on Linux with an NVIDIA GPU, in the Tier 1 environment (`tier1/`). Step 5 is arithmetic and runs anywhere. None of them has run yet. "Running Tier 1" below says how to run them all on a rented machine.
+
 #### Step 5 · Roofline sheet
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step5`
+Status: not run yet. Needs: any CPU (it predicts for an H100 but measures nothing). Run: `./run.sh step5` (add `--check-hub` to check the committed config against the Hub first)
 
 Check: At decode, each bf16 weight costs 2 bytes and gives about 2 FLOPs per token, so intensity is roughly the batch size in FLOP/byte. An H100 SXM's ridge is near 300 (989 TFLOPS ÷ 3.35 TB/s), so decode at batch 1 to 256 stays memory-bound (256 sits just under the ridge) and the 2,048-token prefill is compute-bound.
 
+What it does: the roofline model says a piece of GPU work takes at least as long as the slower of two limits: doing its arithmetic at the chip's peak FLOP rate, or moving its bytes at the chip's peak memory bandwidth. Which one wins depends on the work's arithmetic intensity, FLOPs divided by bytes. Below the ridge point (peak FLOP/s divided by bandwidth) a kernel is memory-bound; above it, compute-bound.
+
+`solution/roofline.py` reads Qwen3-8B's `config.json` (committed unchanged in `configs/qwen3-8b.json`, from the Hub at commit [b968826](https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/config.json)) and splits one decoder layer into the 13 ops that step 6 runs: the input RMSNorm, the fused Q/K/V projection, the per-head RMSNorm on Q and K, RoPE, the KV cache write, attention, the output projection, a residual add, the second RMSNorm, the fused gate/up projection, SiLU times up, the down projection and the second residual add. For each it counts the FLOPs and the least number of bytes the op must move (every input read once, every output written once, bf16), and predicts its time from the H100 SXM datasheet: 989 TFLOP/s of dense bf16 and 3.35 TB/s ([NVIDIA's H100 page](https://www.nvidia.com/en-us/data-center/h100/); the 1,979 TFLOPS on the page is with sparsity). The layer's prediction is the sum of its ops, since they run one after another.
+
+The cases are the brief's: prefill of 2,048 tokens, and decode of one token at batch 1, 8, 64 and 256. The brief gives no context length for decode, so each sequence has 2,048 tokens in its KV cache, as if it had just read a 2,048-token prompt (`--context` changes it).
+
+The step prints a table per case (GFLOP, MB, FLOP per byte, memory- or compute-bound, predicted microseconds per op and for the layer) and one sentence per case on whether it is memory- or compute-bound and why. It writes `results/step5_roofline.json` and `results/step5_roofline.png` (the roofline with each case's matmuls and whole layer on it).
+
+How it is checked: `tests/test_roofline.py` turns the check into asserts: the matmuls' intensity at decode lies between 0.9 times the batch size and the batch size (a little under, because activations are read and written too), the H100 ridge is between 290 and 300, every decode case is memory-bound with batch 256 between 75% and 100% of the ridge, and the prefill is compute-bound. It also checks the config file's SHA-256, the layer's weight count, the causal pair count, and that attention at decode does 4 FLOPs per byte of KV cache: 32 query heads share 8 K/V heads, so each cached token's 4 KB of K and V serve 4 x 128 x 32 FLOPs, whatever the batch.
+
+What to know before reading the results: the brief's "intensity is roughly the batch size" is about the weight matmuls. With a KV cache, attention reads every cached token for every sequence and does about 4 FLOPs per byte, so the whole layer's intensity at decode is far below the batch size, and at large batch attention's bytes outgrow the weights. The sheet shows both. Result: none yet.
+
 #### Step 6 · Measure
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step6`
+Status: not run yet. Needs: one H100 (Linux) and Nsight Systems (`./run.sh install-nsys`); one L4 for a `FLAB_SMALL=1` dry run. Run: `./run.sh step6` (`--no-nsys` skips the Nsight Systems trace)
 
 Check: Warm up, wrap timings in `torch.cuda.synchronize()`, and compare with kernel durations in the Nsight timeline. Large misses on small cases are usually launch overhead, not the roofline.
 
+What it does: `solution/qwen3_layer.py` is one Qwen3-8B decoder layer in plain PyTorch, following Qwen3's modeling code in transformers, with random bf16 weights (timing doesn't depend on the values, so nothing is downloaded). Two things differ from transformers, both the way serving engines do it: Q, K and V come from one matrix multiply, and so do gate and up. Each op runs inside a labelled range with the same 13 names as step 5. For every case of step 5 the step records:
+
+- wall time per layer call: the median of 50 calls after 10 warm-up calls, each followed by `torch.cuda.synchronize()` before the clock stops (`flab.time_fn`);
+- the same with the layer captured once in a CUDA graph and replayed, which removes the CPU's work of launching each kernel; the gap between the two is launch overhead;
+- GPU kernel time per op and per layer from `torch.profiler`, summed from the kernels each labelled range launched ([`FunctionEvent.device_time_total` in torch 2.16.0](https://github.com/pytorch/pytorch/blob/v2.16.0/torch/autograd/profiler_util.py));
+- GPU kernel time per op, the number of kernels per op and their names, from an Nsight Systems trace of the same layer in a separate process (`solution/nsys_target.py`, NVTX ranges with the same names). `solution/profiling.py` reads the trace's sqlite export and gives each kernel to the innermost range around its launch call, the join in NVIDIA's own example ["Rename CUDA kernels with NVTX"](https://archive.docs.nvidia.com/nsight-systems/2022.4/nsys-exporter/examples.html).
+
+Then it divides each measured time by the step 5 prediction for the GPU it runs on (H100 SXM or L4 datasheet numbers, chosen from the GPU's name; another GPU needs `--peak-tflops` and `--peak-tbs`), lists every op that misses by more than 2x either way with its kernel count and kernel names, and counts how many memory-bound ops land within 2x (the lab's success criterion 13). Kernel time is compared with the prediction for each op; wall time and graph time are compared for the whole layer, and the "busy" column is kernel time divided by wall time. It writes `results/step6_measure.json` and `results/step6_measure.png` (each op's measured time against its prediction, log scales, with the 2x lines). The full Nsight report stays on the machine in `outputs/solution/step6_nsys/step6.nsys-rep`; copy it back with `gcloud compute scp` to open the timeline in the Nsight Systems GUI.
+
+How it is checked: before step 6 runs, `./run.sh tier1-test` checks that the layer runs on the GPU and that decoding the last token from the KV cache gives what a prefill of every token gives for it, and that an Nsight trace of the layer can be read back with the ops in it. On a CPU, `tests/test_qwen3_layer.py` makes the same decode-against-prefill check at a tiny size in float32, checks attention against a per-head loop and that the labelled ranges are exactly step 5's ops, and `tests/test_profiling.py` checks the sqlite reading on a hand-made report.
+
+Explaining the misses: the step gives the facts (predicted time, measured kernel time, kernel count and names, GPU busy share, graph against eager). The explanations go here after the run. Result: none yet.
+
 #### Step 7 · Fuse
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step7`
+Status: not run yet. Needs: one H100 (Linux); one L4 for a `FLAB_SMALL=1` dry run. Run: `./run.sh step7`
 
 Check: All four versions agree with eager PyTorch within bf16 tolerance. Don't be surprised if `torch.compile` gets close, since it fuses this pattern on its own.
 
+What it does: between attention and the MLP, the layer adds the attention output to the residual stream and normalises the sum. Both the sum (carried on to the next add) and the normalised value (fed to the MLP) are needed. Unfused, PyTorch runs it as several kernels, each reading and writing the whole tensor; fused, one kernel reads x, the residual and the weight once and writes both results once. `solution/addnorm.py` has the eager reference (rounding where Qwen3 rounds: the sum in bf16, the norm in float32), the minimum byte count (four arrays of rows x hidden, plus the weight) and the `torch.compile` version. `solution/addnorm_triton.py` is the Triton kernel, one program per row, written by hand. `solution/addnorm_helion.py` is the same in [Helion](https://github.com/pytorch/helion), which turns a loop over tiles of PyTorch code into a Triton kernel and picks block sizes and warps by timing many settings (`autotune_effort="quick"`, a fixed random seed). The kernels write the new residual to a new tensor instead of over the old one, so the same inputs can be timed many times.
+
+First the check: at five shapes, including 7 and 333 rows and widths of 3,584 and 1,000, the other three versions must match eager PyTorch with `torch.testing.assert_close` at its bf16 defaults (relative 1.6e-2, absolute 1e-5), or the step stops. Then, at Qwen3-8B's width of 4,096 and 1 to 131,072 rows, it times each version and a plain copy of the same number of bytes (a practical ceiling) with `triton.testing.do_bench`, which times each call with CUDA events and clears the L2 cache before each one by writing a 256 MB buffer ([testing.py](https://github.com/triton-lang/triton/blob/v3.9.0/python/triton/testing.py) and [driver.py](https://github.com/triton-lang/triton/blob/v3.9.0/third_party/nvidia/backend/driver.py) in triton 3.9.0). For each it reports the median time, GB/s from the minimum bytes, and the share of the 3.35 TB/s datasheet bandwidth (the lab's success criterion 14). Helion's chosen settings and its tuning time are saved. It writes `results/step7_fuse.json` and `results/step7_fuse.png`.
+
+How it is checked: `./run.sh tier1-test` runs the agreement check on the GPU before any step. On Linux CPUs (CI), `tests/test_fused_cpu.py` runs the Triton kernel in interpreter mode against eager. There it is allowed one bf16 step of difference on the residual and three on the output, because Triton 3.9.0's interpreter rounds float32 to bf16 toward zero while the compiled kernel rounds to nearest, as PyTorch does (`cast_impl` in [interpreter.py](https://github.com/triton-lang/triton/blob/v3.9.0/python/triton/runtime/interpreter.py) passes no rounding mode). While writing it, the Helion kernel was also run in Helion's eager reference mode (`HELION_INTERPRET=1`) on a CPU in a Linux container with helion 1.6.5 installed by hand, where it matched eager exactly at two small shapes, and the Triton code Helion generates for it was read. Neither is a committed test, since Helion is only in the Tier 1 environment, and no log of it is kept. Result: none yet.
+
 #### Step 8 · Attention curve
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step8`
+Status: not run yet. Needs: one H100 with 80 GB (Linux); one L4 for a `FLAB_SMALL=1` dry run (up to 4,096 tokens). Run: `./run.sh step8`
 
 Check: Naive attention builds the full score matrix, so its memory grows with the square of the length and it runs out of memory first. SDPA and FlashAttention stay linear in memory.
 
+What it does: causal attention with Qwen3-8B's attention shape (32 query heads, 8 K/V heads, head dimension 128, bf16, batch 1), forward only, at 1,024 to 32,768 tokens, in four versions (`solution/attention.py`):
+
+- naive PyTorch: the full score matrix, a mask, softmax, then V. At its peak it holds two score matrices (scores and probabilities) of heads x T x T numbers each;
+- PyTorch SDPA with its default choice of kernel. In torch 2.16 on an H100 with a recent cuDNN, its first choice is cuDNN's attention, then FlashAttention-2 (`priority_order` in [sdp_utils.cpp](https://github.com/pytorch/pytorch/blob/v2.16.0/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp)); the step records the kernel names it launched, so the result says which ran;
+- SDPA with its FlashAttention-2 backend forced;
+- Dao-AILab's FlashAttention: `flash-attn-4` 4.0.0b45 (a pre-release), the CuTe DSL version, which has kernels for the H100 (SM 9.x) as well as Blackwell. The older `flash-attn` 2.8.3.post2 package publishes only source on PyPI and no prebuilt wheel for torch 2.16 (checked on 31 December 2026), so it would have to be compiled on the GPU machine.
+
+First the check: at 1,000 tokens every version must match PyTorch's math backend run in float32, with at most twice the error of the naive version in bf16, the rule FlashAttention's own tests use. Then for each length: median time (`do_bench`), TFLOP/s, and the extra GPU memory one call allocates beyond its inputs (`torch.cuda.max_memory_allocated`). A version that runs out of memory is recorded as such and not tried at longer lengths. It writes `results/step8_attention.json` and `results/step8_attention.png` (time and memory against length, log scales).
+
+How it is checked: the same agreement check runs on the GPU in `./run.sh tier1-test`. `tests/test_results.py` checks the committed result once it exists: the naive version's memory grows between 3 and 5 times per doubling of length, the others' by less than 2.5 times, and no other version runs out of memory at a shorter length than the naive one. Explaining the shape of the curve with the memory hierarchy goes here after the run. Result: none yet.
+
 #### Step 9 · Stretch: FlashAttention-2 in Triton
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step9`
+Status: not run yet. Needs: one H100 (Linux); one L4 for a `FLAB_SMALL=1` dry run. Run: `./run.sh step9`
+
+What it does: `solution/flash_triton.py` is my FlashAttention-2 forward pass in Triton, the part of [CS336 assignment 2](https://github.com/stanford-cs336/assignment2-systems) that asks for one (my own code, not the assignment's). Each program owns 128 query rows of one head and walks over the keys 64 at a time, keeping a running maximum, a running sum of exponentials and a running output, which it rescales when the maximum grows; with a causal mask it stops at its diagonal. It stores the log-sum-exp for the backward pass, which is plain PyTorch: it recomputes the probabilities from the log-sum-exp and applies FlashAttention-2's gradient formulas, building the full T x T matrices, so the backward pass needs memory that grows with T squared. Grouped-query attention is supported. The block sizes are the ones in Triton's own attention tutorial for head dimension 128; I did not tune them.
+
+First the check: the output and the gradients of q, k and v must match PyTorch's math backend in float32, causal and not, at 512 and 1,000 tokens (1,000 is not a multiple of the tiles), with at most twice the error of plain bf16 PyTorch. Then it times the forward pass at 1k to 16k tokens and forward plus backward at 1k to 8k, against SDPA's FlashAttention-2 backend and `flash-attn-4`, and reports TFLOP/s (forward plus backward counted as 3.5 times the forward's FLOPs: five matmuls against two). It writes `results/step9_flash_triton.json` and `results/step9_flash_triton.png`.
+
+How it is checked: on Linux CPUs, `tests/test_fused_cpu.py` runs the forward kernel in interpreter mode against SDPA (40 tokens, 16-row tiles, 4 query heads on 2 K/V heads, causal and not, output and log-sum-exp) and checks the backward formulas against autograd. Result: none yet.
+
+#### Running Tier 1
+
+I plan one H100 for all of it: Google Cloud's a3-highgpu-1g, which is sold as spot only, at $6.59 an hour in us-central1 (`gpu/README.md`). My estimate, not measured, is about an hour of GPU time including setup (most of it Helion's tuning in step 7 and `torch.compile` and `flash-attn-4` compiling), so about $7 to $13 with a retry. An L4 dry run first (`FLAB_SMALL=1`, about $0.51 an hour) catches environment problems for much less.
+
+The optional dry run on one L4, writing to `outputs/` only (`gcp.sh env` puts `FLAB_SMALL=1` in the file that `gcp.sh run` loads):
+
+```bash
+gpu/gcp.sh create lab01 g2-standard-8 us-central1-a
+gpu/gcp.sh setup lab01
+FLAB_SMALL=1 gpu/gcp.sh env lab01 FLAB_SMALL
+gpu/gcp.sh run lab01 01-gpu tier1
+gpu/gcp.sh log lab01 01-gpu
+gpu/gcp.sh delete lab01
+```
+
+The real run on one H100:
+
+```bash
+TERMINATION_ACTION=STOP gpu/gcp.sh create lab01 a3-highgpu-1g us-central1-a
+gpu/gcp.sh setup lab01
+gpu/gcp.sh run lab01 01-gpu tier1
+gpu/gcp.sh log lab01 01-gpu          # until it prints "wrote results/step9_flash_triton.json"
+gpu/gcp.sh fetch lab01 01-gpu
+gpu/gcp.sh delete lab01
+```
+
+Then I record the machine, hours and cost in `results/gpu_runs.json` by hand, as labs 06 and 07 do; `tests/test_results.py` fails if a GPU result is committed without it.
+
+`./run.sh tier1` installs Nsight Systems (`tier1/install_nsys.sh`: version 2026.5.2 from NVIDIA's CUDA apt repository, unless that version is already there; I couldn't find out whether Google's Deep Learning VM image ships nsys), runs the GPU tests (`./run.sh tier1-test`, which stop everything if a kernel disagrees with PyTorch), then steps 5 to 9. A step whose result file exists is skipped, so after a spot machine was taken back (with `TERMINATION_ACTION=STOP`, which keeps the disk), `gpu/gcp.sh start lab01` and the same `run` command carry on. `--force` on a step measures it again.
+
+Nothing in Tier 1 downloads a model: the layer has random weights, and the config is committed. No Hugging Face token is needed.
 
 ### Tier 2 · Stretch on one B200
 
@@ -239,13 +332,17 @@ Check: Rerun every claimed win on shapes that are not multiples of the tile size
 
 The course's success criteria for the whole lab.
 
-- [ ] Predicted times land within 2× of measured for memory-bound operations. Needs steps 5 and 6 on an H100.
-- [ ] Your fused kernel reaches at least 70–80% of peak HBM bandwidth. Not met as written, because it is about an H100's HBM. On my Mac, in the kept run, my fused kernels pass 70% of the M1 Pro's published peak from 128 MiB per array (RMSNorm, 78.0%) or 64 MiB (SwiGLU, 74.0%) and reach 87.9% and 87.3% at the largest sizes; below those sizes they are under 70% (step 4).
-- [ ] For each decode batch size you can say whether the layer is memory- or compute-bound, and why. Needs step 5.
+- [ ] Predicted times land within 2× of measured for memory-bound operations. Not run yet: step 6 counts the memory-bound ops within 2x on an H100.
+- [ ] Your fused kernel reaches at least 70–80% of peak HBM bandwidth. Not met as written, because it is about an H100's HBM. On my Mac, in the kept run, my fused kernels pass 70% of the M1 Pro's published peak from 128 MiB per array (RMSNorm, 78.0%) or 64 MiB (SwiGLU, 74.0%) and reach 87.9% and 87.3% at the largest sizes; below those sizes they are under 70% (step 4). Step 7 measures it on an H100; not run yet.
+- [ ] For each decode batch size you can say whether the layer is memory- or compute-bound, and why. Step 5 prints a sentence for each; not run yet.
 
 ## Tests
 
 `./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs: the 14 puzzle kernels and the general-case checks (step 1), the Triton puzzles (step 2, skipped on a Mac because Triton isn't installed), the bandwidth arithmetic (step 4), the starter imports, and the committed result files. The tests marked `mac` need MLX and run with `uv run pytest -m mac`: the Metal kernels against their references, and the lazy-timer check. `scripts/run_all.sh` runs both on my Mac. On 26 December 2026 the lab's tests gave 78 passed and 2 skipped on my Mac (the 2 are the Triton tests).
+
+Tier 1 adds CPU tests (marked `cpu`, so CI runs them): the roofline sheet and the brief's step 5 check (`test_roofline.py`), the layer's KV cache and attention at a tiny size (`test_qwen3_layer.py`), reading kernel times from profiler events and from a hand-made Nsight Systems export (`test_profiling.py`), and the eager reference, naive attention and both Triton kernels in interpreter mode (`test_fused_cpu.py`; the Triton parts are skipped on a Mac). `tests/test_tier1_gpu.py` holds the GPU checks (marked `gpu`): the three fused versions against eager, the four attention versions and mine against float32 math, the layer on the GPU, and reading an Nsight trace back. `./run.sh tier1-test` runs them in the Tier 1 environment; `./run.sh tier1` runs them before any step. `tests/test_results.py` checks each Tier 1 result file once it is committed, and checks that no result or log holds a token, key or IP address.
+
+On 31 December 2026 the CPU tests gave 91 passed and 16 skipped on my Mac, and 104 passed and 8 skipped in a Linux container (python:3.12-slim on arm64, with Triton). The GPU tests have not run.
 
 The tests don't cover the puzzles' read and write budgets (step 1) or the Metal code beyond the outputs it produces.
 
@@ -257,6 +354,8 @@ Result files are in `results/`, each with the date, hardware, OS, Python version
 - `step2_triton_puzzles.json`: the 12 Triton puzzles in interpreter mode, from a GitHub Actions runner.
 - `step3_metal_kernels.json`: correctness of the Metal kernels and their timings at one size.
 - `step4_bandwidth.json`, `step4_bandwidth.png`: achieved bandwidth at nine sizes.
+
+Tier 1 will write `step5_roofline.json` and `.png`, `step6_measure.json` and `.png`, `step7_fuse.json` and `.png`, `step8_attention.json` and `.png`, `step9_flash_triton.json` and `.png`, a `.log` per step and for the GPU tests, and `gpu_runs.json` (written by hand: machine, hours, cost). None exists yet.
 
 ## Links
 
