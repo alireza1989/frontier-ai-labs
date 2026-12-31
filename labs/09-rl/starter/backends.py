@@ -43,11 +43,13 @@ class VLLMSampler:
     ):
         from vllm import LLM
 
+        # vLLM's LoRA kernels take only float16 or bfloat16 inputs (lora_shrink_op.py), so a
+        # float32 setting, used by the smoke run so it also works on a CPU, is served in bfloat16.
         self.llm = LLM(
             model=model,
             revision=revision,
             tokenizer_revision=revision,
-            dtype=dtype,
+            dtype="bfloat16" if dtype == "float32" else dtype,
             gpu_memory_utilization=gpu_memory,
             max_model_len=max_model_len,
             enable_lora=True,
