@@ -140,7 +140,12 @@ def test_config_refuses_lora_at_full_fine_tunings_learning_rate(config):
 
 @pytest.mark.parametrize(
     "section, key, value",
-    [("grpo_lora", "steps", 7), ("grpo_lora", "temperature", 0.7), ("distill", "temperature", 0.7)],
+    [
+        ("grpo_lora", "steps", 7),
+        ("grpo_lora", "temperature", 0.7),
+        ("distill", "temperature", 0.7),
+        ("grpo_lora", "weight_decay", 0.1),  # a setting only the LoRA run has
+    ],
 )
 def test_config_refuses_runs_that_differ_in_more_than_the_method(config, section, key, value):
     cfg = config.load()
@@ -150,6 +155,18 @@ def test_config_refuses_runs_that_differ_in_more_than_the_method(config, section
 
 
 # --- the step 6 check and the compute ratio ---------------------------------------------------
+
+
+def test_clock_refuses_a_checkpoint_without_its_saved_time(train, tmp_path):
+    assert train.Clock.resume(None).seconds == 0.0
+    good = tmp_path / "checkpoint-50"
+    good.mkdir()
+    (good / train.Clock.FILE).write_text(json.dumps({"step": 50, "seconds": 123.5}))
+    assert train.Clock.resume(str(good)).seconds == 123.5
+    bad = tmp_path / "checkpoint-100"
+    bad.mkdir()
+    with pytest.raises(RuntimeError, match="checkpoint-100"):
+        train.Clock.resume(str(bad))
 
 
 def test_same_tokenizer(train, tiny):

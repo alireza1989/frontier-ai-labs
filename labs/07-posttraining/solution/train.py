@@ -86,9 +86,20 @@ class Clock(TrainerCallback):
 
     @classmethod
     def resume(cls, checkpoint: str | None) -> Clock:
-        if checkpoint and (Path(checkpoint) / cls.FILE).exists():
-            return cls(json.loads((Path(checkpoint) / cls.FILE).read_text())["seconds"])
-        return cls()
+        """The clock as saved with `checkpoint`, or a new one if there is no checkpoint.
+
+        A checkpoint without the clock's file (the machine stopped between transformers saving
+        it and `on_save` running) raises: starting at 0 seconds would undercount the GPU-hours.
+        Delete that checkpoint folder to resume from the one before it.
+        """
+        if checkpoint is None:
+            return cls()
+        path = Path(checkpoint) / cls.FILE
+        if not path.exists():
+            raise RuntimeError(
+                f"{checkpoint} has no {cls.FILE}; delete it to resume from an earlier one"
+            )
+        return cls(json.loads(path.read_text())["seconds"])
 
 
 class Snapshots(TrainerCallback):

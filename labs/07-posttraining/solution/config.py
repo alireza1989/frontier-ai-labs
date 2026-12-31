@@ -47,6 +47,9 @@ def check(cfg: dict) -> None:
     for key in grpo:
         if key not in LORA_ONLY and lora[key] != grpo[key]:
             raise ValueError(f"grpo_lora.{key} differs from grpo.{key}; only {LORA_ONLY} may")
+    for key in lora:  # a setting only LoRA's run has would also make the two runs differ
+        if key not in grpo and key not in LORA_ONLY:
+            raise ValueError(f"grpo_lora.{key} has no counterpart in [grpo]; only {LORA_ONLY} may")
     for key in ("max_completion_length", "temperature", "lr"):
         if distill[key] != grpo[key]:
             raise ValueError(f"distill.{key} ({distill[key]}) differs from grpo.{key}")
