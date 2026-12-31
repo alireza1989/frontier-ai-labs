@@ -25,7 +25,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [08-thinking](../labs/08-thinking/) | 2 | 13 to 15 | One H100 for 20 to 40 more hours | 20–40 more GPU-hours | not written |
 | [09-rl](../labs/09-rl/) | 1 | 6 to 11 | One or two H100s | about 20 GPU-hours, $40–100 | not written |
 | [09-rl](../labs/09-rl/) | 2 | 12 to 14 | One 8×H100 node for a day | about $150–300 | not written |
-| [10-loops](../labs/10-loops/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
+| [10-loops](../labs/10-loops/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | written, not run; sized for one spot H100 (a3-highgpu-1g) for about 9 to 10 hours, about $60 to $66 by my estimate, with steps 7 and 9 cut from 8 hours to 3 |
 | [10-loops](../labs/10-loops/) | 2 | 10 and 11 | not stated in the course | not given | not written |
 | [11-harness](../labs/11-harness/) | 2 | 10 and 11 | One GPU | not given | not written |
 | [14-computer-use](../labs/14-computer-use/) | 1 | 10 and 11 | One H100 | about 10 GPU-hours, $20–50 | not written |

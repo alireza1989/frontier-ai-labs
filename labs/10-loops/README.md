@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Tier 0 steps 1 to 5 are written. Step 1 has run, with a scripted model in a real Docker container. Steps 2 to 5 call a paid model, and I have no API key set up on this machine, so they are not run yet and this lab has no agent scores. Tier 1 and Tier 2 need a rented GPU and are not written; they wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
+Tier 0 steps 1 to 5 are written. Step 1 has run, with a scripted model in a real Docker container. Steps 2 to 5 call a paid model, and I have no API key set up on this machine, so they are not run yet and this lab has no agent scores. Tier 1 (steps 6 to 9) is written and not run: it needs a rented H100, and so far it has only run in its smoke mode on my laptop, with a scripted server in place of the model. Tier 2 is not written; it waits in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
 
 What step 1 shows is only that the loop, the Docker shell and the log work. The scripted model plays back two fixed replies, so it says nothing about how good a model is inside the loop.
 
@@ -21,6 +21,8 @@ What step 1 shows is only that the loop, the Docker shell and the log work. The 
 | Tier 2 | Not stated in the course. | not given |
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
+
+I sized Tier 1 for one spot H100 (`a3-highgpu-1g`) for about 9 to 10 hours, which at $6.59 an hour is about $60 to $66 if Google does not take the machine back. That is my estimate, not a measurement. To get there I cut the two eight-hour runs: step 7 and step 9 run 3 hours each by default (`--hours 8` gives the brief's full night). Why an H100 and not a cheaper GPU is in the Tier 1 section below.
 
 ## Setup
 
@@ -36,7 +38,7 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 Tier 0 packages, pinned in `pyproject.toml`: openai 3.76.1, harbor 0.31.0, mini-swe-agent 3.1.0, litellm 1.115.0. Each lab also installs `flab`, the shared helpers in `common/`.
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: vllm 0.35.0; karpathy/autoresearch (needs one NVIDIA GPU and uv). Their setup scripts are not written yet.
+Tier 1 runs on a rented Linux machine with an NVIDIA GPU. vLLM lives in its own environment, `tier1/` (torch 2.14.0, vllm 0.36.0, transformers 5.27.1), because it pins its own CUDA build of torch. The steps themselves run in the lab's main environment, which has Harbor and the openai client, and start `vllm serve` from `tier1/.venv`. The course lists vllm 0.35.0; I use 0.36.0, which the other Tier 1 labs in this repo pin. Step 9 clones karpathy/autoresearch at a pinned commit and uses its own uv project. `./run.sh setup` does the one-time setup on the GPU machine (see Tier 1 below). Tier 2 is not written.
 
 Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
 
@@ -90,27 +92,104 @@ Check: Grade blind: hide which system wrote each answer from the judge and from 
 
 ### Tier 1 · One rented H100
 
+Status: not run yet. Steps 6 to 9 are written, and their smoke runs and checks pass on my laptop's CPU with a scripted server in place of the model (`./run.sh tier1 --smoke`). Nothing has run on a GPU, with vLLM, or through Harbor on the GPU machine. Needs: Linux, one H100 80 GB, Docker, and room on disk for 31 GB of model weights, two Python environments, the Terminal-Bench images and autoresearch's data (the VM that `gpu/gcp.sh` makes has 200 GB). No step calls a paid API. The model, autoresearch's dataset and its attention kernels are public on Hugging Face (I checked with my token through the Hub API on 31 December 2026), so no token is needed.
+
+#### Why one H100, and what I scaled
+
+The model is the brief's example, Qwen3-Coder-30B-A3B-Instruct, in Qwen's own FP8 build: 31 GB of weights. On an A100 40 GB that leaves about 5 GB for the KV cache, about 50,000 tokens at 96 KiB a token, shared by up to 8 agents whose conversations grow with every step. The project has no A100 80 GB quota, and an L4 has 24 GB. Step 9 also wants an H100: autoresearch says it was tested on one, its `train.py` picks a Hopper-only attention kernel, and its five-minute budget is tuned for one. NOTES.md has the details.
+
+My estimate of the GPU time, not a measurement:
+
+| Part | GPU hours |
+|---|---|
+| `./run.sh setup`: Docker, the two environments, the 31 GB download | about 0.3 |
+| Step 6: two Harbor jobs of 20 tasks, 8 at a time | about 2 to 2.5 |
+| Step 7: the overnight run | 3 (the brief says 8) |
+| Step 8: reads step 7's files | 0 |
+| Step 9: install, data, the manual baseline, then the agent | about 3.3 (the brief says 8) |
+| Total | about 9 to 10, so about $60 to $66 at $6.59 an hour on spot |
+
+A preemption adds the time to restart.
+
+#### How to run it
+
+From my laptop, after committing, with `gpu/gcp.sh` (see `gpu/README.md`):
+
+```bash
+TERMINATION_ACTION=STOP MAX_RUN=14h gpu/gcp.sh create lab10 a3-highgpu-1g us-central1-a
+gpu/gcp.sh setup lab10
+gpu/gcp.sh run lab10 10-loops setup   # Docker, both environments, the model weights
+gpu/gcp.sh log lab10 10-loops         # wait for "setup done" or "run ./run.sh setup again ..."
+gpu/gcp.sh run lab10 10-loops setup   # only after the second message: a new ssh session
+gpu/gcp.sh log lab10 10-loops         #   picks up the docker group; wait for "setup done"
+gpu/gcp.sh run lab10 10-loops tier1   # steps 6, 7, 8 and 9, one after the other
+gpu/gcp.sh log lab10 10-loops         # repeat until it prints "wrote results/step9_ratchet.json"
+gpu/gcp.sh fetch lab10 10-loops
+gpu/gcp.sh delete lab10
+```
+
+`TERMINATION_ACTION=STOP` makes a spot VM that Google takes back stop and keep its disk instead of deleting it. Then `gpu/gcp.sh start lab10` and `gpu/gcp.sh run lab10 10-loops tier1` again carry on: step 6 resumes an unfinished Harbor job with `harbor jobs resume` and skips a finished one, steps 7 and 9 continue from their state files with their clocks where they stopped, and a step that is already finished does not start vLLM again. `MAX_RUN=14h` gives the nine to ten hours some room before the VM stops itself.
+
+On the machine itself the same commands are `./run.sh setup` (twice the first time), then `./run.sh tier1`, or one step at a time with `./run.sh step6` to `./run.sh step9`. `./run.sh tier1 --hours 8` gives steps 7 and 9 the brief's full night.
+
+`./run.sh setup` installs Docker because Harbor (step 6) and the overnight sandbox (step 7) need it, and I have not checked whether Google's GPU image has it. It installs Ubuntu's `docker.io` and `docker-compose-v2` only if `docker` is missing. This is in `tier1/setup_vm.sh` rather than in `gpu/gcp.sh`, because only this lab needs it.
+
+On a laptop, `./run.sh tier1 --smoke` (or `./run.sh step7 --smoke` and so on) runs the same code with a scripted server and no GPU, Docker or Harbor, and writes to `outputs/smoke/`.
+
 #### Step 6 · Run on your own model
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step6`
+Status: not run yet. Needs: one H100 80 GB and Docker, after `./run.sh setup`. Run: `./run.sh step6` (`--loop-only` skips the mini-SWE-agent job and saves about an hour).
 
-Check: Point the loop's base URL at `http://localhost:8000/v1` and keep everything else identical to the Tier 0 run.
+It starts vLLM with Qwen3-Coder-30B-A3B-Instruct-FP8 at a pinned revision, a 131,072-token context and tool calling (`solution/serve.py`, which lists each flag and the vLLM 0.36.0 file I checked it in). Then it runs step 2's two Harbor jobs on step 2's 20 tasks: this loop with the `baseline` variant, and mini-SWE-agent. The job folders go to `outputs/jobs/tier1-*`. The result, `results/step6_own_model.json`, has for each agent the pass rate, tokens and seconds per task (as in step 4's table), the GPU hours the job took, the GPU cost at an assumed $6.59 an hour, the cost per solved task, and the tasks it solved. If `results/step2_baseline.json` exists, it also has the gap in points between the API model and the open model.
+
+What differs from step 2, on purpose: the model, the job names, and 8 trials at a time instead of 4. The token prices are 0, because this model costs GPU time, not tokens. mini-SWE-agent runs inside each task's container, where `localhost` is the container itself, so it gets the host's address on Docker's bridge (usually `172.17.0.1`) instead; for that, vLLM listens on all interfaces, with a random API key.
+
+Check: Point the loop's base URL at `http://localhost:8000/v1` and keep everything else identical to the Tier 0 run. Two tests check this: the loop's base URL, and that step 6's Harbor commands are step 2's with only the model, the job name and the number of parallel trials changed.
+
+Not done: it has not run. Whether mini-SWE-agent reaches the bridge address from Harbor's task networks is not tested. Tier 0's step 2 has not run either, so there is no API number to compare with yet.
 
 #### Step 7 · Run overnight
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step7`
+Status: not run yet. Needs: one H100 80 GB and Docker, after `./run.sh setup`. Run: `./run.sh step7` (3 hours) or `./run.sh step7 --hours 8`.
 
-Check: Commit the spec and the 50 tests before the run starts, and don't edit them during it, or the curve measures your edits.
+The spec is `overnight/SPEC.md`: notesync, a command-line tool in plain Python that turns a folder of Markdown notes into a static HTML site (front matter, a Markdown subset, wiki links with backlinks, an index, tag pages, assets) and keeps the site in sync when notes change. Its 50 acceptance tests are in `overnight/tests/test_acceptance.py`; they run the tool as a user would. `overnight/reference/` is my own implementation, written only to show that all 50 tests can pass. A CPU test runs the tests against it (all 50 pass) and against an empty folder (none pass).
+
+The harness is `solution/overnight.py`. The first session, the initializer, writes no features: it writes `features.json`, `init.sh`, `PROGRESS.md`, a skeleton package and a first commit. Every later session, a worker, starts with an empty context and has up to 40 steps (model replies), reads those notes and the git log, makes one feature or a small group pass, commits and updates the notes. The agent's commands run in a Docker container that sees only its workspace and a read-only copy of the tests, and has no network. After every session the harness, not the agent, runs the 50 tests in a separate container, from the copy in this repo, and adds a point to the curve. It stops when the time is up or all 50 pass. The results are `results/step7_overnight.json` (each session, the curve with the names of the passing tests at each point, and the hashes of the spec and the tests) and `results/step7_sessions.jsonl.gz` (every session's log).
+
+Check: Commit the spec and the 50 tests before the run starts, and don't edit them during it, or the curve measures your edits. `overnight/MANIFEST.sha256` holds the hashes of both files, and a CPU test checks that they match it. The step refuses to start if they don't, or if `overnight/` has uncommitted changes in a git checkout (on the GPU machine the code is an export of one commit, so it is committed by construction). A resumed run refuses to go on if they changed, and the result records whether they were unchanged at the end. The agent cannot change the copy that is measured: it only sees a read-only one.
+
+Not done: the real model has not run. The Docker sandbox has not run on the GPU machine; I tried it once by hand on my Mac with the reference code in the workspace, where the tests folder was read-only, the container had no network, and the harness's measurement worked. The 50 tests are mine and were written together with the reference, so they check my reading of my own spec.
 
 #### Step 8 · Keep a failure log
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step8`
+Status: not run yet. Needs: step 7's results, no GPU (it runs as part of `./run.sh tier1`, and also on a laptop after `gpu/gcp.sh fetch`). Run: `./run.sh step8`.
+
+It plots tests passing against hours, with the stalls shaded (`results/step8_curve.png`), and writes `results/step8_failures.json`. A stall is a run of consecutive worker sessions after which the best count so far did not rise. Each session in a stall gets signals from its log (the share of commands that failed, the longest run of one command, how it stopped, whether it wrote code or touched the tests, which tests stopped passing) and a mode from those signals; the stall takes its sessions' most common mode. The six modes and the one-line fix I would add to the loop for each (`solution/failures.py`):
+
+| Mode | What it looks like | The fix I would add |
+|---|---|---|
+| regression | Tests that passed before the session fail after it. | Run the acceptance tests before each commit and refuse a commit that lowers the count. |
+| tool_error | Half or more of the session's commands failed. | Start every tool result with the working directory and the exit code, in one line. |
+| loop | The same command ran three times in a row, or five times in the session. | When a command repeats three times in a row, reply with "repeated command" instead. |
+| budget | The session ran out of steps, tokens or time, or the model call failed, mid-change. | Tell the agent ten steps before its step budget ends to commit and update PROGRESS.md. |
+| early_stop | The agent changed code and said it was done, but no new test passes. | Refuse to end a session until a test that failed at its start passes (step 3's check). |
+| off_task | The agent stopped without changing the code, or tried to change the tests. | Put the names of the failing tests in each session's first message. |
+
+The brief asks for the six failure modes from the chapter's summary, which the brief does not list, so these six are mine (see NOTES.md). The classification is a rule of thumb, so I will read each stall's log before I write up the failure log.
 
 #### Step 9 · Run a ratchet loop
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step9`
+Status: not run yet. Needs: one H100 80 GB, after `./run.sh setup`. Run: `./run.sh step9` (3 hours of experiments) or `./run.sh step9 --hours 8`.
 
-Check: Autoresearch needs a single NVIDIA GPU and `uv`; its README says to run `uv run prepare.py` once, then `uv run train.py` for a manual baseline before you start the agent.
+In order, it checks for an NVIDIA GPU with `nvidia-smi` and uses only the first one; clones autoresearch at commit `228791f` and runs `uv sync` and `uv run prepare.py` once; runs `uv run train.py` by hand for the baseline, and stops if that prints no val_bpb; makes the branch `autoresearch/flab` and a `results.tsv` holding that baseline; then starts vLLM with sleep mode and gives this lab's loop autoresearch's `program.md`, with a short preface (the setup is done, nobody will answer questions), in sessions of up to 40 steps (model replies) until the time is up. Each new session sees the current `results.tsv` and git log.
+
+The model and the training share one GPU. When a command runs `train.py`, the shell puts vLLM to sleep (its weights go to CPU memory and its KV cache is freed) and wakes it when training ends; the agent is waiting for that command's output anyway. The shell also records each training run itself: the commit, whether `train.py` had uncommitted changes, and val_bpb. The agent runs on the GPU machine, not in a container, because it needs the GPU, so the loop's denylist is on.
+
+The result, `results/step9_ratchet.json`, lists every training run with a status (kept, reverted, crash, uncommitted or baseline). Kept and reverted come from the branch's history at the end, not from the agent's `results.tsv`, which is recorded next to them. Each kept change has its diff and a label: hyperparameter if every changed line sets a module-level constant such as `MATRIX_LR = 0.04`, structural if any other line changed. It also has the manual baseline's val_bpb and the best kept one.
+
+Check: Autoresearch needs a single NVIDIA GPU and `uv`; its README says to run `uv run prepare.py` once, then `uv run train.py` for a manual baseline before you start the agent. Tests check that the baseline runs before any agent and must print val_bpb, that the step stops without `nvidia-smi`, and that vLLM sleeps while training runs and wakes after it.
+
+Not done: vLLM's sleep mode has not been tried with this FP8 model. Whether a 30B model with 3B active parameters can follow `program.md` for hours is what the step will show. The hyperparameter rule is crude: a change to `WINDOW_PATTERN` counts as a hyperparameter although it changes the attention pattern, so I will read the kept diffs before judging. autoresearch downloads its data from the main branch of `karpathy/climbmix-400b-shuffle` and its attention kernel without a revision; the step records the dataset's revision, but not the kernel's.
 
 ### Tier 2 · Stretch
 
@@ -133,11 +212,13 @@ The course's success criteria for the whole lab. None is met yet: the first is p
 
 ## Tests
 
-`./run.sh test` runs the 36 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and a `RecordingShell` that records commands without running them, so the guardrail tests never execute a dangerous command. They cover the loop's stop conditions, the budgets, the done check, the log, compaction, the denylist, the ablation maths and the research agent's citation check.
+`./run.sh test` runs the 71 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and a `RecordingShell` that records commands without running them, so the guardrail tests never execute a dangerous command. They cover the loop's stop conditions, the budgets, the done check, the log, compaction, the denylist, the ablation maths and the research agent's citation check.
+
+The 26 tests in `tests/test_tier1.py` run Tier 1 on a CPU with a scripted server (`solution/fakeserver.py`) in place of vLLM: the four smoke runs end to end, and each check listed under the Tier 1 steps. They show that the harness code works. They say nothing about how the real model does, and they don't exercise vLLM, Docker or Harbor.
 
 ## Results
 
-Only step 1: `results/step1_run.json` and `results/step1_log.jsonl`. Each result file records the date, hardware, OS, Python version and package versions. Nothing was measured with a real model.
+Only step 1: `results/step1_run.json` and `results/step1_log.jsonl`. Each result file records the date, hardware, OS, Python version and package versions. Nothing was measured with a real model. Tier 1 has no results yet; its smoke runs write to `outputs/smoke/`, which git ignores, never to `results/`.
 
 ## Links
 
@@ -147,4 +228,5 @@ Only step 1: `results/step1_run.json` and `results/step1_log.jsonl`. Each result
 - Terminal-Bench 2.0: https://github.com/laude-institute/terminal-bench
 - mini-SWE-agent: https://github.com/SWE-agent/mini-swe-agent
 - Qwen3-Coder-30B-A3B: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct
-- autoresearch: https://github.com/karpathy/autoresearch
+- autoresearch: https://github.com/karpathy/autoresearch (step 9 uses commit [228791f](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117))
+- Qwen3-Coder-30B-A3B-Instruct-FP8, the build step 6 serves: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8

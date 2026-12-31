@@ -85,6 +85,14 @@ The model card of `google/gemma-scope-2-4b-it` loads an SAE with `SAE.from_pretr
 
 The natural-language autoencoder checkpoints for Qwen2.5-7B are "layer 20". The quick start in the repo's README builds a test vector with `output_hidden_states=True` and takes `hidden_states[20]`, the output of block 19. The data pipeline the checkpoints were trained on hooks `model.model.layers[20]` and says that equals `hidden_states[21]` ([nla/datagen/extractors.py at 0577769](https://github.com/kitft/natural_language_autoencoders/blob/0577769b55ad4fdd96d159e983361b97fa4e7331/nla/datagen/extractors.py)), and the model card says "residual stream output of block 20". Lab 20's step 9 follows the pipeline.
 
+### Lab 10 Tier 1: the six failure modes are not in the brief, and mini-SWE-agent can't reach localhost (2026-12-31)
+
+Step 8 asks me to sort every stall into "the six failure modes from the summary". The summary is in the course chapter, and the brief does not list the six, so `labs/10-loops/solution/failures.py` uses six of my own that a log can tell apart: regression, tool_error, loop, budget, early_stop and off_task, each with a one-line fix. They are in one dictionary, so a reader with the chapter can swap in its six.
+
+Step 6's check says to point the loop at `http://localhost:8000/v1` and keep everything else identical to Tier 0. That works for my loop, which runs on the host and only sends its shell commands into the task's container. Harbor runs mini-SWE-agent inside each task's container, where `localhost` is the container itself, so step 6 gives mini-SWE-agent the host's address on Docker's default bridge (usually `172.17.0.1`) instead, with vLLM listening on all interfaces and a random API key. The two agents still reach the same server.
+
+autoresearch's `program.md` starts with a setup the agent does "with the user" (agree on a tag, make a branch, check the data). Nobody answers during an unattended run, so step 9's harness does that setup itself, runs the manual baseline that the brief's check asks for, and tells the agent to go straight to the experiment loop.
+
 ## Decisions that differ from my plan
 
 ### Labs require Python 3.12 or 3.13 (2026-12-24)
@@ -378,6 +386,16 @@ Step 7 keeps step 4's task even though step 4's probe was already at 100% on it,
 
 Steps 6 to 8 need a Hugging Face token on the rented machine for the gated Gemma weights. `gpu/gcp.sh hf-token` copies it from `HF_TOKEN` over ssh's standard input into the VM's token file.
 
+### Lab 10's Tier 1: one H100 for about 9 hours, Qwen3-Coder in FP8, and autoresearch sharing the GPU (2026-12-31)
+
+The brief asks for one H100 for about 15 GPU-hours. I sized Tier 1 at about 9 to 10 hours on one spot H100 (`a3-highgpu-1g`, $6.59 an hour on spot in us-central1, the price in `gpu/README.md`), so about $60 to $66 if nothing is preempted. This is an estimate, not a measurement. I scaled two steps: step 7 runs 3 hours by default instead of 8, and step 9 runs 3 hours of experiments instead of 8 (about 30 five-minute training runs instead of about 100). Both take `--hours 8` for the full night. Step 6 runs 8 Harbor trials at once instead of step 2's 4, to halve its wall-clock time; the tasks, agents and variant are the same.
+
+Why an H100 and not something cheaper. The model is Qwen3-Coder-30B-A3B-Instruct, the brief's example, in Qwen's own FP8 build: 31 GB of weights. An A100 40 GB would leave about 5 GB for the KV cache, about 50,000 tokens at 96 KiB a token (48 layers x 4 KV heads x 128 dimensions x 2 for K and V x 2 bytes), shared by up to 8 agents at once, each of whose conversations grows with every step. The project has no A100 80 GB quota. An L4 has 24 GB. Step 9 also wants an H100: autoresearch says it was tested on one, its `train.py` loads a Hopper-only Flash Attention 3 kernel when it finds compute capability 9.0, and its five-minute budget and the reference val_bpb in `program.md` come from an H100.
+
+autoresearch's training (about 45 GB at its defaults, by `program.md`'s example output) and the 31 GB model don't fit on one 80 GB GPU together with a usable KV cache. Step 9 uses vLLM's sleep mode instead: while a command runs `train.py`, the shell puts vLLM to sleep (weights to CPU memory, KV cache dropped) and wakes it afterwards. The agent is waiting for that command's output anyway, so the two never need the GPU at the same time. This is not tested on a GPU yet.
+
+I use vLLM 0.36.0, not the 0.35.0 the brief lists, because the other Tier 1 labs pin 0.36.0 with torch 2.14.0 and transformers 5.27.1.
+
 ### Ubuntu's unattended upgrades replace the NVIDIA libraries on a running VM; gcp.sh turns them off (2026-12-31)
 
 On the second machine for lab 20's step 8, Ubuntu's unattended upgrades replaced the NVIDIA driver's user-space libraries in the background while the VM was running. CUDA then failed with "Driver/library version mismatch" (the kernel module still loaded was the old version) until the VM was rebooted. `gpu/gcp.sh setup` now turns off `unattended-upgrades` and the apt-daily timers on each new VM, and reboots it if `nvidia-smi` already fails.
@@ -459,6 +477,15 @@ On the second machine for lab 20's step 8, Ubuntu's unattended upgrades replaced
 - litellm 1.115.0: its price table has `claude-haiku-5-5` at $1e-07 per input token and $5e-07 per output token, the same as [the model's page](https://platform.claude.com/docs/en/models/haiku-5-5/overview) ($0.10 and $0.50 per million tokens), and flags `supports_sampling_params: False`, so the lab sends no temperature. I did not call the API. I checked offline, with `AnthropicConfig().transform_request` on the installed package, that `reasoning_effort="low"` becomes `thinking: {type: adaptive}` and `output_config: {effort: low}` in the request body, which means thinking tokens are billed as output and `max_tokens` has to leave room for them (the lab uses 2,000).
 - Box2D 2.3.10 installs from a prebuilt wheel on macOS arm64 and on manylinux x86_64 for Python 3.12 and 3.13, so `gymnasium[box2d]` needs no SWIG and no compiler here, which the brief's setup line could not promise.
 - No error in the brief's setup line or links: `pip install torch "gymnasium[box2d]" minigrid matplotlib` resolves to the versions the brief lists (the lab pins them).
+
+## Checked for lab 10 Tier 1 (2026-12-31)
+
+- vLLM v0.36.0: `--enable-auto-tool-choice`, `--tool-call-parser`, `--api-key`, `--host` and `--port` are in [vllm/entrypoints/common/cli_args.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/common/cli_args.py); `--revision`, `--max-model-len`, `--gpu-memory-utilization`, `--enable-sleep-mode` and `--sleep-mode-offload-cudagraph` are in [vllm/engine/arg_utils.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/engine/arg_utils.py); the `qwen3_coder` tool parser is registered in [vllm/tool_parsers/__init__.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/tool_parsers/__init__.py).
+- vLLM v0.36.0's `/sleep?level=1`, `/wake_up` and `/is_sleeping` routes are in [vllm/entrypoints/serve/dev/sleep/api_router.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/serve/dev/sleep/api_router.py), and [vllm/entrypoints/launchers/api_server/routers.py](https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/launchers/api_server/routers.py) adds them only when `VLLM_SERVER_DEV_MODE` is set. [docs/features/sleep_mode.md](https://github.com/vllm-project/vllm/blob/v0.36.0/docs/features/sleep_mode.md) says level 1 moves the weights to CPU memory and drops the KV cache.
+- Harbor 0.31.0's mini-SWE-agent passes `OPENAI_BASE_URL` (or `OPENAI_API_BASE`) from the host to LiteLLM inside the container and sets `MSWEA_COST_TRACKING=ignore_errors`, in `harbor/agents/installed/mini_swe_agent.py` of the installed wheel. `harbor jobs resume -p <job dir>` exists in 0.31.0's CLI.
+- On the Hugging Face API, with my token: `Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8` (revision `dcaee4d4dfc5ee71ad501f01f530e5652438fde0`, 31.2 GB, block FP8 with 128 x 128 blocks), the `karpathy/climbmix-400b-shuffle` dataset, and the `varunneal/flash-attention-3` and `kernels-community/flash-attn3` kernel repos are all public, not gated. The FP8 config has 48 layers, 4 KV heads and a head size of 128.
+- autoresearch at [commit 228791f](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117): the README asks for one NVIDIA GPU and uv, and says to run `uv run prepare.py` once and `uv run train.py` once by hand before the agent, as the brief's check says. `prepare.py` downloads the dataset from its `main` branch, and `train.py` loads its attention kernel with `kernels.get_kernel` without a revision, so neither is pinned; step 9 records the dataset's revision at download time. The Hopper kernel repo has builds for torch 2.9 with CUDA 12.8 on x86_64, which matches autoresearch's lock (torch 2.9.1, cu128).
+- `python:3.12.13-slim-bookworm` on Docker Hub has the digest `sha256:4766d8b5...` that `overnight.py` pins for step 7's sandbox.
 
 ## Open questions and known gaps
 

@@ -76,7 +76,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 07 Post-training | one H100 | 8 to 12 GPU-hours | not written |
 | 08 Thinking | one H100 | about 15 GPU-hours | not written |
 | 09 RL | one or two H100s | about 20 GPU-hours | not written |
-| 10 Loops | one H100 | about 15 GPU-hours | not written |
+| 10 Loops | one H100 | about 15 GPU-hours | written, not run; sized for one spot H100 for about 9 to 10 hours |
 | 14 Computer use | one H100 | about 10 GPU-hours | not written |
 | 15 Images | one GPU | about 4 h | ran on one L4: 0.88 machine-hours, $0.45 |
 | 16 Diffusion LM | one H100 | about 6 GPU-hours | not written |
