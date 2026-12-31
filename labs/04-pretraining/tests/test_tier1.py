@@ -130,6 +130,29 @@ def test_chunks_keep_every_word_in_order_and_respect_the_limit(rewrite):
     assert " ".join(pieces).split() == text.split()
 
 
+def test_chunks_keep_fineweb_line_breaks(rewrite):
+    # FineWeb separates paragraphs, list items and headings with single line breaks and has no
+    # blank lines. The first run of step 8 lost every one of them; the chunks must keep them.
+    lines = ["How to repot a plant"] + [
+        f"- step {i}: " + " ".join(f"word{i}_{j}" for j in range(12)) for i in range(60)
+    ]
+    text = "\n".join(lines)
+    pieces = rewrite.chunks(text, max_words=100)
+    assert len(pieces) > 1
+    assert all(len(c.split()) <= 100 for c in pieces)
+    assert all("\n" in c for c in pieces)  # every chunk here holds several lines
+    # Joined back at the chunk boundaries, the chunks are the page, character for character.
+    assert "\n".join(pieces) == text
+
+
+def test_a_line_longer_than_a_chunk_is_cut_at_words_and_keeps_its_neighbours(rewrite):
+    text = "Short heading\n" + " ".join(f"w{i}" for i in range(250)) + "\nA closing line."
+    pieces = rewrite.chunks(text, max_words=100)
+    assert all(len(c.split()) <= 100 for c in pieces)
+    assert " ".join(pieces).split() == text.split()
+    assert pieces[0] == "Short heading" and pieces[-1].endswith("\nA closing line.")
+
+
 def test_both_prompts_take_the_text_and_styles_alternate(rewrite):
     for p in rewrite.PROMPTS.values():
         assert "{text}" in p
@@ -241,3 +264,40 @@ def test_the_tokenizer_trainer_takes_a_vocabulary_size(twins, tmp_path):
     texts = [f"page {i} says hello world number {i * 7}" for i in range(300)]
     twins.train_tokenizer(iter(texts), tmp_path / "tok.json", vocab=300)
     assert Tokenizer.from_file(str(tmp_path / "tok.json")).get_vocab_size() <= 300
+
+
+# ---- step 8's training settings and its check against step 6 ---------------------------------
+
+
+def needs_step6_results(step8):
+    if not (step8.OUT / "step6_scaling.json").exists():
+        pytest.skip("needs step 6's committed result files (the solution's results/)")
+
+
+def test_step8_trains_model_a_with_step6s_learning_rate_batch_and_warmup(step8, scaling):
+    needs_step6_results(step8)
+    mult = step8.lr_multiplier()
+    ref = scaling.plan_run(scaling.LADDER[0], mult)
+    plan = step8.the_plan(40_000_000)
+    assert plan.size == scaling.LADDER[0]
+    assert (plan.peak_lr, plan.batch_seqs, plan.warmup) == (ref.peak_lr, ref.batch_seqs, ref.warmup)
+    assert abs(plan.tokens - 40_000_000) <= plan.batch_seqs * scaling.BLOCK / 2
+    assert plan.warmup <= plan.steps // 4
+
+
+def fake_run(scaling, mult, tokens, val_loss):
+    return {
+        "training": {"tokens": tokens, "learning_rate_multiplier": mult},
+        "curve": [{"tokens": tokens, "val_loss": val_loss}],
+    }
+
+
+def test_step8_check_catches_a_run_far_worse_than_step6(step8, scaling):
+    needs_step6_results(step8)
+    mult = step8.lr_multiplier()
+    good = step8.check_against_step6(fake_run(scaling, mult, 40_000_000, 4.6))
+    bad = step8.check_against_step6(fake_run(scaling, mult, 40_000_000, 6.26))
+    assert good["done"] and good["passed"]
+    assert bad["done"] and not bad["passed"]
+    # Step 6's model A, read off its curve at 40 M tokens, is between its losses at 36 M and 45 M.
+    assert 4.6 < good["step6_val_loss_at_these_tokens"] < 4.86

@@ -18,9 +18,9 @@ STEPS=(
     "step4|0|Mac with Apple silicon (MLX), about 80 minutes|Train two twins"
     "step5|0|laptop CPU|Check for leaks"
     "plan|1|laptop CPU, a second (prints estimates, trains nothing)|Tier 1's sizes, tokens and GPU-hours"
-    "step6|1|one NVIDIA GPU (an A100 40GB: about 2 h of training plus the data step, an estimate)|Fit a scaling law"
-    "step7|1|one NVIDIA GPU, after step 6 (an A100 40GB: about 3.5 h, an estimate)|Test the prediction"
-    "step8|1|one NVIDIA GPU, after step 6 (an A100 40GB: about 1 h, mostly vLLM, an estimate)|Try rewriting"
+    "step6|1|one NVIDIA GPU (on an A100 40GB: 37 min for the data, 2 h of training)|Fit a scaling law"
+    "step7|1|one NVIDIA GPU, after step 6 (on an A100 40GB: 2.7 h)|Test the prediction"
+    "step8|1|one NVIDIA GPU, after step 6 (on an A100 40GB: 1.1 h of vLLM, then 3 min of training)|Try rewriting"
 )
 
 # shellcheck source-path=SCRIPTDIR

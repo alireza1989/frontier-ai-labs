@@ -1,0 +1,39 @@
+{
+  "what": "The rented GPU time behind Tier 1 (steps 6 to 8), written by hand from the command log (gpu/gcp.sh does not log it). The cost is the hours times the us-central1 list price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ. The boot disk, and the snapshot that carried it from the first machine to the second, cost a few cents more, which is not counted here.",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100 40 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot",
+      "termination_action": "STOP",
+      "created": "09:14:10",
+      "stopped": "10:30:56",
+      "timezone": "UTC-5",
+      "hours": 1.28,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 2.82,
+      "note": "Google took the spot machine back at 10:30:56. By then step 6 had built the corpus (31 GB) and was training model B, after the learning-rate sweep. A spot machine can't be switched to on demand, and on-demand A100s were out of stock in us-central1-a, so I deleted the VM keeping its boot disk (10:36:09), made a snapshot of the disk and created the next machine from it. Billing for the machine stopped when it was taken back.",
+      "code_commit": "b882b88"
+    },
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100 40 GB)",
+      "zone": "us-central1-b",
+      "provisioning": "on demand",
+      "termination_action": "STOP",
+      "created": "10:46:04",
+      "deleted": "16:36:34",
+      "timezone": "UTC-5",
+      "hours": 5.84,
+      "price_per_hour_usd": 3.673,
+      "cost_usd": 21.46,
+      "note": "Made from the snapshot, so the corpus and the finished models were there. Step 6 resumed model B from its checkpoint and finished; then step 7, then step 8. Step 8's first attempt failed before generating anything (vLLM forked its engine process after the parent had used CUDA); run.sh then set VLLM_WORKER_MULTIPROC_METHOD=spawn (commit f04044a) and step 8 ran again. The old disk was deleted at 10:50:34 and the snapshot at 16:36.",
+      "code_commit": "b882b88 (steps 6 and 7), f04044a (step 8)"
+    }
+  ],
+  "total_hours": 7.12,
+  "total_cost_usd": 24.28
+}

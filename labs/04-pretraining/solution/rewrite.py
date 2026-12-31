@@ -11,7 +11,6 @@ GPU), and a stand-in that only reformats the text checks the rest of the code.
 from __future__ import annotations
 
 import json
-import re
 import time
 from pathlib import Path
 
@@ -38,27 +37,47 @@ PROMPTS = {
 
 
 def chunks(text: str, max_words: int = MAX_WORDS) -> list[str]:
-    """Cut a page into pieces of at most `max_words` words, at paragraph breaks where it can.
-    A paragraph longer than `max_words` is cut at word boundaries."""
+    """Cut a page into pieces of at most `max_words` words, at line breaks, keeping them.
+
+    FineWeb's text separates paragraphs with single line breaks, so each line is a paragraph
+    (or a list item or a heading). Whole lines are packed into a chunk until the next one would
+    pass `max_words`, and a chunk's lines are joined with the same line breaks the page had, so
+    the original text in step 8's mixes is formatted like the validation pages and the rewrites.
+    Only a single line longer than `max_words` is cut, at word boundaries. Chunks that are only
+    whitespace are dropped.
+
+    The first run of step 8 (31 December 2026) used a version that looked for paragraphs at
+    blank lines and joined their words with spaces. FineWeb has no blank lines, so every chunk
+    lost all of its line breaks; the README describes what that did to the result.
+    """
+    # BEGIN SOLUTION
     out, current, n = [], [], 0
-    for para in re.split(r"\n\s*\n", text):
-        words = para.split()
-        while len(words) > max_words:
-            if current:
-                out.append("\n\n".join(current))
-                current, n = [], 0
-            out.append(" ".join(words[:max_words]))
-            words = words[max_words:]
-        if not words:
-            continue
-        if n + len(words) > max_words and current:
-            out.append("\n\n".join(current))
-            current, n = [], 0
-        current.append(" ".join(words))
+
+    def flush() -> None:
+        nonlocal current, n
+        if current:
+            out.append("\n".join(current))
+        current, n = [], 0
+
+    for line in text.split("\n"):
+        words = line.split()
+        if len(words) > max_words:
+            # A line too long for one chunk: its full pieces become chunks of their own, and the
+            # rest carries on as a shorter line.
+            flush()
+            while len(words) > max_words:
+                out.append(" ".join(words[:max_words]))
+                words = words[max_words:]
+            if not words:
+                continue
+            line = " ".join(words)
+        if n + len(words) > max_words:
+            flush()
+        current.append(line)
         n += len(words)
-    if current:
-        out.append("\n\n".join(current))
-    return out
+    flush()
+    return [c for c in out if c.strip()]
+    # END SOLUTION
 
 
 def style(i: int) -> str:

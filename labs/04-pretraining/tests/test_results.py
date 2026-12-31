@@ -17,9 +17,14 @@ def test_results_record_no_home_paths():
     """Result files are published; they must not name my home folder, user name or machine."""
     home = str(Path.home())
     # Whole words of five letters or more: a short login such as "pi" or "test" is
-    # also an ordinary word, and these files name dataset splits such as "test".
+    # also an ordinary word, and these files name dataset splits such as "test". "runner" is
+    # the user name on GitHub's CI machines, and an ordinary word too.
     names = {n for n in (getpass.getuser(), socket.gethostname().split(".")[0]) if len(n) >= 5}
-    for path in sorted(RESULTS.glob("*.json")):
+    names -= {"runner"}
+    # rglob: Tier 1 keeps one file per model in step6_runs/ and step8_runs/.
+    paths = sorted(RESULTS.rglob("*.json"))
+    assert any(p.parent.name == "step6_runs" for p in paths)
+    for path in paths:
         text = path.read_text()
         json.loads(text)
         assert home not in text, path.name

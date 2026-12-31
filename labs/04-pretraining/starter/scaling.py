@@ -179,15 +179,16 @@ def predict(fit: dict, c: float) -> float:
 
 # Peak dense bfloat16 throughput from NVIDIA's data sheets, Google Cloud's spot prices from
 # gpu/README.md, and the share of the peak I assume a small GPT reaches (model FLOPs
-# utilisation). The utilisation is a guess, not a measurement: step 6 records the real
-# tokens per second, and the README will use those.
+# utilisation). The utilisation is a guess. The run of 31 December 2026 on an A100 40GB measured
+# about 27% for model A up to about 46% for F (from the tokens per second in the result files);
+# the README has the numbers. The guesses stay here, so `./run.sh plan` prints the plan I made.
 GPUS = {
     "A100 40GB": {"peak_tflops": 312, "usd_per_hour": 2.20, "assumed_mfu": 0.35},
     "A100 80GB": {"peak_tflops": 312, "usd_per_hour": 3.04, "assumed_mfu": 0.35},
     "H100 80GB": {"peak_tflops": 989, "usd_per_hour": 6.59, "assumed_mfu": 0.25},
 }
-# Output tokens per second I assume vLLM reaches with a 1.5 B model and large batches; also a
-# guess until step 8 has run.
+# Output tokens per second I assume vLLM reaches with a 1.5 B model and large batches; a guess.
+# Step 8 measured 11,706 on the A100 40GB.
 ASSUMED_REWRITE_TOKENS_PER_S = {"A100 40GB": 12_000, "A100 80GB": 12_000, "H100 80GB": 25_000}
 
 

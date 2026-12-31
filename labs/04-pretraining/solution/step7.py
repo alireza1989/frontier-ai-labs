@@ -19,7 +19,7 @@ import time
 
 from flab import results_dir, write_result
 
-from . import scaling, step6
+from . import corpus, scaling, step6
 
 OUT = results_dir(__package__)
 
@@ -42,7 +42,8 @@ def main() -> None:
         sys.exit(f"{s6_path} doesn't exist. Run step 6 first.")
     s6 = json.loads(s6_path.read_text())["result"]
     t0 = time.perf_counter()
-    step6.prepare(args)
+    # The corpus is step 6's; make sure it is there, without rewriting step 6's result file.
+    corpus.prepare(step6.tokens_needed(), args.workers, args.datatrove)
 
     plan = scaling.plan_run(scaling.bigger(), s6["lr_multiplier"])
     if plan.compute != s6["prediction"]["compute_6nd"]:
