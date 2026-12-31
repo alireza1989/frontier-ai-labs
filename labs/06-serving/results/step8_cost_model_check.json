@@ -1,0 +1,1139 @@
+{
+  "result": {
+    "hardware": "H100 SXM 80GB",
+    "compared_with_step4": true,
+    "engines": {
+      "vllm": {
+        "fitted": {
+          "mbu": 0.7809776202213261,
+          "overhead_s": 0.0009848152413799822
+        },
+        "assumed": {
+          "mbu": 0.8,
+          "overhead_s": 0.0005,
+          "mfu": 0.5
+        },
+        "fit_points": 9,
+        "rows": [
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 1,
+            "measured_s": 0.006838328059053654,
+            "repeats_s": [
+              0.006834111070865341,
+              0.0068425450472419675
+            ],
+            "predicted_before_s": 0.006202857743283581,
+            "error_before": -0.09292773179092173,
+            "predicted_after_s": 0.006826578278499959,
+            "error_after": -0.0017182241700349765,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 12.517939419212105,
+            "usd_per_million_output_tokens_at_step4_price": 5.6986067158780465
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 2,
+            "measured_s": 0.00689878734706394,
+            "repeats_s": [
+              0.006895447459999559,
+              0.006902127234128322
+            ],
+            "predicted_before_s": 0.006257881695522388,
+            "error_before": -0.09290120412456482,
+            "predicted_after_s": 0.006882942456744362,
+            "error_after": -0.002296764564908793,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 6.314306752382134,
+            "usd_per_million_output_tokens_at_step4_price": 2.8744947279433086
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 4,
+            "measured_s": 0.007030432312499288,
+            "repeats_s": [
+              0.007030553258063734,
+              0.007030311366934843
+            ],
+            "predicted_before_s": 0.006367929600000001,
+            "error_before": -0.09423356673549577,
+            "predicted_after_s": 0.006995670813233169,
+            "error_after": -0.004944432677961741,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 3.217399231900716,
+            "usd_per_million_output_tokens_at_step4_price": 1.464673398437352
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 8,
+            "measured_s": 0.007254106050402976,
+            "repeats_s": [
+              0.007247766189515635,
+              0.0072604459112903166
+            ],
+            "predicted_before_s": 0.006588025408955225,
+            "error_before": -0.0918211888301177,
+            "predicted_after_s": 0.007221127526210782,
+            "error_after": -0.00454618721632305,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 1.6598805163942922,
+            "usd_per_million_output_tokens_at_step4_price": 0.7556360469169768
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 16,
+            "measured_s": 0.0077213775732401,
+            "repeats_s": [
+              0.007725096227128556,
+              0.007717658919351644
+            ],
+            "predicted_before_s": 0.007028217026865671,
+            "error_before": -0.0897716165023077,
+            "predicted_after_s": 0.007672040952166009,
+            "error_after": -0.006389613848839182,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.8834006633272963,
+            "usd_per_million_output_tokens_at_step4_price": 0.4021550819395886
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 32,
+            "measured_s": 0.008557454909785394,
+            "repeats_s": [
+              0.008554138902441562,
+              0.008560770917129226
+            ],
+            "predicted_before_s": 0.007908600262686567,
+            "error_before": -0.07582332059463914,
+            "predicted_after_s": 0.008573867804076464,
+            "error_after": 0.0019179644490212588,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.4895280195788693,
+            "usd_per_million_output_tokens_at_step4_price": 0.2228503882756613
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 64,
+            "measured_s": 0.010375990059934625,
+            "repeats_s": [
+              0.010371318140879214,
+              0.010380661978990034
+            ],
+            "predicted_before_s": 0.009669366734328359,
+            "error_before": -0.06810177356807512,
+            "predicted_after_s": 0.01037752150789737,
+            "error_after": 0.00014759535754182984,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.2967785351344148,
+            "usd_per_million_output_tokens_at_step4_price": 0.1351040372387321
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 128,
+            "measured_s": 0.013736159925501479,
+            "repeats_s": [
+              0.013712172088500375,
+              0.013760147762502584
+            ],
+            "predicted_before_s": 0.013190899677611941,
+            "error_before": -0.039695246040143295,
+            "predicted_after_s": 0.013984828915539186,
+            "error_after": 0.018103239288590922,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.1964437801845806,
+            "usd_per_million_output_tokens_at_step4_price": 0.0894281245149836
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 256,
+            "measured_s": 0.021321385747708657,
+            "repeats_s": [
+              0.021298639000002645,
+              0.02134413249541467
+            ],
+            "predicted_before_s": 0.020233965564179106,
+            "error_before": -0.051001384074973344,
+            "predicted_after_s": 0.021199443730822814,
+            "error_after": -0.005719235059519878,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.15246086379926221,
+            "usd_per_million_output_tokens_at_step4_price": 0.06940555256415579
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 1,
+            "measured_s": 0.007220547405515075,
+            "repeats_s": [
+              0.007214681456697311,
+              0.007226413354332839
+            ],
+            "predicted_before_s": 0.006588004011940299,
+            "error_before": -0.0876032464092179,
+            "predicted_after_s": 0.007221105608025809,
+            "error_after": 7.730750584178381e-05,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 13.217613167317873,
+            "usd_per_million_output_tokens_at_step4_price": 6.017122837929229
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 2,
+            "measured_s": 0.00763574549206342,
+            "repeats_s": [
+              0.007629781412698133,
+              0.0076417095714287064
+            ],
+            "predicted_before_s": 0.007028174232835822,
+            "error_before": -0.07956934393100279,
+            "predicted_after_s": 0.007671997115796062,
+            "error_after": 0.004747620749057546,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 6.98882816565249,
+            "usd_per_million_output_tokens_at_step4_price": 3.1815606216930914
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 4,
+            "measured_s": 0.008423804070563649,
+            "repeats_s": [
+              0.008425494870970572,
+              0.008422113270156725
+            ],
+            "predicted_before_s": 0.007908514674626865,
+            "error_before": -0.06117062928106598,
+            "predicted_after_s": 0.008573780131336568,
+            "error_after": 0.017803840107938784,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 3.8550603350704473,
+            "usd_per_million_output_tokens_at_step4_price": 1.754959181367427
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 8,
+            "measured_s": 0.00998629362298457,
+            "repeats_s": [
+              0.009981859895161036,
+              0.009990727350808106
+            ],
+            "predicted_before_s": 0.009669195558208955,
+            "error_before": -0.03175332878714665,
+            "predicted_after_s": 0.01037734616241758,
+            "error_after": 0.039158926644511816,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 2.285058158870428,
+            "usd_per_million_output_tokens_at_step4_price": 1.0402389190608927
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 16,
+            "measured_s": 0.013164009826612661,
+            "repeats_s": [
+              0.013171509487902298,
+              0.013156510165323022
+            ],
+            "predicted_before_s": 0.013190557325373135,
+            "error_before": 0.0020166726635835186,
+            "predicted_after_s": 0.013984478224579606,
+            "error_after": 0.062326632141239235,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.506090707593358,
+            "usd_per_million_output_tokens_at_step4_price": 0.6856255118027427
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 32,
+            "measured_s": 0.019282061407138288,
+            "repeats_s": [
+              0.019269455818549698,
+              0.019294666995726878
+            ],
+            "predicted_before_s": 0.020233280859701493,
+            "error_before": 0.04933183400251284,
+            "predicted_after_s": 0.02119874234890366,
+            "error_after": 0.09940228387903627,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.1030276447312615,
+            "usd_per_million_output_tokens_at_step4_price": 0.502137015810893
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 1,
+            "measured_s": 0.004542600877948286,
+            "repeats_s": [
+              0.004538187913381331,
+              0.004547013842515241
+            ],
+            "predicted_before_s": 0.003378939319402985,
+            "error_before": -0.25616636587955777,
+            "predicted_after_s": 0.003933877283477531,
+            "error_after": -0.13400331898533235,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 8.31548327379978,
+            "usd_per_million_output_tokens_at_step4_price": 3.7855007316235723
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 2,
+            "measured_s": 0.00462378169600015,
+            "repeats_s": [
+              0.00461679634399843,
+              0.004630767048001871
+            ],
+            "predicted_before_s": 0.003433961743283582,
+            "error_before": -0.25732615225883915,
+            "predicted_after_s": 0.003990239896137293,
+            "error_after": -0.13701810369008316,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 4.232044635644582,
+            "usd_per_million_output_tokens_at_step4_price": 1.9265757066667293
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 4,
+            "measured_s": 0.004728583828629722,
+            "repeats_s": [
+              0.004726391479838669,
+              0.004730776177420774
+            ],
+            "predicted_before_s": 0.003544006591044776,
+            "error_before": -0.25051416671790716,
+            "predicted_after_s": 0.004102965121456819,
+            "error_after": -0.13230572404892715,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 2.163983849352074,
+            "usd_per_million_output_tokens_at_step4_price": 0.9851216309645255
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 8,
+            "measured_s": 0.004946472747983608,
+            "repeats_s": [
+              0.00494739664919331,
+              0.0049455488467739055
+            ],
+            "predicted_before_s": 0.0037640962865671643,
+            "error_before": -0.239034261716782,
+            "predicted_after_s": 0.004328415572095868,
+            "error_after": -0.12494907126288857,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.1318491461531937,
+            "usd_per_million_output_tokens_at_step4_price": 0.5152575779149592
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 16,
+            "measured_s": 0.005377150201613198,
+            "repeats_s": [
+              0.005374936459676768,
+              0.005379363943549628
+            ],
+            "predicted_before_s": 0.004204275677611941,
+            "error_before": -0.2181219568033237,
+            "predicted_after_s": 0.004779316473373967,
+            "error_after": -0.11118040334076496,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.6151982609137322,
+            "usd_per_million_output_tokens_at_step4_price": 0.2800599063340208
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 32,
+            "measured_s": 0.006428382883261359,
+            "repeats_s": [
+              0.006425476048783954,
+              0.006431289717738764
+            ],
+            "predicted_before_s": 0.005084634459701493,
+            "error_before": -0.20903366335860374,
+            "predicted_after_s": 0.005681118275930165,
+            "error_after": -0.1162445705088554,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.36773475000601,
+            "usd_per_million_output_tokens_at_step4_price": 0.1674058042515979
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 64,
+            "measured_s": 0.008041560652029718,
+            "repeats_s": [
+              0.008038919709018745,
+              0.008044201595040693
+            ],
+            "predicted_before_s": 0.006845352023880598,
+            "error_before": -0.14875329303736495,
+            "predicted_after_s": 0.0074847218810425616,
+            "error_after": -0.06924511237089392,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.23000818010796806,
+            "usd_per_million_output_tokens_at_step4_price": 0.1047078209899703
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 128,
+            "measured_s": 0.011771974987949962,
+            "repeats_s": [
+              0.01177087208333584,
+              0.011773077892564085
+            ],
+            "predicted_before_s": 0.010366787152238807,
+            "error_before": -0.11936721214150847,
+            "predicted_after_s": 0.011091929091267353,
+            "error_after": -0.057768207745830136,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.16835354854728787,
+            "usd_per_million_output_tokens_at_step4_price": 0.07664046216113257
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 256,
+            "measured_s": 0.019090963660505438,
+            "repeats_s": [
+              0.01909207755140253,
+              0.01908984976960835
+            ],
+            "predicted_before_s": 0.017409657408955226,
+            "error_before": -0.08806817096553521,
+            "predicted_after_s": 0.01830634351171694,
+            "error_after": -0.04109903317304442,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.13651199058456037,
+            "usd_per_million_output_tokens_at_step4_price": 0.06214506399904114
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 1,
+            "measured_s": 0.004930031476377499,
+            "repeats_s": [
+              0.004931705503937752,
+              0.004928357448817245
+            ],
+            "predicted_before_s": 0.0037640855880597015,
+            "error_before": -0.23649867022238846,
+            "predicted_after_s": 0.004328404613003381,
+            "error_after": -0.1220330673864547,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 9.024696508146587,
+            "usd_per_million_output_tokens_at_step4_price": 4.108359563647916
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 2,
+            "measured_s": 0.005353900468254858,
+            "repeats_s": [
+              0.005349651908733311,
+              0.005358149027776404
+            ],
+            "predicted_before_s": 0.004204254280597015,
+            "error_before": -0.214730586508751,
+            "predicted_after_s": 0.004779294555188994,
+            "error_after": -0.10732472829349415,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 4.900306123027709,
+            "usd_per_million_output_tokens_at_step4_price": 2.2307918617728575
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 4,
+            "measured_s": 0.0061264042367588,
+            "repeats_s": [
+              0.006125571743999899,
+              0.006127236729517702
+            ],
+            "predicted_before_s": 0.005084591665671642,
+            "error_before": -0.1700528614870398,
+            "predicted_after_s": 0.005681074439560218,
+            "error_after": -0.07269024047198469,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 2.8036808277944787,
+            "usd_per_million_output_tokens_at_step4_price": 1.2763342159914168
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 8,
+            "measured_s": 0.007688869814517735,
+            "repeats_s": [
+              0.007688551915326835,
+              0.007689187713708634
+            ],
+            "predicted_before_s": 0.006845266435820897,
+            "error_before": -0.10971747461557857,
+            "predicted_after_s": 0.007484634208302666,
+            "error_after": -0.026562500229804997,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.759362919363607,
+            "usd_per_million_output_tokens_at_step4_price": 0.8009239390122641
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 16,
+            "measured_s": 0.010787593844756223,
+            "repeats_s": [
+              0.010790904358868241,
+              0.010784283330644205
+            ],
+            "predicted_before_s": 0.010366615976119403,
+            "error_before": -0.03902426015431182,
+            "predicted_after_s": 0.011091753745787565,
+            "error_after": 0.028195342298615644,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.2342056152247136,
+            "usd_per_million_output_tokens_at_step4_price": 0.5618538460810533
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 32,
+            "measured_s": 0.017195557558120873,
+            "repeats_s": [
+              0.01716869291463232,
+              0.017222422201609425
+            ],
+            "predicted_before_s": 0.017409315056716418,
+            "error_before": 0.012430972236465498,
+            "predicted_after_s": 0.01830599282075736,
+            "error_after": 0.06457686869897783,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.9836694818404216,
+            "usd_per_million_output_tokens_at_step4_price": 0.44780097807606445
+          }
+        ],
+        "worst_abs_error_before": 0.25732615225883915,
+        "worst_abs_error_after_held_out": 0.13701810369008316,
+        "within_25_percent_held_out": true,
+        "check_errors_fitted_points": [
+          -0.0017182241700349765,
+          -0.002296764564908793,
+          -0.004944432677961741,
+          -0.00454618721632305,
+          -0.006389613848839182,
+          0.0019179644490212588,
+          0.00014759535754182984,
+          0.018103239288590922,
+          -0.005719235059519878
+        ],
+        "kv_cache_tokens": {
+          "bf16": {
+            "engine": 422912,
+            "cost_model": 362627
+          },
+          "fp8 weights": {
+            "engine": 468480,
+            "cost_model": 418172
+          }
+        }
+      },
+      "sglang": {
+        "fitted": {
+          "mbu": 0.7565106761767457,
+          "overhead_s": 0.0006866832392037588
+        },
+        "assumed": {
+          "mbu": 0.8,
+          "overhead_s": 0.0005,
+          "mfu": 0.5
+        },
+        "fit_points": 9,
+        "rows": [
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 1,
+            "measured_s": 0.006606810618113669,
+            "repeats_s": [
+              0.00659858209448831,
+              0.006615039141739028
+            ],
+            "predicted_before_s": 0.006202857743283581,
+            "error_before": -0.06114188799699871,
+            "predicted_after_s": 0.006717379617057607,
+            "error_after": 0.016735608954916215,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 12.09413388149141,
+            "usd_per_million_output_tokens_at_step4_price": 5.505675515094724
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 2,
+            "measured_s": 0.006790827426588265,
+            "repeats_s": [
+              0.0067897655833348836,
+              0.006791889269841646
+            ],
+            "predicted_before_s": 0.006257881695522388,
+            "error_before": -0.07848023482075595,
+            "predicted_after_s": 0.006775566716297909,
+            "error_after": -0.0022472534393386256,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 6.215493436280093,
+            "usd_per_million_output_tokens_at_step4_price": 2.8295114277451106
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 4,
+            "measured_s": 0.006949161735999951,
+            "repeats_s": [
+              0.006946598223999899,
+              0.006951725248000002
+            ],
+            "predicted_before_s": 0.006367929600000001,
+            "error_before": -0.08364061135444467,
+            "predicted_after_s": 0.006891940914778515,
+            "error_after": -0.00823420484301074,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 3.1802066555721997,
+            "usd_per_million_output_tokens_at_step4_price": 1.4477420283333233
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 8,
+            "measured_s": 0.007184186167996813,
+            "repeats_s": [
+              0.007181905867997556,
+              0.00718646646799607
+            ],
+            "predicted_before_s": 0.006588025408955225,
+            "error_before": -0.08298236503075163,
+            "predicted_after_s": 0.007124689311739725,
+            "error_after": -0.008281641770661041,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 1.6438814877464931,
+            "usd_per_million_output_tokens_at_step4_price": 0.7483527258330015
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 16,
+            "measured_s": 0.007610522215998571,
+            "repeats_s": [
+              0.007603637699998216,
+              0.007617406731998926
+            ],
+            "predicted_before_s": 0.007028217026865671,
+            "error_before": -0.07651317118670242,
+            "predicted_after_s": 0.007590186105662147,
+            "error_after": -0.0026721044573885244,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.8707177326984477,
+            "usd_per_million_output_tokens_at_step4_price": 0.3963813654165923
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 32,
+            "measured_s": 0.008562387637999564,
+            "repeats_s": [
+              0.00855382775200269,
+              0.008570947523996437
+            ],
+            "predicted_before_s": 0.007908600262686567,
+            "error_before": -0.07635573194695278,
+            "predicted_after_s": 0.008521179693506988,
+            "error_after": -0.004812669810660863,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.4898101956112597,
+            "usd_per_million_output_tokens_at_step4_price": 0.222978844739572
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 64,
+            "measured_s": 0.01039108142799887,
+            "repeats_s": [
+              0.010378506336001011,
+              0.01040365651999673
+            ],
+            "predicted_before_s": 0.009669366734328359,
+            "error_before": -0.06945520528073668,
+            "predicted_after_s": 0.010383166869196676,
+            "error_after": -0.0007616684420227449,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.29721018494146073,
+            "usd_per_million_output_tokens_at_step4_price": 0.13530053942706863
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 128,
+            "measured_s": 0.013947087827453346,
+            "repeats_s": [
+              0.013938303792001533,
+              0.013955871862905159
+            ],
+            "predicted_before_s": 0.013190899677611941,
+            "error_before": -0.054218354340103136,
+            "predicted_after_s": 0.014107141220576044,
+            "error_after": 0.01147575716900917,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.19946030551848426,
+            "usd_per_million_output_tokens_at_step4_price": 0.09080135304331606
+          },
+          {
+            "weights": "bf16",
+            "context": 1000,
+            "batch": 256,
+            "measured_s": 0.02162427531400135,
+            "repeats_s": [
+              0.02167109191200143,
+              0.021577458716001273
+            ],
+            "predicted_before_s": 0.020233965564179106,
+            "error_before": -0.06429393492423963,
+            "predicted_after_s": 0.021555089923334787,
+            "error_after": -0.0031994316416128488,
+            "used_in_fit": true,
+            "usd_per_million_output_tokens_measured": 0.1546267082457345,
+            "usd_per_million_output_tokens_at_step4_price": 0.07039152120443148
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 1,
+            "measured_s": 0.006996901177165376,
+            "repeats_s": [
+              0.006992912960628219,
+              0.007000889393702534
+            ],
+            "predicted_before_s": 0.006588004011940299,
+            "error_before": -0.05843975138015767,
+            "predicted_after_s": 0.007124666684680413,
+            "error_after": 0.018260298992360147,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 12.808216321533283,
+            "usd_per_million_output_tokens_at_step4_price": 5.830750980971147
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 2,
+            "measured_s": 0.007518071615079082,
+            "repeats_s": [
+              0.0075135994960303844,
+              0.007522543734127779
+            ],
+            "predicted_before_s": 0.007028174232835822,
+            "error_before": -0.06516263841656778,
+            "predicted_after_s": 0.007590140851543522,
+            "error_after": 0.009586133273842501,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 6.881123881023771,
+            "usd_per_million_output_tokens_at_step4_price": 3.132529839616285
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 4,
+            "measured_s": 0.008332888494000143,
+            "repeats_s": [
+              0.008323115995997795,
+              0.008342660992002492
+            ],
+            "predicted_before_s": 0.007908514674626865,
+            "error_before": -0.05092757687551397,
+            "predicted_after_s": 0.00852108918526974,
+            "error_after": 0.022585288571316475,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 3.8134538316292317,
+            "usd_per_million_output_tokens_at_step4_price": 1.73601843625003
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 8,
+            "measured_s": 0.009949460517998887,
+            "repeats_s": [
+              0.009937193236000895,
+              0.00996172779999688
+            ],
+            "predicted_before_s": 0.009669195558208955,
+            "error_before": -0.02816885993797591,
+            "predicted_after_s": 0.010382985852722175,
+            "error_after": 0.04357274788306631,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 2.2766300282504397,
+            "usd_per_million_output_tokens_at_step4_price": 1.0364021372915508
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 16,
+            "measured_s": 0.013074981528404628,
+            "repeats_s": [
+              0.013046991100806383,
+              0.013102971956002876
+            ],
+            "predicted_before_s": 0.013190557325373135,
+            "error_before": 0.008839461586804154,
+            "predicted_after_s": 0.014106779187627046,
+            "error_after": 0.0789138903929536,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.4959050047254598,
+            "usd_per_million_output_tokens_at_step4_price": 0.6809886212710744
+          },
+          {
+            "weights": "bf16",
+            "context": 8000,
+            "batch": 32,
+            "measured_s": 0.01930538677254203,
+            "repeats_s": [
+              0.019255296758199647,
+              0.01935547678688442
+            ],
+            "predicted_before_s": 0.020233280859701493,
+            "error_before": 0.048063998825405685,
+            "predicted_after_s": 0.02155436585743679,
+            "error_after": 0.11649489913838318,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.1043619690195485,
+            "usd_per_million_output_tokens_at_step4_price": 0.5027444472016154
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 1,
+            "measured_s": 0.004512424165353677,
+            "repeats_s": [
+              0.004513052535432908,
+              0.004511795795274446
+            ],
+            "predicted_before_s": 0.003378939319402985,
+            "error_before": -0.2511919988935374,
+            "predicted_after_s": 0.0037311233615323117,
+            "error_after": -0.17314436214134765,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 8.260243124911314,
+            "usd_per_million_output_tokens_at_step4_price": 3.7603534711280644
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 2,
+            "measured_s": 0.004731395484127244,
+            "repeats_s": [
+              0.004729183579366502,
+              0.004733607388887985
+            ],
+            "predicted_before_s": 0.003433961743283582,
+            "error_before": -0.27421798604582026,
+            "predicted_after_s": 0.003789308844554092,
+            "error_after": -0.19911390682381935,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 4.330541144499796,
+            "usd_per_million_output_tokens_at_step4_price": 1.9714147850530184
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 4,
+            "measured_s": 0.0048893873759989215,
+            "repeats_s": [
+              0.004884533915999782,
+              0.004894240835998062
+            ],
+            "predicted_before_s": 0.003544006591044776,
+            "error_before": -0.2751634676275325,
+            "predicted_after_s": 0.003905679810597653,
+            "error_after": -0.20119239686961665,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 2.2375738060995065,
+            "usd_per_million_output_tokens_at_step4_price": 1.0186223699997754
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 8,
+            "measured_s": 0.005121506456000133,
+            "repeats_s": [
+              0.00511775411599956,
+              0.005125258796000707
+            ],
+            "predicted_before_s": 0.0037640962865671643,
+            "error_before": -0.2650411907306466,
+            "predicted_after_s": 0.0041384217426847746,
+            "error_after": -0.19195225501739233,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.1719002619805858,
+            "usd_per_million_output_tokens_at_step4_price": 0.5334902558333472
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 16,
+            "measured_s": 0.0055405203980026276,
+            "repeats_s": [
+              0.005534484964002331,
+              0.005546555832002923
+            ],
+            "predicted_before_s": 0.004204275677611941,
+            "error_before": -0.24117675315705123,
+            "predicted_after_s": 0.004603905606859017,
+            "error_after": -0.1690481622414498,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.6338893997020367,
+            "usd_per_million_output_tokens_at_step4_price": 0.28856877072930354
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 32,
+            "measured_s": 0.006466408486001456,
+            "repeats_s": [
+              0.00645828703600273,
+              0.006474529936000181
+            ],
+            "predicted_before_s": 0.005084634459701493,
+            "error_before": -0.21368492715720644,
+            "predicted_after_s": 0.005534873335207502,
+            "error_after": -0.14405757891889293,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.36990999932942353,
+            "usd_per_million_output_tokens_at_step4_price": 0.1683960543229546
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 64,
+            "measured_s": 0.008311397769932408,
+            "repeats_s": [
+              0.008290729596773593,
+              0.008332065943091223
+            ],
+            "predicted_before_s": 0.006845352023880598,
+            "error_before": -0.17638979466912608,
+            "predicted_after_s": 0.007396808791904474,
+            "error_after": -0.1100403329674079,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.237726177534091,
+            "usd_per_million_output_tokens_at_step4_price": 0.10822132512932824
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 128,
+            "measured_s": 0.012070924093997746,
+            "repeats_s": [
+              0.012065745467996748,
+              0.012076102719998743
+            ],
+            "predicted_before_s": 0.010366787152238807,
+            "error_before": -0.1411770075338572,
+            "predicted_after_s": 0.011120679705298418,
+            "error_after": -0.07872175993317987,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.17262888406997642,
+            "usd_per_million_output_tokens_at_step4_price": 0.07858674540363116
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 1000,
+            "batch": 256,
+            "measured_s": 0.01976120165332205,
+            "repeats_s": [
+              0.019811788217212467,
+              0.019710615089431626
+            ],
+            "predicted_before_s": 0.017409657408955226,
+            "error_before": -0.11899803896649697,
+            "predicted_after_s": 0.0185684215320863,
+            "error_after": -0.060359695840421224,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.14130459949586838,
+            "usd_per_million_output_tokens_at_step4_price": 0.06432682829857438
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 1,
+            "measured_s": 0.004903323633855715,
+            "repeats_s": [
+              0.004903720763779104,
+              0.004902926503932326
+            ],
+            "predicted_before_s": 0.0037640855880597015,
+            "error_before": -0.23233996588150485,
+            "predicted_after_s": 0.004138410429155118,
+            "error_after": -0.15599892273460014,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 8.975806318641432,
+            "usd_per_million_output_tokens_at_step4_price": 4.0861030282130955
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 2,
+            "measured_s": 0.005457813466268673,
+            "repeats_s": [
+              0.005452862055555728,
+              0.005462764876981618
+            ],
+            "predicted_before_s": 0.004204254280597015,
+            "error_before": -0.2296815736593274,
+            "predicted_after_s": 0.004603882979799705,
+            "error_after": -0.15646018167285802,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 4.9954153809320205,
+            "usd_per_million_output_tokens_at_step4_price": 2.274088944278614
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 4,
+            "measured_s": 0.00628298511399953,
+            "repeats_s": [
+              0.006272015848000592,
+              0.006293954379998468
+            ],
+            "predicted_before_s": 0.005084591665671642,
+            "error_before": -0.19073631826019588,
+            "predicted_after_s": 0.005534828081088878,
+            "error_after": -0.11907668398634819,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 2.8753383264761743,
+            "usd_per_million_output_tokens_at_step4_price": 1.3089552320832354
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 8,
+            "measured_s": 0.00787159820799934,
+            "repeats_s": [
+              0.007851467051998042,
+              0.007891729364000639
+            ],
+            "predicted_before_s": 0.006845266435820897,
+            "error_before": -0.1303841666023371,
+            "predicted_after_s": 0.007396718283667224,
+            "error_after": -0.060328272834038965,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.8011747288442934,
+            "usd_per_million_output_tokens_at_step4_price": 0.8199581466665979
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 16,
+            "measured_s": 0.010979435059056472,
+            "repeats_s": [
+              0.01095021923600143,
+              0.011008650882111514
+            ],
+            "predicted_before_s": 0.010366615976119403,
+            "error_before": -0.05581517442753858,
+            "predicted_after_s": 0.011120498688823918,
+            "error_after": 0.012847986167656922,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 1.2561541152635791,
+            "usd_per_million_output_tokens_at_step4_price": 0.5718455759925246
+          },
+          {
+            "weights": "fp8 weights",
+            "context": 8000,
+            "batch": 32,
+            "measured_s": 0.01721352017512316,
+            "repeats_s": [
+              0.017166497070245312,
+              0.017260543280001005
+            ],
+            "predicted_before_s": 0.017409315056716418,
+            "error_before": 0.011374482360454019,
+            "predicted_after_s": 0.018568059499137302,
+            "error_after": 0.07869043113980334,
+            "used_in_fit": false,
+            "usd_per_million_output_tokens_measured": 0.9846970308512293,
+            "usd_per_million_output_tokens_at_step4_price": 0.44826875456049897
+          }
+        ],
+        "worst_abs_error_before": 0.2751634676275325,
+        "worst_abs_error_after_held_out": 0.20119239686961665,
+        "within_25_percent_held_out": true,
+        "check_errors_fitted_points": [
+          0.016735608954916215,
+          -0.0022472534393386256,
+          -0.00823420484301074,
+          -0.008281641770661041,
+          -0.0026721044573885244,
+          -0.004812669810660863,
+          -0.0007616684420227449,
+          0.01147575716900917,
+          -0.0031994316416128488
+        ],
+        "kv_cache_tokens": {
+          "bf16": {
+            "engine": 363109,
+            "cost_model": 362627
+          },
+          "fp8 weights": {
+            "engine": 408194,
+            "cost_model": 418172
+          }
+        }
+      }
+    },
+    "gpu_price_usd_per_hour": 6.59,
+    "step4_example_price_usd_per_hour": 3.0
+  },
+  "environment": {
+    "date": "2026-12-31T19:33:33+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "50ee91acab02dd7ca62a7d07e4bbe1a567d0cbbb",
+    "packages": {
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "iniconfig": "2.3.1",
+      "kiwisolver": "1.5.1",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "tzdata": "2026.6"
+    }
+  }
+}

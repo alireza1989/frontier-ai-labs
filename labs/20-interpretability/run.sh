@@ -15,10 +15,10 @@ STEPS=(
     "step3|0|laptop CPU|Learn the hooks"
     "step4|0|laptop and an API key for the judge|Race a probe against a judge"
     "step5|0|laptop (MPS helps)|Steer"
-    "step6|1|one rented GPU|Use real dictionaries"
-    "step7|1|one rented GPU|Replicate the reality check"
-    "step8|1|one rented GPU|Diff your own fine-tune"
-    "step9|1|one rented GPU|Read an agent's mind"
+    "step6|1|one NVIDIA GPU, 24 GB or more (sized for an L4), Gemma licence|Use real dictionaries"
+    "step7|1|one NVIDIA GPU, 24 GB or more (sized for an L4), Gemma licence|Replicate the reality check"
+    "step8|1|one NVIDIA GPU, 24 GB or more (sized for an L4), Gemma licence|Diff your own fine-tune"
+    "step9|1|one NVIDIA GPU, 24 GB or more (sized for an L4)|Read an agent's mind"
     "step10|2|not stated|Interpret experts"
     "step11|2|not stated|Train your own dictionary"
 )
@@ -26,11 +26,21 @@ STEPS=(
 # shellcheck source-path=SCRIPTDIR
 source ../../scripts/lab.sh
 
+# Tier 1 steps run in their own environment (tier1/: the CUDA build of torch, peft, sae-lens), on
+# Linux with an NVIDIA GPU. The lab's main environment keeps the CPU build of torch.
+run_tier1() {
+    local pkg
+    pkg=$(code_package)
+    echo "== $LAB $1 ($pkg, tier1 environment)"
+    uv run --project tier1 python -m "$pkg.$1" "${@:2}"
+}
+
 # A written step gets its own line above the last one, for example:
 #   step1 | step2) run_step "$1" "${@:2}" ;;
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
     step2 | step3 | step4 | step5) run_step "$1" "${@:2}" ;;
+    step6 | step7 | step8 | step9) run_tier1 "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac

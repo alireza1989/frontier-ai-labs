@@ -4,20 +4,24 @@
     "forty_example_tools_all_loaded_chars": 8180,
     "forty_example_tools_code_style_index_chars": 899,
     "note": "characters, not tokens: about 4 per token; the forty tools are made-up stand-ins for an MCP server with many tools, not GitHub's",
-    "rewrite": "not run yet"
+    "rewrite": {
+      "reply": "```json\n[\n {\n  \"type\": \"function\",\n  \"function\": {\n   \"name\": \"bash\",\n   \"description\": \"Run one shell command in the task environment and get back its stdout and stderr as plain text. Use it to inspect files, run tests, or make edits. Keep the command on a single line. Multi-line heredocs have broken on quoting, so write file contents another way.\",\n   \"parameters\": {\n    \"type\": \"object\",\n    \"properties\": {\n     \"command\": {\n      \"type\": \"string\",\n      \"description\": \"The shell command to run, as a single line. Quote carefully. Pipes, redirects, and && are allowed.\"\n     }\n    },\n    \"required\": [\n     \"command\"\n    ]\n   }\n  }\n },\n {\n  \"type\": \"function\",\n  \"function\": {\n   \"name\": \"explore\",\n   \"description\": \"Send a question to a read-only helper that searches the environment and reports back in prose. Use it to locate files or understand code without filling your own context. It cannot edit files or change state. Output is a text summary of what it found.\",\n   \"parameters\": {\n    \"type\": \"object\",\n    \"properties\": {\n     \"question\": {\n      \"type\": \"string\",\n      \"description\": \"A specific, self-contained question about the environment, such as where a function is defined or what a module does. The helper has no prior context, so include the needed details.\"\n     }\n    },\n    \"required\": [\n     \"question\"\n    ]\n   }\n  }\n }\n]\n```",
+      "cost_usd": 0.0
+    },
+    "model": "openai/anthropic/claude-haiku-5-5"
   },
   "environment": {
-    "date": "2026-12-28T04:01:02+00:00",
+    "date": "2026-12-31T03:14:28+00:00",
     "hardware": {
       "machine": "arm64",
-      "cpu": "Apple M1 Pro",
-      "cpu_count": 10,
-      "ram_gib": 16.0,
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
       "nvidia_gpus": []
     },
-    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "8cf423eb44169b86f20fd0d23d1da4731d1126df-dirty",
+    "git_commit": "bab09911d1d0e839240fa542aefbfbfec3d06285",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",
