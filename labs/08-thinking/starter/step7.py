@@ -16,6 +16,9 @@ Both use LoRA, TRL's GRPOTrainer with vLLM in colocate mode, and the original GR
 (loss averaged per completion, rewards scaled by the group's standard deviation). Each stage runs
 in its own process on a GPU, resumes from its last checkpoint if interrupted, and is skipped once
 finished. Writes step7_reward_check.json, step7_countdown.json and step7_gsm8k.json.
+
+The reward check passes on hand-made replies, but in the GPU run no model reply ever contained
+"</think>", so the format reward stayed at 0 (tasks.py and think_token.py say why).
 """
 
 from __future__ import annotations

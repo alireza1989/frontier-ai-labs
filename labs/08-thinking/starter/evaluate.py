@@ -187,6 +187,8 @@ def eval_path(root: Path, label: str, kind: str) -> Path:
 def evaluate(label: str, model: Path, cfg: dict, root: Path, kind: str) -> dict:
     """Score one model, reusing a saved run made with the same settings. `label` names the model
     in <root>/evals/ ("base", "gsm8k", "gsm8k-step-00100")."""
+    from .train import shown
+
     problems = eval_problems(cfg)
     want = settings(cfg, kind, [p["prompt"] for p in problems])
     path = eval_path(root, label, kind)
@@ -201,7 +203,7 @@ def evaluate(label: str, model: Path, cfg: dict, root: Path, kind: str) -> dict:
     summary, items = score(problems, replies)
     record = {
         "label": label,
-        "model": str(model),
+        "model": shown(model),
         "settings": want,
         "summary": summary,
         "seconds": seconds,

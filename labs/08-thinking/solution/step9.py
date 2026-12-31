@@ -14,9 +14,11 @@ changes only three settings, which tier1_config.check enforces:
   model rarely picks can gain more per step (DAPO's clip-higher). It only matters because each
   rollout feeds 4 optimizer steps; with one, the ratio is always 1.
 
-Side effect to keep in mind when reading the result: with dr_grpo the loss is divided by 1,024
-for every reply, not by its length, so at the same learning rate the updates are smaller whenever
-replies are shorter than 1,024 tokens. A slower rise in reward can come from that alone.
+With dr_grpo the loss is divided by 1,024 for every reply, not by its length, and without the
+division by the standard deviation the advantages are smaller too, so the gradients are smaller.
+AdamW rescales each update by the gradient's running size, so this changes the gradient norm much
+more than the size of the steps the weights take (in the run the gradient norm was about 14 times
+smaller on average while the reward rose as fast).
 
 Compares, from both runs' rollout records and training logs: reward and length at the start and
 end, the length's slope over the run (tokens per 100 steps, least squares), how jumpy the reward

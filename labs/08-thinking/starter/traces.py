@@ -18,7 +18,8 @@ in thinking mode, on GSM8K train questions:
 
 The first `keep` kept traces (in question order) are written to <root>/data/traces.jsonl, with a
 report of how many passed each filter and how long the teacher took (that time counts toward
-distillation's GPU-hours).
+distillation's GPU-hours). In the GPU run 899 of 3,000 passed, below the 1,000 I first required,
+so tier1.toml's min_keep is 800 and the SFT data is 899 traces, under the brief's 1,000 to 2,000.
 """
 
 from __future__ import annotations

@@ -13,6 +13,8 @@
 # ./run.sh step7 --smoke (or step8 ... step12) runs one step with tiny random models on a laptop
 # CPU, in this lab's main environment.
 #   ./run.sh trace-lengths  measures the brief's trace datasets on a laptop (step 11's choice)
+#   ./run.sh think-token    checks the base model's </think> row on a laptop (why the format
+#                           reward stayed at 0 in every run)
 set -euo pipefail
 cd "$(dirname "$0")"
 LAB="08-thinking"
@@ -88,6 +90,11 @@ case "${1:-list}" in
         pkg=$(code_package)
         echo "== $LAB trace lengths ($pkg)"
         uv run python -m "$pkg.traces" --measure
+        ;;
+    think-token)
+        pkg=$(code_package)
+        echo "== $LAB the </think> token's embedding ($pkg)"
+        uv run python -m "$pkg.think_token"
         ;;
     *) not_written "$1" ;;
 esac

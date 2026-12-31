@@ -68,6 +68,13 @@ def hub_model(repo: str, revision: str) -> Path:
     return Path(snapshot_download(repo, revision=revision))
 
 
+def shown(path: Path | str) -> str:
+    """A path as result files record it: the home folder written as "~", so a published file
+    doesn't name the machine's user (the Hugging Face cache is under the home folder)."""
+    text, home = str(path), str(Path.home())
+    return "~" + text[len(home) :] if text.startswith(home) else text
+
+
 def model_dir(name: str, cfg: dict, root: Path) -> Path:
     """The folder of a model by name: "base", "teacher", or a finished stage."""
     if name in ("base", "teacher"):
@@ -464,7 +471,7 @@ def train_stage(name: str, cfg: dict, root: Path, stop_after: int | None = None)
     meta = {
         "stage": name,
         "trainer": type(trainer).__name__,
-        "start": str(start),
+        "start": shown(start),
         "settings": settings,
         "lora": cfg["lora"],
         "data": data,

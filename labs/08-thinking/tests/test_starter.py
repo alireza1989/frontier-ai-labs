@@ -27,6 +27,7 @@ MODULES = [
     "evaluate",
     "serve",
     "harbor_math",
+    "think_token",
     "step7",
     "step8",
     "step9",

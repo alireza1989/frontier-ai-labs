@@ -21,7 +21,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [06-serving](../labs/06-serving/) | 2 | the stretch task | One 8×H100 node | 3–4 h, about $150–200 | not written |
 | [07-posttraining](../labs/07-posttraining/) | 1 | 4 to 7 | One H100 | 8–12 GPU-hours, $20–45 | not written |
 | [07-posttraining](../labs/07-posttraining/) | 2 | 8 to 10 | A Tinker account or one 8×H100 node | not given | not written |
-| [08-thinking](../labs/08-thinking/) | 1 | 7 to 12 (step 12 also needs Docker on the VM) | One H100 for about 15 hours; written for one A100 40 GB (`a2-highgpu-1g`) with LoRA | about 15 GPU-hours, $30–60 | written, not run; my estimate before any run: 5 to 7 machine-hours, $11 to $16 on spot |
+| [08-thinking](../labs/08-thinking/) | 1 | 7 to 12 (step 12 also needs Docker on the VM) | One H100 for about 15 hours; ran on one A100 40 GB (`a2-highgpu-1g`) with LoRA | about 15 GPU-hours, $30–60 | ran on 31 December 2026 on one A100 40 GB (spot, no preemption): 4.61 machine-hours with a failed first smoke run and a first full run that stopped at step 11, $10.17 |
 | [08-thinking](../labs/08-thinking/) | 2 | 13 to 15 | One H100 for 20 to 40 more hours | 20–40 more GPU-hours | not written |
 | [09-rl](../labs/09-rl/) | 1 | 6 to 11 | One or two H100s | about 20 GPU-hours, $40–100 | not written |
 | [09-rl](../labs/09-rl/) | 2 | 12 to 14 | One 8×H100 node for a day | about $150–300 | not written |

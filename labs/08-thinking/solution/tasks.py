@@ -17,6 +17,11 @@ Rewards, as the brief asks, are only correctness and format:
   equals the gold answer by the Tier 0 verifier (solution/verifier.py, SymPy).
 - format: 1 if the reply is exactly one reasoning part closed by </think>, then one answer block,
   then nothing else; else 0. It is weighted by tier1.toml's format_weight (0.1).
+
+In the GPU run the format reward was 0 for every reply of every run: Qwen3-1.7B-Base's row for the
+"</think>" token is untrained (think_token.py measures it), so the model writes some other token in
+its place, and LoRA can't change that row. GRPO was in effect trained on correctness alone. The
+answer tags are ordinary text, so correctness was unaffected.
 """
 
 from __future__ import annotations

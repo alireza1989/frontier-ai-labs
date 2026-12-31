@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Tier 0 steps 1 to 5 ran on my M1 Pro (16 GB) with the numbers below. Step 6 (the recursive loop) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`, for $0.19. Tier 1 (steps 7 to 12) is written and has not run yet; it needs a rented GPU (see its section below). Tier 2 is not written.
+Tier 0 steps 1 to 5 ran on my M1 Pro (16 GB) with the numbers below. Step 6 (the recursive loop) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`, for $0.19. Tier 1 (steps 7 to 12) ran on 31 December 2026 on one rented A100 40 GB: 4.61 machine-hours, about $10.17 on spot (`results/gpu_runs.json`). Its format reward never worked, so its GRPO runs used the correctness reward alone; the Tier 1 section says why. Tier 2 is not written.
 
 Where this is smaller or different from the brief:
 - The model is Qwen3-0.6B (pinned revision) run with MLX (mlx-lm 0.32.2), not PyTorch. The brief's helper package `reasoning-from-scratch` is PyTorch only, so I wrote the verifier and the loops myself (`solution/verifier.py`, `solution/loops.py`).
@@ -24,7 +24,7 @@ Where this is smaller or different from the brief:
 | Tier 1 | One rented H100 for about 15 hours. | about 15 GPU-hours, $30 to 60 |
 | Tier 2 | One H100 for 20 to 40 more hours. | one H100, 20 to 40 more GPU-hours |
 
-Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine. I plan Tier 1 for one A100 40 GB rather than an H100, with LoRA instead of full fine-tuning; the Tier 1 section says why.
+Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine. I ran Tier 1 on one A100 40 GB rather than an H100, with LoRA instead of full fine-tuning; the Tier 1 section says why.
 
 ## Setup
 
@@ -115,13 +115,13 @@ Course check: Check that plain prompting on the truncated context really cannot 
 
 ### Tier 1 · One rented GPU
 
-Tier 1 is written and has not run yet. Nothing below is a measurement unless it names a result file; the other numbers are settings from `tier1.toml` or my estimates, and they say so.
+Tier 1 ran on 31 December 2026 on one rented A100 40 GB. Every number in this section comes from a file in `results/`; settings come from `tier1.toml`, and every result file records the config it ran with. Machine time and cost are in `results/gpu_runs.json`: 4.61 hours on one `a2-highgpu-1g` spot machine in us-central1-a, about $10.17 at the spot list price ($2.204 an hour, read on 29 December 2026; the invoice may differ), with no preemption. My estimate before the run was 5 to 7 hours.
 
-**Machine.** The brief asks for one H100 for about 15 hours. I plan to run Tier 1 on one A100 40 GB (`a2-highgpu-1g`, $2.20 an hour on spot, $3.67 on demand; prices in `gpu/README.md`). My Google Cloud project has no quota for the A100 80 GB, and a one-GPU H100 machine is sold only as spot, at $6.59 an hour. To fit in 40 GB, every training run is LoRA (rank 32, alpha 64, on every linear layer) with the base weights in bf16, not full fine-tuning: vLLM holds 35% of the GPU during GRPO, and full fine-tuning of a 1.7B model with fp32 weights, gradients and AdamW state needs about 27 GB by my arithmetic (1.7 billion parameters at 16 bytes each) before activations. I kept the brief's model, Qwen3-1.7B-Base. An L4 (24 GB, $0.51 an hour on spot) would hold the LoRA runs too, but it reads memory about five times slower than an A100, and GRPO spends much of its time generating, so I expect it to take several times longer for a similar cost, with more chances of being reclaimed. Nothing in the code depends on the GPU model.
+The biggest surprise: **the format reward stayed at 0.** Only 2 of the 44,800 replies sampled during GRPO, across all four runs, had a `</think>` and so passed the format check. Qwen3-1.7B-Base's row for the `</think>` token is untrained: it is identical to 25 other rows (special tokens such as `<|im_start|>` and `<think>`), and 1,942 ordinary tokens point the same way (`./run.sh think-token`, `results/step7_think_token.json`). Since the model ties its input and output embeddings, the model can't make `</think>` a likely next token; it writes some other token in that place, often a stray Thai, Hangul or emoji token (you can see them in the samples below). LoRA leaves the embedding matrix as it is, so training couldn't change this. GRPO was therefore trained on correctness alone, which is half of what the brief asks. The answer tags are ordinary text, so correctness, and everything measured from it, is unaffected. The hand-made reward check passed because my hand-made replies contain a literal `</think>`. If I ran it again I would either write the tags as text the tokenizer splits into ordinary tokens or train the embedding and output rows too (NOTES.md).
 
-**What I chose.** The brief gives no batch sizes or training lengths. Mine, all in `tier1.toml`: each GRPO rollout is 32 prompts with 8 replies each (256 replies of up to 1,024 tokens), split into 4 optimizer steps of 64 replies. The Countdown and GSM8K runs are 200 optimizer steps each (50 rollouts), step 9's rerun is 200 steps, and step 11's GRPO is the brief's 100. Learning rates are 2e-5 for GRPO and 1e-4 for SFT; I chose them and did not tune them. Every model is scored on Tier 0's 200 problems. Every result file records the whole config it ran with.
+**Machine.** The brief asks for one H100 for about 15 hours. I ran Tier 1 on one A100 40 GB (`a2-highgpu-1g`, $2.20 an hour on spot, $3.67 on demand; prices in `gpu/README.md`). My Google Cloud project has no quota for the A100 80 GB, and a one-GPU H100 machine is sold only as spot, at $6.59 an hour. To fit in 40 GB, every training run is LoRA (rank 32, alpha 64, on every linear layer) with the base weights in bf16, not full fine-tuning: vLLM holds 35% of the GPU during GRPO, and full fine-tuning of a 1.7B model with fp32 weights, gradients and AdamW state needs about 27 GB by my arithmetic (1.7 billion parameters at 16 bytes each) before activations. PyTorch's peak memory in the GRPO runs was about 18 GB (in each run's record), next to vLLM's share. I kept the brief's model, Qwen3-1.7B-Base.
 
-**Estimate.** My estimate before any run, worked out from the sizes above and not measured: about 5 to 7 hours of machine time in all, so about $11 to $16 on spot or $18 to $26 on demand. By part: setup and downloads (the 1.7B and 8B models, two environments) 0.5 h, the GPU smoke run 0.5 h, step 7 1.2 to 1.7 h, step 9 0.6 to 0.9 h, step 10 0.3 to 0.6 h, step 11 1 to 1.5 h (teacher traces, SFT, 100 GRPO steps and five evaluations), step 12 0.3 to 0.5 h. Step 11's table will have the measured GPU-hours of each model, and `results/gpu_runs.json` the machine time and cost.
+**What I chose.** The brief gives no batch sizes or training lengths. Mine, all in `tier1.toml`: each GRPO rollout is 32 prompts with 8 replies each (256 replies of up to 1,024 tokens), split into 4 optimizer steps of 64 replies. The Countdown and GSM8K runs are 200 optimizer steps each (50 rollouts), step 9's rerun is 200 steps, and step 11's GRPO is the brief's 100. Learning rates are 2e-5 for GRPO and 1e-4 for SFT; I chose them and did not tune them. Every model is scored on Tier 0's 200 problems.
 
 **Running it.** From the repo root on my machine:
 
@@ -129,6 +129,7 @@ Tier 1 is written and has not run yet. Nothing below is a measurement unless it 
 TERMINATION_ACTION=STOP gpu/gcp.sh create lab08 a2-highgpu-1g us-central1-a
 gpu/gcp.sh setup lab08                           # copies the committed code, installs uv
                                                  # (if it reboots the machine, run it again)
+gpu/gcp.sh docker lab08                          # installs Docker if missing (step 12's Harbor)
 gpu/gcp.sh run lab08 08-thinking tier1-smoke     # every step on tiny models, with vLLM
 gpu/gcp.sh log lab08 08-thinking                 # wait until it prints step 12's lines
 gpu/gcp.sh run lab08 08-thinking tier1           # steps 7 to 11, step 8 again, step 12
@@ -141,7 +142,7 @@ No step needs a Hugging Face token: the models and datasets are not gated (I che
 
 `./run.sh tier1-smoke` runs steps 7 to 12 on tiny random models (`tiny.py`) with a few made-up problems, on the GPU, in the Tier 1 environment, so vLLM's colocate mode, its offline engine and its server, and Harbor, are exercised before the long run. Its files go to `outputs/`, not `results/`. `./run.sh tier1` is the real run.
 
-Step 12 needs Docker on the VM, and `gpu/gcp.sh setup` does not install it. I have not checked whether Google's Deep Learning VM image has it. Before `tier1`, try `gcloud compute ssh lab08 --command "docker run --rm hello-world"`. If that fails, install it with `sudo apt-get install -y docker.io docker-compose-v2` and `sudo usermod -aG docker $USER`, then reconnect. Without Docker, `tier1` stops at step 12 with a message, after the other steps have run.
+How the run went (details in `results/gpu_runs.json`): the first smoke run failed because vLLM started its engine as a forked process after the parent had already used CUDA; `run.sh` now sets `VLLM_WORKER_MULTIPROC_METHOD=spawn`, and the second smoke run passed. The first full run did steps 7 to 10 and stopped in step 11, because only 899 of the teacher's 3,000 replies passed the filters and I had asked for at least 1,000. I lowered that minimum to 800, and the second full run skipped the finished training runs and saved evaluations and did steps 11, 8 and 12.
 
 On a spot machine created with `TERMINATION_ACTION=STOP`, a reclaimed machine stops and keeps its disk. `gpu/gcp.sh start lab08` brings it back, and running `tier1` again resumes: a finished training run is skipped, an interrupted one resumes from its last checkpoint (every 20 optimizer steps for GRPO, 50 for SFT), an evaluation already made with the same settings is reused, the teacher's traces are made once, and a Harbor job with a result for every task is not run again.
 
@@ -151,32 +152,52 @@ Two environments: `tier1/` has torch 2.14.0, vLLM 0.35.0, transformers 5.25.1, T
 
 #### Step 7 · Reproduce R1-Zero in miniature
 
-Status: not run yet. Needs: one NVIDIA GPU with 40 GB, on Linux (written for one A100 40 GB). Run: `./run.sh step7` (`--stage countdown` or `--stage gsm8k` runs one of the two)
+Status: ran on 31 December 2026 on one A100 40 GB. Needs: one NVIDIA GPU with 40 GB, on Linux. Run: `./run.sh step7` (`--stage countdown` or `--stage gsm8k` runs one of the two)
 
 Check: The Countdown data used by TinyZero is on Hugging Face as Jiayi-Pan/Countdown-Tasks-3to4. Mean reward should start near zero and rise; if it is flat, check the reward function on a few hand-made answers first.
 
 - **Prompt.** Every prompt, in training and in evaluation, is R1-Zero's plain-text template ("A conversation between User and Assistant. ... User: {question} Assistant:"), ending with `<think>` so the reply starts inside the reasoning. The base model gets no chat template. vLLM stops a reply at `</answer>` or at the end-of-text token.
-- **Rewards.** Only the two the brief allows. Correctness is 1 or 0: for Countdown, the text in the last `<answer>` block must use each given number exactly once, only + - * / and parentheses, and equal the target (it is evaluated by walking Python's syntax tree, never with `eval`); for GSM8K, the Tier 0 verifier compares it with the reference number. Format is 1 or 0, weighted 0.1: one reasoning part closed by `</think>`, then one non-empty answer block, then nothing.
-- **The reward check, first.** Before training, the step scores 15 hand-made replies (`HAND_MADE` in `solution/step7.py`: right and wrong equations, a reused number, a number that isn't given, an attempt to call Python, text after the answer, a missing reasoning part) and stops unless each gets the score written next to it. The CPU tests run the same check. Writes `results/step7_reward_check.json`.
-- **countdown.** GRPO from the base model on a seeded sample of 10,000 rows of TinyZero's Countdown data, pinned to a commit. TRL 1.20.0's `GRPOTrainer` with vLLM 0.35.0 in colocate mode, LoRA, a constant learning rate of 2e-5, temperature 1, no KL penalty, and R1-Zero's objective: each reply's loss averaged over its own tokens, rewards divided by their group's standard deviation, clipping at 0.2 on both sides. TRL's own default loss is already DAPO's, so the step sets these explicitly (NOTES.md).
-- **gsm8k.** The same recipe on GSM8K's train split, again from the base model. This is the "RL model" of steps 10 to 12. Its LoRA adapters are also saved at step 100, for step 11.
+- **Rewards.** Only the two the brief allows. Correctness is 1 or 0: for Countdown, the text in the last `<answer>` block must use each given number exactly once, only + - * / and parentheses, and equal the target (it is evaluated by walking Python's syntax tree, never with `eval`); for GSM8K, the Tier 0 verifier compares it with the reference number. Format is 1 or 0, weighted 0.1: one reasoning part closed by `</think>`, then one non-empty answer block, then nothing. As above, the format reward was in effect never earned.
+- **The reward check, first.** Before training, the step scores 15 hand-made replies (`HAND_MADE` in `solution/step7.py`: right and wrong equations, a reused number, a number that isn't given, an attempt to call Python, text after the answer, a missing reasoning part) and stops unless each gets the score written next to it. All 15 did (`results/step7_reward_check.json`).
+- **Training.** TRL 1.20.0's `GRPOTrainer` with vLLM 0.35.0 in colocate mode, LoRA, a constant learning rate of 2e-5, temperature 1, no KL penalty, and R1-Zero's objective: each reply's loss averaged over its own tokens, rewards divided by their group's standard deviation, clipping at 0.2 on both sides. TRL's own default loss is already DAPO's, so the step sets these explicitly (NOTES.md). countdown trains on a seeded sample of 10,000 rows of TinyZero's data; gsm8k on GSM8K's train split (7,473 rows), again from the base model. The gsm8k run is the "RL model" of steps 10 to 12, and its adapters were also saved at step 100 for step 11.
 
-Writes `results/step7_countdown.json` and `step7_gsm8k.json`: the training log, every rollout's mean reward, correctness, format, length and self-check share, the first and last rollouts' means, and the GPU-hours. The brief expects Countdown's reward to start near zero. On GSM8K the base model may already answer some questions right with this prompt, so that run's reward need not start near zero.
+Results (`results/step7_countdown.json`, `step7_gsm8k.json`; each value is the mean over the first or the last three rollouts of 256 replies, sampled at temperature 1 from prompts the model trains on):
+
+| Run | Mean reward, start | Mean reward, end | Mean length, start | Mean length, end | GPU-hours |
+|---|---|---|---|---|---|
+| countdown | 0.007 | 0.495 | 393 tokens | 627 tokens | 0.88 |
+| gsm8k | 0.163 | 0.846 | 290 tokens | 174 tokens | 0.68 |
+
+Check met for Countdown: the mean reward started near zero (0.004 in the first rollout) and rose, slowly for about 60 steps and then steadily, to between 0.42 and 0.62 in the last five rollouts. GSM8K started at 0.105 in the first rollout, since the base model answers some questions with this prompt already, and first passed 0.8 at step 68. GPU-hours are the time inside optimizer steps, generation included.
 
 #### Step 8 · Watch three curves
 
-Status: not run yet. Needs: step 7's outputs only (no GPU). Run: `./run.sh step8` (again after steps 9 and 11 to add their runs; `tier1` runs it after step 7 and after step 11)
+Status: ran on 31 December 2026 (on the GPU machine, from steps 7, 9 and 11's records). Needs: step 7's outputs only (no GPU). Run: `./run.sh step8` (again after steps 9 and 11 to add their runs; `tier1` runs it after step 7 and after step 11)
 
 Check: Save raw samples, not just counts, so you can show the behaviour shift with real outputs later.
 
-- **The curves** come from GRPO's own reward function, which writes one line per rollout as it scores it: mean reward, mean reply length in tokens (up to and including `</answer>` or the end-of-text token), and the share of replies with a self-check. A self-check is one of a fixed list of words and phrases (`SELF_CHECKS` in `solution/tasks.py`): "wait", "let me check", "let me verify", "let's check", "double-check", "recheck", "verify" and its forms. It counts words, so a reply that says "verify" without checking anything counts, and "waiter" does not.
-- **Raw samples.** Every reply of the first rollout (the model before training) and of each rollout that crosses a multiple of 50 steps is saved under `outputs/`. The step copies the first 16 replies of each of those rollouts (two prompts with all 8 replies each) to `results/step8_samples.json`, in full.
+- **The curves** come from GRPO's own reward function, which writes one line per rollout as it scores it: mean reward, mean reply length in tokens (up to and including `</answer>` or the end-of-text token), and the share of replies with a self-check. A self-check is one of a fixed list of words and phrases (`SELF_CHECKS` in `solution/tasks.py`): "wait", "let me check", "let me verify", "let's check", "double-check", "recheck", "verify" and its forms. It counts words, so a reply that says "verify" without checking anything counts.
+- **Raw samples.** Every reply of the first rollout (the model before training) and of each rollout that crosses a multiple of 50 steps is saved on the machine; `results/step8_samples.json` has the first 16 replies of each of those rollouts (two prompts, all 8 replies each), in full. Check met.
 
-Writes `results/step8_curves.json`, `step8_curves.png` (one row per run, three panels, no shared axes) and `step8_samples.json`.
+![Reward, length and self-check share per rollout, one row per GRPO run](results/step8_curves.png)
+
+What the curves show (`results/step8_curves.json`):
+
+- **Countdown** looks most like R1-Zero. Replies grew from 353 tokens in the first rollout to a peak of 785 at step 116, then fell back to 571 by the end, while the reward kept rising. The share of replies with a self-check rose from 0.03 to a peak of 0.22 at step 76 and fell back to 0.04. Up to 59% of replies in a rollout hit the 1,024-token limit (step 120; 40% in the last rollout). So longer replies and more "wait"s came with the first gains and then gave way to shorter replies that try combinations in order.
+- **GSM8K** went the other way: replies got shorter (from 323 tokens at step 8 to between 143 and 204 after step 100), self-checks stayed near zero (at most 0.027 of a rollout), and the reward rose fast. GSM8K's problems are easy enough for this model that the reward favoured short, direct solutions.
+- **Distillation plus RL** (step 11) starts with replies copied from the teacher: 943 tokens on average, 61% cut off at the limit, and a self-check in every reply (Qwen3-8B's thinking says "wait" constantly). GRPO shortened them to 589 tokens in 100 steps and cut the share hitting the limit to 5%, while nearly every reply kept a self-check.
+
+Sample replies, the end of each, from `results/step8_samples.json` (a language model picked these excerpts from the file; the text is the model's own):
+
+- Countdown, step 0, numbers [48, 86, 38, 45] for 31: "... the system is retrained relative trains in cluster each acquire a batch of batch the supervision questions ..." (641 tokens, no answer). Another reply to the same prompt wrote an equation and then a new "User:" turn of its own.
+- Countdown, step 96, numbers [1, 30, 49] for 78: "... How about: 30 + 1 + 49 - 10 = 78. Wait, 10 isn't among the given numbers. Let's try another combination: 49 - 30 + 1 = 18. Still not 78. ... How about: 49 - 1 + 30 = 78. Yes! That works. So, the equation is: <answer> 49 - 1 + 30 = 78 </answer>." (right, with a self-check)
+- GSM8K, step 0: "... 9 pfennigs - 2 pfennigs = 7 pfennigs. 5. Answer: ⚃ 7 <answer> </answer>" (the right number, outside the tags: wrong). A stray token (⚃) sits where `</think>` belongs.
+- GSM8K, step 196: "... 6. Nickels Ray has left: \( \frac{20}{5} = 4 \) nickels. aunque <answer> 4 </answer>" (right, 179 tokens; " aunque" in place of `</think>`).
+- Distillation plus RL, step 0: "... I think that's it. So the answer should be 7 pfennigs. **Final Answer** Gerald will have \boxed{7} pfennigs left after buying the pie. โรงเรียน <answer> 7 </answer>" (right, 959 tokens; Thai in place of `</think>`).
 
 #### Step 9 · Apply the fixes
 
-Status: not run yet. Needs: the GPU machine, after step 7. Run: `./run.sh step9`
+Status: ran on 31 December 2026 on one A100 40 GB. Needs: the GPU machine, after step 7. Run: `./run.sh step9`
 
 Step 7's GSM8K run again, from the base model, with three settings changed and nothing else (`tier1_config.check` refuses any other difference):
 
@@ -185,55 +206,113 @@ Step 7's GSM8K run again, from the base model, with three settings changed and n
 
 Clip-higher only does something when a rollout feeds more than one optimizer step; with one, TRL 1.20.0 doesn't keep the rollout's log-probabilities and the ratio is always 1 (NOTES.md). That is why every GRPO run here splits each rollout into 4 optimizer steps.
 
-One side effect to keep in mind when reading the result: dr_grpo divides every reply's loss by 1,024, not by its length, so at the same learning rate its updates are smaller whenever replies are shorter than 1,024 tokens. A slower rise in reward can come from that alone.
+Results (`results/step9_fixes.json`, `step9_fixes.png`; start and end are the means of the first and last three rollouts):
 
-The step compares the two runs on reward and length at the start and the end, the length's slope (tokens per 100 steps, least squares), how jumpy the reward curve is (the mean absolute change between neighbouring rollouts), the share of tokens clipped (TRL's `clip_ratio/*` logs) and the largest gradient norm. Each run has one seed, so a difference in stability may be noise; I don't run repeats. Writes `results/step9_gsm8k_fixed.json`, `step9_fixes.json` and `step9_fixes.png`.
+| | GRPO (step 7) | Dr. GRPO loss + clip-higher |
+|---|---|---|
+| Mean reward, start / end | 0.163 / 0.846 | 0.151 / 0.855 |
+| Mean length, start / end | 290 / 174 tokens | 259 / 219 tokens |
+| Length slope over the run | -68 tokens per 100 steps | -19 tokens per 100 steps |
+| Mean change in reward between rollouts | 0.050 | 0.048 |
+| Share of tokens clipped (mean) | 0.36% | 0.15% |
+| Gradient norm, mean / largest | 0.153 / 0.413 | 0.011 / 0.025 |
+| GPU-hours | 0.68 | 0.67 |
+
+![Reward, length and self-check share, GRPO against Dr. GRPO with clip-higher](results/step9_fixes.png)
+
+What changed: replies shrank much less under Dr. GRPO's normalization (by 40 tokens rather than 117, and in the second half of the run they grew again, from 159 tokens at step 100 to 219 in the last rollout), which fits the length bias it removes: averaging each reply's loss over its own tokens rewards short right answers more. Reward rose at the same speed and ended at the same level, and the reward curves were equally jumpy, so I see no difference in stability at this size. The gradient norm was about 14 times smaller on average, as expected from dividing by 1,024 and dropping the division by the standard deviation, yet learning was not slower: AdamW scales each update by the gradient's running size. I had warned in my notes before the run that dr_grpo's updates would be smaller; that was wrong for AdamW. Clip-higher had little to act on: fewer than 0.4% of tokens were clipped in either run. Each run had one seed, so these differences could be noise; I didn't repeat them.
 
 #### Step 10 · Test the sharpening claim
 
-Status: not run yet. Needs: the GPU machine, after step 7. Run: `./run.sh step10`
+Status: ran on 31 December 2026 on one A100 40 GB. Needs: the GPU machine, after step 7. Run: `./run.sh step10`
 
 Check: Use enough samples per problem for k = 64 (at least 64), and the unbiased pass@k estimator, so the large-k end is not noise.
 
-- The base model and step 7's GSM8K model each write 64 replies to every one of the 200 problems, at temperature 0.6 and top-p 0.95 (my choice), with step 7's prompt. The step refuses to run with fewer than 64 samples per problem.
-- pass@k for k from 1 to 64 uses the unbiased estimator 1 - C(n - c, k) / C(n, k), where c of n = 64 replies are right, averaged over problems (`metrics.pass_at_k`; a test checks it against counting every subset of a few samples). With n = 64, pass@64 is the share of problems with at least one right reply.
-- The verdict is one sentence from two differences, RL minus base, at k = 1 and at k = 64, each with a 95% interval from resampling the 200 problems: "sharpened" if RL is better at k = 1 and not at k = 64 (what Yue et al. report), "expanded" if it is better at both, and otherwise a sentence saying what the numbers show (`metrics.verdict`). The step also reports the smallest k at which the base model is at least as good.
-- The same samples give self-consistency (majority vote over the first 4, 8, 16 and 64 replies) for both models, with every drawn reply's tokens counted, for step 11's table.
+The base model and step 7's GSM8K model (after 200 steps) each wrote 64 replies to every one of the 200 problems, at temperature 0.6 and top-p 0.95 (my choice), with step 7's prompt. pass@k uses the unbiased estimator 1 - C(n - c, k) / C(n, k), where c of n = 64 replies are right, averaged over problems (`metrics.pass_at_k`; a test checks it against counting every subset of a few samples). Check met.
 
-The base model is scored with the same R1-Zero prompt; it was never trained on it, and a few-shot prompt might suit it better. Writes `results/step10_passk.json` and `step10_passk.png`.
+| k | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|---|---|
+| base model | 0.146 | 0.257 | 0.412 | 0.580 | 0.716 | 0.806 | 0.870 |
+| after GRPO | 0.637 | 0.726 | 0.792 | 0.845 | 0.886 | 0.911 | 0.925 |
+
+![pass@k for k from 1 to 64, base model and after GRPO](results/step10_passk.png)
+
+The verdict the step wrote (`results/step10_passk.json`): "RL expanded the model: RL minus base is +49.0 points (95% interval +44.8 to +53.2) at pass@1 and +5.5 points (95% interval +1.5 to +10.0) at pass@64." The base model never caught up at any k up to 64. This is not what Yue et al. report, and I don't read it as RL teaching the model new maths. Only 64.7% of the base model's replies had an answer the reward can read (in the answer tags), against 94.1% after GRPO; the base model often reasons to the right number and then leaves the tags empty or puts it outside them (the step 0 sample above). Part of the gap at k = 64, perhaps all of it, is the base model failing the format of this prompt, not the maths; the result files don't let me separate the two. A base model scored with a prompt it can follow, or with a lenient extractor, might well catch up.
+
+Self-consistency from the same samples (majority vote over each problem's first N replies, every reply's tokens counted):
+
+| N | 4 | 8 | 16 | 64 |
+|---|---|---|---|---|
+| base model | 0.275 | 0.270 | 0.315 | 0.340 |
+| after GRPO | 0.660 | 0.690 | 0.730 | 0.725 |
 
 #### Step 11 · Distill instead
 
-Status: not run yet. Needs: the GPU machine, after step 7 (step 10 adds the self-consistency rows). Run: `./run.sh step11`
+Status: ran on 31 December 2026 on one A100 40 GB, with 899 traces (the brief asks for 1,000 to 2,000). Needs: the GPU machine, after step 7 (step 10 adds the self-consistency rows). Run: `./run.sh step11`
 
 Check: S1K-1.1 is on Hugging Face as simplescaling/s1K-1.1. Keep the 100 GRPO steps identical to Tier 1's settings so only the starting point differs.
 
-- **Why not s1K-1.1 or OpenThoughts3.** Their traces are far longer than this tier's budget of 1,024 reply tokens. I measured them on my laptop with the Qwen3 tokenizer (`./run.sh trace-lengths`, `results/step11_trace_lengths.json`): s1K-1.1's DeepSeek-R1 thinking traces have a median of 8,979 tokens, and 2 of its 1,000 fit in 1,024 (143 fit in 4,096). In one of OpenThoughts3's 120 files (10,000 math rows), the median reply is 16,701 tokens and none fits in 1,024 (8 fit in 4,096). A 1.7B model fine-tuned on them would write replies that GRPO's limit and the evaluation cut off. The dataset in the check is there; I measured it and did not use it.
-- **traces.** Instead, Qwen3-8B (a stronger open model with the same tokenizer), in thinking mode with Qwen3's recommended sampling (temperature 0.6, top-p 0.95, top-k 20), answers 3,000 GSM8K train questions once each. A reply is kept if its thinking closed, its final part has a `\boxed{}` answer, the answer is right by the Tier 0 verifier, and the SFT reply built from it ("{thinking} `</think>` `<answer>` {answer} `</answer>`", step 7's format) has at most 1,024 tokens. The first 1,500 kept replies are the SFT data; the step stops if fewer than 1,000 pass (the brief asks for 1,000 to 2,000). Before generating, it checks that its prompt string is exactly what Qwen3-8B's own chat template makes. The teacher's generation time counts toward distillation's GPU-hours.
-- **distill.** LoRA SFT of Qwen3-1.7B-Base on the traces (same adapter shape as GRPO), 3 epochs, learning rate 1e-4 with a cosine schedule, 16 sequences per step, loss on the replies only.
-- **distill_rl.** 100 GRPO steps from the distilled model with step 7's GSM8K settings; only the starting point and the number of steps may differ (`tier1_config.check`). The seed and data are the same, so it sees the same prompts in the same order as the first 100 steps of step 7's GSM8K run, whose adapters were saved at step 100 for this comparison.
-- **The table.** Every model answers the 200 problems greedily with the same prompt, decoding (up to 1,024 tokens) and answer extraction. Rows: the base model's greedy chain of thought, its self-consistency over step 10's samples (if step 10 ran), RL after 100 and after 200 steps, distillation, and distillation plus RL. Columns: accuracy with a 95% interval, mean tokens per answer, GPU-hours of training from the base model, GPU-hours of answering the 200 problems, and accuracy points gained over the base model's greedy answer per GPU-hour. GPU-hours are the seconds inside optimizer steps (generation included) and the seconds of generating the answers, on one GPU; loading models and saving checkpoints are not counted. Self-consistency's answering time is the 64-sample run's time scaled down by N/64, and the file says so.
+- **Why not s1K-1.1 or OpenThoughts3.** Their traces are far longer than this tier's budget of 1,024 reply tokens. I measured them on my laptop with the Qwen3 tokenizer (`./run.sh trace-lengths`, `results/step11_trace_lengths.json`): s1K-1.1's DeepSeek-R1 thinking traces have a median of 8,979 tokens, and 2 of its 1,000 fit in 1,024 (143 fit in 4,096). In one of OpenThoughts3's 120 files (10,000 math rows), the median reply is 16,701 tokens and none fits in 1,024 (8 fit in 4,096). The dataset in the check is there; I measured it and did not use it.
+- **traces.** Instead, Qwen3-8B (a stronger open model with the same tokenizer), in thinking mode with Qwen3's recommended sampling (temperature 0.6, top-p 0.95, top-k 20), answered 3,000 GSM8K train questions once each, in 1,138 seconds of generation. A reply is kept if its thinking closed, its final part has a `\boxed{}` answer, the answer is right by the Tier 0 verifier, and the SFT reply built from it ("{thinking} `</think>` `<answer>` {answer} `</answer>`", step 7's format) has at most 1,024 tokens. Before generating, the step checked that its prompt string is exactly what Qwen3-8B's own chat template makes.
+- **distill.** LoRA SFT of Qwen3-1.7B-Base on the traces (same adapter shape as GRPO), 3 epochs (171 optimizer steps), learning rate 1e-4 with a cosine schedule, 16 sequences per step, loss on the replies only.
+- **distill_rl.** 100 GRPO steps from the distilled model with step 7's GSM8K settings; only the starting point and the number of steps differ (`tier1_config.check`). The seed and data are the same, so it saw the same prompts in the same order as the first 100 steps of step 7's GSM8K run, whose adapters were saved at step 100 for this comparison.
 
-Distillation and RL both learn from GSM8K train questions only, while half of the evaluation set is MATH-500, so both are tested partly away from what they trained on. Writes `results/step11_traces.json`, `step11_distill.json`, `step11_distill_rl.json` and `step11_table.json`.
+How the traces were filtered (`results/step11_traces.json`):
+
+| Teacher replies | Thinking closed within 1,536 tokens | Final part has a `\boxed{}` answer | Answer right | SFT reply fits in 1,024 tokens |
+|---|---|---|---|---|
+| 3,000 | 1,804 | 1,320 | 1,314 | 899 |
+
+The teacher was almost always right when it finished (1,314 of 1,320 boxed answers), but 40% of its replies were still thinking at the 1,536-token limit, and of the 1,314 right ones, a third were too long to fit in 1,024 tokens. The 899 kept traces have a median of 806 reply tokens. I had required at least 1,000 and lowered that to 800 after this run (NOTES.md). The SFT loss fell from 0.85 to 0.36 over the three epochs (`results/step11_distill.json`).
+
+The table (`results/step11_table.json`). Every model answers the 200 problems greedily (one reply each, up to 1,024 tokens) with the same prompt and extraction, except the self-consistency rows, which vote over step 10's samples. Training GPU-hours count from the base model, including the teacher's 0.32 hours of generation for both distillation rows; answering GPU-hours are the time to generate the 200 replies.
+
+| Method | Accuracy | 95% interval | Tokens per answer | Training GPU-hours | Answering GPU-hours |
+|---|---|---|---|---|---|
+| base model, greedy chain of thought | 0.175 | 0.129 to 0.234 | 530 | 0 | 0.003 |
+| base model, self-consistency, N = 16 | 0.315 | 0.255 to 0.382 | 4,664 | 0 | 0.025 |
+| base model, self-consistency, N = 64 | 0.340 | 0.278 to 0.408 | 18,626 | 0 | 0.100 |
+| RL (GRPO from base), 100 steps | 0.645 | 0.577 to 0.708 | 265 | 0.34 | 0.002 |
+| RL (GRPO from base), 200 steps | 0.635 | 0.566 to 0.699 | 305 | 0.68 | 0.002 |
+| distillation (SFT on teacher traces) | 0.070 | 0.042 to 0.114 | 1,008 | 0.42 | 0.005 |
+| distillation + RL (100 GRPO steps) | 0.515 | 0.446 to 0.583 | 774 | 0.88 | 0.004 |
+
+The self-consistency rows' answering time is the 64-sample run's time scaled by N/64, not measured on its own; the file also has N = 4 and 8 and a column of accuracy points gained per GPU-hour, which I leave out here because it divides by an answering time of a few seconds for the inference rows and so isn't comparable with the training rows.
+
+What it shows:
+
+- **RL from the base model was the best route here, and the cheapest.** 100 GRPO steps (0.34 GPU-hours) took greedy accuracy from 0.175 to 0.645; 100 more steps added nothing (0.635). Self-consistency on the base model reached 0.340 at 64 samples per problem, for about 35 times the tokens of one greedy answer.
+- **Distillation alone made things worse**: 0.070, below the base model. The distilled model's greedy answers average 1,008 tokens, close to the 1,024 limit, and when GRPO first sampled it (temperature 1, on GSM8K train questions) 61% of replies hit the limit and 36% were right (the first rollout in `results/step11_distill_rl.json`). So it copied the teacher's long, self-checking style without finishing within the budget; I suspect greedy decoding made it loop even more, but the greedy replies weren't kept, so I can't check. It also can't write `</think>` (above), which is where the teacher's traces end their thinking. 899 traces, LoRA and three epochs may simply be too little for a 1.7B model to learn this style properly.
+- **Distillation plus RL, at the same 100 GRPO steps, reached 0.515**, against 0.645 for RL from the base model, and cost 0.88 GPU-hours against 0.34. Only the starting point differed, as the check asks. Here the distilled start was a handicap: GRPO spent its steps shortening replies the base model never made long.
+- Half the problems are MATH-500, which neither route trained on, and the 95% intervals are about 13 points wide, so only the large gaps (base against RL, distillation against everything) are clear.
 
 #### Step 12 · Score it in Harbor
 
-Status: not run yet. Needs: the GPU machine with Docker, after step 11. Run: `./run.sh step12` (`--local` checks the task set without Docker; that is not a Harbor run)
+Status: ran on 31 December 2026 on the GPU machine, with Docker. Needs: the GPU machine with Docker, after step 11. Run: `./run.sh step12` (`--local` checks the task set without Docker; that is not a Harbor run)
 
 The brief asks for "the same Harbor scoreboard as the post-training topic", but the post-training lab's brief has no Harbor scoreboard: it scores GSM8K, MATH-500 and IFEval in its own harness (NOTES.md). So this step builds a Harbor task set from the 200 problems:
 
 - **Tasks** (`solution/harbor_math.py`): one folder per problem. The instruction is the question; the agent's reply goes to `/app/reply.txt`; the task's verifier scores it with a copy of the Tier 0 verifier and the same answer extraction as the rest of Tier 1 (a test checks it gives the same score as the GRPO reward on hand-made replies). The container is `python:3.12-slim` with sympy 1.14.0. Each task's `solution/solve.sh` writes the right answer, so `harbor run -a oracle` checks the task set itself.
 - **Agent** (`solution/harbor_agent.py`): Harbor's process calls the model; nothing runs in the container. It adds step 7's prompt to the question, asks the vLLM server's completions endpoint for one greedy reply with step 11's settings, and uploads the reply to `/app/reply.txt`.
-- **Run.** The best checkpoint is the trained model with the highest greedy accuracy in step 11's table. For the base model and then that checkpoint, the step starts `vllm serve`, runs `harbor run` with 8 trials at a time, and stops the server.
-- **Compare.** Harbor's score with step 11's greedy score of the same model, problem by problem. The prompt, decoding and extraction are the same, so they should agree except where vLLM's batching changes a greedy reply.
+- **Run.** The best checkpoint is the trained model with the highest greedy accuracy in step 11's table: GRPO from the base model after 100 steps. For the base model and then that checkpoint, the step started `vllm serve`, ran `harbor run` with 8 trials at a time, and stopped the server.
 
-The best checkpoint is chosen on the same 200 problems it is then scored on, so its score is a little flattering. Writes `results/step12_harbor.json`.
+Results (`results/step12_harbor.json`):
+
+| Model | Harbor accuracy | Step 11's greedy accuracy | Same verdict on |
+|---|---|---|---|
+| base model | 0.170 | 0.175 | 181 of 200 problems |
+| RL, 100 steps (the best checkpoint) | 0.650 | 0.645 | 189 of 200 problems |
+
+No trial errored, and every prompt Harbor's agent built matched step 11's. The totals agree within one problem, but individual problems disagree more than I expected for greedy decoding with the same prompt and settings: 19 for the base model (9 right only in Harbor, 10 right only in step 11) and 11 for the RL model (6 and 5). The two runs use different vLLM engines (the offline engine with all 200 prompts in one batch, and the server with up to 8 requests at a time), and in bf16 a different batch can change a greedy reply a few hundred tokens in; that is my guess, and I can't confirm it because the replies of both runs stayed on the machine. The best checkpoint was chosen on the same 200 problems it is scored on, so its score is a little flattering.
 
 #### What Tier 1 doesn't do, and what isn't tested
 
-- Nothing in Tier 1 has run on a GPU. On a CPU, the tests run TRL's GRPO and SFT trainers on tiny random models (including a run that is stopped and resumed), the rollout record, the evaluation cache, the pass@k estimator and the Harbor task verifier. On my Mac with Docker Desktop I also ran Harbor 0.31.0 by hand on the smoke run's task set: with Harbor's oracle agent every task passed, and with the one-shot agent pointed at a stand-in server that always answers 7, the agent sent the Tier 1 prompt with the expected settings and only the task whose answer is 7 passed. That checks the task format, the verifier in the container and the agent, not a model, and I kept no log of it. vLLM (colocate mode, the offline engine and the server), bf16, and the real models and datasets are untested until `tier1-smoke` runs on the GPU machine.
-- LoRA, not full fine-tuning, for every run. A full fine-tune might learn faster or differently; I haven't compared them here (the course's post-training lab, step 7, is where that comparison belongs).
-- One seed and one learning rate per method, chosen and not tuned. On 200 problems, the 95% interval of an accuracy near 50% is about plus or minus 7 points (Tier 0's intervals show this), so smaller differences between rows may be noise.
+- The format reward never worked (above), so this is GRPO with a correctness reward only.
+- LoRA, not full fine-tuning, for every run. A full fine-tune might learn faster or differently, and it would also train the `</think>` row; I haven't compared them here (the course's post-training lab, step 7, is where that comparison belongs).
+- One seed and one learning rate per method, chosen and not tuned. On 200 problems the 95% intervals are about 13 points wide, so smaller differences between rows may be noise.
+- 899 traces for distillation, not the brief's 1,000 to 2,000, from my own teacher run rather than s1K or OpenThoughts.
+- The step 10 verdict is confounded with the base model's trouble with the answer format.
+- The greedy replies behind steps 11 and 12 and the Harbor job folders were not copied back, so the per-problem differences in step 12 can't be inspected.
 - Tier 0 ran Qwen3-0.6B on MLX with chat prompts; Tier 1 runs Qwen3-1.7B-Base with R1-Zero's prompt. They share the 200 problems and the verifier, not the model, so Tier 1's rows don't belong in Tier 0's table or chart.
 - The self-check share counts words, not actual checking.
 
@@ -253,16 +332,16 @@ Status: not run yet. Needs: one H100. Run: `./run.sh step15`
 
 ## Lab checks
 
-The course's success criteria for the whole lab. The first is met at the size I ran; the rest need a GPU.
+The course's success criteria for the whole lab. All four are met at the sizes I ran, with the caveats under each step.
 
 - [x] One accuracy-versus-tokens chart with at least five methods on the same 200 problems. You can name the best method at each budget (see Results).
-- [ ] A GRPO run where reward rises and length changes, with sample outputs that show the behaviour shift.
-- [ ] Base and RL pass@k curves, and a one-sentence verdict on whether RL expanded or sharpened your model.
-- [ ] A results table of inference loops, distillation, RL and distillation plus RL, with accuracy, tokens per answer and GPU-hours.
+- [x] A GRPO run where reward rises and length changes, with sample outputs that show the behaviour shift (step 7's Countdown run: reward from 0.007 to 0.495, replies from 393 to 627 tokens, samples under step 8). Its reward was correctness only, since the format reward never worked.
+- [x] Base and RL pass@k curves, and a one-sentence verdict on whether RL expanded or sharpened your model (step 10: "expanded" by the step's rule, but much of the gap may be the base model failing the answer format).
+- [x] A results table of inference loops, distillation, RL and distillation plus RL, with accuracy, tokens per answer and GPU-hours (step 11, all on Qwen3-1.7B-Base; the inference loops are greedy chain of thought and self-consistency).
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 124 tests: the verifier, the loops with a scripted model (no model download), the problem set, the long-document task and the fairness check, and Tier 1's code (`tests/test_tier1.py`): the rewards and the hand-made reward check, the self-check counter, the pass@k estimator, the config rules, TRL's GRPO and SFT trainers on tiny random models with a stopped and resumed run, the evaluation cache and the Harbor task verifier. `FLAB_CODE=starter` runs them against the starter, where the pieces marked TODO fail as intended.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 129 tests: the verifier, the loops with a scripted model (no model download), the problem set, the long-document task and the fairness check, and Tier 1's code (`tests/test_tier1.py`): the rewards and the hand-made reward check, the self-check counter, the pass@k estimator, the config rules, TRL's GRPO and SFT trainers on tiny random models with a stopped and resumed run, the evaluation cache and the Harbor task verifier; and checks on the committed result files (no home folder or user name, the reward check passed, at least 64 samples in step 10, the GPU cost adds up). `FLAB_CODE=starter` runs them against the starter, where the pieces marked TODO fail as intended.
 
 ## Results
 
@@ -286,9 +365,11 @@ What I read from it, with the caveat that the intervals are wide:
 - Budget forcing did not beat plain greedy chain of thought for this model. Most thoughts did not close on their own within the cap (97.5% were forced closed at 512 tokens, 88% at 1,024), and a forced "Wait" was rare (on average 0.01 at 512 and 0.67 at 1,024 per answer). At 256 tokens 4 of 200 answers had no final answer at all.
 - Best method within a budget, from `step5_curve.json`: under about 600 tokens per answer, greedy (0.520); under about 1,000, self-refinement with one round (0.535); under 2,000 to 5,000, best-of-4 by log-probability (0.570); under 20,000, self-consistency with N = 16 (0.595). Because these differ by a few points, the ordering between neighbours is not reliable.
 
-Not measured yet: Tier 1 and Tier 2, apart from the trace lengths under step 11 (`step11_trace_lengths.json`, measured on my M5 Pro on 31 December 2026).
+Tier 1's results are under its steps above. In short, on Qwen3-1.7B-Base and the same 200 problems, greedy: the base model 0.175, after 100 GRPO steps 0.645, after 200 steps 0.635, distillation alone 0.070 and distillation plus 100 GRPO steps 0.515; self-consistency on the base model reached 0.340 with 64 samples. These are not comparable with the Tier 0 table above (a different model, prompt and machine). Tier 1 ran on one A100 40 GB (Linux, Python 3.12.3, torch 2.14.0, vLLM 0.35.0, TRL 1.20.0, transformers 5.25.1, PEFT 0.22.0), except `step11_trace_lengths.json` and `step7_think_token.json`, which I measured on my M5 Pro.
 
-The result files are `step1_setup.json`, `step2_verifier.json`, `step3_loops.json`, `step3_samples.json` (raw samples), `step4_budget.json`, `step4_rows.json`, `step5_curve.json` and `step5_curve.png`, and `step6_longdoc.json`.
+Not measured: Tier 2.
+
+The result files are `step1_setup.json`, `step2_verifier.json`, `step3_loops.json`, `step3_samples.json` (raw samples), `step4_budget.json`, `step4_rows.json`, `step5_curve.json` and `step5_curve.png`, and `step6_longdoc.json`. Tier 1's are `step7_reward_check.json`, `step7_countdown.json`, `step7_gsm8k.json`, `step7_think_token.json`, `step8_curves.json` and `.png`, `step8_samples.json` (raw replies), `step9_gsm8k_fixed.json`, `step9_fixes.json` and `.png`, `step10_passk.json` and `.png`, `step11_trace_lengths.json`, `step11_traces.json`, `step11_distill.json`, `step11_distill_rl.json`, `step11_table.json`, `step12_harbor.json` and `gpu_runs.json`.
 
 ## Links
 
