@@ -147,6 +147,26 @@ def test_same_tokens_catches_a_shifted_text(model_diff):
     assert not model_diff.same_tokens(a, [torch.zeros(3, 8), torch.zeros(3, 8)], ids)
 
 
+def test_residual_differences_skip_bos_and_compare_with_run_to_run(model_diff, gemma, tiny_gemma):
+    """Two passes of the same model on the CPU match exactly, and a change at <bos> is ignored."""
+    ids = [[2, 5, 9, 11, 7], [2, 8, 4]]
+    a = gemma.residuals(tiny_gemma, ids, [0, 1], batch_size=2)
+    b = gemma.residuals(tiny_gemma, ids, [0, 1], batch_size=2)
+    run = model_diff.residual_differences(a, b)
+    assert run == [{"max": 0.0, "mean": 0.0}, {"max": 0.0, "mean": 0.0}]
+    bos_only = [x.clone() for x in a]
+    bos_only[0][:, 0] += 1e5
+    assert model_diff.residual_differences(bos_only, a) == run
+    assert model_diff.within_run_to_run(model_diff.residual_differences(bos_only, a), run)
+    shifted = [x.clone() for x in a]
+    shifted[1][1, 2] += 0.01
+    diff = model_diff.residual_differences(shifted, a)
+    assert diff[0] == {"max": 0.0, "mean": 0.0} and diff[1]["max"] == pytest.approx(0.01)
+    assert not model_diff.within_run_to_run(diff, run)
+    noisy = [{"max": 0.5, "mean": 0.1}, {"max": 0.5, "mean": 0.1}]
+    assert model_diff.within_run_to_run(diff, noisy)
+
+
 def test_top_changes_orders_by_change(model_diff):
     d = {"delta": np.array([0.1, -2.0, 3.0]), "abs_delta": np.array([0.5, 2.0, 3.0])}
     t = model_diff.top_changes(d, 1)

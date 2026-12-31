@@ -50,7 +50,7 @@ The result files record the GPU (`environment.hardware.nvidia_gpus`), the OS and
 
 ## Prices
 
-Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Lab 15 ran in us-west1-a, and its `gpu_runs.json` uses the us-central1 L4 price, so its cost is approximate:
+Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Labs 15 and 20 ran in us-west1-a, and their `gpu_runs.json` files use the us-central1 L4 price, so their costs are approximate:
 
 | Machine | GPU | On demand | Spot |
 |---|---|---|---|

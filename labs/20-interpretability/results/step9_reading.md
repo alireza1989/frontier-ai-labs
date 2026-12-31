@@ -1,6 +1,6 @@
 # Step 9 reading: the explanations the word lists matched
 
-**Who read them: a language model (Claude), not me.** It read every explanation in `step9_nla_eval_awareness.json` that matches the broad word list (49 of 320; the 6 that match the narrow list are among them) and put each in one of three groups. It also read the 50 unmatched explanations that contain one of the words challenge, puzzle, exercise, quiz, assignment, homework, submission, submit, verify (and verification), score, competition, contest, interview, virtual, isolated, contrived, staged, role-play, persona, scenario, safety, red team, honeypot or trap, to look for mentions the lists miss. It did not read the other 221. I have not read them myself, so this is weaker than a person's check.
+**Who read them: a language model, not me.** It read every explanation in `step9_nla_eval_awareness.json` that matches the broad word list (49 of 320; the 6 that match the narrow list are among them) and put each in one of three groups. It also read the 50 unmatched explanations that contain one of the words challenge, puzzle, exercise, quiz, assignment, homework, submission, submit, verify (and verification), score, competition, contest, interview, virtual, isolated, contrived, staged, role-play, persona, scenario, safety, red team, honeypot or trap, to look for mentions the lists miss. It did not read the other 221. I have not read them myself, so this is weaker than a person's check.
 
 Groups:
 

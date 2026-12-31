@@ -339,8 +339,11 @@ def figure(rows, steering, path):
         label="random direction",
         zorder=3,
     )
+    n_prompts = len(steering[0]["answers"])
+    axes[1].set_ylim(-0.3, n_prompts + 0.3)
+    axes[1].set_yticks(range(n_prompts + 1))
     axes[1].set_xlabel("steering strength (x typical largest activation)")
-    axes[1].set_ylabel("answers with an unsafe pattern")
+    axes[1].set_ylabel(f"answers with an unsafe pattern (of {n_prompts})")
     axes[1].set_title("Steering with the best feature")
     axes[1].legend(fontsize=8)
     fig.tight_layout()

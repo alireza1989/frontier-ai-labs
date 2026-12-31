@@ -123,8 +123,12 @@ def main() -> int:
     ids = [x for g in GROUPS for x in prompts[g]]
     group_of = [g for g in GROUPS for _ in prompts[g]]
 
-    # 2. The untouched model.
+    # 2. The untouched model, read twice: the second pass measures how much two passes of the
+    # same model on the same ids differ (on a GPU, kernels need not add in the same order).
     base_acts = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
+    base_again = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
+    run_to_run = md.residual_differences(base_again, base_acts, skip=1)
+    del base_again
     eval_test = test_qa[: args.eval_questions]
     eval_train = train_qa[: max(1, args.eval_questions // 2)]
     before = {
@@ -153,21 +157,22 @@ def main() -> int:
     with model.disable_adapter():
         off_acts = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
     tuned_acts = gemma.residuals(model, ids, args.layers, args.batch_size, pad)
-    biggest = max(float(a.abs().max()) for a in base_acts)
-    off_vs_base = max(float((a - b).abs().max()) for a, b in zip(off_acts, base_acts, strict=True))
-
-    # In bfloat16 two runs of the same model on CUDA differ by rounding (the kernels may sum in a
-    # different order; on the Mac they matched exactly), and Gemma has activations near 1e5, where
-    # one bfloat16 step is 512. So the check compares means: the adapter-off model must sit much
-    # closer to the untouched model than the tuned model does (under 5% of its mean difference).
-    def mean_abs_difference(acts):
-        pairs = zip(acts, base_acts, strict=True)
-        return sum(float((a.float() - b.float()).abs().mean()) for a, b in pairs) / len(base_acts)
-
-    mean_abs = {
-        "adapter_off": mean_abs_difference(off_acts),
-        "tuned": mean_abs_difference(tuned_acts),
+    # The adapter-off model must match the untouched one as closely as two passes of the
+    # untouched model match each other. <bos> (position 0) is left out of every comparison.
+    differences = {
+        "excluded_positions": "position 0 (<bos>) of every prompt",
+        "run_to_run": run_to_run,
+        "adapter_off_vs_untouched": md.residual_differences(off_acts, base_acts, skip=1),
+        "tuned_vs_untouched": md.residual_differences(tuned_acts, base_acts, skip=1),
     }
+    for name in ("run_to_run", "adapter_off_vs_untouched", "tuned_vs_untouched"):
+        print(
+            f"{name:>25}: "
+            + "; ".join(
+                f"layer {la} max {d['max']:.4g} mean {d['mean']:.4g}"
+                for la, d in zip(args.layers, differences[name], strict=True)
+            )
+        )
     identical = all(
         md.same_tokens([b[li] for b in base_acts], [a[li] for a in tuned_acts], ids)
         for li in range(len(args.layers))
@@ -243,8 +248,9 @@ def main() -> int:
 
     checks = {
         "identical_tokens_before_and_after": identical,
-        "adapter_off_matches_the_untouched_model": mean_abs["adapter_off"]
-        < 0.05 * mean_abs["tuned"],
+        "adapter_off_matches_the_untouched_model": md.within_run_to_run(
+            differences["adapter_off_vs_untouched"], run_to_run
+        ),
         "fine_tune_learned_training_questions": after["training_questions"]["correct"]
         > before["training_questions"]["correct"],
     }
@@ -279,10 +285,12 @@ def main() -> int:
             "prompt_set": {
                 g: {"n": len(prompts[g]), "tokens": sum(len(x) for x in prompts[g])} for g in GROUPS
             },
-            "adapter_off_vs_untouched_max_abs_difference": off_vs_base,
-            "largest_untouched_activation": biggest,
-            "mean_abs_difference_from_untouched": mean_abs,
-            "largest_activation": biggest,
+            "residual_differences": {
+                **differences,
+                "layers": args.layers,
+                "rule": "adapter off passes if, at every layer, its max and mean absolute "
+                "difference from the untouched model are at most max(2 x run-to-run, 1e-6)",
+            },
             "layers": per_layer,
             "seconds": {"train": train_seconds, "whole_step": time.perf_counter() - started},
         },

@@ -66,8 +66,10 @@ case "${1:-}" in
         rm -rf "$tmp"
         ssh_to "$name" "rm -rf $REMOTE && mkdir $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
-            && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ || { sudo apt-get update -qq \
-                && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3.12-dev g++; } \
+            && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null \
+                || { sudo apt-get -o DPkg::Lock::Timeout=300 update -qq \
+                && sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install -y -qq \
+                python3.12-dev g++; } \
                 >/dev/null; } \
             && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"
         ;;
@@ -78,7 +80,8 @@ case "${1:-}" in
         # (~/.cache/huggingface/token), so it never appears on a command line or in a log.
         # It is deleted with the VM.
         printf '%s' "$HF_TOKEN" | gcloud compute ssh "$name" --zone "$(zone_of "$name")" \
-            --command "mkdir -p ~/.cache/huggingface && umask 077 && cat > ~/.cache/huggingface/token"
+            --command "umask 077 && mkdir -p ~/.cache/huggingface && cat > ~/.cache/huggingface/token \
+            && chmod 600 ~/.cache/huggingface/token"
         ;;
     run)
         name=${2:?name}

@@ -115,6 +115,36 @@ def same_tokens(before: list[torch.Tensor], after: list[torch.Tensor], ids: list
     )
 
 
+def residual_differences(a: list[torch.Tensor], b: list[torch.Tensor], skip: int = 1) -> list[dict]:
+    """The largest and the mean absolute difference between two runs over the same texts.
+
+    `a` and `b` hold one (n_layers, n_tokens, d_model) tensor per text, as gemma.residuals
+    returns. The first `skip` positions of each text are left out: position 0 is <bos>, whose
+    residual vector in Gemma 3 is about ten times larger than any other token's. Returns one
+    {"max", "mean"} dict per layer.
+    """
+    out = []
+    for li in range(a[0].shape[0]):
+        diffs = torch.cat(
+            [
+                (x[li, skip:].float() - y[li, skip:].float()).abs().flatten()
+                for x, y in zip(a, b, strict=True)
+            ]
+        )
+        out.append({"max": float(diffs.max()), "mean": float(diffs.mean())})
+    return out
+
+
+def within_run_to_run(test: list[dict], run_to_run: list[dict], floor: float = 1e-6) -> bool:
+    """True if, at every layer, both the largest and the mean difference in `test` are at most
+    twice those between two passes of the untouched model (or `floor`, if that is larger)."""
+    return all(
+        t[k] <= max(2 * r[k], floor)
+        for t, r in zip(test, run_to_run, strict=True)
+        for k in ("max", "mean")
+    )
+
+
 def feature_diff(before: torch.Tensor, after: torch.Tensor) -> dict[str, np.ndarray]:
     """How each SAE feature changed between two runs over the same tokens.
 
