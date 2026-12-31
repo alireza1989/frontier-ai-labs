@@ -40,3 +40,13 @@ def data():
 @pytest.fixture(scope="session")
 def shared():
     return load("shared")
+
+
+@pytest.fixture(scope="session")
+def t2i():
+    return load("t2i")
+
+
+@pytest.fixture(scope="session")
+def synth():
+    return load("synth")

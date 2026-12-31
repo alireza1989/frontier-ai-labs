@@ -1,0 +1,24 @@
+[project]
+name = "lab-15-images-tier1"
+version = "0.1.0"
+description = "Lab 15, Tier 1: runs on a rented NVIDIA GPU (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    "torch==2.16.0",
+    "torchvision==0.29.2",
+    "diffusers==0.43.0",
+    "transformers==5.27.1",
+    "accelerate==1.16.0",
+    "scikit-learn==1.10.0",
+    "matplotlib==3.11.2",
+    "huggingface-hub==2.9.0",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch from PyPI here is the CUDA build, which needs an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }
