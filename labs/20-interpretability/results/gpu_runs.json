@@ -10,7 +10,7 @@
       "created": "09:18",
       "deleted": "10:11",
       "timezone": "UTC-5",
-      "hours": 0.88,
+      "hours": 0.883,
       "price_per_hour_usd": 0.5108,
       "cost_usd": 0.45,
       "note": "steps 6 to 9 ran once each from the start of the branch. Step 8 ran three times, each with a different adapter-off check: first, the largest difference within 0.1% of the largest activation; second, every difference within 4 bfloat16 steps; third, the mean difference under 5% of the tuned model's. The first two failed that check on the real data, so I loosened it; the third passed. All three recorded the same largest adapter-off difference, 768. None of the three was measured against two passes of the untouched model, so the check was replaced by one that is (see the second machine)."
@@ -24,12 +24,12 @@
       "created": "10:33",
       "deleted": "11:37",
       "timezone": "UTC-5",
-      "hours": 1.07,
+      "hours": 1.067,
       "price_per_hour_usd": 0.5108,
-      "cost_usd": 0.54,
-      "note": "step 8 ran three more times, after Ubuntu's unattended upgrades replaced the NVIDIA driver's libraries and the VM was rebooted: first recording the run-to-run baseline, then the diagnostics (base weight and buffer comparisons, adapter-off passes before and after training), then the pass with GPU memory shifted. Only the last is committed; one more start of the diagnostics run died when the NVIDIA libraries were replaced, before the reboot."
+      "cost_usd": 0.55,
+      "note": "step 8 ran three more times on this machine: first recording the run-to-run baseline; then a start of the diagnostics run that died when Ubuntu's unattended upgrades replaced the NVIDIA driver's libraries; after a reboot, the diagnostics (base weight and buffer comparisons, adapter-off passes before and after training); then the run with the extra 300 MB allocation. Runs 4 and 5 compared adapter off with the run-to-run difference only and failed; before run 6 the extra-allocation pass was added to the baseline, which can only loosen the check, and it still failed. Only the last run's result is committed."
     }
   ],
-  "total_cost_usd": 0.99,
+  "total_cost_usd": 1.0,
   "total_hours": 1.95
 }

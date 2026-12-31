@@ -83,7 +83,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 17 World models | one A100 or H100 | about 6 GPU-hours | not written |
 | 18 Robots | one GPU | 4 to 6 h | not written |
 | 19 Continual | one H100 | about 15 GPU-hours | not written |
-| 20 Interpretability | one GPU | about 8 GPU-hours | ran on L4s: 1.95 machine-hours on two machines, $0.99 |
+| 20 Interpretability | one GPU | about 8 GPU-hours | ran on L4s: 1.95 machine-hours on two machines, $1.00 |
 | 21 Safety | one GPU | 3 to 4 h | not written |
 
 Labs 11, 12 and 13 need API credit for Tier 1, not a GPU.

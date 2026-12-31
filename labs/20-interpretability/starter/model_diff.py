@@ -128,7 +128,7 @@ def residual_differences(a: list[torch.Tensor], b: list[torch.Tensor], skip: int
 
     `a` and `b` hold one (n_layers, n_tokens, d_model) tensor per text, as gemma.residuals
     returns. The first `skip` positions of each text are left out: position 0 is <bos>, whose
-    residual vector in Gemma 3 is about ten times larger than any other token's. Returns one
+    residual vector in Gemma 3 is far larger than any other token's. Returns one
     {"max", "mean"} dict per layer.
     """
     out = []
