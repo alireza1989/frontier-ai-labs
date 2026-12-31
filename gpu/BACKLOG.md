@@ -12,7 +12,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [01-gpu](../labs/01-gpu/) | 2 | 10 to 12 (step 12 also needs API credit for a coding agent) | One B200 | 2–3 h, $10–25 | not written |
 | [02-attention](../labs/02-attention/) | 1 | 4 to 7 | One H100 with 80 GB | 4–6 h, $10–25 | not written |
 | [02-attention](../labs/02-attention/) | 2 | the stretch task | One H100 for 12 to 20 hours | 12–20 h, $30–80 | not written |
-| [03-moe](../labs/03-moe/) | 1 | 4 to 7 | One H100 | 5–7 h, $15–30 | not written |
+| [03-moe](../labs/03-moe/) | 1 | 4 to 7 (`./run.sh tier1`; `FLAB_SMALL=1` is a dry run on the same machine; no Hugging Face token needed) | One H100 (Qwen3-30B-A3B and Qwen3-32B in FP8 need 80 GB; steps 6 and 7 alone fit 24 GB) | 5–7 h, $15–30 | written, not run |
 | [03-moe](../labs/03-moe/) | 2 | the stretch task | One 8×H100 node | 2–3 h, about $110–150 | not written |
 | [04-pretraining](../labs/04-pretraining/) | 1 | 6 to 8 | One GPU | about 8 GPU-hours, $15–40 | not written |
 | [05-training](../labs/05-training/) | 1 | 4 to 7 | One node with 2 to 4 GPUs (H100s for step 5, Float8) | 3–5 h, $25–60 | not written |
@@ -46,7 +46,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 
 By the course's estimates, Tier 1 of these labs comes to about $330–750 of rented GPU time in all. Tier 2 is larger, and several of its estimates are not given.
 
-Lab 03's step 7 is in Tier 1, but it trains only a small linear probe on the routing that Tier 0 records, so I'll try it on the Mac first. Step 2 would have to save each layer's hidden states as well as its experts.
+Lab 03's step 7 trains only a small linear probe, but it needs OLMoE in bfloat16 (13.8 GB) to record the hidden states step 2 didn't save, so it runs with the other Tier 1 steps on the GPU machine. It can also run on a Mac with enough memory (`--device mps`), which I haven't tried.
 
 Tier 1 of labs 11, 12 and 13 needs API credit, not a GPU, so it is not on this list. The Phase 2 budget in NOTES.md covers only the laptop steps of those labs; their Tier 1 (the course estimates $50–150 for lab 11, about $20 for lab 12 and about $10 for lab 13) needs a separate yes. Lab 11's Tier 1 steps 7 and 8 ran on 31 December 2026 within its $30 share (row below); its step 9 needs a GPU and is in the table above.
 
