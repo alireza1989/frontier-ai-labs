@@ -49,7 +49,7 @@ import time
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from .tier1 import CHUNK, MAX_MODEL_LEN, MODEL_REPO, MODEL_REVISION, SERVED_NAME
+from .tier1 import CHUNK, MAX_MODEL_LEN, MODEL_REPO, MODEL_REVISION, SERVED_NAME, SMALL
 
 ENGINES = ("vllm", "sglang")
 PORTS = {"vllm": 8000, "sglang": 30000}
@@ -117,6 +117,11 @@ def command(engine: str, knobs: Knobs = BASELINE, port: int | None = None) -> li
         cmd += ["--served-model-name", SERVED_NAME, "--host", "127.0.0.1", "--port", str(port)]
         cmd += ["--context-length", str(MAX_MODEL_LEN), "--chunked-prefill-size", str(knobs.chunk)]
         cmd += ["--enable-cache-report", "--enable-metrics", "--random-seed", "0"]
+        if SMALL:
+            # SGLang sizes its static memory share by the GPU; on a 24 GB L4 its default (0.41)
+            # leaves no room for Qwen3-8B's KV cache, so the dry run sets it. The H100 runs use
+            # SGLang's own default.
+            cmd += ["--mem-fraction-static", "0.88"]
         if not knobs.prefix_caching:
             cmd.append("--disable-radix-cache")
         if knobs.fp8_weights:
