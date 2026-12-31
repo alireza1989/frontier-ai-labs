@@ -99,7 +99,9 @@ def naive_score_bytes(batch: int, heads: int, length: int, bytes_per_number: int
 
 
 def close_enough(got: torch.Tensor, want32: torch.Tensor, baseline32: torch.Tensor) -> dict:
-    """The check FlashAttention's own tests use: a kernel's largest error against a float32
+    """The check FlashAttention's own tests use (tests/test_flash_attn.py at v2.8.3.post2,
+    https://github.com/Dao-AILab/flash-attention/blob/v2.8.3.post2/tests/test_flash_attn.py):
+    a kernel's largest error against a float32
     reference may be at most twice the error of plain PyTorch math in bf16 on the same inputs
     (plus 1e-4); `baseline32` is that bf16 result (naive_attention's output). PyTorch's own
     math backend can't be the baseline, because it does its arithmetic in float32 even for

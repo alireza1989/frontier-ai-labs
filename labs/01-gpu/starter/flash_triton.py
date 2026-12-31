@@ -86,8 +86,12 @@ def flash_forward(
 ):
     """Run the kernel. Returns out (like q) and L (batch, heads, T) in float32.
 
-    The default blocks (128 query rows, 64 keys, 8 warps) are the ones Triton's own fused
-    attention tutorial uses for head_dim 128; I did not tune them.
+    The defaults (blocks of 128 query rows by 64 keys, 8 warps, 3 stages) are my own pick,
+    not tuned. Triton's fused attention tutorial autotunes over 64 or 128 by 32, 64 or 128,
+    2 to 4 stages and 4 or 8 warps, and its filter for SM 9.x (H100) drops every block
+    smaller than 128 x 128 with 8 warps, so it never runs this one; its fixed test config is
+    128 x 64 with 2 stages and 4 warps (python/tutorials/06-fused-attention.py, lines 132 to
+    151, https://github.com/triton-lang/triton/blob/v3.9.0/python/tutorials/06-fused-attention.py).
     """
     batch, heads, length, d = q.shape
     kv_heads = k.shape[1]

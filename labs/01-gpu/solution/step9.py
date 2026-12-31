@@ -108,7 +108,9 @@ def time_one(torch, fn, length: int, backward: bool) -> dict:
 
     try:
         call()
-        t = gpu.bench_ms(call, warmup_ms=10, rep_ms=50)
+        t = gpu.bench_ms(
+            call, warmup_ms=10, rep_ms=500
+        )  # 500 ms: the H100 run used 50, which timed calls over 25 ms only once
     except Exception as e:  # noqa: BLE001
         if not attention.is_out_of_memory(e):
             raise

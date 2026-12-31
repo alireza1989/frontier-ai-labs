@@ -84,7 +84,9 @@ def measure(torch, fn, length: int) -> dict:
         fn(q, k, v)
         torch.cuda.synchronize()
         extra = torch.cuda.max_memory_allocated() - base
-        t = gpu.bench_ms(lambda: fn(q, k, v), warmup_ms=10, rep_ms=50)
+        t = gpu.bench_ms(
+            lambda: fn(q, k, v), warmup_ms=10, rep_ms=500
+        )  # 500 ms: the H100 run used 50, which timed calls over 25 ms only once
     except Exception as e:  # noqa: BLE001
         if not attention.is_out_of_memory(e):
             raise
