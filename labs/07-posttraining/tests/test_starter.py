@@ -5,6 +5,8 @@ import importlib
 import pytest
 
 MODULES = ["lm", "grpo", "dpo", "sft_data", "instructions", "step1", "step2", "step3"]
+MODULES += ["config", "answers", "tier1_data", "tiny", "train", "scoreboard"]
+MODULES += ["step4", "step5", "step6", "step7"]
 
 
 @pytest.mark.cpu
