@@ -21,7 +21,7 @@ def test_results_record_no_home_paths():
     """Result files are published; they must not name my home folder, user name or machine."""
     home = str(Path.home())
     names = {n for n in (getpass.getuser(), socket.gethostname().split(".")[0]) if len(n) >= 5}
-    for path in sorted(RESULTS.glob("*.json")):
+    for path in sorted(RESULTS.rglob("*.json")):
         text = path.read_text()
         json.loads(text)
         assert home not in text, path.name
@@ -31,7 +31,7 @@ def test_results_record_no_home_paths():
 
 
 def test_every_result_file_records_its_environment():
-    for path in sorted(RESULTS.glob("*.json")):
+    for path in sorted(RESULTS.rglob("*.json")):
         env = json.loads(path.read_text())["environment"]
         assert env["date"] and env["hardware"]["cpu"] and env["os"] and env["python"], path.name
         assert "numpy" in env["packages"], path.name

@@ -13,7 +13,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 - The agent workload is synthetic. The brief asks for traces recorded from my Harbor runs, and I have none yet.
 - The local server runs a 4-bit Qwen3-1.7B, not Qwen3-8B, to fit 16 GB and the two-hour budget.
 - The cost model is checked against the Mac (success criterion 9 holds there, with three fitted parameters). Its H100 predictions are written down and not yet compared with a real engine.
-- Tier 1 (steps 5 to 8) and Tier 2 need a GPU and wait in `gpu/BACKLOG.md`. They are not written. No step of this lab calls a paid API.
+- Tier 1 (steps 5 to 8) is written for one H100 and has not run: its CPU parts are tested, nothing has run on a GPU, and there are no Tier 1 numbers in this README. Tier 2 is not written. Both wait in `gpu/BACKLOG.md`. No step of this lab calls a paid API.
 
 ## Hardware
 
@@ -43,7 +43,7 @@ Step 3 downloads `mlx-community/Qwen3-1.7B-4bit` (968 MB of weights, pinned to c
 
 Code the course points to as a reference (read, not installed): GeeeekExplorer/nano-vllm. It needs a CUDA GPU to run.
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: vllm 0.35.0 and sglang 1.0.1, each in its own environment; Tier 2: llm-d or Dynamo. Their setup scripts are not written yet.
+Tier 1 runs on a rented Linux machine with an NVIDIA GPU. The client is this environment; the two engines have their own, `tier1/vllm/` (vllm 0.36.0, torch 2.14.0) and `tier1/sglang/` (sglang 1.0.1, torch 2.15.0), because they pin different builds of torch. The steps install them when they first need them, so there is nothing to set up by hand beyond `uv`. The course names vllm 0.35.0, the newest on its date; I use 0.36.0, which came out a day later and which lab 21's Tier 1 pins too (see NOTES.md). Tier 2 (llm-d or Dynamo) is not written.
 
 ## Starter and solution
 
@@ -59,6 +59,10 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `agent_chat.py`, `serving.py` | The multi-turn trace for the local server, and the client that times it | none |
 | `mac_decode.py` | Decode timing against batch size with mlx-lm, and a 4-bit matmul probe | none |
 | `shared.py`, `step1.py` to `step4.py` | Settings and the steps | none |
+| `tier1.py`, `engines.py` | Tier 1 settings; starting vLLM or SGLang with a set of knobs | none |
+| `loadgen.py` | The client: traces as token ids, streaming requests, replay, summaries | `steady_step_time` |
+| `analysis.py` | Ranking knobs, where speculative decoding stops paying, the cost-model fit | `rank_knobs`, `fit_bandwidth_and_overhead` |
+| `step5.py` to `step8.py` | The Tier 1 steps | none |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
 
@@ -203,29 +207,116 @@ Check (the brief's Tier 1 step 8, done here on the Mac): the changed parameters 
 
 ### Tier 1 · One rented H100
 
+Status: not run yet. All four steps are written and their CPU parts are tested, but nothing has run on a GPU. Needs: Linux with one NVIDIA GPU. The lab's numbers need an H100: step 8 compares against step 4's predictions, which are for an H100, and FP8 needs a Hopper or Ada GPU. An L4 (Ada) can run everything at small sizes as a dry run (see below). No step calls a paid API.
+
+#### How the Tier 1 code works
+
+- **Two engines, one client.** The client (`loadgen.py`, standard library only) runs in the lab's main environment. vLLM 0.36.0 runs from `tier1/vllm/` and SGLang 1.0.1 from `tier1/sglang/`, two more uv projects with their own lock files. They can't share one environment: vLLM 0.36.0 pins torch 2.14.0 and flashinfer-python 0.7.6.post1, SGLang 1.0.1 pins torch 2.15.0 and flashinfer-python 0.7.7. Each step installs the environment it needs (`uv sync --locked --project tier1/<engine>`) and starts the server itself (`engines.py`). Server logs go to `outputs/tier1_logs/`, which git ignores, because they name local paths.
+- **Same model, same limits.** Both engines serve `Qwen/Qwen3-8B` at commit `b968826`, the commit the roofline's shapes come from, with a 32,768-token context limit, a chunked-prefill budget of 8,192 tokens (both engines' default on an H100, set explicitly so a dry run on another GPU uses it too), seed 0, and a report of the prompt tokens that came from the prefix cache in every response. Everything else is each engine's default. `engines.py` lists every flag with the file in the pinned source I read it in.
+- **Prompts are token ids.** Steps 5, 6 and 8 send prompts as lists of token ids built from step 2's traces: each named segment (the shared system prompt, a session's history, a unique document) always becomes the same pseudo-random ids, so lengths are exact and two prompts share a prefix exactly when the trace says so. Each run has its own salt, which changes every id but no length, so no run finds the last run's prompts in the cache. Every request asks for a fixed number of tokens with `ignore_eos`, at temperature 0. The text the model writes is meaningless, which does not matter for timing.
+- **What is measured.** TTFT is the client's time from sending a request to the first streamed token, and TPOT the time from the first to the last token divided by the tokens after the first. Percentiles and goodput (requests per second with TTFT under 1 s and TPOT under 50 ms) come from step 2's own summary code, so a measured run and a simulated one are summarised the same way. A test checks that.
+- **Resumable.** Every measurement is saved as soon as it finishes, and a rerun skips what exists. On a spot machine that was taken back, running the same command again carries on.
+- **Plan and dry run.** `./run.sh stepN --plan` prints the server commands and the runs without starting anything; it works on a laptop. `FLAB_SMALL=1 ./run.sh stepN` runs every step at small sizes (an 8,192-token context limit, short traces, few batch sizes) and writes to `outputs/solution-small/`, not `results/`.
+
+To run all four steps on the GPU machine, one after the other:
+
+```bash
+cd labs/06-serving
+./run.sh tier1            # steps 5, 6, 7 and 8; each skips what is already measured
+```
+
+With `gpu/gcp.sh` (see `gpu/README.md`), from my laptop, after committing:
+
+```bash
+TERMINATION_ACTION=STOP gpu/gcp.sh create lab06 a3-highgpu-1g us-central1-a   # one H100, spot
+gpu/gcp.sh setup lab06
+gpu/gcp.sh run lab06 06-serving tier1
+gpu/gcp.sh log lab06 06-serving          # repeat until it prints "wrote results/step8_..."
+gpu/gcp.sh fetch lab06 06-serving
+gpu/gcp.sh delete lab06
+```
+
+If Google takes the machine back, `gpu/gcp.sh start lab06` and the same `run` command again.
+
 #### Step 5 · Two engines, two workloads
 
-Status: not run yet. Needs: one H100. Not written. It waits in `gpu/BACKLOG.md`. The agent trace in `workloads.py` is synthetic; if I have recorded Harbor traces by then, I'll use those.
+Status: not run yet. Needs: one H100. Run: `./run.sh step5` (options: `--engines vllm`, `--repeats 2`, `--plan`)
+
+Both engines replay the same two traces from step 2, at the same seed, with the same client:
+
+- **unique**: 600 requests with unique prompts (log-normal, median 500 tokens, 5% of them documents of 8,000 to 16,000 tokens) and log-normal outputs (median 150 tokens), arriving as a Poisson process at 2, 4, 8 and 12 requests per second.
+- **agent**: 100 sessions that share a 3,000-token system prompt and grow by an output and a tool answer each turn (4 to 12 turns), starting at 0.25, 0.5, 1 and 2 sessions per second. This trace is synthetic: the brief asks for traces recorded from my Harbor runs, and I have none committed (see NOTES.md). A turn goes out at its time in the trace or when the session's previous reply has finished, whichever is later, because an agent cannot send its next turn before it has read the reply. The model's output inside the next prompt is made of trace tokens, not the tokens the model wrote, so a prefix cache can reuse the previous prompt but not the previous answer; a real agent would get slightly more reuse.
+
+Each run records TTFT and TPOT percentiles, goodput, the share of prompt tokens served from the prefix cache (from the engines' own usage reports), the engine's counters from `/metrics`, and one line per request. One run per rate, unless `--repeats` says more; step 6's repeated baseline gives the run-to-run spread for vLLM.
 
 Check: Run vLLM's `vllm bench serve` (or one script of your own) against both engines so the load generator is identical; only the server changes.
 
+I use one script of my own, `loadgen.py`: both engines get the same request bodies from the same code, and the only thing that changes between them is the server command. Tests check the request body, the client's timing against a fake streaming server, that both engines get the same model, commit, context limit and chunk budget, and that a whole step 5 measurement runs end to end against a fake engine. I did not also run `vllm bench serve`.
+
+Results: `results/step5/<engine>/<workload>-rate<r>-rep<k>.json`, then `results/step5_engines.json` and `step5_engines.png`.
+
 #### Step 6 · Ablations
 
-Status: not run yet. Needs: one H100. Not written.
+Status: not run yet. Needs: one H100, after step 5. Run: `./run.sh step6` (options: `--engine sglang`, `--rate-unique`, `--rate-agent`, `--plan`)
+
+Starting from step 5's vLLM setup, the step changes one knob at a time and replays both traces twice with each:
+
+| Knob | vLLM 0.36.0 | SGLang 1.0.1 |
+|---|---|---|
+| prefix cache off | `--no-enable-prefix-caching` | `--disable-radix-cache` |
+| chunked prefill 2,048 instead of 8,192 | `--max-num-batched-tokens 2048` | `--chunked-prefill-size 2048` |
+| FP8 weights, quantized as the server loads the bf16 checkpoint | `--quantization fp8_per_tensor` | `--quantization fp8` |
+| FP8 KV cache | `--kv-cache-dtype fp8` | `--kv-cache-dtype fp8_e4m3` |
+
+vLLM 0.36.0 no longer quantizes a bf16 checkpoint with plain `--quantization fp8`; it raises an error and points to the online schemes (see NOTES.md). Neither engine has scales for the FP8 KV cache in this checkpoint, so both use 1.0; I do not check what that does to the answers.
+
+The arrival rate for each workload is the highest of step 5's at which vLLM's baseline still met both targets for 90% of requests. Both repeats run on the same server with different token ids.
 
 Check: Change one knob per run and repeat each run at least twice; a knob that moves results less than the run-to-run spread did not matter.
 
+`analysis.rank_knobs` does this: a knob moved a metric only if the difference of the means is larger than the spread (the larger of the baseline's and the knob's highest-minus-lowest repeat), and the knobs are ranked by the largest change they really made. A test checks that a change inside the spread scores zero and the ranking order. A second test checks that each ablation's server command differs from the baseline's by exactly the one flag in the table.
+
+Results: `results/step6/<engine>/`, then `results/step6_ablations_vllm.json`.
+
 #### Step 7 · Speculative decoding
 
-Status: not run yet. Needs: one H100. Not written.
+Status: not run yet. Needs: one H100. Run: `./run.sh step7` (vLLM only; option: `--plan`)
+
+vLLM runs with no drafter, with the EAGLE-3 drafter `RedHatAI/Qwen3-8B-speculator.eagle3` (3 tokens a step, pinned to commit `1bd6def`), and with n-gram speculation (5 tokens, n-grams up to 4, the values in vLLM's own example). Whether drafts are accepted depends on the text, so this step sends real chat prompts, greedy, with Qwen3's thinking off, in two sets:
+
+- **chat**: the first question of each of the 80 in MT-Bench (`HuggingFaceH4/mt_bench_prompts`, pinned to a commit, downloaded into `data/` the first time). The answers are new text.
+- **edit**: six of this lab's own Tier 0 files, each with the request to return the file with one comment added. The answer copies the prompt, which is what prompt lookup is for and what a coding agent does when it rewrites a file.
+
+At 1, 4, 8, 16, 32 and 64 requests in flight it sends max(16, 2 × concurrency) requests, twice, and records the median TPOT, the throughput, and vLLM's counts of drafted and accepted tokens from `/metrics`. Greedy decoding with a drafter should give the same answers as without one, so the step also records the share of identical answers.
 
 Check: For EAGLE-3 on Qwen3-8B, a drafter such as RedHatAI/Qwen3-8B-speculator.eagle3 works with vLLM's `--speculative-config '{"method": "eagle3", "model": "...", "num_speculative_tokens": 3}'`. Use `"method": "ngram"` for prompt lookup.
 
+The config is the brief's, with the drafter's commit added; vLLM 0.36.0 accepts both methods (`vllm/config/speculative.py`). A test checks the configs and that the flag carries them. `analysis.spec_crossover` finds, for each drafter and prompt set, the first concurrency at which even the drafter's slowest repeat no longer beats the baseline's fastest; a test checks it.
+
+Results: `results/step7/vllm-<config>.json`, then `results/step7_speculative.json` and `step7_speculative.png`.
+
 #### Step 8 · Close the loop
 
-Status: not run yet. Needs: one H100. Not written. Compare the H100 predictions in `results/step4_cost_model.json` with what vLLM and SGLang measure, and write down which parameter changed and why. Step 4 above did the same on the Mac.
+Status: not run yet. Needs: one H100. Run: `./run.sh step8` (options: `--engines`, `--analyse`, `--plan`)
+
+For each engine, with bf16 and with FP8 weights, at the two contexts of step 4 (1,000 and 8,000 tokens) and every batch size step 4 predicted for (1 to 256 at 1,000 tokens, 1 to 32 at 8,000), the step measures the time of one decode step. It first sends the B prompts with one output token each, which leaves them in the prefix cache, then sends all B again at once for 128 tokens: the prompts are now cache hits, so all B start decoding within a few steps instead of waiting for each other's prefill. The prompt is the context minus 64 tokens, so the context averages step 4's value over the 128 steps. The step time is read from the client's token times while all B decode together, and set next to the engine's own inter-token latency from `/metrics`, which shows whether the Python client kept up. Two repeats.
+
+Then it compares:
+
+1. Step 4's predictions as written in `results/step4_cost_model.json`. The step stops if recomputing them from `costmodel.tpot` gives anything else, so the prediction is the one written down before any measurement. A test checks the same for every row, and another that step 8 measures exactly the batch sizes step 4 predicted.
+2. A fit, per engine, of the two parameters a memory-bound decode step depends on: the share of bandwidth it reaches (`mbu`, assumed 0.8) and the fixed time per step (`overhead_s`, assumed 0.5 ms). For a memory-bound step, time = bytes read / (bandwidth × mbu) + overhead, a straight line in the bytes, so the slope gives the bandwidth the engine really reaches and the intercept the time a step costs whatever it reads (scheduling, kernel launches, sampling). The fit uses the bf16 points at 1,000 tokens. The bf16 points at 8,000 tokens and every FP8 point are held out, and the brief's 25% criterion is checked on them. A test checks the fit recovers known values.
+
+It also records the KV cache each engine allocated next to the cost model's estimate, and the cost per million output tokens at the price I paid (`FLAB_GPU_PRICE`, default $6.59 an hour, the spot H100 price in `gpu/README.md`) and at step 4's example price.
 
 Check: Write down which parameter you changed in the cost model and why, so the fix is a reason, not a fudge factor.
+
+The reasons for the two fitted parameters are above. Which values they take, and whether the held-out points pass, I will write here after the run.
+
+Results: `results/step8/<engine>-<weights>.json`, then `results/step8_cost_model_check.json` and `step8_cost_model_check.png`.
+
+#### A dry run on one L4
+
+`FLAB_SMALL=1 ./run.sh tier1` on an L4 (24 GB, Ada, so FP8 works) runs every step with an 8,192-token context limit, 40 unique requests and 6 agent sessions, concurrency 1 and 8 in step 7, and batches 1, 4 and 16 at 1,000 tokens in step 8, which compares against an L4 roofline from NVIDIA's datasheet instead of step 4's file. It writes to `outputs/solution-small/`. It is there to find broken flags and out-of-memory errors cheaply before renting an H100; its numbers say nothing about the H100. Not run yet either.
 
 ### Tier 2 · Stretch on one 8×H100 node
 
@@ -237,14 +328,16 @@ Status: not run yet. Needs: one 8×H100 node. Not written.
 
 The course's success criteria for the whole lab.
 
-- [ ] Your cost model predicts TPOT within 25% across batch sizes. Holds on the Mac for three interpolated batches (2, 8 and 16) held out of a three-parameter fit. Not checked for the H100.
-- [ ] You can say which engine wins on each workload and name the mechanism (prefix reuse, kernels or scheduling). Needs Tier 1.
-- [ ] You can show the concurrency at which speculative decoding stops helping. Needs Tier 1.
+- [ ] Your cost model predicts TPOT within 25% across batch sizes. Holds on the Mac for three interpolated batches (2, 8 and 16) held out of a three-parameter fit. Not checked for the H100: step 8 is written to check it and has not run.
+- [ ] You can say which engine wins on each workload and name the mechanism (prefix reuse, kernels or scheduling). Needs Tier 1: steps 5 and 8 are written and have not run.
+- [ ] You can show the concurrency at which speculative decoding stops helping. Needs Tier 1: step 7 is written and has not run.
 - [ ] Tier 2: you can describe the TTFT/TPOT trade-off of disaggregation with your own numbers. Needs Tier 2.
 
 ## Tests
 
-`./run.sh test` runs the 71 tests marked `cpu`, the same ones CI runs. They check the roofline's sizes against the models' configs and files, the block manager's accounting, every policy's conservation (each request finishes with exactly its tokens, in time order), the brief's equal-length check, preemption, the prefix cache, the cost model's agreement with the simulator, the client's timing against a fake streaming server, and that the committed result files back the claims in this README.
+`./run.sh test` runs the 110 tests marked `cpu`, the same ones CI runs. They check the roofline's sizes against the models' configs and files, the block manager's accounting, every policy's conservation (each request finishes with exactly its tokens, in time order), the brief's equal-length check, preemption, the prefix cache, the cost model's agreement with the simulator, the client's timing against a fake streaming server, and that the committed result files back the claims in this README.
+
+`tests/test_tier1.py` holds the Tier 1 checks that need no GPU: that agent prompts as token ids share exactly the prefixes the trace says, that measured runs are summarised by step 2's code, the step time read from overlapping streams, that each ablation changes exactly one server flag, the speculative configs, ranking knobs against the run-to-run spread, where a drafter stops paying, that step 4's predictions are what `costmodel.tpot` computes, the cost-model fit, and steps 5, 7 and 8 measuring end to end against a fake streaming engine. Nothing in them starts vLLM or SGLang.
 
 ## Results
 
@@ -261,8 +354,10 @@ The `git_commit` in each file is the last commit before the runs, with `-dirty`,
 
 ## What I did not do
 
-- Nothing was measured on an H100, and the simulator and the H100 predictions rest on assumed efficiencies (50% of peak FLOPs, 80% of bandwidth, 0.5 ms per step).
-- No recorded agent traces: the agent workload is a made-up shape, and the session turns are spaced by a fixed gap rather than waiting for the last reply.
+- Nothing was measured on an H100, and the simulator and the H100 predictions rest on assumed efficiencies (50% of peak FLOPs, 80% of bandwidth, 0.5 ms per step). Tier 1 is written to measure them and has not run.
+- No recorded agent traces: the agent workload is a made-up shape. In step 2 the session turns are spaced by a fixed gap rather than waiting for the last reply; Tier 1's replay waits for the reply, but the previous answer inside the next prompt is trace tokens, not what the model wrote.
+- Tier 1 does not run `vllm bench serve`; its own client is the one load generator. Steps 6 and 7 run on vLLM only by default (step 6 takes `--engine sglang`; step 7 has no SGLang path). Step 5 measures each rate once unless given `--repeats`.
+- Tier 1 does not check answer quality with FP8 weights or an FP8 KV cache, only speed.
 - The simulator has no model of the network, tokenisation, sampling, or the engine's CPU work beyond the fixed 0.5 ms.
 - Static batching is the plain "pad until the slowest finishes" kind. A more careful baseline would do better.
 - The step 3 server is the single-client case only. I did not run llama.cpp.
