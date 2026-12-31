@@ -9,6 +9,7 @@
 #                                           steps that call an API (keys, model ids, HF_TOKEN)
 #   gpu/gcp.sh hf-token NAME                copy $HF_TOKEN to the VM's Hugging Face token file
 #                                           (for gated models such as Gemma)
+#   gpu/gcp.sh docker NAME                  install Docker if missing (for steps that run Harbor)
 #   gpu/gcp.sh run    NAME LAB STEP [ARGS]  start ./run.sh STEP in labs/LAB in the background
 #   gpu/gcp.sh log    NAME LAB              the last lines of that run's log
 #   gpu/gcp.sh fetch  NAME LAB              copy labs/LAB/results/ back into this checkout
@@ -108,6 +109,15 @@ case "${1:-}" in
             --command "umask 077 && mkdir -p ~/.cache/huggingface && cat > ~/.cache/huggingface/token \
             && chmod 600 ~/.cache/huggingface/token"
         ;;
+    docker)
+        name=${2:?name}
+        # Harbor runs each task in a container. The user joins the docker group, which takes
+        # effect in the next ssh session (every gcp.sh command opens a new one).
+        ssh_to "$name" "command -v docker >/dev/null || { sudo apt-get -o DPkg::Lock::Timeout=300 \
+            update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 \
+            install -y -qq docker.io docker-compose-v2; } >/dev/null && sudo usermod -aG docker \$USER \
+            && sudo docker run --rm hello-world >/dev/null && echo docker ok"
+        ;;
     env)
         name=${2:?name}
         shift 2
@@ -155,7 +165,7 @@ case "${1:-}" in
         gcloud compute instances list --format="table(name,zone.basename(),machineType.basename(),status,creationTimestamp)"
         ;;
     *)
-        sed -n '2,28p' "$0"
+        sed -n '2,29p' "$0"
         exit 2
         ;;
 esac

@@ -73,7 +73,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 15 Images | one GPU | about 4 h | ran on one L4: 0.88 machine-hours, $0.45 |
 | 16 Diffusion LM | one H100 | about 6 GPU-hours | not written |
 | 17 World models | one A100 or H100 | about 6 GPU-hours | not written |
-| 18 Robots | one GPU | 4 to 6 h | not written |
+| 18 Robots | one GPU | 4 to 6 h | steps 5 and 6 ran on one L4: 1.68 machine-hours, $0.86 (step 7 needs an arm, not written) |
 | 19 Continual | one H100 | about 15 GPU-hours | not written |
 | 20 Interpretability | one GPU | about 8 GPU-hours | not written |
 | 21 Safety | one GPU | 3 to 4 h | not written |

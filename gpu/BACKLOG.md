@@ -36,7 +36,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [16-diffusion-lm](../labs/16-diffusion-lm/) | 2 | 10 and 11 | 2 to 8 GPUs | not given | not written |
 | [17-world-models](../labs/17-world-models/) | 1 | 5 to 8 | One A100 or H100 class GPU | about 6 GPU-hours, $10–30 | not written |
 | [17-world-models](../labs/17-world-models/) | 2 | 9 and 10 | One 8-GPU node for a day | about $150–300 | not written |
-| [18-robots](../labs/18-robots/) | 1 | 5 to 7 (step 7 needs an SO-101 arm, optional) | One GPU for 4 to 6 hours | about $15–25, 4–6 h | steps 5 and 6 written, not run (planned for one L4); step 7 not written: it needs an SO-101 arm, which I don't have |
+| [18-robots](../labs/18-robots/) | 1 | 5 to 7 (step 7 needs an SO-101 arm, optional) | One GPU for 4 to 6 hours | about $15–25, 4–6 h | steps 5 and 6 ran on 31 December 2026 on one L4 (spot): 1.68 machine-hours, $0.86; step 7 not written: it needs an SO-101 arm, which I don't have |
 | [19-continual](../labs/19-continual/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
 | [19-continual](../labs/19-continual/) | 2 | 10 to 12 | not stated in the course | not given | not written |
 | [20-interpretability](../labs/20-interpretability/) | 1 | 6 to 9 | One GPU | about 8 GPU-hours, $10–40 | not written |

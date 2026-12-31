@@ -311,7 +311,7 @@ Small policies: Tier 0's weights stay on my laptop, so step 6 trains ACT (chunk 
 
 Evaluation: the lab's own loop, 100 starting positions (seeds 1000 to 1099, the first 50 are Tier 0's), the instruction "Push the T-shaped block onto the T-shaped target." (PushT's only task in `meta/tasks.parquet`, and the sentence LeRobot's PushT config gives language-conditioned policies, [`envs/configs.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/envs/configs.py)). Since all policies see the same starting positions, step 6 adds an exact McNemar test on the paired successes.
 
-Spot machines: training resumes from its last checkpoint and finished evaluations are skipped, but only while the disk exists. `gpu/gcp.sh` on main creates spot machines that delete themselves, disk included, when Google takes them back. A branch (04-tier1) adds `TERMINATION_ACTION=STOP`, which keeps the disk; until that is merged, a reclaimed lab 18 run starts again from zero, and on an L4 that costs little.
+Spot machines: training resumes from its last checkpoint and finished evaluations are skipped, but only while the disk exists. By default `gpu/gcp.sh` creates spot machines that delete themselves, disk included, when Google takes them back; `TERMINATION_ACTION=STOP` keeps the disk. The run on 31 December 2026 used it, and Google did not take the machine back.
 
 Headless: gym-pusht depends on `opencv-python`, which needs the system's `libGL.so.1`; lerobot depends on `opencv-python-headless`, which doesn't. Both install the same `cv2`, so `tier1/pyproject.toml` drops `opencv-python` with a uv override (`override-dependencies` with a marker that is never true), and the setup needs no apt packages.
 

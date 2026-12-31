@@ -8,9 +8,9 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Tier 0 steps 1 to 4 are written and were run on my M1 Pro (16 GB) on 27 December 2026. Tier 1 steps 5 and 6 (fine-tune SmolVLA, then compare it with ACT and Diffusion Policy on one GPU) are written and have not run on a GPU yet; they wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md). Step 7 needs an SO-101 arm, which I don't have, so it is not written.
+Tier 0 steps 1 to 4 are written and were run on my M1 Pro (16 GB) on 27 December 2026. Tier 1 steps 5 and 6 (fine-tune SmolVLA, then compare it with ACT and Diffusion Policy on one GPU) ran on 31 December 2026 on a rented Google Cloud spot machine with one NVIDIA L4 (24 GB). The machine ran for 1.68 hours, including setup and a tiny trial run of both steps, which cost about $0.86 (`results/gpu_runs.json`). Step 7 needs an SO-101 arm, which I don't have, so it is not written.
 
-The short version: I trained each policy for only 2,000 steps, which is far too few for PushT. Success rates are 0 to 2% for every policy, so success tells me little. The reward (the environment's coverage of the target divided by its 0.95 success threshold and capped at 1, best value over the episode; I call it coverage below) does move, and I report it next to success everywhere. Chunk size shows a clear effect on it. Latency shows no effect I can separate from noise, and I did not find that asynchronous execution helps.
+The short version: I trained each policy for only 2,000 steps, which is far too few for PushT. Success rates are 0 to 2% for every policy, so success tells me little. The reward (the environment's coverage of the target divided by its 0.95 success threshold and capped at 1, best value over the episode; I call it coverage below) does move, and I report it next to success everywhere. Chunk size shows a clear effect on it. Latency shows no effect I can separate from noise, and I did not find that asynchronous execution helps. In Tier 1, SmolVLA fine-tuned on 50 demonstrations did not beat ACT or Diffusion Policy trained on the same 50: no policy reached 4% success, and SmolVLA's coverage was the lowest of the three, while it took 35 times ACT's time per chunk.
 
 ## Hardware
 
@@ -23,7 +23,7 @@ The estimates are the course's, not measurements of mine. What I measured for Ti
 
 I have not run Tier 0 on a CPU or a CUDA GPU. `policies.device_name()` picks MPS, then CUDA, then CPU for both training and evaluation, but only MPS is tested.
 
-For Tier 1 I plan one NVIDIA L4 (24 GB) on a Google Cloud spot machine (g2-standard-8, $0.51 an hour on spot and $0.85 on demand, the list prices in [gpu/README.md](../../gpu/README.md)). I chose the L4 because it is the cheapest GPU in that price list, and SmolVLA is small: LeRobot's [SmolVLA page](https://github.com/huggingface/lerobot/blob/v0.7.1/docs/source/smolvla.mdx) calls `smolvla_base` a 450M model, and the fine-tune here leaves its vision-language model frozen and updates only the action expert and the small layers around it (`train_expert_only` and `freeze_vision_encoder` are on in smolvla_base's config; `set_requires_grad` in [`smolvlm_with_expert.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/smolvla/smolvlm_with_expert.py)). I have not measured its memory on a GPU. My estimate of the machine time, which is a guess and not a measurement: 15 to 30 minutes of setup and downloads, 1 to 2 hours for step 5 (LeRobot's page says 20,000 steps of batch 64 take about 4 hours on an A100; step 5 runs 6,000 steps of batch 32 with one small camera, on a slower GPU), and 30 to 60 minutes for step 6. That is about 2 to 3.5 hours, or roughly $1 to $2 on a spot L4. The real hours and cost go in `results/gpu_runs.json` after the run.
+Tier 1 ran on one NVIDIA L4 (24 GB) on a Google Cloud spot machine (g2-standard-8, $0.51 an hour on spot, the us-central1 list price in [gpu/README.md](../../gpu/README.md)). I chose the L4 because it is the cheapest GPU in that price list, and SmolVLA is small: LeRobot's [SmolVLA page](https://github.com/huggingface/lerobot/blob/v0.7.1/docs/source/smolvla.mdx) calls `smolvla_base` a 450M model, and the fine-tune here leaves its vision-language model frozen and updates only the action expert and the small layers around it (`train_expert_only` and `freeze_vision_encoder` are on in smolvla_base's config; `set_requires_grad` in [`smolvlm_with_expert.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/policies/smolvla/smolvlm_with_expert.py)). It needed far less than the L4 has: the most GPU memory in use during any training was 5,543 MiB, for SmolVLA. The machine ran for 1.68 hours in all ($0.86); I had guessed 2 to 3.5 hours before the run. Step 5 took about 63 minutes from the start of training (16:23:40 UTC in its log) to its result file (17:26:18 UTC), and step 6 about 28 minutes more (17:53:59 UTC).
 
 ## Setup
 
@@ -117,21 +117,21 @@ What this does and does not show. Success cannot show anything because it is 0 o
 
 ### Tier 1 · Fine-tune a VLA
 
-Both steps run on the GPU machine, in this order (`./run.sh tier1` runs one after the other), and each takes `--small` as its first argument for a tiny run (4 training steps, 3 episodes of 40 steps) that checks the whole path in a few minutes and writes nothing to `results/`. I ran both small versions on my Mac (through MPS, with `uv run --with "lerobot[smolvla]==0.7.1"` added to the Tier 0 environment, since `tier1/` is Linux only): they downloaded the models, fine-tuned, resumed from a checkpoint after I removed the last one, evaluated, timed and plotted without errors. That says the code runs; it says nothing about the scores, and the full-size runs have not happened.
+Both steps run on the GPU machine, in this order (`./run.sh tier1` runs one after the other), and each takes `--small` as its first argument for a tiny run (4 training steps, 3 episodes of 40 steps) that checks the whole path in a few minutes and writes nothing to `results/`. On the L4, `./run.sh tier1 --small` ran first, then `./run.sh tier1`; both finished without errors, and nothing had to resume.
 
-Spot machines can be taken back. Training saves a checkpoint every 1,000 steps, and running a step again resumes from the last one (`--resume=true` with the checkpoint's own `train_config.json`, as [`configs/train.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/configs/train.py) describes) and skips any evaluation that has finished (its summary is kept in `outputs/work-tier1/`). This only helps if the machine's disk survives: `gpu/gcp.sh` as it is on main deletes a spot machine, disk included, when Google takes it back, so a reclaimed run starts again from zero.
+Spot machines can be taken back. Training saves a checkpoint every 1,000 steps, and running a step again resumes from the last one (`--resume=true` with the checkpoint's own `train_config.json`, as [`configs/train.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/configs/train.py) describes) and skips any evaluation that has finished (its summary is kept in `outputs/work-tier1/`). This only helps if the machine's disk survives, so the machine was created with `TERMINATION_ACTION=STOP` (see `gpu/gcp.sh`), which stops a reclaimed spot machine instead of deleting it. Google did not take it back during this run.
 
 #### Step 5 · Fine-tune an open VLA
 
-Status: not run yet. Needs: one NVIDIA GPU on Linux (planned: one L4, 24 GB). Run: `./run.sh step5`
+Status: ran on 31 December 2026 on one NVIDIA L4 (about 63 minutes: 57 of training, then the evaluation). Needs: one NVIDIA GPU on Linux; training used at most 5,543 MiB of GPU memory. Run: `./run.sh step5`
 
 SmolVLA (`lerobot/smolvla_base`) fine-tuned with LeRobot's `lerobot-train` on the first 50 of PushT's 206 demonstrations, for 6,000 steps of 32 frames, with bfloat16 autocast on the GPU (`./run.sh step5 --fp32` turns it off for a new run; a run that resumes keeps the setting it started with, so delete `outputs/work-tier1/smolvla/` first). smolvla_base expects cameras named camera1 to camera3, so the command renames PushT's one camera to camera1, as LeRobot's SmolVLA page says to; the other two camera slots are left out (smolvla_base's `empty_cameras` is 0, so no blank images are added). The learning rate follows SmolVLA's own schedule (warm-up, then cosine decay over 30,000 steps), which LeRobot shrinks to fit a shorter run ([`schedulers.py`](https://github.com/huggingface/lerobot/blob/v0.7.1/src/lerobot/optim/schedulers.py)). PushT has one instruction, "Push the T-shaped block onto the T-shaped target.", and evaluation gives the policy the same sentence. The policy is then run on starting positions 1000 to 1099 (the first 50 are the ones Tier 0 used), with the lab's own loop, and the result has the success rate with its Wilson interval, the coverage reward and the smoothness, as in Tier 0. The base model, its vision-language backbone and the dataset are pinned to Hub commits in `solution/vla.py`; the tokenizer is the one exception, since smolvla_base's saved preprocessor names the backbone without a commit, so the step records which commit the backbone's main branch was at.
 
-The result will be in `results/step5_smolvla.json`, with the training log in `results/step5_logs/`.
+Result (`results/step5_smolvla.json`): training took 3,415 seconds for the 6,000 steps, in one attempt, with at most 5,543 MiB of GPU memory in use (nvidia-smi, every 2 seconds). On the 100 starting positions SmolVLA succeeded 0 times (95% Wilson interval 0% to 3.7%). Its mean best coverage was 0.253 (95% interval 0.201 to 0.306) and its roughness 11.4, with 6 inferences per episode. Step 6 puts these next to the small policies. The training log is `results/step5_logs/smolvla.log`; I removed lerobot-train's progress-bar lines from it before committing (5,941 lines, most of the file), and say so at its top; every logged step line, with the loss, is still there.
 
 #### Step 6 · Compare
 
-Status: not run yet. Needs: the same GPU machine, after step 5. Run: `./run.sh step6`
+Status: ran on 31 December 2026 on the same NVIDIA L4, after step 5 (about 28 minutes). Needs: the same GPU machine, after step 5. Run: `./run.sh step6`
 
 Check: Measure inference time per action chunk on the same GPU for every policy.
 
@@ -142,9 +142,42 @@ Tier 0's trained weights stay on my laptop (weights are not committed), so this 
 - inference time per chunk: the median of 50 timed calls after 5 untimed ones, each from a PushT frame to a chunk of actions back on the CPU (preprocessing, the policy, unnormalising), waiting for the GPU before every clock reading (`flab.time_fn`), and the same time divided by the actions in the chunk (50 for SmolVLA and ACT, 8 for Diffusion Policy);
 - memory: the most GPU memory torch allocated during those calls, the parameter count, how many parameters fine-tuning updated, and the bytes of the weights by type; and for training, the most GPU memory in use (from `nvidia-smi`, every 2 seconds) and the time.
 
-All timing happens in one process on one GPU, and the result file records the GPU of each measurement and whether they are all the same (`same_gpu_for_every_policy`). The result will be in `results/step6_compare.json` and `results/step6_compare.png`, with the training logs in `results/step6_logs/`.
+All timing happens in one process on one GPU, and the result file records the GPU of each measurement and whether they are all the same. The check passes: every policy was timed on the NVIDIA L4 (`same_gpu_for_every_policy` is true in `results/step6_compare.json`).
 
-Two things to keep in mind when the numbers come in. The small policies here are not Tier 0's: they have 50 demonstrations instead of 206 and 6,000 steps instead of 2,000. And 6,000 steps cost SmolVLA far more GPU time than they cost the small policies, so "the same number of steps" is not the same compute.
+Results, all on the same 100 starting positions (`results/step6_compare.json`):
+
+| Policy | Parameters (updated in training) | Success, 100 episodes | 95% Wilson | Coverage, mean best (95% interval) | Roughness |
+|---|---|---|---|---|---|
+| SmolVLA | 450.0M (99.9M) | 0 (0%) | 0% to 3.7% | 0.253 (0.201 to 0.306) | 11.4 |
+| ACT, chunk 50 | 51.6M (all) | 1 (1%) | 0.2% to 5.4% | 0.393 (0.334 to 0.452) | 5.0 |
+| Diffusion Policy | 28.5M (all) | 3 (3%) | 1.0% to 8.5% | 0.319 (0.251 to 0.387) | 6.1 |
+
+SmolVLA against each small policy, paired on the starting positions:
+
+| SmolVLA against | Starts only SmolVLA solved | Starts only the other solved | Exact McNemar p | Coverage difference, SmolVLA minus other (95% interval) |
+|---|---|---|---|---|
+| ACT, chunk 50 | 0 | 1 | 1.0 | −0.139 (−0.201 to −0.077) |
+| Diffusion Policy | 0 | 3 | 0.25 | −0.066 (−0.134 to +0.002) |
+
+Cost of each policy on the L4:
+
+| Policy | Inference per chunk, median of 50 | Actions per chunk | Per action | GPU memory at inference (most allocated) | Weights | Training, 6,000 steps | GPU memory in training (most in use) |
+|---|---|---|---|---|---|---|---|
+| SmolVLA | 377 ms | 50 | 7.5 ms | 915 MiB | 894 MB in bfloat16 and 13 MB in float32 | 3,415 s | 5,543 MiB |
+| ACT, chunk 50 | 10.7 ms | 50 | 0.21 ms | 216 MiB | 206 MB in float32 | 563 s | 1,691 MiB |
+| Diffusion Policy | 90.3 ms | 8 | 11.3 ms | 129 MiB | 114 MB in float32 | 500 s | 1,127 MiB |
+
+![Success, coverage, time per chunk and memory for SmolVLA, ACT and Diffusion Policy on the same 100 starts](results/step6_compare.png)
+
+What this shows. Success cannot rank the policies: 0, 1 and 3 successes out of 100, and the paired test finds no difference (p = 1.0 against ACT and 0.25 against Diffusion Policy). On coverage, SmolVLA is below ACT, and the interval of the paired difference excludes zero; it is also below Diffusion Policy, but that interval reaches +0.002, so I would not call that difference established. So on this task, with 50 demonstrations, 6,000 steps and one seed, the 450M-parameter VLA bought nothing over the small policies, and it cost 35 times ACT's time per chunk (377 against 10.7 ms), 4.2 times its memory at inference and 6 times its training time. Per executed action it is cheaper than Diffusion Policy (7.5 against 11.3 ms), because it plans 50 actions per call and Diffusion Policy 8. At 377 ms a chunk, SmolVLA needs about 4 of PushT's 100 ms steps to think, while its chunk covers 50 steps, so on a real robot the asynchronous execution of step 4 could hide that time; I did not run SmolVLA in step 4's latency loop.
+
+Why SmolVLA did worse, I don't know, and I tested no explanation. Things that differ between it and the small policies and could matter: PushT's 96 by 96 image is scaled up to 512 by 512 for SmolVLA's vision encoder, whose weights stay frozen; its pretraining data are real robot arms, not a 2D pushing game; and it gets its own learning-rate schedule, which I did not tune. It also ran with bfloat16 autocast and weights mostly in bfloat16, while the small policies ran in float32, which affects the time and memory columns.
+
+Two more cautions. The small policies here are not Tier 0's: they had 50 demonstrations instead of 206 and 6,000 steps instead of 2,000, and they ran on different starting positions (100 here, of which Tier 0's 50 are the first). Their coverage here, 0.393 for ACT and 0.319 for Diffusion Policy, is in the same range as Tier 0's 0.407 and 0.270. And 6,000 steps cost SmolVLA six to seven times the GPU time they cost the small policies, so the same number of steps is not the same compute.
+
+One thing I did not expect: batch-of-one inference on the L4 machine is not faster than on my M1 Pro. Diffusion Policy took 91 ms per inference in the L4 rollouts against 54 ms in Tier 0 on the Mac (`results/step2_diffusion.json`), and ACT 12 ms against 14 ms. I did not profile where the time goes (the GPU, or the machine's CPU queuing many small GPU operations), so I can't say which.
+
+The training logs are in `results/step6_logs/`, with the progress-bar lines removed as in step 5 (2,944 and 2,941 lines).
 
 #### Step 7 · Optional hardware
 
@@ -158,7 +191,7 @@ The course's success criteria for the whole lab, and where this lab stands.
 
 - [x] Success rates with intervals for each policy and chunk size. In steps 2 and 3, with Wilson intervals; all are between 0% and 2%, so they do not separate the policies.
 - [x] A plot of success against added latency, synchronous and asynchronous. `results/step4_latency.png`. Success is 0% everywhere, so the plot also shows coverage.
-- [ ] A paragraph on what a 2B-parameter VLA bought over a 50M-parameter policy on your task. Step 6 is written to give the numbers for it, and has not run. SmolVLA is not a 2B model: LeRobot calls it 450M, and step 6 will record its parameter count next to ACT's.
+- [x] A paragraph on what a 2B-parameter VLA bought over a 50M-parameter policy on your task. In step 6, under "What this shows". The VLA here is SmolVLA, with 450.0M parameters, not 2B; ACT has 51.6M. On PushT, with 50 demonstrations and one seed, it bought nothing measurable and cost 35 times ACT's inference time per chunk.
 
 ## Tests
 
@@ -166,11 +199,11 @@ The course's success criteria for the whole lab, and where this lab stands.
 
 ## Not done
 
-Tier 1 has not run on a GPU, so there are no Tier 1 numbers. Step 7 (the arm) is not written. Tier 1 fine-tunes only SmolVLA, not π0; it uses one task, one seed and one training length, with no tuning; and it trains the small policies again rather than reusing Tier 0's. Only PushT; the brief also names ALOHA transfer-cube, which I did not try. One seed and one training run per policy. No tuning of learning rates, and training far shorter than the published PushT runs. No paired statistical test of sync against async. No real latency: the delays are simulated in whole steps of 100 ms.
+Step 7 (the arm) is not written: it needs an SO-101 arm, which I don't have. Tier 1 fine-tunes only SmolVLA, not π0; it uses one task, one seed and one training length for each policy, with no tuning; it trains the small policies again rather than reusing Tier 0's; and it does not run SmolVLA in step 4's latency loop or profile why inference on the L4 machine is slow. Only PushT; the brief also names ALOHA transfer-cube, which I did not try. One seed and one training run per policy. No tuning of learning rates, and training far shorter than the published PushT runs. No paired statistical test of sync against async. No real latency: the delays are simulated in whole steps of 100 ms.
 
 ## Results
 
-Everything above comes from the files in `results/`, each with the date, hardware, OS, Python version and package versions: `step1_install.json`, `step2_act_chunk50.json`, `step2_diffusion.json`, `step2_crosscheck.json`, `step3_chunks.json` with `step3_chunks.png`, and `step4_latency.json` with `step4_latency.png`. The training logs are in `results/step2_logs/` and `results/step3_logs/`. Tier 1 has no result files yet; its steps will write `step5_smolvla.json`, `step6_compare.json` and `step6_compare.png`, with logs in `step5_logs/` and `step6_logs/`, and I'll add the machine's hours and cost in `gpu_runs.json`.
+Everything above comes from the files in `results/`, each with the date, hardware, OS, Python version and package versions: `step1_install.json`, `step2_act_chunk50.json`, `step2_diffusion.json`, `step2_crosscheck.json`, `step3_chunks.json` with `step3_chunks.png`, and `step4_latency.json` with `step4_latency.png`. The training logs are in `results/step2_logs/` and `results/step3_logs/`. Tier 1's are `step5_smolvla.json`, `step6_compare.json` with `step6_compare.png`, and the training logs in `step5_logs/` and `step6_logs/` (progress-bar lines removed); `gpu_runs.json` has the machine, its hours and the cost, written by hand.
 
 ## Links
 
