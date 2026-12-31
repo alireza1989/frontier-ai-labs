@@ -60,6 +60,7 @@ case "${1:-}" in
         name=${2:?name}
         tmp=$(mktemp -d)
         # Only committed files go up: no outputs/, data, keys or local notes.
+        # Python's headers are installed too: Triton (torch.compile, vLLM) compiles C against them.
         # A COMMIT file records which commit this is, since the copy has no .git (flab reads it).
         sha=$(git -C "$(dirname "$0")/.." rev-parse HEAD)
         git -C "$(dirname "$0")/.." archive --format=tar.gz -o "$tmp/repo.tar.gz" \
@@ -68,6 +69,9 @@ case "${1:-}" in
         rm -rf "$tmp"
         ssh_to "$name" "rm -rf $REMOTE && mkdir $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
+            && { [ -f /usr/include/python3.12/Python.h ] || { sudo apt-get update -qq \
+                && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3.12-dev; } \
+                >/dev/null; } \
             && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"
         ;;
     run)
