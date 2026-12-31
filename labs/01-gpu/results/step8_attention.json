@@ -1,0 +1,364 @@
+{
+  "result": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "gpu_memory_bytes": 85017493504,
+    "shape": {
+      "batch": 1,
+      "heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "causal": true,
+      "dtype": "bfloat16"
+    },
+    "timer": "triton.testing.do_bench median, L2 cleared before each call",
+    "memory": "torch.cuda.max_memory_allocated during one call, minus memory before it",
+    "naive_score_matrix_bytes": {
+      "1024": 67108864,
+      "2048": 268435456,
+      "4096": 1073741824,
+      "8192": 4294967296,
+      "16384": 17179869184,
+      "32768": 68719476736
+    },
+    "checks": [
+      {
+        "version": "naive PyTorch",
+        "length": 1000,
+        "max_abs_error": 0.014511585235595703,
+        "allowed": 0.029123170471191406,
+        "ok": true
+      },
+      {
+        "version": "SDPA (default backend)",
+        "length": 1000,
+        "max_abs_error": 0.007878541946411133,
+        "allowed": 0.029123170471191406,
+        "ok": true
+      },
+      {
+        "version": "SDPA (FlashAttention-2 backend)",
+        "length": 1000,
+        "max_abs_error": 0.007878541946411133,
+        "allowed": 0.029123170471191406,
+        "ok": true
+      },
+      {
+        "version": "FlashAttention (flash-attn-4)",
+        "length": 1000,
+        "max_abs_error": 0.007878541946411133,
+        "allowed": 0.029123170471191406,
+        "ok": true
+      }
+    ],
+    "sdpa_default_kernels": [
+      "Memset (Device)",
+      "cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_1_64x128x128_4x1x1_cga1x1x1_kernel0_0"
+    ],
+    "versions": {
+      "naive PyTorch": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 0.3240000009536743,
+          "p20_ms": 0.3233471930027008,
+          "p80_ms": 0.32468480467796323,
+          "peak_extra_bytes": 135266304,
+          "tflops": 26.538034489788142
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 1.217199981212616,
+          "p20_ms": 1.2153984308242798,
+          "p80_ms": 1.2189696073532104,
+          "peak_extra_bytes": 541065216,
+          "tflops": 28.242290596942787
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 5.198592185974121,
+          "p20_ms": 5.19549446105957,
+          "p80_ms": 5.199398517608643,
+          "peak_extra_bytes": 2164260864,
+          "tflops": 26.44418007531017
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 22.286911964416504,
+          "p20_ms": 22.27422103881836,
+          "p80_ms": 22.299602890014647,
+          "peak_extra_bytes": 8657043456,
+          "tflops": 24.670215578984315
+        },
+        {
+          "length": 16384,
+          "status": "ok",
+          "median_ms": 70.43762969970703,
+          "p20_ms": 70.43762969970703,
+          "p80_ms": 70.43762969970703,
+          "peak_extra_bytes": 34628173824,
+          "tflops": 31.22134408348989
+        },
+        {
+          "length": 32768,
+          "status": "out of memory",
+          "error": "CUDA out of memory. Tried to allocate 64.00 GiB. GPU 0 has a total capacity of 79.18 GiB of which 13.11 GiB is free. Including non-PyTorch memory, this process has 66.06 GiB memory in use. Of the allocated memory 65.38 GiB is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      ],
+      "SDPA (default backend)": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 0.035999998450279236,
+          "p20_ms": 0.03532800078392029,
+          "p80_ms": 0.03686400130391121,
+          "peak_extra_bytes": 8390144,
+          "tflops": 238.84232139274738
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 0.08537600189447403,
+          "p20_ms": 0.08451200276613235,
+          "p80_ms": 0.08660480082035066,
+          "peak_extra_bytes": 16778752,
+          "tflops": 402.6484588314392
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 0.2574400007724762,
+          "p20_ms": 0.2567040026187897,
+          "p80_ms": 0.25964799523353577,
+          "peak_extra_bytes": 33555968,
+          "tflops": 533.9982422758665
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 0.9162560105323792,
+          "p20_ms": 0.8891839981079102,
+          "p80_ms": 0.9524160027503967,
+          "peak_extra_bytes": 67110400,
+          "tflops": 600.0756518175878
+        },
+        {
+          "length": 16384,
+          "status": "ok",
+          "median_ms": 3.647744059562683,
+          "p20_ms": 3.4952767372131346,
+          "p80_ms": 3.687270450592041,
+          "peak_extra_bytes": 134219264,
+          "tflops": 602.8815172804779
+        },
+        {
+          "length": 32768,
+          "status": "ok",
+          "median_ms": 14.166975975036621,
+          "p20_ms": 13.928013038635253,
+          "p80_ms": 14.171161651611328,
+          "peak_extra_bytes": 268436992,
+          "tflops": 620.9060757330226
+        }
+      ],
+      "SDPA (FlashAttention-2 backend)": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 0.0663359984755516,
+          "p20_ms": 0.06428799778223038,
+          "p80_ms": 0.06681600213050842,
+          "peak_extra_bytes": 8520704,
+          "tflops": 129.6177550288769
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 0.16617600619792938,
+          "p20_ms": 0.161708801984787,
+          "p80_ms": 0.17067520320415497,
+          "peak_extra_bytes": 17040384,
+          "tflops": 206.8681055137089
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 0.507856011390686,
+          "p20_ms": 0.4944384038448334,
+          "p80_ms": 0.5143424034118652,
+          "peak_extra_bytes": 34079744,
+          "tflops": 270.6918985315396
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 1.706112027168274,
+          "p20_ms": 1.6952832221984864,
+          "p80_ms": 1.7217024087905883,
+          "peak_extra_bytes": 68158464,
+          "tflops": 322.2666003149692
+        },
+        {
+          "length": 16384,
+          "status": "ok",
+          "median_ms": 6.4528961181640625,
+          "p20_ms": 6.391884899139405,
+          "p80_ms": 6.482617664337159,
+          "peak_extra_bytes": 136315904,
+          "tflops": 340.80162348959226
+        },
+        {
+          "length": 32768,
+          "status": "ok",
+          "median_ms": 24.751968383789062,
+          "p20_ms": 24.729811477661137,
+          "p80_ms": 24.77412528991699,
+          "peak_extra_bytes": 272630784,
+          "tflops": 355.3802801164309
+        }
+      ],
+      "FlashAttention (flash-attn-4)": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 0.027775999158620834,
+          "p20_ms": 0.02703999914228916,
+          "p80_ms": 0.03167999908328056,
+          "peak_extra_bytes": 8388608,
+          "tflops": 309.559456381656
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 0.06896000355482101,
+          "p20_ms": 0.06841599941253662,
+          "p80_ms": 0.0692799985408783,
+          "peak_extra_bytes": 16777216,
+          "tflops": 498.4993302193171
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 0.21900799870491028,
+          "p20_ms": 0.21792000532150269,
+          "p80_ms": 0.22764800488948822,
+          "peak_extra_bytes": 33554432,
+          "tflops": 627.7054204272667
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 0.7923840284347534,
+          "p20_ms": 0.7915840148925781,
+          "p80_ms": 0.8427839875221252,
+          "peak_extra_bytes": 67108864,
+          "tflops": 693.8844083443986
+        },
+        {
+          "length": 16384,
+          "status": "ok",
+          "median_ms": 3.4535999298095703,
+          "p20_ms": 3.4228289127349854,
+          "p80_ms": 3.522304010391235,
+          "peak_extra_bytes": 134217728,
+          "tflops": 636.7725034674935
+        },
+        {
+          "length": 32768,
+          "status": "ok",
+          "median_ms": 13.788000106811523,
+          "p20_ms": 13.786905479431152,
+          "p80_ms": 13.931117057800293,
+          "peak_extra_bytes": 268435456,
+          "tflops": 637.9722504729629
+        }
+      ]
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T21:23:16+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "e647ff9a4f964fef7dfee12b59f0168788fa38fa",
+    "packages": {
+      "apache-tvm-ffi": "0.1.16",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "einops": "0.8.2",
+      "filecheck": "1.0.6",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flash-attn-4": "4.0.0b45",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "helion": "1.6.5",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-cutlass-dsl": "4.9.0",
+      "nvidia-cutlass-dsl-libs-base": "4.9.0",
+      "nvidia-cutlass-dsl-libs-core": "4.9.0",
+      "nvidia-cutlass-dsl-libs-cu12": "4.9.0",
+      "nvidia-cutlass-dsl-libs-cu13": "4.9.0",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "psutil": "7.2.2",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "quack-kernels": "0.6.5",
+      "rich": "15.0.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.16.0",
+      "torch-c-dlpack-ext": "0.1.5",
+      "triton": "3.9.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  }
+}

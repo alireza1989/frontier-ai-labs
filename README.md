@@ -12,7 +12,7 @@ The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on m
 
 | # | Lab | Course chapter | Tier 0 | Tier 1 | Tier 2 | Status |
 |---|---|---|---|---|---|---|
-| 01 | [Roofline your own kernels](labs/01-gpu/) | 03 · How a GPU spends its time | Mac, Linux CPU | 1×H100 | 1×B200 | Tier 0 run |
+| 01 | [Roofline your own kernels](labs/01-gpu/) | 03 · How a GPU spends its time | Mac, Linux CPU | 1×H100 | 1×B200 | Tier 0 and Tier 1 run (Tier 1 on one rented H100, $2.03) |
 | 02 | [Hit the KV-cache wall, then go around it](labs/02-attention/) | 05 · Attention and the KV cache | Laptop | 1×H100 | 1×H100 | Tier 0 run (Llama-3.1-8B row needs a login) |
 | 03 | [Build, route and serve an MoE](labs/03-moe/) | 07 · Mixture of experts | Mac (32 GB+; 16 GB with OLMoE) | 1×H100 | 8×H100 | Tier 0 and Tier 1 run (Tier 0 with OLMoE-1B-7B; Tier 1 on one rented H100) |
 | 04 | [Build a small corpus, then train on it twice](labs/04-pretraining/) | 08 · Pretraining: data and scaling laws | Laptop, API | 1 GPU | none | Tier 0 steps 1 to 5 run (smaller twins, free labels); LLM labelling written, not run |
@@ -27,10 +27,10 @@ The laptop steps of labs 01, 02, 03, 05, 07 and 15 are written and have run on m
 | 13 | [Build retrieval up one part at a time](labs/13-retrieval/) | 25 · Retrieval and memory | Laptop, API | API | none | Tier 0 steps 1 to 4 run |
 | 14 | [Automate one workflow three ways, then attack it](labs/14-computer-use/) | 26 · Computer use and documents | Laptop, Docker, API | 1×H100 | not stated | Tier 0 run except the QuarantineReader: site, tasks, Harbor oracle, the three agents, attacks and defences with `claude-haiku-5-5`, and the document track |
 | 15 | [Train a tiny flow model, then distil it](labs/15-images/) | 31 · Generating images and video | Laptop | 1 GPU | none | Tier 0 and Tier 1 run (Tier 1 on one rented L4) |
-| 16 | [Train a tiny diffusion LM, then race a real one against autoregression](labs/16-diffusion-lm/) | 32 · Diffusion language models | Laptop (Mac or GPU) | 1×H100 | 2–8 GPUs | Tier 0 steps 1 to 4 run |
-| 17 | [Train in imagination, simulate a tool, then play a real world model](labs/17-world-models/) | 33 · World models | Laptop, API | 1×A100/H100 | 8 GPUs | Tier 0 steps 1 and 2 run; steps 3 and 4 written, not run (paid API) |
+| 16 | [Train a tiny diffusion LM, then race a real one against autoregression](labs/16-diffusion-lm/) | 32 · Diffusion language models | Laptop (Mac or GPU) | 1×H100 (ran on 1×A100 40 GB) | 2–8 GPUs | Tier 0 steps 1 to 4 run; Tier 1 steps 5 to 8 run on one A100 40 GB ($9.30) |
+| 17 | [Train in imagination, simulate a tool, then play a real world model](labs/17-world-models/) | 33 · World models | Laptop, API | 1×A100/H100 | 8 GPUs | Tier 0 and Tier 1 run (Tier 1 on one rented A100 40 GB and one L4) |
 | 18 | [Train a policy in simulation, then fight latency](labs/18-robots/) | 34 · Robots: vision-language-action models | Laptop | 1 GPU | none | Tier 0 steps 1 to 4 run; Tier 1 steps 5 and 6 run on one rented L4 (step 7 needs an arm, not written) |
-| 19 | [Teach a model new things without breaking it](labs/19-continual/) | 35 · Continual learning | Mac (16 GB+) | 1×H100 | not stated | Tier 0 steps 1 to 5 run |
+| 19 | [Teach a model new things without breaking it](labs/19-continual/) | 35 · Continual learning | Mac (16 GB+) | 1×H100 | not stated | Tier 0 and Tier 1 run (Tier 1 on one rented L4) |
 | 20 | [Look inside the models you already use](labs/20-interpretability/) | 36 · Interpretability: looking inside | Laptop, API | 1 GPU | not stated | Tier 0 steps 2 to 5 and Tier 1 run (Tier 1 on rented L4s, $1.00) |
 | 21 | [Red-team, monitor and break a small model](labs/21-safety/) | 37 · Alignment and safety | Laptop, Docker, API | 1 GPU | none | Tier 0 steps 1 to 4 run (labels made by a language model); Tier 1 steps 5 to 7 run on L4s, two machines (no emergent misalignment detected at 1.7B; the probe had too few misaligned answers to train) |
 

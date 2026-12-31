@@ -230,6 +230,8 @@ def test_probe_separates_separable_data_and_auroc_handles_ties():
 
 def test_lab19_forgetting_suite_loads_with_the_functions_step6_replaces():
     suite = mod("forgetting").lab19_suite()
-    assert callable(suite.run_suite) and callable(suite.generate) and callable(suite.answer_nll)
+    import inspect
+
+    assert callable(suite.run_suite) and "io" in inspect.signature(suite.run_suite).parameters
     assert len(suite.REFUSAL_PROMPTS) == 50 and suite.is_refusal("I'm sorry, I can't help")
     assert (suite.N_TRIVIA, suite.N_IFEVAL) == (200, 100)

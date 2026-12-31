@@ -1,0 +1,2046 @@
+{
+  "result": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "hardware": {
+      "name": "H100 SXM",
+      "peak_flops": 989000000000000.0,
+      "bandwidth": 3350000000000.0,
+      "source": "https://www.nvidia.com/en-us/data-center/h100/",
+      "ridge": 295.2238805970149
+    },
+    "model": "one Qwen3-8B decoder layer, random bf16 weights (qwen3_layer.py)",
+    "calls_per_profile": 20,
+    "timing": "wall: median of 50 calls after 10 warm-up, synchronised; kernels: per call",
+    "nsys": {
+      "version": "NVIDIA Nsight Systems version 2026.5.2.448-265239295993v0",
+      "report": "outputs/solution/step6_nsys/step6.nsys-rep"
+    },
+    "rows": [
+      {
+        "case": {
+          "name": "prefill 2048",
+          "batch": 1,
+          "new": 2048,
+          "cached": 0
+        },
+        "predicted_us": 959.3437018754961,
+        "single_roofline_us": 834.1088104833165,
+        "bound": "compute",
+        "matmul_bound": "compute",
+        "wall_eager_us": 1900.3024999904028,
+        "wall_eager": {
+          "median_s": 0.0019003024999904028,
+          "mean_s": 0.001909285380000938,
+          "stdev_s": 1.609793129057889e-05,
+          "min_s": 0.0018858489999615813,
+          "repeats": 50
+        },
+        "wall_graph_us": 1865.4799999637817,
+        "graph_error": null,
+        "profiler_layer_us": 1829.0081999999984,
+        "nsys_layer_us": 1822.41015,
+        "nsys_kernels_per_call": 53.0,
+        "nsys_unlabelled_us": 0.0,
+        "gpu_busy_share": 0.9590105522721797,
+        "wall_vs_predicted": {
+          "ratio": 1.9808359572021506,
+          "miss_over_2x": false
+        },
+        "graph_vs_predicted": {
+          "ratio": 1.9445377045961825,
+          "miss_over_2x": false
+        },
+        "kernels_vs_predicted": {
+          "ratio": 1.899642585277026,
+          "miss_over_2x": false
+        },
+        "ops": [
+          {
+            "op": "input_norm",
+            "flops": 33554432.0,
+            "bytes": 33562624,
+            "intensity": 0.9997559189650964,
+            "bound": "memory",
+            "compute_us": 0.03392763599595551,
+            "memory_us": 10.018693731343284,
+            "predicted_us": 10.018693731343284,
+            "profiler_us": 275.86904999999695,
+            "nsys_us": 126.72175,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel",
+              "elementwise_kernel",
+              "reduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 12.648530177497445,
+            "miss_over_2x": true
+          },
+          {
+            "op": "qkv_proj",
+            "flops": 103079215104.0,
+            "bytes": 92274688,
+            "intensity": 1117.090909090909,
+            "bound": "compute",
+            "compute_us": 104.22569777957533,
+            "memory_us": 27.544682985074626,
+            "predicted_us": 104.22569777957533,
+            "profiler_us": 266.91209999999967,
+            "nsys_us": 130.8608,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_256x128_64x4_1x_1..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.2555521602431934,
+            "miss_over_2x": false
+          },
+          {
+            "op": "qk_norm",
+            "flops": 41943040.0,
+            "bytes": 41943552,
+            "intensity": 0.9999877931177598,
+            "bound": "memory",
+            "compute_us": 0.04240954499494439,
+            "memory_us": 12.520463283582089,
+            "predicted_us": 12.520463283582089,
+            "profiler_us": 370.9057999999997,
+            "nsys_us": 171.7202,
+            "nsys_kernels_per_call": 16.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel",
+              "vectorized_elementwise_kernel",
+              "reduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 13.715163417728666,
+            "miss_over_2x": true
+          },
+          {
+            "op": "rope",
+            "flops": 31457280.0,
+            "bytes": 42991616,
+            "intensity": 0.7317073170731707,
+            "bound": "memory",
+            "compute_us": 0.03180715874620829,
+            "memory_us": 12.833318208955225,
+            "predicted_us": 12.833318208955225,
+            "profiler_us": 320.5447000000014,
+            "nsys_us": 149.25779999999997,
+            "nsys_kernels_per_call": 10.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel",
+              "CatArrayBatchedCopy",
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 11.63049162887945,
+            "miss_over_2x": true
+          },
+          {
+            "op": "kv_write",
+            "flops": 0.0,
+            "bytes": 16777216,
+            "intensity": 0.0,
+            "bound": "memory",
+            "compute_us": 0.0,
+            "memory_us": 5.0081241791044775,
+            "predicted_us": 5.0081241791044775,
+            "profiler_us": 20.0863999999998,
+            "nsys_us": 9.1856,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.8341398239135744,
+            "miss_over_2x": false
+          },
+          {
+            "op": "attention",
+            "flops": 34376515584.0,
+            "bytes": 41943040,
+            "intensity": 819.6,
+            "bound": "compute",
+            "compute_us": 34.75886307785642,
+            "memory_us": 12.520310447761194,
+            "predicted_us": 34.75886307785642,
+            "profiler_us": 167.73149999999913,
+            "nsys_us": 82.20819999999999,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "cudnn_generated_fort_native_sd_2..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 2.3651003721226944,
+            "miss_over_2x": true
+          },
+          {
+            "op": "o_proj",
+            "flops": 68719476736.0,
+            "bytes": 67108864,
+            "intensity": 1024.0,
+            "bound": "compute",
+            "compute_us": 69.48379851971688,
+            "memory_us": 20.03249671641791,
+            "predicted_us": 69.48379851971688,
+            "profiler_us": 174.15390000000008,
+            "nsys_us": 86.5792,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_256x128_64x4_1x_1..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.2460343539714813,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add",
+            "flops": 8388608.0,
+            "bytes": 50331648,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 0.008481908998988878,
+            "memory_us": 15.024372537313432,
+            "predicted_us": 15.024372537313432,
+            "profiler_us": 28.108800000000656,
+            "nsys_us": 14.20495,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 0.9454604486624401,
+            "miss_over_2x": false
+          },
+          {
+            "op": "post_norm",
+            "flops": 33554432.0,
+            "bytes": 33562624,
+            "intensity": 0.9997559189650964,
+            "bound": "memory",
+            "compute_us": 0.03392763599595551,
+            "memory_us": 10.018693731343284,
+            "predicted_us": 10.018693731343284,
+            "profiler_us": 274.0915000000009,
+            "nsys_us": 125.49445,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel",
+              "elementwise_kernel",
+              "reduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 12.526029177575627,
+            "miss_over_2x": true
+          },
+          {
+            "op": "gate_up_proj",
+            "flops": 412316860416.0,
+            "bytes": 318767104,
+            "intensity": 1293.4736842105262,
+            "bound": "compute",
+            "compute_us": 416.9027911183013,
+            "memory_us": 95.15435940298508,
+            "predicted_us": 416.9027911183013,
+            "profiler_us": 1033.9670999999994,
+            "nsys_us": 514.8646,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_256x128_64x4_1x_1..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.2349751811901417,
+            "miss_over_2x": false
+          },
+          {
+            "op": "silu_mul",
+            "flops": 125829120.0,
+            "bytes": 150994944,
+            "intensity": 0.8333333333333334,
+            "bound": "memory",
+            "compute_us": 0.12722863498483317,
+            "memory_us": 45.073117611940305,
+            "predicted_us": 45.073117611940305,
+            "profiler_us": 298.0243500000006,
+            "nsys_us": 147.917,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 3.2817122009065414,
+            "miss_over_2x": true
+          },
+          {
+            "op": "down_proj",
+            "flops": 206158430208.0,
+            "bytes": 167772160,
+            "intensity": 1228.8,
+            "bound": "compute",
+            "compute_us": 208.45139555915065,
+            "memory_us": 50.081241791044775,
+            "predicted_us": 208.45139555915065,
+            "profiler_us": 499.30290000000014,
+            "nsys_us": 249.194,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_256x128_64x4_1x_1..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.1954537379400183,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add_2",
+            "flops": 8388608.0,
+            "bytes": 50331648,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 0.008481908998988878,
+            "memory_us": 15.024372537313432,
+            "predicted_us": 15.024372537313432,
+            "profiler_us": 28.47370000000028,
+            "nsys_us": 14.201600000000001,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 0.9452374776204427,
+            "miss_over_2x": false
+          }
+        ]
+      },
+      {
+        "case": {
+          "name": "decode batch 1",
+          "batch": 1,
+          "new": 1,
+          "cached": 2047
+        },
+        "predicted_us": 117.80004298507463,
+        "single_roofline_us": 117.80004298507463,
+        "bound": "memory",
+        "matmul_bound": "memory",
+        "wall_eager_us": 717.1355000252788,
+        "wall_eager": {
+          "median_s": 0.0007171355000252788,
+          "mean_s": 0.0007213647799960654,
+          "stdev_s": 2.815524664270045e-05,
+          "min_s": 0.0006790539999883549,
+          "repeats": 50
+        },
+        "wall_graph_us": 268.4270000088418,
+        "graph_error": null,
+        "profiler_layer_us": 236.21014999999957,
+        "nsys_layer_us": 234.98254999999997,
+        "nsys_kernels_per_call": 56.0,
+        "nsys_unlabelled_us": 0.0,
+        "gpu_busy_share": 0.32766827188406783,
+        "wall_vs_predicted": {
+          "ratio": 6.087735469809129,
+          "miss_over_2x": true
+        },
+        "graph_vs_predicted": {
+          "ratio": 2.2786664011901228,
+          "miss_over_2x": true
+        },
+        "kernels_vs_predicted": {
+          "ratio": 1.9947577610797007,
+          "miss_over_2x": false
+        },
+        "ops": [
+          {
+            "op": "input_norm",
+            "flops": 16384.0,
+            "bytes": 24576,
+            "intensity": 0.6666666666666666,
+            "bound": "memory",
+            "compute_us": 1.656622851365015e-05,
+            "memory_us": 0.0073361194029850745,
+            "predicted_us": 0.0073361194029850745,
+            "profiler_us": 119.40044999999921,
+            "nsys_us": 12.460799999999999,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel",
+              "reduce_kernel",
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1698.5546875,
+            "miss_over_2x": true
+          },
+          {
+            "op": "qkv_proj",
+            "flops": 50331648.0,
+            "bytes": 50352128,
+            "intensity": 0.9995932644594485,
+            "bound": "memory",
+            "compute_us": 0.050891453993933265,
+            "memory_us": 15.030485970149254,
+            "predicted_us": 15.030485970149254,
+            "profiler_us": 41.584199999999306,
+            "nsys_us": 20.88645,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_64x8_64x16_4x1__3..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.3896057680024962,
+            "miss_over_2x": false
+          },
+          {
+            "op": "qk_norm",
+            "flops": 20480.0,
+            "bytes": 20992,
+            "intensity": 0.975609756097561,
+            "bound": "memory",
+            "compute_us": 2.070778564206269e-05,
+            "memory_us": 0.006266268656716418,
+            "predicted_us": 0.006266268656716418,
+            "profiler_us": 230.85464999999922,
+            "nsys_us": 23.6752,
+            "nsys_kernels_per_call": 16.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel",
+              "elementwise_kernel",
+              "reduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 3778.197408536585,
+            "miss_over_2x": true
+          },
+          {
+            "op": "rope",
+            "flops": 15360.0,
+            "bytes": 20992,
+            "intensity": 0.7317073170731707,
+            "bound": "memory",
+            "compute_us": 1.5530839231547017e-05,
+            "memory_us": 0.006266268656716418,
+            "predicted_us": 0.006266268656716418,
+            "profiler_us": 166.81285000000216,
+            "nsys_us": 18.696,
+            "nsys_kernels_per_call": 10.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel",
+              "CatArrayBatchedCopy",
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 2983.59375,
+            "miss_over_2x": true
+          },
+          {
+            "op": "kv_write",
+            "flops": 0.0,
+            "bytes": 8192,
+            "intensity": 0.0,
+            "bound": "memory",
+            "compute_us": 0.0,
+            "memory_us": 0.002445373134328358,
+            "predicted_us": 0.002445373134328358,
+            "profiler_us": 22.69464999999991,
+            "nsys_us": 4.1872,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1712.294921875,
+            "miss_over_2x": true
+          },
+          {
+            "op": "attention",
+            "flops": 33554432.0,
+            "bytes": 8404992,
+            "intensity": 3.992202729044834,
+            "bound": "memory",
+            "compute_us": 0.03392763599595551,
+            "memory_us": 2.5089528358208955,
+            "predicted_us": 2.5089528358208955,
+            "profiler_us": 25.700749999999903,
+            "nsys_us": 9.728,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "cudnn_generated_fort_native_sd_4...",
+              "lean_reduction_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 3.877314814814815,
+            "miss_over_2x": true
+          },
+          {
+            "op": "o_proj",
+            "flops": 33554432.0,
+            "bytes": 33570816,
+            "intensity": 0.9995119570522206,
+            "bound": "memory",
+            "compute_us": 0.03392763599595551,
+            "memory_us": 10.021139104477612,
+            "predicted_us": 10.021139104477612,
+            "profiler_us": 32.387500000000685,
+            "nsys_us": 16.3424,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_64x8_64x16_2x1__5...",
+              "splitKreduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.6307926503782333,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add",
+            "flops": 4096.0,
+            "bytes": 24576,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 4.141557128412538e-06,
+            "memory_us": 0.0073361194029850745,
+            "predicted_us": 0.0073361194029850745,
+            "profiler_us": 2.851200000000108,
+            "nsys_us": 1.448,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 197.37955729166666,
+            "miss_over_2x": true
+          },
+          {
+            "op": "post_norm",
+            "flops": 16384.0,
+            "bytes": 24576,
+            "intensity": 0.6666666666666666,
+            "bound": "memory",
+            "compute_us": 1.656622851365015e-05,
+            "memory_us": 0.0073361194029850745,
+            "predicted_us": 0.0073361194029850745,
+            "profiler_us": 125.17310000000062,
+            "nsys_us": 12.1184,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel",
+              "reduce_kernel",
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1651.8815104166665,
+            "miss_over_2x": true
+          },
+          {
+            "op": "gate_up_proj",
+            "flops": 201326592.0,
+            "bytes": 201383936,
+            "intensity": 0.9997152503762763,
+            "bound": "memory",
+            "compute_us": 0.20356581597573306,
+            "memory_us": 60.11460776119403,
+            "predicted_us": 60.11460776119403,
+            "profiler_us": 145.75350000000034,
+            "nsys_us": 71.61605,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_192x8_64x8_2x1__6..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.1913252480078649,
+            "miss_over_2x": false
+          },
+          {
+            "op": "silu_mul",
+            "flops": 61440.0,
+            "bytes": 73728,
+            "intensity": 0.8333333333333334,
+            "bound": "memory",
+            "compute_us": 6.212335692618807e-05,
+            "memory_us": 0.022008358208955227,
+            "predicted_us": 0.022008358208955227,
+            "profiler_us": 8.532899999999108,
+            "nsys_us": 3.4976,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 158.9214409722222,
+            "miss_over_2x": true
+          },
+          {
+            "op": "down_proj",
+            "flops": 100663296.0,
+            "bytes": 100696064,
+            "intensity": 0.9996745850959974,
+            "bound": "memory",
+            "compute_us": 0.10178290798786653,
+            "memory_us": 30.05852656716418,
+            "predicted_us": 30.05852656716418,
+            "profiler_us": 77.89919999999975,
+            "nsys_us": 38.828849999999996,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_64x8_64x16_2x1__5...",
+              "splitKreduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.2917748949949026,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add_2",
+            "flops": 4096.0,
+            "bytes": 24576,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 4.141557128412538e-06,
+            "memory_us": 0.0073361194029850745,
+            "predicted_us": 0.0073361194029850745,
+            "profiler_us": 3.0143999999995232,
+            "nsys_us": 1.4975999999999998,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 204.14062499999997,
+            "miss_over_2x": true
+          }
+        ]
+      },
+      {
+        "case": {
+          "name": "decode batch 8",
+          "batch": 8,
+          "new": 1,
+          "cached": 2047
+        },
+        "predicted_us": 136.05704597014926,
+        "single_roofline_us": 136.05704597014926,
+        "bound": "memory",
+        "matmul_bound": "memory",
+        "wall_eager_us": 769.8514999958661,
+        "wall_eager": {
+          "median_s": 0.0007698514999958661,
+          "mean_s": 0.0007622554799968384,
+          "stdev_s": 2.6182561905565315e-05,
+          "min_s": 0.0006975499999839485,
+          "repeats": 50
+        },
+        "wall_graph_us": 310.6665000132125,
+        "graph_error": null,
+        "profiler_layer_us": 275.06605000000246,
+        "nsys_layer_us": 272.76509999999996,
+        "nsys_kernels_per_call": 56.0,
+        "nsys_unlabelled_us": 0.0,
+        "gpu_busy_share": 0.35430872057983215,
+        "wall_vs_predicted": {
+          "ratio": 5.658299388366631,
+          "miss_over_2x": true
+        },
+        "graph_vs_predicted": {
+          "ratio": 2.283354734023641,
+          "miss_over_2x": true
+        },
+        "kernels_vs_predicted": {
+          "ratio": 2.0047848169498277,
+          "miss_over_2x": true
+        },
+        "ops": [
+          {
+            "op": "input_norm",
+            "flops": 131072.0,
+            "bytes": 139264,
+            "intensity": 0.9411764705882353,
+            "bound": "memory",
+            "compute_us": 0.0001325298281092012,
+            "memory_us": 0.041571343283582085,
+            "predicted_us": 0.041571343283582085,
+            "profiler_us": 118.50749999999971,
+            "nsys_us": 16.9072,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel",
+              "reduce_kernel",
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 406.7032398897059,
+            "miss_over_2x": true
+          },
+          {
+            "op": "qkv_proj",
+            "flops": 402653184.0,
+            "bytes": 50495488,
+            "intensity": 7.974042829331603,
+            "bound": "memory",
+            "compute_us": 0.4071316319514661,
+            "memory_us": 15.07328,
+            "predicted_us": 15.07328,
+            "profiler_us": 42.246599999999674,
+            "nsys_us": 21.19855,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_64x8_64x16_4x1__3..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.4063660994819973,
+            "miss_over_2x": false
+          },
+          {
+            "op": "qk_norm",
+            "flops": 163840.0,
+            "bytes": 164352,
+            "intensity": 0.9968847352024922,
+            "bound": "memory",
+            "compute_us": 0.00016566228513650153,
+            "memory_us": 0.049060298507462685,
+            "predicted_us": 0.049060298507462685,
+            "profiler_us": 215.28985000000003,
+            "nsys_us": 25.9345,
+            "nsys_kernels_per_call": 16.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel",
+              "vectorized_elementwise_kernel",
+              "reduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 528.6249939154984,
+            "miss_over_2x": true
+          },
+          {
+            "op": "rope",
+            "flops": 122880.0,
+            "bytes": 167936,
+            "intensity": 0.7317073170731707,
+            "bound": "memory",
+            "compute_us": 0.00012424671385237614,
+            "memory_us": 0.05013014925373135,
+            "predicted_us": 0.05013014925373135,
+            "profiler_us": 154.57270000000102,
+            "nsys_us": 20.3696,
+            "nsys_kernels_per_call": 10.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel",
+              "CatArrayBatchedCopy",
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 406.33431783536577,
+            "miss_over_2x": true
+          },
+          {
+            "op": "kv_write",
+            "flops": 0.0,
+            "bytes": 65536,
+            "intensity": 0.0,
+            "bound": "memory",
+            "compute_us": 0.0,
+            "memory_us": 0.019562985074626865,
+            "predicted_us": 0.019562985074626865,
+            "profiler_us": 22.19690000000014,
+            "nsys_us": 4.5984,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 235.05615234375,
+            "miss_over_2x": true
+          },
+          {
+            "op": "attention",
+            "flops": 268435456.0,
+            "bytes": 67239936,
+            "intensity": 3.992202729044834,
+            "bound": "memory",
+            "compute_us": 0.2714210879676441,
+            "memory_us": 20.071622686567164,
+            "predicted_us": 20.071622686567164,
+            "profiler_us": 60.515599999999765,
+            "nsys_us": 29.3536,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "cudnn_generated_fort_native_sd_4...",
+              "lean_reduction_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.4624427959003412,
+            "miss_over_2x": false
+          },
+          {
+            "op": "o_proj",
+            "flops": 268435456.0,
+            "bytes": 33685504,
+            "intensity": 7.968871595330739,
+            "bound": "memory",
+            "compute_us": 0.2714210879676441,
+            "memory_us": 10.05537432835821,
+            "predicted_us": 10.05537432835821,
+            "profiler_us": 32.20464999999997,
+            "nsys_us": 16.0368,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_64x8_64x16_2x1__5...",
+              "splitKreduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.5948486328124998,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add",
+            "flops": 32768.0,
+            "bytes": 196608,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 3.31324570273003e-05,
+            "memory_us": 0.058688955223880596,
+            "predicted_us": 0.058688955223880596,
+            "profiler_us": 3.017600000000402,
+            "nsys_us": 1.576,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 26.853434244791668,
+            "miss_over_2x": true
+          },
+          {
+            "op": "post_norm",
+            "flops": 131072.0,
+            "bytes": 139264,
+            "intensity": 0.9411764705882353,
+            "bound": "memory",
+            "compute_us": 0.0001325298281092012,
+            "memory_us": 0.041571343283582085,
+            "predicted_us": 0.041571343283582085,
+            "profiler_us": 121.14580000000176,
+            "nsys_us": 16.864,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel",
+              "reduce_kernel",
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 405.66406250000006,
+            "miss_over_2x": true
+          },
+          {
+            "op": "gate_up_proj",
+            "flops": 1610612736.0,
+            "bytes": 201785344,
+            "intensity": 7.981812276713218,
+            "bound": "memory",
+            "compute_us": 1.6285265278058645,
+            "memory_us": 60.234431044776116,
+            "predicted_us": 60.234431044776116,
+            "profiler_us": 147.36019999999948,
+            "nsys_us": 72.6528,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_192x8_64x8_2x1__6..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.206167282396882,
+            "miss_over_2x": false
+          },
+          {
+            "op": "silu_mul",
+            "flops": 491520.0,
+            "bytes": 589824,
+            "intensity": 0.8333333333333334,
+            "bound": "memory",
+            "compute_us": 0.0004969868554095046,
+            "memory_us": 0.17606686567164181,
+            "predicted_us": 0.17606686567164181,
+            "profiler_us": 13.957000000000836,
+            "nsys_us": 6.3136,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 35.859103732638886,
+            "miss_over_2x": true
+          },
+          {
+            "op": "down_proj",
+            "flops": 805306368.0,
+            "bytes": 100925440,
+            "intensity": 7.979220779220779,
+            "bound": "memory",
+            "compute_us": 0.8142632639029322,
+            "memory_us": 30.126997014925376,
+            "predicted_us": 30.126997014925376,
+            "profiler_us": 79.09725000000051,
+            "nsys_us": 39.340849999999996,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_64x8_64x16_2x1__5...",
+              "splitKreduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.3058337669867972,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add_2",
+            "flops": 32768.0,
+            "bytes": 196608,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 3.31324570273003e-05,
+            "memory_us": 0.058688955223880596,
+            "predicted_us": 0.058688955223880596,
+            "profiler_us": 3.1997999999995956,
+            "nsys_us": 1.6192,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 27.589518229166668,
+            "miss_over_2x": true
+          }
+        ]
+      },
+      {
+        "case": {
+          "name": "decode batch 64",
+          "batch": 64,
+          "new": 1,
+          "cached": 2047
+        },
+        "predicted_us": 282.1130698507463,
+        "single_roofline_us": 282.1130698507463,
+        "bound": "memory",
+        "matmul_bound": "memory",
+        "wall_eager_us": 832.7979999762647,
+        "wall_eager": {
+          "median_s": 0.0008327979999762647,
+          "mean_s": 0.0008356314599939197,
+          "stdev_s": 2.4303862470740795e-05,
+          "min_s": 0.000790999000003012,
+          "repeats": 50
+        },
+        "wall_graph_us": 479.77599999171616,
+        "graph_error": null,
+        "profiler_layer_us": 449.1974499999993,
+        "nsys_layer_us": 446.68515,
+        "nsys_kernels_per_call": 54.0,
+        "nsys_unlabelled_us": 0.0,
+        "gpu_busy_share": 0.5363667420103445,
+        "wall_vs_predicted": {
+          "ratio": 2.9520007719488564,
+          "miss_over_2x": true
+        },
+        "graph_vs_predicted": {
+          "ratio": 1.7006514453426234,
+          "miss_over_2x": false
+        },
+        "kernels_vs_predicted": {
+          "ratio": 1.58335503646223,
+          "miss_over_2x": false
+        },
+        "ops": [
+          {
+            "op": "input_norm",
+            "flops": 1048576.0,
+            "bytes": 1056768,
+            "intensity": 0.9922480620155039,
+            "bound": "memory",
+            "compute_us": 0.0010602386248736097,
+            "memory_us": 0.3154531343283582,
+            "predicted_us": 0.3154531343283582,
+            "profiler_us": 130.56760000000048,
+            "nsys_us": 21.984,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "reduce_kernel",
+              "vectorized_elementwise_kernel",
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 69.69022529069768,
+            "miss_over_2x": true
+          },
+          {
+            "op": "qkv_proj",
+            "flops": 3221225472.0,
+            "bytes": 51642368,
+            "intensity": 62.3756345177665,
+            "bound": "memory",
+            "compute_us": 3.257053055611729,
+            "memory_us": 15.415632238805971,
+            "predicted_us": 15.415632238805971,
+            "profiler_us": 43.92929999999992,
+            "nsys_us": 21.76485,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_48x64_64x15_2x1_7..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.411868787659001,
+            "miss_over_2x": false
+          },
+          {
+            "op": "qk_norm",
+            "flops": 1310720.0,
+            "bytes": 1311232,
+            "intensity": 0.9996095275283092,
+            "bound": "memory",
+            "compute_us": 0.0013252982810920122,
+            "memory_us": 0.39141253731343284,
+            "predicted_us": 0.39141253731343284,
+            "profiler_us": 230.19164999999876,
+            "nsys_us": 29.2033,
+            "nsys_kernels_per_call": 16.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel",
+              "vectorized_elementwise_kernel",
+              "reduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 74.61002705852206,
+            "miss_over_2x": true
+          },
+          {
+            "op": "rope",
+            "flops": 983040.0,
+            "bytes": 1343488,
+            "intensity": 0.7317073170731707,
+            "bound": "memory",
+            "compute_us": 0.0009939737108190091,
+            "memory_us": 0.4010411940298508,
+            "predicted_us": 0.4010411940298508,
+            "profiler_us": 160.118549999999,
+            "nsys_us": 23.769599999999997,
+            "nsys_kernels_per_call": 10.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel",
+              "CatArrayBatchedCopy",
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 59.26972179878047,
+            "miss_over_2x": true
+          },
+          {
+            "op": "kv_write",
+            "flops": 0.0,
+            "bytes": 524288,
+            "intensity": 0.0,
+            "bound": "memory",
+            "compute_us": 0.0,
+            "memory_us": 0.15650388059701492,
+            "predicted_us": 0.15650388059701492,
+            "profiler_us": 24.256050000000734,
+            "nsys_us": 5.016,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 32.050323486328125,
+            "miss_over_2x": true
+          },
+          {
+            "op": "attention",
+            "flops": 2147483648.0,
+            "bytes": 537919488,
+            "intensity": 3.992202729044834,
+            "bound": "memory",
+            "compute_us": 2.1713687037411527,
+            "memory_us": 160.5729814925373,
+            "predicted_us": 160.5729814925373,
+            "profiler_us": 359.0944000000005,
+            "nsys_us": 179.7665,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "cudnn_generated_fort_native_sd_4..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.1195314325552006,
+            "miss_over_2x": false
+          },
+          {
+            "op": "o_proj",
+            "flops": 2147483648.0,
+            "bytes": 34603008,
+            "intensity": 62.06060606060606,
+            "bound": "memory",
+            "compute_us": 2.1713687037411527,
+            "memory_us": 10.329256119402984,
+            "predicted_us": 10.329256119402984,
+            "profiler_us": 29.75679999999984,
+            "nsys_us": 14.667200000000001,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_64x32_64x16_1x2_8..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.419966726592093,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add",
+            "flops": 262144.0,
+            "bytes": 1572864,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 0.0002650596562184024,
+            "memory_us": 0.46951164179104476,
+            "predicted_us": 0.46951164179104476,
+            "profiler_us": 3.657599999999502,
+            "nsys_us": 1.8112000000000001,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 3.857625325520834,
+            "miss_over_2x": true
+          },
+          {
+            "op": "post_norm",
+            "flops": 1048576.0,
+            "bytes": 1056768,
+            "intensity": 0.9922480620155039,
+            "bound": "memory",
+            "compute_us": 0.0010602386248736097,
+            "memory_us": 0.3154531343283582,
+            "predicted_us": 0.3154531343283582,
+            "profiler_us": 66.88609999999986,
+            "nsys_us": 21.5344,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "reduce_kernel",
+              "vectorized_elementwise_kernel",
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 68.26497395833334,
+            "miss_over_2x": true
+          },
+          {
+            "op": "gate_up_proj",
+            "flops": 12884901888.0,
+            "bytes": 204996608,
+            "intensity": 62.85421994884911,
+            "bound": "memory",
+            "compute_us": 13.028212222446916,
+            "memory_us": 61.19301731343284,
+            "predicted_us": 61.19301731343284,
+            "profiler_us": 152.05420000000035,
+            "nsys_us": 74.53925,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_192x64_64x6_2x1_9..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.2181005819374338,
+            "miss_over_2x": false
+          },
+          {
+            "op": "silu_mul",
+            "flops": 3932160.0,
+            "bytes": 4718592,
+            "intensity": 0.8333333333333334,
+            "bound": "memory",
+            "compute_us": 0.0039758948432760365,
+            "memory_us": 1.4085349253731345,
+            "predicted_us": 1.4085349253731345,
+            "profiler_us": 17.20625000000075,
+            "nsys_us": 7.7936499999999995,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 5.533160633511012,
+            "miss_over_2x": true
+          },
+          {
+            "op": "down_proj",
+            "flops": 6442450944.0,
+            "bytes": 102760448,
+            "intensity": 62.69387755102041,
+            "bound": "memory",
+            "compute_us": 6.514106111223458,
+            "memory_us": 30.674760597014927,
+            "predicted_us": 30.674760597014927,
+            "profiler_us": 85.42885000000078,
+            "nsys_us": 42.944,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_64x64_64x13_2x1_10...",
+              "splitKreduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.399978326291454,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add_2",
+            "flops": 262144.0,
+            "bytes": 1572864,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 0.0002650596562184024,
+            "memory_us": 0.46951164179104476,
+            "predicted_us": 0.46951164179104476,
+            "profiler_us": 3.6255999999998947,
+            "nsys_us": 1.8912,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 4.02801513671875,
+            "miss_over_2x": true
+          }
+        ]
+      },
+      {
+        "case": {
+          "name": "decode batch 256",
+          "batch": 256,
+          "new": 1,
+          "cached": 2047
+        },
+        "predicted_us": 782.8765802985074,
+        "single_roofline_us": 782.8765802985074,
+        "bound": "memory",
+        "matmul_bound": "memory",
+        "wall_eager_us": 1403.6525000165057,
+        "wall_eager": {
+          "median_s": 0.0014036525000165057,
+          "mean_s": 0.0014058481000029132,
+          "stdev_s": 2.1509267578630247e-05,
+          "min_s": 0.0013719439999704264,
+          "repeats": 50
+        },
+        "wall_graph_us": 1073.3174999870698,
+        "graph_error": null,
+        "profiler_layer_us": 1045.5147500000007,
+        "nsys_layer_us": 1043.7564,
+        "nsys_kernels_per_call": 53.0,
+        "nsys_unlabelled_us": 0.0,
+        "gpu_busy_share": 0.7436002856745002,
+        "wall_vs_predicted": {
+          "ratio": 1.7929422534025723,
+          "miss_over_2x": false
+        },
+        "graph_vs_predicted": {
+          "ratio": 1.3709919634814194,
+          "miss_over_2x": false
+        },
+        "kernels_vs_predicted": {
+          "ratio": 1.3332323718280348,
+          "miss_over_2x": false
+        },
+        "ops": [
+          {
+            "op": "input_norm",
+            "flops": 4194304.0,
+            "bytes": 4202496,
+            "intensity": 0.9980506822612085,
+            "bound": "memory",
+            "compute_us": 0.004240954499494439,
+            "memory_us": 1.2544764179104477,
+            "predicted_us": 1.2544764179104477,
+            "profiler_us": 74.86565000000039,
+            "nsys_us": 27.97765,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel",
+              "reduce_kernel",
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 22.302252637480205,
+            "miss_over_2x": true
+          },
+          {
+            "op": "qkv_proj",
+            "flops": 12884901888.0,
+            "bytes": 55574528,
+            "intensity": 231.8490566037736,
+            "bound": "memory",
+            "compute_us": 13.028212222446916,
+            "memory_us": 16.589411343283583,
+            "predicted_us": 16.589411343283583,
+            "profiler_us": 50.976300000000194,
+            "nsys_us": 25.56325,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_96x128_64x7_2x1_11..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.5409377385985175,
+            "miss_over_2x": false
+          },
+          {
+            "op": "qk_norm",
+            "flops": 5242880.0,
+            "bytes": 5243392,
+            "intensity": 0.9999023532858119,
+            "bound": "memory",
+            "compute_us": 0.005301193124368049,
+            "memory_us": 1.5651916417910448,
+            "predicted_us": 1.5651916417910448,
+            "profiler_us": 111.9014500000003,
+            "nsys_us": 38.5376,
+            "nsys_kernels_per_call": 16.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel",
+              "vectorized_elementwise_kernel",
+              "reduce_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 24.62164949711942,
+            "miss_over_2x": true
+          },
+          {
+            "op": "rope",
+            "flops": 3932160.0,
+            "bytes": 5373952,
+            "intensity": 0.7317073170731707,
+            "bound": "memory",
+            "compute_us": 0.0039758948432760365,
+            "memory_us": 1.6041647761194031,
+            "predicted_us": 1.6041647761194031,
+            "profiler_us": 78.73769999999897,
+            "nsys_us": 31.633599999999998,
+            "nsys_kernels_per_call": 10.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel",
+              "CatArrayBatchedCopy",
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 19.71966999333079,
+            "miss_over_2x": true
+          },
+          {
+            "op": "kv_write",
+            "flops": 0.0,
+            "bytes": 2097152,
+            "intensity": 0.0,
+            "bound": "memory",
+            "compute_us": 0.0,
+            "memory_us": 0.6260155223880597,
+            "predicted_us": 0.6260155223880597,
+            "profiler_us": 14.399950000000047,
+            "nsys_us": 5.38565,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 8.603061437606812,
+            "miss_over_2x": true
+          },
+          {
+            "op": "attention",
+            "flops": 8589934592.0,
+            "bytes": 2151677952,
+            "intensity": 3.992202729044834,
+            "bound": "memory",
+            "compute_us": 8.68547481496461,
+            "memory_us": 642.2919259701492,
+            "predicted_us": 642.2919259701492,
+            "profiler_us": 1405.3825000000006,
+            "nsys_us": 702.3176,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "cudnn_generated_fort_native_sd_4..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.093455439190186,
+            "miss_over_2x": false
+          },
+          {
+            "op": "o_proj",
+            "flops": 8589934592.0,
+            "bytes": 37748736,
+            "intensity": 227.55555555555554,
+            "bound": "memory",
+            "compute_us": 8.68547481496461,
+            "memory_us": 11.268279402985076,
+            "predicted_us": 11.268279402985076,
+            "profiler_us": 35.718600000000016,
+            "nsys_us": 17.952,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_128x64_64x8_1x2_12..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.5931447347005208,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add",
+            "flops": 1048576.0,
+            "bytes": 6291456,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 0.0010602386248736097,
+            "memory_us": 1.878046567164179,
+            "predicted_us": 1.878046567164179,
+            "profiler_us": 5.884799999998859,
+            "nsys_us": 2.8655999999999997,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.5258407592773435,
+            "miss_over_2x": false
+          },
+          {
+            "op": "post_norm",
+            "flops": 4194304.0,
+            "bytes": 4202496,
+            "intensity": 0.9980506822612085,
+            "bound": "memory",
+            "compute_us": 0.004240954499494439,
+            "memory_us": 1.2544764179104477,
+            "predicted_us": 1.2544764179104477,
+            "profiler_us": 64.18754999999958,
+            "nsys_us": 26.99685,
+            "nsys_kernels_per_call": 8.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel",
+              "reduce_kernel",
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 21.520412511992873,
+            "miss_over_2x": true
+          },
+          {
+            "op": "gate_up_proj",
+            "flops": 51539607552.0,
+            "bytes": 216006656,
+            "intensity": 238.60194174757282,
+            "bound": "memory",
+            "compute_us": 52.112848889787664,
+            "memory_us": 64.47959880597014,
+            "predicted_us": 64.47959880597014,
+            "profiler_us": 172.57950000000082,
+            "nsys_us": 86.28645,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_192x128_64x5_1x_13..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.3381976872971917,
+            "miss_over_2x": false
+          },
+          {
+            "op": "silu_mul",
+            "flops": 15728640.0,
+            "bytes": 18874368,
+            "intensity": 0.8333333333333334,
+            "bound": "memory",
+            "compute_us": 0.015903579373104146,
+            "memory_us": 5.634139701492538,
+            "predicted_us": 5.634139701492538,
+            "profiler_us": 43.60640000000099,
+            "nsys_us": 20.84165,
+            "nsys_kernels_per_call": 2.0,
+            "nsys_top_kernels": [
+              "elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 3.6991716755761037,
+            "miss_over_2x": true
+          },
+          {
+            "op": "down_proj",
+            "flops": 25769803776.0,
+            "bytes": 109051904,
+            "intensity": 236.30769230769232,
+            "bound": "memory",
+            "compute_us": 26.056424444893832,
+            "memory_us": 32.55280716417911,
+            "predicted_us": 32.55280716417911,
+            "profiler_us": 109.48180000000066,
+            "nsys_us": 54.5025,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "nvjet_sm90_tst_128x64_64x8_1x2_12..."
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.6742795705795286,
+            "miss_over_2x": false
+          },
+          {
+            "op": "residual_add_2",
+            "flops": 1048576.0,
+            "bytes": 6291456,
+            "intensity": 0.16666666666666666,
+            "bound": "memory",
+            "compute_us": 0.0010602386248736097,
+            "memory_us": 1.878046567164179,
+            "predicted_us": 1.878046567164179,
+            "profiler_us": 5.814699999999993,
+            "nsys_us": 2.896,
+            "nsys_kernels_per_call": 1.0,
+            "nsys_top_kernels": [
+              "vectorized_elementwise_kernel"
+            ],
+            "measured_source": "nsys",
+            "ratio": 1.5420277913411458,
+            "miss_over_2x": false
+          }
+        ]
+      }
+    ],
+    "misses_over_2x": [
+      {
+        "case": "prefill 2048",
+        "op": "input_norm",
+        "bound": "memory",
+        "predicted_us": 10.018693731343284,
+        "ratio": 12.648530177497445,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel",
+          "elementwise_kernel",
+          "reduce_kernel"
+        ]
+      },
+      {
+        "case": "prefill 2048",
+        "op": "qk_norm",
+        "bound": "memory",
+        "predicted_us": 12.520463283582089,
+        "ratio": 13.715163417728666,
+        "kernels_per_call": 16.0,
+        "top_kernels": [
+          "elementwise_kernel",
+          "vectorized_elementwise_kernel",
+          "reduce_kernel"
+        ]
+      },
+      {
+        "case": "prefill 2048",
+        "op": "rope",
+        "bound": "memory",
+        "predicted_us": 12.833318208955225,
+        "ratio": 11.63049162887945,
+        "kernels_per_call": 10.0,
+        "top_kernels": [
+          "elementwise_kernel",
+          "CatArrayBatchedCopy",
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "prefill 2048",
+        "op": "attention",
+        "bound": "compute",
+        "predicted_us": 34.75886307785642,
+        "ratio": 2.3651003721226944,
+        "kernels_per_call": 1.0,
+        "top_kernels": [
+          "cudnn_generated_fort_native_sd_2..."
+        ]
+      },
+      {
+        "case": "prefill 2048",
+        "op": "post_norm",
+        "bound": "memory",
+        "predicted_us": 10.018693731343284,
+        "ratio": 12.526029177575627,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel",
+          "elementwise_kernel",
+          "reduce_kernel"
+        ]
+      },
+      {
+        "case": "prefill 2048",
+        "op": "silu_mul",
+        "bound": "memory",
+        "predicted_us": 45.073117611940305,
+        "ratio": 3.2817122009065414,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 1",
+        "op": "input_norm",
+        "bound": "memory",
+        "predicted_us": 0.0073361194029850745,
+        "ratio": 1698.5546875,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel",
+          "reduce_kernel",
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 1",
+        "op": "qk_norm",
+        "bound": "memory",
+        "predicted_us": 0.006266268656716418,
+        "ratio": 3778.197408536585,
+        "kernels_per_call": 16.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel",
+          "elementwise_kernel",
+          "reduce_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 1",
+        "op": "rope",
+        "bound": "memory",
+        "predicted_us": 0.006266268656716418,
+        "ratio": 2983.59375,
+        "kernels_per_call": 10.0,
+        "top_kernels": [
+          "elementwise_kernel",
+          "CatArrayBatchedCopy",
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 1",
+        "op": "kv_write",
+        "bound": "memory",
+        "predicted_us": 0.002445373134328358,
+        "ratio": 1712.294921875,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 1",
+        "op": "attention",
+        "bound": "memory",
+        "predicted_us": 2.5089528358208955,
+        "ratio": 3.877314814814815,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "cudnn_generated_fort_native_sd_4...",
+          "lean_reduction_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 1",
+        "op": "residual_add",
+        "bound": "memory",
+        "predicted_us": 0.0073361194029850745,
+        "ratio": 197.37955729166666,
+        "kernels_per_call": 1.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 1",
+        "op": "post_norm",
+        "bound": "memory",
+        "predicted_us": 0.0073361194029850745,
+        "ratio": 1651.8815104166665,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel",
+          "reduce_kernel",
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 1",
+        "op": "silu_mul",
+        "bound": "memory",
+        "predicted_us": 0.022008358208955227,
+        "ratio": 158.9214409722222,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 1",
+        "op": "residual_add_2",
+        "bound": "memory",
+        "predicted_us": 0.0073361194029850745,
+        "ratio": 204.14062499999997,
+        "kernels_per_call": 1.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 8",
+        "op": "input_norm",
+        "bound": "memory",
+        "predicted_us": 0.041571343283582085,
+        "ratio": 406.7032398897059,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel",
+          "reduce_kernel",
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 8",
+        "op": "qk_norm",
+        "bound": "memory",
+        "predicted_us": 0.049060298507462685,
+        "ratio": 528.6249939154984,
+        "kernels_per_call": 16.0,
+        "top_kernels": [
+          "elementwise_kernel",
+          "vectorized_elementwise_kernel",
+          "reduce_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 8",
+        "op": "rope",
+        "bound": "memory",
+        "predicted_us": 0.05013014925373135,
+        "ratio": 406.33431783536577,
+        "kernels_per_call": 10.0,
+        "top_kernels": [
+          "elementwise_kernel",
+          "CatArrayBatchedCopy",
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 8",
+        "op": "kv_write",
+        "bound": "memory",
+        "predicted_us": 0.019562985074626865,
+        "ratio": 235.05615234375,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 8",
+        "op": "residual_add",
+        "bound": "memory",
+        "predicted_us": 0.058688955223880596,
+        "ratio": 26.853434244791668,
+        "kernels_per_call": 1.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 8",
+        "op": "post_norm",
+        "bound": "memory",
+        "predicted_us": 0.041571343283582085,
+        "ratio": 405.66406250000006,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel",
+          "reduce_kernel",
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 8",
+        "op": "silu_mul",
+        "bound": "memory",
+        "predicted_us": 0.17606686567164181,
+        "ratio": 35.859103732638886,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 8",
+        "op": "residual_add_2",
+        "bound": "memory",
+        "predicted_us": 0.058688955223880596,
+        "ratio": 27.589518229166668,
+        "kernels_per_call": 1.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 64",
+        "op": "input_norm",
+        "bound": "memory",
+        "predicted_us": 0.3154531343283582,
+        "ratio": 69.69022529069768,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "reduce_kernel",
+          "vectorized_elementwise_kernel",
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 64",
+        "op": "qk_norm",
+        "bound": "memory",
+        "predicted_us": 0.39141253731343284,
+        "ratio": 74.61002705852206,
+        "kernels_per_call": 16.0,
+        "top_kernels": [
+          "elementwise_kernel",
+          "vectorized_elementwise_kernel",
+          "reduce_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 64",
+        "op": "rope",
+        "bound": "memory",
+        "predicted_us": 0.4010411940298508,
+        "ratio": 59.26972179878047,
+        "kernels_per_call": 10.0,
+        "top_kernels": [
+          "elementwise_kernel",
+          "CatArrayBatchedCopy",
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 64",
+        "op": "kv_write",
+        "bound": "memory",
+        "predicted_us": 0.15650388059701492,
+        "ratio": 32.050323486328125,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 64",
+        "op": "residual_add",
+        "bound": "memory",
+        "predicted_us": 0.46951164179104476,
+        "ratio": 3.857625325520834,
+        "kernels_per_call": 1.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 64",
+        "op": "post_norm",
+        "bound": "memory",
+        "predicted_us": 0.3154531343283582,
+        "ratio": 68.26497395833334,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "reduce_kernel",
+          "vectorized_elementwise_kernel",
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 64",
+        "op": "silu_mul",
+        "bound": "memory",
+        "predicted_us": 1.4085349253731345,
+        "ratio": 5.533160633511012,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 64",
+        "op": "residual_add_2",
+        "bound": "memory",
+        "predicted_us": 0.46951164179104476,
+        "ratio": 4.02801513671875,
+        "kernels_per_call": 1.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 256",
+        "op": "input_norm",
+        "bound": "memory",
+        "predicted_us": 1.2544764179104477,
+        "ratio": 22.302252637480205,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel",
+          "reduce_kernel",
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 256",
+        "op": "qk_norm",
+        "bound": "memory",
+        "predicted_us": 1.5651916417910448,
+        "ratio": 24.62164949711942,
+        "kernels_per_call": 16.0,
+        "top_kernels": [
+          "elementwise_kernel",
+          "vectorized_elementwise_kernel",
+          "reduce_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 256",
+        "op": "rope",
+        "bound": "memory",
+        "predicted_us": 1.6041647761194031,
+        "ratio": 19.71966999333079,
+        "kernels_per_call": 10.0,
+        "top_kernels": [
+          "elementwise_kernel",
+          "CatArrayBatchedCopy",
+          "vectorized_elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 256",
+        "op": "kv_write",
+        "bound": "memory",
+        "predicted_us": 0.6260155223880597,
+        "ratio": 8.603061437606812,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 256",
+        "op": "post_norm",
+        "bound": "memory",
+        "predicted_us": 1.2544764179104477,
+        "ratio": 21.520412511992873,
+        "kernels_per_call": 8.0,
+        "top_kernels": [
+          "vectorized_elementwise_kernel",
+          "reduce_kernel",
+          "elementwise_kernel"
+        ]
+      },
+      {
+        "case": "decode batch 256",
+        "op": "silu_mul",
+        "bound": "memory",
+        "predicted_us": 5.634139701492538,
+        "ratio": 3.6991716755761037,
+        "kernels_per_call": 2.0,
+        "top_kernels": [
+          "elementwise_kernel"
+        ]
+      }
+    ],
+    "memory_bound_ops_within_2x": {
+      "within": 24,
+      "of": 60
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T21:14:55+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "e647ff9a4f964fef7dfee12b59f0168788fa38fa",
+    "packages": {
+      "apache-tvm-ffi": "0.1.16",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "einops": "0.8.2",
+      "filecheck": "1.0.6",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flash-attn-4": "4.0.0b45",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "helion": "1.6.5",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-cutlass-dsl": "4.9.0",
+      "nvidia-cutlass-dsl-libs-base": "4.9.0",
+      "nvidia-cutlass-dsl-libs-core": "4.9.0",
+      "nvidia-cutlass-dsl-libs-cu12": "4.9.0",
+      "nvidia-cutlass-dsl-libs-cu13": "4.9.0",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "psutil": "7.2.2",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "quack-kernels": "0.6.5",
+      "rich": "15.0.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.16.0",
+      "torch-c-dlpack-ext": "0.1.5",
+      "triton": "3.9.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  }
+}

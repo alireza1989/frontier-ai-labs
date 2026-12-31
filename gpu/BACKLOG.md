@@ -8,7 +8,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 
 | Lab | Tier | Steps | Hardware | Course estimate | Status |
 |---|---|---|---|---|---|
-| [01-gpu](../labs/01-gpu/) | 1 | 5 to 9 | One H100, with Nsight Systems | about 5 GPU-hours, $10–20 | not written |
+| [01-gpu](../labs/01-gpu/) | 1 | 5 to 9 (`./run.sh tier1`: installs Nsight Systems, runs the GPU tests, then the steps; step 5 is arithmetic and runs on any CPU; `FLAB_SMALL=1` is a dry run for one L4; no model download or Hugging Face token) | One H100, with Nsight Systems | about 5 GPU-hours, $10–20 | ran on 31 December 2026 on one H100 (spot, `TERMINATION_ACTION=STOP`): 0.31 machine-hours with setup, about $2.03 (`results/gpu_runs.json`); no preemption |
 | [01-gpu](../labs/01-gpu/) | 2 | 10 to 12 (step 12 also needs API credit for a coding agent) | One B200 | 2–3 h, $10–25 | not written |
 | [02-attention](../labs/02-attention/) | 1 | 4 to 7 | One H100 with 80 GB | 4–6 h, $10–25 | not written |
 | [02-attention](../labs/02-attention/) | 2 | the stretch task | One H100 for 12 to 20 hours | 12–20 h, $30–80 | not written |
@@ -32,13 +32,13 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [14-computer-use](../labs/14-computer-use/) | 1 | 10 and 11 | One H100 | about 10 GPU-hours, $20–50 | not written |
 | [14-computer-use](../labs/14-computer-use/) | 2 | 12 and 13 | not stated in the course | not given | not written |
 | [15-images](../labs/15-images/) | 1 | 5 to 7 | One GPU for about 4 hours | about $10–20, 4 h | ran on 30 December 2026 on one L4 (spot): 0.88 machine-hours with a failed first attempt, $0.45 |
-| [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 5 to 8 | One H100 | about 6 GPU-hours, $15–30 | not written |
+| [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 5 to 8 | One H100 (ran on one A100 40 GB) | about 6 GPU-hours, $15–30 | ran on 31 December 2026 on one A100 40 GB (spot): 4.22 machine-hours, about $9.30 |
 | [16-diffusion-lm](../labs/16-diffusion-lm/) | 1 | 9 (Mercury 2's API; needs no GPU but costs a few dollars and an Inception Labs key) | An API key | a few dollars, per the course | not written; I have not checked the API's docs or prices yet |
 | [16-diffusion-lm](../labs/16-diffusion-lm/) | 2 | 10 and 11 | 2 to 8 GPUs | not given | not written |
-| [17-world-models](../labs/17-world-models/) | 1 | 5 to 8 | One A100 or H100 class GPU | about 6 GPU-hours, $10–30 | not written |
+| [17-world-models](../labs/17-world-models/) | 1 | 5 to 8 | One A100 or H100 class GPU | about 6 GPU-hours, $10–30 | ran on 31 December 2026: steps 5 to 7 on one A100 40 GB (spot, at most 2.95 machine-hours with a first attempt that ran out of memory, at most $6.50), step 8 on one L4 (spot, 4.15 machine-hours, $2.12); the full Wan2.2 VAE does not fit in 40 GB at its default decode size |
 | [17-world-models](../labs/17-world-models/) | 2 | 9 and 10 | One 8-GPU node for a day | about $150–300 | not written |
 | [18-robots](../labs/18-robots/) | 1 | 5 to 7 (step 7 needs an SO-101 arm, optional) | One GPU for 4 to 6 hours | about $15–25, 4–6 h | steps 5 and 6 ran on 31 December 2026 on one L4 (spot): 1.67 machine-hours, $0.85; step 7 not written: it needs an SO-101 arm, which I don't have |
-| [19-continual](../labs/19-continual/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
+| [19-continual](../labs/19-continual/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | ran on 31 December 2026 on one L4 (spot, stop on reclaim): 4.87 machine-hours over two runs (the first one's self-distillation collapsed and its step 9 ran out of memory; fixed and rerun), $2.49 |
 | [19-continual](../labs/19-continual/) | 2 | 10 to 12 | not stated in the course | not given | not written |
 | [20-interpretability](../labs/20-interpretability/) | 1 | 6 to 9 (steps 6 to 8 need the Gemma licence and `gpu/gcp.sh hf-token`) | One GPU; ran on one L4 (24 GB) at a time | about 8 GPU-hours, $10–40 | ran on 31 December 2026 on L4s (spot), two machines: 1.95 machine-hours, including six runs of step 8, $1.00 |
 | [20-interpretability](../labs/20-interpretability/) | 2 | 10 and 11 | not stated in the course | not given | not written |

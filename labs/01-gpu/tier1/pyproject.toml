@@ -1,0 +1,29 @@
+[project]
+name = "lab-01-gpu-tier1"
+version = "0.1.0"
+description = "Lab 01, Tier 1: runs on a rented NVIDIA GPU (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    # torch 2.16.0 from PyPI on Linux is the CUDA 13 build and requires triton 3.9.x.
+    "torch==2.16.0",
+    "triton==3.9.0",
+    "helion==1.6.5",
+    # Dao-AILab's FlashAttention in CuTe DSL; the cu13 extra matches torch's CUDA 13.
+    # 4.0.0b45 is the version the course names (a pre-release).
+    "flash-attn-4[cu13]==4.0.0b45",
+    "nvidia-cutlass-dsl==4.9.0",
+    "numpy==2.5.5",
+    "matplotlib==3.11.2",
+    "pytest==9.2.0",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch from PyPI here is the CUDA build, which needs an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]
+# flash-attn-4 has only pre-releases.
+prerelease = "if-necessary"
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }

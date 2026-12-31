@@ -18,10 +18,15 @@ def test_results_record_no_home_paths():
     home = str(Path.home())
     # Whole words of five letters or more: a short login such as "pi" or "test" is
     # also an ordinary word, and these files name dataset splits such as "test".
+    # "runner" is GitHub's CI user, and also an ordinary word.
     names = {n for n in (getpass.getuser(), socket.gethostname().split(".")[0]) if len(n) >= 5}
-    for path in sorted(RESULTS.glob("*.json")):
+    names -= {"runner"}
+    paths = sorted([*RESULTS.glob("*.json"), *RESULTS.glob("*.txt"), *RESULTS.glob("*.md")])
+    assert paths
+    for path in paths:
         text = path.read_text()
-        json.loads(text)
+        if path.suffix == ".json":
+            json.loads(text)
         assert home not in text, path.name
         assert "/Users/" not in text and "/home/" not in text, path.name
         for name in names:
