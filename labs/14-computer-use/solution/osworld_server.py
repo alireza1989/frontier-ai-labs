@@ -61,8 +61,35 @@ def image_id() -> str:
     return out.stdout.strip()
 
 
+def longer_docker_timeout(seconds: int = tier1.DOCKER_TIMEOUT) -> None:
+    """Make OSWorld's Docker client wait `seconds` for the daemon instead of docker-py's 60.
+
+    OSWorld's DockerProvider makes its client with a bare `docker.from_env()`
+    (desktop_env/providers/docker/provider.py, line 78, at the pinned commit:
+    https://github.com/xlang-ai/OSWorld/blob/d8fa07996d58e6d0b88932502716d91b6feb3f6a/desktop_env/providers/docker/provider.py#L78),
+    and docker-py reads no timeout from the environment; `from_env(timeout=...)` is its
+    supported argument (docker/client.py, docker 7.1.0:
+    https://github.com/docker/docker-py/blob/7.1.0/docker/client.py). The provider looks
+    `docker.from_env` up when it makes the client, so replacing it here, before DesktopEnv is
+    created, changes OSWorld's client without editing OSWorld's files.
+    """
+    import docker  # OSWorld's environment only
+
+    if getattr(docker.from_env, "flab_timeout", None) == seconds:
+        return
+
+    def from_env(**kwargs):
+        kwargs.setdefault("timeout", seconds)
+        return docker.DockerClient.from_env(**kwargs)
+
+    from_env.flab_timeout = seconds
+    docker.from_env = from_env
+
+
 def make_env(lane: int):
     from desktop_env.desktop_env import DesktopEnv  # OSWorld's environment only
+
+    longer_docker_timeout()
 
     return DesktopEnv(
         provider_name="docker",
@@ -135,7 +162,10 @@ def serve_lane(lane: int, port: int) -> None:
     os.chdir(OSWORLD)  # OSWorld finds its task files and cache relative to here
     sys.path.insert(0, str(OSWORLD))
     os.environ.setdefault("OSWORLD_DOCKER_LOCAL_IMAGE", image_id())
+    os.environ.setdefault("OSWORLD_DOCKER_READY_TIMEOUT", str(tier1.GUEST_READY_TIMEOUT))
+    t0 = time.time()
     env = make_env(lane)
+    print(f"lane {lane}: first guest ready after {time.time() - t0:.0f} s", flush=True)
     server = HTTPServer(("127.0.0.1", port), make_handler(env, lane))
     signal.signal(signal.SIGTERM, exit_now)
     print(f"lane {lane} serving on 127.0.0.1:{port}", flush=True)

@@ -112,7 +112,21 @@ def setup() -> None:
         with zipfile.ZipFile(archive) as z:
             z.extract(disk.name, disk.parent)
         archive.unlink()  # 12 GB the run does not need
+    # The unzipped disk is written back to the VM's disk in the background for minutes; wait for
+    # that here, so the first container is not created while the disk is busy.
+    sh(["sync"])
     sh(["docker", "pull", tier1.DOCKER_IMAGE])
+    # One container made and removed, with the guest disk mounted as OSWorld mounts it, timed:
+    # the first create on a machine can be slow (it took more than 60 s on the first smoke run).
+    t0 = time.time()
+    made = subprocess.run(
+        ["docker", "create", "-v", f"{disk.absolute()}:/System.qcow2:ro", tier1.DOCKER_IMAGE],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    sh(["docker", "rm", made.stdout.strip()], capture_output=True)
+    print(f"a test container was created and removed in {time.time() - t0:.0f} s")
     for domain, task_id in tier1.OSWORLD_TASKS:
         path = d / "evaluation_examples" / "examples" / domain / f"{task_id}.json"
         func = json.loads(path.read_text())["evaluator"]["func"]

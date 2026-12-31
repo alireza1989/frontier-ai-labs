@@ -39,7 +39,9 @@ HISTORY_IMAGES = 4  # the cookbook's history_n: the last 4 screenshots and repli
 
 # Step 10: the same 15 tasks and step limit as the API pixel agent in step 3.
 STEP10_REPEATS = 1 if SMALL else 3
-STEP10_MAX_STEPS = 4 if SMALL else 20  # agents._Loop's default, which step 3 used
+# agents._Loop's default, which step 3 used. The smoke run keeps it: with 4 steps (the first
+# smoke run on 31 December 2026) no task can pass, so the smoke run said nothing about the model.
+STEP10_MAX_STEPS = 20
 STEP10_SMALL_TASKS = 2
 
 # Step 11: OSWorld-Verified, pinned to a commit of its repo, its Ubuntu guest disk and the QEMU
@@ -59,10 +61,18 @@ DOCKER_IMAGE = (
     "0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9"
 )
 SCREEN = (1920, 1080)  # OSWorld's default screen
-STEP_LIMITS = (3,) if SMALL else (15, 50)  # OSWorld's leaderboard reports 15, 50 and 100
+STEP_LIMITS = (10,) if SMALL else (15, 50)  # OSWorld's leaderboard reports 15, 50 and 100
 SETTLE_AFTER_RESET = 60  # seconds, as OSWorld's lib_run_single.py waits after a reset
 SETTLE_BEFORE_EVAL = 20  # seconds, the same file's wait before env.evaluate()
 PAUSE_AFTER_ACTION = 2.0  # seconds, DesktopEnv.step's default pause
+# docker-py's default timeout for a call to the Docker daemon is 60 s (DEFAULT_TIMEOUT_SECONDS in
+# docker/constants.py, docker 7.1.0, the version OSWorld's uv.lock pins). The first container
+# create on the A100 VM took longer than that and killed the environment server, so the server
+# gives OSWorld's Docker client 10 minutes (osworld_server.longer_docker_timeout).
+DOCKER_TIMEOUT = 600
+# OSWorld waits this long for a new guest to return a screenshot (OSWORLD_DOCKER_READY_TIMEOUT,
+# 300 s by default in desktop_env/providers/docker/provider.py).
+GUEST_READY_TIMEOUT = 900
 ENV_PORT = 8200  # the first lane's environment server; lane i listens on ENV_PORT + i
 API_SCREEN = (1280, 720)  # what the API model sees (see open_agent.ToolPolicy)
 

@@ -134,6 +134,56 @@ def test_owl_policy_keeps_its_history_and_scales_to_the_screen():
     assert [m["role"] for m in client.seen[1]] == ["system", "user", "assistant", "user"]
 
 
+# Replies GUI-Owl-1.5-8B gave on the A100 in the first smoke run (31 December 2026, step 10,
+# buy-pen and add-mugs, from the run files in outputs/), and the clicks they became.
+RECORDED = [
+    (
+        'Action: Click the "Cart" link in the navigation bar to navigate to the shopping cart '
+        'page.\n<tool_call>\n{"name": "computer_use", "arguments": {"action": "left_click", '
+        '"coordinate": [202, 126]}}\n</tool_call>',
+        {"kind": "click", "x": 202, "y": 88, "button": "left", "count": 1},
+    ),
+    (
+        'Action: Click the "Remove Desk lamp" button to remove the desk lamp from the cart.\n'
+        '<tool_call>\n{"name": "computer_use", "arguments": {"action": "left_click", '
+        '"coordinate": [406, 250]}}\n</tool_call>',
+        {"kind": "click", "x": 406, "y": 175, "button": "left", "count": 1},
+    ),
+]
+
+
+@pytest.mark.parametrize("text, action", RECORDED)
+def test_a_recorded_reply_from_the_real_model_becomes_its_click(text, action):
+    """The real model's replies are in the cookbook format, and its 0 to 1000 positions land on
+    the page: on step 3's 1000x700 page the nav links sit about 88 px down, and "Cart" starts
+    near x = 200 (the body is 736 px wide, centred, with 16 px padding)."""
+    owl = load("owl")
+    policy = owl.OwlPolicy(FakeClient([text]))
+    assert policy.next("task", b"png", (1000, 700)).actions == [action]
+
+
+def test_osworlds_docker_client_gets_the_longer_timeout(monkeypatch):
+    import sys
+    import types
+
+    srv, tier1 = load("osworld_server"), load("tier1")
+    made = {}
+
+    class DockerClient:
+        @classmethod
+        def from_env(cls, **kwargs):
+            made.update(kwargs)
+            return "client"
+
+    fake = types.ModuleType("docker")
+    fake.DockerClient = DockerClient
+    fake.from_env = DockerClient.from_env
+    monkeypatch.setitem(sys.modules, "docker", fake)
+    srv.longer_docker_timeout()
+    assert fake.from_env() == "client"  # what OSWorld's provider calls
+    assert made == {"timeout": tier1.DOCKER_TIMEOUT} and tier1.DOCKER_TIMEOUT > 60
+
+
 # Screen actions
 
 

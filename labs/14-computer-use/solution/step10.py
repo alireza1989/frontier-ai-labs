@@ -6,7 +6,7 @@ Chromium installed (`./run.sh tier1-setup` does both).
     ./run.sh step10                    starts vLLM, runs 15 tasks x 3 repeats, writes the report
     ./run.sh step10 --server-url URL   uses a vLLM server that is already running
     ./run.sh step10 --report           only rebuilds the report from results/step10/ (no GPU)
-    FLAB_SMALL=1 ./run.sh step10       smoke run: 2 tasks, 1 repeat, 4 steps, into outputs/
+    FLAB_SMALL=1 ./run.sh step10       smoke run: 2 tasks, 1 repeat, into outputs/
 
 The open model is GUI-Owl-1.5-8B-Instruct, served by vLLM, in its own prompt format (owl.py).
 Everything else is step 3's: the site, a fresh database per run, the 15 tasks and their
