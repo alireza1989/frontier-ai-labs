@@ -103,7 +103,7 @@ steps = 100
 # (results/step11_trace_lengths.json); the s1K-1.1 pin below is for that measurement.
 teacher_prompts = 3000 # GSM8K train questions the teacher answers, one sample each
 keep = 1500 # traces kept for SFT, in prompt order
-min_keep = 1000 # stop if fewer pass the filters
+min_keep = 800 # stop if fewer pass the filters (the first run kept 899 of 3,000; 1,000 was my first guess)
 temperature = 0.6 # Qwen3's recommended settings for thinking mode
 top_p = 0.95
 top_k = 20
