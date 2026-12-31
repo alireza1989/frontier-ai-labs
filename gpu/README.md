@@ -79,7 +79,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 02 Attention | one H100 with 80 GB | 4 to 6 h | not written |
 | 03 MoE | one H100 | 5 to 7 h | not written |
 | 04 Pretraining | one GPU | about 8 GPU-hours | not written |
-| 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | not written |
+| 05 Training | a node with 2 to 4 GPUs (H100s for Float8); written for 2 H100s (`a3-highgpu-2g`, $13.18 an hour on spot) | 3 to 5 h | written, not run |
 | 06 Serving | one H100 | 5 to 8 h | ran on one H100: 2.70 machine-hours, $17.79, after an L4 dry run (0.45 h, $0.23) |
 | 07 Post-training | one H100 (written for one A100 80 GB) | 8 to 12 GPU-hours | ran on one H100 80 GB: 3.09 machine-hours, about $20.35 |
 | 08 Thinking | one H100 | about 15 GPU-hours | not written |

@@ -23,6 +23,7 @@ dev = [
     "pytest==9.2.0",
     # Keller Jordan's reference Muon, to test solution/muon.py against. Not on PyPI.
     "muon-optimizer @ git+https://github.com/KellerJordan/Muon@f98f1cacc0263b04290753e32be8d498c1efc806",
+    "torchao==0.18.0",
 ]
 
 [tool.uv]
