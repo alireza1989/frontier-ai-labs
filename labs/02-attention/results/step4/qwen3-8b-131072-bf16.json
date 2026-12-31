@@ -1,0 +1,1025 @@
+{
+  "result": {
+    "step": "step4",
+    "server": {
+      "label": "qwen3-8b-128k-bf16-kv",
+      "model": "qwen3-8b",
+      "repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "max_model_len": 131072,
+      "kv_cache_dtype": "auto",
+      "gpu_memory_utilization": 0.9,
+      "gpu_total_mib": 81559,
+      "gpu_total_bytes_cuda": 85017493504,
+      "command": [
+        "vllm",
+        "serve",
+        "Qwen/Qwen3-8B",
+        "--revision",
+        "b968826d9c46dd6066d109eabc6255188de91218",
+        "--tokenizer-revision",
+        "b968826d9c46dd6066d109eabc6255188de91218",
+        "--served-model-name",
+        "qwen3-8b",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--max-model-len",
+        "131072",
+        "--gpu-memory-utilization",
+        "0.9",
+        "--kv-cache-dtype",
+        "auto",
+        "--no-enable-prefix-caching",
+        "--seed",
+        "0",
+        "--hf-overrides",
+        "{\"rope_parameters\": {\"rope_type\": \"yarn\", \"factor\": 4.0, \"original_max_position_embeddings\": 32768, \"rope_theta\": 1000000}, \"max_position_embeddings\": 131072}"
+      ],
+      "startup_s": 70.00715970993042,
+      "startup": {
+        "model_load_gib": 15.31,
+        "available_kv_gib": 53.23,
+        "final_kv_blocks": 5968,
+        "final_kv_gib": 52.45,
+        "transient_gib": 2.1,
+        "cuda_graphs_gib": 0.7,
+        "kv_cache_tokens": 381952,
+        "concurrency_tokens": 131072,
+        "max_concurrency": 2.91,
+        "attention_block_tokens": null,
+        "mamba_page_padding_pct": null,
+        "kv_cache_group_block_sizes": null,
+        "backends": [
+          {
+            "layer": "attention",
+            "count": 36,
+            "backend": "FLASH_ATTN",
+            "modules": "model.layers.[0-35].self_attn.attn"
+          },
+          {
+            "layer": "linear",
+            "count": 146,
+            "backend": "unquantized [w=bfloat16]",
+            "modules": "model.embed_tokens, model.layers.[0-35].self_attn.{qkv_proj,o_proj}, model.layers.[0-35].mlp.{gate_up_proj,down_proj}, l"
+          }
+        ],
+        "attention_backends": [
+          "FLASH_ATTN"
+        ],
+        "mla_prefill_backends": []
+      },
+      "packages": {
+        "vllm": "0.36.0",
+        "torch": "2.14.0",
+        "transformers": "5.27.1",
+        "flashinfer-python": "0.7.6.post1",
+        "triton": "3.8.0",
+        "compressed-tensors": "0.20.1",
+        "tiktoken": "0.14.0"
+      }
+    },
+    "single": {
+      "prompt_tokens": 130815,
+      "output_tokens": 256,
+      "ttft_s": 11.13375632300017,
+      "decode_tok_s": 74.73890859150892,
+      "error": null
+    },
+    "load": {
+      "requests": 2,
+      "output_tokens_each": 2048,
+      "errors": 0,
+      "peak_running": 2,
+      "max_waiting": 1,
+      "preemptions": 0,
+      "window_s": 39.28448921500012,
+      "decode_tok_s_full": 103.4250433488801,
+      "output_tok_s_overall": 66.777880927656,
+      "tpot_median_s": 0.021884130623107012,
+      "all_ran_at_once": true,
+      "capped_at_max_load": false,
+      "prompt_tokens_each": 129023,
+      "samples": [
+        {
+          "t_s": 0.11,
+          "running": 0.0,
+          "waiting": 0.0,
+          "kv_usage": 0.0,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 0.62,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.04290263113792525,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 1.12,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.0858052622758505,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 1.63,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.10725657784481313,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 2.14,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.12870789341377575,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 2.64,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.15015920898273838,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 3.15,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.171610524551701,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 3.65,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.171610524551701,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 4.16,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.19306184012066363,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 4.67,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.21451315568962626,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 5.17,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.21451315568962626,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 5.68,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.23596447125858888,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 6.19,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.2574157868275515,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 6.69,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.2574157868275515,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 7.2,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.27886710239651413,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 7.71,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.27886710239651413,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 8.21,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.30031841796547676,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 8.72,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.30031841796547676,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 9.22,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.3217697335344394,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 9.73,
+          "running": 1.0,
+          "waiting": 1.0,
+          "kv_usage": 0.3217697335344394,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 10.24,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.34338863750628457,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 10.74,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.34338863750628457,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 11.25,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.36467236467236464,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 11.75,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.40774258421317244,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 12.26,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.42919389978213507,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 12.77,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.4506452153510977,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 13.27,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.4720965309200603,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 13.78,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.49354784648902295,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 14.29,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.5149991620579856,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 14.79,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.5364504776269482,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 15.3,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.5364504776269482,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 15.8,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.5579017931959108,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 16.31,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.5793531087648734,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 16.82,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.5793531087648734,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 17.32,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6008044243338361,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 17.83,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6008044243338361,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 18.33,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6222557399027987,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 18.84,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6222557399027987,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 19.35,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6437070554717614,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 19.85,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6437070554717614,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 20.36,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6651583710407241,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 20.86,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6651583710407241,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 21.37,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6758840288252053,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 21.88,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6760516172280878,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 22.38,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6760516172280878,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 22.89,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6762192056309704,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 23.4,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6763867940338528,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 23.9,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6763867940338528,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 24.41,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6767219708396179,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 24.91,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6767219708396179,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 25.42,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6768895592425004,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 25.92,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6770571476453829,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 26.43,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6770571476453829,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 26.94,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6773923244511479,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 27.44,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6773923244511479,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 27.95,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6775599128540305,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 28.45,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6777275012569131,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 28.96,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6778950896597955,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 29.47,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6780626780626781,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 29.97,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6780626780626781,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 30.48,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6782302664655606,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 30.99,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6783978548684431,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 31.49,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6785654432713256,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 32.0,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6787330316742082,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 32.5,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6787330316742082,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 33.01,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6790682084799732,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 33.52,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6790682084799732,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 34.02,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6792357968828557,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 34.53,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6794033852857382,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 35.03,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6794033852857382,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 35.54,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6797385620915033,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 36.04,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6797385620915033,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 36.55,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6799061504943857,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 37.06,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6800737388972683,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 37.56,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6800737388972683,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 38.07,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6804089157030333,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 38.58,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6804089157030333,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 39.08,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6805765041059159,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 39.59,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6807440925087984,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 40.09,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6809116809116809,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 40.6,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6810792693145634,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 41.11,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6810792693145634,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 41.61,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6814144461203284,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 42.12,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6814144461203284,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 42.62,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.681582034523211,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 43.13,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6817496229260935,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 43.64,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6817496229260935,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 44.14,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6820847997318585,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 44.65,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6820847997318585,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 45.16,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6822523881347411,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 45.66,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6824199765376235,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 46.17,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6824199765376235,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 46.67,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6827551533433887,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 47.18,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6827551533433887,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 47.69,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6829227417462711,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 48.19,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6830903301491537,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 48.7,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6830903301491537,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 49.21,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6834255069549187,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 49.71,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6834255069549187,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 50.22,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6835930953578012,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 50.72,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6837606837606838,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 51.23,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6839282721635662,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 51.74,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6840958605664488,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 52.24,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6840958605664488,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 52.75,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6842634489693313,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 53.25,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6844310373722138,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 53.76,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6845986257750963,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 54.26,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6847662141779789,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 54.77,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6847662141779789,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 55.28,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.685101390983744,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 55.78,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.685101390983744,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 56.29,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6852689793866265,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 56.8,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6854365677895089,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 57.3,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6854365677895089,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 57.81,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.685771744595274,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 58.31,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.685771744595274,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 58.82,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6859393329981565,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 59.33,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6861069214010391,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 59.83,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.6861069214010391,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 60.34,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.686442098206804,
+          "preemptions": 0.0
+        },
+        {
+          "t_s": 60.84,
+          "running": 2.0,
+          "waiting": 0.0,
+          "kv_usage": 0.686442098206804,
+          "preemptions": 0.0
+        }
+      ]
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T22:18:36+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "c16b8958283ec684af2755c86b035146c3c41206",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

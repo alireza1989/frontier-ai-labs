@@ -1,0 +1,394 @@
+{
+  "result": {
+    "step": "step6",
+    "server_max_model_len": 131072,
+    "kv_cache_dtype": "auto",
+    "baseline_lengths": {
+      "ruler": 4096,
+      "nolima": 1024
+    },
+    "tested_lengths": [
+      8192,
+      32768,
+      131072
+    ],
+    "ruler_tasks": [
+      "niah_single_1",
+      "niah_multikey_2",
+      "niah_multivalue",
+      "vt"
+    ],
+    "ruler_items_per_task": 20,
+    "nolima_revision": "378115b1f136b6ba78f90f78682bc55f70ec3ddd",
+    "threshold_ratio": 0.85,
+    "failures_this_run": [],
+    "rows": [
+      {
+        "model": "qwen3-8b",
+        "benchmark": "ruler",
+        "length": 4096,
+        "baseline": true,
+        "accuracy": 99.6875,
+        "n_items": 80,
+        "accuracy_by_task": {
+          "niah_multikey_2": 100.0,
+          "niah_multivalue": 98.75,
+          "niah_single_1": 100.0,
+          "vt": 100.0
+        }
+      },
+      {
+        "model": "qwen3-8b",
+        "benchmark": "ruler",
+        "length": 8192,
+        "baseline": false,
+        "accuracy": 94.375,
+        "n_items": 80,
+        "accuracy_by_task": {
+          "niah_multikey_2": 85.0,
+          "niah_multivalue": 92.5,
+          "niah_single_1": 100.0,
+          "vt": 100.0
+        }
+      },
+      {
+        "model": "qwen3-8b",
+        "benchmark": "ruler",
+        "length": 32768,
+        "baseline": false,
+        "accuracy": 98.125,
+        "n_items": 80,
+        "accuracy_by_task": {
+          "niah_multikey_2": 95.0,
+          "niah_multivalue": 97.5,
+          "niah_single_1": 100.0,
+          "vt": 100.0
+        }
+      },
+      {
+        "model": "qwen3-8b",
+        "benchmark": "ruler",
+        "length": 131072,
+        "baseline": false,
+        "accuracy": 93.4375,
+        "n_items": 80,
+        "accuracy_by_task": {
+          "niah_multikey_2": 75.0,
+          "niah_multivalue": 98.75,
+          "niah_single_1": 100.0,
+          "vt": 100.0
+        }
+      },
+      {
+        "model": "qwen3-8b",
+        "benchmark": "nolima",
+        "length": 1024,
+        "baseline": true,
+        "accuracy": 46.55172413793103,
+        "n_items": 58,
+        "accuracy_by_task": {
+          "onehop": 56.25,
+          "twohop": 30.0,
+          "twohop2": 50.0
+        }
+      },
+      {
+        "model": "qwen3-8b",
+        "benchmark": "nolima",
+        "length": 8192,
+        "baseline": false,
+        "accuracy": 13.793103448275861,
+        "n_items": 58,
+        "accuracy_by_task": {
+          "onehop": 18.75,
+          "twohop": 5.0,
+          "twohop2": 16.666666666666668
+        }
+      },
+      {
+        "model": "qwen3-8b",
+        "benchmark": "nolima",
+        "length": 32768,
+        "baseline": false,
+        "accuracy": 0.0,
+        "n_items": 58,
+        "accuracy_by_task": {
+          "onehop": 0.0,
+          "twohop": 0.0,
+          "twohop2": 0.0
+        }
+      },
+      {
+        "model": "qwen3-8b",
+        "benchmark": "nolima",
+        "length": 131072,
+        "baseline": false,
+        "accuracy": 0.0,
+        "n_items": 58,
+        "accuracy_by_task": {
+          "onehop": 0.0,
+          "twohop": 0.0,
+          "twohop2": 0.0
+        }
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "ruler",
+        "length": 4096,
+        "baseline": true,
+        "accuracy": 99.0,
+        "n_items": 80,
+        "accuracy_by_task": {
+          "niah_multikey_2": 100.0,
+          "niah_multivalue": 100.0,
+          "niah_single_1": 100.0,
+          "vt": 96.0
+        }
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "ruler",
+        "length": 8192,
+        "baseline": false,
+        "accuracy": 97.75,
+        "n_items": 80,
+        "accuracy_by_task": {
+          "niah_multikey_2": 100.0,
+          "niah_multivalue": 100.0,
+          "niah_single_1": 100.0,
+          "vt": 91.0
+        }
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "ruler",
+        "length": 32768,
+        "baseline": false,
+        "accuracy": 88.1875,
+        "n_items": 80,
+        "accuracy_by_task": {
+          "niah_multikey_2": 100.0,
+          "niah_multivalue": 83.75,
+          "niah_single_1": 100.0,
+          "vt": 69.0
+        }
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "ruler",
+        "length": 131072,
+        "baseline": false,
+        "accuracy": 70.125,
+        "n_items": 80,
+        "accuracy_by_task": {
+          "niah_multikey_2": 100.0,
+          "niah_multivalue": 57.5,
+          "niah_single_1": 100.0,
+          "vt": 22.999999999999996
+        }
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "nolima",
+        "length": 1024,
+        "baseline": true,
+        "accuracy": 72.41379310344827,
+        "n_items": 58,
+        "accuracy_by_task": {
+          "onehop": 65.625,
+          "twohop": 75.0,
+          "twohop2": 100.0
+        }
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "nolima",
+        "length": 8192,
+        "baseline": false,
+        "accuracy": 50.0,
+        "n_items": 58,
+        "accuracy_by_task": {
+          "onehop": 50.0,
+          "twohop": 45.0,
+          "twohop2": 66.66666666666667
+        }
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "nolima",
+        "length": 32768,
+        "baseline": false,
+        "accuracy": 17.24137931034483,
+        "n_items": 58,
+        "accuracy_by_task": {
+          "onehop": 31.25,
+          "twohop": 0.0,
+          "twohop2": 0.0
+        }
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "nolima",
+        "length": 131072,
+        "baseline": false,
+        "accuracy": 6.896551724137931,
+        "n_items": 58,
+        "accuracy_by_task": {
+          "onehop": 12.5,
+          "twohop": 0.0,
+          "twohop2": 0.0
+        }
+      }
+    ],
+    "effective": [
+      {
+        "model": "qwen3-8b",
+        "benchmark": "ruler",
+        "baseline_length": 4096,
+        "baseline_accuracy": 99.6875,
+        "lengths_tested": [
+          8192,
+          32768,
+          131072
+        ],
+        "threshold": 84.734375,
+        "effective": 131072,
+        "holds_at_all": true
+      },
+      {
+        "model": "qwen3-8b",
+        "benchmark": "nolima",
+        "baseline_length": 1024,
+        "baseline_accuracy": 46.55172413793103,
+        "lengths_tested": [
+          8192,
+          32768,
+          131072
+        ],
+        "threshold": 39.568965517241374,
+        "effective": null,
+        "holds_at_all": false
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "ruler",
+        "baseline_length": 4096,
+        "baseline_accuracy": 99.0,
+        "lengths_tested": [
+          8192,
+          32768,
+          131072
+        ],
+        "threshold": 84.14999999999999,
+        "effective": 32768,
+        "holds_at_all": false
+      },
+      {
+        "model": "kimi-linear",
+        "benchmark": "nolima",
+        "baseline_length": 1024,
+        "baseline_accuracy": 72.41379310344827,
+        "lengths_tested": [
+          8192,
+          32768,
+          131072
+        ],
+        "threshold": 61.551724137931025,
+        "effective": null,
+        "holds_at_all": false
+      }
+    ],
+    "checks": {
+      "qwen3-8b/ruler": {
+        "baseline_scored_first": true,
+        "same_items_at_every_length": true,
+        "no_failed_requests": true
+      },
+      "qwen3-8b/nolima": {
+        "baseline_scored_first": true,
+        "same_items_at_every_length": true,
+        "no_failed_requests": true
+      },
+      "kimi-linear/ruler": {
+        "baseline_scored_first": true,
+        "same_items_at_every_length": true,
+        "no_failed_requests": true
+      },
+      "kimi-linear/nolima": {
+        "baseline_scored_first": true,
+        "same_items_at_every_length": true,
+        "no_failed_requests": true
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T23:06:59+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "c16b8958283ec684af2755c86b035146c3c41206",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

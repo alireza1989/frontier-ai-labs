@@ -10,7 +10,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 |---|---|---|---|---|---|
 | [01-gpu](../labs/01-gpu/) | 1 | 5 to 9 | One H100, with Nsight Systems | about 5 GPU-hours, $10–20 | not written |
 | [01-gpu](../labs/01-gpu/) | 2 | 10 to 12 (step 12 also needs API credit for a coding agent) | One B200 | 2–3 h, $10–25 | not written |
-| [02-attention](../labs/02-attention/) | 1 | 4 to 7 (`./run.sh tier1` runs 4, 6, 5, 7; `./run.sh tier1-smoke` is a short dry run on the same GPU first; steps 5 and 7 need no GPU; no Hugging Face token needed) | One H100 with 80 GB | 4–6 h, $10–25 | written, not run; a dry run (`tier1-smoke`) on one H100 on 31 December 2026 found Kimi-Linear can't use an FP8 KV cache there and a missing RULER answer prefix, both fixed since |
+| [02-attention](../labs/02-attention/) | 1 | 4 to 7 (`./run.sh tier1` runs 4, 6, 5, 7; steps 5 and 7 need no GPU; no Hugging Face token needed) | One H100 with 80 GB | 4–6 h, $10–25 | ran on 31 December 2026 on one H100 (spot), with a dry run first on the same machine: 1.86 billed hours, about $12.26 (`results/gpu_runs.json`); step 5's 10% check fails for Kimi-Linear (the calculator leaves out vLLM's runtime memory); Kimi-Linear ran with a BF16 KV cache only (vLLM 0.36.0 can't use FP8 for it on an H100) |
 | [02-attention](../labs/02-attention/) | 2 | the stretch task | One H100 for 12 to 20 hours | 12–20 h, $30–80 | not written |
 | [03-moe](../labs/03-moe/) | 1 | 4 to 7 | One H100 | 5–7 h, $15–30 | not written |
 | [03-moe](../labs/03-moe/) | 2 | the stretch task | One 8×H100 node | 2–3 h, about $110–150 | not written |

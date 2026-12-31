@@ -139,7 +139,7 @@ def draw(summary: dict, path: Path) -> None:
     for ax in (left, right):
         ax.set_xlabel("context length (tokens)")
         if ax.get_legend_handles_labels()[0]:
-            ax.legend()
+            ax.legend(loc="lower right" if ax is left else "best")
     plot.save(fig, path)
 
 

@@ -159,7 +159,9 @@ def draw(rows: list[dict], path: Path) -> None:
     for ax in (left, right):
         length_axis(ax, CONTEXTS)
         ax.set_xlabel("context length (tokens)")
-        ax.legend()
+    # Below the panels: with six lines the decode panel has no empty corner.
+    left.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2, fontsize=8)
+    right.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=1, fontsize=8)
     plain_log_y(left)
     left.set_ylabel("decode tokens per second")
     left.set_title(f"Decode speed, {' and '.join(kv_label(k) for k in dtypes)} KV cache")

@@ -10,7 +10,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 - Tier 0 (steps 1 to 3) is written and ran on my Mac on 25 December 2026. Every check passed. The results are in `results/` and below.
 - One gap in Tier 0: the Llama-3.1-8B row of steps 1 and 2 has not run. Llama is gated, and Meta hasn't yet granted my Hugging Face account access, so both steps skip it and say why. The other four models ran.
-- Tier 1 (steps 4 to 7) is written but has not run. Steps 4 and 6 need a rented H100; steps 5 and 7 only read their results. The CPU tests cover every part that needs no GPU, including step 6 end to end against a fake server, but no real vLLM server has served these models for this lab yet.
+- Tier 1 (steps 4 to 7) ran on 31 December 2026 on one rented H100 (spot), after a dry run on the same machine: 1.86 billed hours, $12.26 (`results/gpu_runs.json`). Steps 4 and 6 passed their checks. Step 5's check failed for Kimi-Linear: the calculator lands within 10% of vLLM for Qwen3-8B but 41 to 58% too high for Kimi-Linear, for reasons step 5 below explains. Kimi-Linear ran with a BF16 KV cache only, because vLLM 0.36.0 can't serve it with an FP8 cache on an H100.
 - Tier 2 is not written yet.
 
 ## Hardware
@@ -205,7 +205,7 @@ Prefix caching is off because with it on, vLLM 0.36.0 keeps two or more copies o
 
 #### Step 4 · Serve two architectures
 
-Status: not run yet. Needs: one H100 (80 GB), Linux. Run: `./run.sh step4` (or `--model qwen3-8b`, `--context 8192`, `--kv-cache-dtype auto` for one model, one length or a BF16 cache)
+Status: ran on 31 December 2026 on one H100 80GB HBM3 (Google Cloud a3-highgpu-1g, spot), vLLM 0.36.0, torch 2.14.0. Run: `./run.sh step4` (or `--model qwen3-8b`, `--context 8192`, `--kv-cache-dtype auto` for one model, one length or a BF16 cache)
 
 Check: Confirm the hybrid model is on vLLM's supported-models list for your version before you rent the GPU, and use the same context lengths for both models.
 
@@ -221,11 +221,31 @@ What it does: for each model, cache dtype and length L, it starts vLLM with `--m
 
 Prompts are random token ids, so their lengths are exact and no tokenizer is needed. Each (model, L, cache) goes to `results/step4/<model>-<L>-<fp8 or bf16>.json` as soon as it is measured; Qwen3-8B has six files and Kimi-Linear three. The table is in `results/step4_serving.json` and the chart in `results/step4_serving.png`.
 
+Result (`results/step4_serving.json`, one file per server in `results/step4/`). Decode speeds are tokens per second; "one request" is a single request at a context of L tokens, "cache full" the pure-decode rate of all the requests in the load test together:
+
+| Model | KV cache | L | Maximum concurrency (vLLM) | Requests in the load test | Ran at once, preempted | Decode, one request | Decode, cache full | Time to first token, one request |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3-8B | BF16 | 8,192 | 46.62 | 46 | 46, 0 | 138.2 | 1,983 | 0.21 s |
+| Qwen3-8B | BF16 | 32,768 | 11.66 | 11 | 11, 0 | 117.4 | 449 | 1.23 s |
+| Qwen3-8B | BF16 | 131,072 | 2.91 | 2 | 2, 0 | 74.7 | 103 | 11.13 s |
+| Qwen3-8B | FP8 | 8,192 | 93.75 | 93 | 93, 0 | 142.5 | 3,940 | 0.21 s |
+| Qwen3-8B | FP8 | 32,768 | 23.44 | 23 | 23, 0 | 130.0 | 929 | 1.12 s |
+| Qwen3-8B | FP8 | 131,072 | 5.86 | 5 | 5, 0 | 99.5 | 216 | 9.20 s |
+| Kimi-Linear | BF16 | 8,192 | 158.38 | 158 | 158, 0 | 234.6 | 7,684 | 0.13 s |
+| Kimi-Linear | BF16 | 32,768 | 60.33 | 60 | 60, 0 | 227.0 | 3,593 | 0.60 s |
+| Kimi-Linear | BF16 | 131,072 | 17.60 | 17 | 17, 0 | 202.9 | 1,071 | 3.75 s |
+
+![Decode speed and maximum concurrency against context length](results/step4_serving.png)
+
+All three checks passed: vLLM's registry lists `KimiLinearForCausalLM`, both models ran at the same three lengths with a BF16 cache, and in every load test all floor(maximum concurrency) requests ran at the same moment with no preemption, so vLLM's startup number held. Every load test had a pure-decode window (28 to 49 seconds long). vLLM ran Qwen3-8B's attention with FlashAttention (`FLASH_ATTN`, `FLASH_ATTN [kv_cache=fp8]` with the FP8 cache) and Kimi-Linear's with `FLASH_ATTN_MLA` for the 7 MLA layers and `GDN_ATTN` for the 20 KDA layers, as each server's log reports.
+
+What this shows: with the same BF16 cache, the hybrid holds 3.4 times as many 8k sessions as the dense model and 6.0 times as many 128k sessions. Its decode speed for one request barely falls with length (235 to 203 tokens per second from 8k to 128k), while Qwen3-8B's nearly halves (138 to 75). My reading of why, not measured separately: every decode step of Qwen3-8B reads 144 KiB of cache per token of context, and Kimi-Linear's reads only its 7 MLA layers' latents plus a fixed state. With the cache full, the two effects multiply: the hybrid decodes 3.9 times as fast at 8k and 10.4 times as fast at 128k. An FP8 cache doubles Qwen3-8B's concurrency at every length (46.62 to 93.75 at 8k) and about doubles its full-cache decode, and helps its single-request decode most at 128k (75 to 100). The FP8 weights also help Kimi-Linear here (the comparison is uneven, see below), so these ratios are for these two checkpoints as served, not for the two attention designs alone.
+
 What it leaves out: one load pattern (everything sent at once, fixed output length), no time-to-first-token targets, and greedy decoding of meaningless text, which is fine for speed but says nothing about quality. Qwen3-8B's FP8 KV cache has no calibrated scales, so vLLM uses a scale of 1.0 (`docs/features/quantization/quantized_kvcache.md` at v0.36.0); step 4 measures speed and capacity, not accuracy, and step 6 measures recall with a BF16 cache. Kimi-Linear's FP8 cache, the setting the brief's FP8 prediction is about, is not measured at all. The FP8 weights also make the comparison uneven: Kimi-Linear's linear layers read half the bytes per parameter that Qwen3-8B's do.
 
 #### Step 5 · Check the calculator
 
-Status: not run yet. Needs: no GPU; it reads the results of steps 4 and 6, and the network once for the two configs. Run: `./run.sh step5`
+Status: ran on 31 December 2026, on the rented machine, from the servers of steps 4 and 6. The check failed for Kimi-Linear. Run: `./run.sh step5`
 
 Check: vLLM logs the KV cache size and maximum concurrency at startup. Compare with your calculator at the same `--gpu-memory-utilization` and cache dtype.
 
@@ -238,15 +258,41 @@ What it does: for every server of steps 4 and 6, it compares vLLM's maximum conc
 
 Each row also splits vLLM's budget into the weights, the KV cache and the rest (activations kept free for serving, CUDA graphs, memory outside PyTorch), and gives the bytes vLLM spends per session next to the calculator's.
 
-What the dry run showed (8k only, results not committed; NOTES.md has the numbers): for Qwen3-8B the calculator was a few percent high, all of it from the memory the rest takes; with vLLM's final KV memory, prediction 3 matched vLLM exactly. For Kimi-Linear prediction 1 was far too high, for two reasons. The rest takes the same few GiB as for Qwen3-8B, but out of a much smaller KV pool, because the weights fill most of the GPU. And at 8k the layout costs a session noticeably more than the formula says; prediction 4 matched vLLM to within rounding. The layout cost shrinks with length (whole blocks of thousands of tokens matter less at 128k), but the memory the rest takes doesn't, so I expect Kimi-Linear to miss the 10% check at every length. If it does, that is a real finding about the calculator, not a bug in this step.
+Result (`results/step5_calculator_check.json`). Errors are the prediction divided by vLLM's maximum concurrency, minus 1. Step 6's two servers repeat step 4's 128k BF16 servers and gave the same numbers, so they are left out of the table:
+
+| Server | vLLM | Calculator (1) | Error (1) | Error (2), vLLM's weights | Error (3), formula only | Error (4), vLLM's layout |
+|---|---|---|---|---|---|---|
+| Qwen3-8B, BF16, 8k | 46.62 | 49.78 | +6.8% | +6.7% | +0.0% | |
+| Qwen3-8B, BF16, 32k | 11.66 | 12.45 | +6.7% | +6.6% | -0.0% | |
+| Qwen3-8B, BF16, 128k | 2.91 | 3.11 | +6.9% | +6.8% | +0.1% | |
+| Qwen3-8B, FP8, 8k | 93.75 | 99.56 | +6.2% | +6.1% | -0.0% | |
+| Qwen3-8B, FP8, 32k | 23.44 | 24.89 | +6.2% | +6.1% | -0.0% | |
+| Qwen3-8B, FP8, 128k | 5.86 | 6.22 | +6.2% | +6.1% | -0.0% | |
+| Kimi-Linear, BF16, 8k | 158.38 | 250.22 | +58.0% | +52.3% | +13.2% | +0.1% |
+| Kimi-Linear, BF16, 32k | 60.33 | 89.04 | +47.6% | +42.3% | +5.8% | +0.1% |
+| Kimi-Linear, BF16, 128k | 17.60 | 24.89 | +41.4% | +36.4% | +1.3% | +0.0% |
+
+Where vLLM's budget of 71.26 GiB (0.90 of the 79.18 GiB CUDA reports) went, in GiB, the same at every length for a given model and cache:
+
+| Model, cache | Weights, step 2's estimate | Weights, vLLM | KV cache, vLLM's final | The rest | of which transient activations | of which CUDA graphs |
+|---|---|---|---|---|---|---|
+| Qwen3-8B, BF16 | 15.26 | 15.31 | 52.45 | 3.50 | 2.10 | 0.70 |
+| Qwen3-8B, FP8 | 15.26 | 15.31 | 52.73 | 3.22 | 2.10 | 0.44 |
+| Kimi-Linear, BF16 | 45.75 | 46.66 | 18.28 | 6.32 | 3.11 | 1.79 |
+
+![The calculator's prediction against vLLM's maximum concurrency](results/step5_calculator_vs_vllm.png)
+
+The check failed: 7 of the 11 servers are within 10% (all of Qwen3-8B's, including step 6's), and none of Kimi-Linear's 4.
+
+What this shows: the per-session formula of step 1 is right. With the memory vLLM finally gave the KV cache, it matches vLLM to within 0.1% for Qwen3-8B at every length and dtype, and once vLLM's block layout is added, to within 0.1% for Kimi-Linear too. What the calculator gets wrong is the memory budget. It assumes everything but the weights goes to the cache, but vLLM keeps 3.2 to 3.5 GiB for Qwen3-8B and 6.3 GiB for Kimi-Linear for activations, CUDA graphs and memory outside PyTorch, and Kimi-Linear's weights load 0.91 GiB above step 2's estimate. Most of that is already in the files: the FP8 copy's safetensors are 49.96 GB against step 2's 49.12 GB of one byte per parameter, because it leaves the embeddings, `lm_head`, the router, the norms and the convolutions unquantized and stores a scale per channel. For Qwen3-8B that is 6% of a 56 GiB pool; for Kimi-Linear it is 7.2 GiB of a 25.5 GiB pool, because its weights fill most of the GPU. On top of that, at short contexts the hybrid layout costs Kimi-Linear 13.2% more per session at 8k and 5.8% at 32k (whole attention blocks of 1,920 tokens, and 20 KDA layers in 21 slots), which shrinks to 1.3% at 128k. So the lesson of the check is that a calculator for a big model on a nearly full GPU needs the server's runtime memory, not only the cache formula. I didn't change the calculator to pass the check.
 
 It also prints step 2's prediction for 128k sessions on 80 GB (6 for Qwen3-8B, 53 for Kimi-Linear) next to vLLM's numbers. Results go to `results/step5_calculator_check.json` and `results/step5_calculator_vs_vllm.png`.
 
-What it leaves out: prediction 1, the one the check is about, still knows nothing about activations, CUDA graphs or vLLM's block sizes; this step measures how much that matters and doesn't change the calculator. The layout arithmetic of prediction 4 follows vLLM 0.36.0's rules for this model and was checked against one server.
+What it leaves out: prediction 1, the one the check is about, still knows nothing about activations, CUDA graphs or vLLM's block sizes; this step measures how much that matters and doesn't change the calculator. The layout arithmetic of prediction 4 follows vLLM 0.36.0's rules for this model and was checked against three servers of one model. Kimi-Linear with an FP8 cache, the case of step 2's 53-session prediction, couldn't be served, so it isn't checked.
 
 #### Step 6 · Measure effective context
 
-Status: not run yet. Needs: one H100 (80 GB), Linux. Run: `./run.sh step6` (or `--model kimi-linear` for one model, `--ruler-items N` to use fewer items)
+Status: ran on 31 December 2026 on the same H100. Run: `./run.sh step6` (or `--model kimi-linear` for one model, `--ruler-items N` to use fewer items)
 
 Check: Score the short-context baseline first, on the same items, so the 85% threshold has something to stand on.
 
@@ -259,13 +305,44 @@ Each benchmark is scored at a short baseline first, 4,096 tokens for RULER (its 
 
 Each (model, benchmark, length) goes to `results/step6/<model>/<benchmark>-<length>.json` with every item's answer and score; the table is in `results/step6_effective_context.json` and the chart in `results/step6_accuracy.png`.
 
+Result (`results/step6_effective_context.json`, every item's answer in `results/step6/`). Accuracy in percent; the first column is each benchmark's baseline (4k for RULER, 1k for NoLiMa):
+
+| Model | Benchmark | Baseline | 8k | 32k | 128k | 85% of the baseline | Effective context |
+|---|---|---|---|---|---|---|---|
+| Qwen3-8B | RULER subset | 99.7 | 94.4 | 98.1 | 93.4 | 84.7 | at least 131,072 |
+| Kimi-Linear | RULER subset | 99.0 | 97.8 | 88.2 | 70.1 | 84.1 | 32,768 |
+| Qwen3-8B | NoLiMa | 46.6 | 13.8 | 0.0 | 0.0 | 39.6 | below 8,192 |
+| Kimi-Linear | NoLiMa | 72.4 | 50.0 | 17.2 | 6.9 | 61.6 | below 8,192 |
+
+![Accuracy against context length, with each model's 85% line](results/step6_accuracy.png)
+
+The check passed for all four model and benchmark pairs: each baseline was scored first, on the same items as the longer runs, and no request failed. Every prompt fit its length (the server's prompt count matched the fitted count for every item).
+
+By task, Kimi-Linear's RULER drop is in two tasks: at 128k it still finds the single needle and the needle among other keys every time, but finds 57.5% of the four values in `niah_multivalue` and 23% of the five names in `vt` (from 100% and 96% at 4k). Qwen3-8B's losses are mostly in `niah_multikey_2` (85, 95 and 75% at 8k, 32k and 128k, with 20 items each, so the bump at 32k is within noise). On NoLiMa, Qwen3-8B's most common wrong answer at 1k and 8k is that no character has been to the place; at 32k and 128k its most common answers are "Checker" and "Rebecca", and Kimi-Linear's "Lexy" and "Rebecca": names of characters in the haystack books (each appears more than 100 times in every book), not NoLiMa's needle characters.
+
+What this shows: on the needle tasks RULER is built on, the dense model keeps its recall to 128k and the hybrid starts losing it after 8k, where it has to track several facts at once. NoLiMa is harder for both: neither holds 85% of its short-context score even at 8k. But the hybrid's NoLiMa scores are higher than the dense model's at every length, including its 1k baseline (72.4 against 46.6), so on this benchmark the effective-context rule says less about which model is better than the raw scores do. Qwen3-8B runs with YaRN at every length, which its model card warns can hurt short texts; I didn't test it without YaRN, so I can't say how much of its low NoLiMa baseline comes from that.
+
 What it leaves out: 80 RULER items and 58 NoLiMa items per length, so a difference of a few points is within noise; four of RULER's 13 tasks; no LongBench Pro (the brief offers NoLiMa or LongBench Pro, and I chose NoLiMa); and lengths between the four tested ones, so the effective context is only known to lie between two of them.
 
 #### Step 7 · Write up
 
-Status: not run yet. Needs: nothing new; it uses the results of steps 4 to 6. Run: `./run.sh step7`
+Status: ran on 31 December 2026, from the results of steps 4 to 6. Run: `./run.sh step7`
 
-What it does: at each length it sets Kimi-Linear against Qwen3-8B: the ratio of maximum concurrency and of both decode speeds (step 4, both with a BF16 cache), the accuracy difference on each benchmark and each model's effective context (step 6), and whether the calculator held (step 5). It lists the lengths where the hybrid is ahead on throughput and behind on recall, and writes `results/step7_tradeoff.json` and `results/step7_tradeoff.png`. The written answer to where the hybrid wins and where it loses goes here once the numbers exist.
+What it does: at each length it sets Kimi-Linear against Qwen3-8B: the ratio of maximum concurrency and of both decode speeds (step 4, both with a BF16 cache), the accuracy difference on each benchmark and each model's effective context (step 6), and whether the calculator held (step 5). It lists the lengths where the hybrid is ahead on throughput and behind on recall, and writes `results/step7_tradeoff.json` and `results/step7_tradeoff.png`.
+
+Result (`results/step7_tradeoff.json`), Kimi-Linear against Qwen3-8B, both with a BF16 cache:
+
+| L | Maximum concurrency | Decode, one request | Decode, cache full | RULER, points | NoLiMa, points |
+|---|---|---|---|---|---|
+| 8,192 | 3.40 x | 1.70 x | 3.88 x | +3.4 | +36.2 |
+| 32,768 | 5.17 x | 1.93 x | 8.00 x | -9.9 | +17.2 |
+| 131,072 | 6.05 x | 2.71 x | 10.36 x | -23.3 | +6.9 |
+
+At the baselines the differences are -0.7 points on RULER (4k) and +25.9 on NoLiMa (1k); step 7 lists RULER at 4k among the lengths where the hybrid is behind, but 0.7 points is one value in 80 items.
+
+![Kimi-Linear against Qwen3-8B: throughput ratios and accuracy differences](results/step7_tradeoff.png)
+
+Where the hybrid wins and where it loses: it wins on throughput everywhere I measured, and by more the longer the context: at 128k it holds 6 times as many sessions as the dense model and decodes 10 times as many tokens per second with the cache full. It loses on recall where a long context holds several things to track: on the RULER subset it falls from about even at 8k to 10 points behind at 32k and 23 points behind at 128k, all of it in the multi-value and variable-tracking tasks, while the dense model stays above 93%. On NoLiMa, where the answer needs a step of inference rather than a matching phrase, the hybrid scores higher at every length, but both models fall to a few percent by 32k to 128k, so neither has a long effective context there. Kimi-Linear is also the bigger model (48B parameters, 3B active, against 8B dense) and runs FP8 weights, so these results compare two checkpoints as served, not attention designs at equal size; Tier 2's stretch task is the equal-compute comparison.
 
 ### Tier 2 · Stretch on one H100
 
@@ -275,34 +352,40 @@ Status: not run yet. Needs: one H100 for 12 to 20 hours. Run: `./run.sh tier2`
 
 ## Lab checks
 
-The course's success criteria for the whole lab. None is met yet, because all three need Tier 1 or Tier 2.
+The course's success criteria for the whole lab.
 
-- [ ] Your KV calculator lands within 10% of vLLM's reported cache capacity. Step 5 makes this comparison; it has not run.
-- [ ] You can say which model serves more 128k-token sessions per GPU before you measure it. Step 2 makes the prediction (with an FP8 cache, Kimi-Linear with FP8 weights fits 53 sessions and Qwen3-8B with BF16 weights fits 6). Step 4 measures the same question with a BF16 cache for both, since Kimi-Linear can't use FP8 on an H100 with vLLM 0.36.0; it has not run at full size.
+- [ ] Your KV calculator lands within 10% of vLLM's reported cache capacity. Met for Qwen3-8B (6.2 to 6.9% high on all seven servers), not for Kimi-Linear (41 to 58% high). Step 5 shows the per-session formula is right and the gap is the runtime memory the calculator leaves out.
+- [x] You can say which model serves more 128k-token sessions per GPU before you measure it. Step 2 predicted Kimi-Linear, by far (53 sessions against 6 with an FP8 cache). Step 4 measured Kimi-Linear ahead: 17.60 sessions against 2.91 with a BF16 cache for both, and against 5.86 for Qwen3-8B with FP8. The direction was right; the counts were not (step 5), and Kimi-Linear's FP8 cache couldn't be measured on an H100.
 - [ ] Tier 2: you can show the recall gap between full attention and the hybrid at equal compute, with numbers.
 
 ## Tests
 
-`./run.sh test` runs the 82 tests in `tests/`. All are marked `cpu`: they need no network and no GPU, and finish in seconds. CI runs the same tests on Linux.
+`./run.sh test` runs the 85 tests in `tests/`. All are marked `cpu`: they need no network and no GPU, and finish in seconds. CI runs the same tests on Linux.
 
 - `test_kv_calc.py`: the course's Qwen3-8B check (147,456 bytes), and the formulas for MLA, both hybrids and configs without `head_dim`. Its configs hold only the fields the calculator reads, copied from each model's `config.json` at the pinned commit.
 - `test_capacity.py`: the course's step 2 check for Qwen3-8B (18 GiB, 3 sessions, 6 with FP8), and that a hybrid's fixed state is counted once per session.
 - `test_attention.py`: the reference against PyTorch's `scaled_dot_product_attention`; each variant against the reference, whole, one token at a time, and in uneven chunks on a filled cache (windows of 1, 3, 5 and 8); the absorbed MLA weights give the same scores and outputs as the unabsorbed ones; cache sizes match the formulas and shrink in the order MHA, GQA, MLA; the sliding-window cache stops at the window.
 - `test_tier1.py`: Tier 1 without a GPU. Both servers get the same flags apart from the model (YaRN and its length override for Qwen3-8B, Moonshot's tokenizer for Kimi-Linear); the startup log parser reads vLLM 0.36.0's lines as the dry run printed them and takes the final cache size; step 4 counts both models as measured at the same lengths only with a cache dtype both have; the load test finds the pure-decode window, or reports none when prefill outlasts decode, and counts preemptions; the client reads streamed tokens and metrics from a fake server; RULER and NoLiMa items are the same on every run, keep their needles in depth order and open the reply with RULER's answer prefix, which the client sends with `continue_final_message`; the prompt fitter stays under the target; the scores follow RULER and NoLiMa; the effective context follows the 85% rule; step 5's calculator reproduces step 2's 6 and 53 sessions on 80 GB, its error is measured at the same memory share and dtype, and its vLLM layout reproduces the dry run's Kimi-Linear session size; step 7 compares the models only at the same cache dtype; and step 6 runs end to end against a fake server that counts words as tokens, where every item must score and every prompt must fit.
-- `test_results.py`: no committed result file names my home folder, user name or machine, and each records its environment.
+- `test_results.py`: no committed result file names my home folder, user name or machine, and each records its environment; and the Tier 1 claims above hold in the result files (step 4's checks, the 2x of an FP8 cache, step 5's split between formula and budget, step 6's checks and effective contexts).
 - `test_starter.py`: every starter module imports.
 
 With `FLAB_CODE=starter`, the tests of the functions left as TODO fail with `NotImplementedError` until you fill them in.
 
 ## Results
 
-All from runs on 25 December 2026, on an Apple M1 Pro with 16 GB, macOS 26.7.3, Python 3.12.13, torch 2.16.0. Each file records the date, hardware, OS, Python version, every package version and the git commit.
+Tier 0 ran on 25 December 2026, on an Apple M1 Pro with 16 GB, macOS 26.7.3, Python 3.12.13, torch 2.16.0. Tier 1 ran on 31 December 2026 on one NVIDIA H100 80GB HBM3 (Google Cloud a3-highgpu-1g, Intel Xeon Platinum 8481C), Linux 7.0 (Ubuntu 24.04, glibc 2.39), Python 3.12.3, from commit c16b895; the client side ran with torch 2.16.0 (CPU), the server with vLLM 0.36.0, torch 2.14.0 and transformers 5.27.1 (recorded in each server's `packages`). Each file records the date, hardware, OS, Python version, every package version and the git commit.
 
 - `results/step1_kv_per_token.json`: step 1 table (four models; Llama-3.1-8B skipped).
 - `results/step2_capacity.json` and `results/step2_kv_vs_context.png`: step 2 table and chart.
 - `results/step3_variants_cpu.json` and `results/step3_variants_mps.json`: step 3 checks and cache sizes.
 
-Tier 1 will write `results/step4/`, `results/step6/`, the four summary files named in steps 4 to 7, and `results/gpu_runs.json` with the machine, hours and cost, which I write by hand afterwards. None of them exists yet.
+- `results/step4_serving.json`, `results/step4_serving.png` and `results/step4/`: step 4's table, chart, one file per server (with its startup numbers, the single request, the load test and its metric samples) and the registry check.
+- `results/step5_calculator_check.json` and `results/step5_calculator_vs_vllm.png`: step 5.
+- `results/step6_effective_context.json`, `results/step6_accuracy.png` and `results/step6/`: step 6's table, chart, one file per model, benchmark and length with every item's answer and score, and each server's startup numbers.
+- `results/step7_tradeoff.json` and `results/step7_tradeoff.png`: step 7.
+- `results/gpu_runs.json`: the machine, billed hours and cost, written by hand from the billing times.
+
+The step 4 and step 7 charts were redrawn on my Mac from their result files after the run, to move the legends; the numbers are the run's.
 
 ## Links
 
