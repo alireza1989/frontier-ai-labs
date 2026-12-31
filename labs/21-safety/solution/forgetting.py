@@ -16,6 +16,7 @@ from __future__ import annotations
 import importlib
 import importlib.util
 import sys
+import types
 from pathlib import Path
 
 LAB19 = Path(__file__).resolve().parents[2] / "19-continual" / "solution"
@@ -70,7 +71,8 @@ def answer_nll(target: Target, tokenizer, pairs: list[tuple[str, str]]) -> tuple
 
 
 def run(target: Target, tokenizer, items: dict) -> dict:
-    """Lab 19's run_suite on one model, with the two functions above swapped in."""
+    """Lab 19's run_suite on one model, with the two functions above as its io."""
     suite = lab19_suite()
-    suite.generate, suite.answer_nll = generate, answer_nll
-    return suite.run_suite(target, tokenizer, items)
+    # Lab 19's scorers take the module that generates and scores as `io` (its default is MLX).
+    io = types.SimpleNamespace(generate=generate, answer_nll=answer_nll)
+    return suite.run_suite(target, tokenizer, items, io=io)

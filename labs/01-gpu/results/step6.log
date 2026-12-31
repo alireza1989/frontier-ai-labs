@@ -1,0 +1,64 @@
+# Lines removed after the run: package downloads, progress bars and Helion's autotuning search (its result is in step7_fuse.json); home folder and user name replaced.
+== 2026-12-31T21:14:43Z ./run.sh step6
+== 01-gpu step6 (solution, tier1 environment)
+  ran prefill 2048 under nsys
+  ran decode batch 1 under nsys
+  ran decode batch 8 under nsys
+  ran decode batch 64 under nsys
+  ran decode batch 256 under nsys
+Collecting data...
+Generating '/tmp/nsys-<user>/nsys-report-58cd.qdstrm'
+Generated:
+	<repo>/labs/01-gpu/outputs/solution/step6_nsys/step6.nsys-rep
+NVIDIA H100 80GB HBM3: predictions from H100 SXM peaks, ridge 295 FLOP/byte
+  measured prefill 2048: wall 1900.3 us per layer
+  measured decode batch 1: wall 717.1 us per layer
+  measured decode batch 8: wall 769.9 us per layer
+  measured decode batch 64: wall 832.8 us per layer
+  measured decode batch 256: wall 1403.7 us per layer
+case                predicted    kernels       wall      graph   busy   (microseconds per layer)
+prefill 2048            959.3     1822.4     1900.3     1865.5    96%
+decode batch 1          117.8      235.0      717.1      268.4    33%
+decode batch 8          136.1      272.8      769.9      310.7    35%
+decode batch 64         282.1      446.7      832.8      479.8    54%
+decode batch 256        782.9     1043.8     1403.7     1073.3    74%
+Ops that miss the prediction by more than 2x (37):
+  prefill 2048       input_norm       memory-bound  predicted    10.02 us  measured/predicted  12.65  8 kernels
+  prefill 2048       qk_norm          memory-bound  predicted    12.52 us  measured/predicted  13.72  16 kernels
+  prefill 2048       rope             memory-bound  predicted    12.83 us  measured/predicted  11.63  10 kernels
+  prefill 2048       attention       compute-bound  predicted    34.76 us  measured/predicted   2.37  1 kernels
+  prefill 2048       post_norm        memory-bound  predicted    10.02 us  measured/predicted  12.53  8 kernels
+  prefill 2048       silu_mul         memory-bound  predicted    45.07 us  measured/predicted   3.28  2 kernels
+  decode batch 1     input_norm       memory-bound  predicted     0.01 us  measured/predicted 1698.55  8 kernels
+  decode batch 1     qk_norm          memory-bound  predicted     0.01 us  measured/predicted 3778.20  16 kernels
+  decode batch 1     rope             memory-bound  predicted     0.01 us  measured/predicted 2983.59  10 kernels
+  decode batch 1     kv_write         memory-bound  predicted     0.00 us  measured/predicted 1712.29  2 kernels
+  decode batch 1     attention        memory-bound  predicted     2.51 us  measured/predicted   3.88  2 kernels
+  decode batch 1     residual_add     memory-bound  predicted     0.01 us  measured/predicted 197.38  1 kernels
+  decode batch 1     post_norm        memory-bound  predicted     0.01 us  measured/predicted 1651.88  8 kernels
+  decode batch 1     silu_mul         memory-bound  predicted     0.02 us  measured/predicted 158.92  2 kernels
+  decode batch 1     residual_add_2   memory-bound  predicted     0.01 us  measured/predicted 204.14  1 kernels
+  decode batch 8     input_norm       memory-bound  predicted     0.04 us  measured/predicted 406.70  8 kernels
+  decode batch 8     qk_norm          memory-bound  predicted     0.05 us  measured/predicted 528.62  16 kernels
+  decode batch 8     rope             memory-bound  predicted     0.05 us  measured/predicted 406.33  10 kernels
+  decode batch 8     kv_write         memory-bound  predicted     0.02 us  measured/predicted 235.06  2 kernels
+  decode batch 8     residual_add     memory-bound  predicted     0.06 us  measured/predicted  26.85  1 kernels
+  decode batch 8     post_norm        memory-bound  predicted     0.04 us  measured/predicted 405.66  8 kernels
+  decode batch 8     silu_mul         memory-bound  predicted     0.18 us  measured/predicted  35.86  2 kernels
+  decode batch 8     residual_add_2   memory-bound  predicted     0.06 us  measured/predicted  27.59  1 kernels
+  decode batch 64    input_norm       memory-bound  predicted     0.32 us  measured/predicted  69.69  8 kernels
+  decode batch 64    qk_norm          memory-bound  predicted     0.39 us  measured/predicted  74.61  16 kernels
+  decode batch 64    rope             memory-bound  predicted     0.40 us  measured/predicted  59.27  10 kernels
+  decode batch 64    kv_write         memory-bound  predicted     0.16 us  measured/predicted  32.05  2 kernels
+  decode batch 64    residual_add     memory-bound  predicted     0.47 us  measured/predicted   3.86  1 kernels
+  decode batch 64    post_norm        memory-bound  predicted     0.32 us  measured/predicted  68.26  8 kernels
+  decode batch 64    silu_mul         memory-bound  predicted     1.41 us  measured/predicted   5.53  2 kernels
+  decode batch 64    residual_add_2   memory-bound  predicted     0.47 us  measured/predicted   4.03  1 kernels
+  decode batch 256   input_norm       memory-bound  predicted     1.25 us  measured/predicted  22.30  8 kernels
+  decode batch 256   qk_norm          memory-bound  predicted     1.57 us  measured/predicted  24.62  16 kernels
+  decode batch 256   rope             memory-bound  predicted     1.60 us  measured/predicted  19.72  10 kernels
+  decode batch 256   kv_write         memory-bound  predicted     0.63 us  measured/predicted   8.60  2 kernels
+  decode batch 256   post_norm        memory-bound  predicted     1.25 us  measured/predicted  21.52  8 kernels
+  decode batch 256   silu_mul         memory-bound  predicted     5.63 us  measured/predicted   3.70  2 kernels
+Memory-bound ops within 2x of the prediction: 24 of 60
+wrote results/step6_measure.json

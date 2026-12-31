@@ -23,3 +23,13 @@ def kernels():
 @pytest.fixture(scope="session")
 def cuda_problem():
     return load("cuda_problem")
+
+
+@pytest.fixture(scope="session")
+def roofline():
+    return load("roofline")
+
+
+@pytest.fixture(scope="session")
+def profiling():
+    return load("profiling")

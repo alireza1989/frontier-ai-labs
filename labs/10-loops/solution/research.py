@@ -51,12 +51,18 @@ SYSTEM = (
 )
 
 
+# Wikimedia's User-Agent policy asks for a name and a contact; it refuses httpx's default
+# ("python-httpx/<version>"), which the first step 5 run sent (see the README).
+USER_AGENT = "flab-research/1 (https://github.com/alireza1989/frontier-ai-labs)"
+
+
 def search(query: str) -> str:
     import httpx
 
     r = httpx.get(
         "https://en.wikipedia.org/w/api.php",
         timeout=20,
+        headers={"User-Agent": USER_AGENT},
         params={
             "action": "query",
             "list": "search",
@@ -65,6 +71,7 @@ def search(query: str) -> str:
             "srlimit": 5,
         },
     )
+    r.raise_for_status()  # an HTTP error is a failed search, not an empty one
     hits = r.json()["query"]["search"]
     return (
         "\n".join(
@@ -79,22 +86,28 @@ def search(query: str) -> str:
 def fetch(url: str, limit: int = 12_000) -> str:
     import httpx
 
-    html = httpx.get(
-        url, timeout=20, follow_redirects=True, headers={"User-Agent": "flab-research/1"}
-    ).text
+    r = httpx.get(url, timeout=20, follow_redirects=True, headers={"User-Agent": USER_AGENT})
+    r.raise_for_status()  # an error page is a failed fetch, not a page the agent read
+    html = r.text
     text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S)
     text = unescape(re.sub(r"<[^>]+>", " ", text))
     return re.sub(r"\s+", " ", text)[:limit]
 
 
 class Fetched:
-    """The URLs fetched in one run, shared by every agent in it, and the tokens and dollars the
-    run used (every sub-agent, the plan and the merge call included)."""
+    """The URLs fetched in one run, shared by every agent in it, the tokens and dollars the
+    run used (every sub-agent, the plan and the merge call included), and how many searches and
+    fetches worked or raised an error."""
 
     def __init__(self):
         self.urls: set[str] = set()
         self.usage = {"in": 0, "out": 0, "cost": 0.0, "model_calls": 0}
+        self.tools = {"search_ok": 0, "search_error": 0, "fetch_ok": 0, "fetch_error": 0}
         self._lock = threading.Lock()
+
+    def count(self, tool: str, ok: bool) -> None:
+        with self._lock:
+            self.tools[f"{tool}_{'ok' if ok else 'error'}"] += 1
 
     def add_usage(self, totals: dict) -> None:
         with self._lock:
@@ -117,11 +130,27 @@ def make_agent(
 ) -> Agent:
     agent = Agent(model, shell=None, config=Config(max_steps=steps, system=SYSTEM))
 
-    def do_fetch(url: str) -> str:
-        fetched.urls.add(normal_url(url))
-        return fetch_fn(url)
+    def counted(tool: str, fn):
+        def call(argument: str) -> str:
+            try:
+                text = fn(argument)
+            except Exception:
+                fetched.count(tool, ok=False)
+                raise  # the loop turns the error into a result the model can read
+            fetched.count(tool, ok=True)
+            return text
 
-    agent.handlers = {"web_search": search_fn, "fetch_page": do_fetch}
+        return call
+
+    def do_fetch(url: str) -> str:
+        text = fetch_fn(url)
+        fetched.urls.add(normal_url(url))  # only a page that was really read can be cited
+        return text
+
+    agent.handlers = {
+        "web_search": counted("search", search_fn),
+        "fetch_page": counted("fetch", do_fetch),
+    }
     return agent
 
 
@@ -220,8 +249,9 @@ def judge_pair(model: Model, q: str, ref: str, first: str, second: str) -> dict:
 
 
 def blind_order(systems: list[str], n: int, seed: int = 0) -> list[list[str]]:
-    """For each of `n` questions, the order in which the systems' answers are graded: shuffled with
-    a fixed seed, so the grader sees them without labels in an order that tells nothing."""
+    """For each of `n` questions, the order in which the systems' answers are graded, shuffled
+    with `seed`, so the grader sees them without labels in an order that tells nothing. The same
+    seed gives the same order, so a seed that is in the code hides nothing from a reader of it."""
     import random
 
     rng = random.Random(seed)

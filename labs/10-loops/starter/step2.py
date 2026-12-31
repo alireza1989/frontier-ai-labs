@@ -3,8 +3,11 @@
 
 Run with ./run.sh step2 --yes   (paid: 40 trials, the course says $20-50 for all of Tier 0)
 
-Status: not run yet. Without --yes it picks the 20 tasks (free) and stops. Both agents get the
-same tasks and the same FLAB_API_MODEL. The loop should land within 10 points of mini-SWE-agent.
+Status: ran on 31 December 2026 with claude-haiku-5-5 ($0.10/$0.50 per million tokens): the loop
+solved 11 of 20, mini-SWE-agent 15, so the 10-point check failed in this run. Without --yes it
+picks the 20 tasks (free) and stops. Both agents get the same tasks and the same FLAB_API_MODEL.
+The result file of that run has a field "paid_runs": "not run yet", left over from this code
+setting it before the paid runs; the field is gone now.
 """
 
 from __future__ import annotations
@@ -30,7 +33,7 @@ def main() -> None:
             + "\n"
         )
     tasks = json.loads(bench.SUBSET_FILE.read_text())["tasks"]
-    result = {"tasks": tasks, "paid_runs": "not run yet"}
+    result = {"tasks": tasks}
     if "--yes" in sys.argv:
         model = bench.need_api()
         loop_job = bench.run_job(bench.LOOP_AGENT, "loop-baseline", tasks, model, "baseline")

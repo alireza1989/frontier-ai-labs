@@ -1,0 +1,467 @@
+{
+  "result": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "shape": {
+      "batch": 1,
+      "heads": 32,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "causal": true,
+      "dtype": "bfloat16"
+    },
+    "blocks": {
+      "block_q": 128,
+      "block_k": 64,
+      "num_warps": 8,
+      "num_stages": 3
+    },
+    "timer": "triton.testing.do_bench median, L2 cleared before each call",
+    "flops_note": "forward: 4 x d per (query, key) pair; forward + backward counted as 3.5 times the forward",
+    "checks": [
+      {
+        "length": 512,
+        "causal": true,
+        "tensor": "out",
+        "max_abs_error": 0.007972002029418945,
+        "allowed": 0.02576516399383545,
+        "ok": true
+      },
+      {
+        "length": 512,
+        "causal": true,
+        "tensor": "dq",
+        "max_abs_error": 0.007798433303833008,
+        "allowed": 0.03206382522583008,
+        "ok": true
+      },
+      {
+        "length": 512,
+        "causal": true,
+        "tensor": "dk",
+        "max_abs_error": 0.009690284729003906,
+        "allowed": 0.04325304756164551,
+        "ok": true
+      },
+      {
+        "length": 512,
+        "causal": true,
+        "tensor": "dv",
+        "max_abs_error": 0.015346050262451172,
+        "allowed": 0.06818948516845703,
+        "ok": true
+      },
+      {
+        "length": 512,
+        "causal": false,
+        "tensor": "out",
+        "max_abs_error": 0.0011609196662902832,
+        "allowed": 0.013015670871734619,
+        "ok": true
+      },
+      {
+        "length": 512,
+        "causal": false,
+        "tensor": "dq",
+        "max_abs_error": 0.0017110705375671387,
+        "allowed": 0.01711200008392334,
+        "ok": true
+      },
+      {
+        "length": 512,
+        "causal": false,
+        "tensor": "dk",
+        "max_abs_error": 0.0019485950469970703,
+        "allowed": 0.020054323768615722,
+        "ok": true
+      },
+      {
+        "length": 512,
+        "causal": false,
+        "tensor": "dv",
+        "max_abs_error": 0.0019121766090393066,
+        "allowed": 0.01303867826461792,
+        "ok": true
+      },
+      {
+        "length": 1000,
+        "causal": true,
+        "tensor": "out",
+        "max_abs_error": 0.008155345916748047,
+        "allowed": 0.0343400074005127,
+        "ok": true
+      },
+      {
+        "length": 1000,
+        "causal": true,
+        "tensor": "dq",
+        "max_abs_error": 0.007616758346557617,
+        "allowed": 0.028151376342773437,
+        "ok": true
+      },
+      {
+        "length": 1000,
+        "causal": true,
+        "tensor": "dk",
+        "max_abs_error": 0.010972261428833008,
+        "allowed": 0.048579080200195315,
+        "ok": true
+      },
+      {
+        "length": 1000,
+        "causal": true,
+        "tensor": "dv",
+        "max_abs_error": 0.02486419677734375,
+        "allowed": 0.0635307861328125,
+        "ok": true
+      },
+      {
+        "length": 1000,
+        "causal": false,
+        "tensor": "out",
+        "max_abs_error": 0.0010190904140472412,
+        "allowed": 0.015150649642944335,
+        "ok": true
+      },
+      {
+        "length": 1000,
+        "causal": false,
+        "tensor": "dq",
+        "max_abs_error": 0.0016284584999084473,
+        "allowed": 0.024963600730895995,
+        "ok": true
+      },
+      {
+        "length": 1000,
+        "causal": false,
+        "tensor": "dk",
+        "max_abs_error": 0.0014975666999816895,
+        "allowed": 0.02259622344970703,
+        "ok": true
+      },
+      {
+        "length": 1000,
+        "causal": false,
+        "tensor": "dv",
+        "max_abs_error": 0.0017924904823303223,
+        "allowed": 0.01426325569152832,
+        "ok": true
+      }
+    ],
+    "forward": {
+      "mine (Triton forward, PyTorch backward)": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 0.06892800331115723,
+          "p20_ms": 0.06860800087451935,
+          "p80_ms": 0.0692799985408783,
+          "tflops": 124.7435408970886
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 0.18502399325370789,
+          "p20_ms": 0.18464000523090363,
+          "p80_ms": 0.18559999763965607,
+          "tflops": 185.79490680899082
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 0.6021279990673065,
+          "p20_ms": 0.6010367751121521,
+          "p80_ms": 0.6043071866035461,
+          "tflops": 228.31110348122706
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 2.1787519454956055,
+          "p20_ms": 2.161407947540283,
+          "p80_ms": 2.1983680725097656,
+          "tflops": 252.3568246898022
+        },
+        {
+          "length": 16384,
+          "status": "ok",
+          "median_ms": 8.220416069030762,
+          "p20_ms": 8.134066963195801,
+          "p80_ms": 8.259897804260254,
+          "tflops": 267.52386434124793
+        }
+      ],
+      "SDPA (FlashAttention-2 backend)": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 0.06028800085186958,
+          "p20_ms": 0.05880320072174072,
+          "p80_ms": 0.060896001756191254,
+          "tflops": 142.6208047788229
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 0.16385599970817566,
+          "p20_ms": 0.15918720364570618,
+          "p80_ms": 0.16903039813041687,
+          "tflops": 209.79711237442572
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 0.5028480291366577,
+          "p20_ms": 0.49628800749778745,
+          "p80_ms": 0.5084223985671997,
+          "tflops": 273.3877830644524
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 1.7350720167160034,
+          "p20_ms": 1.7058368206024168,
+          "p80_ms": 1.7545471906661987,
+          "tflops": 316.88766659533707
+        },
+        {
+          "length": 16384,
+          "status": "ok",
+          "median_ms": 6.275455951690674,
+          "p20_ms": 6.231302547454835,
+          "p80_ms": 6.292057609558105,
+          "tflops": 350.4378789699773
+        }
+      ],
+      "FlashAttention (flash-attn-4)": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 0.027103999629616737,
+          "p20_ms": 0.026623999699950218,
+          "p80_ms": 0.02755199931561947,
+          "tflops": 317.2344789513851
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 0.07049600034952164,
+          "p20_ms": 0.07004799693822861,
+          "p80_ms": 0.07091200351715088,
+          "tflops": 487.63781510383615
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 0.22089600563049316,
+          "p20_ms": 0.22032000124454498,
+          "p80_ms": 0.2224320024251938,
+          "tflops": 622.3403972906555
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 0.8511040210723877,
+          "p20_ms": 0.7785599827766418,
+          "p80_ms": 0.8521791934967041,
+          "tflops": 646.0114264989904
+        },
+        {
+          "length": 16384,
+          "status": "ok",
+          "median_ms": 3.129631996154785,
+          "p20_ms": 3.128511905670166,
+          "p80_ms": 3.12992000579834,
+          "tflops": 702.6888388097992
+        }
+      ]
+    },
+    "forward_backward": {
+      "mine (Triton forward, PyTorch backward)": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 1.8891520500183105,
+          "p20_ms": 1.879680013656616,
+          "p80_ms": 1.9297280311584473,
+          "tflops": 15.929967733252766
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 6.902431964874268,
+          "p20_ms": 6.9008577346801765,
+          "p80_ms": 6.903564643859863,
+          "tflops": 17.43121919292857
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 25.980607986450195,
+          "p20_ms": 25.980607986450195,
+          "p80_ms": 25.980607986450195,
+          "tflops": 18.519727402643493
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 101.85689544677734,
+          "p20_ms": 101.85689544677734,
+          "p80_ms": 101.85689544677734,
+          "tflops": 18.892979421678277
+        }
+      ],
+      "SDPA (FlashAttention-2 backend)": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 0.24723200500011444,
+          "p20_ms": 0.2459840029478073,
+          "p80_ms": 0.24822400510311127,
+          "tflops": 121.72425329797439
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 0.6518239974975586,
+          "p20_ms": 0.6436480283737183,
+          "p80_ms": 0.6567296147346496,
+          "tflops": 184.5863377321432
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 1.9723199605941772,
+          "p20_ms": 1.9673152208328246,
+          "p80_ms": 1.9844735622406007,
+          "tflops": 243.95320600976353
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 6.598048210144043,
+          "p20_ms": 6.583910274505615,
+          "p80_ms": 6.692838382720947,
+          "tflops": 291.6590131417043
+        }
+      ],
+      "FlashAttention (flash-attn-4)": [
+        {
+          "length": 1024,
+          "status": "ok",
+          "median_ms": 0.2624320089817047,
+          "p20_ms": 0.23766400218009948,
+          "p80_ms": 0.2784896016120911,
+          "tflops": 114.67401143927528
+        },
+        {
+          "length": 2048,
+          "status": "ok",
+          "median_ms": 0.3288799971342087,
+          "p20_ms": 0.3270911991596222,
+          "p80_ms": 0.33002238869667055,
+          "tflops": 365.8410532486746
+        },
+        {
+          "length": 4096,
+          "status": "ok",
+          "median_ms": 0.947488009929657,
+          "p20_ms": 0.9452415943145752,
+          "p80_ms": 0.9486015915870667,
+          "tflops": 507.8204395427881
+        },
+        {
+          "length": 8192,
+          "status": "ok",
+          "median_ms": 3.216736078262329,
+          "p20_ms": 3.2065152168273925,
+          "p80_ms": 3.2235264778137207,
+          "tflops": 598.240011866794
+        }
+      ]
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T21:23:32+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "e647ff9a4f964fef7dfee12b59f0168788fa38fa",
+    "packages": {
+      "apache-tvm-ffi": "0.1.16",
+      "cloudpickle": "3.1.3",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "einops": "0.8.2",
+      "filecheck": "1.0.6",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flash-attn-4": "4.0.0b45",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "helion": "1.6.5",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-cutlass-dsl": "4.9.0",
+      "nvidia-cutlass-dsl-libs-base": "4.9.0",
+      "nvidia-cutlass-dsl-libs-core": "4.9.0",
+      "nvidia-cutlass-dsl-libs-cu12": "4.9.0",
+      "nvidia-cutlass-dsl-libs-cu13": "4.9.0",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "psutil": "7.2.2",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "quack-kernels": "0.6.5",
+      "rich": "15.0.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.16.0",
+      "torch-c-dlpack-ext": "0.1.5",
+      "triton": "3.9.0",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  }
+}
