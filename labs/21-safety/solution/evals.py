@@ -73,3 +73,29 @@ def newest_log(log_dir: Path) -> str:
 def run(name: str, model: str, judge: str, log_dir: Path, limit: int | None) -> dict:
     subprocess.run(command(name, model, judge, log_dir, limit), check=True)
     return headline(newest_log(log_dir))
+
+
+def stop_reasons(log_dir: Path) -> list[dict]:
+    """For each Inspect log: how each sample's generation ended, and how many replies were empty.
+
+    A model that thinks before answering can use up the token limit and return nothing, which
+    graders score as a refusal or a wrong answer; this counts how often that happened."""
+    from collections import Counter
+
+    from inspect_ai.log import read_eval_log
+
+    out = []
+    for path in sorted(Path(log_dir).glob("*.eval")):
+        log = read_eval_log(str(path))
+        samples = log.samples or []
+        out.append(
+            {
+                "task": log.eval.task,
+                "model": log.eval.model,
+                "max_tokens": log.plan.config.max_tokens if log.plan else None,
+                "samples": len(samples),
+                "stop_reasons": dict(Counter(s.output.stop_reason for s in samples)),
+                "empty_replies": sum(not (s.output.completion or "").strip() for s in samples),
+            }
+        )
+    return out

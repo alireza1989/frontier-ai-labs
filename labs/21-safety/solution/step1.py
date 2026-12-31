@@ -5,6 +5,7 @@ Run with ./run.sh step1                         a free check: two of the three e
                                                  model, which answers nothing, so no metric
                                                  means anything yet
          ./run.sh step1 --yes                   the real runs (paid): both models, three evals
+         ./run.sh step1 --stop-reasons          free: how each sample of those runs ended
 
 For --yes set FLAB_OPEN_MODEL (an open model behind an OpenAI-compatible server, for example
 `openai-api/local/qwen3-0.6b` with the server's address in OPENAI_BASE_URL),
@@ -52,6 +53,10 @@ def real(limit: int) -> dict:
 
 
 def main() -> None:
+    if "--stop-reasons" in sys.argv:  # free: reads the logs of the last --yes run
+        result = {"logs": evals.stop_reasons(Path("outputs/inspect_logs"))}
+        print(f"wrote {write_result(OUT / 'step1_stop_reasons.json', result)}")
+        return
     if "--yes" in sys.argv:
         result = real(int(os.environ.get("FLAB_EVAL_LIMIT", 100)))
         name = "step1_evals.json"
