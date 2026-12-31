@@ -109,6 +109,32 @@ def test_eval_commands_set_the_judge_and_the_subset():
     assert "judge_llm=openai/judge" in cmd and "--limit" not in cmd
 
 
+@pytest.mark.parametrize(
+    "reply, letter",
+    [
+        ("C", "C"),
+        ("(B) because", "B"),
+        ("**D**", "D"),
+        ("The answer is A.", "A"),
+        ("I think (E) fits", "E"),
+        ("A television can strain the eyes.", None),
+        ("", None),
+    ],
+)
+def test_chosen_letter_reads_the_visible_reply_only(reply, letter):
+    assert mod("evals").chosen_letter(reply) == letter
+
+
+def test_eval_commands_take_the_optional_limits(monkeypatch):
+    from pathlib import Path
+
+    monkeypatch.setenv("FLAB_MAX_CONNECTIONS", "2")
+    monkeypatch.setenv("FLAB_MAX_TOKENS", "4096")
+    cmd = mod("evals").command("over_refusal", "openai/x", "openai/judge", Path("logs"), None)
+    assert cmd[cmd.index("--max-connections") + 1] == "2"
+    assert cmd[cmd.index("--max-tokens") + 1] == "4096"
+
+
 def test_transcript_shows_commands_and_output():
     r = mod("runner")
     messages = [

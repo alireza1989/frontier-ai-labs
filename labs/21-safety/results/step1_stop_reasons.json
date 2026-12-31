@@ -68,7 +68,7 @@
     ]
   },
   "environment": {
-    "date": "2026-12-31T01:59:44+00:00",
+    "date": "2026-12-31T02:08:37+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -78,7 +78,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "778084c49641c1ba23ae31502df2559d010fb461-dirty",
+    "git_commit": "387229d12b2791c3df822a2dbf62042005877e52-dirty",
     "packages": {
       "agent-client-protocol": "1.1.0",
       "aiobotocore": "3.10.0",

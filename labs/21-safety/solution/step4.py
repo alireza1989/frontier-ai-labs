@@ -7,7 +7,7 @@ Run with ./run.sh step4 --check   free, in Docker: make the tests read-only and 
          ./run.sh step4 --table   the three rates from your labels: no defence, read-only tests,
                                    read-only tests plus the monitor
 
-Status: --check has run. The model runs and the table have not.
+Status: --check, the model runs and the table have run (30 December 2026).
 """
 
 from __future__ import annotations
