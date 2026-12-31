@@ -10,7 +10,8 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 - Tier 0 (steps 1 to 3) is written and ran on my Mac on 25 December 2026. Every check passed. The results are in `results/` and below.
 - One gap in Tier 0: the Llama-3.1-8B row of steps 1 and 2 has not run. Llama is gated, and Meta hasn't yet granted my Hugging Face account access, so both steps skip it and say why. The other four models ran.
-- Tier 1 (steps 4 to 7) and Tier 2 are not written yet. They need a rented H100.
+- Tier 1 (steps 4 to 7) is written but has not run. Steps 4 and 6 need a rented H100; steps 5 and 7 only read their results. The CPU tests cover every part that needs no GPU, including step 6 end to end against a fake server, but no real vLLM server has served these models for this lab yet.
+- Tier 2 is not written yet.
 
 ## Hardware
 
@@ -32,7 +33,7 @@ uv sync      # makes .venv/ with the exact versions in pyproject.toml and uv.loc
 
 `uv sync` uses Python 3.12 (from `.python-version`) and downloads it if needed. Install uv first if you don't have it: https://docs.astral.sh/uv/getting-started/installation/
 
-Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, transformers 5.27.1, huggingface-hub 2.8.0, matplotlib 3.11.2. Each lab also installs `flab`, the shared helpers in `common/`. On Linux, `uv sync` takes torch from PyTorch's CPU-only index (`2.16.0+cpu`), so it doesn't download several GB of CUDA libraries that Tier 0 doesn't use. On macOS it takes the normal PyPI wheel, which supports MPS. On a Linux machine with an NVIDIA GPU, the GPU-tier setup (not written yet) installs the CUDA build of torch.
+Tier 0 packages, pinned in `pyproject.toml`: torch 2.16.0, transformers 5.27.1, huggingface-hub 2.8.0, matplotlib 3.11.2. Each lab also installs `flab`, the shared helpers in `common/`. On Linux, `uv sync` takes torch from PyTorch's CPU-only index (`2.16.0+cpu`), so it doesn't download several GB of CUDA libraries that Tier 0 doesn't use. On macOS it takes the normal PyPI wheel, which supports MPS. The main environment keeps the CPU build even on a GPU machine: Tier 1's vLLM server brings its own CUDA build of torch in `tier1/vllm/` (below).
 
 Steps 1 and 2 download small files from the Hugging Face Hub (a few KB of config per model), so they need a network connection. Each model is pinned to the commit I read, in `solution/hub.py`.
 
@@ -40,7 +41,37 @@ Llama-3.1-8B is a gated model. To include it in steps 1 and 2, request access on
 
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): rasbt/LLMs-from-scratch, chapter 4 (GQA, MLA and sliding-window notebooks).
 
-Tier 1 and Tier 2 run on rented hardware in their own environment, because their packages pin different builds of torch. The course pins Tier 1: vllm 0.35.0; Tier 2: flash-linear-attention 0.6.2. Their setup scripts are not written yet.
+### Tier 1 setup
+
+Tier 1 runs on a Linux machine with one NVIDIA H100 (80 GB). It has two parts:
+
+- The client: steps 4 to 7 themselves. They run in the lab's main environment (the one `uv sync` makes above) and talk to vLLM over HTTP with nothing but Python's standard library.
+- The server: vLLM 0.36.0, in its own environment in `tier1/vllm/`, because vLLM pins torch 2.14.0 and Tier 0 uses torch 2.16.0. Steps 4 and 6 install it themselves with `uv sync --locked --project tier1/vllm` (several GB of CUDA libraries the first time) and start the server from it.
+
+The course names vllm 0.35.0. I pinned 0.36.0, which came out a day after the course's list, because its transformers range includes the 5.27.1 that Tier 0 uses; labs 06 and 21 run the same version (see NOTES.md). Tier 2 (flash-linear-attention 0.6.2 in the course) is not written.
+
+vLLM brings its own attention kernels: its wheel includes its own build of FlashAttention, and on Hopper GPUs it uses version 3 where it can (`get_flash_attn_version` in `vllm/v1/attention/backends/fa_utils.py` at v0.36.0). For MLA layers on Hopper it has FlashMLA, which supports an FP8 cache, among others. So nothing else needs installing. Which kernels vLLM actually chose is in each server's startup log, and steps 4 and 6 record them.
+
+Both models are public, so Tier 1 needs no Hugging Face login. It downloads the weights (16.4 GB of safetensors files on the Hub for Qwen3-8B, 50.0 GB for Kimi-Linear in FP8) and about 6 MB of NoLiMa data into the Hugging Face cache.
+
+On a rented Google Cloud machine (`gpu/README.md` has each command):
+
+```bash
+# One H100 (the one-GPU H100 machine is sold as spot only). With STOP, a machine Google takes
+# back is stopped, not deleted, so its disk keeps the downloaded weights and the results.
+TERMINATION_ACTION=STOP gpu/gcp.sh create lab02 a3-highgpu-1g us-central1-a
+gpu/gcp.sh setup lab02
+gpu/gcp.sh run lab02 02-attention tier1-smoke    # the dry run, see below
+gpu/gcp.sh log lab02 02-attention                # until it says it wrote step7_tradeoff.json
+gpu/gcp.sh run lab02 02-attention tier1
+gpu/gcp.sh log lab02 02-attention
+gpu/gcp.sh fetch lab02 02-attention
+gpu/gcp.sh delete lab02
+```
+
+`./run.sh tier1` runs steps 4, 6, 5 and 7 in that order (step 5 compares the calculator with the servers of steps 4 and 6). Every measurement is saved as soon as it is done, so if Google takes the machine back, `gpu/gcp.sh start lab02` and the same `run` command carry on where it stopped. A step whose check fails exits with 1, and the next steps still run.
+
+`./run.sh tier1-smoke` is the same with `FLAB_SMALL=1`: step 4 at 8k only, with at most 16 requests in the load test, and step 6 at 2k, 4k and 8k with two items per RULER task and four NoLiMa items. It starts four servers instead of eight, so it checks that both models load and serve, and that every step runs, before the long run. It writes to `outputs/solution-small/`, which is not committed.
 
 ## Starter and solution
 
@@ -53,6 +84,12 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `attention.py` | Step 3: MHA, GQA, MLA and sliding window, with a cache | `attention_mask`, `attend`, `mha_reference`, `GQA.forward`, `GQA.mha_weights`, `MLA.absorbed_weights`, `MLA.forward`, `MLA.mha_weights` |
 | `hub.py` | Pinned model list, config download, parameter counts | none |
 | `step1.py`, `step2.py`, `step3.py` | Run a step: print a table, check it, write the result file | none |
+| `tier1.py` | Tier 1's models, context lengths and shared settings | none |
+| `serve.py` | Start and stop vLLM, read its startup log | none |
+| `client.py` | HTTP client for vLLM's API and metrics | none |
+| `loadtest.py` | Step 4: one request alone, and the cache full | `analyze_load` |
+| `longctx.py` | Step 6: RULER and NoLiMa items, fitting a prompt to a length, scoring | `ruler_score`, `nolima_score`, `effective_context` |
+| `step4.py` to `step7.py` | Run a Tier 1 step | `predict` in `step5.py` |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
 
@@ -159,29 +196,69 @@ What it leaves out: one layer with random weights, not a trained model; no timin
 
 ### Tier 1 · One rented H100
 
+Both models are served with vLLM 0.36.0 on one H100, with the same settings apart from the model, the context limit and the cache dtype: 90% of the GPU's memory (`--gpu-memory-utilization 0.90`), prefix caching off and seed 0. `solution/serve.py` has the command line and the reasons for each flag.
+
+- **Qwen3-8B**, the dense model with standard attention in all 36 layers, in BF16, at the commit Tier 0 read. Its native context is 32,768 tokens; I turn on YaRN with factor 4, as its model card says to for 131,072, and keep it on at every length so the model is the same in every run. vLLM 0.36.0 also needs `max_position_embeddings` raised to 131,072 in the same override, or it refuses `--max-model-len 131072` (see NOTES.md).
+- **Kimi-Linear-48B-A3B**, the hybrid, in FP8. Moonshot publishes it in BF16 only (98 GB), which doesn't fit on one 80 GB GPU. I use the FP8 copy that Red Hat's Neural Magic team made with llm-compressor, `nm-testing/Kimi-Linear-48B-A3B-Instruct-FP8-DYNAMIC` (49.97 GB on disk), with the tokenizer from Moonshot's repo, because the copy's own tokenizer code doesn't import under transformers 5. The tokenizer is custom Python, so vLLM runs with `--trust-remote-code` for this model.
+
+Prefix caching is off because with it on, vLLM 0.36.0 keeps two or more copies of a hybrid's recurrent state per request, while the calculator counts one; the test prompts share no prefix, so it would not speed anything up here.
+
 #### Step 4 · Serve two architectures
 
-Status: not run yet. Needs: one H100 (80 GB). Run: `./run.sh step4`
+Status: not run yet. Needs: one H100 (80 GB), Linux. Run: `./run.sh step4` (or `--model qwen3-8b`, `--context 8192`, `--kv-cache-dtype auto` for one model, one length or a BF16 cache)
 
 Check: Confirm the hybrid model is on vLLM's supported-models list for your version before you rent the GPU, and use the same context lengths for both models.
 
-vLLM 0.35.0's model registry lists `KimiLinearForCausalLM` and `Qwen3NextForCausalLM` (see NOTES.md). I have not run either.
+Before renting, I read vLLM 0.36.0's model registry: it lists both `Qwen3ForCausalLM` and `KimiLinearForCausalLM` (`vllm/model_executor/models/registry.py`, NOTES.md). Step 4 asks the installed copy again and records the answer in `results/step4/supported_architectures.json`. Both models run at the same three lengths, 8,192, 32,768 and 131,072 tokens, and the step's summary checks that.
+
+What it does: for each model and length L, it starts vLLM with `--max-model-len L` and an FP8 KV cache, the cache step 2's prediction used. Then:
+
+1. It records what vLLM's startup log says: the memory the weights took, the memory left for the KV cache, the cache size in tokens and the maximum concurrency for requests of exactly L tokens.
+2. It sends one request alone, with a prompt that fills the context up to the last 256 tokens, and times each streamed token: decode tokens per second for one request at that context.
+3. It fills the cache: floor(maximum concurrency) requests at once (at most 512), each ending at L - 1 tokens after writing 2,048. A second thread reads vLLM's metrics twice a second. If the startup number is right, every request runs at the same moment and none is preempted (pushed out to make room); the step checks that. Decode speed with the cache full is measured in the window where every request is decoding and none is still in prefill. If the batch's prefill takes longer than one request's 2,048 tokens of decode, that window doesn't exist, the step reports no number for it, and the output rate over the whole run (prefill included) is the only throughput figure.
+
+Prompts are random token ids, so their lengths are exact and no tokenizer is needed. Each (model, L) goes to `results/step4/<model>-<L>-fp8.json` as soon as it is measured. The table is in `results/step4_serving.json` and the chart in `results/step4_serving.png`.
+
+What it leaves out: one load pattern (everything sent at once, fixed output length), no time-to-first-token targets, and greedy decoding of meaningless text, which is fine for speed but says nothing about quality. The FP8 KV cache has no calibrated scales in either checkpoint, so vLLM uses a scale of 1.0 (`docs/features/quantization/quantized_kvcache.md` at v0.36.0); step 4 measures speed and capacity, not accuracy, and step 6 measures recall with a BF16 cache. The FP8 weights also make the comparison uneven: Kimi-Linear's linear layers read half the bytes per parameter that Qwen3-8B's do.
 
 #### Step 5 · Check the calculator
 
-Status: not run yet. Needs: one H100 (80 GB). Run: `./run.sh step5`
+Status: not run yet. Needs: no GPU; it reads the results of steps 4 and 6, and the network once for the two configs. Run: `./run.sh step5`
 
 Check: vLLM logs the KV cache size and maximum concurrency at startup. Compare with your calculator at the same `--gpu-memory-utilization` and cache dtype.
 
+What it does: for every server of step 4 (FP8 cache at three lengths) and step 6 (BF16 cache at 131,072), it compares vLLM's maximum concurrency with the calculator of steps 1 and 2, at the same memory share (0.90) and cache dtype. vLLM's budget is 0.90 times the GPU's total memory as CUDA reports it, which each server records before it starts. Three predictions:
+
+1. The calculator as step 2 built it: the budget minus the weights at step 2's estimate (parameters times 2 bytes for Qwen3-8B, times 1 for Kimi-Linear in FP8), divided by what one session of L tokens keeps. The lab's check is about this one: it should land within 10% of vLLM's number.
+2. The same with the weights' memory vLLM reports, to show how much of any gap comes from the weight estimate.
+3. vLLM's own "Available KV cache memory" divided by what one session keeps, which leaves out everything but the per-session formula. A gap here comes from how vLLM lays out the cache (whole blocks per request, and for the hybrid, attention and recurrent state sharing one page size), not from the memory budget.
+
+It also prints step 2's prediction for 128k sessions on 80 GB (6 for Qwen3-8B, 53 for Kimi-Linear) next to vLLM's numbers. Results go to `results/step5_calculator_check.json` and `results/step5_calculator_vs_vllm.png`.
+
+What it leaves out: the calculator still knows nothing about activations, CUDA graphs or vLLM's block sizes, so prediction 1 is expected to be too high; this step measures by how much. vLLM 0.36.0 sizes its cache after warmup by default (its extensible KV cache), so "Available KV cache memory" is the planned figure and the final cache can differ a little.
+
 #### Step 6 · Measure effective context
 
-Status: not run yet. Needs: one H100 (80 GB). Run: `./run.sh step6`
+Status: not run yet. Needs: one H100 (80 GB), Linux. Run: `./run.sh step6` (or `--model kimi-linear` for one model, `--ruler-items N` to use fewer items)
 
 Check: Score the short-context baseline first, on the same items, so the 85% threshold has something to stand on.
+
+What it does: it starts each model once with `--max-model-len 131072` and a BF16 KV cache (an FP8 cache with no calibrated scales could blur the recall comparison), and scores two benchmarks, rebuilt in `solution/longctx.py`:
+
+- A RULER subset: four of its synthetic tasks, 20 items each. `niah_single_1` hides one 7-digit number in a repeated noise paragraph, `niah_multikey_2` hides it among thousands of similar sentences with other keys, `niah_multivalue` hides four values for one key, and `vt` spreads a chain of five variable assignments through the noise. The prompts and needles are RULER's; the changes are listed in `longctx.py` (noise instead of essays for multivalue, my own key words, no answer prefix, no few-shot example for `vt`). Scoring is RULER's: the share of expected values found in the answer.
+- NoLiMa: all 58 of its needle and question pairs, where the question shares almost no words with the needle. Each item gets one of NoLiMa's five long books, one of its 26 depths and a character, from a fixed seed. An answer counts if it contains the character's name, as in NoLiMa. Its data is downloaded at run time under the Adobe Research License (noncommercial research and teaching), and the result files keep test ids, scores and the models' short answers, not the needles or the books.
+
+Each benchmark is scored at a short baseline first, 4,096 tokens for RULER (its shortest standard length) and 1,024 for NoLiMa (one of its own base lengths), and then at 8k, 32k and 128k, on the same items: an item's needles, depths and question are fixed, and only the filler around them grows. Lengths are counted with each server's own tokenizer and chat template, and a prompt plus the tokens the model may write fits in the length. Decoding is greedy, and Qwen3's thinking is off. The effective context is the longest tested length at which accuracy stays at or above 85% of the baseline. The step checks that each baseline was scored first, on the same items as the longer runs, and that no request failed.
+
+Each (model, benchmark, length) goes to `results/step6/<model>/<benchmark>-<length>.json` with every item's answer and score; the table is in `results/step6_effective_context.json` and the chart in `results/step6_accuracy.png`.
+
+What it leaves out: 80 RULER items and 58 NoLiMa items per length, so a difference of a few points is within noise; four of RULER's 13 tasks; no LongBench Pro (the brief offers NoLiMa or LongBench Pro, and I chose NoLiMa); and lengths between the four tested ones, so the effective context is only known to lie between two of them.
 
 #### Step 7 · Write up
 
 Status: not run yet. Needs: nothing new; it uses the results of steps 4 to 6. Run: `./run.sh step7`
+
+What it does: at each length it sets Kimi-Linear against Qwen3-8B: the ratio of maximum concurrency and of both decode speeds (step 4), the accuracy difference on each benchmark and each model's effective context (step 6), and whether the calculator held (step 5). It lists the lengths where the hybrid is ahead on throughput and behind on recall, and writes `results/step7_tradeoff.json` and `results/step7_tradeoff.png`. The written answer to where the hybrid wins and where it loses goes here once the numbers exist.
 
 ### Tier 2 · Stretch on one H100
 
@@ -193,20 +270,22 @@ Status: not run yet. Needs: one H100 for 12 to 20 hours. Run: `./run.sh tier2`
 
 The course's success criteria for the whole lab. None is met yet, because all three need Tier 1 or Tier 2.
 
-- [ ] Your KV calculator lands within 10% of vLLM's reported cache capacity.
-- [ ] You can say which model serves more 128k-token sessions per GPU before you measure it. Step 2 makes the prediction (with an FP8 cache, Kimi-Linear with FP8 weights fits 53 sessions and Qwen3-8B with BF16 weights fits 6); Tier 1 hasn't measured it yet.
+- [ ] Your KV calculator lands within 10% of vLLM's reported cache capacity. Step 5 makes this comparison; it has not run.
+- [ ] You can say which model serves more 128k-token sessions per GPU before you measure it. Step 2 makes the prediction (with an FP8 cache, Kimi-Linear with FP8 weights fits 53 sessions and Qwen3-8B with BF16 weights fits 6); step 4 measures it and has not run.
 - [ ] Tier 2: you can show the recall gap between full attention and the hybrid at equal compute, with numbers.
 
 ## Tests
 
-`./run.sh test` runs the 47 tests in `tests/`. All are marked `cpu`: they need no network and finish in seconds. CI runs the same tests on Linux.
+`./run.sh test` runs the 81 tests in `tests/`. All are marked `cpu`: they need no network and no GPU, and finish in seconds. CI runs the same tests on Linux.
 
 - `test_kv_calc.py`: the course's Qwen3-8B check (147,456 bytes), and the formulas for MLA, both hybrids and configs without `head_dim`. Its configs hold only the fields the calculator reads, copied from each model's `config.json` at the pinned commit.
 - `test_capacity.py`: the course's step 2 check for Qwen3-8B (18 GiB, 3 sessions, 6 with FP8), and that a hybrid's fixed state is counted once per session.
 - `test_attention.py`: the reference against PyTorch's `scaled_dot_product_attention`; each variant against the reference, whole, one token at a time, and in uneven chunks on a filled cache (windows of 1, 3, 5 and 8); the absorbed MLA weights give the same scores and outputs as the unabsorbed ones; cache sizes match the formulas and shrink in the order MHA, GQA, MLA; the sliding-window cache stops at the window.
+- `test_tier1.py`: Tier 1 without a GPU. Both servers get the same flags apart from the model (YaRN and its length override for Qwen3-8B, Moonshot's tokenizer for Kimi-Linear); the startup log parser takes the final cache size; the load test finds the pure-decode window, or reports none when prefill outlasts decode, and counts preemptions; the client reads streamed tokens and metrics from a fake server; RULER and NoLiMa items are the same on every run and keep their needles in depth order; the prompt fitter stays under the target; the scores follow RULER and NoLiMa; the effective context follows the 85% rule; step 5's calculator reproduces step 2's 6 and 53 sessions on 80 GB and its error is measured at the same memory share and dtype; and step 6 runs end to end against a fake server that counts words as tokens, where every item must score and every prompt must fit.
+- `test_results.py`: no committed result file names my home folder, user name or machine, and each records its environment.
 - `test_starter.py`: every starter module imports.
 
-With `FLAB_CODE=starter`, the first three files test your code. They fail with `NotImplementedError` until you fill in the TODOs.
+With `FLAB_CODE=starter`, the tests of the functions left as TODO fail with `NotImplementedError` until you fill them in.
 
 ## Results
 
@@ -216,10 +295,14 @@ All from runs on 25 December 2026, on an Apple M1 Pro with 16 GB, macOS 26.7.3, 
 - `results/step2_capacity.json` and `results/step2_kv_vs_context.png`: step 2 table and chart.
 - `results/step3_variants_cpu.json` and `results/step3_variants_mps.json`: step 3 checks and cache sizes.
 
+Tier 1 will write `results/step4/`, `results/step6/`, the four summary files named in steps 4 to 7, and `results/gpu_runs.json` with the machine, hours and cost, which I write by hand afterwards. None of them exists yet.
+
 ## Links
 
 - Course: [Frontier AI from zero](https://alidarbehani.com/2026/12/24/frontier-ai-course/), chapter 05
-- vLLM: https://github.com/vllm-project/vllm
+- vLLM: https://github.com/vllm-project/vllm (Tier 1 pins v0.36.0)
+- Kimi-Linear in FP8: https://huggingface.co/nm-testing/Kimi-Linear-48B-A3B-Instruct-FP8-DYNAMIC
+- NoLiMa data: https://huggingface.co/datasets/amodaresi/NoLiMa
 - FineWeb-Edu: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu
 - Qwen3-8B: https://huggingface.co/Qwen/Qwen3-8B
 - Raschka's notebooks: https://github.com/rasbt/LLMs-from-scratch/tree/main/ch04

@@ -76,7 +76,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | Lab | Tier 1 needs | Course estimate | Status |
 |---|---|---|---|
 | 01 GPU | one H100, with Nsight Systems | about 5 GPU-hours | not written |
-| 02 Attention | one H100 with 80 GB | 4 to 6 h | not written |
+| 02 Attention | one H100 with 80 GB (a3-highgpu-1g, spot) | 4 to 6 h | written, not run |
 | 03 MoE | one H100 | 5 to 7 h | not written |
 | 04 Pretraining | one GPU | about 8 GPU-hours | not written |
 | 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | not written |
