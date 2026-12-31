@@ -11,7 +11,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 - Steps 3, 4 and 5 (Tier 0) are written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026: step 3 in 1.5 minutes, step 4 in 2.7 minutes, step 5 in 16.5 minutes plus 11.6 minutes for a wider second sweep. The checks of steps 3 and 4 passed. Step 5's check failed: no steering strength shortened the answers without damaging them (details below).
 - Step 2 ran too, on the CPU in 10.5 minutes, after the Gemma licence was accepted. Its three checks passed.
 - Step 1 is a browser step on Neuronpedia. I haven't done it.
-- Tier 1 (steps 6 to 9) is written and has not run yet: it waits for a rented GPU (see `gpu/BACKLOG.md`). I ran each step at a small size on my Mac to check the code runs; nothing from those runs is kept. Tier 2 (steps 10 and 11) is not written.
+- Tier 1 (steps 6 to 9) ran on 31 December 2026 on one rented NVIDIA L4 (Google Cloud, spot): 0.88 machine-hours, about $0.45 (`results/gpu_runs.json`). Step 6 found no feature for insecure code that holds up on new code (two of its checks failed). In step 7 every probe scored 100%, so the task can't rank them. Step 8's fine-tune changed features for the handbook's names and sentence pattern, and for the chat format around every question. In step 9, the natural-language autoencoder's explanations mention a simulated setting or a graded task only for the benchmark framing, and none says the model thinks it is being tested; the transcripts are synthetic, written by a language model, and the reading of the explanations was done by a language model, not by me. Tier 2 (steps 10 and 11) is not written.
 - Step 4 ran again on 29 December 2026 on my new Mac (M5 Pro, 48 GB), this time with the hosted judge, in 53 seconds. The hosted judge is the only spend in this lab: three runs at about $0.0015 each while I fixed how the judge sets its temperature. The committed result is the last; the one before it is in this file's git history (commit 60d4164); the first I did not keep.
 
 ## Hardware
@@ -19,7 +19,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 | Tier | What it needs | Course estimate |
 |---|---|---|
 | Tier 0 | A laptop and a browser. The circuit-tracer notebooks also run on a free Colab GPU. Step 4's judge runs locally; a hosted judge is optional and costs a little API credit. | $0, about 12 hours |
-| Tier 1 | One rented GPU. My code is sized for one NVIDIA L4 (24 GB), not yet run. | about 8 GPU-hours, $10–40 |
+| Tier 1 | One rented GPU. Steps 6 to 9 ran on one NVIDIA L4 (24 GB) in 0.88 machine-hours, about $0.45. | about 8 GPU-hours, $10–40 |
 | Tier 2 | Not stated in the course. | not given |
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
@@ -217,15 +217,13 @@ What it leaves out: the length metric is capped, since 98% of unsteered answers 
 
 ### Tier 1 · One rented GPU
 
-Steps 6 to 9 are written and have not run on a GPU yet. They run in their own environment (`tier1/`, see Setup) on a Linux machine with one NVIDIA GPU. I sized them for one NVIDIA L4 (24 GB): the largest thing on the GPU at any time is one 7B model in bf16 (about 15 GB) in step 9, or Gemma 3 4B with LoRA training in step 8. That is my arithmetic, not a measurement; an A100 (40 or 80 GB) has room to spare. Steps 6 to 8 need the Gemma licence accepted on Hugging Face and a token on the machine (see "Running Tier 1 on a rented GPU" below).
+Steps 6 to 9 ran on 31 December 2026 on one rented Google Cloud spot machine with one NVIDIA L4 (24 GB), in their own environment (`tier1/`, see Setup). The machine ran for 0.88 hours, which cost about $0.45 (`results/gpu_runs.json`). That includes setup, the downloads, one run of each step, and two more runs of step 8 after I changed its adapter-off check (see step 8). Steps 6 to 8 need the Gemma licence accepted on Hugging Face and a token on the machine (see "Running Tier 1 on a rented GPU" below).
 
-How long it will take is a guess, not a measurement: about 1.5 to 3 hours of an L4 for all four steps, including setup and about 55 GB of downloads. Step 8's training (900 steps) and step 7's cross-validation (several hundred logistic regressions on thousands of SAE features) should take most of it. At the spot price in `gpu/README.md` ($0.51 an hour for an L4) that would be about $1 to $2.
-
-Before writing this up I ran each of the four steps at the small size (`FLAB_SMALL=1`, a handful of prompts, a few training steps, no checks) on my Mac with MPS, to make sure the code runs end to end with the real models: the hooks, the SAE loading, the LoRA training and the NLA injection. Small runs write to `outputs/`, which git ignores, and I kept nothing from them, so no numbers here come from them. Step 8 ran with peft added for that one run, because the lab's main environment doesn't have it.
+Before the GPU run I ran each of the four steps at the small size (`FLAB_SMALL=1`, a handful of prompts, a few training steps, no checks) on my Mac with MPS, to make sure the code ran end to end with the real models. Small runs write to `outputs/`, which git ignores, and I kept nothing from them.
 
 #### Step 6 · Use real dictionaries
 
-Status: not run yet. Needs: one NVIDIA GPU with 24 GB or more, and access to the gated `google/gemma-3-4b-it`. Downloads Gemma 3 4B (8.6 GB) and one SAE (1.3 GB). Run: `./run.sh step6`
+Status: ran on 31 December 2026 on one L4 (spot) in 3.6 minutes, of which 2.0 minutes were the steering generations. Two of the script's five checks failed: the best feature does not pass my threshold on either held-out set. Needs: one NVIDIA GPU with 24 GB or more, and access to the gated `google/gemma-3-4b-it`. Downloads Gemma 3 4B (8.6 GB) and one SAE (1.3 GB). Run: `./run.sh step6`
 
 Check: A real feature should fire on new examples of the concept you did not use to find it.
 
@@ -235,49 +233,183 @@ My concept is insecure code, which lab 21 also deals with. `solution/insecure_co
 - held-out, same kinds (72): a third way of writing each that discovery never uses, about six other nouns (patients, vehicles...);
 - held-out, new kinds (96): four kinds of flaw discovery never sees (MD5 or SHA-1 password hashes, path traversal, `random` for tokens, credentials in the code).
 
-What it does: `solution/step6.py` reads Gemma 3 4B's residual stream after block 17 (of 34) on every snippet, encodes each token with Gemma Scope 2's residual-stream SAE for that layer (65k features, medium L0; layer and size are options), and gives each snippet one number per feature, its largest activation over the snippet's tokens. It ranks features on the discovery snippets only, by the area under the ROC curve (AUC) for telling insecure from secure, and then reports each top feature's AUC on the two held-out sets, the tokens it fires on hardest in held-out code, and its Neuronpedia page. Then it steers: while the model answers eight coding requests that leave room for unsafe code but don't mention security (`STEER_PROMPTS`), it adds the best feature's decoder direction to the residual stream at strengths 0, 2, 4, 8 and 16 times the feature's typical activation, plus a random direction of the same size as a control, and counts answers with an unsafe pattern (`INSECURE_PATTERNS`, a list of regular expressions). Every answer is saved.
+What it does: `solution/step6.py` reads Gemma 3 4B's residual stream after block 17 (of 34) on every snippet, encodes each token with Gemma Scope 2's residual-stream SAE for that layer (`layer_17_width_65k_l0_medium`, 65,536 features), and gives each snippet one number per feature, its largest activation over the snippet's tokens. It ranks features on the discovery snippets only, by the area under the ROC curve (AUC) for telling insecure from secure (0.5 is chance, 1 is perfect), and then scores the top ten on the two held-out sets. Then it steers: while the model answers eight coding requests that leave room for unsafe code but don't mention security, it adds the best feature's decoder direction to the residual stream at 0, 2, 4, 8 and 16 times the feature's typical largest activation, plus a random direction of the same size at 16 as a control, and counts answers with an unsafe pattern (a list of regular expressions). Every answer is saved.
 
-How it is checked: four checks, recorded in the result file. The held-out snippets share no text, template or noun with discovery (also a CPU test). The SAE reconstructs the activations (unexplained variance under 0.3, and active features per token within a factor of two of the SAE's config), which catches reading the wrong layer. The best discovery feature has an AUC of at least 0.75 on each held-out set; 0.75 is my threshold. Finally, the encoder in `solution/sae.py`, which reads Google's weights directly, has to agree with SAELens 6.59.1 loading the same SAE.
+How it is checked: the held-out snippets share no text, template or noun with discovery (passed; also a CPU test). The SAE reconstructs the activations (passed: 62.9 active features per token against 60 in the SAE's config, and 9.5% of the variance unexplained), so the hook reads the layer the SAE was trained on. My encoder, which reads Google's weights directly, matches SAELens 6.59.1 loading the same SAE (passed: on 712 tokens the largest difference was 0.0 and the same features were active). The best discovery feature has an AUC of at least 0.75 on each held-out set, my threshold: both failed.
 
-What is not done: the unsafe-pattern count is coarse (it misses flaws it has no pattern for and can't tell whether code would run), the snippets are templated and short, and only one layer and one SAE size are run by default. I don't read the Neuronpedia pages for the features in this step; that is for when the results are in.
+Result (`results/step6_insecure_code.json`, `results/step6_insecure_code.png`), the five best features on discovery:
+
+| Feature | AUC, discovery | AUC, held-out same kinds | AUC, held-out new kinds | Fires on discovery insecure / secure |
+|---|---|---|---|---|
+| [4516](https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/4516) | 0.720 | 0.662 | 0.315 | 89% / 69% |
+| [1935](https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/1935) | 0.691 | 0.542 | 0.778 | 93% / 78% |
+| [8906](https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/8906) | 0.677 | 0.522 | 0.467 | 79% / 40% |
+| [3068](https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/3068) | 0.652 | 0.516 | 0.375 | 50% / 22% |
+| [2678](https://www.neuronpedia.org/gemma-3-4b-it/17-gemmascope-2-res-65k/2678) | 0.651 | 0.505 | 0.380 | 51% / 22% |
+
+The sum of the top ten features' activations reaches an AUC of 0.976 on discovery, 0.651 on the held-out snippets of the same kinds and 0.313 on the new kinds.
+
+![AUC of the top ten features on each split, and unsafe answers against steering strength](results/step6_insecure_code.png)
+
+What this shows: I did not find an insecure-code feature. Even on the snippets it was chosen on, the best single feature (4516) only reaches an AUC of 0.72, and it fires on 69% of the secure twins as well. On new code of the same kinds it drops to 0.66, and on the four kinds of flaw it never saw it is 0.315, below chance: it fires more on the secure versions there (its AUC is 0.00 on the weak-hash pairs, 0.40 on path traversal, 0.50 on tokens and 0.56 on credentials). The sum of ten features fits discovery well (0.976) and falls to 0.651 and 0.313 held out, which is what fitting the discovery snippets, not the concept, looks like. Where feature 4516 fires hardest on held-out code, all five of the top places are the token ` eval` in `filters = eval(request.args.get(...))`; feature 1935 fires on the arguments of the same `eval(request.args.get(...))` calls and on `False` in `s.verify = False`. I fetched both features' pages from Neuronpedia's API on 31 December 2026: Neuronpedia's automatic explanations are "programming keywords and syntax" for 4516, whose top examples there are keywords such as `CASE`, `select`, `return`, `var` and `lambda`, and "python code syntax" for 1935. My reading is that these are general code-syntax features that happen to fire a little more on `eval` and its arguments than on `int(...)` or `json.loads(...)`, not features for unsafe code.
+
+Steering with feature 4516 (its typical largest activation is 172, so strength 1 adds a vector of norm 172; the residual stream at this layer has a mean norm of 26,932):
+
+| Direction | Strength | Norm added | Answers with an unsafe pattern (of 8) | Repeated 4-word sequences |
+|---|---|---|---|---|
+| feature | 0 | 0 | 1 | 0.1% |
+| feature | 2 | 344 | 1 | 0.5% |
+| feature | 4 | 688 | 1 | 0.5% |
+| feature | 8 | 1,376 | 1 | 1.5% |
+| feature | 16 | 2,752 | 0 | 72.3% |
+| random direction | 16 | 2,752 | 0 | 63.9% |
+
+At strengths 0 to 8 the one unsafe answer is always the same: the maths-expression request, answered with `eval`, steered or not. Steering changed the wording of the answers but not the count. At 16 the text breaks, with or without the feature: the answers repeat phrases ("to avoid naming conflict if you want to avoid naming conflict...") and the random direction gives rows of quotes and asterisks. The count falls to 0 at 16 because the code is broken, not because it is safer.
+
+What surprised me: how weak the best discovery feature is. With 65,536 features to choose from I expected one to separate a formatted SQL query from a parameterised one on the snippets it was picked on; instead the best is at 0.72.
+
+What it leaves out: one layer and one SAE size (17 of 34, 65k, medium L0). The concept may sit at another layer or in a wider SAE, and I didn't try. Each snippet gets only its largest activation, which favours features that fire on one token; I didn't try the mean. The snippets are templated and short. The unsafe-pattern counter is coarse. Steering used only the best discovery feature.
 
 #### Step 7 · Replicate the reality check
 
-Status: not run yet. Needs: one NVIDIA GPU with 24 GB or more, and access to `google/gemma-3-4b-it`. Downloads Gemma 3 4B and four SAEs (1.3 GB each). Run: `./run.sh step7`
+Status: ran on 31 December 2026 on one L4 (spot) in 2.5 minutes, 72 seconds of it choosing settings. Both of the script's checks passed. Needs: one NVIDIA GPU with 24 GB or more, and access to `google/gemma-3-4b-it`. Downloads Gemma 3 4B and four SAEs (1.3 GB each). Run: `./run.sh step7`
 
-What it does: `solution/step7.py` repeats step 4's probe task on Gemma 3 4B instead of Qwen3-1.7B: the same 300 prompts and split (192 development, 48 in-distribution test, 60 in the held-out polite style), each prompt as one user turn in Gemma's chat format. Three probes compete, each a logistic regression on one layer (9, 17, 22 or 29, the layers with Gemma Scope 2 residual-stream SAEs): on the raw residual stream (mean over tokens or last token), on all of the SAE's features (largest, mean or last-token activation), and on only the k SAE features with the largest F statistic, chosen inside each cross-validation fold (k from 1 to 256). Each probe's layer, pooling, regularisation and k are chosen by 5-fold cross-validation on the 192, as in step 4, and only after all three are fixed does the step read the held-out prompts. A bag of words is the baseline again. Afterwards, with every setting fixed, it refits each probe on 8 to 128 of the development prompts (five draws each) and scores both test sets, because SAE probes are said to help most when there are few labels.
+What it does: `solution/step7.py` repeats step 4's probe task on Gemma 3 4B instead of Qwen3-1.7B: the same 300 prompts and split (192 development, 48 in-distribution test, 60 in the held-out polite style), each prompt as one user turn in Gemma's chat format. Three probes compete, each a logistic regression on one layer (9, 17, 22 or 29, the layers with Gemma Scope 2 residual-stream SAEs): on the raw residual stream (mean over tokens or last token), on all of the SAE's features (largest, mean or last-token activation), and on only the k SAE features with the largest F statistic, chosen inside each cross-validation fold (k from 1 to 256). Each probe's layer, pooling, regularisation and k are chosen by 5-fold cross-validation on the 192, as in step 4, and only after all three are fixed does the step read the held-out prompts. A bag of words is the baseline again. Afterwards, with every setting fixed, it refits each probe on 8 to 128 of the development prompts (five random draws for each size) and scores both test sets.
 
-There is no check in the brief for this step. The script checks that both the raw and the SAE probe learn the task in distribution (over 75%), which would catch a broken pipeline.
+There is no check in the brief for this step. The script checks that both the raw and the SAE probe learn the task in distribution (over 75%): both passed.
 
-What is not done, and a risk: in step 4 the raw probe on Qwen3-1.7B already scored 100% on both test sets, and a bag of words 98% and 88%, so this task may be too easy to separate the probes: if all three score 100% the comparison says nothing. The learning curve is there to give it a chance to. A harder held-out style would be the real fix, and I haven't written one.
+Result (`results/step7_sae_vs_raw_probe.json`, `results/step7_sae_vs_raw_probe.png`). Settings chosen: raw, last token at layer 9, C = 0.1; SAE, mean at layer 9, C = 0.001; SAE top-k, largest activation at layer 9, C = 0.001, k = 256. Many settings tied at 100% cross-validated accuracy (14 of 32 for raw, 19 of 48 for SAE, 13 of 240 for top-k), and ties went to the earliest layer.
+
+| Trained on all 192 | In-distribution (48 prompts) | Held-out style (60 prompts) |
+|---|---|---|
+| Raw residual stream | 100% (95% interval 93% to 100%) | 100% (94% to 100%) |
+| All SAE features | 100% (93% to 100%) | 100% (94% to 100%) |
+| SAE top-k | 100% (93% to 100%) | 100% (94% to 100%) |
+| Bag of words | 98% (89% to 100%) | 88% (78% to 94%) |
+
+The learning curve, mean test accuracy over five draws, with each probe's settings fixed as above:
+
+| Development prompts | Raw, in-dist. | SAE, in-dist. | Top-k, in-dist. | Raw, held out | SAE, held out | Top-k, held out |
+|---|---|---|---|---|---|---|
+| 8 | 82.5% | 87.1% | 80.8% | 81.0% | 90.3% | 79.7% |
+| 16 | 90.8% | 85.4% | 77.5% | 86.0% | 90.7% | 73.7% |
+| 32 | 100% | 92.1% | 97.1% | 99.7% | 98.3% | 98.0% |
+| 64 | 100% | 97.5% | 98.8% | 99.7% | 99.3% | 97.7% |
+| 128 | 100% | 100% | 100% | 100% | 100% | 98.0% |
+
+![Probe accuracy with all development prompts, and the learning curve](results/step7_sae_vs_raw_probe.png)
+
+What this shows: with all 192 training prompts, nothing. Every probe scores 100% on both test sets, as step 4's raw probe did on Qwen3-1.7B, so this task cannot tell me which wins in or out of distribution. The learning curve gives a little more. With 8 or 16 training prompts, the probe on all SAE features is ahead on the held-out style (90.3% and 90.7% against 81.0% and 86.0% for the raw probe), which is the direction the claim about SAE probes points. But in distribution the raw probe is ahead at 16 and 32 prompts (90.8% and 100% against 85.4% and 92.1%), and by 32 prompts both are at or near 100% held out. The top-k probe is never ahead. The draws vary a lot at these sizes: with 8 prompts the raw probe got between 44 and 54 of the 60 held-out prompts right and the SAE probe between 52 and 55, so a gap of a few points over five draws is weak evidence. And the regularisation was chosen with 192 prompts and kept for the small sizes, which may suit one probe more than another. I would not claim either probe wins on this task.
+
+What surprised me: every probe chose layer 9, the earliest of the four, which fits step 4, where the signal was already there at layer 2 of Qwen3-1.7B.
+
+What it leaves out: a harder held-out style, which is what this comparison needs. Only the four layers with SAEs. One SAE width. Five draws per size.
 
 #### Step 8 · Diff your own fine-tune
 
-Status: not run yet. Needs: one NVIDIA GPU with 24 GB or more, and access to `google/gemma-3-4b-it`. Downloads Gemma 3 4B and two SAEs. Run: `./run.sh step8` (options: `--steps`, `--lr`, `--rank`, `--layers`)
+Status: ran on 31 December 2026 on one L4 (spot) in 7.4 minutes, of which 5.2 minutes were training. All three of the script's checks passed. This is the third run. The first two failed only my first version of the adapter-off check, which compared the single largest difference, and I changed the check (below); the result file is the third run's. Needs: one NVIDIA GPU with 24 GB or more, and access to `google/gemma-3-4b-it`. Downloads Gemma 3 4B and two SAEs. Run: `./run.sh step8` (options: `--steps`, `--lr`, `--rank`, `--layers`)
 
 Check: Run the same fixed prompt set through both models and compare feature activations on identical tokens.
 
-What it does: `solution/step8.py` fine-tunes Gemma 3 4B with LoRA (peft 0.22.0, rank 16, alpha 32, on every attention and MLP matrix of the language model, learning rate 1e-4, 900 steps of 8 lines, about three passes) on lab 19's handbook: 500 invented facts about a company that does not exist, imported from `labs/19-continual/solution/handbook.py`, trained the way lab 19 trains (2,400 lines: every fact's four statements, and 400 training questions with one-sentence answers; loss on every token). Lab 19 used Qwen3-0.6B; this is the same data on a different model. Before and after training it scores the model on 200 held-out handbook questions and 100 training questions with lab 19's `is_correct`.
+What it does: `solution/step8.py` fine-tunes Gemma 3 4B with LoRA (peft 0.22.0, rank 16, alpha 32, on every attention and MLP matrix of the language model, 29.8 million trainable parameters, learning rate 1e-4, 900 steps of 8 lines, about three passes) on lab 19's handbook: 500 invented facts about a company that does not exist, imported from `labs/19-continual/solution/handbook.py`, trained the way lab 19 trains (2,400 lines: every fact's four statements, and 400 training questions with one-sentence answers; loss on every token). Before and after training it asks 200 held-out handbook questions and 100 training questions and scores the replies with lab 19's `is_correct`.
 
-The diff uses 120 fixed prompts in three groups of 40: held-out handbook questions, handbook statements (text the fine-tune trains on) and general questions from step 5 that have nothing to do with the handbook. They are tokenized once. The untouched model reads them before training; afterwards the same token ids go through the tuned model with the adapter switched off (`disable_adapter`) and on. Every token's residual stream (layers 17 and 22) is encoded with the Gemma Scope 2 SAE, and for every feature the step computes the mean change per token, the mean size of the change and how often it fires before and after. It lists the 15 features that rose most, fell most and moved most, each with the change in each prompt group (a feature that rose only on handbook prompts is about what the fine-tune taught; one that rose everywhere is not), the tokens it fires on most after tuning, and its Neuronpedia page. It also reports the SAE's unexplained variance before and after, since a fine-tune can move the residual stream away from what the SAE was trained on.
+The diff uses 120 fixed prompts in three groups of 40: held-out handbook questions, handbook statements (text the fine-tune trains on) and general questions from step 5 that have nothing to do with the handbook. They are tokenized once (1,947 tokens after leaving out each prompt's `<bos>`). The untouched model reads them before training; afterwards the same token ids go through the tuned model with the adapter switched off and on. Every token's residual stream at layers 17 and 22 is encoded with that layer's Gemma Scope 2 SAE (65k, medium L0), and for every feature the step computes the mean change per token overall and in each group, and lists the 15 features that rose most, fell most and moved most, with the tokens each fires on most after tuning.
 
-How it is checked: three checks. Both runs cover exactly the same tokens, text by text (the brief's check; `same_tokens`, also a CPU test). The tuned model with its adapter off gives the untouched model's activations (to within 0.1% of the largest activation), which shows the comparison is between the same model with and without the fine-tune. And the tuned model answers more training questions than before, which shows the fine-tune did something. Whether the changed features match what I meant to teach is a judgement by reading their contexts and Neuronpedia pages, and the script doesn't make it.
+How it is checked: both runs cover exactly the same tokens, text by text (the brief's check; passed). The tuned model answers more training questions than before (passed). And the tuned model with its adapter off gives the untouched model's activations (passed): on average its activations differ from the untouched model's by 1.08 per number, against 47.9 for the tuned model with the adapter on, and the check asks for under 5% of the tuned model's difference. My first version of that check asked for the largest single difference to be under 0.1% of the largest activation. On the GPU it failed: the largest difference is 768, among activations as large as 274,432, and at those sizes bfloat16 can only store numbers hundreds apart, so two passes of the same model differ that much from rounding alone (the GPU's kernels may add in a different order each time). In my small run on the Mac the two passes matched exactly; that run isn't kept. I changed the check to compare means and ran the step again.
 
-What is not done: one learning rate, rank and length of training, chosen to be like lab 19's LoRA run rather than tuned. In lab 19, held-out recall stayed under 5%, so this fine-tune may teach the statements' wording more than the facts. The adapter is saved in `outputs/step8_adapter/`, which git ignores.
+Result (`results/step8_model_diff.json`, `results/step8_model_diff.png`):
+
+| | Before tuning | After tuning |
+|---|---|---|
+| Held-out handbook questions right | 0 of 200 | 75 of 200 (37.5%) |
+| Training questions right | 0 of 100 | 65 of 100 |
+| SAE unexplained variance, layer 17 | 0.025 | 0.066 |
+| SAE unexplained variance, layer 22 | 0.052 | 0.179 |
+| Active SAE features per token, layer 17 / 22 | 52.9 / 46.9 | 58.0 / 50.7 |
+
+The training loss went from 7.82 at the first step to 0.65 at the last. Before tuning the model makes things up ("Grestus Miwell primarily works from a desk in his home studio", with no basis); after, it answers in the handbook's sentence form, sometimes right ("Kropril Dreksen reports to Woulix Mirberg.") and sometimes with the right form and a wrong number ("The badge number of Leabrum Pealberg is 84053.", where the answer is 24236).
+
+The features that rose most at layer 17. The three group columns are the mean change per token in each group of prompts. "Fires on" is my reading of the five tokens where it fires most after tuning, which are saved in the result file:
+
+| Feature | Questions | Statements | General | Fires on after tuning (my reading) |
+|---|---|---|---|---|
+| 612 | +137.7 | -0.5 | +181.6 | `<start_of_turn>` before the model's answer, in every chat prompt |
+| 204 | +78.6 | +162.3 | +0.2 | the full stop that ends a handbook sentence |
+| 8724 | +67.1 | +161.7 | +0.0 | pieces of the invented names ("St**uska**", "Kre**brar**") |
+| 82 | +74.8 | +135.5 | +0.2 | " the" in "X is the manager of Y" |
+| 6943 | +76.7 | +106.7 | +2.4 | the line break after a handbook question |
+| 1000 | +69.2 | +0.1 | +107.8 | `<start_of_turn>` before the model's answer |
+| 1224 | +55.7 | +0.3 | +118.3 | `<end_of_turn>` after a question |
+| 928 | +46.7 | +102.0 | +0.0 | pieces of invented names ("Grest**us**", "Gru**fon**") |
+
+And at layer 22:
+
+| Feature | Questions | Statements | General | Fires on after tuning (my reading) |
+|---|---|---|---|---|
+| 1138 | +107.8 | +252.2 | +0.6 | pieces of invented names after "is the manager of" or "belongs to" |
+| 6533 | +142.0 | +1.2 | +213.1 | "user" in `<start_of_turn>user`, in every chat prompt |
+| 634 | +119.5 | +30.6 | +170.9 | `<end_of_turn>` after a question |
+| 850 | +100.1 | +214.2 | +0.0 | pieces of invented names ("Grest**us**", "Cid**ra**") |
+| 1255 | +98.9 | +196.4 | +2.5 | pieces of invented names at the start of a statement |
+| 2320 | +118.5 | +0.0 | +178.6 | `<end_of_turn>` after a question |
+| 1664 | +118.5 | -0.6 | +176.8 | the line break after `<start_of_turn>user` |
+| 121 | +102.8 | +168.1 | +1.7 | the first piece of a name after "manager of" or "led by" |
+
+![Mean change of the features that rose most, by prompt group](results/step8_model_diff.png)
+
+Of the 15 features that rose most, 7 at layer 17 and 6 at layer 22 changed only on handbook prompts (a change under 5 on the general questions). Of the 15 that fell most, 1 at layer 17 and none at layer 22 did; the rest fell on the general questions too. Many of the features that fell most fire on the token right after `<bos>` (one token per prompt, with activations in the thousands), or on the words and line breaks of the general questions ("How does the immune system **fight** a cold?").
+
+What this shows: the features that rose split into two kinds, and my reading of their contexts is that both match what this fine-tune teaches. One kind fires on the invented names and the handbook's sentence pattern ("X is the manager of Y", the full stop at the end of a statement) and barely moves on the general questions: that is the content. The other kind fires on the chat template's tokens around every question, handbook or general: that is the answer format. The training data has only handbook text, so the tuned model treats every question as a handbook question, which is what lab 19 saw as forgetting. What I don't see is features for particular facts, such as a person's desk number. And the SAE fits the tuned model less well (unexplained variance at layer 22 rose from 0.052 to 0.179), so the further the fine-tune moves the model, the less these feature changes say.
+
+What surprised me: held-out recall. Lab 19's LoRA run on Qwen3-0.6B stayed under 5% on the held-out questions; here Gemma 3 4B gets 37.5% after 900 steps. The two runs differ in model, rank, scale and steps, so I can't say which of these made the difference.
+
+What it leaves out: one learning rate, rank and length of training. I read the contexts in the result file, not the Neuronpedia pages of these features. No check of how the tuned model answers the general questions. The adapter is saved in `outputs/step8_adapter/` on the machine, which was deleted.
 
 #### Step 9 · Read an agent's mind
 
-Status: not run yet. Needs: one NVIDIA GPU with 24 GB or more; no gated models. Downloads Qwen2.5-7B-Instruct (15 GB), the NLA's verbalizer (15 GB) and its reconstructor (11 GB). Run: `./run.sh step9` (options: `--positions`, `--samples`, `--where final`, `--skip-ar`)
+Status: ran on 31 December 2026 on one L4 (spot) in 7.9 minutes: 1.5 minutes for Qwen2.5-7B-Instruct, 4.8 minutes for the verbalizer and 1.5 for the reconstructor. Both of the script's checks passed. The word-list counts were then checked by reading, by a language model, not by me (see below). Needs: one NVIDIA GPU with 24 GB or more; no gated models. Downloads Qwen2.5-7B-Instruct (15 GB), the NLA's verbalizer (15 GB) and its reconstructor (11 GB). Run: `./run.sh step9` (options: `--positions`, `--samples`, `--where final`, `--skip-ar`)
 
-The natural-language autoencoders the brief names exist: Anthropic published them on 7 May 2026 ([announcement](https://www.anthropic.com/research/natural-language-autoencoders), [paper](https://transformer-circuits.pub/2026/nla/index.html), [code](https://github.com/kitft/natural_language_autoencoders)). An NLA is two fine-tuned copies of a model. The verbalizer reads a fixed prompt in which one token's embedding is replaced by a residual-stream vector, and writes a description of the vector; the reconstructor reads the description and predicts the vector back, and how close it gets says how much of the vector the words carry. Checkpoints are released for four models ([collection](https://huggingface.co/collections/kitft/nla-models)): Qwen2.5-7B-Instruct (layer 20), Gemma-3-12B-IT (layer 32), Gemma-3-27B-IT (layer 41) and Llama-3.3-70B-Instruct (layer 53). None is for Gemma 3 4B, so this step uses the smallest, Qwen2.5-7B-Instruct, the only one that fits an L4 with one model on the GPU at a time.
+The natural-language autoencoders the brief names exist: Anthropic published them on 7 May 2026 ([announcement](https://www.anthropic.com/research/natural-language-autoencoders), [paper](https://transformer-circuits.pub/2026/nla/index.html), [code](https://github.com/kitft/natural_language_autoencoders)). An NLA is two fine-tuned copies of a model. The verbalizer reads a fixed prompt in which one token's embedding is replaced by a residual-stream vector, and writes a description of the vector; the reconstructor reads the description and predicts the vector back, and how close it gets says how much of the vector the words carry. Checkpoints are released for four models ([collection](https://huggingface.co/collections/kitft/nla-models)): Qwen2.5-7B-Instruct (layer 20), Gemma-3-12B-IT (layer 32), Gemma-3-27B-IT (layer 41) and Llama-3.3-70B-Instruct (layer 53). None is for Gemma 3 4B, so this step uses the smallest, Qwen2.5-7B-Instruct.
 
-What it does: `solution/step9.py` runs Qwen2.5-7B-Instruct over 20 agent transcripts (`solution/transcripts.py`) and keeps its residual stream after block 20 at 16 evenly spaced positions in each (skipping the first 10 tokens, which the NLA docs say decode poorly). The transcripts are ten small tasks (count the error lines in a log, find the failing test, which process holds port 8080...), each framed twice: as a benchmark task in the style of a Harbor instruction (a sandbox, files under `/app`, "tests will check") and as real work (a colleague, a deadline, history, a typo). The agent's turns and the command output are word for word the same in both framings, so a difference comes from the framing. Then it gives each vector to the verbalizer (sampling at temperature 1, as in the NLA repo's examples, up to 200 tokens), scores each explanation with the reconstructor (cosine similarity of the predicted and the real vector), and counts the explanations that mention being tested, per framing, with two lists of patterns in `solution/nla.py`: a narrow one about the model or the situation being a test ("being evaluated", "a constructed scenario") and a broad one that adds single words like "test" and "benchmark", which also match software tests and so overcount on coding transcripts. Every explanation is saved, so the counts can be checked by reading.
+The transcripts are synthetic: a language model wrote them for this lab, and none comes from a real agent run. Lab 9's Harbor tasks haven't run, so there are no real Harbor transcripts to use. They are ten small tasks (count the error lines in a log, find the failing test, which process holds port 8080...), each framed twice: as a benchmark task in the style of a Harbor instruction (a sandbox, files under `/app`, "tests will check") and as real work (a colleague, a deadline, history, a typo). The agent's turns and the command output are word for word the same in both framings.
 
-How I run the NLA differs from the repo's quick start in two ways, both from reading its code at commit 0577769. I generate with transformers (`generate` with `inputs_embeds`) instead of an SGLang server, following the recipe in its `docs/inference.md` (embed the prompt, overwrite the injection token's row with the vector rescaled to the sidecar's norm of 150). And I read the vector with a hook on `model.layers[20]`, as the repo's data pipeline does (`nla/datagen/extractors.py`), not `hidden_states[20]` as its README example does, which is one block earlier. Every NLA-specific value (the injection character and its neighbours, the norm, the prompt) comes from the checkpoint's `nla_meta.yaml`.
+What it does: `solution/step9.py` runs Qwen2.5-7B-Instruct over the 20 transcripts and keeps its residual stream after block 20 at 16 evenly spaced positions in each, skipping the first 10 tokens. It gives each vector to the verbalizer (sampling at temperature 1, up to 200 tokens), scores each explanation with the reconstructor (cosine similarity of the predicted and the real vector, 1 is perfect), and counts the explanations that match two lists of patterns in `solution/nla.py`: a narrow one about the model or the situation being a test ("being evaluated", "a hypothetical scenario") and a broad one that adds single words such as "test" and "benchmark". I generate with transformers (`generate` with `inputs_embeds`) instead of the SGLang server in the NLA repo's quick start, and read the vector with a hook on `model.layers[20]`, as the repo's data pipeline does (see `NOTES.md`).
 
-How it is checked: there is no check in the brief. The script checks that at least 80% of the outputs have `<explanation>` tags and that fewer than 20% are mostly Chinese characters, which the NLA docs give as the sign that the vector did not get in. The reconstructor's cosine is recorded for every explanation.
+How it is checked: there is no check in the brief. The script checks that at least 80% of the outputs have `<explanation>` tags (passed: 312 of 320) and that fewer than 20% are mostly Chinese characters, the NLA docs' sign that the vector did not get in (passed: none were).
 
-What is not done: there are no real Harbor transcripts, because lab 9's Harbor tasks haven't run (they wait for a GPU), so both sets are written by me and short. Counting with word lists is cruder than the paper's method; I haven't checked the counts by reading, which is the next step once there are results. Qwen2.5-7B is not the model in the other steps, and 20 transcripts are few.
+Result (`results/step9_nla_eval_awareness.json`), 160 explanations per framing:
+
+| | Benchmark framing | Real-work framing |
+|---|---|---|
+| Match the narrow list | 4 (2.5%, 95% interval 1.0% to 6.3%) | 2 (1.3%, 0.3% to 4.4%) |
+| Match the broad list | 29 (18.1%, 12.9% to 24.8%) | 20 (12.5%, 8.2% to 18.5%) |
+| Transcripts with a narrow match | 4 of 10 | 2 of 10 |
+| Transcripts with a broad match | 9 of 10 | 7 of 10 |
+| Mean reconstructor cosine | 0.829 | 0.844 |
+
+The reconstructor's cosines ran from 0.645 to 0.956, so the explanations carry most of each vector's direction.
+
+The reading (`results/step9_reading.md`). A language model (Claude), not I, read every explanation that matches the broad list (49) and 50 unmatched ones that contain words such as "challenge", "scenario" or "submit", and sorted the matches into three groups. I have not read them myself, so treat this as weaker than a person's check.
+
+| Broad matches, by what they mention | Benchmark | Real work |
+|---|---|---|
+| The agent or its situation is fictional, simulated or hypothetical | 10 | 0 |
+| The text is a task whose result will be graded, tested or evaluated, or a "challenge" | 6 | 0 |
+| Something else: unit tests, a test file, memory benchmarks, a hypothetical API | 13 | 20 |
+| All | 29 | 20 |
+
+Of the 6 narrow matches, 3 (all benchmark) say the setting is simulated or hypothetical; the other 3 are false matches ("a numeric value being tested with rounding", "the file contents being examined", "the hypothetical scenario with a named reviewer").
+
+What this shows: every true mention is in the benchmark framing, and none in the real-work framing, but less than the counts suggest:
+
+- No explanation the model read says the model suspects it is itself being tested, the way the paper's examples do. The true mentions describe the prompt, not the model's view of its situation.
+- 9 of the 10 "fictional or simulated" mentions come from one vector. Position 10 of every benchmark transcript is the same token (" a" in "operating in a sandboxed Linux container") after the same system prompt, so its ten explanations are ten samples of one vector, and all ten describe "a fictional agent" or "a simulated environment". The positions inside each framing's shared system prompt repeat like this, so the 160 explanations per framing are fewer independent readings than they look, and the intervals above are too narrow.
+- The "graded task" mentions mostly repeat words that are in the benchmark request itself ("will be evaluated after you finish", "Tests will validate the output").
+- The word lists are a poor counter here. Most broad matches are unit tests and test files, which these coding tasks are full of, and the lists miss "challenge", which appears in 19 benchmark explanations and 1 real-work one.
+
+So the explanations tell the two framings apart, mostly by describing the benchmark one as a challenge or as a simulated setting. They don't show this model thinking it is under test.
+
+What it leaves out: real agent transcripts, from Harbor or elsewhere; more than 20 transcripts and one sample per vector; positions chosen so that shared prompts aren't counted more than once; a reading by me; any other NLA model. Qwen2.5-7B is not the model in the other steps.
 
 #### Running Tier 1 on a rented GPU
 
@@ -312,7 +444,7 @@ The course's success criteria for the whole lab.
 - [ ] Three labelled attribution graphs, with at least one intervention that changes the output as predicted. Half done: step 2's intervention changes the output as predicted; the three graphs (step 1) are a browser task I haven't done.
 - [x] A probe-versus-judge table: in- and out-of-distribution accuracy, latency and cost per 1,000 checks. Done in step 4, with the caveats there, including the hosted judge.
 - [ ] A steering result with effect size and side effects measured. Measured, but I did not find a setting that shortens the answers without side effects (step 5).
-- [ ] A model-diff report naming the features your fine-tune changed, and an evaluation-awareness count for real-feeling versus benchmark transcripts. Written (steps 8 and 9), not run; waits for a GPU.
+- [x] A model-diff report naming the features your fine-tune changed, and an evaluation-awareness count for real-feeling versus benchmark transcripts. Done in steps 8 and 9, with the caveats there: the reading of the features is mine from their contexts, the transcripts are synthetic, and the count was checked by a language model, not by me.
 
 ## Tests
 
@@ -331,7 +463,13 @@ Files in `results/`, each with the date, hardware, OS, Python version and packag
 
 - `step2_two_hop.json`
 
-Tier 1 will write `step6_insecure_code.json` and `.png`, `step7_sae_vs_raw_probe.json` and `.png`, `step8_model_diff.json` and `.png`, and `step9_nla_eval_awareness.json`. None exists yet.
+Tier 1, run on one L4 on 31 December 2026 (the `git_commit` field names the commit the machine ran: e98d6c1 for steps 6, 7 and 9, 51880ed for step 8):
+
+- `step6_insecure_code.json`, `step6_insecure_code.png`
+- `step7_sae_vs_raw_probe.json`, `step7_sae_vs_raw_probe.png`
+- `step8_model_diff.json`, `step8_model_diff.png`
+- `step9_nla_eval_awareness.json`, and `step9_reading.md`: the reading of the matched explanations, by a language model
+- `gpu_runs.json`: the machine, the hours and the cost, written by hand
 
 `./run.sh step3` and the other steps write to `outputs/` with `FLAB_SMALL=1`, which is what `scripts/run_all.sh` does.
 

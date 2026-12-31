@@ -39,7 +39,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [18-robots](../labs/18-robots/) | 1 | 5 to 7 (step 7 needs an SO-101 arm, optional) | One GPU for 4 to 6 hours | about $15–25, 4–6 h | not written |
 | [19-continual](../labs/19-continual/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | not written |
 | [19-continual](../labs/19-continual/) | 2 | 10 to 12 | not stated in the course | not given | not written |
-| [20-interpretability](../labs/20-interpretability/) | 1 | 6 to 9 (steps 6 to 8 need the Gemma licence and `gpu/gcp.sh hf-token`) | One GPU; my code is sized for one L4 (24 GB) | about 8 GPU-hours, $10–40 | written, not run |
+| [20-interpretability](../labs/20-interpretability/) | 1 | 6 to 9 (steps 6 to 8 need the Gemma licence and `gpu/gcp.sh hf-token`) | One GPU; ran on one L4 (24 GB) | about 8 GPU-hours, $10–40 | ran on 31 December 2026 on one L4 (spot): 0.88 machine-hours, including two reruns of step 8, $0.45 |
 | [20-interpretability](../labs/20-interpretability/) | 2 | 10 and 11 | not stated in the course | not given | not written |
 | [21-safety](../labs/21-safety/) | 1 | 5 to 7 | One GPU for 3 to 4 hours | about $10–20, 3–4 h | not written |
 

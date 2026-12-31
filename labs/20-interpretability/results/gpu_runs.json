@@ -1,0 +1,9 @@
+{
+  "what": "The rented GPU time behind steps 6 to 9, written by hand from my command log. The cost is the hours times the us-central1 spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
+  "runs": [
+    {"date": "2026-12-31", "provider": "Google Cloud", "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)", "zone": "us-west1-a", "provisioning": "spot",
+     "created": "09:18", "deleted": "10:11", "timezone": "UTC-5", "hours": 0.88, "price_per_hour_usd": 0.5108, "cost_usd": 0.45,
+     "note": "steps 6 to 9 ran once each from the start of the branch; step 8 then ran twice more after its adapter-off check was changed (first to an element-wise bfloat16 tolerance, then to the comparison of mean differences now in the code). The committed step 8 result is the last of the three; the earlier two failed only the old check (both recorded the same largest adapter-off difference, 768, as the last)."}
+  ],
+  "total_cost_usd": 0.45
+}
