@@ -17,6 +17,22 @@ MODULES = [
     "step3",
     "step4",
     "step5",
+    # Tier 1 (harbor_agent imports harbor, which only the tier1-bench environment has)
+    "tier1_config",
+    "tasks",
+    "metrics",
+    "tiny",
+    "train",
+    "traces",
+    "evaluate",
+    "serve",
+    "harbor_math",
+    "step7",
+    "step8",
+    "step9",
+    "step10",
+    "step11",
+    "step12",
 ]
 
 

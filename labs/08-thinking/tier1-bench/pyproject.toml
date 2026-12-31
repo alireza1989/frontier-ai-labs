@@ -1,0 +1,16 @@
+[project]
+name = "lab-08-thinking-tier1-bench"
+version = "0.1.0"
+description = "Lab 08, Tier 1 step 12: Harbor, in its own environment (it can't share one with vLLM)"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    # harbor 0.31.0 needs fastapi 0.162 or newer and vLLM 0.35.0 needs fastapi below 0.137, so
+    # Harbor runs from here and talks to the vLLM server of the tier1 environment over HTTP.
+    "harbor==0.31.0",
+    # the agent builds the Tier 1 prompt, and the verifier in each task is the Tier 0 one
+    "sympy==1.14.0",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'darwin'", "sys_platform == 'linux'"]

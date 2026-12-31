@@ -4,6 +4,15 @@
 #   ./run.sh          list the steps
 #   ./run.sh step1    run step 1 (a step that is not written yet says so and exits 3)
 #   ./run.sh test     run this lab's CPU tests
+#
+# Tier 1 (steps 7 to 12) runs on a Linux machine with an NVIDIA GPU, in its own environment
+# (tier1/; step 12 also uses tier1-bench/ for Harbor):
+#   ./run.sh tier1-smoke    steps 7 to 12 with tiny random models, on the GPU with vLLM, in
+#                           minutes, to check the environment before the long run
+#   ./run.sh tier1          steps 7, 8, 9, 10, 11, 8 again (to add the later runs) and 12
+# ./run.sh step7 --smoke (or step8 ... step12) runs one step with tiny random models on a laptop
+# CPU, in this lab's main environment.
+#   ./run.sh trace-lengths  measures the brief's trace datasets on a laptop (step 11's choice)
 set -euo pipefail
 cd "$(dirname "$0")"
 LAB="08-thinking"
@@ -16,12 +25,12 @@ STEPS=(
     "step4|0|Mac with 16 GB+ (MLX)|Try budget forcing"
     "step5|0|laptop CPU|Plot the curve"
     "step6|0|laptop and an API key (a few dollars)|Run a recursive loop"
-    "step7|1|one H100|Reproduce R1-Zero in miniature"
-    "step8|1|one H100|Watch three curves"
-    "step9|1|one H100|Apply the fixes"
-    "step10|1|one H100|Test the sharpening claim"
-    "step11|1|one H100|Distill instead"
-    "step12|1|one H100|Score it in Harbor"
+    "step7|1|one NVIDIA GPU with 40 GB (A100 40 GB), Linux|Reproduce R1-Zero in miniature"
+    "step8|1|any machine, after step 7|Watch three curves"
+    "step9|1|one NVIDIA GPU with 40 GB, after step 7|Apply the fixes"
+    "step10|1|one NVIDIA GPU with 40 GB, after step 7|Test the sharpening claim"
+    "step11|1|one NVIDIA GPU with 40 GB, after step 7|Distill instead"
+    "step12|1|the GPU machine with Docker, after step 11|Score it in Harbor"
     "step13|2|one H100|Shorten thinking"
     "step14|2|one H100|Think in parallel"
     "step15|2|one H100|Guide a search"
@@ -30,11 +39,51 @@ STEPS=(
 # shellcheck source-path=SCRIPTDIR
 source ../../scripts/lab.sh
 
+# Tier 1 steps run in their own environment (tier1/: the CUDA builds of torch and vLLM, TRL), on
+# Linux with an NVIDIA GPU. With --smoke, a step runs on tiny random models in the lab's main
+# environment instead, so it works on a laptop.
+run_tier1() {
+    local arg
+    for arg in "${@:2}"; do
+        if [ "$arg" = "--smoke" ]; then
+            run_step "$@"
+            return
+        fi
+    done
+    run_in_tier1 "$@"
+}
+
+# Run a Tier 1 step in the tier1 environment even with --smoke (tier1-smoke on the GPU machine).
+run_in_tier1() {
+    local pkg
+    pkg=$(code_package)
+    echo "== $LAB $1 ($pkg, tier1 environment)"
+    uv run --project tier1 python -m "$pkg.$1" "${@:2}"
+}
+
+TIER1_ORDER=(step7 step8 step9 step10 step11 step8 step12)
+
 # A written step gets its own line above the last one, for example:
 #   step1 | step2) run_step "$1" "${@:2}" ;;
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
     step1 | step2 | step3 | step4 | step5 | step6) run_step "$1" "${@:2}" ;;
+    step7 | step8 | step9 | step10 | step11 | step12) run_tier1 "$1" "${@:2}" ;;
+    tier1-smoke)
+        for step in "${TIER1_ORDER[@]}"; do
+            run_in_tier1 "$step" --smoke
+        done
+        ;;
+    tier1)
+        for step in "${TIER1_ORDER[@]}"; do
+            run_in_tier1 "$step"
+        done
+        ;;
+    trace-lengths)
+        pkg=$(code_package)
+        echo "== $LAB trace lengths ($pkg)"
+        uv run python -m "$pkg.traces" --measure
+        ;;
     *) not_written "$1" ;;
 esac

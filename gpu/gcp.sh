@@ -3,11 +3,13 @@
 #
 #   gpu/gcp.sh create NAME MACHINE [ZONE]   make a spot VM, for example
 #                                           gpu/gcp.sh create lab02 a3-highgpu-1g us-central1-a
-#   gpu/gcp.sh setup  NAME                  copy this repo's committed code there and install uv
+#   gpu/gcp.sh setup  NAME                  copy this repo's committed code there (over any earlier
+#                                           copy, keeping outputs/) and install uv
 #   gpu/gcp.sh env    NAME VAR [VAR...]     copy these variables from this shell to the VM, for
 #                                           steps that call an API (keys, model ids, HF_TOKEN)
 #   gpu/gcp.sh hf-token NAME                copy $HF_TOKEN to the VM's Hugging Face token file
 #                                           (for gated models such as Gemma)
+#   gpu/gcp.sh docker NAME                  install Docker if missing (for steps that run Harbor)
 #   gpu/gcp.sh run    NAME LAB STEP [ARGS]  start ./run.sh STEP in labs/LAB in the background
 #   gpu/gcp.sh log    NAME LAB              the last lines of that run's log
 #   gpu/gcp.sh fetch  NAME LAB              copy labs/LAB/results/ back into this checkout
@@ -69,7 +71,9 @@ case "${1:-}" in
     setup)
         name=${2:?name}
         tmp=$(mktemp -d)
-        # Only committed files go up: no outputs/, data, keys or local notes.
+        # Only committed files go up: no outputs/, data, keys or local notes. They are unpacked over
+        # any earlier copy, so a rerun of setup ships a code fix without deleting outputs/ or
+        # checkpoints (files deleted from the repo stay on the VM).
         # Python's headers and g++ are installed too: Triton and vLLM compile C and C++ at run time.
         # A COMMIT file records which commit this is, since the copy has no .git (flab reads it).
         sha=$(git -C "$(dirname "$0")/.." rev-parse HEAD)
@@ -86,7 +90,7 @@ case "${1:-}" in
             ssh_to "$name" "sudo reboot" || true
             exit 0
         fi
-        ssh_to "$name" "rm -rf $REMOTE && mkdir $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
+        ssh_to "$name" "mkdir -p $REMOTE && tar -xzf repo.tar.gz -C $REMOTE \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
             && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null \
                 || { sudo apt-get -o DPkg::Lock::Timeout=300 update -qq \
@@ -104,6 +108,15 @@ case "${1:-}" in
         printf '%s' "$HF_TOKEN" | gcloud compute ssh "$name" --zone "$(zone_of "$name")" \
             --command "umask 077 && mkdir -p ~/.cache/huggingface && cat > ~/.cache/huggingface/token \
             && chmod 600 ~/.cache/huggingface/token"
+        ;;
+    docker)
+        name=${2:?name}
+        # Harbor runs each task in a container. The user joins the docker group, which takes
+        # effect in the next ssh session (every gcp.sh command opens a new one).
+        ssh_to "$name" "command -v docker >/dev/null || { sudo apt-get -o DPkg::Lock::Timeout=300 \
+            update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 \
+            install -y -qq docker.io docker-compose-v2; } >/dev/null && sudo usermod -aG docker \$USER \
+            && sudo docker run --rm hello-world >/dev/null && echo docker ok"
         ;;
     env)
         name=${2:?name}
@@ -152,7 +165,7 @@ case "${1:-}" in
         gcloud compute instances list --format="table(name,zone.basename(),machineType.basename(),status,creationTimestamp)"
         ;;
     *)
-        sed -n '2,27p' "$0"
+        sed -n '2,29p' "$0"
         exit 2
         ;;
 esac

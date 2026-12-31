@@ -1,0 +1,194 @@
+# Lab 08, Tier 1 (steps 7 to 12): every setting the GPU steps use.
+#
+# Each result file of steps 7 to 12 records the config it ran with, so every number traces back
+# to this file. `solution/tier1_config.py` loads it and checks the rules the comparisons depend on
+# (for example, that step 9's run differs from step 7's GSM8K run only in the loss settings).
+#
+# Sized for one A100 40 GB (a2-highgpu-1g), not the brief's H100: every training run is LoRA on
+# Qwen3-1.7B-Base, which fits in 40 GB next to vLLM, where full fine-tuning would not. README.md
+# says why.
+#
+# The [smoke] tables at the end replace settings for `--smoke` runs: tiny random models made on
+# the spot, a few made-up problems, a few steps. They test the code, not the methods.
+
+[models]
+# The model every run starts from, pinned to a commit.
+base = "Qwen/Qwen3-1.7B-Base"
+base_revision = "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+# Step 11's teacher: a stronger open model with the same tokenizer, run in thinking mode.
+teacher = "Qwen/Qwen3-8B"
+teacher_revision = "b968826d9c46dd6066d109eabc6255188de91218"
+
+[data]
+seed = 0
+# TinyZero's Countdown data: 3 or 4 numbers and a target (490,364 rows). A seeded sample of
+# countdown_rows of them is the training pool.
+countdown = "Jiayi-Pan/Countdown-Tasks-3to4"
+countdown_revision = "408f70d177020686d34a56bba5952feb45aaaee4"
+countdown_rows = 10000
+# GSM8K's train split: the GRPO prompts and the teacher's prompts. The evaluation set is Tier 0's
+# 200 problems (problems.json), whose GSM8K half comes from the test split.
+gsm8k = "openai/gsm8k"
+gsm8k_revision = "740312add88f781978c0658806c59bc2815b9866"
+
+[lora]
+# One adapter shape for every training run (GRPO and SFT), on every linear layer.
+rank = 32
+alpha = 64
+
+[grpo]
+# Settings every GRPO run shares unless its [runs.*] table changes them (and the config rules
+# allow only some changes). A rollout is prompts_per_rollout x generations completions; it is
+# split into updates_per_rollout optimizer steps, so every step after the first in a rollout is
+# slightly off-policy and the clipping range matters (step 9's clip-higher does nothing when
+# every rollout gets exactly one optimizer step: the probability ratio is then always 1).
+prompts_per_rollout = 32
+generations = 8
+updates_per_rollout = 4 # 256 completions per rollout, 64 per optimizer step
+micro_batch = 4 # completions per forward and backward pass
+max_completion_length = 1024
+max_prompt_length = 512 # vLLM's context is max_prompt_length + max_completion_length
+temperature = 1.0
+lr = 2e-5 # LoRA; not tuned
+scheduler = "constant"
+beta = 0.0 # no KL penalty, as in Dr. GRPO and DAPO (TRL's default)
+# The original GRPO objective, as R1-Zero used it: each completion's loss is averaged over its
+# own tokens, rewards are divided by their group's standard deviation, symmetric clipping.
+loss_type = "grpo"
+scale_rewards = "group"
+epsilon = 0.2
+epsilon_high = 0.2
+format_weight = 0.1 # total reward = correctness (0 or 1) + 0.1 x format (0 or 1)
+vllm_gpu_memory = 0.35
+save_steps = 20 # a resumable checkpoint; a multiple of updates_per_rollout
+logging_steps = 1
+sample_every = 50 # save every raw completion of the rollout that crosses each 50th step
+snapshot_steps = [] # LoRA adapters saved at these steps, for later evaluation
+
+[runs.countdown]
+# Step 7, first part: R1-Zero in miniature on TinyZero's task.
+task = "countdown"
+start = "base"
+steps = 200
+
+[runs.gsm8k]
+# Step 7, second part: the same recipe on GSM8K, from the base model again. This is the "RL
+# model" of steps 10 to 12. The snapshot at step 100 is step 11's like-for-like comparison.
+task = "gsm8k"
+start = "base"
+steps = 200
+snapshot_steps = [100]
+
+[runs.gsm8k_fixed]
+# Step 9: runs.gsm8k with Dr. GRPO's loss normalization (a constant denominator instead of each
+# completion's length, and no division by the group's standard deviation) and DAPO's
+# clip-higher. Nothing else may differ.
+task = "gsm8k"
+start = "base"
+steps = 200
+loss_type = "dr_grpo"
+scale_rewards = "none"
+epsilon_high = 0.28
+
+[runs.distill_rl]
+# Step 11: 100 GRPO steps on top of the distilled model, with runs.gsm8k's settings. Only the
+# starting point and the number of steps may differ.
+task = "gsm8k"
+start = "distill"
+steps = 100
+
+[traces]
+# Step 11: reasoning traces from the teacher, made on the GPU machine. The brief's datasets
+# (s1K-1.1, OpenThoughts3) have traces far longer than this tier's 1,024-token budget
+# (results/step11_trace_lengths.json); the s1K-1.1 pin below is for that measurement.
+teacher_prompts = 3000 # GSM8K train questions the teacher answers, one sample each
+keep = 1500 # traces kept for SFT, in prompt order
+min_keep = 1000 # stop if fewer pass the filters
+temperature = 0.6 # Qwen3's recommended settings for thinking mode
+top_p = 0.95
+top_k = 20
+max_tokens = 1536 # the teacher's limit; longer replies are dropped
+vllm_gpu_memory = 0.85
+max_model_len = 2048
+s1k = "simplescaling/s1K-1.1"
+s1k_revision = "96c411f1fe4c49d20f0e2a1565f61e1a28b0b84d"
+
+[sft]
+# Step 11: LoRA SFT of the base model on the traces. A kept trace (prompt and reply) is at most
+# max_prompt_length + max_completion_length tokens, which max_length matches.
+epochs = 3
+lr = 1e-4
+batch_size = 16 # sequences per optimizer step
+micro_batch = 4
+max_length = 1536
+warmup = 0.03
+scheduler = "cosine"
+save_steps = 50
+logging_steps = 5
+
+[eval]
+# The same prompts, decoding and answer extraction for every model (Tier 0's 200 problems in this
+# tier's prompt format). Greedy: one reply per problem. Samples: step 10's pass@k, n per problem.
+max_tokens = 1024
+max_model_len = 2048 # room for a prompt of up to 1,024 tokens (some MATH-500 problems are long)
+vllm_gpu_memory = 0.85
+samples = 64
+sample_temperature = 0.6
+sample_top_p = 0.95
+
+[harbor]
+# Step 12: concurrent Harbor trials, and the vLLM server they call.
+concurrency = 8
+port = 8000
+vllm_gpu_memory = 0.85
+
+# --- smoke runs (--smoke): tiny random models ------------------------------------------------
+
+[smoke.data]
+countdown_rows = 16
+
+[smoke.grpo]
+prompts_per_rollout = 2
+generations = 4
+updates_per_rollout = 2
+micro_batch = 2
+max_completion_length = 16
+max_prompt_length = 300 # the tiny models have 512 positions
+save_steps = 2
+sample_every = 2
+
+[smoke.runs.countdown]
+steps = 4
+
+[smoke.runs.gsm8k]
+steps = 4
+snapshot_steps = [2]
+
+[smoke.runs.gsm8k_fixed]
+steps = 4
+
+[smoke.runs.distill_rl]
+steps = 2
+
+[smoke.traces]
+teacher_prompts = 6
+keep = 6
+min_keep = 0 # a random teacher's traces never pass; smoke runs use made-up traces instead
+max_tokens = 16
+max_model_len = 256
+
+[smoke.sft]
+epochs = 1
+batch_size = 4
+micro_batch = 2
+max_length = 320
+save_steps = 1
+logging_steps = 1
+
+[smoke.eval]
+max_tokens = 16
+max_model_len = 256
+samples = 4
+
+[smoke.harbor]
+concurrency = 2
