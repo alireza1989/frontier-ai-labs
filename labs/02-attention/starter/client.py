@@ -7,7 +7,10 @@ vLLM serves an OpenAI-compatible API. These endpoints are used, as vLLM 0.36.0 d
   ids give exact prompt lengths with no tokenizer on the client
   (vllm/entrypoints/openai/completion/protocol.py).
 - POST /v1/chat/completions with messages and `chat_template_kwargs` (step 6;
-  vllm/entrypoints/openai/chat_completion/protocol.py).
+  vllm/entrypoints/openai/chat_completion/protocol.py). When the last message is the
+  assistant's (RULER's answer prefix), `continue_final_message` makes the model continue it.
+  Qwen3's chat template renders a final assistant message after the same empty think block
+  that its non-thinking generation prompt adds, so thinking stays off.
 - POST /tokenize with messages: how many tokens a chat prompt is, counted by the server's own
   tokenizer and chat template (vllm/entrypoints/serve/tokenize/protocol.py). It is on by
   default.
@@ -143,6 +146,19 @@ def stream_completion(
     return out
 
 
+def _chat_options(body: dict, messages: list[dict], chat_kwargs: dict | None) -> dict:
+    """Chat options shared by /v1/chat/completions and /tokenize. If the last message is the
+    assistant's, the model continues it (an answer prefix) instead of starting a new turn."""
+    if messages and messages[-1]["role"] == "assistant":
+        body["add_generation_prompt"] = False
+        body["continue_final_message"] = True
+    else:
+        body["add_generation_prompt"] = True
+    if chat_kwargs:
+        body["chat_template_kwargs"] = chat_kwargs
+    return body
+
+
 def chat(
     base_url: str,
     model: str,
@@ -159,8 +175,7 @@ def chat(
         "temperature": 0.0,
         "seed": 0,
     }
-    if chat_kwargs:
-        body["chat_template_kwargs"] = chat_kwargs
+    _chat_options(body, messages, chat_kwargs)
     data = post_json(base_url, "/v1/chat/completions", body, timeout)
     return {"text": data["choices"][0]["message"].get("content") or "", "usage": data["usage"]}
 
@@ -168,9 +183,7 @@ def chat(
 def count_chat_tokens(
     base_url: str, model: str, messages: list[dict], chat_kwargs: dict | None = None
 ) -> int:
-    """How many tokens these messages are as a prompt, with the chat template and the
-    generation prompt, counted by the server."""
-    body = {"model": model, "messages": messages, "add_generation_prompt": True}
-    if chat_kwargs:
-        body["chat_template_kwargs"] = chat_kwargs
+    """How many tokens these messages are as a prompt, with the chat template (and the
+    generation prompt, or the open assistant turn), counted by the server."""
+    body = _chat_options({"model": model, "messages": messages}, messages, chat_kwargs)
     return post_json(base_url, "/tokenize", body)["count"]

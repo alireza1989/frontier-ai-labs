@@ -7,7 +7,8 @@ and step6_effective_context.json and, at each context length, compares Kimi-Line
 Qwen3-8B:
 
 - throughput: maximum concurrency, decode speed of one request, and decode speed with the
-  cache full (step 4), as Kimi-Linear / Qwen3-8B ratios;
+  cache full (step 4), as Kimi-Linear / Qwen3-8B ratios, both with the same KV cache dtype
+  (BF16, the only one Kimi-Linear can use in vLLM 0.36.0 on an H100);
 - recall: accuracy on each benchmark (step 6), as Kimi-Linear minus Qwen3-8B in points, and
   each model's effective context.
 
@@ -31,15 +32,20 @@ THROUGHPUT = ("max_concurrency", "decode_tok_s_single", "decode_tok_s_full")
 def compare(step4: dict, step6: dict | None) -> dict:
     """The hybrid against the dense model at each length: throughput ratios from step 4 and
     accuracy differences from step 6, plus the lists of where the hybrid is ahead or behind."""
-    # One row per (model, length): the FP8-cache row where there is one (step 4's default).
-    by: dict[tuple[str, int], dict] = {}
-    for r in sorted(step4["rows"], key=lambda r: r.get("kv_cache_dtype") != "fp8", reverse=True):
-        by[(r["model"], r["max_model_len"])] = r
-    lengths = sorted({L for (_, L) in by})
+    # Both models are compared with the same KV cache dtype: BF16 ("auto") where both have it,
+    # which on an H100 is the only one Kimi-Linear can use, else FP8.
+    rows = {
+        (r["model"], r["max_model_len"], r.get("kv_cache_dtype", "fp8")): r for r in step4["rows"]
+    }
+    lengths = sorted({L for (_, L, _) in rows})
     throughput = []
     for L in lengths:
-        q, k = by.get((QWEN.key, L)), by.get((KIMI.key, L))
-        row = {"length": L}
+        kv = next(
+            (d for d in ("auto", "fp8") if (QWEN.key, L, d) in rows and (KIMI.key, L, d) in rows),
+            None,
+        )
+        q, k = rows.get((QWEN.key, L, kv)), rows.get((KIMI.key, L, kv))
+        row = {"length": L, "kv_cache_dtype": kv}
         for name in THROUGHPUT:
             qv, kv = (q or {}).get(name), (k or {}).get(name)
             row[name] = {"qwen": qv, "kimi": kv, "ratio": kv / qv if qv and kv else None}

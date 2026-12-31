@@ -26,8 +26,19 @@ What the startup log says, and where vLLM 0.36.0 writes it:
   has groups for its attention layers and for its linear-attention state), and N is C x L. With
   the extensible KV cache (on by default on CUDA) the line can appear twice: once as planned,
   once after warmup with the final size. The last one counts.
-- "Using X attention backend" (vllm/platforms/cuda.py) and "Using X MLA prefill backend"
-  (vllm/v1/attention/backends/mla/prefill/selector.py): which kernels run attention.
+- "Extended KV cache to N blocks (X GiB)" (vllm/v1/worker/extensible_kv_cache.py): the
+  memory the KV cache finally got, after warmup and CUDA graph capture. It is smaller than the
+  planned "Available" figure; the difference went to activations and CUDA graphs. "X GiB kept
+  for transient activations" (same file) and "Graph capturing finished in S secs, took X GiB"
+  (vllm/v1/worker/gpu/model_runner.py) say where.
+- For a hybrid: "Setting attention block size to N tokens to ensure that attention page size
+  is >= mamba page size" and "Padding mamba page size by P%" (vllm/platforms/interface.py), and
+  "kv cache group sizes (...)" (vllm/v1/core/kv_cache_utils.py). vLLM gives the attention
+  layers and the linear-attention state one page size and one pool of blocks, so a session's
+  attention cache is rounded up to whole blocks of N tokens, and the state is padded to fit.
+- "Backends selected for <model>": a table of the kernel each kind of layer runs
+  (vllm/model_executor/model_loader/utils.py), and "Using X MLA prefill backend"
+  (vllm/v1/attention/backends/mla/prefill/selector.py).
 
 Source: https://github.com/vllm-project/vllm/tree/v0.36.0 (commit 770a0d5)
 """
@@ -81,7 +92,16 @@ _CAPACITY = re.compile(
     r"KV cache size: ([\d,]+) tokens, Maximum concurrency for ([\d,]+) tokens per request: "
     r"([\d.]+)x"
 )
-_BACKEND = re.compile(r"Using (\S+) attention backend")
+_FINAL_KV = re.compile(r"Extended KV cache to (\d+) blocks \(([\d.]+) GiB\)")
+_TRANSIENT = re.compile(r"([\d.]+) GiB kept for transient activations")
+_GRAPHS = re.compile(r"Graph capturing finished in [\d.]+ secs, took ([\d.]+) GiB")
+_ATTN_BLOCK = re.compile(r"Setting attention block size to (\d+) tokens")
+_MAMBA_PAD = re.compile(r"Padding mamba page size by ([\d.]+)%")
+_GROUPS = re.compile(r"kv cache group sizes \(([\d, ]+)\)")
+# One row of the "Backends selected" table: layer kind | count | backend | modules
+_BACKEND_ROW = re.compile(
+    r"\]\s+(attention|linear|moe|\w+)\s+\|\s+(\d+)\s+\|\s+(.+?)\s+\|\s+(.+)$", re.M
+)
 _MLA_PREFILL = re.compile(r"Using (\S+) MLA prefill backend")
 
 
@@ -93,14 +113,38 @@ def parse_startup(text: str) -> dict:
         found = list(pattern.finditer(text))
         return found[-1] if found else None
 
-    load, available, capacity = last(_LOAD), last(_AVAILABLE), last(_CAPACITY)
+    def num(pattern: re.Pattern, group: int = 1, kind=float):
+        found = last(pattern)
+        return kind(found.group(group).replace(",", "")) if found else None
+
+    groups = last(_GROUPS)
+    backends = [
+        {
+            "layer": m.group(1),
+            "count": int(m.group(2)),
+            "backend": m.group(3).strip(),
+            "modules": m.group(4).strip()[:120],
+        }
+        for m in _BACKEND_ROW.finditer(text)
+        if m.group(1) != "layer"
+    ]
     return {
-        "model_load_gib": float(load.group(1)) if load else None,
-        "available_kv_gib": float(available.group(1)) if available else None,
-        "kv_cache_tokens": int(capacity.group(1).replace(",", "")) if capacity else None,
-        "concurrency_tokens": int(capacity.group(2).replace(",", "")) if capacity else None,
-        "max_concurrency": float(capacity.group(3)) if capacity else None,
-        "attention_backends": sorted({m.group(1).rstrip(".,") for m in _BACKEND.finditer(text)}),
+        "model_load_gib": num(_LOAD),
+        "available_kv_gib": num(_AVAILABLE),
+        "final_kv_blocks": num(_FINAL_KV, 1, int),
+        "final_kv_gib": num(_FINAL_KV, 2),
+        "transient_gib": num(_TRANSIENT),
+        "cuda_graphs_gib": num(_GRAPHS),
+        "kv_cache_tokens": num(_CAPACITY, 1, int),
+        "concurrency_tokens": num(_CAPACITY, 2, int),
+        "max_concurrency": num(_CAPACITY, 3),
+        "attention_block_tokens": num(_ATTN_BLOCK, 1, int),
+        "mamba_page_padding_pct": num(_MAMBA_PAD),
+        "kv_cache_group_block_sizes": (
+            [int(x) for x in groups.group(1).split(",")] if groups else None
+        ),
+        "backends": backends,
+        "attention_backends": sorted({b["backend"] for b in backends if b["layer"] == "attention"}),
         "mla_prefill_backends": sorted(
             {m.group(1).rstrip(".,") for m in _MLA_PREFILL.finditer(text)}
         ),

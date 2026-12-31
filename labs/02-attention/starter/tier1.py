@@ -69,6 +69,7 @@ class Model:
     calc_revision: str
     weight_bytes: int  # bytes per parameter in step 2's weight estimate: 2 BF16, 1 FP8
     args: tuple[str, ...] = ()  # extra `vllm serve` arguments
+    step4_kv_dtypes: tuple[str, ...] = ("fp8", "auto")  # KV cache dtypes step 4 serves it with
     chat_kwargs: dict = field(default_factory=dict, hash=False, compare=False)
 
 
@@ -104,6 +105,17 @@ KIMI = Model(
     calc_revision=KIMI_REVISION,
     weight_bytes=1,
     args=("--tokenizer", KIMI_REPO, "--tokenizer-revision", KIMI_REVISION, "--trust-remote-code"),
+    # BF16 cache only: on an H100, vLLM 0.36.0 can't run Kimi-Linear with an FP8 KV cache. Its
+    # fused MLA prefill asserts that a plain FP8 cache comes with an FP8 prefill query
+    # ("Kimi-K3 fp8 KV cache requires an fp8 prefill query", `_forward_prefill_fused` in
+    # vllm/models/kimi_k3/nvidia/mla.py), and the query is FP8 only if
+    # --attention-config '{"use_prefill_query_quantization": true}' is set *and*
+    # `backend_supports_prefill_query_quantization()` (vllm/model_executor/layers/attention/
+    # mla_attention.py) says yes, which needs compute capability 10.x (Blackwell) and a
+    # FlashInfer, TRT-LLM ragged or TokenSpeed prefill backend. An H100 is 9.0 and used the
+    # FLASH_ATTN prefill backend, so the flag the error message suggests would not help. The
+    # smoke run of 31 December 2026 hit this assertion. See NOTES.md.
+    step4_kv_dtypes=("auto",),
 )
 
 MODELS = (QWEN, KIMI)
@@ -117,10 +129,10 @@ CONTEXTS = (8192,) if SMALL else (8192, 32768, 131072)
 # (vllm/config/cache.py); 0.90 is set so the share is explicit.
 GPU_UTIL = 0.90
 
-# Step 4 serves with an FP8 KV cache, the cache step 2's headline prediction used (6 and 53
-# sessions of 128k). Step 6 measures recall with the cache in the model's own dtype ("auto",
-# BF16), so an FP8 cache with no calibrated scales doesn't blur the recall comparison.
-STEP4_KV_DTYPE = "fp8"
+# Step 4 serves both models with a BF16 KV cache ("auto", the model's own dtype), the one cache
+# both can use on an H100, and Qwen3-8B also with an FP8 cache, the cache step 2's headline
+# prediction used (Model.step4_kv_dtypes). Step 6 measures recall with a BF16 cache, so an FP8
+# cache with no calibrated scales doesn't blur the recall comparison.
 STEP6_KV_DTYPE = "auto"
 
 

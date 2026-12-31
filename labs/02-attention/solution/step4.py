@@ -2,7 +2,9 @@
 concurrency at 8k, 32k and 128k tokens of context.
 
 Run with ./run.sh step4 on a Linux machine with one H100 (80 GB). For each model and each
-context length L it starts vLLM with `--max-model-len L` and an FP8 KV cache (serve.py), and:
+context length L it starts vLLM with `--max-model-len L` (serve.py), once per KV cache dtype the
+model has in tier1.Model.step4_kv_dtypes: BF16 for both models, and FP8 as well for Qwen3-8B
+(vLLM 0.36.0 can't run Kimi-Linear with an FP8 cache on an H100; see tier1.py). Then it:
 
 1. records what the startup log says: the weights' memory, the memory left for the KV cache,
    the cache size in tokens and the maximum concurrency for requests of L tokens;
@@ -15,11 +17,10 @@ after a spot machine was taken back, the same command carries on with the next o
 that fails to start is reported and skipped; the run goes on with the others, and a rerun tries
 it again. At the end, step4_serving.json has the table and step4_serving.png the chart.
 
-  ./run.sh step4                              both models, every length
+  ./run.sh step4                              both models, every length, each model's dtypes
   ./run.sh step4 --model kimi-linear          one model
   ./run.sh step4 --context 8192               one length
-  ./run.sh step4 --kv-cache-dtype auto        a BF16 KV cache instead of FP8, if FP8 fails for
-                                              a model (its files get their own names)
+  ./run.sh step4 --kv-cache-dtype auto        one KV cache dtype only (auto is BF16)
 """
 
 from __future__ import annotations
@@ -40,7 +41,6 @@ from .tier1 import (
     MODELS,
     OUT,
     SMALL,
-    STEP4_KV_DTYPE,
     done,
     length_axis,
     load,
@@ -59,8 +59,19 @@ def kv_label(kv_dtype: str) -> str:
     return "bf16" if kv_dtype == "auto" else kv_dtype
 
 
-def path_for(model_key: str, max_len: int, kv_dtype: str = STEP4_KV_DTYPE) -> Path:
+def path_for(model_key: str, max_len: int, kv_dtype: str) -> Path:
     return DIR / f"{model_key}-{max_len}-{kv_label(kv_dtype)}.json"
+
+
+def same_lengths(records: dict[tuple[str, int, str], dict]) -> bool:
+    """The brief's check: both models measured at the same context lengths, with the same KV
+    cache dtype. True if some dtype has both models, and at every dtype both models have, both
+    were measured at every length in CONTEXTS."""
+    keys = {m.key for m in MODELS}
+    shared = [kv for kv in ("fp8", "auto") if {k for (k, _, d) in records if d == kv} == keys]
+    return bool(shared) and all(
+        (k, L, kv) in records for kv in shared for k in keys for L in CONTEXTS
+    )
 
 
 def measure(server: Server) -> dict:
@@ -161,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--model", choices=sorted(BY_KEY), action="append")
     parser.add_argument("--context", type=int, action="append")
-    parser.add_argument("--kv-cache-dtype", choices=["fp8", "auto"], default=STEP4_KV_DTYPE)
+    parser.add_argument("--kv-cache-dtype", choices=["fp8", "auto"])
     args = parser.parse_args(argv)
     models = [BY_KEY[k] for k in args.model] if args.model else list(MODELS)
     contexts = args.context or list(CONTEXTS)
@@ -174,22 +185,27 @@ def main(argv: list[str] | None = None) -> int:
         write_result(archs_path, {"step": "step4", "architectures": archs})
 
     failures = []
-    for model in models:
-        for max_len in contexts:
-            path = path_for(model.key, max_len, args.kv_cache_dtype)
-            if done(path):
-                continue
-            cfg = ServerConfig(model, max_len, args.kv_cache_dtype)
-            try:
-                with Server(cfg) as server:
-                    rec = measure(server)
-            except Exception as err:  # any failure: report it and go on with the next server
-                traceback.print_exc()
-                failures.append({"server": cfg.label(), "error": str(err)})
-                print(f"  {cfg.label()} failed: {err}; going on with the next one", flush=True)
-                continue
-            write_result(path, {"step": "step4", **rec})
-            print(f"  wrote {path}", flush=True)
+    plan = [
+        (model, kv, max_len)
+        for model in models
+        for kv in ([args.kv_cache_dtype] if args.kv_cache_dtype else model.step4_kv_dtypes)
+        for max_len in contexts
+    ]
+    for model, kv, max_len in plan:
+        path = path_for(model.key, max_len, kv)
+        if done(path):
+            continue
+        cfg = ServerConfig(model, max_len, kv)
+        try:
+            with Server(cfg) as server:
+                rec = measure(server)
+        except Exception as err:  # any failure: report it and go on with the next server
+            traceback.print_exc()
+            failures.append({"server": cfg.label(), "error": str(err)})
+            print(f"  {cfg.label()} failed: {err}; going on with the next one", flush=True)
+            continue
+        write_result(path, {"step": "step4", **rec})
+        print(f"  wrote {path}", flush=True)
 
     records = {}
     for model in MODELS:
@@ -207,11 +223,14 @@ def main(argv: list[str] | None = None) -> int:
     # are measured at the same context lengths. The load test adds one: at every length the
     # startup log's number of requests really ran at once, with no preemption.
     archs = load(archs_path)["architectures"]
-    lengths = {m.key: sorted({L for (k, L, _) in records if k == m.key}) for m in MODELS}
+    lengths = {
+        f"{m.key}/{kv_label(kv)}": sorted({L for (k, L, d) in records if k == m.key and d == kv})
+        for m in MODELS
+        for kv in m.step4_kv_dtypes
+    }
     checks = {
         "hybrid_supported": bool(archs.get("KimiLinearForCausalLM")),
-        "same_lengths_for_both": len({tuple(v) for v in lengths.values()}) == 1
-        and all(lengths.values()),
+        "same_lengths_for_both": same_lengths(records),
         "all_ran_at_once_everywhere": all(r["all_ran_at_once"] for r in table["rows"]),
     }
     print(
@@ -240,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
         {
             "step": "step4",
             "contexts": list(CONTEXTS),
-            "kv_cache_dtype_default": STEP4_KV_DTYPE,
+            "kv_cache_dtypes": {m.key: list(m.step4_kv_dtypes) for m in MODELS},
             "load_output_tokens": LOAD_OUT,
             "max_load": MAX_LOAD,
             "architectures": archs,

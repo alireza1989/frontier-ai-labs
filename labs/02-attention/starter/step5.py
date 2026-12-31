@@ -8,7 +8,7 @@ on a laptop after the results are copied back. It needs the network once, for th
 configs and parameter counts (cached afterwards).
 
 For every server, at the same GPU memory share (0.90) and the same cache dtype, it compares
-vLLM's "maximum concurrency for L tokens per request" with three predictions:
+vLLM's "maximum concurrency for L tokens per request" with these predictions:
 
 1. The calculator as step 2 built it: the memory vLLM may use (0.90 x the GPU's total memory
    as CUDA reports it, recorded before each server started) minus the weights at step 2's
@@ -17,9 +17,21 @@ vLLM's "maximum concurrency for L tokens per request" with three predictions:
    10% of vLLM's number.
 2. The same with the weights' memory vLLM measured ("Model loading took X GiB"), to show how
    much of any gap is the weight estimate.
-3. vLLM's own "Available KV cache memory" divided by what one session keeps. This leaves out
-   everything but the per-session formula, so a gap here is in how vLLM lays out the cache
-   (blocks, the hybrid's shared pages), not in the memory budget.
+3. The memory vLLM finally gave the KV cache ("Extended KV cache to N blocks (X GiB)", after
+   warmup; the planned "Available KV cache memory" if that line is missing) divided by what
+   one session keeps. This leaves out everything but the per-session formula, so a gap here
+   is in how vLLM lays out the cache, not in the memory budget. For a hybrid vLLM gives the
+   attention cache and the linear-attention state one page size: it rounds the attention block
+   up to thousands of tokens and pads the state's page (serve.py), so at short contexts a
+   session holds noticeably more than the formula says.
+
+4. For a hybrid, the same as 3 with the session laid out the way vLLM lays it out
+   (`vllm_layout_session_bytes`, from the block size in the log). If this matches vLLM, the
+   per-session formula is right and the layout explains the rest.
+
+Each row also splits vLLM's budget into the weights, the KV cache and the rest (activations,
+CUDA graphs and memory outside PyTorch), and gives the bytes vLLM spends per session (its
+final KV memory divided by its maximum concurrency) next to the calculator's.
 
 Writes step5_calculator_check.json and step5_calculator_vs_vllm.png.
 """
@@ -65,6 +77,33 @@ def predict(
     raise NotImplementedError("TODO: write predict, see its docstring")
 
 
+def vllm_layout_session_bytes(
+    spec: kv_calc.KVSpec, max_len: int, cache_bytes: int, attention_block: int | None
+) -> int | None:
+    """What one session of a hybrid model holds in vLLM 0.36.0's cache layout, or None for a
+    model with no linear-attention layers (or when the log gave no attention block size).
+
+    vLLM puts the attention layers and the linear-attention layers in groups of the same number
+    of layers, the smaller of the two counts (`_get_kv_cache_groups_uniform_page_size` in
+    vllm/v1/core/kv_cache_planning.py; for Kimi-Linear 7, so its 20 KDA layers fill 3 groups
+    with one empty slot). Every layer's page has the same size: `attention_block` tokens of
+    attention cache, the size vLLM picked so a page also holds one layer's recurrent state
+    (padded up to it). One block is one page in each layer of a group. A session of max_len
+    tokens holds ceil(max_len / attention_block) blocks of the attention group and one block of
+    each linear-attention group (prefix caching off).
+    """
+    n_linear = spec.layers - spec.cache_layers
+    if not n_linear or not attention_block:
+        return None
+    group = min(spec.cache_layers, n_linear)
+    if max(spec.cache_layers, n_linear) < 1.5 * group:
+        group = max(spec.cache_layers, n_linear)
+    page = attention_block * spec.elems_per_token_per_layer * cache_bytes
+    blocks = -(-max_len // attention_block) * -(-spec.cache_layers // group)
+    blocks += -(-n_linear // group)
+    return blocks * group * page
+
+
 def server_records(out: Path = OUT) -> list[dict]:
     """The server records of steps 4 and 6 that exist, oldest step first."""
     records = []
@@ -103,9 +142,15 @@ def compare(record: dict, spec: kv_calc.KVSpec, params: int, weight_bytes_per_pa
     measured_w = startup["model_load_gib"] * GiB if startup["model_load_gib"] else None
     with_weights = predict(spec, budget, measured_w, max_len, cache_bytes) if measured_w else None
     vllm_c, vllm_tokens = startup["max_concurrency"], startup["kv_cache_tokens"]
-    formula_only = None
-    if startup["available_kv_gib"] is not None:
-        formula_only = startup["available_kv_gib"] * GiB / calc["session_bytes"]
+    kv_gib = startup.get("final_kv_gib") or startup["available_kv_gib"]
+    kv_bytes = kv_gib * GiB if kv_gib is not None else None
+    formula_only = kv_bytes / calc["session_bytes"] if kv_bytes is not None else None
+    vllm_session = kv_bytes / vllm_c if kv_bytes is not None and vllm_c else None
+    layout = vllm_layout_session_bytes(
+        spec, max_len, cache_bytes, startup.get("attention_block_tokens")
+    )
+    with_layout = kv_bytes / layout if layout and kv_bytes is not None else None
+    other = budget - measured_w - kv_bytes if measured_w and kv_bytes is not None else None
 
     def ratio(x):
         return x / vllm_c - 1 if x is not None and vllm_c else None
@@ -126,6 +171,22 @@ def compare(record: dict, spec: kv_calc.KVSpec, params: int, weight_bytes_per_pa
         "vllm_available_kv_bytes": (
             startup["available_kv_gib"] * GiB if startup["available_kv_gib"] is not None else None
         ),
+        "vllm_final_kv_bytes": (
+            startup["final_kv_gib"] * GiB if startup.get("final_kv_gib") is not None else None
+        ),
+        "kv_bytes_used_for_formula_only": kv_bytes,
+        "budget_other_bytes": other,
+        "vllm_transient_bytes": (startup.get("transient_gib") or 0) * GiB or None,
+        "vllm_cuda_graphs_bytes": (startup.get("cuda_graphs_gib") or 0) * GiB or None,
+        "vllm_bytes_per_session": vllm_session,
+        "session_bytes_ratio_vllm_to_calculator": (
+            vllm_session / calc["session_bytes"] if vllm_session else None
+        ),
+        "attention_block_tokens": startup.get("attention_block_tokens"),
+        "kv_cache_group_block_sizes": startup.get("kv_cache_group_block_sizes"),
+        "layout_session_bytes": layout,
+        "concurrency_with_vllm_layout": with_layout,
+        "error_with_vllm_layout": ratio(with_layout),
         "calculator": calc,
         "vllm_max_concurrency": vllm_c,
         "vllm_kv_cache_tokens": vllm_tokens,
@@ -220,13 +281,29 @@ def main(argv: list[str] | None = None) -> int:
 
     print(
         f"{'server':28} {'vLLM conc':>10} {'calculator':>11} {'error':>8} "
-        f"{'w/ vLLM weights':>16} {'formula only':>13}"
+        f"{'w/ vLLM weights':>16} {'formula only':>13} {'vLLM layout':>12}"
     )
     for r in rows:
         print(
             f"{r['server']:28} {r['vllm_max_concurrency']:>10.2f} "
             f"{r['calculator']['concurrency']:>11.2f} {pct(r['error_calculator']):>8} "
-            f"{pct(r['error_with_vllm_weights']):>16} {pct(r['error_formula_only']):>13}"
+            f"{pct(r['error_with_vllm_weights']):>16} {pct(r['error_formula_only']):>13} "
+            f"{pct(r['error_with_vllm_layout']):>12}"
+        )
+    print(
+        f"\n{'server':28} {'budget GiB':>10} {'weights':>8} {'KV cache':>9} {'other':>6} "
+        f"{'per session: vLLM / calculator':>31}"
+    )
+    for r in rows:
+
+        def gib(x):
+            return f"{x / GiB:.2f}" if x is not None else "-"
+
+        ratio_s = r["session_bytes_ratio_vllm_to_calculator"]
+        print(
+            f"{r['server']:28} {gib(r['budget_bytes']):>10} {gib(r['weights_vllm_bytes']):>8} "
+            f"{gib(r['kv_bytes_used_for_formula_only']):>9} {gib(r['budget_other_bytes']):>6} "
+            f"{(f'{ratio_s:.3f}' if ratio_s else '-'):>31}"
         )
     for key in specs:
         w = next(r for r in rows if r["model"] == key)

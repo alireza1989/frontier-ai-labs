@@ -18,10 +18,14 @@ variable_tracking.py at commit db43f92:
 - vt (variable tracking): a chain "VAR A = 12345", "VAR B = VAR A", ... of five variables
   spread through the noise; the answer is all five names.
 
-Changes from RULER, so nothing needs downloading and every prompt goes through the chat
-endpoint: multivalue uses the noise haystack (RULER uses Paul Graham essays), keys are
-adjective-noun pairs from the short lists below (RULER uses the wonderwords package), the
-answer prefix RULER appends for base models is left out, and vt has no few-shot example.
+RULER appends an answer prefix to the prompt ("The special magic number for <key> mentioned
+in the provided text is"); here it starts the assistant's turn and the model continues it, so
+the chat model answers at once. (The smoke run of 31 December 2026 had no prefix: Qwen3-8B
+spent its 128 tokens on vt explaining its method and never listed the names.) Changes from
+RULER, so nothing needs downloading and every prompt goes through the chat endpoint:
+multivalue uses the noise haystack (RULER uses Paul Graham essays), keys are adjective-noun
+pairs from the short lists below (RULER uses the wonderwords package), and vt has no few-shot
+example.
 Scoring is RULER's `string_match_all`: the share of expected values that appear in the answer,
 ignoring case (scripts/eval/synthetic/constants.py).
 
@@ -62,6 +66,13 @@ NIAH_TEMPLATE = (
     "all the special magic {type_needle_v} for {query} mentioned in the provided text?"
 )
 NEEDLE = "One of the special magic {type_needle_v} for {key} is: {value}."
+# RULER appends these to the prompt so the model's reply starts with the answer. Here they
+# start the assistant's turn, and vLLM continues it (continue_final_message, client.py).
+NIAH_PREFIX = "The special magic {type_needle_v} for {query} mentioned in the provided text are"
+VT_PREFIX = (
+    "Answer: According to the chain(s) of variable assignment in the text above, {num_v} "
+    "variables are assigned the value {query}, they are: "
+)
 VT_TEMPLATE = (
     "Memorize and track the chain(s) of variable assignment hidden in the following text.\n\n"
     "{context}\nQuestion: Find all variables that are assigned the value {query} in the text "
@@ -246,15 +257,19 @@ def ruler_messages(item: Item, n: int) -> list[dict]:
         units = [NOISE] * n
     context = "\n".join(insert(units, item.needles, item.depths))
     if item.task == "vt":
-        return [
-            {"role": "user", "content": VT_TEMPLATE.format(context=context, query=item.question)}
-        ]
-    template, kind = NIAH_TEMPLATE, "numbers"
-    if len(item.answers) == 1:  # RULER's wording for a single answer
-        template = template.replace("Some", "A").replace("are all", "is").replace("are", "is")
-        kind = "number"
-    text = template.format(type_needle_v=kind, context=context, query=item.question)
-    return [{"role": "user", "content": text}]
+        user = VT_TEMPLATE.format(context=context, query=item.question)
+        prefix = VT_PREFIX.format(num_v=len(item.answers), query=item.question)
+    else:
+        template, answer, kind = NIAH_TEMPLATE, NIAH_PREFIX, "numbers"
+        if len(item.answers) == 1:  # RULER's wording for a single answer
+            template, answer = (
+                t.replace("Some", "A").replace("are all", "is").replace("are", "is")
+                for t in (template, answer)
+            )
+            kind = "number"
+        user = template.format(type_needle_v=kind, context=context, query=item.question)
+        prefix = answer.format(type_needle_v=kind, query=item.question)
+    return [{"role": "user", "content": user}, {"role": "assistant", "content": prefix}]
 
 
 # NoLiMa items
