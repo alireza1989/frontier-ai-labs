@@ -17,7 +17,7 @@ Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5
 | Tier 0 | A laptop, plus up to $10 of API credit for the answering step. | $0 to 10, 8 to 10 h |
 | Tier 1 | About $10 of API credit for agentic search. | about $10, 4 to 6 h |
 
-Steps 1, 2 and 4 ran on an M1 Pro with 16 GB. Step 3's committed run and step 5 ran on an M5 Pro with 48 GB; step 5, apart from retrieving the top 5 chunks, it only makes API calls. No GPU is needed. Tier 1 needs API credit only, so the CPU build of torch is always the one it uses on Linux.
+Steps 1, 2 and 4 ran on an M1 Pro with 16 GB. Step 3's committed run and step 5 ran on an M5 Pro with 48 GB; apart from retrieving the top 5 chunks, step 5 only makes API calls. No GPU is needed. Tier 1 needs API credit only, so the CPU build of torch is always the one it uses on Linux.
 
 ## Setup
 
