@@ -13,7 +13,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 - The agent workload is synthetic. The brief asks for traces recorded from my Harbor runs, and I have none yet.
 - The local server runs a 4-bit Qwen3-1.7B, not Qwen3-8B, to fit 16 GB and the two-hour budget.
 - The cost model is checked against the Mac (success criterion 9 holds there, with three fitted parameters) and, in Tier 1, against vLLM and SGLang on an H100.
-- Tier 1 (steps 5 to 8) ran on 31 December 2026 on one rented H100 (2.70 machine-hours, about $17.79). Step 4's bf16 predictions were within 9% of both engines at every batch size before any change; FP8 was up to 28% too optimistic. Neither engine reached its limits at the arrival rates I chose, so goodput does not separate them. EAGLE-3 still paid at 64 requests in flight, the highest concurrency tried.
+- Tier 1 (steps 5 to 8) ran on 31 December 2026 on one rented H100 (2.70 machine-hours, about $17.79). Step 4's bf16 predictions were within 9.4% of both engines at every batch size before any change; FP8 was up to 28% too optimistic. Neither engine reached its limits at the arrival rates I chose, so goodput does not separate them. EAGLE-3 still paid at 64 requests in flight, the highest concurrency tried.
 - Tier 2 is not written and waits in `gpu/BACKLOG.md`. No step of this lab calls a paid API.
 
 ## Hardware
@@ -282,7 +282,7 @@ Which engine wins, and why (success criterion 10): at these loads, neither on go
 
 Check: Run vLLM's `vllm bench serve` (or one script of your own) against both engines so the load generator is identical; only the server changes.
 
-I used one script of my own, `loadgen.py`: both engines got the same requests from the same code, and only the server command changed. Step 8 compares the client's timing with each engine's own inter-token latency from `/metrics`: the engine's figure is between 0.4% lower and 7.7% higher than the client's, so the Python client kept up. I did not also run `vllm bench serve`.
+I used one script of my own, `loadgen.py`: both engines got the same requests from the same code, and only the server command changed. In every one of the 16 runs, the client's mean time between tokens equals each engine's own mean inter-token latency from `/metrics` within 0.07%, over the same number of token gaps, so the Python client kept up with both engines. I did not also run `vllm bench serve`.
 
 Results: `results/step5_engines.json` and `step5_engines.png`; every run in `results/step5/<engine>/` (gzipped, see Results).
 
@@ -301,7 +301,7 @@ Starting from step 5's vLLM setup, the step changes one knob at a time and repla
 
 vLLM 0.36.0 no longer quantizes a bf16 checkpoint with plain `--quantization fp8` (see NOTES.md). Neither engine has scales for the FP8 KV cache in this checkpoint, so both use 1.0; I do not check what that does to the answers. The step picked the highest of step 5's rates at which the baseline met both targets for 90% of requests, which was the highest rate of each: 12 requests per second and 2 sessions per second. Both repeats ran on the same server with different token ids.
 
-Each cell gives the two repeats (one value when they agree to the digits shown). The last column lists the metrics whose change of the mean was larger than the run-to-run spread, with the change against the baseline; the rows are in the order `analysis.rank_knobs` ranked them.
+Each cell gives the two repeats (one value when they agree to the digits shown). The last column lists the metrics whose change of the mean was larger than the run-to-run spread and at least 1%, with the change against the baseline; the rows are in the order `analysis.rank_knobs` ranked them. Changes under 1% that were also beyond the spread are listed below each table.
 
 Unique prompts, 12 requests per second:
 
@@ -311,7 +311,9 @@ Unique prompts, 12 requests per second:
 | FP8 weights | 32.2 to 32.4 ms | 374 to 377 ms | 7.45 to 7.46 ms | 14.9 ms | 210 to 211 ms | 100% | TPOT p99 −40%, TPOT p50 −36%, TTFT p99 −30%, TTFT p50 −26%, goodput +3% |
 | FP8 KV cache | 46.4 to 50.9 ms | 508 to 2,924 ms | 12.91 to 13.24 ms | 26.5 to 51.1 ms | 253 to 3,072 ms | 88.5% and 100% | TPOT p50 +12%, TTFT p50 +12% |
 | chunk 2,048 | 43.4 to 43.7 ms | 584 to 587 ms | 11.43 to 11.44 ms | 22.7 to 22.9 ms | 81 to 114 ms | 100% | TTFT p99 +9%, TPOT p99 −8%, TPOT p50 −2% |
-| prefix cache off | 43.0 to 43.9 ms | 536 to 538 ms | 11.67 to 11.71 ms | 25.1 ms | 274 to 289 ms | 100% | goodput and throughput, both by less than 0.1% |
+| prefix cache off | 43.0 to 43.9 ms | 536 to 538 ms | 11.67 to 11.71 ms | 25.1 ms | 274 to 289 ms | 100% | none of 1% or more |
+
+Under 1% and beyond the spread: chunk 2,048, goodput and output throughput +0.09%; FP8 KV cache, output throughput −0.14%; prefix cache off, goodput and output throughput −0.02%.
 
 Agent trace, 2 sessions per second:
 
@@ -322,6 +324,8 @@ Agent trace, 2 sessions per second:
 | FP8 weights | 39.7 to 39.8 ms | 93 to 94 ms | 9.62 to 9.63 ms | 13.6 to 13.7 ms | 76 ms | 100% | 0.89 | TPOT p50 −31%, TPOT p99 −27%, TTFT p99 −24%, TTFT p50 −20% |
 | FP8 KV cache | 42.5 to 42.6 ms | 107 to 118 ms | 10.92 to 10.96 ms | 14.5 ms | 83 to 85 ms | 99.8% and 100% | 0.89 | TPOT p99 −22%, TPOT p50 −21%, TTFT p50 −14% |
 | chunk 2,048 | 48.9 to 49.1 ms | 126 to 130 ms | 13.79 to 13.88 ms | 18.6 ms | 67 to 68 ms | 100% | 0.89 | TTFT p99 +5%, TTFT p50 −1% |
+
+Under 1% and beyond the spread: FP8 weights, goodput and output throughput +0.24% and share of prompt tokens from cache +0.09%; FP8 KV cache, output throughput +0.03% and share from cache +0.09%; chunk 2,048, goodput and output throughput +0.001%.
 
 Which knob mattered most:
 
@@ -334,7 +338,7 @@ What surprised me:
 - **The FP8 KV cache helped the agent trace and hurt the unique one.** On the agent trace, decodes read long contexts and the new part of each prompt is short, and halving the KV bytes cut TPOT by 21%. On the unique trace, TPOT rose by 12% and TTFT by 12%. The unique trace has long new prompts that must be prefilled and written into the cache. My guess is that the cost is on that side, in writing or attending over an FP8 cache during prefill, or that vLLM chose a different attention kernel for an FP8 cache; the server logs that would say which kernel it chose were not kept, so I can't tell.
 - **One repeat of the FP8 KV cache run had a 3-second stall.** About 32 seconds into the first unique repeat, every running request waited about 3.07 s at once. That one event explains the 2.9 s p99 TTFT and the 88.5% share in that repeat. The second repeat on the same server had no such stall. An engine-wide pause on first use of something (a kernel compiled late, for example) would look like this; I have not confirmed it.
 - **The FP8 KV cache doubled the KV pool**, from 422,912 to 849,920 tokens, which none of these traces needed.
-- **Two repeats on one server agree very closely**, often to the third digit, so the spread is tiny. Then the check flags changes too small to matter: "prefix cache off" moved goodput on the unique trace by less than 0.1%, which is beyond a spread of almost zero. I read the sizes of the changes as well as the flags. A spread from separate server starts, or from more repeats, would be a fairer yardstick.
+- **Two repeats on one server agree very closely**, often to the third digit, so the spread is tiny. Then the check flags changes too small to matter, such as the goodput changes of 0.001% to 0.24% listed under the tables, which are beyond a spread of almost zero. I read the sizes of the changes as well as the flags. A spread from separate server starts, or from more repeats, would be a fairer measure of run-to-run noise.
 
 Check: Change one knob per run and repeat each run at least twice; a knob that moves results less than the run-to-run spread did not matter.
 
@@ -351,7 +355,7 @@ vLLM ran with no drafter, with the EAGLE-3 drafter `RedHatAI/Qwen3-8B-speculator
 - **chat**: the first question of each of the 80 in MT-Bench (`HuggingFaceH4/mt_bench_prompts`, pinned to a commit), up to 512 output tokens. The answers are new text.
 - **edit**: six of this lab's own Tier 0 files, each with the request to return the file with one comment added, up to 1,600 output tokens. The answer copies the prompt.
 
-At each concurrency the step sent max(16, 2 × concurrency) requests, twice. Speedup is the no-drafter median TPOT over the drafter's, mean of the two repeats. "Does not pay" means even the drafter's slowest repeat was not faster than the baseline's fastest. Throughput is output tokens per second of wall time; answers differ in length between configurations on the chat set, so throughput there is less comparable than TPOT.
+At each concurrency the step sent max(16, 2 × concurrency) requests, twice, in a closed loop. The concurrency is the most requests in flight: as the last requests of a measurement finish, fewer are left running (at 64, the 128 requests run as about two rounds, and the second round thins out as answers finish). Speedup is the no-drafter median TPOT over the drafter's, mean of the two repeats. "Does not pay" means even the drafter's slowest repeat was not faster than the baseline's fastest. Throughput is output tokens per second of wall time; answers differ in length between configurations on the chat set, so throughput there is less comparable than TPOT.
 
 | Chat, in flight | No drafter: TPOT, tok/s | EAGLE-3: TPOT, tok/s, speedup | n-gram: TPOT, tok/s, speedup |
 |---|---|---|---|
@@ -382,7 +386,7 @@ What it shows (success criterion 11):
 - **On edit, n-gram is the best of the three**: 5.10× at one request in flight and still 3.75× at 64, because the answer copies the prompt and prompt lookup finds it. This is the agent case that rewrites files, and here speculation multiplied throughput as well as cutting TPOT (20,051 against 5,341 tokens per second at 64).
 - **Without a drafter, TPOT barely grows with load**: from 6.75 ms at one request to 7.95 ms at 64 on chat. Decode is memory-bound, so a bigger batch is nearly free, and that is why speculative decoding, which spends spare compute, keeps paying at 64.
 
-What surprised me: with greedy decoding a drafter should not change the answer, but only 30% (EAGLE-3) and 28% (n-gram) of chat answers were identical to the no-drafter run. Edit answers were all identical. Then I compared the no-drafter run with itself: its two repeats gave identical chat answers for 94% and 100% of requests at 1 and 4 in flight, but only 38 to 55% at 8 to 64. So vLLM's greedy chat answers already change with the batch they run in, and the 30% says nothing on its own about the drafters. The likely cause is floating-point results that depend on batch shape, which tips near-ties between tokens; I did not test that.
+What surprised me: with greedy decoding a drafter should not change the answer, but in vLLM 0.36.0 both did change chat answers. Over all concurrencies, 30% (EAGLE-3) and 28% (n-gram) of chat answers were identical to the no-drafter run of the same repeat. Edit answers were identical in every configuration at every concurrency. The no-drafter run is not perfectly repeatable either: its two repeats gave identical chat answers for 38 to 55% of requests at 8 to 64 in flight, so at those concurrencies the drafters' 12 to 38% is hard to separate from the baseline's own variation. But at 1 and 4 in flight the no-drafter run repeated itself for 94% and 100% of chat answers, while EAGLE-3 matched it for only 31% at both, and n-gram for 31% and 25%. There the drafters changed greedy answers well beyond the baseline's variation. My guess at the cause is that the pass that verifies several drafted tokens at once computes slightly different floating-point results from a one-token decode step, which tips near-ties between tokens; I did not test that. I also did not test whether the drafters change the distribution of answers when sampling, which is what "lossless" promises; this run used greedy decoding only.
 
 Check: For EAGLE-3 on Qwen3-8B, a drafter such as RedHatAI/Qwen3-8B-speculator.eagle3 works with vLLM's `--speculative-config '{"method": "eagle3", "model": "...", "num_speculative_tokens": 3}'`. Use `"method": "ngram"` for prompt lookup.
 
@@ -421,7 +425,7 @@ The result file has every batch (1, 2, 4, ..., 256 at 1,000 tokens and 1 to 32 a
 
 How step 4's model did, before any change:
 
-- **bf16: within 9% at every batch size and both contexts, on both engines.** The model's errors run from −9% to +5% on vLLM and −8% to +5% on SGLang. Success criterion 9 (within 25% across batch sizes) holds for bf16 with the assumptions I wrote down before measuring.
+- **bf16: within 9.4% at every batch size and both contexts, on both engines.** The model's errors run from −9.4% to +4.9% on vLLM and −8.4% to +4.8% on SGLang. Success criterion 9 (within 25% across batch sizes) holds for bf16 with the assumptions I wrote down before measuring.
 - **FP8 weights: too optimistic by up to 26% (vLLM) and 28% (SGLang)**, worst at small batches. That is where the worst errors before the fit, 25.7% and 27.5%, come from. At batch 1 and 1,000 tokens, FP8 takes 0.66 of bf16's time on vLLM (4.54 against 6.84 ms) where the model, which halves the weight bytes, says 0.55 (3.38 against 6.20 ms).
 
 The fix: I changed two parameters, fitted for each engine on the nine bf16 points at 1,000 tokens.
@@ -437,10 +441,10 @@ Why these two: for a memory-bound decode step, time = bytes read / (bandwidth ×
 What the fit still gets wrong, and is not fixed:
 
 - **The cost of long contexts is overestimated.** At batch 32, going from 1,000 to 8,000 tokens added 10.72 ms on vLLM (8.56 to 19.28 ms) and 10.75 ms on SGLang, where the fitted model adds 12.63 and 13.03 ms. So after the fit the 8,000-token points are too high by up to 10% (vLLM) and 12% (SGLang). Reading the KV cache seems to reach more of the bandwidth than reading the weights does. A separate bandwidth share for attention would fix it; I did not add one.
-- **FP8 is still too optimistic, by 11 to 14% on vLLM and 14 to 20% on SGLang at batches 1 to 32 and 1,000 tokens.** The model counts every weight at one byte. vLLM's documentation of online quantization says it quantizes the Linear weights "and optionally its lm_head" (docs/features/quantization/online.md), so the output head, 622 million weights, may stay in bf16. That would add about 0.24 ms per step, which is about 40% of the 0.61 ms that remains at batch 1 on vLLM (my arithmetic from the fitted bandwidth, not a measurement). The rest may be the dynamic quantization of activations before each FP8 matmul, which the roofline does not count. I did not check either in the run.
+- **FP8 is still too optimistic, by 11 to 14% on vLLM and 14 to 20% on SGLang at batches 1 to 32 and 1,000 tokens.** The model counts every weight at one byte. vLLM's documentation of online quantization ("Quantizing the lm_head" in [docs/features/quantization/online.md at v0.36.0](https://github.com/vllm-project/vllm/blob/v0.36.0/docs/features/quantization/online.md)) says the output head is quantized only when a `targets` pattern selects it, so with plain `--quantization fp8_per_tensor`, as here, its 622 million weights stay in bf16. Counted at two bytes, they would add about 0.24 ms per step, which may be about 40% of the 0.61 ms that remains at batch 1 on vLLM; that share is my arithmetic from the fitted bandwidth, not a measurement. I don't know whether SGLang's `--quantization fp8` quantizes its head. The rest may be the dynamic quantization of activations before each FP8 matmul, which the roofline does not count. I did not check either in the run.
 - **KV cache size**: vLLM allocated 422,912 tokens for bf16 where the cost model expects 362,627 (17% more), and 468,480 for FP8 weights against 418,172. SGLang allocated 363,109 and 408,194, within 3% of the model. vLLM leaves less memory in reserve than the model's 2 GiB plus 10%.
 
-Cost per million output tokens, from the measured TPOT, with vLLM and bf16 at 1,000 tokens: $12.52 at batch 1 and $0.152 at batch 256 at the $6.59 an hour I paid. At step 4's example price of $3.00 an hour that is $5.70 and $0.069, against step 4's predictions of $5.17 and $0.066.
+Cost per million output tokens, from the measured TPOT, with vLLM and bf16 at 1,000 tokens: $12.52 at batch 1 and $0.152 at batch 256 at the spot list price of $6.59 an hour. At step 4's example price of $3.00 an hour that is $5.70 and $0.069, against step 4's predictions of $5.17 and $0.066.
 
 Check: Write down which parameter you changed in the cost model and why, so the fix is a reason, not a fudge factor.
 
@@ -450,7 +454,7 @@ Results: `results/step8_cost_model_check.json` and `step8_cost_model_check.png`;
 
 #### The L4 dry run
 
-Before the H100, I ran `FLAB_SMALL=1 ./run.sh tier1` on one L4 (24 GB, 0.45 machine-hours, `results/gpu_runs.json`). It wrote to `outputs/`, so nothing from it is committed. vLLM started and ran. SGLang refused to start with its default memory share on a 24 GB GPU, which left no room for the KV cache, so the dry run now passes `--mem-fraction-static 0.88` to SGLang (only when `FLAB_SMALL=1`). With that, SGLang ran out of GPU memory while starting with Qwen3-8B in bf16, and I stopped the dry run and moved to the H100. So the dry run tested vLLM's path and found the SGLang memory problem, but SGLang's small-size path has never completed on an L4.
+Before the H100, I ran `FLAB_SMALL=1 ./run.sh tier1` on one L4 (24 GB, 0.45 machine-hours, `results/gpu_runs.json`). It wrote to `outputs/`, so nothing from it is committed. vLLM started and ran. SGLang refused to start: its default memory share left no room for the KV cache. SGLang computes that default by setting aside about 1.5 MB of memory per chunked-prefill token for activations (`handle_mem_fraction_static` in [python/sglang/srt/arg_groups/memory_hook.py at v1.0.1](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/srt/arg_groups/memory_hook.py)), and the lab forced a chunk of 8,192 tokens where SGLang's own default on a GPU of that size is 4,096, so the set-aside was about twice SGLang's usual. The dry run then passed `--mem-fraction-static 0.88` to SGLang (only when `FLAB_SMALL=1`), and SGLang ran out of GPU memory while starting with Qwen3-8B in bf16; I stopped the dry run there and moved to the H100. Since then the dry run also uses a 4,096-token chunk (`tier1.CHUNK` when `FLAB_SMALL=1`), which has not been tried. So the dry run tested vLLM's path and found the SGLang memory problem, but SGLang's small-size path has never completed on an L4.
 
 
 ### Tier 2 · Stretch on one 8×H100 node
@@ -463,7 +467,7 @@ Status: not run yet. Needs: one 8×H100 node. Not written.
 
 The course's success criteria for the whole lab.
 
-- [x] Your cost model predicts TPOT within 25% across batch sizes. On the H100 (step 8): with step 4's assumptions unchanged, within 9% for bf16 at every batch size on both engines, but up to 28% off for FP8 weights; after fitting two parameters on nine bf16 points, within 13.7% (vLLM) and 20.1% (SGLang) on the 21 held-out points per engine. On the Mac, for three interpolated batches held out of a three-parameter fit.
+- [x] Your cost model predicts TPOT within 25% across batch sizes. On the H100 (step 8): with step 4's assumptions unchanged, within 9.4% for bf16 at every batch size on both engines, but up to 28% off for FP8 weights; after fitting two parameters on nine bf16 points, within 13.7% (vLLM) and 20.1% (SGLang) on the 21 held-out points per engine. On the Mac, for three interpolated batches held out of a three-parameter fit.
 - [ ] You can say which engine wins on each workload and name the mechanism (prefix reuse, kernels or scheduling). Partly. At the rates I ran, both engines met both targets for every request, so neither wins on goodput. Under the heaviest load vLLM had the lower TPOT and much shorter stalls on the unique trace, and SGLang the lower median TTFT on both; kernels (step 8) and prefix reuse (step 5) are the same within a few percent, so I attribute the difference to scheduling, without having traced it in either engine.
 - [ ] You can show the concurrency at which speculative decoding stops helping. Partly. n-gram speculation never helped on chat (it stops at 1) and still helped 3.75× at 64 on file edits. EAGLE-3 still helped at 64, the highest concurrency I ran (1.67× on chat, 2.59× on edits), so its crossover is beyond the range measured.
 - [ ] Tier 2: you can describe the TTFT/TPOT trade-off of disaggregation with your own numbers. Needs Tier 2.

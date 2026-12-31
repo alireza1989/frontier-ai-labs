@@ -119,9 +119,13 @@ def command(engine: str, knobs: Knobs = BASELINE, port: int | None = None) -> li
         cmd += ["--context-length", str(MAX_MODEL_LEN), "--chunked-prefill-size", str(knobs.chunk)]
         cmd += ["--enable-cache-report", "--enable-metrics", "--random-seed", "0"]
         if SMALL:
-            # SGLang sizes its static memory share by the GPU; on a 24 GB L4 its default (0.41)
-            # leaves no room for Qwen3-8B's KV cache, so the dry run sets it. The H100 runs use
-            # SGLang's own default.
+            # SGLang's default static memory share subtracts about 1.5 MB per chunked-prefill
+            # token for activations (`handle_mem_fraction_static` in
+            # python/sglang/srt/arg_groups/memory_hook.py at v1.0.1). With the 8,192-token chunk
+            # on a 24 GB L4, that default left no room for Qwen3-8B's KV cache, so the dry run
+            # sets the share itself. With 0.88 and an 8,192-token chunk SGLang then ran out of
+            # memory while starting; the dry run now also uses a 4,096-token chunk (tier1.CHUNK),
+            # which has not been tried. The H100 runs use SGLang's own default.
             cmd += ["--mem-fraction-static", "0.88"]
         if not knobs.prefix_caching:
             cmd.append("--disable-radix-cache")

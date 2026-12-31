@@ -225,6 +225,7 @@ def draw(out: dict, path) -> None:
     fig, axes = plot.plt.subplots(
         len(engines), len(CONTEXTS), figsize=(5 * len(CONTEXTS), 3.8 * len(engines)), squeeze=False
     )
+    fig.subplots_adjust(hspace=0.35)
     for i, engine in enumerate(engines):
         for j, c in enumerate(CONTEXTS):
             ax = axes[i][j]

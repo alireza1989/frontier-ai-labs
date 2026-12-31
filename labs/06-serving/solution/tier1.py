@@ -31,9 +31,11 @@ SERVED_NAME = "qwen3-8b"
 # room for about 25,000 tokens of KV cache, so the dry run caps requests at 8,192.
 MAX_MODEL_LEN = 8192 if SMALL else 32768
 # Tokens per engine step for chunked prefill. 8,192 is the default of both engines on an
-# H100 (vLLM's arg_utils.py and SGLang's memory_hook.py, links in engines.py); it is set
-# explicitly so that a dry run on a smaller GPU uses the same value.
-CHUNK = 8192
+# H100 (vLLM's arg_utils.py and SGLang's memory_hook.py, links in engines.py), set explicitly
+# so both engines use it. The dry run on a 24 GB L4 uses 4,096, SGLang's own default there:
+# SGLang sets aside about 1.5 MB of memory per chunk token for activations before it sizes
+# the KV cache, and with 8,192 that left too little on an L4 (see engines.py).
+CHUNK = 4096 if SMALL else 8192
 
 # The targets goodput is counted against, the same as in step 2's simulator.
 TTFT_SLO = 1.0
