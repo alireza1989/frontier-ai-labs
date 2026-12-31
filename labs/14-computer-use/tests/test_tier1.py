@@ -594,3 +594,18 @@ def test_the_vllm_command_pins_the_model_and_sends_no_hidden_sampling_defaults()
     assert json.loads(cmd[cmd.index("--limit-mm-per-prompt") + 1]) == {"image": 5}
     assert tier1.SAMPLING == {"temperature": 0.6, "top_p": 0.95, "top_k": 40}
     assert len(tier1.MODEL_REVISION) == 40 and len(tier1.OSWORLD_COMMIT) == 40
+
+
+def test_the_guest_disk_appears_only_when_fully_unzipped(tmp_path):
+    import zipfile
+
+    step11 = load("step11")
+    archive, target = tmp_path / "Ubuntu.qcow2.zip", tmp_path / "Ubuntu.qcow2"
+    data = b"qcow" * 10_000
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("Ubuntu.qcow2", data)
+    with pytest.raises(RuntimeError):  # a size that does not match leaves no disk behind
+        step11.extract_durably(archive, target, len(data) + 1)
+    assert not target.exists() and not (tmp_path / "Ubuntu.qcow2.partial").exists()
+    step11.extract_durably(archive, target, len(data))
+    assert target.read_bytes() == data

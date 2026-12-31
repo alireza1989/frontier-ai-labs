@@ -56,6 +56,10 @@ GUEST_DISK_URL = (
 GUEST_DISK_SHA256 = "b795b6cd4c69b252c1b4f10150a347795555032501b60fd031751ed09b896712"
 GUEST_DISK_BYTES = 12_273_896_463
 GUEST_DISK = OSWORLD_DIR / "docker_vm_data" / "Ubuntu.qcow2"  # unzipped once by step 11's setup
+# The unzipped disk's size, from the zip's central directory (its ZIP64 extra field). Setup checks
+# it every time: on 31 December 2026 the VM was stopped while the freshly unzipped disk was still
+# being written back, and it came back 2.9 GB short, so the guest's kernel panicked at boot.
+GUEST_DISK_UNZIPPED_BYTES = 24_460_197_888
 DOCKER_IMAGE = (
     "happysixd/osworld-docker@sha256:"
     "0e6497a9295647cf05bf2b2af522fdd79bdeba2737595259cab310a3bcf6baa9"

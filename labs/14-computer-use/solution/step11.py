@@ -35,6 +35,7 @@ import hashlib
 import json
 import os
 import queue
+import shutil
 import subprocess
 import sys
 import threading
@@ -73,6 +74,32 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def extract_durably(archive: Path, target: Path, size: int) -> None:
+    """Unzip the member named like `target` to `target`, so that `target` exists only when every
+    byte is written and flushed to the disk.
+
+    It is written under a temporary name, checked for size, fsynced, then renamed. zipfile
+    checks the member's CRC-32 as it reads. A machine that stops halfway leaves only the
+    temporary file, which the next run overwrites.
+    """
+    # BEGIN SOLUTION
+    partial = target.with_name(target.name + ".partial")
+    with zipfile.ZipFile(archive) as z, z.open(target.name) as src, open(partial, "wb") as dst:
+        shutil.copyfileobj(src, dst, 1 << 24)
+        dst.flush()
+        os.fsync(dst.fileno())
+    if partial.stat().st_size != size:
+        partial.unlink()
+        raise RuntimeError(f"{target.name} unzipped to the wrong size; expected {size} bytes")
+    os.replace(partial, target)
+    fd = os.open(target.parent, os.O_RDONLY)  # make the rename itself durable
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    # END SOLUTION
+
+
 def setup() -> None:
     if not Path("/dev/kvm").exists():
         raise SystemExit(
@@ -99,6 +126,13 @@ def setup() -> None:
         + ["--python", "3.12"]
     )
     disk = tier1.GUEST_DISK
+    if disk.exists() and disk.stat().st_size != tier1.GUEST_DISK_UNZIPPED_BYTES:
+        print(
+            f"{disk} is {disk.stat().st_size} bytes, not {tier1.GUEST_DISK_UNZIPPED_BYTES}: "
+            "unzipping it again",
+            flush=True,
+        )
+        disk.unlink()
     if not disk.exists():
         archive = disk.with_name(disk.name + ".zip")
         archive.parent.mkdir(parents=True, exist_ok=True)
@@ -107,9 +141,9 @@ def setup() -> None:
         print("checking the guest disk's SHA-256 ...", flush=True)
         if sha256(archive) != tier1.GUEST_DISK_SHA256:
             raise SystemExit(f"{archive} does not match the pinned SHA-256; delete it and rerun")
-        with zipfile.ZipFile(archive) as z:
-            z.extract(disk.name, disk.parent)
-        archive.unlink()  # 12 GB the run does not need
+        print("unzipping the guest disk ...", flush=True)
+        extract_durably(archive, disk, tier1.GUEST_DISK_UNZIPPED_BYTES)
+        archive.unlink()  # 12 GB the run does not need, safe to drop once the disk is on disk
     # The unzipped disk is written back to the VM's disk in the background for minutes; wait for
     # that here, so the first container is not created while the disk is busy.
     sh(["sync"])
