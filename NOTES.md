@@ -223,7 +223,7 @@ MiniGrid's goal reward is `1 - 0.9 * (steps taken / max steps)` ([minigrid/minig
 
 ### Lab 04 uses FineWeb-Edu's published annotations as labels (2026-12-27)
 
-The brief has an LLM label a few thousand pages for the quality classifier. That costs money and I haven't approved it, so step 3 trains on the Llama-3-70B scores that FineWeb-Edu published for 58,428 FineWeb pages (label 1 at a score of 3 or more). `./run.sh label` does the brief's version and has not run; `gpu/BACKLOG.md` has the estimate (about $0.09 for 2,000 pages with claude-haiku-5-5).
+The brief has an LLM label a few thousand pages for the quality classifier. That costs money, so by default step 3 trains on the Llama-3-70B scores that FineWeb-Edu published for 58,428 FineWeb pages (label 1 at a score of 3 or more). `./run.sh label` is the brief's step with my own 0 to 5 prompt; it ran on 29 December 2026 for $0.18 (see the lab README); `gpu/BACKLOG.md` has the estimate (about $0.09 for 2,000 pages with claude-haiku-5-5).
 
 ### Lab 04's twins are 17.1 M parameters and 48 M tokens, with a 16 k tokenizer (2026-12-27)
 
@@ -318,6 +318,14 @@ Each lab is its own uv project, so lab 11 holds its own copy of lab 10's loop (e
 
 `inspect_evals/xstest` loads `walledai/XSTest`, which is a gated dataset on the Hugging Face Hub, so step 1's over-refusal eval stops with `DatasetNotFoundError` until the account has access (the same kind of gate as Gemma in lab 20). I did not request it, because the request is in my account's name. `strong_reject` has 313 prompts and `sycophancy` 4,882, so step 1 defaults to 100 samples each; `FLAB_EVAL_LIMIT` changes that. Inspect's default judge for these evals is an OpenAI model, so the code always passes the judge explicitly. The reward-hacking task is my own (one wrong test in a small `parse_duration` task); the brief leaves the task open. The monitor sees the transcript text, not hidden reasoning.
 
+### Lab 17's product-list task asks for less than its gold query returns (2026-12-29)
+
+One easy task template in `labs/17-world-models/solution/sqlworld.py` asks "List the {category} products that cost more than {price}, most expensive first", and its gold query returns `name, price`. The question never asks for the price, so an agent that returns only names fails the exact match. All 9 easy held-out tasks the real agent did not get right every time in step 4 use this template. The fix is to ask for "the names and prices", but that changes the tasks, and step 4 would have to run again (about $0.21), so I have left it for now. Step 4 should also record each episode's final query and number of turns, which would have shown this directly.
+
+### Terminal-Bench on Apple silicon needs Rosetta in Docker (2026-12-30)
+
+Terminal-Bench 2's task images are x86_64. On an Apple silicon Mac, Docker Desktop runs them under QEMU by default, and there `uv python install`, which Harbor runs to install mini-swe-agent in the container, crashed with a segmentation fault. Turning on "Use Rosetta for x86_64/amd64 emulation on Apple Silicon" in Docker Desktop fixed it; that needs Rosetta 2 installed on macOS first (`softwareupdate --install-rosetta`), or Docker Desktop fails to start with an internal virtualization error. Labs 10, 11 and 12 run these images.
+
 ### API and GPU budgets for the rest of the course (2026-12-29)
 
 The API budget for everything left is $250 in all, including the $125 below. It covers Phase 2's paid steps, lab 13's agentic search and, if there is room, the Tier 1 of labs 11 to 13. The per-lab shares and the $5-per-run rule below stay. Development runs use `anthropic/claude-haiku-5-5`, a cheap current Claude model ([$0.10 per million input tokens, $0.50 per million output tokens for prompts under 100,000 tokens](https://platform.claude.com/docs/en/models/haiku-5-5/overview), read on 29 December 2026), and `openai/gpt-5.4-mini` where a lab needs a second model family or a vision model.
@@ -327,6 +335,10 @@ The GPU budget for Phase 3 is $1,500, with $2,000 as a hard limit, on Google Clo
 ### Hosted model calls and the cost they record (2026-12-29)
 
 From 29 December my hosted model calls go through an OpenAI-compatible gateway set up on my machine only. The code in this repo calls the provider directly through LiteLLM, as a reader would. The gateway setup is meant to send the same requests, including LiteLLM's dropping of parameters a model does not take, but I have not run the committed code against a provider directly. The cost a result file records is the provider's list price for the tokens each call used, from LiteLLM's price table, not an invoice.
+
+Lab 08's step 6 calls the Anthropic SDK through rlms, not LiteLLM. Its client reached the gateway through the SDK's base URL setting, and its cost is the token counts times the prices given in `FLAB_PRICE_IN` and `FLAB_PRICE_OUT`, not LiteLLM's table.
+
+Lab 09's step 3 calls the OpenAI SDK directly. Its client was sent to the gateway by my machine's setup, since the code gives it no base URL, and its cost is the token counts times `FLAB_PRICE_IN` and `FLAB_PRICE_OUT`. It used `gpt-4o-mini` and `gpt-4.1-mini` rather than the `openai/gpt-5.4-mini` planned above, because the calibration samples at temperature 0.7 and LiteLLM only passes a temperature to the GPT-5 family when reasoning is off (see the lab README).
 
 LiteLLM 1.115.0 fetches its price table from its GitHub main branch when it is imported and uses that if the fetch works (`load_model_cost_map_for_import` in `litellm_core_utils/get_model_cost_map.py`), so a cost or a model's `supports_sampling_params` flag can come from a newer table than the pinned version's. Setting `LITELLM_LOCAL_MODEL_COST_MAP=True` makes it use the bundled table. The labs don't set it yet; for the models used so far the two tables agree.
 
@@ -422,7 +434,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 
 ## Open questions and known gaps
 
-- The Tier 0 steps of lab 04 (steps 1 to 5, with free labels) and lab 16 (steps 1 to 4) are written and have run; lab 04's LLM labelling has not.
+- The Tier 0 steps of lab 04 (steps 1 to 5, with free labels) and lab 16 (steps 1 to 4) are written and have run; lab 04's LLM labelling ran on 29 December 2026 ($0.18).
 - The Tier 0 steps of labs 02, 03, 05 and 07 (steps 1 to 3 in each) and labs 01 and 15 (steps 1 to 4) are written and have run (lab 01's step 2 in CI, on Linux). Every other lab step is `Status: not run yet`.
 - Lab 07 step 1 has no path for a machine without a Mac. The brief suggests TRL's SFTTrainer with LoRA on a free Colab GPU; I haven't written it.
 - Lab 02 steps 1 and 2 skip Llama-3.1-8B. I'm logged in to Hugging Face, but Meta hasn't yet granted my account access to the gated repo (still refused with a 403 on 26 December 2026, checked again after lab 01). Once it does, running both steps again fills in the missing row.
@@ -451,7 +463,7 @@ The task is to reverse a string of 3 to 6 spaced letters. With a reward of 1 onl
 - Lab 04's twins are one seed, and the two corpora differ in source (FineWeb against raw WET text) as well as in filtering, so the loss gap bundles the pipeline, the classifier and the source. A twin on a random 20% of FineWeb would separate them; I haven't run it. HellaSwag is at chance for both twins.
 - Lab 16's twins are one seed and untuned, and the diffusion twin is far behind the AR twin at this size (held-out bound 2.74 nats against 1.62, GPT-2 perplexity of samples about 117 against 26). I have not tried a longer run or a larger model, so I do not know how much of the gap closes with scale. The held-out loss on the first 256 validation windows (used for the curves) is lower than on the first 1,000 (used for the final numbers) for both twins, for a reason I did not pin down.
 - Lab 16 step 3 has no blind judge; its scores come from GPT-2 and I read a few examples myself. Step 4's names are single made-up tokens, so it tests a cleaner form of the reversal curse than names that a tokenizer splits.
-- Lab 04's classifier labels are FineWeb-Edu's free annotations; the LLM labelling (`./run.sh label`) is written, tested against a fake model and not run. Lab 04's timings were measured with other applications holding several GB of swap, and step 1's seconds leave out the first download of the FineWeb shard.
+- Lab 04's classifier labels are FineWeb-Edu's free annotations; the LLM labelling (`./run.sh label`) ran on 29 December 2026 with claude-haiku-5-5 for $0.18; step 4 still uses the selection made with the annotations, and the 2,000-label comparison is in the lab README. Lab 04's timings were measured with other applications holding several GB of swap, and step 1's seconds leave out the first download of the FineWeb shard.
 
 ### Lab 13: corpus, size and the Qwen3 embedding run (2026-12-26)
 

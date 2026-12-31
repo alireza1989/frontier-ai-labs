@@ -1,7 +1,7 @@
 """Step 9: compare parsers and route pages between them.
 
-Status: the small parser (MinerU 4.5.0, local, free) ran; the large model is not run yet and
-needs an API key.
+Status: the small parser (MinerU 4.5.0, local, free) and the large model (claude-haiku-5-5)
+ran on 29 December 2026.
 
     ./run.sh step9 --check          free: checks the scoring and routing code with stub parsers
     ./run.sh step9 --small-only     free: MinerU on every page, field accuracy and seconds per page
@@ -30,12 +30,30 @@ from . import docs
 OUT = results_dir(__package__)
 
 
+MINERU_TIMEOUT_S = 300
+TIMED_OUT: list[str] = []
+
+
 def mineru_text(page: Path) -> str:
+    """MinerU's text for one page, or "" if it hangs. On 29 December 2026 mineru-kit stopped
+    on one page for 94 minutes using no CPU (it looked like a deadlock, by `ps` and `sample`).
+    A page it cannot read counts as a small-parser miss, which routing sends to the large model."""
     with tempfile.TemporaryDirectory() as tmp:
-        subprocess.run(
-            ["mineru-kit", "parse", str(page), "-o", tmp], check=True, capture_output=True
-        )
+        try:
+            subprocess.run(
+                ["mineru-kit", "parse", str(page), "-o", tmp],
+                check=True,
+                capture_output=True,
+                timeout=MINERU_TIMEOUT_S,
+            )
+        except subprocess.TimeoutExpired:
+            print(f"mineru-kit timed out on {page.name} after {MINERU_TIMEOUT_S} s", flush=True)
+            TIMED_OUT.append(page.name)
+            return ""
         return "\n".join(p.read_text() for p in sorted(Path(tmp).rglob("*.md")))
+
+
+LARGE_COSTS: dict[str, float | None] = {}  # page name -> dollars, as litellm prices the call
 
 
 def vision_fields(model: str, page: Path, kind: str) -> dict:
@@ -54,8 +72,12 @@ def vision_fields(model: str, page: Path, kind: str) -> dict:
                 ],
             }
         ],
-        max_tokens=200,
+        max_tokens=1000,  # room for thinking, which some models do by default before answering
     )
+    try:
+        LARGE_COSTS[page.name] = litellm.completion_cost(completion_response=r)
+    except Exception:  # an unpriced model
+        LARGE_COSTS[page.name] = None
     text = r.choices[0].message.content
     try:
         return json.loads(text[text.index("{") : text.rindex("}") + 1])
@@ -137,7 +159,12 @@ def main() -> None:
     large = lambda p: vision_fields(a.large, page(p), kinds[p])  # noqa: E731
     ids = [t["id"] for t in truth]
     res = {"small": {p: small(p) for p in ids}, "large": {p: large(p) for p in ids}}
-    routed = docs.route(ids, lambda p: res["small"][p], lambda p: res["large"][p], kinds)
+    costs = list(LARGE_COSTS.values())
+    large_cost = None if None in costs else sum(costs)
+    per_page = None if large_cost is None else large_cost / len(ids)
+    routed = docs.route(
+        ids, lambda p: res["small"][p], lambda p: res["large"][p], kinds, 0.0, per_page or 0.0
+    )
     write_result(
         OUT / "step9_parsers.json",
         {
@@ -146,6 +173,10 @@ def main() -> None:
             "routed_score": score(routed["predictions"], truth),
             "pages_to_large": routed["pages_to_large"],
             "large_model": a.large,
+            "large_cost_usd_all_pages": large_cost,
+            "large_cost_per_page_usd": per_page,
+            "routed_cost_usd_at_that_rate": None if per_page is None else routed["cost_usd"],
+            "small_pages_timed_out": TIMED_OUT,
         },
     )
 

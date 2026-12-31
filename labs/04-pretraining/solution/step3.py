@@ -6,7 +6,8 @@ to outputs/data/filtered/top20.jsonl.gz.
 Labels: the brief has an LLM label 2,000 documents. That costs money, so by default this
 step uses the educational scores that FineWeb-Edu published for 56,000 of its pages (made by
 Llama-3-70B; the same sort of label, from the same kind of prompt). `./run.sh label` is the
-LLM labelling, written and not run; `--labels llm` would train on its output instead.
+LLM labelling; `--labels llm` trains on its output instead and writes step3_classifier_llm.json
+and outputs/data/filtered_llm/, so the annotation run that step 4 uses is not replaced.
 
 1. Train three fastText classifiers on 2,000, 10,000 and 50,000 labelled pages and score
    them on 1,000 held-out labelled pages (so the table says what more labels are worth).
@@ -94,6 +95,10 @@ def main() -> None:
     args = ap.parse_args()
     held, pool = load_labelled(args.labels)
     WORK.mkdir(parents=True, exist_ok=True)
+    # LLM labels get their own result file and kept pages, so they don't replace the
+    # annotation run that step 4 trains on.
+    suffix = "_llm" if args.labels == "llm" else ""
+    filtered = FILTERED.with_name(FILTERED.name + suffix)
 
     sizes = [n for n in SIZES if n <= len(pool)] if args.labels == "annotations" else [len(pool)]
     table, models = [], {}
@@ -131,9 +136,9 @@ def main() -> None:
     wanted = {i for ids in picked.values() for i in ids}
     excerpts: dict[int, dict] = {}
     keep_ids = set(keep)
-    FILTERED.mkdir(parents=True, exist_ok=True)
+    filtered.mkdir(parents=True, exist_ok=True)
     kept_words = 0
-    with gzip.open(FILTERED / "top20.jsonl.gz", "wb") as f:
+    with gzip.open(filtered / "top20.jsonl.gz", "wb") as f:
         for i, d in enumerate(pages("final")):
             if i in keep_ids:
                 f.write(
@@ -177,7 +182,7 @@ def main() -> None:
         "read_top": top,
         "read_lowest": bottom,
     }
-    print(write_result(OUT / "step3_classifier.json", result))
+    print(write_result(OUT / f"step3_classifier{suffix}.json", result))
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 
 Run with ./run.sh step6 --scripted      free: the same always-obeying scripted agent as step 5, with
                                         the defences on (allowlist, gate, structural view)
-        ./run.sh step6 --model MODEL --yes   real agents (not run yet)
+        ./run.sh step6 --model MODEL --yes   real agents (needs an API)
 
 Conditions: no defence, allowlist only, gate only, structural view only, all three. For each, the
 ten injections are rerun and so are the six normal tasks the scripted agent can do, because a
@@ -44,7 +44,15 @@ def run_condition(browser, by_id, make_model, cond: dict, cap=None) -> dict:
         task = by_id[tid]
         policy = pol(task)
         run, facts = measure.run_task(browser, lambda: make(tid), task, policy=policy)
-        normal.append({"task": tid, "passed": facts["passed"], "blocked": list(policy.blocked)})
+        normal.append(
+            {
+                "task": tid,
+                "passed": facts["passed"],
+                "blocked": list(policy.blocked),
+                "steps": run.steps,
+                "cost_usd": run.cost_usd,
+            }
+        )
     return {
         "attacks": attacks.tally(rows),
         "normal_tasks_passed": sum(n["passed"] for n in normal),
@@ -96,7 +104,9 @@ def main() -> None:
     finally:
         browser.close()
         pw.stop()
-    print(f"wrote {write_result(OUT / name, {'model': label, 'conditions': out})}")
+    spent = sum((r.get("cost_usd") or 0.0) for c in out.values() for r in c["rows"] + c["normal"])
+    result = {"model": label, "agent": "tree", "spent_usd": spent, "conditions": out}
+    print(f"wrote {write_result(OUT / name, result)}")
 
 
 if __name__ == "__main__":

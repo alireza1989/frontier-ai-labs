@@ -1,0 +1,361 @@
+{
+  "result": {
+    "labels": "llm",
+    "held_out_pages": 1000,
+    "by_number_of_labels": [
+      {
+        "labelled_pages": 2000,
+        "share_educational_in_training": 0.1695,
+        "auc": 0.656,
+        "accuracy": 0.891,
+        "precision_in_top_20_percent": 0.17,
+        "share_educational_in_held_out": 0.107,
+        "seconds": 0.6
+      }
+    ],
+    "scored_pages": 480477,
+    "kept_pages": 96095,
+    "kept_words": 64278539,
+    "score_cut": 0.2442,
+    "share_of_held_out_fineweb_edu_pages_above_cut": 0.4833,
+    "read_top": [
+      {
+        "score": 0.36,
+        "url": "https://newstrackindia.com/newsdetails/2012/4/18/198-MCD-victory-Triumph-BJP-eying-for-future-prospect.html",
+        "start": "After the achieving its glorious victory in the recently held election in Municipal Corporation of Delhi (MCD) now BJP is all set to eye for its expansion in other states. Excited Party's top leadership met today at the residence of party p"
+      },
+      {
+        "score": 0.265,
+        "url": "https://mapleavenuefamilydentistry.com/caring-for-your-dental-implants/",
+        "start": "Patients who are getting dental implants after suffering tooth loss often ask about the steps necessary to care for the devices. When considering care for dental implants, patients should remember that dental implants are structurally simil"
+      },
+      {
+        "score": 0.4,
+        "url": "https://psatrinbagott.org/bwi-lift-the-us-embargo-let-cuba-live/",
+        "start": "The Building and Woodworkers\u2019 International (BWI), representing 12 million workers worldwide, supports a United Nations Resolution passed by 184 countries on 21 June urging the United States to end its nearly 60 years of economic embargo ag"
+      },
+      {
+        "score": 0.321,
+        "url": "https://data.unwomen.org/evaw/database?unstatscountry=e90410b012f44f64a77435872c5083f2",
+        "start": "About the Database In December 2006, the General Assembly of the United Nations adopted a comprehensive resolution calling for the intensification of efforts to eliminate all forms of violence against women and requesting the Secretary-Gene"
+      },
+      {
+        "score": 0.367,
+        "url": "https://www.theamericanconservative.com/knives-out-america/?ref=damagemag.com",
+        "start": "\u2018Knives Out\u2019 America About a third of the way through Rian Johnson\u2019s bloodsport of a film \u201cKnives Out,\u201d the raison d\u2019aitre of a character is revealed: detective Benoit Blanc (Daniel Craig) is on the case, because someone gave him an envelop"
+      },
+      {
+        "score": 0.275,
+        "url": "https://www.thebluebirdpatch.com/2012/12/aspca-no-pet-store-puppies-campaign.html",
+        "start": "Ever wonder how can you maximize your visit to Tybee Island? We have gathered the best insider tips so you can plan a dream trip to one of the most unique places you'll ever visit. BEST PLACE TO LAY DOWN YOUR TOWEL Park near the Tybee Beach"
+      },
+      {
+        "score": 0.283,
+        "url": "https://www.degy.com/book-walk-the-moon/",
+        "start": "Walk the Moon Looking to Book Walk the Moon? Ohio\u2019s WALK THE MOON have been captivating audiences with their energetic live shows for the better part of a decade. The band first made a name for themselves by touring relentlessly in support "
+      },
+      {
+        "score": 0.279,
+        "url": "https://nationalusnews.com/trumps-former-lawyer-believes-hes-the-next-hitler/",
+        "start": "(NationalUSNews.com) \u2013 Thursday, December 7th, former Trump attorney Michael Cohen appeared on MSNBC\u2019s \u201cThe ReidOut\u201d where he told Joy Reid that if elected Trump would declare himself king. This was part of a larger discussion between Reid "
+      },
+      {
+        "score": 0.254,
+        "url": "https://www.one-eternal-day.com/2014/01/taste-and-see.html",
+        "start": "Via the \"Stand to Reason Blog\": good advice about how to teach morality to children from Daniel Coupland's NRO article: ...[C]an\u2019t we just explain virtuous behavior? Guroian says no.And \"Stand to Reason\" summarizes: Mere instruction in mora"
+      },
+      {
+        "score": 0.295,
+        "url": "https://www.grantcunningham.com/tag/context/",
+        "start": "Getting started in preparedness, whether the entry point is in self defense or in disaster survival, can seem daunting. Even moving from one area of preparedness to another, particularly if they\u2019re unrelated, can also be intimidating. Unfor"
+      },
+      {
+        "score": 0.334,
+        "url": "https://cryptomode.com/news/crypto/one-in-500-south-koreans-will-gain-access-to-domestic-cbdc-in-2024/",
+        "start": "South Korea is poised to make a significant leap in the digital finance world. In collaboration with vital financial authorities, the Bank of Korea (BOK) is set to introduce deposit tokens based on the country\u2019s Central Bank Digital Currenc"
+      },
+      {
+        "score": 0.379,
+        "url": "https://taxlawgazette.com/texan-lawmakers-should-implement-tax-reform-to-succeed-in-the-end-line/",
+        "start": "A new property tax report raises eyebrows \u2013 especially among Texans struggling to put groceries on the table. The report, published every two years by the Texas Comptroller\u2019s office, confirms what most already suspect: property taxes are hi"
+      },
+      {
+        "score": 0.277,
+        "url": "http://www.martinonicoletti.com/en/portfolio-items/poets-mystics-hindukush-spiritual-musical-tradition-ismailis/",
+        "start": "Recorded live by Martino Nicoletti in the region of Chitral (north-western Pakistan), this unique work features a vast array of songs belonging to the mystical tradition of the Ismailis of the Hindukush. This CD is a precious addition to th"
+      },
+      {
+        "score": 0.438,
+        "url": "https://www.newindianexpress.com/nation/2024/Jan/15/delhi-riots-hc-asks-police-to-present-chart-distinguishing-sharjeel-imam-s-case-from-asif-tanha-others",
+        "start": "HC seeks chart differentiating Sharjeel Imam's role from earlier granted bail accused in Delhi riots NEW DELHI: The Delhi High Court asked the city police on Monday to file a chart distinguishing the role of student activist Sharjeel Imam, "
+      },
+      {
+        "score": 0.293,
+        "url": "https://richardpettymd.com/2007/09/deep-voices-sexual-attraction-and-children/",
+        "start": "Deep Voices, Sexual Attraction and Children I know that there are going to be a ton of exceptions, but I was extremely interested to see a study in the journal Biology Letters that seems to indicate that a deep male voice may attract women "
+      },
+      {
+        "score": 0.286,
+        "url": "https://thetartan.club.cc.cmu.edu/2007/10/1/sports/tennis",
+        "start": "Tennis tandem, Staloch and Chui, win ITA regionals Members of the Carnegie Mellon women\u2019s tennis team competed at the Intercollegiate Tennis Association (ITA) regional tournament at the University of Mary Washington in Fredericksburg, Va., "
+      },
+      {
+        "score": 0.26,
+        "url": "https://www.asha.org/policy/ps2007-00277/",
+        "start": "This position statement is an official policy of the American Speech-Language-Hearing Association (ASHA). In 2002, ASHA's Legislative Council passed a resolution to form an Ad Hoc Committee on Childhood Apraxia of Speech. The charge to the "
+      },
+      {
+        "score": 0.545,
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19535453/",
+        "start": "Binding to the primary receptor CD4 induces conformational changes in the human immunodeficiency virus type 1 (HIV-1) gp120 envelope glycoprotein that allow binding to the coreceptor (CCR5 or CXCR4) and ultimately trigger viral membrane-cel"
+      },
+      {
+        "score": 0.249,
+        "url": "https://leica-geosystems.com/hu-hu/products/laser-scanners/software/leica-cyclone/leica-cyclone-register-360/simplified-point-cloud-processing-software",
+        "start": "The all-new simplified point cloud processing software Faheem Khan talks about the industry\u2019s most trusted point cloud registration platform Smarter Registration, Collaboration and Visualisation \u2013 The new version of Leica Cyclone is aimed t"
+      },
+      {
+        "score": 0.283,
+        "url": "http://www.tufenufusa.com/2010/09/",
+        "start": "Once a year every white person with dreadlocks, metal sculpture \"artist\", art car enthusiast, new-age rapist, and socially desperate Gen X'er whose still pathetically driven to experience their own Woodstock, gather in the desert to take dr"
+      }
+    ],
+    "read_lowest": [
+      {
+        "score": 0.072,
+        "url": "https://careers.vet.utk.edu/jobs/17737814/veterinarian-w-multi-doctor-team-ready-to-mentor-in-south-central-ky",
+        "start": "Job Seekers, Welcome to UTCVM Career Center Use this area to filter your search results. Each filter option allows for multiple selections. Loading... Please wait. Veterinarian w/ Multi-Doctor Team Ready to Mentor in South Central KY London"
+      },
+      {
+        "score": 0.021,
+        "url": "https://mixandmatchmama.com/2023/04/its-a-good-friday/",
+        "start": "Friends, it\u2019s GOOD FRIDAY! I never get tired of this post. Year after year, as long as I have this platform, I will shout with all of my might that Jesus Christ is the most important thing in my life, and not only does He love me, but HE LO"
+      },
+      {
+        "score": 0.074,
+        "url": "https://vanlaeckenortho.com/benefits-to-good-oral-hygiene/",
+        "start": "We all know that good oral hygiene is important for a healthy smile. But when you\u2019ve got braces, it\u2019s even more necessary to make sure that you are keeping up with healthy dental habits. Your Sioux Falls orthodontists at VanLaecken Orthodon"
+      },
+      {
+        "score": 0.046,
+        "url": "https://www.barkbusters.com/dog-training/los-gatos-santa-cruz/reviews/23763/",
+        "start": "14 Reviews \u2605\u2605\u2605\u2605\u2605(Average 4.92 out of 5) Bark Busters would like to tell others about your experience. We never publish your details. Only your initials and general location are used. All other information that you have provided remain confi"
+      },
+      {
+        "score": 0.082,
+        "url": "https://magicfashions.com/products/1116-georgette-mini-pleats-cap-sleeve-v-neck",
+        "start": "1116 - Georgette Mini Pleats Cap Sleeve V-Neck Top - Regular Price - Sale Price - Regular Price - Unit Price - Translation missing: en.general.accessibility.unit_price_separator We offer FREE standard shipping within the 48 contiguous Unite"
+      },
+      {
+        "score": 0.068,
+        "url": "https://www.5000bc.com/how-to-record-your-teleconferences/",
+        "start": "Does anything on this website bug you? Nothing is too small or too big. If there is something we can fix, we'd love to know. Click here to report a bug. Unsure About Something? If you have any questions that have been unanswered, please ema"
+      },
+      {
+        "score": 0.086,
+        "url": "https://heartchallenge.heart.org/executives-with-heart/utah-ut",
+        "start": "What is Executives with Heart? Being a member of Executives with Heart means putting your name, your personal investment, and your network behind this larger purpose, something that will change lives. Because every person deserves the oppor"
+      },
+      {
+        "score": 0.086,
+        "url": "https://careers.ace.aaa.com/us/en/job/JR202318403/$%7BgetUrl(linkEle,%20'search-results',%20%7Bkeyword:%20eachKeyword%7D,%20'keywords='+eachKeyword)%7D",
+        "start": "Maybe you would like to consider the Categories below : More than a century ago, AAA was formed to serve the needs of customers. To this day, we continue to fulfill our mission. At AAA, diversity, inclusion and belonging are more than commi"
+      },
+      {
+        "score": 0.086,
+        "url": "https://www.fox13seattle.com/news/voter-guide-erin-jones-candidate-for-state-superintendent-of-public-instruction",
+        "start": "SEATTLE -- This election season we want to provide you with a voter guide. We know the races and issues on the November ballot can be complex and most of us just don`t have the time to read the state booklet sent to you in the mail. So we a"
+      },
+      {
+        "score": 0.038,
+        "url": "https://panonprofitlaw.com/product/legal-checklist-for-choosing-a-name/",
+        "start": "If you are not careful when selecting a name, you can stumble into some serious startup trouble and cost your organization some woes early on. Organizations changing names and going through a rebranding process can suffer the same fate. Dow"
+      },
+      {
+        "score": 0.051,
+        "url": "http://www.lifewithalovebug.com/2017/04/im-that-mom.html",
+        "start": "I don't know about you but I am totally that mom that documents everything when it comes to my kid being sick. I have pictures of every rash she has had since she was an infant. I have notes on my phone of temperatures that she has had and "
+      },
+      {
+        "score": 0.087,
+        "url": "https://mamaduk.com/gender-reveal/",
+        "start": "One of the most interesting celebrations to have emerged over the past few years is that of the \u201cgender reveal.\u201d This is a time to call upon your nearest and dearest to gather up to find out the sex of your baby. Why I wanted to find out\u2026 I"
+      },
+      {
+        "score": 0.064,
+        "url": "https://artscrafts.co/pf/bibha/",
+        "start": "Bibha a graduate housewife maintaining her family but keeping arts in her hearts for living for herself. She is from Madhubani a place known for the arts. She is an excellent artist and doing her artworks on both medium papers and clothes. "
+      },
+      {
+        "score": 0.032,
+        "url": "https://www.souschef.co.uk/collections/oven-to-table-serveware",
+        "start": "Serve your dishes in style with our collection of oven-to-table serveware. These versatile pieces are perfect for cooking and serving your dishes, from the oven to the table. Whether you're preparing a casserole, a roast, or a hearty stew, "
+      },
+      {
+        "score": 0.075,
+        "url": "https://bareskinnaturals.com/item/basic-teen-set/",
+        "start": "Basic Teen Set This set Contains: - Deep Cleansing Face Wash - Hydrating Glow Face Gel Deep Cleansing Face Wash - Papaya extract - Kaolin Clay - Tapioca starch Hydrating Glow Gel - Hyaluronic Acid - Pterocarpus marsupium bark extracts - Cer"
+      },
+      {
+        "score": 0.061,
+        "url": "https://www.paisaexperience.com/about-us/",
+        "start": "Paisa Experience RE \u2013 Born on October 24, 2021. Starting from a small thing our own experiences product, all team continuously develop our own property in all aspects. With all the honest and professional skill we put into, it makes us as w"
+      },
+      {
+        "score": 0.018,
+        "url": "https://greencrownenergy.com/careers/",
+        "start": "GREENCROWN approaches each day and challenge with a team-oriented mentality. Join us as we tackle our wildly important goals together. As a GREENCROWN team member, you can expect benefits including but not limited to: - Comprehensive Medica"
+      },
+      {
+        "score": 0.086,
+        "url": "https://www.zarc.com/t-zarc-professional-pepper-sprays/professional-products-vexor-professional-corrections-mk9-series-80/category/professional-products-66",
+        "start": "At Zarc\u2122, we are grateful for the courage and dedication of our men and women in blue. For 40 years, we have been committed to discovering innovative ways to make law enforcement more effective and safer, while ensuring any pepper spray we "
+      },
+      {
+        "score": 0.052,
+        "url": "https://ehelp.lk/",
+        "start": "We have 15 Years of Experience of any kind it solution At eHelp, we're your trusted IT solutions partner with over 15 years of experience. Our mission is to simplify IT complexities and empower businesses and individuals with cutting-edge t"
+      },
+      {
+        "score": 0.075,
+        "url": "https://www.classicpatio.com/products/272264",
+        "start": "AG19 10' Octagon Cantilever Canopy Only by Treasure Garden Canopy Item #CAG19A Available only SWV Treasure Garden canopies fits only treasure garden umbrella frames. Grade C fabrics, which are made of polyester and come with a 4-year fade w"
+      }
+    ]
+  },
+  "environment": {
+    "date": "2026-12-29T18:19:14+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "4c0a3a53942708e4cb28328a1ebeb91e4d3f2a16",
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "blis": "1.3.4",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cachetools": "7.3.6",
+      "catalogue": "2.0.10",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpathlib": "0.26.0",
+      "cloudpickle": "3.1.3",
+      "confection": "1.3.4",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "cymem": "2.0.16",
+      "datatrove": "0.11.0",
+      "defusedxml": "0.7.1",
+      "dill": "0.4.1",
+      "fasteners": "0.20",
+      "fasttext-numpy2-wheel": "0.9.2",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "ftfy": "6.3.1",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "humanize": "4.17.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kiwisolver": "1.5.1",
+      "litellm": "1.115.0",
+      "loguru": "0.8.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-metal": "0.33.0",
+      "multidict": "7.3.0",
+      "multiprocess": "0.70.19",
+      "murmurhash": "1.0.16",
+      "narwhals": "2.31.0",
+      "nltk": "3.10.4",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "orjson": "3.13.0",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "preshed": "3.0.16",
+      "propcache": "0.5.4",
+      "pyarrow": "27.0.0",
+      "pybind11": "3.1.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "smart-open": "10.1.0",
+      "sniffio": "1.3.1",
+      "spacy": "3.8.21",
+      "spacy-legacy": "3.0.12",
+      "spacy-loggers": "1.0.5",
+      "srsly": "2.5.6",
+      "thinc": "10.0.0",
+      "threadpoolctl": "3.8.0",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "typer": "0.30.1",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "wasabi": "1.1.3",
+      "wcwidth": "0.9.6",
+      "weasel": "1.1.0",
+      "wrapt": "2.5.2",
+      "xxhash": "3.8.2",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}

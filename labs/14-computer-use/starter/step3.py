@@ -1,7 +1,8 @@
 # Same as solution/step3.py: nothing to write in this file.
 """Step 3: measure the three agents on the 15 tasks, three repeats each.
 
-Status: not run yet. It calls a paid API, and the pixel agent needs a vision model.
+Status: ran on 29 December 2026 with claude-haiku-5-5. It calls a paid API, and the pixel
+agent needs a vision model.
 
     FLAB_PRICE_IN / FLAB_PRICE_OUT   dollars per million tokens of the model, to estimate the cost
     FLAB_MAX_COST                    stop above this many dollars (default 5)
