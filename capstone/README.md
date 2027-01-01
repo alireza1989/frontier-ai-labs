@@ -244,5 +244,5 @@ uv sync
 - **The run stage serves both models in bf16 without a drafter**, so it does not measure whether FP8 or speculative decoding changes the agent's pass rate.
 - **One gate rule**: a fall in TriviaQA, IFEval or the refusal rate. A rise in refusals (over-refusal) is recorded but not gated, and in this run refusals rose by 56 points.
 - **The inspect stage's diff is over residual dimensions**, not sparse-dictionary features, and its evaluation-awareness probe has 20 transcripts. Both probes were perfect for both models, so they compare nothing here.
-- **Lab 11's step 9 (the model swap) is still not written**; the run stage does the same thing for the capstone's models, through its own driver.
+- **The run stage does not reuse lab 11's step 9 (the model swap)**, which ran separately on the same day with Qwen3-Coder-30B-A3B; the run stage swaps in the capstone's own models through its own driver.
 - **CI does not run these tests yet.**
