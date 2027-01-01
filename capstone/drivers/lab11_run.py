@@ -53,12 +53,30 @@ def seconds_of(job: Path) -> dict[str, float]:
     return out
 
 
+def job_seconds(folder: Path) -> float | None:
+    """The job's wall time from Harbor's own record (its result.json's started_at and
+    finished_at), or None if it has none."""
+    from datetime import datetime
+
+    path = folder / "result.json"
+    if not path.exists():
+        return None
+    r = json.loads(path.read_text())
+    if not r.get("started_at") or not r.get("finished_at"):
+        return None
+    start, end = (datetime.fromisoformat(r[k]) for k in ("started_at", "finished_at"))
+    return (end - start).total_seconds()
+
+
 def run_job(name: str, suite: dict) -> tuple[Path, float]:
-    """One Harbor job (lab 11's job_command, with the step cap added); reused if complete."""
+    """One Harbor job (lab 11's job_command, with the step cap added); reused if complete.
+
+    The wall time that the GPU cost is shared over is Harbor's record of the job, so a reused
+    job is charged the same as when it ran (the time measured here is the fallback)."""
     folder = bench.JOBS / name
     if len(list(folder.glob("*/result.json"))) >= len(suite["tasks"]):
         print(f"{name}: results already there, not running again")
-        return folder, 0.0
+        return folder, job_seconds(folder) or 0.0
     cmd = bench.job_command(
         bench.LOOP_AGENT, suite["tasks"], spec["harbor_model"], name, spec["variant"],
         concurrent=spec["concurrent"], path=suite["path"],
@@ -66,7 +84,7 @@ def run_job(name: str, suite: dict) -> tuple[Path, float]:
     cmd += ["--ak", f"max_steps={spec['max_steps']}"]
     t0 = time.perf_counter()
     subprocess.run(cmd, check=True, env={**os.environ, "PYTHONPATH": spec["lab_dir"]})
-    return folder, time.perf_counter() - t0
+    return folder, job_seconds(folder) or time.perf_counter() - t0
 
 
 if spec.get("base_url"):  # the capstone's own server; it needs no key
