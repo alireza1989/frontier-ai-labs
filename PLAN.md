@@ -64,7 +64,7 @@ Deferred on 2026-12-26: GPU steps are written and run together once I have a GPU
 
 Write the Tier 1 and Tier 2 scripts so they run on a rented GPU with one command. Add `gpu/README.md`: which GPU each lab needs, how to set up a fresh box with uv, how to copy results back, and an estimate of GPU-hours per lab taken from the course. Mark every script not run until it has been run. I will run them later, or start a Claude Code session on the GPU box.
 
-Status (31 December 2026): the GPU budget was set on 29 December (NOTES.md), and Tier 1 has been written and run, one lab at a time on rented Google Cloud machines, for every lab with a GPU Tier 1 except lab 14, whose run is in progress. Lab 11's GPU step 9 is not written. No Tier 2 is written. `gpu/README.md` has the machines and what they cost, and `gpu/BACKLOG.md` the status of every GPU step.
+Status (31 December 2026): the GPU budget was set on 29 December (NOTES.md), and Tier 1 has been written and run, each lab on its own rented Google Cloud machines, several at once, for every lab with a GPU Tier 1 except lab 14, whose run is in progress. Lab 11's GPU step 9 is not written. No Tier 2 is written. `gpu/README.md` has the machines and what they cost, and `gpu/BACKLOG.md` the status of every GPU step.
 
 ## Phase 4: capstone
 Scaffold `capstone/` from `spec/capstone.md`: the pipeline that chains the lab code (train, serve, run, inspect), configs, and the model card template. Mark it not run.
