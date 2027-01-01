@@ -183,6 +183,7 @@ class Config:
     compact_at_phase: bool = False  # compact when a phase ends, not when the window fills
     explore_tool: bool = False  # a read-only exploration sub-agent as a second tool
     fixit_hints: bool = False  # error messages get a hint about what to try (step 5)
+    hooks: object | None = None  # a search version's hooks.py module (step 7, meta.HOOKS)
 
 
 @dataclass

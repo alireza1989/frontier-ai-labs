@@ -314,3 +314,57 @@ def test_overfit_compares_the_drop_with_the_band():
 def test_step4_counts_a_gain_only_above_the_band():
     s4 = mod("step4")
     assert s4.counts(8.0, 5.0) and not s4.counts(5.0, 5.0) and not s4.counts(-3.0, 5.0)
+
+
+def test_a_versions_hooks_change_the_prompt_the_output_and_the_finish(loop, scripted, tmp_path):
+    m = mod("meta")
+    folder = tmp_path / "v03"
+    folder.mkdir()
+    (folder / "hooks.py").write_text(
+        "SYSTEM_EXTRA = ' Check your work.'\n"
+        "def shape_output(agent, call, code, out):\n"
+        "    return out.upper()\n"
+        "def may_finish(agent, reply):\n"
+        "    if reply.text == 'not yet':\n"
+        "        return 'keep going'\n"
+    )
+    hooks = m.load_hooks(folder)
+    model = scripted([["echo hi"], "not yet", "done"])
+    agent = loop.Agent(model, loop.LocalShell(tmp_path), loop.Config(hooks=hooks))
+    result = agent.run("task")
+    assert result.finished and result.final_text == "done" and result.steps == 3
+    assert model.seen[0][0]["content"].endswith("Check your work.")
+    assert model.seen[0][0]["content"] == model.seen[2][0]["content"]  # the prefix stays stable
+    assert any(msg["content"].startswith("HI") for msg in model.seen[1] if msg["role"] == "tool")
+    assert {"role": "user", "content": "keep going"} in model.seen[2]
+    assert m.load_hooks(tmp_path) is None  # no hooks.py: the plain harness
+
+
+def test_scoring_saves_traces_and_the_best_version_wins_ties_on_cost(tmp_path):
+    m = mod("meta")
+    job = tmp_path / "job"
+    for i, reward in enumerate([1.0, 0.0]):
+        trial = job / f"task{i}__abc"
+        (trial / "agent").mkdir(parents=True)
+        (trial / "agent" / "trajectory.jsonl").write_text('{"event": "start"}\n')
+        (trial / "result.json").write_text(
+            json.dumps(
+                {
+                    "task_name": f"task{i}",
+                    "trial_name": trial.name,
+                    "verifier_result": {"rewards": {"reward": reward}},
+                    "agent_result": {"metadata": {"stop_reason": "finished", "steps": 3}},
+                }
+            )
+        )
+    search = tmp_path / "search"
+    rows = m.save_traces(m.next_version(search), job)
+    assert [r["solved"] for r in rows] == [True, False]
+    assert (search / "v00" / "traces" / "task1.jsonl").exists()
+    assert json.loads((search / "v00" / "tasks.json").read_text()) == rows
+    for name, rate, cost in (("v00", 0.5, 0.04), ("v01", 0.6, 0.05), ("v02", 0.6, 0.03)):
+        (search / name).mkdir(exist_ok=True)
+        (search / name / "score.json").write_text(
+            json.dumps({"pass_rate": rate, "cost_per_solved_usd_all_trials": cost})
+        )
+    assert m.best(search).name == "v02"

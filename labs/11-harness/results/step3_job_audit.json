@@ -5,7 +5,7 @@
       "claude-haiku-5-5": {
         "usd_per_million_in": 0.1,
         "usd_per_million_out": 0.5,
-        "replies": 5935,
+        "replies": 13130,
         "largest_difference_usd": 3.469446951953614e-18
       },
       "gpt-4o-mini": {
@@ -13,6 +13,9 @@
         "usd_per_million_out": 0.6,
         "replies": 394,
         "largest_difference_usd": 3.2187251995663413e-19
+      },
+      "unknown": {
+        "replies": 0
       }
     },
     "jobs": {
@@ -474,7 +477,163 @@
         "cost_usd": 0.5891527999999999,
         "cost_per_solved_usd": 0.03273071111111111
       },
-      "jobs/sealed-searched": {
+      "jobs/private-b_offload-1": {
+        "trials": 10,
+        "solved": 10,
+        "minutes": 0.7501008333333333,
+        "errors": {},
+        "tool_calls": {
+          "bash": 38
+        },
+        "trials_with_no_recorded_usage": [],
+        "cost_usd_recorded_by_harbor": 0.0148123,
+        "cost_usd_from_agent_logs": 0.0148123,
+        "cost_usd": 0.0148123,
+        "cost_per_solved_usd": 0.00148123
+      },
+      "jobs/private-b_offload-2": {
+        "trials": 10,
+        "solved": 10,
+        "minutes": 0.7285583333333334,
+        "errors": {},
+        "tool_calls": {
+          "bash": 35
+        },
+        "trials_with_no_recorded_usage": [],
+        "cost_usd_recorded_by_harbor": 0.014183199999999998,
+        "cost_usd_from_agent_logs": 0.014183199999999998,
+        "cost_usd": 0.014183199999999998,
+        "cost_per_solved_usd": 0.0014183199999999998
+      },
+      "jobs/private-b_offload-3": {
+        "trials": 10,
+        "solved": 10,
+        "minutes": 0.7008736666666666,
+        "errors": {},
+        "tool_calls": {
+          "bash": 36
+        },
+        "trials_with_no_recorded_usage": [],
+        "cost_usd_recorded_by_harbor": 0.013950700000000002,
+        "cost_usd_from_agent_logs": 0.0139507,
+        "cost_usd": 0.013950700000000002,
+        "cost_per_solved_usd": 0.0013950700000000002
+      },
+      "jobs/private-nop": {
+        "trials": 10,
+        "solved": 0,
+        "minutes": 0.43789338333333333,
+        "errors": {},
+        "tool_calls": {},
+        "trials_with_no_recorded_usage": [
+          "clean-dates",
+          "clean-emails",
+          "clean-names",
+          "log-busiest-minute",
+          "log-level-counts",
+          "log-noisy-ips",
+          "sql-country-averages",
+          "sql-cumulative-revenue",
+          "sql-customer-totals",
+          "sql-customers-without-orders"
+        ],
+        "cost_usd_recorded_by_harbor": 0.0,
+        "cost_usd_from_agent_logs": 0.0,
+        "cost_usd": 0.0,
+        "cost_per_solved_usd": null
+      },
+      "jobs/private-oracle": {
+        "trials": 10,
+        "solved": 10,
+        "minutes": 0.42439295,
+        "errors": {},
+        "tool_calls": {},
+        "trials_with_no_recorded_usage": [
+          "clean-dates",
+          "clean-emails",
+          "clean-names",
+          "log-busiest-minute",
+          "log-level-counts",
+          "log-noisy-ips",
+          "sql-country-averages",
+          "sql-cumulative-revenue",
+          "sql-customer-totals",
+          "sql-customers-without-orders"
+        ],
+        "cost_usd_recorded_by_harbor": 0.0,
+        "cost_usd_from_agent_logs": 0.0,
+        "cost_usd": 0.0,
+        "cost_per_solved_usd": 0.0
+      },
+      "jobs/private-v06-1": {
+        "trials": 10,
+        "solved": 10,
+        "minutes": 1.0779187499999998,
+        "errors": {},
+        "tool_calls": {
+          "bash": 47
+        },
+        "trials_with_no_recorded_usage": [],
+        "cost_usd_recorded_by_harbor": 0.0303547,
+        "cost_usd_from_agent_logs": 0.030354700000000002,
+        "cost_usd": 0.0303547,
+        "cost_per_solved_usd": 0.0030354699999999997
+      },
+      "jobs/private-v06-2": {
+        "trials": 10,
+        "solved": 10,
+        "minutes": 1.0194808499999999,
+        "errors": {},
+        "tool_calls": {
+          "bash": 48
+        },
+        "trials_with_no_recorded_usage": [],
+        "cost_usd_recorded_by_harbor": 0.0279686,
+        "cost_usd_from_agent_logs": 0.0279686,
+        "cost_usd": 0.0279686,
+        "cost_per_solved_usd": 0.00279686
+      },
+      "jobs/private-v06-3": {
+        "trials": 10,
+        "solved": 10,
+        "minutes": 1.0300212333333334,
+        "errors": {},
+        "tool_calls": {
+          "bash": 48
+        },
+        "trials_with_no_recorded_usage": [],
+        "cost_usd_recorded_by_harbor": 0.028639400000000006,
+        "cost_usd_from_agent_logs": 0.028639400000000006,
+        "cost_usd": 0.028639400000000006,
+        "cost_per_solved_usd": 0.0028639400000000006
+      },
+      "jobs/sealed-b_offload": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 25.895671033333333,
+        "errors": {
+          "RuntimeError": [
+            "crack-7z-hash",
+            "feal-linear-cryptanalysis",
+            "fix-ocaml-gc",
+            "query-optimize"
+          ]
+        },
+        "tool_calls": {
+          "bash": 230
+        },
+        "trials_with_no_recorded_usage": [
+          "crack-7z-hash",
+          "feal-linear-cryptanalysis",
+          "fix-ocaml-gc",
+          "query-optimize"
+        ],
+        "cost_usd_recorded_by_harbor": 0.3859775,
+        "cost_usd_from_agent_logs": 0.4235891,
+        "cost_usd": 0.42358909999999994,
+        "cost_per_solved_usd": 0.022294163157894734
+      },
+      "jobs/sealed-v02": {
         "trials": 30,
         "solved": 19,
         "minutes": 26.1012344,
@@ -502,31 +661,27 @@
         "cost_usd": 0.42993959999999987,
         "cost_per_solved_usd": 0.022628399999999993
       },
-      "jobs/sealed-tuned": {
+      "jobs/sealed-v06": {
         "trials": 30,
-        "solved": 19,
-        "minutes": 25.895671033333333,
+        "solved": 16,
+        "minutes": 45.773178916666666,
         "errors": {
-          "RuntimeError": [
+          "AgentTimeoutError": [
             "crack-7z-hash",
-            "feal-linear-cryptanalysis",
-            "fix-ocaml-gc",
-            "query-optimize"
+            "feal-linear-cryptanalysis"
           ]
         },
         "tool_calls": {
-          "bash": 230
+          "bash": 395
         },
         "trials_with_no_recorded_usage": [
           "crack-7z-hash",
-          "feal-linear-cryptanalysis",
-          "fix-ocaml-gc",
-          "query-optimize"
+          "feal-linear-cryptanalysis"
         ],
-        "cost_usd_recorded_by_harbor": 0.3859775,
-        "cost_usd_from_agent_logs": 0.4235891,
-        "cost_usd": 0.42358909999999994,
-        "cost_per_solved_usd": 0.022294163157894734
+        "cost_usd_recorded_by_harbor": 0.5864744000000002,
+        "cost_usd_from_agent_logs": 0.6691913000000002,
+        "cost_usd": 0.6691913000000002,
+        "cost_per_solved_usd": 0.04182445625000001
       },
       "jobs/search-v00": {
         "trials": 30,
@@ -601,6 +756,250 @@
         "cost_usd_from_agent_logs": 0.5859224999999999,
         "cost_usd": 0.5890407,
         "cost_per_solved_usd": 0.03464945294117647
+      },
+      "jobs/search-v03": {
+        "trials": 30,
+        "solved": 18,
+        "minutes": 43.42291053333334,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10",
+            "extract-moves-from-video"
+          ]
+        },
+        "tool_calls": {
+          "bash": 477
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "extract-moves-from-video"
+        ],
+        "cost_usd_recorded_by_harbor": 0.7073132,
+        "cost_usd_from_agent_logs": 0.7829427,
+        "cost_usd": 0.7829427,
+        "cost_per_solved_usd": 0.04349681666666667
+      },
+      "jobs/search-v04": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 34.9690309,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 465
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.5881014999999998,
+        "cost_usd_from_agent_logs": 0.6017912999999999,
+        "cost_usd": 0.6017912999999998,
+        "cost_per_solved_usd": 0.03167322631578946
+      },
+      "jobs/search-v05": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 35.74469525,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 533
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.74335,
+        "cost_usd_from_agent_logs": 0.7709757,
+        "cost_usd": 0.7709756999999999,
+        "cost_per_solved_usd": 0.04057766842105263
+      },
+      "jobs/search-v06": {
+        "trials": 30,
+        "solved": 21,
+        "minutes": 35.96513398333333,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 495
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.7443390999999999,
+        "cost_usd_from_agent_logs": 0.7609875999999999,
+        "cost_usd": 0.7609875999999999,
+        "cost_per_solved_usd": 0.03623750476190476
+      },
+      "jobs/search-v07": {
+        "trials": 30,
+        "solved": 20,
+        "minutes": 46.00458085,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10",
+            "sanitize-git-repo"
+          ]
+        },
+        "tool_calls": {
+          "bash": 523
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "sanitize-git-repo"
+        ],
+        "cost_usd_recorded_by_harbor": 0.7626662000000001,
+        "cost_usd_from_agent_logs": 0.8324811,
+        "cost_usd": 0.8324811,
+        "cost_per_solved_usd": 0.041624055
+      },
+      "jobs/search-v08": {
+        "trials": 30,
+        "solved": 18,
+        "minutes": 36.07063936666667,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 409
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.6285426999999999,
+        "cost_usd_from_agent_logs": 0.6483729999999998,
+        "cost_usd": 0.6483729999999999,
+        "cost_per_solved_usd": 0.03602072222222222
+      },
+      "jobs/search-v09": {
+        "trials": 30,
+        "solved": 20,
+        "minutes": 36.412063249999996,
+        "errors": {
+          "APIConnectionError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 421
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.7077326999999999,
+        "cost_usd_from_agent_logs": 0.7081736,
+        "cost_usd": 0.7081736,
+        "cost_per_solved_usd": 0.03540868
+      },
+      "jobs/search-v10": {
+        "trials": 30,
+        "solved": 21,
+        "minutes": 35.883263283333335,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 497
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.7392179000000001,
+        "cost_usd_from_agent_logs": 0.7705879,
+        "cost_usd": 0.7705879000000001,
+        "cost_per_solved_usd": 0.03669466190476191
+      },
+      "jobs/search-v11": {
+        "trials": 30,
+        "solved": 19,
+        "minutes": 36.88624981666667,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 531
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.7864671,
+        "cost_usd_from_agent_logs": 0.8217338000000002,
+        "cost_usd": 0.8217338000000001,
+        "cost_per_solved_usd": 0.04324914736842106
+      },
+      "jobs/search-v12": {
+        "trials": 30,
+        "solved": 18,
+        "minutes": 44.855802716666666,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 415
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.7753662,
+        "cost_usd_from_agent_logs": 0.7974298000000001,
+        "cost_usd": 0.7974298000000001,
+        "cost_per_solved_usd": 0.04430165555555556
+      },
+      "jobs/search-v13": {
+        "trials": 30,
+        "solved": 20,
+        "minutes": 45.784795716666665,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 504
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.8623950000000001,
+        "cost_usd_from_agent_logs": 0.8839739000000001,
+        "cost_usd": 0.8839739000000001,
+        "cost_per_solved_usd": 0.044198695
+      },
+      "jobs/search-v14": {
+        "trials": 30,
+        "solved": 20,
+        "minutes": 36.78653353333333,
+        "errors": {
+          "AgentTimeoutError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "tool_calls": {
+          "bash": 423
+        },
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "cost_usd_recorded_by_harbor": 0.6425862000000002,
+        "cost_usd_from_agent_logs": 0.6701380000000003,
+        "cost_usd": 0.6701380000000003,
+        "cost_per_solved_usd": 0.03350690000000002
       }
     },
     "totals_by_folder": {
@@ -610,9 +1009,9 @@
         "cost_usd": 0.5857850000000001
       },
       "jobs": {
-        "cost_usd_recorded_by_harbor": 8.821837749999998,
-        "cost_usd_from_agent_logs": 9.43095375,
-        "cost_usd": 9.434071949999998
+        "cost_usd_recorded_by_harbor": 18.226298849999996,
+        "cost_usd_from_agent_logs": 19.279642350000003,
+        "cost_usd": 19.282760550000003
       }
     },
     "totals_by_step": {
@@ -627,19 +1026,19 @@
         "cost_usd": 3.5289021000000007
       },
       "step8": {
-        "cost_usd_recorded_by_harbor": 0.7489911999999999,
-        "cost_usd_from_agent_logs": 0.8535286999999998,
-        "cost_usd": 0.8535286999999998
+        "cost_usd_recorded_by_harbor": 1.4653745,
+        "cost_usd_from_agent_logs": 1.6526289,
+        "cost_usd": 1.6526288999999998
       },
       "step7": {
-        "cost_usd_recorded_by_harbor": 1.5604393,
-        "cost_usd_from_agent_logs": 1.6943399,
-        "cost_usd": 1.6974581
+        "cost_usd_recorded_by_harbor": 10.248517099999999,
+        "cost_usd_from_agent_logs": 10.743928299999999,
+        "cost_usd": 10.7470465
       }
     }
   },
   "environment": {
-    "date": "2026-12-31T20:20:50+00:00",
+    "date": "2027-01-01T13:04:38+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -649,7 +1048,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "596fc4d06588175268702a54bccfc4798885e7dd-dirty",
+    "git_commit": "a3f94ad07975466f11a17552b513d301d2a8154b-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

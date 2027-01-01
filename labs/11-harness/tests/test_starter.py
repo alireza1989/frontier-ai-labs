@@ -24,6 +24,9 @@ MODULES = [
     "step6",
     "step7",
     "step8",
+    "step9",
+    "serve",
+    "fakeserver",
 ]
 
 

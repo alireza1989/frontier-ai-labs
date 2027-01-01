@@ -30,7 +30,14 @@ from . import bench
 from .metrics import read_job, summarise
 
 OUT = results_dir(__package__)
-STEP_OF_JOB = {"noise": "step2", "ladder": "step4", "search": "step7", "sealed": "step8"}
+STEP_OF_JOB = {
+    "noise": "step2",
+    "ladder": "step4",
+    "search": "step7",
+    "sealed": "step8",
+    "private": "step8",
+    "step9": "step9",
+}
 
 
 def read_log(trial: Path) -> list[dict]:

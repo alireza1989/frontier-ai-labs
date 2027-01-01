@@ -1,0 +1,20 @@
+[project]
+name = "lab-11-harness-tier1"
+version = "0.1.0"
+description = "Lab 11, step 9: the vLLM server for the open model, on a rented NVIDIA GPU (Linux)"
+requires-python = ">=3.12,<3.14"
+# Only the server lives here. Step 9 itself runs in the lab's main environment (Harbor,
+# the openai client), which starts `vllm serve` from this environment's .venv/bin.
+dependencies = [
+    # vLLM 0.36.0 pins torch 2.14.0, and it is the first vLLM that allows transformers 5.27.1
+    "torch==2.14.0",
+    "vllm==0.36.0",
+    "transformers==5.27.1",
+    # the same pins as lab 10's tier1/, so the server behaves as it did there
+    "huggingface-hub==2.9.0",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch and vLLM from PyPI here are CUDA builds, which need an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]

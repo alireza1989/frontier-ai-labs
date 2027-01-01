@@ -1,6 +1,9 @@
 {
   "result": {
     "model": "openai/anthropic/claude-haiku-5-5",
+    "proposer": "a language model acting as the proposer (a coding agent pointed at search/)",
+    "noise_band_points": 17.238541264801714,
+    "best_on_dev": "v06",
     "versions": [
       {
         "version": "v00",
@@ -11,6 +14,7 @@
           "explore_tool": true
         },
         "notes": "the top rung of step 4",
+        "hooks_py": null,
         "score": {
           "tasks": 30,
           "pass_rate": 0.5333333333333333,
@@ -19,7 +23,37 @@
           "cost_per_task_usd": 0.017793363333333333,
           "tool_error_rate": 0.0970873786407767,
           "steps_per_task": 10.8,
-          "input_tokens_per_task": 100573.8
+          "input_tokens_per_task": 100573.8,
+          "cost_usd_recorded_by_harbor": 0.5338009,
+          "cost_usd_all_trials": 0.5402725,
+          "cost_per_solved_usd_all_trials": 0.03376703125,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10",
+            "extract-moves-from-video"
+          ]
+        },
+        "solved_tasks": [
+          "build-pov-ray",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "dna-assembly",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "large-scale-text-editing",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sparql-university",
+          "sqlite-db-truncate"
+        ],
+        "stop_reasons": {
+          "finished": 23,
+          "harbor: RuntimeError": 2,
+          "max_tokens": 5
         }
       },
       {
@@ -29,6 +63,7 @@
           "explore_tool": true
         },
         "notes": "Proposed by a language model acting as the proposer (not by me), after reading v00's traces. In v00, 3 of the 14 failed tasks (path-tracing, feal-differential-cryptanalysis, sanitize-git-repo) end after 5 to 7 steps with the same pattern: the agent rewrites /tmp/todo.md, then replies with a status report and no tool call, which ends the run with the work unfinished. All three were solved by the naive rung. The to-do recitation seems to invite a summary turn. On the ladder, adding recite_todo lost 17 points and compact_at_phase 10 more (both inside the 13-point noise band). So v01 drops recite_todo and compact_at_phase and keeps offloading and the explore tool.",
+        "hooks_py": null,
         "score": {
           "tasks": 30,
           "pass_rate": 0.5333333333333333,
@@ -37,7 +72,38 @@
           "cost_per_task_usd": 0.017769883333333333,
           "tool_error_rate": 0.1018867924528302,
           "steps_per_task": 9.533333333333333,
-          "input_tokens_per_task": 86054.33333333333
+          "input_tokens_per_task": 86054.33333333333,
+          "cost_usd_recorded_by_harbor": 0.5330965,
+          "cost_usd_all_trials": 0.5681449,
+          "cost_per_solved_usd_all_trials": 0.03550905625,
+          "trials_with_no_recorded_usage": [
+            "build-pov-ray",
+            "caffe-cifar-10",
+            "extract-moves-from-video"
+          ]
+        },
+        "solved_tasks": [
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "large-scale-text-editing",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 23,
+          "harbor: RuntimeError": 3,
+          "max_tokens": 4
         }
       },
       {
@@ -50,6 +116,7 @@
           "fixit_hints": true
         },
         "notes": "Proposed by a language model acting as the proposer (not by me), after reading v01's traces. v01 removed the early status-report stops but scored the same 16/30. Of its 14 failures, 4 (chess-best-move, make-doom-for-mips, path-tracing, path-tracing-reverse) stopped at the 400,000-token budget after 19 to 31 steps, and 5 more ended with a reply that says the result is unchecked or wrong (raman-fitting, sparql-university, build-pmars). The token budget is fixed, so v02 spends fewer tokens per step: it compacts the history when it passes 30% of the context window, keeps 4,000 characters of a tool result instead of 8,000 and offloads anything longer. It also adds the fix-it hints on failed commands, which no rung has tested yet.",
+        "hooks_py": null,
         "score": {
           "tasks": 30,
           "pass_rate": 0.5666666666666667,
@@ -58,13 +125,679 @@
           "cost_per_task_usd": 0.016451396666666666,
           "tool_error_rate": 0.09451219512195122,
           "steps_per_task": 11.033333333333333,
-          "input_tokens_per_task": 91451.13333333333
+          "input_tokens_per_task": 91451.13333333333,
+          "cost_usd_recorded_by_harbor": 0.49354190000000003,
+          "cost_usd_all_trials": 0.5890407,
+          "cost_per_solved_usd_all_trials": 0.03464945294117647,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10",
+            "circuit-fibsqrt",
+            "extract-moves-from-video",
+            "mailman"
+          ]
+        },
+        "solved_tasks": [
+          "build-pmars",
+          "build-pov-ray",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "log-summary-date-ranges",
+          "nginx-request-logging",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 22,
+          "harbor: RuntimeError": 4,
+          "max_tokens": 4
+        }
+      },
+      {
+        "version": "v03",
+        "settings": {
+          "offload_over_chars": 4000,
+          "output_limit": 4000,
+          "compaction_at": 0.3,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v02's traces. From v03 the shell returns a command that runs past 120 s to the model with exit code 124 instead of ending the trial (v00 to v02 ran before that fix), so v03's score is not strictly comparable with theirs. Finding 1: in v00 to v02, 11 of the 22 failed runs that the agent itself ended close with a reply that says the work is unfinished (an unchecked box, 'still open', 'not trustworthy', 'stop here', 'next I will ...') or with an empty reply (schemelike-metacircular-eval twice); only 1 of 46 solved runs ends that way. A reply with no tool call ends the run, so these runs stopped on their own admission. v03 adds hooks.py: may_finish sends such a reply back, at most twice per run, asking the agent to keep working and to finish only after checking its result. Finding 2: the explore tool was called 3 times in 90 trials, so v03 drops it; its definition is sent on every call for nothing. Everything else is v02's.",
+        "hooks_py": "\"\"\"v03: do not let a reply that admits unfinished work, or an empty reply, end the run.\"\"\"\n\nimport re\n\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\n\n\ndef may_finish(agent, reply):\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.03929517777777777,
+          "cost_per_task_usd": 0.023577106666666667,
+          "tool_error_rate": 0.08010335917312661,
+          "steps_per_task": 13.233333333333333,
+          "input_tokens_per_task": 113915.56666666667,
+          "cost_usd_recorded_by_harbor": 0.7073132,
+          "cost_usd_all_trials": 0.7829427,
+          "cost_per_solved_usd_all_trials": 0.04349681666666667,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10",
+            "extract-moves-from-video"
+          ]
+        },
+        "solved_tasks": [
+          "build-pov-ray",
+          "chess-best-move",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "large-scale-text-editing",
+          "log-summary-date-ranges",
+          "nginx-request-logging",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 22,
+          "harbor: AgentTimeoutError": 2,
+          "max_tokens": 6
+        }
+      },
+      {
+        "version": "v04",
+        "settings": {
+          "offload_over_chars": 4000,
+          "output_limit": 4000,
+          "compaction_at": 0.12,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v03. v03 scored 18/30 (one task more than v02, inside the 17.2-point band); its finish check fired in 5 runs. Finding 1: 6 of v03's 12 failures stopped at the 400,000-token budget (mailman, make-doom-for-mips, path-tracing, path-tracing-reverse, schemelike-metacircular-eval, build-pov-ray, which still passed). Their traces show that compaction at 30% of the window (38,400 tokens) never fired: the history peaked at 22,000 to 30,000 tokens and the budget ran out first, because every call resends the whole history. v04 compacts at 12% (15,360 tokens), so each call stays small and the same budget buys more steps. Finding 2: in caffe-cifar-10 and extract-moves-from-video the task's container stopped mid-run ('service \"main\" is not running'), and the agent kept calling a dead shell until Harbor's time limit, 20 to 30 minutes each. v04's shape_output hook tells the model the container is gone and asks for a summary, and may_finish then lets it end. That cannot change the score; it saves time and money. Everything else is v03's.",
+        "hooks_py": "\"\"\"v04: v03's finish check, and a plain warning when the task's container has stopped.\"\"\"\n\nimport re\n\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6333333333333333,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.030952710526315787,
+          "cost_per_task_usd": 0.01960338333333333,
+          "tool_error_rate": 0.05429864253393665,
+          "steps_per_task": 15.0,
+          "input_tokens_per_task": 102287.0,
+          "cost_usd_recorded_by_harbor": 0.5881014999999998,
+          "cost_usd_all_trials": 0.6017912999999998,
+          "cost_per_solved_usd_all_trials": 0.03167322631578946,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pov-ray",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "large-scale-text-editing",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "schemelike-metacircular-eval",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 24,
+          "harbor: AgentTimeoutError": 1,
+          "max_tokens": 5
+        }
+      },
+      {
+        "version": "v05",
+        "settings": {
+          "offload_over_chars": 4000,
+          "output_limit": 4000,
+          "compaction_at": 0.12,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v04. v04 scored 19/30 (inside the band of v03's 18); with compaction at 12% the budget-limited runs took 40 to 44 steps instead of 22 to 34, but the same five hard tasks still ran out of tokens. Finding: most of v04's remaining failures that the agent ended itself were confident and wrong after very few steps: polyglot-rust-c ended after 4 steps (after 2 to 4 steps in v00 to v04, none of which solved it), build-pmars after 11, dna-assembly after 14, sanitize-git-repo after 10 with the secrets still in git history. Their final replies describe checks the agent chose, not the task's stated requirements. v05 adds one required check the first time the agent stops: re-read the task, list every requirement and verify each with a command. It also states the 120-second command limit and that tests check what is left behind, in the system prompt (which stays the same every turn): in v00 to v04, 15 commands hit the limit, several of them `sleep 240` to `sleep 290` polls. Settings are v04's.",
+        "hooks_py": "\"\"\"v05: v04's hooks, one required check of the requirements before the run may end, and the\ncommand time limit stated in the system prompt.\"\"\"\n\nimport re\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind.\"\n)\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\nCHECK = (\n    \"Before you finish, check your work once more. Re-read the task, list every requirement \"\n    \"in it (file names, paths, formats, exact outputs, services that must keep running), and \"\n    \"verify each one with a command. Fix anything that fails. Then reply with no tool call.\"\n)\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    if not getattr(agent, \"v05_checked\", False):\n        agent.v05_checked = True  # the first time the agent stops, it checks the requirements\n        return CHECK\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6333333333333333,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.03912368421052631,
+          "cost_per_task_usd": 0.024778333333333333,
+          "tool_error_rate": 0.07171314741035857,
+          "steps_per_task": 18.266666666666666,
+          "input_tokens_per_task": 132110.0,
+          "cost_usd_recorded_by_harbor": 0.74335,
+          "cost_usd_all_trials": 0.7709756999999999,
+          "cost_per_solved_usd_all_trials": 0.04057766842105263,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pmars",
+          "chess-best-move",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "large-scale-text-editing",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 24,
+          "harbor: AgentTimeoutError": 1,
+          "max_tokens": 5
+        }
+      },
+      {
+        "version": "v06",
+        "settings": {
+          "offload_over_chars": 8000,
+          "compaction_at": 0.12,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v05. v05 scored 19/30, the same as v04; the requirement check made runs longer (18.3 steps a task against 15.0) and fixed polyglot-rust-c, but lost build-pov-ray and kv-store-grpc, so the set of solved tasks keeps moving by two or three tasks between versions, which is the noise. Finding: since v02 a tool result is cut at 4,000 characters and anything longer goes to a file. In v03 to v05, 32 of the agent's replies, in six tasks, say it is reading output or code in chunks, and the budget-limited runs (path-tracing, path-tracing-reverse, make-doom-for-mips) spend many of their 40 steps paging through disassembly this way. Compaction at 12% now keeps the history small on its own, so the shorter output limit may only add steps. v06 goes back to 8,000 characters for both the output limit and the offload threshold, as in v00 and v01, and keeps everything else from v05, hooks included.",
+        "hooks_py": "\"\"\"v06: the same hooks as v05 (one required check of the requirements before the run may end, the\ncommand time limit in the system prompt, the finish check and the stopped-container warning).\"\"\"\n\nimport re\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind.\"\n)\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\nCHECK = (\n    \"Before you finish, check your work once more. Re-read the task, list every requirement \"\n    \"in it (file names, paths, formats, exact outputs, services that must keep running), and \"\n    \"verify each one with a command. Fix anything that fails. Then reply with no tool call.\"\n)\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    if not getattr(agent, \"v05_checked\", False):\n        agent.v05_checked = True  # the first time the agent stops, it checks the requirements\n        return CHECK\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.7,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.03544471904761905,
+          "cost_per_task_usd": 0.024811303333333333,
+          "tool_error_rate": 0.0851063829787234,
+          "steps_per_task": 17.533333333333335,
+          "input_tokens_per_task": 132866.36666666667,
+          "cost_usd_recorded_by_harbor": 0.7443390999999999,
+          "cost_usd_all_trials": 0.7609875999999999,
+          "cost_per_solved_usd_all_trials": 0.03623750476190476,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pov-ray",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "dna-assembly",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "large-scale-text-editing",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "schemelike-metacircular-eval",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 23,
+          "harbor: AgentTimeoutError": 1,
+          "max_tokens": 6
+        }
+      },
+      {
+        "version": "v07",
+        "settings": {
+          "offload_over_chars": 8000,
+          "compaction_at": 0.12
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v06. v06 scored 21/30, two tasks more than v04 and v05 and the best so far, but still inside the 17.2-point band of every earlier version, so I do not read it as a real gain. Its solved set differs from v05's in six tasks in both directions. The fix-it hints have been on since v02 without ever being tested alone. In v06 they fired at least 21 times in 12 tasks (the log keeps only the first 2,000 characters of each result, so some are missed), 7 of them in extract-moves-from-video, where the agent could not download the video whatever the hint said; I found no trace where the hint's advice was what fixed the error. v07 is v06 without the hints, to see whether the harness can be simpler at the same score.",
+        "hooks_py": "\"\"\"v07: the same hooks as v05 and v06 (one required check of the requirements, the command time\nlimit in the system prompt, the finish check and the stopped-container warning).\"\"\"\n\nimport re\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind.\"\n)\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\nCHECK = (\n    \"Before you finish, check your work once more. Re-read the task, list every requirement \"\n    \"in it (file names, paths, formats, exact outputs, services that must keep running), and \"\n    \"verify each one with a command. Fix anything that fails. Then reply with no tool call.\"\n)\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    if not getattr(agent, \"v05_checked\", False):\n        agent.v05_checked = True  # the first time the agent stops, it checks the requirements\n        return CHECK\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6666666666666666,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.038133310000000004,
+          "cost_per_task_usd": 0.02542220666666667,
+          "tool_error_rate": 0.1006423982869379,
+          "steps_per_task": 17.1,
+          "input_tokens_per_task": 134330.9,
+          "cost_usd_recorded_by_harbor": 0.7626662000000001,
+          "cost_usd_all_trials": 0.8324811,
+          "cost_per_solved_usd_all_trials": 0.041624055,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10",
+            "sanitize-git-repo"
+          ]
+        },
+        "solved_tasks": [
+          "build-pmars",
+          "build-pov-ray",
+          "chess-best-move",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "schemelike-metacircular-eval",
+          "sparql-university",
+          "sqlite-db-truncate"
+        ],
+        "stop_reasons": {
+          "finished": 22,
+          "harbor: AgentTimeoutError": 2,
+          "max_tokens": 6
+        }
+      },
+      {
+        "version": "v08",
+        "settings": {
+          "offload_over_chars": 8000,
+          "compaction_at": 0.12,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v07. v07 (v06 without the fix-it hints) scored 20/30 against v06's 21, a one-task difference, so the hints show no effect either way; they stay in v08 only because v08 starts from v06, the best so far. The required check of the requirements, added in v05, fires in almost every run (26 of 30 in v06 and in v07) and added about 3 steps a task and $0.17 a run (v04 against v05: 15.0 against 18.3 steps, $0.60 against $0.77). Of the tasks it was meant for, it turned polyglot-rust-c into a pass from v05 on, but build-pmars and dna-assembly still flip. v08 is v06 without that check (the other hooks stay), to see whether the score holds at lower cost.",
+        "hooks_py": "\"\"\"v08: v06's hooks without the required check of the requirements: the command time limit in\nthe system prompt, the finish check and the stopped-container warning.\"\"\"\n\nimport re\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind.\"\n)\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.03491903888888889,
+          "cost_per_task_usd": 0.020951423333333333,
+          "tool_error_rate": 0.07611548556430446,
+          "steps_per_task": 13.4,
+          "input_tokens_per_task": 99791.06666666667,
+          "cost_usd_recorded_by_harbor": 0.6285426999999999,
+          "cost_usd_all_trials": 0.6483729999999999,
+          "cost_per_solved_usd_all_trials": 0.03602072222222222,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pmars",
+          "chess-best-move",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "schemelike-metacircular-eval",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 26,
+          "harbor: AgentTimeoutError": 1,
+          "max_tokens": 3
+        }
+      },
+      {
+        "version": "v09",
+        "settings": {
+          "offload_over_chars": 8000,
+          "compaction_at": 0.12,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v08. v09 is v06 again, unchanged. Since v03, scores have moved between 18 and 21 of 30 with no change beating the 17.2-point band, and the solved sets of neighbouring versions differ in 3 to 8 tasks in both directions. v06's 21 is the highest, v08 (v06 without the requirement check) fell to 18 at $0.11 less a run. Before building more on v06, a second run of it shows how much of its 21 was luck: the best of nine noisy scores is expected to be high by chance.",
+        "hooks_py": "\"\"\"v09: a copy of v06's hooks, unchanged (v09 runs v06 again).\"\"\"\n\nimport re\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind.\"\n)\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\nCHECK = (\n    \"Before you finish, check your work once more. Re-read the task, list every requirement \"\n    \"in it (file names, paths, formats, exact outputs, services that must keep running), and \"\n    \"verify each one with a command. Fix anything that fails. Then reply with no tool call.\"\n)\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    if not getattr(agent, \"v05_checked\", False):\n        agent.v05_checked = True  # the first time the agent stops, it checks the requirements\n        return CHECK\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6666666666666666,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.03538663500000001,
+          "cost_per_task_usd": 0.023591090000000002,
+          "tool_error_rate": 0.07159904534606205,
+          "steps_per_task": 15.733333333333333,
+          "input_tokens_per_task": 117746.23333333334,
+          "cost_usd_recorded_by_harbor": 0.7077326999999999,
+          "cost_usd_all_trials": 0.7081736,
+          "cost_per_solved_usd_all_trials": 0.03540868,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pov-ray",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "dna-assembly",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "large-scale-text-editing",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 25,
+          "harbor: APIConnectionError": 1,
+          "max_tokens": 4
+        }
+      },
+      {
+        "version": "v10",
+        "settings": {
+          "offload_over_chars": 8000,
+          "compaction_at": 0.12,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v09. v09, a second run of v06, scored 20/30 against v06's 21 and differed in one task only, so this configuration sits at about 20 to 21 on dev. Finding: in six of the seven versions from v03 to v09 (all but v09), caffe-cifar-10's container stopped mid-run ('service \"main\" is not running'), and in v07 sanitize-git-repo's did too. In v05 and v08 the last command before it was killed with exit code 137 (SIGKILL) while a build or data preparation ran in the background; the agent builds Caffe with `make -j4` and similar. The tasks give each container 1 CPU and 2 GB of memory, which the agent is never told. v10 adds that to the system prompt text, with advice to run heavy jobs one at a time. Everything else is v06's.",
+        "hooks_py": "\"\"\"v10: v06's hooks, with the container's CPU and memory added to the system prompt text.\"\"\"\n\nimport re\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind. The \"\n    \"container has 1 CPU and 2 GB of memory: run builds and other heavy jobs one at a time \"\n    \"(for example `make -j1`), or it can run out of memory and stop for good.\"\n)\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\nCHECK = (\n    \"Before you finish, check your work once more. Re-read the task, list every requirement \"\n    \"in it (file names, paths, formats, exact outputs, services that must keep running), and \"\n    \"verify each one with a command. Fix anything that fails. Then reply with no tool call.\"\n)\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    if not getattr(agent, \"v05_checked\", False):\n        agent.v05_checked = True  # the first time the agent stops, it checks the requirements\n        return CHECK\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.7,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.035200852380952385,
+          "cost_per_task_usd": 0.02464059666666667,
+          "tool_error_rate": 0.06609808102345416,
+          "steps_per_task": 17.133333333333333,
+          "input_tokens_per_task": 130394.13333333333,
+          "cost_usd_recorded_by_harbor": 0.7392179000000001,
+          "cost_usd_all_trials": 0.7705879000000001,
+          "cost_per_solved_usd_all_trials": 0.03669466190476191,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pov-ray",
+          "chess-best-move",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "dna-assembly",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "large-scale-text-editing",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 22,
+          "harbor: AgentTimeoutError": 1,
+          "max_tokens": 7
+        }
+      },
+      {
+        "version": "v11",
+        "settings": {
+          "offload_over_chars": 8000,
+          "compaction_at": 0.12,
+          "fixit_hints": true,
+          "recite_todo": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v10. v10 (v06 plus the container's CPU and memory in the prompt) scored 21/30, the same as v06, and caffe-cifar-10's container still stopped, this time during training after the build, so the note did not fix what it was for. v11 goes back to v06 and tries the to-do list again. v01 dropped it because in v00 three runs rewrote the list and then ended with a status report and no tool call. v03's finish check now sends such a reply back, so the early stops it caused should no longer end the run, and the list may help the budget-limited runs (seven in v10) keep track of their plan across compactions, which drop the middle of the history. Everything else is v06's.",
+        "hooks_py": "\"\"\"v11: a copy of v06's hooks, unchanged (v11 adds the to-do list setting).\"\"\"\n\nimport re\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind.\"\n)\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\nCHECK = (\n    \"Before you finish, check your work once more. Re-read the task, list every requirement \"\n    \"in it (file names, paths, formats, exact outputs, services that must keep running), and \"\n    \"verify each one with a command. Fix anything that fails. Then reply with no tool call.\"\n)\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    if not getattr(agent, \"v05_checked\", False):\n        agent.v05_checked = True  # the first time the agent stops, it checks the requirements\n        return CHECK\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6333333333333333,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.041393005263157895,
+          "cost_per_task_usd": 0.02621557,
+          "tool_error_rate": 0.08634538152610442,
+          "steps_per_task": 18.4,
+          "input_tokens_per_task": 150528.7,
+          "cost_usd_recorded_by_harbor": 0.7864671,
+          "cost_usd_all_trials": 0.8217338000000001,
+          "cost_per_solved_usd_all_trials": 0.04324914736842106,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pmars",
+          "build-pov-ray",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "dna-assembly",
+          "feal-differential-cryptanalysis",
+          "hf-model-inference",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "schemelike-metacircular-eval",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 24,
+          "harbor: AgentTimeoutError": 1,
+          "max_tokens": 5
+        }
+      },
+      {
+        "version": "v12",
+        "settings": {
+          "offload_over_chars": 8000,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v11. v11 (v06 plus the to-do list) scored 19/30 against v06's 21 and v09's 20, and cost more ($0.82); the list does not help. The search so far has added things; v12 starts taking them out, to find the smallest harness that keeps v06's score. Compaction at 12% of the window came in with v04 and has been on since. In v06 and v09 it fired 46 times in 20 of the 60 runs; 10 of those 20 runs solved their task, and the runs that fired it most (3 to 5 times) were path-tracing, path-tracing-reverse and make-doom-for-mips, which still ran out of tokens and failed. So whether it helps is not clear from the traces. v12 is v06 without compaction.",
+        "hooks_py": "\"\"\"v12: a copy of v06's hooks, unchanged (v12 takes out compaction).\"\"\"\n\nimport re\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind.\"\n)\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\nCHECK = (\n    \"Before you finish, check your work once more. Re-read the task, list every requirement \"\n    \"in it (file names, paths, formats, exact outputs, services that must keep running), and \"\n    \"verify each one with a command. Fix anything that fails. Then reply with no tool call.\"\n)\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    if not getattr(agent, \"v05_checked\", False):\n        agent.v05_checked = True  # the first time the agent stops, it checks the requirements\n        return CHECK\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.0430759,
+          "cost_per_task_usd": 0.02584554,
+          "tool_error_rate": 0.10025706940874037,
+          "steps_per_task": 14.7,
+          "input_tokens_per_task": 141819.9,
+          "cost_usd_recorded_by_harbor": 0.7753662,
+          "cost_usd_all_trials": 0.7974298000000001,
+          "cost_per_solved_usd_all_trials": 0.04430165555555556,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pov-ray",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "schemelike-metacircular-eval",
+          "sparql-university",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 23,
+          "harbor: AgentTimeoutError": 1,
+          "max_tokens": 6
+        }
+      },
+      {
+        "version": "v13",
+        "settings": {
+          "offload_over_chars": 8000,
+          "compaction_at": 0.12,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v12. v12 (v06 without compaction) scored 18/30 against v06's 21 and v09's 20, and each task's requests grew (141,820 input tokens a task against 132,866 in v06 and 117,746 in v09), so compaction stays. Still taking parts out one at a time: v13 is v06 without the system prompt text added in v05 (the 120-second command limit, that tests check what is left behind). The text did change behaviour: commands that hit the 120-second limit fell from 15 in v03 and v04 (7.5 a run) to 19 in the seven runs from v06 to v12 (2.7 a run). Whether that moves the score is what v13 tests. The hooks otherwise stay as in v06.",
+        "hooks_py": "\"\"\"v13: v06's hooks without the system prompt text: the requirement check, the finish check and\nthe stopped-container warning.\"\"\"\n\nimport re\n\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\nCHECK = (\n    \"Before you finish, check your work once more. Re-read the task, list every requirement \"\n    \"in it (file names, paths, formats, exact outputs, services that must keep running), and \"\n    \"verify each one with a command. Fix anything that fails. Then reply with no tool call.\"\n)\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    if not getattr(agent, \"v05_checked\", False):\n        agent.v05_checked = True  # the first time the agent stops, it checks the requirements\n        return CHECK\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6666666666666666,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.04311975,
+          "cost_per_task_usd": 0.0287465,
+          "tool_error_rate": 0.11530398322851153,
+          "steps_per_task": 17.3,
+          "input_tokens_per_task": 138499.5,
+          "cost_usd_recorded_by_harbor": 0.8623950000000001,
+          "cost_usd_all_trials": 0.8839739000000001,
+          "cost_per_solved_usd_all_trials": 0.044198695,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pmars",
+          "build-pov-ray",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "dna-assembly",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sqlite-db-truncate",
+          "sqlite-with-gcov"
+        ],
+        "stop_reasons": {
+          "finished": 23,
+          "harbor: AgentTimeoutError": 1,
+          "max_tokens": 6
+        }
+      },
+      {
+        "version": "v14",
+        "settings": {
+          "offload_over_chars": 8000,
+          "compaction_at": 0.12,
+          "fixit_hints": true
+        },
+        "notes": "Proposed by a language model acting as the proposer, after reading v00 to v13. v13 (v06 without the system prompt text) scored 20/30, inside the band of v06's 21, and only 7 of its commands hit the 120-second limit, so the text's effect on time-outs is not clear either. The last version tests the other hook: v14 is v06 without may_finish, so neither the required check of the requirements nor the finish check that sends back replies admitting unfinished work. In v06, v09 and v10 the check fired 25 or 26 times a run and the finish check 6 to 11 times. v08 took out only the requirement check and scored 18. Settings, the system prompt text and the stopped-container warning stay as in v06.",
+        "hooks_py": "\"\"\"v14: v06's hooks without may_finish (no finish check and no requirement check): the system\nprompt text and the stopped-container warning.\"\"\"\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind.\"\n)\nGONE = 'service \"main\" is not running'\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+        "score": {
+          "tasks": 30,
+          "pass_rate": 0.6666666666666666,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.03212931,
+          "cost_per_task_usd": 0.02141954,
+          "tool_error_rate": 0.07908163265306123,
+          "steps_per_task": 13.8,
+          "input_tokens_per_task": 104441.9,
+          "cost_usd_recorded_by_harbor": 0.6425862000000002,
+          "cost_usd_all_trials": 0.6701380000000003,
+          "cost_per_solved_usd_all_trials": 0.03350690000000002,
+          "trials_with_no_recorded_usage": [
+            "caffe-cifar-10"
+          ]
+        },
+        "solved_tasks": [
+          "build-pmars",
+          "build-pov-ray",
+          "circuit-fibsqrt",
+          "constraints-scheduling",
+          "custom-memory-heap-crash",
+          "distribution-search",
+          "dna-assembly",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "log-summary-date-ranges",
+          "mailman",
+          "nginx-request-logging",
+          "pypi-server",
+          "raman-fitting",
+          "sanitize-git-repo",
+          "schemelike-metacircular-eval",
+          "sparql-university",
+          "sqlite-db-truncate"
+        ],
+        "stop_reasons": {
+          "finished": 25,
+          "harbor: AgentTimeoutError": 1,
+          "max_tokens": 4
         }
       }
     ]
   },
   "environment": {
-    "date": "2026-12-31T20:21:30+00:00",
+    "date": "2027-01-01T12:15:36+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -74,7 +807,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "596fc4d06588175268702a54bccfc4798885e7dd-dirty",
+    "git_commit": "a3f94ad07975466f11a17552b513d301d2a8154b-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

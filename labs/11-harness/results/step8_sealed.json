@@ -2,23 +2,283 @@
   "result": {
     "model": "openai/anthropic/claude-haiku-5-5",
     "noise_band_points": 17.238541264801714,
+    "private_tasks": [
+      "clean-dates",
+      "clean-emails",
+      "clean-names",
+      "log-busiest-minute",
+      "log-level-counts",
+      "log-noisy-ips",
+      "sql-country-averages",
+      "sql-cumulative-revenue",
+      "sql-customer-totals",
+      "sql-customers-without-orders"
+    ],
     "harnesses": {
       "tuned": {
+        "harness": "b_offload",
         "dev": 0.7,
         "sealed": 0.6333333333333333,
         "drop_points": 6.666666666666665,
-        "overfit": false
+        "overfit": false,
+        "private": {
+          "runs": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "spread_points": 0.0
+        },
+        "dev_to_private": {
+          "drop_points": -30.000000000000004,
+          "overfit": false
+        },
+        "sealed_run": {
+          "tasks": 30,
+          "pass_rate": 0.6333333333333333,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.020314605263157898,
+          "cost_per_task_usd": 0.012865916666666668,
+          "tool_error_rate": 0.06862745098039216,
+          "steps_per_task": 7.533333333333333,
+          "input_tokens_per_task": 58877.5,
+          "solved_tasks": [
+            "bn-fit-modify",
+            "break-filter-js-from-html",
+            "build-cython-ext",
+            "cancel-async-tasks",
+            "cobol-modernization",
+            "code-from-image",
+            "configure-git-webserver",
+            "db-wal-recovery",
+            "fix-code-vulnerability",
+            "fix-ocaml-gc",
+            "largest-eigenval",
+            "llm-inference-batching-scheduler",
+            "multi-source-data-merger",
+            "polyglot-c-py",
+            "prove-plus-comm",
+            "regex-log",
+            "reshard-c4-data",
+            "tune-mjcf",
+            "write-compressor"
+          ],
+          "cost_usd_recorded_by_harbor": 0.3859775,
+          "cost_usd_all_trials": 0.42358909999999994,
+          "cost_per_solved_usd_all_trials": 0.022294163157894734
+        },
+        "private_runs": [
+          {
+            "tasks": 10,
+            "pass_rate": 1.0,
+            "cache_hit_rate": 0.0,
+            "cost_per_solved_usd": 0.00148123,
+            "cost_per_task_usd": 0.00148123,
+            "tool_error_rate": 0.10526315789473684,
+            "steps_per_task": 4.8,
+            "input_tokens_per_task": 7669.3,
+            "solved_tasks": [
+              "clean-dates",
+              "clean-emails",
+              "clean-names",
+              "log-busiest-minute",
+              "log-level-counts",
+              "log-noisy-ips",
+              "sql-country-averages",
+              "sql-cumulative-revenue",
+              "sql-customer-totals",
+              "sql-customers-without-orders"
+            ],
+            "cost_usd_recorded_by_harbor": 0.0148123,
+            "cost_usd_all_trials": 0.0148123,
+            "cost_per_solved_usd_all_trials": 0.00148123
+          },
+          {
+            "tasks": 10,
+            "pass_rate": 1.0,
+            "cache_hit_rate": 0.0,
+            "cost_per_solved_usd": 0.0014183200000000003,
+            "cost_per_task_usd": 0.0014183200000000003,
+            "tool_error_rate": 0.11428571428571428,
+            "steps_per_task": 4.4,
+            "input_tokens_per_task": 7097.7,
+            "solved_tasks": [
+              "clean-dates",
+              "clean-emails",
+              "clean-names",
+              "log-busiest-minute",
+              "log-level-counts",
+              "log-noisy-ips",
+              "sql-country-averages",
+              "sql-cumulative-revenue",
+              "sql-customer-totals",
+              "sql-customers-without-orders"
+            ],
+            "cost_usd_recorded_by_harbor": 0.014183199999999998,
+            "cost_usd_all_trials": 0.014183199999999998,
+            "cost_per_solved_usd_all_trials": 0.0014183199999999998
+          },
+          {
+            "tasks": 10,
+            "pass_rate": 1.0,
+            "cache_hit_rate": 0.0,
+            "cost_per_solved_usd": 0.00139507,
+            "cost_per_task_usd": 0.00139507,
+            "tool_error_rate": 0.1111111111111111,
+            "steps_per_task": 4.6,
+            "input_tokens_per_task": 7251.7,
+            "solved_tasks": [
+              "clean-dates",
+              "clean-emails",
+              "clean-names",
+              "log-busiest-minute",
+              "log-level-counts",
+              "log-noisy-ips",
+              "sql-country-averages",
+              "sql-cumulative-revenue",
+              "sql-customer-totals",
+              "sql-customers-without-orders"
+            ],
+            "cost_usd_recorded_by_harbor": 0.013950700000000002,
+            "cost_usd_all_trials": 0.013950700000000002,
+            "cost_per_solved_usd_all_trials": 0.0013950700000000002
+          }
+        ]
       },
       "searched": {
-        "dev": 0.5666666666666667,
-        "sealed": 0.6333333333333333,
-        "drop_points": -6.666666666666665,
-        "overfit": false
+        "harness": "v06",
+        "dev": 0.7,
+        "sealed": 0.5333333333333333,
+        "drop_points": 16.666666666666664,
+        "overfit": false,
+        "private": {
+          "runs": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "mean": 1.0,
+          "spread_points": 0.0
+        },
+        "dev_to_private": {
+          "drop_points": -30.000000000000004,
+          "overfit": false
+        },
+        "sealed_run": {
+          "tasks": 30,
+          "pass_rate": 0.5333333333333333,
+          "cache_hit_rate": 0.0,
+          "cost_per_solved_usd": 0.036654650000000004,
+          "cost_per_task_usd": 0.01954914666666667,
+          "tool_error_rate": 0.05263157894736842,
+          "steps_per_task": 13.433333333333334,
+          "input_tokens_per_task": 92271.96666666666,
+          "solved_tasks": [
+            "bn-fit-modify",
+            "break-filter-js-from-html",
+            "build-cython-ext",
+            "cancel-async-tasks",
+            "cobol-modernization",
+            "code-from-image",
+            "configure-git-webserver",
+            "fix-code-vulnerability",
+            "fix-ocaml-gc",
+            "llm-inference-batching-scheduler",
+            "multi-source-data-merger",
+            "prove-plus-comm",
+            "regex-log",
+            "reshard-c4-data",
+            "tune-mjcf",
+            "write-compressor"
+          ],
+          "cost_usd_recorded_by_harbor": 0.5864744000000002,
+          "cost_usd_all_trials": 0.6691913000000002,
+          "cost_per_solved_usd_all_trials": 0.04182445625000001
+        },
+        "private_runs": [
+          {
+            "tasks": 10,
+            "pass_rate": 1.0,
+            "cache_hit_rate": 0.0,
+            "cost_per_solved_usd": 0.0030354699999999997,
+            "cost_per_task_usd": 0.0030354699999999997,
+            "tool_error_rate": 0.1276595744680851,
+            "steps_per_task": 6.7,
+            "input_tokens_per_task": 16084.2,
+            "solved_tasks": [
+              "clean-dates",
+              "clean-emails",
+              "clean-names",
+              "log-busiest-minute",
+              "log-level-counts",
+              "log-noisy-ips",
+              "sql-country-averages",
+              "sql-cumulative-revenue",
+              "sql-customer-totals",
+              "sql-customers-without-orders"
+            ],
+            "cost_usd_recorded_by_harbor": 0.0303547,
+            "cost_usd_all_trials": 0.0303547,
+            "cost_per_solved_usd_all_trials": 0.0030354699999999997
+          },
+          {
+            "tasks": 10,
+            "pass_rate": 1.0,
+            "cache_hit_rate": 0.0,
+            "cost_per_solved_usd": 0.00279686,
+            "cost_per_task_usd": 0.00279686,
+            "tool_error_rate": 0.14583333333333334,
+            "steps_per_task": 6.8,
+            "input_tokens_per_task": 15045.1,
+            "solved_tasks": [
+              "clean-dates",
+              "clean-emails",
+              "clean-names",
+              "log-busiest-minute",
+              "log-level-counts",
+              "log-noisy-ips",
+              "sql-country-averages",
+              "sql-cumulative-revenue",
+              "sql-customer-totals",
+              "sql-customers-without-orders"
+            ],
+            "cost_usd_recorded_by_harbor": 0.0279686,
+            "cost_usd_all_trials": 0.0279686,
+            "cost_per_solved_usd_all_trials": 0.00279686
+          },
+          {
+            "tasks": 10,
+            "pass_rate": 1.0,
+            "cache_hit_rate": 0.0,
+            "cost_per_solved_usd": 0.0028639399999999997,
+            "cost_per_task_usd": 0.0028639399999999997,
+            "tool_error_rate": 0.10416666666666667,
+            "steps_per_task": 6.8,
+            "input_tokens_per_task": 15111.9,
+            "solved_tasks": [
+              "clean-dates",
+              "clean-emails",
+              "clean-names",
+              "log-busiest-minute",
+              "log-level-counts",
+              "log-noisy-ips",
+              "sql-country-averages",
+              "sql-cumulative-revenue",
+              "sql-customer-totals",
+              "sql-customers-without-orders"
+            ],
+            "cost_usd_recorded_by_harbor": 0.028639400000000006,
+            "cost_usd_all_trials": 0.028639400000000006,
+            "cost_per_solved_usd_all_trials": 0.0028639400000000006
+          }
+        ]
       }
-    }
+    },
+    "cost_usd_all_trials": 1.2226893
   },
   "environment": {
-    "date": "2026-12-31T17:56:07+00:00",
+    "date": "2027-01-01T13:04:25+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -28,7 +288,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "bab09911d1d0e839240fa542aefbfbfec3d06285-dirty",
+    "git_commit": "a3f94ad07975466f11a17552b513d301d2a8154b-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

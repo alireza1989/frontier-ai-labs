@@ -89,6 +89,7 @@ def system_prompt(agent) -> str:
     base = agent.messages[0]["content"] if agent.messages else SYSTEM
     if agent.cfg.recite_todo:  # constant per variant, so it does not break the cache
         base += TODO_NOTE
+    base += getattr(agent.cfg.hooks, "SYSTEM_EXTRA", "")  # a search version's own text
     if agent.cfg.naive_prompt:
         step = sum(m["role"] == "assistant" for m in agent.messages)
         return f"{base}\nIt is step {step}. The time is {time.strftime('%H:%M:%S')}."
@@ -136,7 +137,8 @@ def shape_output(agent, call, code: int, out: str) -> str:
         from .tools import hint_for
 
         out += hint_for(call.command, out)
-    return out
+    hook = getattr(cfg.hooks, "shape_output", None)  # a search version's own code (step 7)
+    return hook(agent, call, code, out) if hook else out
 
 
 def phase_ended(agent) -> bool:

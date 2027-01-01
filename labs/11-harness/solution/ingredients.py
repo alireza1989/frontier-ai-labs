@@ -84,7 +84,8 @@ def may_finish(agent, reply) -> str | None:
         verdict = agent.call_model(ask, who="evaluator").text.strip()
         if not verdict.upper().startswith("APPROVE"):
             return f"The evaluator did not approve: {verdict}"
-    return None
+    hook = getattr(cfg.hooks, "may_finish", None)  # a search version's own code (step 7)
+    return hook(agent, reply) if hook else None
 
 
 def after_step(agent, step: int) -> None:
