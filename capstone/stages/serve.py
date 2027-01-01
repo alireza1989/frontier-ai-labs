@@ -80,6 +80,12 @@ def main(argv: list[str] | None = None) -> None:
             "model": body["model"],
             "concurrency": r["concurrency"],
             "target_placeholders": body["placeholders"],
+            "speculative": None
+            if mode.small
+            else {
+                **cfgs["serve"]["speculative"],
+                "outside_brief": cfgs["serve"]["speculative"]["method"] == "ngram",
+            },
             "served": served,
             "roofline": r["roofline"],
             "stage_seconds": time.perf_counter() - t0,

@@ -9,8 +9,10 @@ engine = "vllm"
 concurrency = 0                       # PRE-REGISTER: the concurrency the target applies to
 
 [speculative]
-# "eagle3" or "dflash" need a drafter trained for the served model (lab 06 step 7, lab 16
-# step 8); "ngram" (prompt lookup) needs none. For Qwen3-4B no drafter is chosen yet.
+# The brief asks for EAGLE-3 or a diffusion drafter: "eagle3" or "dflash", each with a drafter
+# trained for the served model (lab 06 step 7, lab 16 step 8). "ngram" (prompt lookup, lab 06
+# step 7) needs no drafter; it is outside the brief, a fallback if no drafter exists for the
+# model (NOTES.md). For Qwen3-4B no drafter is chosen yet.
 method = ""                           # PRE-REGISTER: eagle3, dflash or ngram
 drafter = ""                          # PRE-REGISTER unless method = "ngram"
 drafter_revision = ""

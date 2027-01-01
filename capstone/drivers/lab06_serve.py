@@ -170,10 +170,16 @@ def configure_engines():
     """Lab 06's engine module, pointed at the trained model and the capstone's folders."""
     from solution import engines, loadgen
 
+    ref = spec["model"]
+    folder = _spec.local_folder(ref)
     if spec["action"] == "plan":  # the folder need not exist yet
-        engines.MODEL_REPO = str(_spec.REPO / spec["model"]["path"])
+        engines.MODEL_REPO = str(_spec.REPO / ref["path"])
+    elif folder:
+        engines.MODEL_REPO = folder
     else:
-        engines.MODEL_REPO = _spec.local(spec["model"])
+        # A Hub model (the base model in the run stage): vLLM downloads it at its revision, with
+        # lab 06's --revision flags. This environment has no Hub package on Linux.
+        engines.MODEL_REPO, engines.MODEL_REVISION = ref["path"], ref["revision"]
     engines.SERVED_NAME = loadgen.SERVED_NAME = SERVED
     engines.MAX_MODEL_LEN = spec["max_model_len"]
     engines.TIER1 = LAB / "tier1"
@@ -222,6 +228,8 @@ def measure_full() -> dict:
 
     engines = configure_engines()
     model = engines.MODEL_REPO
+    if not Path(model).is_dir():
+        raise SystemExit(f"the serve stage measures the trained model's folder; {model} is not one")
     config = json.loads((Path(model) / "config.json").read_text())
     r = spec["replay"]
     trace = workloads.agent_trace(r["sessions"], r["session_rate"], seed=0)

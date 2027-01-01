@@ -1,0 +1,55 @@
+{
+  "result": {
+    "what": "the last --small run of each stage: a tiny random model, each lab's smoke sizes and placeholder settings. It shows the code path ran; its scores mean nothing.",
+    "stages": {
+      "train": {
+        "status": "finished",
+        "stage_seconds": 20.4503235410084,
+        "date": "2027-01-01T00:21:25+00:00",
+        "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty"
+      },
+      "serve": {
+        "status": "finished",
+        "stage_seconds": 1.5245080000022426,
+        "date": "2027-01-01T00:21:26+00:00",
+        "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty"
+      },
+      "run": {
+        "status": "finished",
+        "stage_seconds": 76.95662262500264,
+        "date": "2027-01-01T00:22:43+00:00",
+        "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty"
+      },
+      "inspect": {
+        "status": "finished",
+        "stage_seconds": 3.4833509589661844,
+        "date": "2027-01-01T00:22:47+00:00",
+        "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty"
+      }
+    },
+    "ran_in_order": true,
+    "total_stage_seconds": 102.41480512497947
+  },
+  "environment": {
+    "date": "2027-01-01T00:22:47+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty",
+    "packages": {
+      "flab": "0.1.0",
+      "iniconfig": "2.3.1",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.1",
+      "pytest": "9.2.0",
+      "tomli-w": "1.2.0"
+    }
+  }
+}

@@ -4,9 +4,11 @@
              Qwen3's chat format and tool tags, so every later lab can use it
     harbor_tasks  the run stage's SQL suite: lab 09's held-out tasks as Harbor task folders
              (harbor_tasks.write_all, the step 5 code), the first n in a seeded order
-    sql_rl   lab 09's calibration (keep the training tasks the start model solves 20 to 80% of
-             the time) and its GRPO loop (loop.run_training("main")) on the SQL environment,
-             starting from the math model, then the LoRA adapter merged into a full model
+    sql_calibrate  lab 09's calibration: keep the training tasks the start model (the maths
+             model) solves 20 to 80% of the time (loop.run_calibration)
+    sql_rl   lab 09's GRPO loop (loop.run_training("main")) on those tasks, then the LoRA
+             adapter merged into a full model. A separate process from the calibration, as in
+             lab 09 (loop.ensure), because vLLM holds its GPU memory until its process ends
 
 Settings come from the capstone's copy of lab 09's tier1.toml (FLAB_TIER1_CONFIG). Lab 09
 starts from Qwen3-1.7B; here `loop.model_ref`, the one function that names the start model, is
@@ -52,8 +54,20 @@ start = _spec.local(spec["start"])
 loop.model_ref = lambda cfg, root: (start, None)
 cfg["model"] = {"name": start, "revision": None}
 
+if spec["action"] == "sql_calibrate":
+    calibration = loop.run_calibration(cfg, root)
+    print(f"calibration: {len(calibration['selected'])} tasks in the band")
+    keep = {k: v for k, v in calibration.items() if k != "pass_rates"}
+    _spec.finish(spec, {"calibration": keep})
+    raise SystemExit(0)
+
+# sql_rl, in a fresh process: lab 09's calibration is already saved, and run_calibration returns
+# it without loading a model when its settings digest matches (the same config and start model).
+if not (root / "calibration.json").exists():
+    raise SystemExit("no calibration.json: the sql_calibrate part runs first")
 calibration = loop.run_calibration(cfg, root)
-print(f"calibration: {len(calibration['selected'])} tasks in the band")
+if not calibration.get("skipped"):
+    raise SystemExit("the calibration was redone here; its settings changed between the parts")
 meta = loop.run_training("main", cfg, root, out=Path("lab09-results"))
 adapter = rlconfig.run_dir(root, "main") / "final"
 

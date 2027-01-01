@@ -21,8 +21,9 @@ models = ["base", "trained", "api"]
 price_in = 0.0                        # PRE-REGISTER
 price_out = 0.0                       # PRE-REGISTER
 max_usd = 5.0                         # the repo's default cap per lab run
-# The cost estimate printed before any call: tokens per trial from lab 11's committed runs
-# (results/step2_noise.json); see stages/run.py.
+# The cost estimate printed before any call: tokens per trial of lab 11's b_offload rung
+# (labs/11-harness/results/step4_ladder.json), raised by the share of spending Harbor did not
+# record in lab 11's runs (results/step3_job_audit.json); see stages/run.py.
 
 [small]
 # --small: 2 tasks of the SQL and private suites, 2 repeats (the fewest that give a noise band),

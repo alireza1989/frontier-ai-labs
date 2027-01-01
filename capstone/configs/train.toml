@@ -3,7 +3,8 @@
 #   1. distill: a stronger open model writes reasoning traces; LoRA SFT of the base on them
 #      (lab 08, step 11's code)
 #   2. math_rl: GRPO on GSM8K with lab 08's verifier, from the distilled model (lab 08)
-#   3. sql_rl: GRPO on lab 09's SQL environment, from the math model (lab 09's loop)
+#   3. sql_calibrate, sql_rl: lab 09's calibration, then its GRPO loop on the SQL environment,
+#      from the math model, in two processes as lab 09 runs them
 #   4. the gate after each of them: lab 19's forgetting suite, against the base
 #   5. the scoreboard: lab 07's GSM8K, MATH-500 and IFEval for the base and the final model
 # Every other setting (batch sizes, learning rates, LoRA shape) is the lab's own tier1.toml.
@@ -26,7 +27,8 @@ sql_steps = 0                         # PRE-REGISTER: GRPO steps on the SQL task
 # checkpoint fails if TriviaQA accuracy, IFEval strict accuracy or the refusal rate falls by
 # more than this many percentage points from the base model's score.
 lab = "19-continual"
-max_drop_points = 0.0                 # PRE-REGISTER before the first checkpoint, not after
+max_drop_points = -1.0                # PRE-REGISTER before the first checkpoint, not after. -1 means
+                                      # not set; 0 (no drop allowed at all) is a valid choice
 
 [small]
 # --small uses each lab's own smoke sizes (a few made-up examples, a few steps) and these

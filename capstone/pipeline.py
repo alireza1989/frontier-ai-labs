@@ -84,6 +84,41 @@ def check() -> dict:
     return out
 
 
+def small_log() -> Path:
+    """Write results/small_run.json: a short record of the last --small run of every stage, read
+    from outputs/small/results/ (which git ignores): each stage's status, seconds, date and the
+    commit it ran at. It holds no measurement of the method; the --small numbers mean nothing."""
+    import json
+
+    from flab import write_result
+
+    small = ROOT / "outputs" / "small" / "results"
+    stages = {}
+    for name in STAGES:
+        path = small / f"{name}.json"
+        if not path.exists():
+            sys.exit(f"{path.relative_to(ROOT)} is missing: run ./run.sh {name} --small first")
+        record = json.loads(path.read_text())
+        r, env = record["result"], record["environment"]
+        stages[name] = {
+            "status": r["status"],
+            "stage_seconds": r["stage_seconds"],
+            "date": env["date"],
+            "git_commit": env["git_commit"],
+        }
+    order = sorted(STAGES, key=lambda s: stages[s]["date"])
+    result = {
+        "what": "the last --small run of each stage: a tiny random model, each lab's smoke sizes "
+        "and placeholder settings. It shows the code path ran; its scores mean nothing.",
+        "stages": stages,
+        "ran_in_order": order == list(STAGES),
+        "total_stage_seconds": sum(s["stage_seconds"] for s in stages.values()),
+    }
+    out = write_result(ROOT / "results" / "small_run.json", result)
+    print(f"wrote {out.relative_to(ROOT)}")
+    return out
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
     if cmd == "status":
@@ -101,5 +136,7 @@ if __name__ == "__main__":
             print(f"full {stage}: {verdict}")
             for m in missing:
                 print(f"    {m}")
+    elif cmd == "small-log":
+        small_log()
     else:
-        sys.exit("usage: python pipeline.py status|check")
+        sys.exit("usage: python pipeline.py status|check|small-log")

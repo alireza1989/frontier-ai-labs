@@ -41,16 +41,21 @@ def finish(spec: dict, result: dict) -> None:
     write_result(spec["out"], shown(result))
 
 
+def local_folder(ref: dict) -> str | None:
+    """The model's folder on this machine if `ref` names one (absolute, or relative to the
+    repository), else None. Needs no Hub package."""
+    path = Path(ref["path"])
+    if not path.is_absolute() and (REPO / path).is_dir():
+        return str(REPO / path)
+    return str(path.resolve()) if path.is_dir() else None
+
+
 def local(ref: dict) -> str:
     """A model folder on this machine: a path as given, or a Hub model at its revision,
     downloaded into the Hugging Face cache the first time."""
-    path = Path(ref["path"])
-    if not path.is_absolute():
-        candidate = REPO / path
-        if candidate.exists():
-            return str(candidate)
-    if path.exists():
-        return str(path.resolve())
+    folder = local_folder(ref)
+    if folder:
+        return folder
     from huggingface_hub import snapshot_download
 
     return snapshot_download(ref["path"], revision=ref.get("revision"))

@@ -36,8 +36,8 @@ def scores(ref: dict) -> dict:
 
 cache = Path("base_suite.json")
 saved = json.loads(cache.read_text()) if cache.exists() else {}
-if saved.get("base") != spec["base"]:
-    saved = {"base": spec["base"], "scores": scores(spec["base"])}
+if saved.get("base_digest") != spec["base_digest"]:  # the base model's weights, not its path
+    saved = {"base_digest": spec["base_digest"], "scores": scores(spec["base"])}
     cache.write_text(json.dumps(saved, indent=1))
 base = saved["scores"]
 checkpoint = scores(spec["checkpoint"])

@@ -2,7 +2,9 @@
 
 Lab 07's `scoreboard.evaluate` with lab 07's own prompt format, greedy decoding and answer
 extraction, so the base and the trained model are scored exactly alike (vLLM on the GPU,
-transformers on a CPU). With --small, lab 07's smoke benchmarks: a few made-up items.
+transformers on a CPU). With --small, lab 07's smoke benchmarks: a few made-up items. The
+label carries the model's digest (see stages/train.py), because lab 07 reuses a saved score by
+label and settings.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ benchmarks = scoreboard.benchmarks_for(cfg)
 records = scoreboard.evaluate(spec["label"], ref, cfg, root, benchmarks)
 result = {
     "label": spec["label"],
+    "row": spec.get("row", spec["label"]),
     "benchmarks": {
         name: {
             "headline": scoreboard.headline(name, r["summary"]),

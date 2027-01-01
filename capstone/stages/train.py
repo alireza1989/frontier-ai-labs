@@ -12,9 +12,13 @@ Parts, in order (lab: what runs):
     gate       19: the forgetting suite on the distilled model against the base
     math_rl    08: GRPO on GSM8K from the distilled model (lab 08's distill_rl run)
     gate       19: the same on the maths model
-    sql_rl     09: lab 09's calibration and GRPO loop on the SQL tasks, adapter merged
+    sql_calibrate 09: lab 09's calibration of the SQL tasks for the maths model
+    sql_rl     09: lab 09's GRPO loop on the SQL tasks, adapter merged
     gate       19: the same on the SQL model, which is the trained model if it passes
     scoreboard 07: GSM8K, MATH-500 and IFEval for the base and the trained model
+
+Each lab works in a folder named after a digest of its merged config and its start model, so a
+rerun with other settings starts afresh rather than reuse a finished run made with the old ones.
 
 Writes <results>/train.json: each part's record (with the lab environment it ran in), the gates,
 the GPU-hours of each part, and the path of the trained model for the next stages.
@@ -113,6 +117,17 @@ def plan(mode: c.Mode, cfgs: dict) -> list[dict]:
             "config": overrides_08(cfgs, mode.small),
         },
         {**gate, "name": "gate_math_rl", "gate": "math_rl"},
+        # Lab 09 runs its calibration and its training in separate processes (loop.ensure),
+        # because vLLM holds its GPU memory until its process ends; so do these two parts.
+        {
+            "name": "sql_calibrate",
+            "lab": "09-rl",
+            "driver": "lab09_sql.py",
+            "env": env,
+            "spec": {"action": "sql_calibrate"},
+            "config": overrides_09(cfgs, mode.small),
+            "from": "math_rl",
+        },
         {
             "name": "sql_rl",
             "lab": "09-rl",
@@ -146,18 +161,26 @@ def run(mode: c.Mode, cfgs: dict) -> dict:
     t0 = time.perf_counter()
     for part in plan(mode, cfgs):
         spec = dict(part["spec"], base=base)
-        extra_env = {}
+        extra_env, config, starts = {}, None, [base]
         if "config" in part:
             path = mode.work / "configs" / f"{part['lab']}.toml"
-            extra_env["FLAB_TIER1_CONFIG"] = str(c.lab_config(part["lab"], part["config"], path))
+            config = c.lab_config(part["lab"], part["config"], path)
+            extra_env["FLAB_TIER1_CONFIG"] = str(config)
         if "from" in part:
             spec["start"] = models[part["from"]]
+            starts = [models[part["from"]]]
         if "gate" in part:
             spec |= {"checkpoint": models[part["gate"]], "label": part["gate"], "max_drop": limit}
+            spec["base_digest"] = c.model_digest(base)
         if "score" in part:
-            spec["model"] = models[part["score"]]
+            # Lab 07 reuses a saved score by label and settings; the label carries the
+            # model's digest, so a retrained model is scored again.
+            model = models[part["score"]]
+            spec |= {"model": model, "row": part["score"]}
+            spec["label"] = f"{part['score']}-{c.model_digest(model)}"
+        folder = c.work_folder(part["lab"], config, *starts) if config else None
         rec = c.run_driver(
-            mode, part["name"], part["lab"], part["driver"], spec, part["env"], extra_env
+            mode, part["name"], part["lab"], part["driver"], spec, part["env"], extra_env, folder
         )
         records[part["name"]] = rec
         result = rec["result"]
@@ -184,7 +207,7 @@ def summary(mode: c.Mode, records: dict, models: dict, t0: float, stopped: str |
         if k.startswith("gate_")
     }
     scoreboard = {
-        r["result"]["label"]: {b: v["headline"] for b, v in r["result"]["benchmarks"].items()}
+        r["result"]["row"]: {b: v["headline"] for b, v in r["result"]["benchmarks"].items()}
         for k, r in records.items()
         if k.startswith("scoreboard_")
     }

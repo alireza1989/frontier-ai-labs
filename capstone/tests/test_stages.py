@@ -29,7 +29,9 @@ def filled() -> dict:
     cfgs["train"]["grpo"].update(math_steps=100, sql_steps=100)
     cfgs["train"]["gate"]["max_drop_points"] = 3.0
     cfgs["serve"]["server"]["concurrency"] = 8
-    cfgs["serve"]["speculative"].update(method="ngram", tokens=5)
+    cfgs["serve"]["speculative"].update(
+        method="eagle3", drafter="some/Qwen3-4B-eagle3", drafter_revision="r1", tokens=3
+    )
     cfgs["serve"]["target"].update(ttft_ms_p50=500, tpot_ms_p50=20)
     cfgs["serve"]["cost"]["gpu_usd_per_hour"] = 6.59
     cfgs["run"]["suites"]["subset_size"] = 10
@@ -53,11 +55,30 @@ def test_filled_configs_may_start_every_stage():
         assert c.missing_preregistered(cfgs, stage) == [], stage
 
 
-@pytest.mark.parametrize("value", ["", 0, 0.0, None])
-def test_empty_or_zero_counts_as_unset(value):
+@pytest.mark.parametrize("value", ["", 0, 0.0])
+def test_empty_or_zero_counts_as_unset_where_a_positive_value_is_needed(value):
     cfgs = filled()
-    cfgs["train"]["gate"]["max_drop_points"] = value
-    assert c.missing_preregistered(cfgs, "train") == ["train.gate.max_drop_points is not set"]
+    cfgs["serve"]["target"]["ttft_ms_p50"] = value
+    problems = c.missing_preregistered(cfgs, "serve")
+    assert len(problems) == 1 and problems[0].startswith("serve.target.ttft_ms_p50")
+
+
+def test_negative_values_are_refused_where_a_positive_value_is_needed():
+    cfgs = filled()
+    cfgs["train"]["grpo"]["sql_steps"] = -5
+    assert c.missing_preregistered(cfgs, "train") == ["train.grpo.sql_steps must be above 0"]
+    cfgs = filled()
+    cfgs["model"]["model"]["revision"] = "   "
+    assert c.missing_preregistered(cfgs, "inspect") == ["model.model.revision is not set"]
+
+
+def test_an_allowed_drop_of_zero_can_be_preregistered_and_minus_one_means_unset():
+    cfgs = filled()
+    cfgs["train"]["gate"]["max_drop_points"] = 0.0
+    assert c.missing_preregistered(cfgs, "train") == []
+    assert c.load_configs()["train"]["gate"]["max_drop_points"] == -1.0  # the committed sentinel
+    cfgs["train"]["gate"]["max_drop_points"] = -1.0
+    assert "max_drop_points is not set" in c.missing_preregistered(cfgs, "train")[0]
 
 
 def test_train_needs_min_traces_le_traces_le_teacher_prompts():
@@ -66,13 +87,14 @@ def test_train_needs_min_traces_le_traces_le_teacher_prompts():
     assert any("min_traces <= traces" in p for p in c.missing_preregistered(cfgs, "train"))
 
 
-def test_a_drafter_is_needed_unless_the_method_is_ngram():
+def test_a_drafter_is_needed_unless_the_method_is_the_ngram_fallback():
     cfgs = filled()
-    cfgs["serve"]["speculative"]["method"] = "eagle3"
+    cfgs["serve"]["speculative"].update(method="dflash", drafter="", drafter_revision="")
     assert c.missing_preregistered(cfgs, "serve") == [
-        "serve.speculative.drafter is not set (method eagle3)"
+        "serve.speculative.drafter is not set (method dflash)",
+        "serve.speculative.drafter_revision is not set (method dflash)",
     ]
-    cfgs["serve"]["speculative"].update(drafter="some/drafter", drafter_revision="r1")
+    cfgs["serve"]["speculative"]["method"] = "ngram"
     assert c.missing_preregistered(cfgs, "serve") == []
     cfgs["serve"]["speculative"]["method"] = "medusa"
     assert "must be one of" in c.missing_preregistered(cfgs, "serve")[0]
@@ -101,6 +123,17 @@ def test_refuse_full_wants_the_values_committed_and_a_gpu(monkeypatch, capsys):
     c.refuse_full(filled(), "inspect", need_cuda=False)
 
 
+def test_unknown_git_state_counts_as_uncommitted_unless_a_commit_copy(monkeypatch, tmp_path):
+    def no_git(*a, **k):
+        raise OSError("no git")
+
+    monkeypatch.setattr(c.subprocess, "run", no_git)
+    monkeypatch.setattr(c, "ROOT", tmp_path / "capstone")
+    assert c.uncommitted_configs() is True
+    (tmp_path / "COMMIT").write_text("abc123\n")  # what gpu/gcp.sh's copy of a commit holds
+    assert c.uncommitted_configs() is False
+
+
 @pytest.mark.parametrize("module", [train, serve, run, inspect_stage])
 def test_every_stage_refuses_a_full_run_with_the_committed_configs(module, monkeypatch):
     monkeypatch.setattr(c, "has_cuda", lambda: True)
@@ -121,6 +154,7 @@ def test_train_runs_the_labs_in_the_briefs_order_with_a_gate_after_each_checkpoi
         "gate_distill",
         "math_rl",
         "gate_math_rl",
+        "sql_calibrate",
         "sql_rl",
         "gate_sql_rl",
         "scoreboard_base",
@@ -133,7 +167,9 @@ def test_train_runs_the_labs_in_the_briefs_order_with_a_gate_after_each_checkpoi
     gated = [p["gate"] for p in parts if "gate" in p]
     trained = [p["name"] for p in parts if p["name"] in ("distill", "math_rl", "sql_rl")]
     assert gated == trained
-    assert next(p for p in parts if p["name"] == "sql_rl")["from"] == "math_rl"
+    # lab 09's calibration and training are separate processes, from the same start model
+    calibrate, rl = (next(p for p in parts if p["name"] == n) for n in ("sql_calibrate", "sql_rl"))
+    assert calibrate["from"] == rl["from"] == "math_rl" and calibrate["config"] == rl["config"]
 
 
 def test_small_runs_use_the_labs_main_environments_and_full_runs_their_cuda_ones():
@@ -212,12 +248,14 @@ def test_result_files_name_no_absolute_path():
 # --- the API baseline -----------------------------------------------------------------------------
 
 
-def test_the_api_estimate_is_trials_times_tokens_times_prices():
+def test_the_api_estimate_is_trials_times_tokens_times_prices_plus_the_unrecorded_share():
     s = run.settings(c.Mode(False, "run"), filled())
     est = run.api_estimate(s)
     assert est["trials"] == 3 * 10 * 3  # three suites, ten tasks, three repeats
-    t = est["tokens_per_trial"]
-    assert est["usd"] == pytest.approx(est["trials"] * (t["input"] * 0.1 + t["output"] * 0.5) / 1e6)
+    t, f = est["tokens_per_trial"], est["unrecorded_factor"]["factor"]
+    per_trial = (t["input"] * 0.1 + t["output"] * 0.5) / 1e6 * f
+    assert est["usd"] == pytest.approx(est["trials"] * per_trial)
+    assert 1.0 < f < 1.2  # lab 11 spent about 7% more than Harbor recorded
     assert est["cap_usd"] == 5.0
 
 
@@ -324,3 +362,101 @@ def test_the_report_prints_the_model_card_numbers(tmp_path, capsys):
     dashboard.main([str(tmp_path / "runs.json")])
     out = capsys.readouterr().out
     assert "For the model card" in out and "placeholder target" in out
+
+
+# --- reuse on rerun, the gate's stop, and the API cap per trial -----------------------------------
+
+
+def test_the_work_folder_changes_with_the_settings_and_the_start_model(tmp_path):
+    a, b = tmp_path / "a.toml", tmp_path / "b.toml"
+    a.write_text("[x]\nsteps = 100\n")
+    b.write_text("[x]\nsteps = 200\n")
+    model = tmp_path / "model"
+    model.mkdir()
+    (model / "w.bin").write_bytes(b"1")
+    ref = {"path": str(model), "revision": None}
+    first = c.work_folder("09-rl", a, ref)
+    assert first == c.work_folder("09-rl", a, ref)  # a rerun with the same settings resumes
+    assert first != c.work_folder("09-rl", b, ref)
+    (model / "w.bin").write_bytes(b"22")  # retrained start model
+    assert first != c.work_folder("09-rl", a, ref)
+    hub = {"path": "Qwen/Qwen3-4B-Base", "revision": "r1"}
+    assert c.model_digest(hub) != c.model_digest(hub | {"revision": "r2"})
+
+
+def test_the_gate_failure_stops_the_train_stage_with_a_stopped_result(tmp_path, monkeypatch):
+    monkeypatch.setattr(c.Mode, "outputs", property(lambda self: tmp_path / "out"))
+    monkeypatch.setattr(c.Mode, "results", property(lambda self: tmp_path / "results"))
+    ran = []
+
+    def fake_driver(mode, name, lab, driver, spec, env=None, extra_env=None, workdir=None):
+        ran.append(name)
+        if name.startswith("gate_"):
+            result = {
+                "checkpoint": spec["label"],
+                "drop_points": {"trivia_pp": 7.0},
+                "max_drop_points": spec["max_drop"],
+                "passed": False,
+            }
+        else:
+            result = {"model": str(tmp_path / name), "gpu_hours": 0.1}
+        return {"result": result, "environment": {}, "seconds": 1.0}
+
+    monkeypatch.setattr(c, "run_driver", fake_driver)
+    with pytest.raises(SystemExit) as e:
+        train.run(c.Mode(True, "train"), c.load_configs())
+    assert e.value.code == c.EXIT_GATE
+    assert ran == ["base", "distill", "gate_distill"]  # nothing starts from a failed checkpoint
+    saved = json.loads((tmp_path / "results" / "train.json").read_text())["result"]
+    assert saved["status"] == "stopped at gate_distill"
+    assert saved["final_model"] is None and saved["gates"]["distill"]["passed"] is False
+
+
+def test_the_scoreboard_label_carries_the_model_digest(tmp_path, monkeypatch):
+    monkeypatch.setattr(c.Mode, "outputs", property(lambda self: tmp_path / "out"))
+    monkeypatch.setattr(c.Mode, "results", property(lambda self: tmp_path / "results"))
+    labels = {}
+
+    def fake_driver(mode, name, lab, driver, spec, env=None, extra_env=None, workdir=None):
+        if "label" in spec and name.startswith("scoreboard_"):
+            labels[spec["row"]] = spec["label"]
+            return {"result": {"row": spec["row"], "benchmarks": {}}, "seconds": 0.0}
+        if name.startswith("gate_"):
+            r = {
+                "checkpoint": spec["label"],
+                "drop_points": {},
+                "max_drop_points": 1,
+                "passed": True,
+            }
+            return {"result": r, "seconds": 0.0}
+        return {"result": {"model": str(tmp_path / name)}, "seconds": 0.0}
+
+    monkeypatch.setattr(c, "run_driver", fake_driver)
+    train.run(c.Mode(True, "train"), c.load_configs())
+    assert labels["trained"].startswith("trained-") and len(labels["trained"]) > len("trained-")
+    assert labels["base"].startswith("base-")
+
+
+def _costs():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("capstone_costs", c.DRIVERS / "_costs.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_an_errored_api_trial_is_charged_from_its_log_or_the_estimate():
+    costs = _costs()
+    assert costs.trial_cost("api", 0.02, False, 0.05, 0.03, 9.0) == (0.02, "harbor")
+    assert costs.trial_cost("api", None, True, 0.05, 0.03, 9.0) == (0.05, "agent log")
+    cost, source = costs.trial_cost("api", None, True, 0.0, 0.03, 9.0)
+    assert cost == 0.03 and source.startswith("estimate")
+    assert costs.trial_cost("local", None, True, 0.0, 0.03, 9.0)[0] == 9.0
+
+
+def test_a_job_does_not_start_if_its_trials_at_the_estimate_would_pass_the_cap():
+    costs = _costs()
+    assert costs.may_start(spent=4.0, n_tasks=10, usd_per_trial=0.1, max_usd=5.0)
+    assert not costs.may_start(spent=4.5, n_tasks=10, usd_per_trial=0.1, max_usd=5.0)
+    assert costs.may_start(spent=100.0, n_tasks=10, usd_per_trial=0.1, max_usd=None)

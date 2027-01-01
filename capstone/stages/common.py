@@ -20,6 +20,7 @@ Two modes:
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import os
 import shutil
@@ -55,76 +56,93 @@ def get(cfgs: dict, dotted: str):
     return value
 
 
-# The values each stage needs written down before a full run. A value is unset when it is an
-# empty string, zero or missing.
+# The values each stage needs written down before a full run, with the rule each must meet:
+# "text" a non-empty string, "positive" a number above 0, "nonnegative" a number of 0 or more.
+# A "nonnegative" value is unset while it is negative: its config holds -1 until it is written,
+# so 0 (for example, no drop at all on the forgetting suite) can be pre-registered.
 PREREGISTERED = {
     "train": [
-        "model.model.revision",
-        "train.distill.teacher",
-        "train.distill.teacher_revision",
-        "train.distill.teacher_prompts",
-        "train.distill.traces",
-        "train.distill.min_traces",
-        "train.grpo.math_steps",
-        "train.grpo.sql_steps",
-        "train.gate.max_drop_points",
+        ("model.model.revision", "text"),
+        ("train.distill.teacher", "text"),
+        ("train.distill.teacher_revision", "text"),
+        ("train.distill.teacher_prompts", "positive"),
+        ("train.distill.traces", "positive"),
+        ("train.distill.min_traces", "positive"),
+        ("train.grpo.math_steps", "positive"),
+        ("train.grpo.sql_steps", "positive"),
+        ("train.gate.max_drop_points", "nonnegative"),
     ],
     "serve": [
-        "model.model.revision",
-        "serve.server.concurrency",
-        "serve.speculative.method",
-        "serve.speculative.tokens",
-        "serve.target.ttft_ms_p50",
-        "serve.target.tpot_ms_p50",
-        "serve.cost.gpu_usd_per_hour",
+        ("model.model.revision", "text"),
+        ("serve.server.concurrency", "positive"),
+        ("serve.speculative.method", "text"),
+        ("serve.speculative.tokens", "positive"),
+        ("serve.target.ttft_ms_p50", "positive"),
+        ("serve.target.tpot_ms_p50", "positive"),
+        ("serve.cost.gpu_usd_per_hour", "positive"),
     ],
     "run": [
-        "model.model.revision",
-        "model.baselines.api_model",
-        "run.suites.subset_size",
-        "run.api.price_in",
-        "run.api.price_out",
-        "serve.cost.gpu_usd_per_hour",
+        ("model.model.revision", "text"),
+        ("model.baselines.api_model", "text"),
+        ("run.suites.subset_size", "positive"),
+        ("run.api.price_in", "positive"),
+        ("run.api.price_out", "positive"),
+        ("serve.cost.gpu_usd_per_hour", "positive"),
     ],
-    "inspect": ["model.model.revision"],
+    "inspect": [("model.model.revision", "text")],
 }
+# The brief names EAGLE-3 or a diffusion drafter (lab 16's DFlash). ngram (prompt lookup, lab 06
+# step 7) is a fallback for when no drafter exists for the served model; NOTES.md says why.
 SPECULATIVE_METHODS = ("eagle3", "dflash", "ngram")
 
 
-def unset(value) -> bool:
-    return value is None or value == "" or (isinstance(value, int | float) and value == 0)
+def problem(dotted: str, value, rule: str) -> str | None:
+    """Why `value` does not meet `rule`, or None if it does."""
+    if rule == "text":
+        return None if isinstance(value, str) and value.strip() else f"{dotted} is not set"
+    if not isinstance(value, int | float) or isinstance(value, bool):
+        return f"{dotted} must be a number, not {value!r}"
+    if rule == "positive" and value <= 0:
+        return f"{dotted} is not set" if value == 0 else f"{dotted} must be above 0"
+    if rule == "nonnegative" and value < 0:
+        return f"{dotted} is not set (it is negative; 0 or more is allowed)"
+    return None
 
 
 def missing_preregistered(cfgs: dict, stage: str) -> list[str]:
     """What is wrong with the configs for a full run of `stage`; empty if it may start."""
     problems = []
-    for dotted in PREREGISTERED[stage]:
+    for dotted, rule in PREREGISTERED[stage]:
         try:
             value = get(cfgs, dotted)
         except KeyError:
             problems.append(f"{dotted} is missing")
             continue
-        if unset(value):
-            problems.append(f"{dotted} is not set")
+        found = problem(dotted, value, rule)
+        if found:
+            problems.append(found)
     if stage == "train" and not problems:
         d = cfgs["train"]["distill"]
         if not d["min_traces"] <= d["traces"] <= d["teacher_prompts"]:
             problems.append("train.distill needs min_traces <= traces <= teacher_prompts")
-        if cfgs["train"]["gate"]["max_drop_points"] < 0:
-            problems.append("train.gate.max_drop_points must not be negative")
     if stage == "serve" and not problems:
         s = cfgs["serve"]["speculative"]
         if s["method"] not in SPECULATIVE_METHODS:
             problems.append(f"serve.speculative.method must be one of {SPECULATIVE_METHODS}")
-        elif s["method"] != "ngram" and unset(s["drafter"]):
-            problems.append(f"serve.speculative.drafter is not set (method {s['method']})")
-        elif s["method"] != "ngram" and unset(s["drafter_revision"]):
-            problems.append("serve.speculative.drafter_revision is not set")
+        elif s["method"] != "ngram":
+            for key in ("drafter", "drafter_revision"):
+                if not str(s.get(key, "")).strip():
+                    problems.append(f"serve.speculative.{key} is not set (method {s['method']})")
     return problems
 
 
 def uncommitted_configs() -> bool:
-    """True if git sees changes to configs/ that are not committed (False outside git)."""
+    """True unless configs/ is known to be committed as it is.
+
+    In a git checkout, git must see no change to configs/. A copy made by gpu/gcp.sh has no .git
+    but a COMMIT file at the repository's root: it is `git archive` of a commit, so its configs
+    are that commit's. Anywhere else (git fails and there is no COMMIT file) the answer is True,
+    so a full run refuses rather than guess."""
     try:
         out = subprocess.run(
             ["git", "status", "--porcelain", "--", str(CONFIGS)],
@@ -134,7 +152,7 @@ def uncommitted_configs() -> bool:
             cwd=ROOT,
         ).stdout
     except (OSError, subprocess.CalledProcessError):
-        return False
+        return not (ROOT.parent / "COMMIT").is_file()
     return bool(out.strip())
 
 
@@ -147,8 +165,8 @@ def refuse_full(cfgs: dict, stage: str, need_cuda: bool = True) -> None:
     problems = missing_preregistered(cfgs, stage)
     if not problems and uncommitted_configs():
         problems.append(
-            "configs/ has uncommitted changes: commit the pre-registered values first, so the "
-            "result file's git commit shows they were written before the run"
+            "configs/ has uncommitted changes (or git can't tell): commit the pre-registered "
+            "values first, so the result file's git commit shows they were written before the run"
         )
     if need_cuda and not has_cuda():
         problems.append("a full run needs an NVIDIA GPU (nvidia-smi not found); try --small")
@@ -215,16 +233,17 @@ def run_driver(
     spec: dict,
     env: str | None = None,
     extra_env: dict | None = None,
+    workdir: str | None = None,
 ) -> dict:
     """Run one driver action in `lab`'s environment and return the record it wrote.
 
-    The driver runs in <work>/<lab>/, so a lab's paths relative to its own folder (its
+    The driver runs in <work>/<workdir or lab>/, so a lab's paths relative to its own folder (its
     outputs/) land in the capstone's outputs, and with the lab folder on PYTHONPATH, so it and
     every process it starts can import the lab's solution/ package. Its record is
     {"result": ..., "environment": ...} from flab.write_result, so the lab environment's
     package versions travel with it.
     """
-    cwd = mode.work / lab
+    cwd = mode.work / (workdir or lab)
     cwd.mkdir(parents=True, exist_ok=True)
     out = mode.work / "parts" / f"{name}.json"
     spec = {**spec, "lab_dir": str(LABS / lab), "small": mode.small, "out": str(out), "name": name}
@@ -261,7 +280,7 @@ def deep_merge(base: dict, extra: dict) -> dict:
 def lab_config(lab: str, overrides: dict, path: Path) -> Path:
     """Write the lab's tier1.toml with the capstone's `overrides` merged in, to `path`.
 
-    The labs read it through FLAB_TIER1_CONFIG (labs 07, 08 and 09's config loaders), so the
+    The labs read it through FLAB_TIER1_CONFIG (labs 08 and 09's config loaders), so the
     lab's own checks on its settings still run, and every process the lab starts reads the same
     file. The lab's [smoke] tables are kept, so --small still uses the lab's smoke sizes."""
     import tomli_w
@@ -270,6 +289,37 @@ def lab_config(lab: str, overrides: dict, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(tomli_w.dumps(deep_merge(raw, overrides)))
     return path
+
+
+def digest(obj) -> str:
+    """A short, stable hash of anything JSON can hold."""
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, default=str).encode()).hexdigest()[:12]
+
+
+def work_folder(lab: str, config_path: Path | None, *models: dict) -> str:
+    """The folder a lab's driver works in: the lab's name and a digest of its merged config and
+    the models it starts from.
+
+    The labs reuse what they find there (a finished training run, the teacher's traces, a
+    calibration), whatever settings made it. Keying the folder on the settings means a rerun
+    with other settings or another start model starts afresh instead of reusing stale work."""
+    text = config_path.read_text() if config_path else ""
+    return f"{lab}-{digest([text, [model_digest(m) for m in models]])}"
+
+
+def model_digest(ref: dict) -> str:
+    """What identifies a model's weights: for a local folder, its files' names, sizes and
+    modification times (cheap, and changed by any rewrite); for a Hub model, its id and
+    revision."""
+    path = Path(ref["path"])
+    if not path.is_absolute():
+        path = ROOT.parent / path
+    if path.is_dir():
+        files = sorted(p for p in path.rglob("*") if p.is_file())
+        return digest(
+            [(str(f.relative_to(path)), f.stat().st_size, f.stat().st_mtime_ns) for f in files]
+        )
+    return digest([ref["path"], ref.get("revision")])
 
 
 # --- results ----------------------------------------------------------------------------------

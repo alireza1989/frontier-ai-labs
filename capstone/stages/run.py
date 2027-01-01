@@ -21,7 +21,9 @@ file the dashboard reads; <results>/run.json has the jobs, the summary and the c
 The API baseline makes paid calls only in a full run with --yes. Before it starts, the stage
 prints the expected cost (tokens per trial from lab 11's committed runs) and the cap, and it
 refuses to start if the estimate is above the cap ([api] max_usd, $5 by default, the repo's
-cap per lab run). The cap is also checked after every job.
+cap per lab run). Before each job it stops if what was spent plus that job's trials at the
+estimate would pass the cap; an errored trial, which Harbor records no cost for, is charged from
+the agent's log as lab 11's step 3 audit does (drivers/_costs.py).
 """
 
 from __future__ import annotations
@@ -56,6 +58,17 @@ def settings(mode: c.Mode, cfgs: dict) -> dict:
     }
 
 
+def unrecorded_factor() -> dict:
+    """How much more lab 11 spent than Harbor recorded: Harbor keeps no usage for an errored
+    trial. From lab 11's step 3 audit of all its job folders (the agents' logs)."""
+    path = c.LABS / "11-harness" / "results" / "step3_job_audit.json"
+    jobs = json.loads(path.read_text())["result"]["totals_by_folder"]["jobs"]
+    return {
+        "factor": jobs["cost_usd"] / jobs["cost_usd_recorded_by_harbor"],
+        "source": "labs/11-harness/results/step3_job_audit.json (totals_by_folder.jobs)",
+    }
+
+
 def tokens_per_trial() -> dict:
     """Input and output tokens per task of lab 11's chosen rung, from its committed step 4.
 
@@ -69,13 +82,18 @@ def tokens_per_trial() -> dict:
 
 
 def api_estimate(s: dict) -> dict:
-    """Expected dollars of the API baseline: trials x tokens per trial x prices."""
+    """Expected dollars of the API baseline: trials x tokens per trial x prices, raised by what
+    Harbor left unrecorded in lab 11's runs (lab 11's tokens per task come from Harbor's record,
+    so without this the estimate would be low by that much)."""
     t = tokens_per_trial()
+    extra = unrecorded_factor()
     trials = len(s["suites"]) * s["subset_size"] * s["repeats"]
     per_trial = (t["input"] * s["price_in"] + t["output"] * s["price_out"]) / 1e6
+    per_trial *= extra["factor"]
     return {
         "trials": trials,
         "tokens_per_trial": t,
+        "unrecorded_factor": extra,
         "usd_per_trial": per_trial,
         "usd": trials * per_trial,
         "cap_usd": s["max_usd"],
@@ -159,10 +177,12 @@ class LocalServer:
                 self.proc.wait()
 
 
-def jobs_spec(s: dict, suites: dict, label: str, kind: str) -> dict:
+def jobs_spec(s: dict, suites: dict, label: str, kind: str, model_key: str) -> dict:
     return {
         "action": "jobs",
         "label": label,
+        "job_prefix": f"{label}-{model_key}",  # a new model or settings never reuse old trials
+        "usd_per_trial": api_estimate(s)["usd_per_trial"],
         "kind": kind,
         "suites": suites,
         "repeats": s["repeats"],
@@ -175,7 +195,8 @@ def jobs_spec(s: dict, suites: dict, label: str, kind: str) -> dict:
 
 def run_local(mode: c.Mode, s: dict, suites: dict, label: str, model: dict) -> dict:
     with LocalServer(mode, label, model) as server:
-        spec = jobs_spec(s, suites, label, "local") | {
+        key = c.digest([c.model_digest(model), s])
+        spec = jobs_spec(s, suites, label, "local", key) | {
             "base_url": server["base_url"],
             "harbor_model": f"openai/{server['model']}",
             "price_in": 0.0,
@@ -186,7 +207,8 @@ def run_local(mode: c.Mode, s: dict, suites: dict, label: str, model: dict) -> d
 
 
 def run_api(mode: c.Mode, cfgs: dict, s: dict, suites: dict) -> dict:
-    spec = jobs_spec(s, suites, "api", "api") | {
+    key = c.digest([cfgs["model"]["baselines"]["api_model"], s])
+    spec = jobs_spec(s, suites, "api", "api", key) | {
         "harbor_model": cfgs["model"]["baselines"]["api_model"],
         "price_in": s["price_in"],
         "price_out": s["price_out"],

@@ -4,6 +4,7 @@
 #   ./run.sh status      what each stage needs, what has run, what is unset before a full run
 #   ./run.sh check       parse every config; list what each full stage would refuse to start without
 #   ./run.sh test        the CPU tests
+#   ./run.sh small-log   write results/small_run.json from the last --small run of each stage
 #   ./run.sh report      the dashboard and the model card's numbers, from results/ (add --small
 #                        for outputs/small/results/)
 #   ./run.sh train   [--small] [--plan]
@@ -23,6 +24,7 @@ case "${1:-status}" in
     status) uv run python pipeline.py status ;;
     check) uv run python pipeline.py check ;;
     report) uv run python dashboard.py "${@:2}" ;;
+    small-log) uv run python pipeline.py small-log ;;
     test) uv run pytest -m cpu "${@:2}" ;;
     train | serve | run) uv run python -m "stages.$1" "${@:2}" ;;
     inspect) uv run python -m stages.inspect_stage "${@:2}" ;;
