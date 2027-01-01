@@ -287,6 +287,28 @@ def plan() -> dict:
     return {name: vllm_command(engines, knobs_for(engines, name)) for name in ("bf16", "served")}
 
 
+# Qwen3-4B-Base's generation_config.json ends a reply only at <|endoftext|> (151643); Qwen3's
+# chat models also end at <|im_end|> (151645), as in Qwen3-8B's. A base model, or one trained
+# from it, that closes its turn with <|im_end|> would otherwise write the next turn itself until
+# max_tokens. vLLM 0.36.0 takes its stop tokens from the generation config it loads
+# (`try_get_generation_config` in vllm/v1/engine/input_processor.py), not from
+# --override-generation-config, so both models get this file through --generation-config.
+# The other values are the base model's own.
+CHAT_GENERATION_CONFIG = {
+    "bos_token_id": 151643,
+    "do_sample": False,
+    "eos_token_id": [151645, 151643],
+    "max_new_tokens": 2048,
+}
+
+
+def chat_stop_flags() -> list[str]:
+    folder = Path("generation_config").resolve()
+    folder.mkdir(exist_ok=True)
+    (folder / "generation_config.json").write_text(json.dumps(CHAT_GENERATION_CONFIG, indent=1))
+    return ["--generation-config", str(folder)]
+
+
 def serve_forever() -> None:
     """Start the server, write <ready> with its address, and wait until SIGTERM."""
     _spec.on_sigterm_exit()
@@ -306,7 +328,7 @@ def serve_forever() -> None:
     # The harness sends tools and lets the model choose: vLLM 0.36.0 parses tool calls only with
     # both flags (docs/features/tool_calling.md at v0.36.0). Qwen3 writes them as JSON in
     # <tool_call> tags, the Hermes format that docs page names for Qwen2.5.
-    server.cmd = vllm_command(engines, knobs) + TOOL_FLAGS
+    server.cmd = vllm_command(engines, knobs) + TOOL_FLAGS + chat_stop_flags()
     with server:
         ready.write_text(json.dumps({"base_url": server.base_url + "/v1", "model": SERVED}))
         while True:
