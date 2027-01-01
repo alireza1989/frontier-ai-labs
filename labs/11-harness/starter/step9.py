@@ -40,10 +40,13 @@ zeros. So before each job the server is checked (process alive, /models answers)
 needed; after each job, trials that ended with a server error (APIConnectionError,
 APITimeoutError, InternalServerError) are run again with `harbor jobs resume -f ...` after a
 restart, at most MAX_RETRIES times; and a finished job in which every trial failed counts as not
-done, as in lab 10's step 6. Each job's exception counts go into the result file.
+done, as in lab 10's step 6. Each job's exception counts go into the result file. A job that
+still has server errors after the retries, or whose trials all failed, is listed in
+`incomplete_jobs`, and every verdict that depends on it is `unknown`, not a zero.
 
-GPU time is each server start plus each job's time from Harbor's own result.json (started_at to
-finished_at), summed over the jobs of this harness's plan, times FLAB_GPU_USD_PER_HOUR (default
+GPU time is each server start plus each job's time from Harbor's own trial result files (the
+union of the trials' started_at to finished_at, so a resumed job does not count the gap), summed
+over the jobs of this harness's plan, times FLAB_GPU_USD_PER_HOUR (default
 $6.59, one spot H100 in gpu/README.md). It leaves out setup and idle time, so the real bill comes
 from the machine's run time (results/gpu_runs.json). The model costs no tokens, so the harness's
 prices are 0.
@@ -76,6 +79,7 @@ CONCURRENT = 8  # lab 10's step 6 ran 8 trials at once on the same GPU
 REPEATS = 3
 MAX_RETRIES = 2  # rounds of rerunning the trials that hit a server error, per job
 SERVER_ERRORS = ("APIConnectionError", "APITimeoutError", "InternalServerError")
+EPS = 1e-9  # points; differences this small are rounding, not a task
 HARNESSES = bench.OUTPUTS / "step9"
 STATE = HARNESSES / "state.json"
 GPU_PRICE = float(os.environ.get("FLAB_GPU_USD_PER_HOUR", "6.59"))
@@ -162,8 +166,9 @@ def verdict(
 
     `effect_open` is the open model's pass rate with the feature minus without it, in points;
     `effect_api` the same for the API model where it was measured (None if not). A feature stays
-    only if taking it out costs the open model more than its noise band. The API effect only
-    goes into the reason."""
+    only if taking it out costs the open model more than its noise band; a difference equal to
+    the band is not beyond it (EPS absorbs rounding, as 100 * (20/30 - 19/30) is not exactly
+    100/30). The API effect only goes into the reason."""
     raise NotImplementedError("TODO: write verdict, see its docstring")
 
 
@@ -236,14 +241,19 @@ def malformed_calls(job: Path) -> int:
     n = 0
     for log in job.glob("*/agent/trajectory.jsonl"):
         for line in log.read_text().splitlines():
-            e = json.loads(line) if line.strip() else {}
+            try:
+                e = json.loads(line)
+            except json.JSONDecodeError:  # empty, or cut short when a trial was killed
+                continue
             n += e.get("event") == "tool_result" and not (e.get("command") or "").strip()
     return n
 
 
-def analyse(harness: str, jobs: dict[str, list[dict]]) -> dict:
+def analyse(harness: str, jobs: dict[str, list[dict]], incomplete=()) -> dict:
     """The rows of the table and a verdict for each feature. `jobs` maps each ablation to the
-    summaries of its runs (several for `full`)."""
+    summaries of its runs (several for `full`). `incomplete` names the ablations with a job whose
+    trials still show server errors, or all failed: their zeros are not the model's, so a
+    feature that depends on one gets the verdict `unknown` (every feature, if `full` is one)."""
     full = [r["pass_rate"] for r in jobs["full"]]
     band_open = band_points(full, jobs["full"][0].get("tasks", 30))
     full_rate = sum(full) / len(full)
@@ -256,6 +266,8 @@ def analyse(harness: str, jobs: dict[str, list[dict]]) -> dict:
         effect = 100 * (full_rate - runs[0]["pass_rate"])
         api = effects_api.get(feature)
         keep, why = verdict(effect, band_open, api, band_api)
+        if "full" in incomplete or name in incomplete:
+            keep, why = "unknown", "a job it depends on still has server errors or failed entirely"
         features.append(
             {
                 "feature": feature,
@@ -273,11 +285,14 @@ def analyse(harness: str, jobs: dict[str, list[dict]]) -> dict:
             }
         )
     # the job with no feature at all: `bare`, or the one `no_` job of a one-feature harness
-    bare = jobs.get("bare") or (jobs[removals[0]] if len(removals) == 1 else None)
+    bare_name = "bare" if "bare" in jobs else (removals[0] if len(removals) == 1 else None)
+    whole = None
+    if bare_name and not ({"full", bare_name} & set(incomplete)):
+        whole = 100 * (full_rate - jobs[bare_name][0]["pass_rate"])
     return {
         "harness": harness,
         "full_pass_rate_mean": full_rate,
-        "whole_harness_points": 100 * (full_rate - bare[0]["pass_rate"]) if bare else None,
+        "whole_harness_points": whole,  # None: unknown (no bare job, or an incomplete one)
         "noise_band_open_points": band_open,
         "noise_band_api_points": band_api,
         "features": features,
@@ -379,31 +394,58 @@ def run_or_resume(job: str, tasks: list[str], settings_file: Path, env: dict) ->
 
 
 def job_hours(folder: Path) -> float | None:
-    """A job's time by Harbor's own record, started_at to finished_at."""
-    result = folder / "result.json"
-    if not result.exists():
+    """A job's time by Harbor's own record: the union of its trials' started_at to finished_at
+    intervals, overlaps merged. Not the job's own started_at to finished_at, because Harbor keeps
+    the first started_at when a job is resumed, which would count a preemption's downtime and the
+    time between a run and its retry."""
+    spans = []
+    for path in folder.glob("*/result.json"):
+        try:
+            r = json.loads(path.read_text())
+        except (json.JSONDecodeError, OSError):
+            continue
+        if r.get("started_at") and r.get("finished_at"):
+            start, end = (
+                datetime.fromisoformat(r[k].rstrip("Z")) for k in ("started_at", "finished_at")
+            )
+            spans.append((start, end))
+    if not spans:
         return None
-    r = json.loads(result.read_text())
-    if not (r.get("started_at") and r.get("finished_at")):
-        return None
-    start, end = (datetime.fromisoformat(r[k].rstrip("Z")) for k in ("started_at", "finished_at"))
-    return (end - start).total_seconds() / 3600
+    total, cur_start, cur_end = 0.0, None, None
+    for start, end in sorted(spans):
+        if cur_end is None or start > cur_end:
+            if cur_end is not None:
+                total += (cur_end - cur_start).total_seconds()
+            cur_start, cur_end = start, end
+        else:
+            cur_end = max(cur_end, end)
+    total += (cur_end - cur_start).total_seconds()
+    return total / 3600
+
+
+def read_state() -> dict:
+    """Everything in state.json, or {} if it is missing, unreadable or cut short."""
+    try:
+        return json.loads(STATE.read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
 
 
 def load_state(harness: str) -> dict:
     """Step 9's state for one harness: each server start's seconds and each job's retries."""
-    everything = json.loads(STATE.read_text()) if STATE.exists() else {}
-    mine = everything.get(harness, {})
+    mine = read_state().get(harness, {})
     mine.setdefault("server_starts_s", [])
     mine.setdefault("retries", {})
     return mine
 
 
 def save_state(harness: str, mine: dict) -> None:
-    everything = json.loads(STATE.read_text()) if STATE.exists() else {}
+    everything = read_state()
     everything[harness] = mine
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_text(json.dumps(everything, indent=1))
+    tmp = STATE.with_suffix(".tmp")  # write, then rename, so a kill never leaves half a file
+    tmp.write_text(json.dumps(everything, indent=1))
+    os.replace(tmp, STATE)
 
 
 def run_plan(harness, plan, files, tasks, state, start_server=None) -> None:
@@ -529,6 +571,20 @@ def main() -> None:
         row["gpu_hours"] = job_hours(folder)
         row["solved_tasks"] = sorted(r["task"] for r in meta.trial_rows(folder) if r["solved"])
         jobs.setdefault(ablation, []).append(row)
+    incomplete_jobs = [
+        job
+        for _, job in plan
+        if server_errors(bench.JOBS / job) > 0 or all_failed(bench.JOBS / job)
+    ]
+    incomplete = {a for a, job in plan if job in incomplete_jobs}
+    if incomplete_jobs:
+        print(
+            f"incomplete jobs (server errors left after the retries, or every trial failed): "
+            f"{incomplete_jobs}. Their features' verdicts are 'unknown'. Check the server log "
+            f"(outputs/vllm-step9.log), then run ./run.sh step9 again: it retries server errors "
+            f"up to {MAX_RETRIES} rounds a job and reruns a job whose trials all failed; to retry "
+            f"a job past that, delete its entry under 'retries' in {STATE}."
+        )
     hours = sum(state["server_starts_s"]) / 3600 + sum(
         r["gpu_hours"] or 0.0 for runs in jobs.values() for r in runs
     )
@@ -540,15 +596,17 @@ def main() -> None:
         "tasks": dev,
         "concurrent_trials": CONCURRENT,
         "jobs": jobs,
-        "analysis": analyse(harness, jobs),
+        "incomplete_jobs": incomplete_jobs,
+        "analysis": analyse(harness, jobs, incomplete),
         "gpu_machine": GPU_MACHINE,
         "server_starts_s": state["server_starts_s"],
         "gpu_hours": hours,
         "gpu_usd_per_hour_assumed": GPU_PRICE,
         "gpu_cost_usd": hours * GPU_PRICE,
         "gpu_hours_note": "each vLLM start (the first one includes the 31 GB model download if "
-        "the weights were not already on the machine) plus each job's time from Harbor's "
-        "result.json, for the jobs of this plan only; setup and idle time are not included, so "
+        "the weights were not already on the machine) plus each job's time, the union of its "
+        "trials' started_at to finished_at in Harbor's result files, for the jobs of this plan "
+        "only; setup and idle time are not included, so "
         "the machine's bill is in results/gpu_runs.json",
     }
     print(json.dumps(result["analysis"], indent=1))

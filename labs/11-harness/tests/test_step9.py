@@ -263,8 +263,58 @@ def test_a_server_that_died_between_jobs_is_replaced(jobs_dir):
     assert [c[c.index("--job-name") + 1] for c in calls] == ["x", "y"]
 
 
-def test_gpu_hours_come_from_harbors_record(jobs_dir):
+def test_gpu_hours_are_the_union_of_the_trials_times(jobs_dir):
+    """A resumed job keeps its first started_at, so the job's own span would count the gap."""
     s9, jobs, _ = jobs_dir
-    fake_job(jobs / "a", [None])
-    assert s9.job_hours(jobs / "a") == pytest.approx(0.5)
+    fake_job(jobs / "a", [None, None, None])
+    times = [("10:00", "10:30"), ("10:20", "10:40"), ("12:00", "12:15")]  # overlap, then a gap
+    for i, (start, end) in enumerate(times):
+        path = jobs / "a" / f"t{i}__x" / "result.json"
+        r = json.loads(path.read_text())
+        r.update(started_at=f"2027-01-01T{start}:00Z", finished_at=f"2027-01-01T{end}:00Z")
+        path.write_text(json.dumps(r))
+    assert s9.job_hours(jobs / "a") == pytest.approx((40 + 15) / 60)
     assert s9.exceptions(jobs / "a") == {}
+    assert s9.job_hours(jobs / "missing") is None
+
+
+def test_a_loss_of_exactly_the_band_is_not_beyond_it():
+    """Three identical full runs give the one-task floor; losing one task is equal to it, which
+    rounding must not turn into a keep."""
+    s9 = step9()
+    full = [6 / 30] * 3
+    band = s9.band_points(full)
+    effect = 100 * (sum(full) / 3 - 5 / 30)  # 3.3333333333333384, one task
+    assert effect > band  # the rounding the rule has to absorb
+    assert s9.verdict(effect, band, None, 17.2)[0] == "delete"
+    assert s9.verdict(-effect, band, None, 17.2)[0] == "delete"
+    assert s9.verdict(100 * 2 / 30, band, None, 17.2)[0] == "keep"
+
+
+def test_incomplete_jobs_make_their_verdicts_unknown():
+    s9 = step9()
+    row = {"input_tokens_per_task": 1000.0}
+    jobs = {
+        "full": [{**row, "pass_rate": 0.5}] * 3,
+        "no_offload": [{**row, "pass_rate": 0.0}],
+        "no_fixit_hints": [{**row, "pass_rate": 0.5}],
+        "bare": [{**row, "pass_rate": 0.0}],
+    }
+    a = s9.analyse("b_offload", jobs, {"no_offload", "bare"})
+    by = {f["feature"]: f["verdict"] for f in a["features"]}
+    assert by == {"offload": "unknown", "fixit_hints": "delete"}
+    assert a["whole_harness_points"] is None and a["delete"] == ["fixit_hints"]
+    a = s9.analyse("b_offload", jobs, {"full"})
+    assert {f["verdict"] for f in a["features"]} == {"unknown"}
+
+
+def test_a_cut_state_file_or_trajectory_line_is_tolerated(jobs_dir):
+    s9, jobs, _ = jobs_dir
+    s9.STATE.write_text('{"v06": {"retries": {"a"')  # killed mid-write
+    assert s9.load_state("v06") == {"server_starts_s": [], "retries": {}}
+    s9.save_state("v06", {"server_starts_s": [1.0], "retries": {}})
+    assert s9.load_state("v06")["server_starts_s"] == [1.0]
+    log = jobs / "j" / "t0__x" / "agent" / "trajectory.jsonl"
+    log.parent.mkdir(parents=True)
+    log.write_text('{"event": "tool_result", "command": ""}\n{"event": "tool_res')
+    assert s9.malformed_calls(jobs / "j") == 1
