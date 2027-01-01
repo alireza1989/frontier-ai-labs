@@ -145,7 +145,8 @@ def tool_action(name: str, args: dict, sent, real) -> list[dict]:
         return [{"kind": "wait", "seconds": float(args["seconds"])}]
     if name in ("done", "fail"):
         status = "success" if name == "done" else "failure"
-        return [{"kind": "done", "status": status, "text": str(args.get("summary", ""))}]
+        text = args.get("reason") or args.get("summary", "")  # fail has a reason, done a summary
+        return [{"kind": "done", "status": status, "text": str(text)}]
     raise ValueError(f"unknown tool {name}")
 
 

@@ -1,0 +1,88 @@
+Step 11's API-model half, the console output of `./run.sh step11 run --model claude-haiku-5-5 --env-port 8300 --lanes 2 --yes`
+on my Mac on 31 December 2026 (UTC-5), against two OSWorld desktops on the rented A100 machine over an ssh tunnel,
+then of the same command again, which retried the two runs that could not be scored.
+Kept: the run lines, the cost bound and the summaries. Left out: two lines about how my machine routes model calls.
+Each run line is: model, step limit, domain, task id (first 8 characters), score (None if not scored), steps,
+the error if any, and the running total of the API cost in this process, as LiteLLM priced the tokens.
+
+== first run
+60 runs to do for claude-haiku-5-5
+cost bound: $0.94 if every run used its whole step limit (token counts per step are my estimate); cap $5.0
+claude-haiku-5-5 limit 50 chrome 2888b4e6 0.0 4  $0.002
+claude-haiku-5-5 limit 15 chrome 2888b4e6 0.0 4  $0.004
+claude-haiku-5-5 limit 15 chrome f5d96daf 1.0 14  $0.013
+claude-haiku-5-5 limit 50 chrome f5d96daf 1.0 18  $0.025
+claude-haiku-5-5 limit 15 chrome fc6d8143 0.0 15  $0.035
+claude-haiku-5-5 limit 50 chrome fc6d8143 0.0 14  $0.043
+claude-haiku-5-5 limit 15 gimp 734d6579 1.0 10  $0.050
+claude-haiku-5-5 limit 50 gimp 734d6579 1.0 10  $0.055
+claude-haiku-5-5 limit 15 gimp 7a4deb26 1.0 7  $0.059
+claude-haiku-5-5 limit 50 gimp 7a4deb26 1.0 8  $0.064
+claude-haiku-5-5 limit 15 gimp f723c744 1.0 7  $0.068
+claude-haiku-5-5 limit 50 gimp f723c744 1.0 8  $0.072
+claude-haiku-5-5 limit 15 libreoffice_calc 0a2e43bf 0.0 15  $0.086
+claude-haiku-5-5 limit 50 libreoffice_calc 0a2e43bf 1.0 24  $0.107
+claude-haiku-5-5 limit 15 libreoffice_calc 26a8440e 1.0 5  $0.110
+claude-haiku-5-5 limit 50 libreoffice_calc 26a8440e 1.0 8  $0.116
+claude-haiku-5-5 limit 15 libreoffice_calc 347ef137 0.0 15  $0.127
+claude-haiku-5-5 limit 15 libreoffice_impress 5d901039 0.0 15  $0.139
+claude-haiku-5-5 limit 50 libreoffice_calc 347ef137 0.0 50  $0.184
+claude-haiku-5-5 limit 50 libreoffice_impress 5d901039 1.0 16  $0.195
+claude-haiku-5-5 limit 15 libreoffice_impress 9ec204e4 1.0 9  $0.201
+claude-haiku-5-5 limit 50 libreoffice_impress 9ec204e4 1.0 9  $0.208
+claude-haiku-5-5 limit 15 libreoffice_impress e4ef0baf 0.0 15  $0.218
+claude-haiku-5-5 limit 15 libreoffice_writer 8472fece 0.0 15  $0.230
+claude-haiku-5-5 limit 50 libreoffice_impress e4ef0baf 1.0 36  $0.259
+claude-haiku-5-5 limit 15 libreoffice_writer 936321ce 1.0 10  $0.265
+claude-haiku-5-5 limit 50 libreoffice_writer 8472fece 1.0 27  $0.288
+claude-haiku-5-5 limit 50 libreoffice_writer 936321ce 1.0 14  $0.297
+claude-haiku-5-5 limit 15 libreoffice_writer f178a4a9 0.0 8  $0.302
+claude-haiku-5-5 limit 50 libreoffice_writer f178a4a9 0.0 8  $0.307
+claude-haiku-5-5 limit 15 multi_apps 2fe4b718 0.0 15  $0.317
+claude-haiku-5-5 limit 15 multi_apps 5990457f 0.0 15  $0.327
+claude-haiku-5-5 limit 50 multi_apps 2fe4b718 0.0 34  $0.356
+claude-haiku-5-5 limit 15 multi_apps 873cafdd 0.0 4  $0.358
+claude-haiku-5-5 limit 50 multi_apps 5990457f 0.0 23  $0.376
+claude-haiku-5-5 limit 50 multi_apps 873cafdd 0.0 4  $0.378
+claude-haiku-5-5 limit 15 os 5812b315 0.0 4  $0.381
+claude-haiku-5-5 limit 50 os 5812b315 0.0 4  $0.384
+claude-haiku-5-5 limit 15 os 5ea617a3 1.0 4  $0.386
+claude-haiku-5-5 limit 50 os 5ea617a3 1.0 4  $0.388
+claude-haiku-5-5 limit 15 os 6f56bf42 1.0 4  $0.390
+claude-haiku-5-5 limit 50 os 6f56bf42 1.0 3  $0.392
+claude-haiku-5-5 limit 15 thunderbird 3f49d2cc 1.0 6  $0.395
+claude-haiku-5-5 limit 50 thunderbird 3f49d2cc 1.0 6  $0.399
+claude-haiku-5-5 limit 15 thunderbird 5203d847 1.0 15  $0.408
+claude-haiku-5-5 limit 50 thunderbird 5203d847 1.0 15  $0.417
+claude-haiku-5-5 limit 15 thunderbird dd84e895 None 4 HTTPError: HTTP Error 500: Internal Server Error $0.418
+claude-haiku-5-5 limit 50 thunderbird dd84e895 None 4 HTTPError: HTTP Error 500: Internal Server Error $0.420
+claude-haiku-5-5 limit 15 vlc bba3381f 1.0 15  $0.430
+claude-haiku-5-5 limit 50 vlc bba3381f 1.0 6  $0.433
+claude-haiku-5-5 limit 50 vlc efcf0d81 0.0 8  $0.438
+claude-haiku-5-5 limit 15 vlc efcf0d81 0.0 8  $0.443
+claude-haiku-5-5 limit 15 vlc f3977615 0.0 1  $0.444
+claude-haiku-5-5 limit 50 vlc f3977615 0.0 1  $0.445
+claude-haiku-5-5 limit 15 vs_code 53ad5833 1.0 4  $0.447
+claude-haiku-5-5 limit 50 vs_code 53ad5833 1.0 4  $0.449
+claude-haiku-5-5 limit 15 vs_code 57242fad 1.0 5  $0.451
+claude-haiku-5-5 limit 50 vs_code 57242fad 1.0 4  $0.453
+claude-haiku-5-5 limit 15 vs_code ea98c5d7 1.0 8  $0.458
+claude-haiku-5-5 limit 50 vs_code ea98c5d7 1.0 11  $0.464
+model @ step limit                           runs mean score ended at limit
+claude-haiku-5-5 @ 15                          29      0.517    21        8
+claude-haiku-5-5 @ 50                          29      0.655    28        1
+2 runs not scored (environment errors); rerun to retry
+
+== retry of the two unscored runs
+2 runs to do for claude-haiku-5-5
+cost bound: $0.03 if every run used its whole step limit (token counts per step are my estimate); cap $5.0
+claude-haiku-5-5 limit 15 thunderbird dd84e895 None 4 HTTPError: HTTP Error 500: Internal Server Error $0.002
+claude-haiku-5-5 limit 50 thunderbird dd84e895 None 5 HTTPError: HTTP Error 500: Internal Server Error $0.005
+model @ step limit                           runs mean score ended at limit
+claude-haiku-5-5 @ 15                          29      0.517    21        8
+claude-haiku-5-5 @ 50                          29      0.655    28        1
+gui-owl @ 15                                   29      0.448    14       15
+gui-owl @ 50                                   29      0.483    21        8
+claude-haiku-5-5 - gui-owl @ 15: +0.069 over 29 tasks
+claude-haiku-5-5 - gui-owl @ 50: +0.172 over 29 tasks
+4 runs not scored (environment errors); rerun to retry

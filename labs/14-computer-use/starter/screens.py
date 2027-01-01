@@ -10,7 +10,7 @@ actions out. Every action is a small dict in screen pixels:
     {"kind": "drag", "x": 600, "y": 96}          press at the mouse, move here, release
     {"kind": "type", "text": "mugs"}
     {"kind": "key", "keys": ["ctrl", "s"]}       pressed together, in pyautogui's key names
-    {"kind": "scroll", "clicks": 3}              positive scrolls down, negative up
+    {"kind": "scroll", "clicks": 3}              positive scrolls down, negative up; optional x, y
     {"kind": "wait", "seconds": 2}
     {"kind": "done", "status": "success", "text": ""}
 
@@ -149,6 +149,9 @@ class BrowserScreen:
             page.keyboard.press("+".join(playwright_key(k) for k in a["keys"]))
             page.wait_for_load_state()
         elif kind == "scroll":
+            if "x" in a:
+                page.mouse.move(a["x"], a["y"])
+                self.mouse = (a["x"], a["y"])
             page.mouse.wheel(0, int(a["clicks"]) * SCROLL_PIXELS)
         elif kind == "wait":
             time.sleep(min(float(a["seconds"]), MAX_WAIT))

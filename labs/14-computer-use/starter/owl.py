@@ -208,8 +208,12 @@ def to_action(args: dict, width: int, height: int) -> dict | None:
     if name in ("key", "hotkey"):
         return {"kind": "key", "keys": split_keys(args.get("keys", []))}
     if name in ("scroll", "hscroll"):
-        # GUI-Owl: positive scrolls up. The screen action: positive scrolls down.
-        return {"kind": "scroll", "clicks": -int(float(args.get("pixels", 1)))}
+        # GUI-Owl: positive scrolls up. The screen action: positive scrolls down. A coordinate,
+        # if given, is where to scroll (the cookbook moves the mouse there first).
+        a = {"kind": "scroll", "clicks": -int(float(args.get("pixels", 1)))}
+        if "coordinate" in args:
+            a["x"], a["y"] = to_pixels(args["coordinate"], width, height)
+        return a
     if name == "wait":
         return {"kind": "wait", "seconds": float(args.get("time", 2))}
     if name in ("terminate", "answer"):

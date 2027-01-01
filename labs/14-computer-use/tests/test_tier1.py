@@ -58,6 +58,10 @@ def test_points_on_the_0_to_1000_scale_become_screen_pixels():
         ({"action": "type", "text": "mugs"}, {"kind": "type", "text": "mugs"}),
         ({"action": "key", "keys": ["Control", "a"]}, {"kind": "key", "keys": ["ctrl", "a"]}),
         ({"action": "scroll", "pixels": -3}, {"kind": "scroll", "clicks": 3}),  # down
+        (
+            {"action": "scroll", "pixels": 2, "coordinate": [500, 500]},
+            {"kind": "scroll", "clicks": -2, "x": 500, "y": 350},
+        ),
         ({"action": "wait", "time": 1}, {"kind": "wait", "seconds": 1.0}),
         (
             {"action": "terminate", "status": "failure"},
@@ -198,6 +202,7 @@ def test_osworlds_docker_client_gets_the_longer_timeout(monkeypatch):
         ({"kind": "key", "keys": ["ctrl", "s"]}, "pyautogui.hotkey('ctrl', 's')"),
         ({"kind": "key", "keys": ["enter"]}, "pyautogui.press('enter')"),
         ({"kind": "scroll", "clicks": 3}, "pyautogui.scroll(-3)"),  # pyautogui: positive is up
+        ({"kind": "scroll", "clicks": -1, "x": 5, "y": 6}, "pyautogui.scroll(1, x=5, y=6)"),
         ({"kind": "wait", "seconds": 60}, "time.sleep(5.0)"),  # cut to MAX_WAIT
     ],
 )
@@ -230,6 +235,9 @@ class FakeMouse:
 
     def wheel(self, dx, dy):
         self.log.append(("wheel", dx, dy))
+
+    def move(self, x, y, steps=1):
+        self.log.append(("move", x, y))
 
 
 class FakeKeyboard:
@@ -268,11 +276,14 @@ def test_the_browser_screen_drives_playwright_with_its_key_names():
     s.do({"kind": "key", "keys": ["ctrl", "a"]})
     s.do({"kind": "scroll", "clicks": 2})
     s.do({"kind": "type", "text": "hi"})
+    s.do({"kind": "scroll", "clicks": -1, "x": 30, "y": 40})
     assert b.page.log == [
         ("click", 10, 20, "left", 1),
         ("press", "Control+a"),
         ("wheel", 0, 200),
         ("type", "hi"),
+        ("move", 30, 40),
+        ("wheel", 0, -100),
     ]
 
 
@@ -337,6 +348,8 @@ def test_api_drag_and_scroll_move_the_mouse_first():
         "clicks": 2,
     }
     assert oa.scale(100, 100, sent, real) == (199, 199)
+    gave_up = oa.tool_action("fail", {"reason": "the site blocks me"}, sent, real)
+    assert gave_up == [{"kind": "done", "status": "failure", "text": "the site blocks me"}]
 
 
 # The loop
@@ -609,3 +622,14 @@ def test_the_guest_disk_appears_only_when_fully_unzipped(tmp_path):
     assert not target.exists() and not (tmp_path / "Ubuntu.qcow2.partial").exists()
     step11.extract_durably(archive, target, len(data))
     assert target.read_bytes() == data
+
+
+def test_the_cost_cap_counts_saved_runs(tmp_path, monkeypatch):
+    step11, tier1 = load("step11"), load("tier1")
+    monkeypatch.setattr(step11, "UNITS", tmp_path)
+    assert step11.saved_cost("m") == 0.0
+    tier1.write_unit(tmp_path / "m" / "limit15" / "os__a", {"cost_usd": 0.25, "scored": True})
+    tier1.write_unit(tmp_path / "m" / "limit50" / "os__a", {"cost_usd": 0.5, "scored": False})
+    tier1.write_unit(tmp_path / "gui-owl" / "limit15" / "os__a", {"cost_usd": None})
+    assert step11.saved_cost("m") == pytest.approx(0.75)  # unscored runs were paid for too
+    assert step11.saved_cost("gui-owl") == 0.0

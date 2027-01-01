@@ -56,8 +56,10 @@ OUT = results_dir(__package__)
 UNITS = OUT / "step11"
 OPEN = "gui-owl"
 LOGS = Path("outputs") / "tier1_logs"
-TOKENS_PER_STEP_IN = 3300  # API model: 2 screenshots at 1280x720 and the text; my estimate
-TOKENS_PER_STEP_OUT = 300  # my estimate, with some thinking
+# Per step of the API model, for the cost bound. In the run of 31 December 2026, claude-haiku-5-5
+# read 5,585 input tokens a step (5,155 at the 15-step limit, 5,892 at 50) and wrote 294.
+TOKENS_PER_STEP_IN = 6000
+TOKENS_PER_STEP_OUT = 300
 
 
 # ---- setup (GPU machine) ------------------------------------------------------------------
@@ -276,6 +278,14 @@ def run_one(port: int, make_policy, model: str, limit: int, domain: str, task_id
     return row
 
 
+def saved_cost(model: str) -> float:
+    """The API cost recorded in this model's saved run files (0 for the open model)."""
+    folder = UNITS / tier1.slug(model)
+    if not folder.exists():
+        return 0.0
+    return sum(r.get("cost_usd") or 0.0 for r in tier1.load_units(folder))
+
+
 def estimate(todo: list[tuple[int, str, str]]) -> float:
     """An upper bound on the API cost: every run uses its whole step limit."""
     if "FLAB_PRICE_IN" not in os.environ or "FLAB_PRICE_OUT" not in os.environ:
@@ -297,7 +307,11 @@ def run(a) -> None:
     print(f"{len(todo)} runs to do for {a.model}", flush=True)
     if not todo:
         return
-    spent, cap, lock = [0.0], float(os.environ.get("FLAB_MAX_COST", "5")), threading.Lock()
+    # The cap counts what this model's saved runs already cost, so a rerun cannot spend it again.
+    saved = saved_cost(a.model)
+    spent, cap, lock = [saved], float(os.environ.get("FLAB_MAX_COST", "5")), threading.Lock()
+    if saved:
+        print(f"saved runs of {a.model} already cost ${saved:.3f}; that counts toward the cap")
     if a.model != OPEN:
         est = estimate(todo)
         print(

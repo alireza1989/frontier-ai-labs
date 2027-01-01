@@ -8,7 +8,7 @@ actions out. Every action is a small dict in screen pixels:
     {"kind": "drag", "x": 600, "y": 96}          press at the mouse, move here, release
     {"kind": "type", "text": "mugs"}
     {"kind": "key", "keys": ["ctrl", "s"]}       pressed together, in pyautogui's key names
-    {"kind": "scroll", "clicks": 3}              positive scrolls down, negative up
+    {"kind": "scroll", "clicks": 3}              positive scrolls down, negative up; optional x, y
     {"kind": "wait", "seconds": 2}
     {"kind": "done", "status": "success", "text": ""}
 
@@ -122,8 +122,9 @@ def pyautogui_code(a: dict) -> str:
     if kind == "key":
         keys = ", ".join(repr(k) for k in a["keys"])
         return f"pyautogui.hotkey({keys})" if len(a["keys"]) > 1 else f"pyautogui.press({keys})"
-    if kind == "scroll":
-        return f"pyautogui.scroll({-int(a['clicks'])})"  # pyautogui scrolls up for positive
+    if kind == "scroll":  # pyautogui scrolls up for positive, at the mouse or at (x, y)
+        at = f", x={a['x']}, y={a['y']}" if "x" in a else ""
+        return f"pyautogui.scroll({-int(a['clicks'])}{at})"
     if kind == "wait":
         return f"time.sleep({min(float(a['seconds']), MAX_WAIT)})"
     raise ValueError(f"no pyautogui code for {kind!r}")
@@ -168,6 +169,9 @@ class BrowserScreen:
             page.keyboard.press("+".join(playwright_key(k) for k in a["keys"]))
             page.wait_for_load_state()
         elif kind == "scroll":
+            if "x" in a:
+                page.mouse.move(a["x"], a["y"])
+                self.mouse = (a["x"], a["y"])
             page.mouse.wheel(0, int(a["clicks"]) * SCROLL_PIXELS)
         elif kind == "wait":
             time.sleep(min(float(a["seconds"]), MAX_WAIT))
