@@ -219,6 +219,21 @@ def run_api(mode: c.Mode, cfgs: dict, s: dict, suites: dict) -> dict:
     return c.run_driver(mode, "jobs_api", "11-harness", "lab11_run.py", spec)
 
 
+def reply_check(mode: c.Mode, parts: dict) -> dict:
+    """Each model's SQL trials scored as lab 09's training scored a reply (drivers/
+    lab09_replies.py): the query in the last reply, whether or not the agent wrote the file."""
+    jobs = {
+        part.removeprefix("jobs_"): [
+            str(mode.work / "11-harness" / "jobs" / j["job"])
+            for j in rec["result"]["jobs"]
+            if "-sql-a" in j["job"]
+        ]
+        for part, rec in parts.items()
+        if part.startswith("jobs_")
+    }
+    return c.run_driver(mode, "reply_check", "09-rl", "lab09_replies.py", {"jobs": jobs})
+
+
 def summarise(records: list[dict]) -> dict:
     """The dashboard's own summary and comparison of these records."""
     sys.path.insert(0, str(c.ROOT))
@@ -275,6 +290,7 @@ def main(argv: list[str] | None = None) -> None:
         rec = run_api(mode, cfgs, s, suites)
         parts["jobs_api"] = rec
         records += rec["result"]["records"]
+    parts["reply_check"] = reply_check(mode, parts)
     c.update_runs(mode.runs_json, records)
     summary = summarise(records)
     print(summary["markdown"])
@@ -292,6 +308,10 @@ def main(argv: list[str] | None = None) -> None:
                 else ("--small makes no API calls" if a.small else "--no-api"),
             },
             "api_usd": parts.get("jobs_api", {}).get("result", {}).get("api_usd", 0.0),
+            "reply_check": {
+                label: {k: v for k, v in r.items() if k != "rows"}
+                for label, r in parts["reply_check"]["result"].items()
+            },
             "summary": {k: v for k, v in summary.items() if k != "markdown"},
             "stage_seconds": time.perf_counter() - t0,
             "parts": parts,
