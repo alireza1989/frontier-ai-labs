@@ -1,0 +1,26 @@
+How often the local models called the harness's bash tool in the run stage's Harbor trials.
+
+Written by hand on 1 January 2027 from a query I ran on the GPU machine before deleting it (the
+Harbor job folders were on its disk and are not committed). The query read every trial's
+result.json in capstone/outputs/full/run/11-harness/jobs/ and summed the agent's metadata
+(LoopAgent records steps, tool_calls and stop_reason per trial):
+
+    for m in ('base', 'trained'):
+      for s in ('sql', 'private', 'terminal_bench'):
+        rs = [json.load(open(f)) for f in glob.glob(m + '-*-' + s + '-a*/*/result.json')]
+        md = [(r.get('agent_result') or {}).get('metadata') or {} for r in rs]
+        ...
+
+Its output, as printed:
+
+base sql 60 trials with a tool call 0 tool calls 0 steps {1: 60} stop {'finished': 60}
+base private 60 trials with a tool call 0 tool calls 0 steps {1: 60} stop {'finished': 60}
+base terminal_bench 60 trials with a tool call 0 tool calls 0 steps {1: 60} stop {'finished': 60}
+trained sql 60 trials with a tool call 0 tool calls 0 steps {1: 60} stop {'finished': 60}
+trained private 60 trials with a tool call 0 tool calls 0 steps {1: 60} stop {'finished': 60}
+trained terminal_bench 60 trials with a tool call 0 tool calls 0 steps {1: 60} stop {'finished': 60}
+
+So every one of the 360 local-model trials was one model reply with no tool call, after which
+the loop stopped ("finished": a reply without a tool call ends lab 10's loop). The API model's
+trials are not in this query. trajectories/ has one trial of each local model on the same SQL
+task (sql-easy-017), copied from the machine as they were.
