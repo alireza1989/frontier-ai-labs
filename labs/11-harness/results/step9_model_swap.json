@@ -122,9 +122,10 @@
               "finished": 28,
               "max_tokens": 2
             },
-            "commands_timed_out": 6,
+            "commands_timed_out": 4,
             "requirement_checks": 29,
             "finish_checks": 2,
+            "commands_after_requirement_check": 179,
             "compactions": 4,
             "trials_with_container_stopped": 0
           }
@@ -156,9 +157,10 @@
               "finished": 28,
               "max_tokens": 2
             },
-            "commands_timed_out": 2,
+            "commands_timed_out": 1,
             "requirement_checks": 28,
             "finish_checks": 4,
+            "commands_after_requirement_check": 175,
             "compactions": 5,
             "trials_with_container_stopped": 0
           }
@@ -191,6 +193,7 @@
             "commands_timed_out": 8,
             "requirement_checks": 28,
             "finish_checks": 3,
+            "commands_after_requirement_check": 145,
             "compactions": 3,
             "trials_with_container_stopped": 0
           }
@@ -231,6 +234,7 @@
             "commands_timed_out": 9,
             "requirement_checks": 27,
             "finish_checks": 2,
+            "commands_after_requirement_check": 158,
             "compactions": 13,
             "trials_with_container_stopped": 0
           }
@@ -270,6 +274,7 @@
             "commands_timed_out": 6,
             "requirement_checks": 29,
             "finish_checks": 7,
+            "commands_after_requirement_check": 163,
             "compactions": 0,
             "trials_with_container_stopped": 0
           }
@@ -303,9 +308,10 @@
               "finished": 27,
               "max_tokens": 3
             },
-            "commands_timed_out": 3,
+            "commands_timed_out": 2,
             "requirement_checks": 27,
             "finish_checks": 3,
+            "commands_after_requirement_check": 166,
             "compactions": 6,
             "trials_with_container_stopped": 0
           }
@@ -341,6 +347,7 @@
             "commands_timed_out": 1,
             "requirement_checks": 29,
             "finish_checks": 3,
+            "commands_after_requirement_check": 184,
             "compactions": 3,
             "trials_with_container_stopped": 0
           }
@@ -375,6 +382,7 @@
             "commands_timed_out": 1,
             "requirement_checks": 0,
             "finish_checks": 0,
+            "commands_after_requirement_check": 0,
             "compactions": 4,
             "trials_with_container_stopped": 0
           }
@@ -409,9 +417,10 @@
               "max_steps": 1,
               "max_tokens": 1
             },
-            "commands_timed_out": 2,
+            "commands_timed_out": 1,
             "requirement_checks": 28,
             "finish_checks": 3,
+            "commands_after_requirement_check": 165,
             "compactions": 2,
             "trials_with_container_stopped": 0
           }
@@ -447,6 +456,7 @@
             "commands_timed_out": 3,
             "requirement_checks": 0,
             "finish_checks": 0,
+            "commands_after_requirement_check": 0,
             "compactions": 0,
             "trials_with_container_stopped": 0
           }
@@ -545,7 +555,7 @@
     "gpu_usd_per_hour_assumed": 6.59,
     "gpu_cost_usd": 23.249233243024804,
     "gpu_hours_note": "each vLLM start (the first one includes the 31 GB model download if the weights were not already on the machine) plus each job's time, the union of its trials' started_at to finished_at in Harbor's result files, for the jobs of this plan only; setup and idle time are not included, so the machine's bill is in results/gpu_runs.json",
-    "trace_summary_note": "Each job's trace_summary was added on 1 January 2027 on my Mac, after the run, by step9.trace_summary() over the job folders copied from the GPU machine (each trial's trajectory.jsonl and result.json); nothing was rerun. step9.py now computes it in main()."
+    "trace_summary_note": "Each job's trace_summary was added on 1 January 2027 on my Mac, after the run, by step9.trace_summary() over the job folders copied from the GPU machine (each trial's trajectory.jsonl and result.json), and recomputed the same way after a review found that it counted the agent's own `timeout` commands as harness time-outs; nothing was rerun. step9.py now computes it in main()."
   },
   "environment": {
     "date": "2027-01-01T17:19:28+00:00",

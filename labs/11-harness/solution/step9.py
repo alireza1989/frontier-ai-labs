@@ -276,23 +276,39 @@ def malformed_calls(job: Path) -> int:
     return n
 
 
+HARNESS_TIMEOUT = "timed out after "  # how the shell reports its own 120-second cut (loop.py)
+REQUIREMENT_CHECK = "check your work once more"  # in v05's and v06's CHECK text (search/ hooks)
+
+
 def trace_summary(job: Path) -> dict:
-    """What the agent's logs of a job show: why each run stopped, commands cut off at the
-    120-second limit, finishes the hooks sent back (the requirement check and the finish check),
-    compactions, and trials whose container stopped. Read from each trial's trajectory.jsonl and
-    result.json; lines cut short are skipped."""
+    """What the agent's logs of a job show: why each run stopped, commands the harness cut off
+    at its 120-second limit, finishes the hooks sent back, compactions, and trials whose
+    container stopped. Read from each trial's trajectory.jsonl and result.json; lines cut short
+    are skipped.
+
+    A time-out is a result whose output starts with the shell's own "timed out after " message;
+    an exit code of 124 from the agent's own `timeout` command does not count. A sent-back finish
+    counts as a requirement check if its text has v05's and v06's CHECK wording ("check your
+    work once more") and as a finish check otherwise; for a harness with other hooks the split
+    means nothing. `commands_after_requirement_check` adds up, over the trials, the agent's
+    commands from its first requirement check to the next sent-back finish or the end of the run.
+    A trial with neither a stop reason nor an exception is "unknown"."""
     out = {
         "stop_reasons": dict(
-            Counter(r["stop_reason"] or f"harbor: {r['exception']}" for r in meta.trial_rows(job))
+            Counter(
+                r["stop_reason"] or (f"harbor: {r['exception']}" if r["exception"] else "unknown")
+                for r in meta.trial_rows(job)
+            )
         ),
         "commands_timed_out": 0,
         "requirement_checks": 0,
         "finish_checks": 0,
+        "commands_after_requirement_check": 0,
         "compactions": 0,
         "trials_with_container_stopped": 0,
     }
     for log in job.glob("*/agent/trajectory.jsonl"):
-        stopped = False
+        stopped, after_check = False, None  # None: no check yet; True: counting; False: done
         for line in log.read_text().splitlines():
             try:
                 e = json.loads(line)
@@ -300,11 +316,16 @@ def trace_summary(job: Path) -> dict:
                 continue
             kind = e.get("event")
             if kind == "tool_result" and e.get("who") != "explore":
-                out["commands_timed_out"] += e.get("exit_code") == 124
-                stopped = stopped or 'service "main" is not running' in (e.get("output") or "")
+                output = e.get("output") or ""
+                out["commands_timed_out"] += e.get("exit_code") == 124 and output.startswith(
+                    HARNESS_TIMEOUT
+                )
+                stopped = stopped or 'service "main" is not running' in output
+                out["commands_after_requirement_check"] += after_check is True
             elif kind == "finish_refused":
-                check = "check your work once more" in (e.get("reason") or "")
+                check = REQUIREMENT_CHECK in (e.get("reason") or "")
                 out["requirement_checks" if check else "finish_checks"] += 1
+                after_check = check and after_check is None
             elif kind == "compacted":
                 out["compactions"] += 1
         out["trials_with_container_stopped"] += stopped

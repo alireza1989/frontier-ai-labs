@@ -322,11 +322,17 @@ def test_a_cut_state_file_or_trajectory_line_is_tolerated(jobs_dir):
 
 def test_the_trace_summary_counts_stops_time_outs_checks_and_compactions(jobs_dir):
     s9, jobs, _ = jobs_dir
-    fake_job(jobs / "j", [None, "AgentTimeoutError"])
+    fake_job(jobs / "j", [None, "AgentTimeoutError", None])
+    path = jobs / "j" / "t2__x" / "result.json"  # a trial whose agent ended the run itself
+    r = json.loads(path.read_text())
+    r["agent_result"] = {"metadata": {"stop_reason": "finished"}}
+    path.write_text(json.dumps(r))
     events = [
-        {"event": "tool_result", "exit_code": 124, "output": "timed out"},
+        {"event": "tool_result", "exit_code": 124, "output": "timed out after 120 s"},
+        {"event": "tool_result", "exit_code": 124, "output": ""},  # the agent's own `timeout`
         {"event": "tool_result", "exit_code": 124, "who": "explore", "output": ""},
         {"event": "finish_refused", "reason": "Before you finish, check your work once more."},
+        {"event": "tool_result", "exit_code": 0, "output": "ok"},
         {"event": "finish_refused", "reason": "Your reply had no tool call"},
         {"event": "compacted"},
         {"event": "tool_result", "exit_code": 1, "output": 'service "main" is not running'},
@@ -335,7 +341,8 @@ def test_the_trace_summary_counts_stops_time_outs_checks_and_compactions(jobs_di
     log.parent.mkdir(parents=True)
     log.write_text("\n".join(json.dumps(e) for e in events) + '\n{"event": "compa')
     t = s9.trace_summary(jobs / "j")
-    assert t["stop_reasons"] == {"harbor: None": 1, "harbor: AgentTimeoutError": 1}
-    assert t["commands_timed_out"] == 1  # the explore helper's is not the agent's
+    assert t["stop_reasons"] == {"unknown": 1, "harbor: AgentTimeoutError": 1, "finished": 1}
+    assert t["commands_timed_out"] == 1  # not the agent's own timeout, not the explore helper's
     assert (t["requirement_checks"], t["finish_checks"], t["compactions"]) == (1, 1, 1)
     assert t["trials_with_container_stopped"] == 1
+    assert t["commands_after_requirement_check"] == 1  # up to the next sent-back finish
