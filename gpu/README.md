@@ -101,7 +101,7 @@ Labs 11, 12 and 13 need API credit for Tier 1, not a GPU, except lab 11's step 9
 
 | Lab | Step | Needs | My estimate | Status |
 |---|---|---|---|---|
-| 11 Harness | 9, the model swap (`gpu/gcp.sh docker NAME`, then `gpu/gcp.sh run NAME 11-harness step9`) | one H100 80 GB with Docker (`a3-highgpu-1g`) | about 10 to 14 machine-hours, about $65 to $90 on spot (a guess from lab 10's step 6; lab 11 README) | written, not run yet |
+| 11 Harness | 9, the model swap (`TERMINATION_ACTION=STOP MAX_RUN=16h gpu/gcp.sh create NAME a3-highgpu-1g ZONE`, `gpu/gcp.sh docker NAME`, then `gpu/gcp.sh run NAME 11-harness step9`) | one H100 80 GB with Docker (`a3-highgpu-1g`) | about 7 to 11 machine-hours, about $46 to $73 on spot (a guess from lab 11's API job times and lab 10's step 6; lab 11 README) | written, not run yet |
 
 ## What the GPU runs cost
 

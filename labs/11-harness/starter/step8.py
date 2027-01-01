@@ -90,7 +90,14 @@ def run(name: str, job: str, tasks: list[str], settings: str | None, path=None) 
     )
     row = summarise(read_job(folder))
     audit = audit_job(folder)
-    row["solved_tasks"] = sorted(r["task"] for r in meta.trial_rows(folder) if r["solved"])
+    trials = meta.trial_rows(folder)
+    row["solved_tasks"] = sorted(r["task"] for r in trials if r["solved"])
+    # why each unsolved trial ended: the agent's stop reason, or Harbor's exception
+    row["unsolved"] = {
+        r["task"]: r["stop_reason"] or f"harbor: {r['exception']}"
+        for r in trials
+        if not r["solved"]
+    }
     row["cost_usd_recorded_by_harbor"] = audit["cost_usd_recorded_by_harbor"]
     row["cost_usd_all_trials"] = audit["cost_usd"]
     row["cost_per_solved_usd_all_trials"] = audit["cost_per_solved_usd"]

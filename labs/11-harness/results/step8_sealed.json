@@ -64,6 +64,19 @@
             "tune-mjcf",
             "write-compressor"
           ],
+          "unsolved": {
+            "adaptive-rejection-sampler": "finished",
+            "crack-7z-hash": "harbor: RuntimeError",
+            "extract-elf": "finished",
+            "feal-linear-cryptanalysis": "harbor: RuntimeError",
+            "gcode-to-text": "finished",
+            "make-mips-interpreter": "finished",
+            "model-extraction-relu-logits": "finished",
+            "mteb-retrieve": "finished",
+            "query-optimize": "harbor: RuntimeError",
+            "regex-chess": "finished",
+            "video-processing": "max_tokens"
+          },
           "cost_usd_recorded_by_harbor": 0.3859775,
           "cost_usd_all_trials": 0.42358909999999994,
           "cost_per_solved_usd_all_trials": 0.022294163157894734
@@ -90,6 +103,7 @@
               "sql-customer-totals",
               "sql-customers-without-orders"
             ],
+            "unsolved": {},
             "cost_usd_recorded_by_harbor": 0.0148123,
             "cost_usd_all_trials": 0.0148123,
             "cost_per_solved_usd_all_trials": 0.00148123
@@ -115,6 +129,7 @@
               "sql-customer-totals",
               "sql-customers-without-orders"
             ],
+            "unsolved": {},
             "cost_usd_recorded_by_harbor": 0.014183199999999998,
             "cost_usd_all_trials": 0.014183199999999998,
             "cost_per_solved_usd_all_trials": 0.0014183199999999998
@@ -140,6 +155,7 @@
               "sql-customer-totals",
               "sql-customers-without-orders"
             ],
+            "unsolved": {},
             "cost_usd_recorded_by_harbor": 0.013950700000000002,
             "cost_usd_all_trials": 0.013950700000000002,
             "cost_per_solved_usd_all_trials": 0.0013950700000000002
@@ -192,6 +208,22 @@
             "tune-mjcf",
             "write-compressor"
           ],
+          "unsolved": {
+            "adaptive-rejection-sampler": "finished",
+            "crack-7z-hash": "harbor: AgentTimeoutError",
+            "db-wal-recovery": "finished",
+            "extract-elf": "finished",
+            "feal-linear-cryptanalysis": "harbor: AgentTimeoutError",
+            "gcode-to-text": "finished",
+            "largest-eigenval": "finished",
+            "make-mips-interpreter": "max_tokens",
+            "model-extraction-relu-logits": "finished",
+            "mteb-retrieve": "finished",
+            "polyglot-c-py": "finished",
+            "query-optimize": "finished",
+            "regex-chess": "finished",
+            "video-processing": "finished"
+          },
           "cost_usd_recorded_by_harbor": 0.5864744000000002,
           "cost_usd_all_trials": 0.6691913000000002,
           "cost_per_solved_usd_all_trials": 0.04182445625000001
@@ -218,6 +250,7 @@
               "sql-customer-totals",
               "sql-customers-without-orders"
             ],
+            "unsolved": {},
             "cost_usd_recorded_by_harbor": 0.0303547,
             "cost_usd_all_trials": 0.0303547,
             "cost_per_solved_usd_all_trials": 0.0030354699999999997
@@ -243,6 +276,7 @@
               "sql-customer-totals",
               "sql-customers-without-orders"
             ],
+            "unsolved": {},
             "cost_usd_recorded_by_harbor": 0.0279686,
             "cost_usd_all_trials": 0.0279686,
             "cost_per_solved_usd_all_trials": 0.00279686
@@ -268,6 +302,7 @@
               "sql-customer-totals",
               "sql-customers-without-orders"
             ],
+            "unsolved": {},
             "cost_usd_recorded_by_harbor": 0.028639400000000006,
             "cost_usd_all_trials": 0.028639400000000006,
             "cost_per_solved_usd_all_trials": 0.0028639400000000006
@@ -278,7 +313,7 @@
     "cost_usd_all_trials": 1.2226893
   },
   "environment": {
-    "date": "2027-01-01T13:04:25+00:00",
+    "date": "2027-01-01T13:23:19+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -288,7 +323,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "a3f94ad07975466f11a17552b513d301d2a8154b-dirty",
+    "git_commit": "6f728c958bb7769cc4624668f6b4f11c343bf2a1-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",

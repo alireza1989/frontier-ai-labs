@@ -27,37 +27,55 @@ tokens a task):
     no_<feature>    the harness with one feature taken out, once each
     bare            the plain loop with a stable prompt and nothing else
 
-A feature's effect on the open model is full minus no_<feature>, in points. It is compared with
-the open model's band, and with the same feature's effect with the API model where step 4's
-ladder measured it alone. `verdict` turns the two into keep or delete. A feature that helps only
-the open model is logic that props up the weaker model; one that helped only the API model no
-longer earns its place after the swap.
+A job whose settings equal another's is dropped (with a one-feature harness, no_<feature> is
+bare). A feature's effect on the open model is the mean of the full runs minus no_<feature>, in
+points; full minus bare is the value of the whole harness. `verdict` keeps a feature only if
+taking it out costs the open model more than its band (at least one task). The feature's effect
+with the API model is reported next to it, from step 7's single-part tests of the same harness
+where they exist and from step 4's ladder otherwise; with the API runs' 17.2-point band none of
+those effects is measurable, so it cannot change a verdict.
 
-The GPU time is each job's wall clock plus the server's start, times FLAB_GPU_USD_PER_HOUR
-(default $6.59, one spot H100 in gpu/README.md); the model costs no tokens, so the harness's
+If vLLM dies, the jobs after it would fail every trial with a connection error and look like
+zeros. So before each job the server is checked (process alive, /models answers) and restarted if
+needed; after each job, trials that ended with a server error (APIConnectionError,
+APITimeoutError, InternalServerError) are run again with `harbor jobs resume -f ...` after a
+restart, at most MAX_RETRIES times; and a finished job in which every trial failed counts as not
+done, as in lab 10's step 6. Each job's exception counts go into the result file.
+
+GPU time is each server start plus each job's time from Harbor's own result.json (started_at to
+finished_at), summed over the jobs of this harness's plan, times FLAB_GPU_USD_PER_HOUR (default
+$6.59, one spot H100 in gpu/README.md). It leaves out setup and idle time, so the real bill comes
+from the machine's run time (results/gpu_runs.json). The model costs no tokens, so the harness's
 prices are 0.
 """
 
 from __future__ import annotations
 
+import inspect
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
+from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 from flab import results_dir, write_result
 
 from . import bench, meta, serve, stats
-from .harbor_agent import VARIANTS, build
+from .harbor_agent import ALLOWED_SETTINGS, VARIANTS, build
 from .metrics import read_job, summarise
 
 OUT = results_dir(__package__)
+INPUTS = bench.LAB / "results"  # the committed results of steps 4 and 7, which step 9 reads
 MODEL = f"openai/{serve.SERVED_NAME}"  # Harbor's provider/model form: an OpenAI-compatible API
 CONCURRENT = 8  # lab 10's step 6 ran 8 trials at once on the same GPU
 REPEATS = 3
+MAX_RETRIES = 2  # rounds of rerunning the trials that hit a server error, per job
+SERVER_ERRORS = ("APIConnectionError", "APITimeoutError", "InternalServerError")
 HARNESSES = bench.OUTPUTS / "step9"
 STATE = HARNESSES / "state.json"
 GPU_PRICE = float(os.environ.get("FLAB_GPU_USD_PER_HOUR", "6.59"))
@@ -82,15 +100,13 @@ LADDER_RUNG = {
 }
 
 
-def search_versions() -> list[dict]:
-    return json.loads((OUT / "step7_search.json").read_text())["result"]["versions"]
+def search_result() -> dict:
+    return json.loads((INPUTS / "step7_search.json").read_text())["result"]
 
 
 def resolve(name: str) -> str:
     """`best` is the best searched version on dev, as step 7's result file names it."""
-    if name != "best":
-        return name
-    return json.loads((OUT / "step7_search.json").read_text())["result"]["best_on_dev"]
+    return search_result()["best_on_dev"] if name == "best" else name
 
 
 def harness_source(name: str) -> tuple[dict, str | None]:
@@ -100,25 +116,42 @@ def harness_source(name: str) -> tuple[dict, str | None]:
     name = resolve(name)
     if name in VARIANTS:
         return dict(VARIANTS[name]), None
-    for v in search_versions():
+    for v in search_result()["versions"]:
         if v["version"] == name:
             return dict(v["settings"]), v.get("hooks_py")
     raise SystemExit(f"{name} is neither a rung of step 4 nor a version in step7_search.json")
 
 
-def hook_names(hooks_py: str | None) -> list[str]:
-    """The hooks a hooks.py defines, found by loading it."""
+def load_hooks_text(hooks_py: str | None) -> dict[str, str]:
+    """Each hook a hooks.py defines, with its source (a function) or its value (a string)."""
     if not hooks_py:
-        return []
+        return {}
     with tempfile.TemporaryDirectory() as d:
         (Path(d) / "hooks.py").write_text(hooks_py)
-        return sorted(vars(meta.load_hooks(Path(d))))
+        hooks = vars(meta.load_hooks(Path(d)))
+        return {
+            n: inspect.getsource(h) if callable(h) else repr(h) for n, h in sorted(hooks.items())
+        }
+
+
+def hook_names(hooks_py: str | None) -> list[str]:
+    """The hooks a hooks.py defines, found by loading it."""
+    return list(load_hooks_text(hooks_py))
+
+
+def check_covered(settings: dict) -> None:
+    """Every setting the harness turns on must be a feature step 9 knows how to take out."""
+    known = {key for key, _ in FEATURES.values()}
+    left = sorted(k for k, v in settings.items() if v and k in ALLOWED_SETTINGS and k not in known)
+    if left:
+        raise SystemExit(f"step 9 has no ablation for the setting(s) {left}; add them to FEATURES")
 
 
 def ablations(settings: dict, hooks: list[str]) -> dict[str, dict]:
     """The settings of every job: `full`, one `no_<feature>` for each feature the harness has
     (a setting from FEATURES, or a hook, named `hook_<name>`), and `bare` (no feature at all).
-    A hook is taken out by naming it in `drop_hooks`."""
+    A hook is taken out by naming it in `drop_hooks`. A job whose settings equal an earlier one's
+    is left out (with a single feature, `bare` is the same as its `no_` job)."""
     raise NotImplementedError("TODO: write ablations, see its docstring")
 
 
@@ -128,16 +161,19 @@ def verdict(
     """Keep or delete a feature after the swap, and why.
 
     `effect_open` is the open model's pass rate with the feature minus without it, in points;
-    `effect_api` the same for the API model where it was measured alone (None if not). A feature
-    stays only if taking it out costs the open model more than its noise band."""
+    `effect_api` the same for the API model where it was measured (None if not). A feature stays
+    only if taking it out costs the open model more than its noise band. The API effect only
+    goes into the reason."""
     raise NotImplementedError("TODO: write verdict, see its docstring")
 
 
-def band_points(rates: list[float]) -> float:
-    """Step 2's rule: the larger of the spread and the 95% half-width, in points."""
+def band_points(rates: list[float], tasks: int = 30) -> float:
+    """Step 2's rule, the larger of the spread and the 95% half-width, in points, and never less
+    than one task (three identical runs would otherwise give a band of 0)."""
     if len(rates) < 2:
-        return float("nan")
-    return 100 * max(max(rates) - min(rates), stats.noise_band(rates)["half_width"])
+        raise ValueError("the open model's band needs at least two runs of the full harness")
+    band = 100 * max(max(rates) - min(rates), stats.noise_band(rates)["half_width"])
+    return max(band, 100 / tasks)
 
 
 def code_of(hooks_py: str | None) -> str:
@@ -153,18 +189,20 @@ def api_effects(harness: str) -> tuple[dict[str, float], float, dict[str, str]]:
     """Each feature's effect with the API model, the API runs' noise band, and where each effect
     comes from.
 
-    Where step 7 ran the harness with exactly one feature taken out (the same settings minus one
-    key, or the same hooks minus one), the effect is the harness's dev rate (the mean of its runs
-    with the same settings and code) minus that version's. Otherwise it is the feature's gain on
-    step 4's ladder, where it was added alone to a different harness."""
-    ladder = json.loads((OUT / "step4_ladder.json").read_text())["result"]
+    Where step 7 ran the harness with exactly one feature taken out, the effect is the harness's
+    dev rate (the mean of its runs with the same settings and code) minus that version's. A
+    setting counts as taken out alone if the rest of the settings and the hooks' code are the
+    same; a hook, if the settings and the source of every remaining hook are the same. Otherwise
+    the effect is the feature's gain on step 4's ladder, where it was added alone to a different
+    harness."""
+    ladder = json.loads((INPUTS / "step4_ladder.json").read_text())["result"]
     effects = {f: ladder["ladder"][r]["gain_points"] for f, r in LADDER_RUNG.items()}
     source = {f: f"step 4's ladder ({r})" for f, r in LADDER_RUNG.items()}
-    versions = {v["version"]: v for v in search_versions() if v["score"]}
+    versions = {v["version"]: v for v in search_result()["versions"] if v["score"]}
     me = versions.get(harness)
     if me is None:
         return effects, ladder["noise_band_points"], source
-    mine = hook_names(me["hooks_py"])
+    mine = load_hooks_text(me["hooks_py"])
     same = [
         v
         for v in versions.values()
@@ -173,17 +211,19 @@ def api_effects(harness: str) -> tuple[dict[str, float], float, dict[str, str]]:
     rate = sum(v["score"]["pass_rate"] for v in same) / len(same)
     runs = " and ".join(v["version"] for v in same)
     for v in versions.values():
-        theirs = hook_names(v["hooks_py"])
         feature = None
-        if theirs == mine:
+        if code_of(v["hooks_py"]) == code_of(me["hooks_py"]):
             for f, (key, _) in FEATURES.items():
                 if me["settings"].get(key) and v["settings"] == {
                     k: x for k, x in me["settings"].items() if k != key
                 }:
                     feature = f
-        elif v["settings"] == me["settings"] and set(theirs) < set(mine):
+        elif v["settings"] == me["settings"]:
+            theirs = load_hooks_text(v["hooks_py"])
             missing = set(mine) - set(theirs)
-            feature = f"hook_{missing.pop()}" if len(missing) == 1 else None
+            kept_same = all(theirs.get(n) == mine[n] for n in set(mine) - missing)
+            if len(missing) == 1 and set(theirs) < set(mine) and kept_same:
+                feature = f"hook_{missing.pop()}"
         if feature:
             effects[feature] = 100 * (rate - v["score"]["pass_rate"])
             source[feature] = f"step 7: {runs} against {v['version']}"
@@ -205,13 +245,13 @@ def analyse(harness: str, jobs: dict[str, list[dict]]) -> dict:
     """The rows of the table and a verdict for each feature. `jobs` maps each ablation to the
     summaries of its runs (several for `full`)."""
     full = [r["pass_rate"] for r in jobs["full"]]
-    band_open = band_points(full)
+    band_open = band_points(full, jobs["full"][0].get("tasks", 30))
     full_rate = sum(full) / len(full)
     effects_api, band_api, sources = api_effects(harness)
     features = []
-    for name, runs in jobs.items():
-        if not name.startswith("no_"):
-            continue
+    removals = [n for n in jobs if n.startswith("no_")]
+    for name in removals:
+        runs = jobs[name]
         feature = name[3:]
         effect = 100 * (full_rate - runs[0]["pass_rate"])
         api = effects_api.get(feature)
@@ -232,9 +272,12 @@ def analyse(harness: str, jobs: dict[str, list[dict]]) -> dict:
                 "why": why,
             }
         )
+    # the job with no feature at all: `bare`, or the one `no_` job of a one-feature harness
+    bare = jobs.get("bare") or (jobs[removals[0]] if len(removals) == 1 else None)
     return {
         "harness": harness,
         "full_pass_rate_mean": full_rate,
+        "whole_harness_points": 100 * (full_rate - bare[0]["pass_rate"]) if bare else None,
         "noise_band_open_points": band_open,
         "noise_band_api_points": band_api,
         "features": features,
@@ -267,18 +310,61 @@ def client_env(base_url: str, api_key: str) -> dict[str, str]:
     }
 
 
-def run_or_resume(job: str, tasks: list[str], settings_file: Path, env: dict) -> float:
-    """Run a Harbor job, resume it if a spot preemption cut it short, or skip it if finished.
-    Returns the seconds it took."""
+def job_state(folder: Path) -> str:
+    """'done' (Harbor wrote a finish time), 'started' (a config.json but no finish) or 'new'."""
+    result = folder / "result.json"
+    if result.exists() and json.loads(result.read_text()).get("finished_at"):
+        return "done"
+    return "started" if (folder / "config.json").exists() else "new"
+
+
+def exceptions(folder: Path) -> dict[str, int]:
+    """How many trials of a job ended with each exception type."""
+    return dict(Counter(r["exception"] for r in meta.trial_rows(folder) if r["exception"]))
+
+
+def server_errors(folder: Path) -> int:
+    """Trials that ended because the model server failed, not because of the task."""
+    return sum(n for kind, n in exceptions(folder).items() if kind in SERVER_ERRORS)
+
+
+def all_failed(folder: Path) -> bool:
+    rows = meta.trial_rows(folder)
+    return bool(rows) and all(r["exception"] for r in rows)
+
+
+def plan_job(job: str, move: bool = True) -> str:
+    """'skip', 'resume' or 'run'. A finished job in which every trial failed is not done: with
+    `move` it goes to outputs/jobs/failed/ and runs afresh."""
     folder = bench.JOBS / job
-    done = (folder / "result.json").exists() and json.loads(
-        (folder / "result.json").read_text()
-    ).get("finished_at")
-    if done:
+    state = job_state(folder)
+    if state == "done" and all_failed(folder):
+        if move:
+            target = bench.JOBS / "failed" / f"{job}-{time.strftime('%Y%m%d-%H%M%S')}"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(folder), target)
+            print(f"{job}: every trial failed; moved to {target} and starting again")
+        return "run"
+    return {"done": "skip", "started": "resume", "new": "run"}[state]
+
+
+def retry_command(job: str) -> list[str]:
+    cmd = ["harbor", "jobs", "resume", "-p", str(bench.JOBS / job)]
+    for kind in SERVER_ERRORS:
+        cmd += ["-f", kind]
+    return cmd
+
+
+def run_or_resume(job: str, tasks: list[str], settings_file: Path, env: dict) -> str:
+    """Run a Harbor job, resume it if a spot preemption cut it short, or skip it if finished.
+    Returns what it did."""
+    action = plan_job(job)
+    if action == "skip":
         print(f"{job}: finished earlier, not running again")
-        return 0.0
-    if (folder / "config.json").exists():
-        cmd = ["harbor", "jobs", "resume", "-p", str(folder)]
+        return action
+    if action == "resume":
+        print(f"{job}: resuming the unfinished job")
+        cmd = ["harbor", "jobs", "resume", "-p", str(bench.JOBS / job)]
     else:
         cmd = bench.job_command(
             bench.LOOP_AGENT,
@@ -288,9 +374,89 @@ def run_or_resume(job: str, tasks: list[str], settings_file: Path, env: dict) ->
             concurrent=CONCURRENT,
             settings_file=str(settings_file),
         )
-    t0 = time.time()
     subprocess.run(cmd, check=True, env={**os.environ, **env})
-    return time.time() - t0
+    return action
+
+
+def job_hours(folder: Path) -> float | None:
+    """A job's time by Harbor's own record, started_at to finished_at."""
+    result = folder / "result.json"
+    if not result.exists():
+        return None
+    r = json.loads(result.read_text())
+    if not (r.get("started_at") and r.get("finished_at")):
+        return None
+    start, end = (datetime.fromisoformat(r[k].rstrip("Z")) for k in ("started_at", "finished_at"))
+    return (end - start).total_seconds() / 3600
+
+
+def load_state(harness: str) -> dict:
+    """Step 9's state for one harness: each server start's seconds and each job's retries."""
+    everything = json.loads(STATE.read_text()) if STATE.exists() else {}
+    mine = everything.get(harness, {})
+    mine.setdefault("server_starts_s", [])
+    mine.setdefault("retries", {})
+    return mine
+
+
+def save_state(harness: str, mine: dict) -> None:
+    everything = json.loads(STATE.read_text()) if STATE.exists() else {}
+    everything[harness] = mine
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(everything, indent=1))
+
+
+def run_plan(harness, plan, files, tasks, state, start_server=None) -> None:
+    """Run every job of the plan against one server, restarting it when it has died, and rerun
+    the trials that hit a server error. `start_server()` returns an entered server (the real one
+    starts vLLM); it is called only when some job needs running, so a finished plan never starts
+    vLLM."""
+    start_server = start_server or (
+        lambda: serve.Server(bench.OUTPUTS / "vllm-step9.log").__enter__()
+    )
+    server = None
+
+    def ensure():
+        nonlocal server
+        if server is not None and server.alive():
+            return server
+        if server is not None:
+            print("the model server is not answering; restarting it")
+            server.__exit__(None, None, None)
+        t0 = time.time()
+        server = start_server()
+        state["server_starts_s"].append(time.time() - t0)
+        save_state(harness, state)  # right after the server is up
+        return server
+
+    try:
+        for ablation, job in plan:
+            folder = bench.JOBS / job
+            tries = state["retries"].get(job, 0)
+            if plan_job(job, move=False) == "skip" and not (
+                server_errors(folder) and tries < MAX_RETRIES
+            ):
+                print(f"{job}: finished earlier, not running again")
+                continue
+            s = ensure()
+            run_or_resume(job, tasks, files[ablation], client_env(s.url, s.api_key))
+            while server_errors(folder) and tries < MAX_RETRIES:
+                tries += 1
+                print(f"{job}: {server_errors(folder)} trial(s) hit a server error; retry {tries}")
+                if server is not None:
+                    server.__exit__(None, None, None)
+                    server = None
+                s = ensure()
+                subprocess.run(
+                    retry_command(job),
+                    check=True,
+                    env={**os.environ, **client_env(s.url, s.api_key)},
+                )
+            state["retries"][job] = tries
+            save_state(harness, state)
+    finally:
+        if server is not None:
+            server.__exit__(None, None, None)
 
 
 def smoke() -> None:
@@ -302,6 +468,7 @@ def smoke() -> None:
 
     harness = resolve(arg("--harness", "best"))
     settings, hooks_py = harness_source(harness)
+    check_covered(settings)
     names = ablations(settings, hook_names(hooks_py))
 
     def policy(messages):  # one command, then a final answer
@@ -340,30 +507,31 @@ def main() -> None:
         return
     harness = resolve(arg("--harness", "best"))
     repeats = int(arg("--repeats", str(REPEATS)))
+    if repeats < 2:
+        raise SystemExit("--repeats must be at least 2: the open model's band needs two runs")
     settings, hooks_py = harness_source(harness)
+    check_covered(settings)
     names = ablations(settings, hook_names(hooks_py))
     files = {n: write_harness(HARNESSES / harness / n, s, hooks_py) for n, s in names.items()}
     dev = json.loads(bench.SPLIT_FILE.read_text())["dev"]
     bench.download_dataset()
     plan = job_names(harness, list(names), repeats)
-    spent = json.loads(STATE.read_text()) if STATE.exists() else {}
-    t0 = time.time()
-    with serve.Server(bench.OUTPUTS / "vllm-step9.log") as server:
-        spent["server_start_s"] = spent.get("server_start_s", 0.0) + time.time() - t0
-        env = client_env(server.url, server.api_key)
-        for ablation, job in plan:
-            spent[job] = spent.get(job, 0.0) + run_or_resume(job, dev, files[ablation], env)
-            STATE.write_text(json.dumps(spent))
+    state = load_state(harness)
+    run_plan(harness, plan, files, dev, state)
     jobs: dict[str, list[dict]] = {}
     for ablation, job in plan:
-        row = summarise(read_job(bench.JOBS / job))
-        row["malformed_tool_calls"] = malformed_calls(bench.JOBS / job)
-        row["gpu_hours"] = spent.get(job, 0.0) / 3600
-        row["solved_tasks"] = sorted(
-            r["task"] for r in meta.trial_rows(bench.JOBS / job) if r["solved"]
-        )
+        folder = bench.JOBS / job
+        row = summarise(read_job(folder))
+        row["job"] = job
+        row["exceptions"] = exceptions(folder)
+        row["server_error_retries"] = state["retries"].get(job, 0)
+        row["malformed_tool_calls"] = malformed_calls(folder)
+        row["gpu_hours"] = job_hours(folder)
+        row["solved_tasks"] = sorted(r["task"] for r in meta.trial_rows(folder) if r["solved"])
         jobs.setdefault(ablation, []).append(row)
-    hours = sum(spent.values()) / 3600
+    hours = sum(state["server_starts_s"]) / 3600 + sum(
+        r["gpu_hours"] or 0.0 for runs in jobs.values() for r in runs
+    )
     result = {
         "server": serve.server_info(),
         "harness": harness,
@@ -374,10 +542,14 @@ def main() -> None:
         "jobs": jobs,
         "analysis": analyse(harness, jobs),
         "gpu_machine": GPU_MACHINE,
+        "server_starts_s": state["server_starts_s"],
         "gpu_hours": hours,
         "gpu_usd_per_hour_assumed": GPU_PRICE,
         "gpu_cost_usd": hours * GPU_PRICE,
-        "gpu_hours_note": "server start plus each job's wall clock, not setup or download",
+        "gpu_hours_note": "each vLLM start (the first one includes the 31 GB model download if "
+        "the weights were not already on the machine) plus each job's time from Harbor's "
+        "result.json, for the jobs of this plan only; setup and idle time are not included, so "
+        "the machine's bill is in results/gpu_runs.json",
     }
     print(json.dumps(result["analysis"], indent=1))
     print(f"wrote {write_result(OUT / 'step9_model_swap.json', result)}")

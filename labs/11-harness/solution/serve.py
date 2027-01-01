@@ -16,6 +16,10 @@ vllm/entrypoints/common/cli_args.py):
 - `--max-model-len 131072`: the loop's `Config.context_window` is 128,000 tokens.
 - `--api-key`: a random key per start. The server listens on 127.0.0.1 only: the loop runs on
   the host (Harbor's agent process), not inside the task containers, so nothing else needs it.
+- `--enable-prompt-tokens-details`: the usage of each reply then includes
+  `prompt_tokens_details.cached_tokens`, the prompt tokens served from vLLM's prefix cache, so the
+  harness's cache hit rate is real on this server (`enable_prompt_tokens_details` in
+  vllm/entrypoints/common/cli_args.py at v0.36.0; it is off by default). Lab 10 did not set it.
 
 Sampling settings the loop does not send come from the model's generation_config.json, as vLLM
 does by default (`--generation-config auto`).
@@ -50,6 +54,7 @@ def command(api_key: str, port: int = PORT, gpu_memory: float = 0.90) -> list[st
     cmd += ["--api-key", api_key, "--max-model-len", str(MAX_MODEL_LEN)]
     cmd += ["--gpu-memory-utilization", str(gpu_memory), "--seed", "0"]
     cmd += ["--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder"]
+    cmd += ["--enable-prompt-tokens-details"]
     return cmd
 
 
@@ -77,18 +82,29 @@ class Server:
         self.log.parent.mkdir(parents=True, exist_ok=True)
         self._log = open(self.log, "a")
         self.proc = subprocess.Popen(self.cmd, stdout=self._log, stderr=subprocess.STDOUT)
-        deadline = time.time() + 1800  # the first start downloads 31 GB and compiles
-        while time.time() < deadline:
-            if self.proc.poll() is not None:
-                raise RuntimeError(f"vLLM exited with {self.proc.returncode}; see {self.log}")
-            try:
-                if SERVED_NAME in served_models(self.url, self.api_key):
+        try:  # never leave vLLM running if it fails to come up or Ctrl-C arrives while waiting
+            deadline = time.time() + 1800  # a first start may download 31 GB, and it compiles
+            while time.time() < deadline:
+                if self.proc.poll() is not None:
+                    raise RuntimeError(f"vLLM exited with {self.proc.returncode}; see {self.log}")
+                if self.alive():
                     return self
-            except OSError:  # not listening yet
-                pass
-            time.sleep(5)
-        self.__exit__()
-        raise TimeoutError(f"vLLM did not serve {SERVED_NAME} within 30 minutes; see {self.log}")
+                time.sleep(5)
+            raise TimeoutError(
+                f"vLLM did not serve {SERVED_NAME} within 30 minutes; see {self.log}"
+            )
+        except BaseException:
+            self.__exit__()
+            raise
+
+    def alive(self) -> bool:
+        """The process is running and /models lists the model."""
+        if self.proc is None or self.proc.poll() is not None:
+            return False
+        try:
+            return SERVED_NAME in served_models(self.url, self.api_key)
+        except OSError:
+            return False
 
     def __exit__(self, *exc) -> None:
         if self.proc and self.proc.poll() is None:
@@ -109,4 +125,5 @@ def server_info() -> dict:
         "max_model_len": MAX_MODEL_LEN,
         "engine": "vllm 0.36.0 (tier1/uv.lock)",
         "tool_call_parser": "qwen3_coder",
+        "prompt_tokens_details": True,
     }

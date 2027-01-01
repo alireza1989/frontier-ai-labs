@@ -1,6 +1,7 @@
 """Step 9: the ablations, the verdicts and the smoke run against a scripted server."""
 
 import importlib
+import json
 import os
 import subprocess
 import sys
@@ -37,13 +38,26 @@ def test_one_ablation_per_feature_and_hook_plus_full_and_bare():
 
 def test_a_feature_stays_only_if_removing_it_costs_more_than_the_band():
     s9 = step9()
-    assert s9.verdict(20.0, 10.0, None, 17.2)[0] == "keep"
-    keep, why = s9.verdict(20.0, 10.0, 3.3, 17.2)  # helps the open model, not the API model
-    assert keep == "keep" and "props up the weaker model" in why
-    keep, why = s9.verdict(3.0, 10.0, 20.0, 17.2)  # helped only the API model
-    assert keep == "delete" and "only the API model" in why
+    keep, why = s9.verdict(20.0, 10.0, None, 17.2)
+    assert keep == "keep" and "not measured" in why
+    keep, why = s9.verdict(20.0, 10.0, 3.3, 17.2)
+    assert keep == "keep" and "inside the 17.2-point band (not measurable)" in why
+    keep, why = s9.verdict(3.0, 10.0, 20.0, 17.2)  # the API effect never decides the verdict
+    assert keep == "delete" and "outside that band" in why
     assert s9.verdict(-15.0, 10.0, None, 17.2)[0] == "delete"
     assert s9.verdict(5.0, 10.0, 0.0, 17.2)[0] == "delete"
+
+
+def test_a_job_with_the_same_settings_as_another_is_dropped():
+    s9 = step9()
+    assert list(s9.ablations({"offload_over_chars": 8000}, [])) == ["full", "no_offload"]
+
+
+def test_a_setting_step_9_cannot_take_out_is_an_error():
+    s9 = step9()
+    s9.check_covered({"offload_over_chars": 8000, "fixit_hints": True})
+    with pytest.raises(SystemExit, match="done_check"):
+        s9.check_covered({"done_check": "pytest"})
 
 
 def test_the_open_models_band_follows_step_2s_rule():
@@ -52,6 +66,9 @@ def test_the_open_models_band_follows_step_2s_rule():
     band = s9.band_points([0.50, 0.55, 0.60])
     assert band == pytest.approx(100 * 4.303 * 0.05 / 3**0.5)
     assert band > 10
+    assert s9.band_points([0.5, 0.5, 0.5]) == pytest.approx(100 / 30)  # never below one task
+    with pytest.raises(ValueError):
+        s9.band_points([0.5])
 
 
 def test_the_analysis_compares_each_ablation_with_the_mean_of_the_full_runs():
@@ -65,7 +82,8 @@ def test_the_analysis_compares_each_ablation_with_the_mean_of_the_full_runs():
     }
     a = s9.analyse("b_offload", jobs)
     by = {f["feature"]: f for f in a["features"]}
-    assert a["noise_band_open_points"] == 0.0
+    assert a["noise_band_open_points"] == pytest.approx(100 / 30)
+    assert a["whole_harness_points"] == pytest.approx(40.0)
     assert by["offload"]["effect_open_points"] == pytest.approx(30.0)
     assert by["offload"]["verdict"] == "keep"
     assert by["fixit_hints"]["verdict"] == "delete" and a["delete"] == ["fixit_hints"]
@@ -91,6 +109,7 @@ def test_the_server_command_keeps_lab_10s_settings():
     assert cmd[cmd.index("--tool-call-parser") + 1] == "qwen3_coder"
     assert cmd[cmd.index("--max-model-len") + 1] == "131072"
     assert cmd[cmd.index("--host") + 1] == "127.0.0.1"
+    assert "--enable-prompt-tokens-details" in cmd  # so cached tokens are reported
 
 
 def test_a_dropped_hook_is_left_out_of_the_harness(tmp_path, monkeypatch):
@@ -115,7 +134,7 @@ def test_smoke_runs_every_ablation_against_the_scripted_server():
     """The whole path on a CPU: harness files, the client, hooks, the loop, the job names."""
     env = {**os.environ, "FLAB_CODE": CODE}
     done = subprocess.run(
-        [sys.executable, "-m", f"{CODE}.step9", "--smoke", "--harness", "b_offload"],
+        [sys.executable, "-m", f"{CODE}.step9", "--smoke", "--harness", "v06"],
         cwd=LAB,
         env=env,
         capture_output=True,
@@ -123,8 +142,8 @@ def test_smoke_runs_every_ablation_against_the_scripted_server():
         timeout=120,
     )
     assert done.returncode == 0, done.stderr
-    assert "no_offload" in done.stdout and "bare" in done.stdout
-    assert "step9-b_offload-full-3" in done.stdout and "-m openai/qwen3-coder" in done.stdout
+    assert "no_hook_may_finish" in done.stdout and "bare" in done.stdout
+    assert "step9-v06-full-3" in done.stdout and "-m openai/qwen3-coder" in done.stdout
 
 
 def test_api_effects_prefer_the_searchs_own_one_feature_removals():
@@ -132,6 +151,120 @@ def test_api_effects_prefer_the_searchs_own_one_feature_removals():
     effects, band, source = s9.api_effects("v06")
     assert band == pytest.approx(17.2385, abs=1e-3)
     assert source["offload"].startswith("step 4")  # no search version took offloading out of v06
-    for feature in ("compaction", "fixit_hints", "hook_may_finish", "hook_SYSTEM_EXTRA"):
+    for feature in ("compaction", "fixit_hints", "hook_SYSTEM_EXTRA"):
         assert source[feature].startswith("step 7: v06 and v09 against"), feature
+    # v14 took out may_finish but also changed shape_output, so it is not a single-part test
+    assert "hook_may_finish" not in source
     assert effects["compaction"] == pytest.approx(100 * ((0.7 + 2 / 3) / 2 - 0.6))
+
+
+class FakeServer:
+    def __init__(self, log):
+        self.up, self.log, self.url, self.api_key = True, log, "http://x/v1", "k"
+
+    def alive(self):
+        return self.up
+
+    def __exit__(self, *exc):
+        self.log.append("stop")
+
+
+def fake_job(folder, exceptions, finished=True):
+    """A Harbor job folder: one trial per entry, None for a trial without an exception."""
+    import json
+
+    folder.mkdir(parents=True)
+    (folder / "config.json").write_text("{}")
+    if finished:
+        (folder / "result.json").write_text(
+            json.dumps({"started_at": "2027-01-01T10:00:00", "finished_at": "2027-01-01T10:30:00"})
+        )
+    for i, exc in enumerate(exceptions):
+        trial = folder / f"t{i}__x"
+        trial.mkdir()
+        result = {"task_name": f"t{i}", "trial_name": trial.name, "verifier_result": None}
+        if exc:
+            result["exception_info"] = {"exception_type": exc}
+        (trial / "result.json").write_text(json.dumps(result))
+
+
+@pytest.fixture
+def jobs_dir(tmp_path, monkeypatch):
+    s9 = step9()
+    bench = importlib.import_module(f"{CODE}.bench")
+    monkeypatch.setattr(bench, "JOBS", tmp_path / "jobs")
+    monkeypatch.setattr(s9, "STATE", tmp_path / "state.json")
+    calls = []
+    monkeypatch.setattr(s9.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    return s9, tmp_path / "jobs", calls
+
+
+def test_run_or_resume_skips_resumes_or_starts(jobs_dir):
+    s9, jobs, calls = jobs_dir
+    fake_job(jobs / "done", [None])
+    fake_job(jobs / "cut", [None], finished=False)
+    assert s9.run_or_resume("done", ["t"], Path("h.json"), {}) == "skip" and calls == []
+    assert s9.run_or_resume("cut", ["t"], Path("h.json"), {}) == "resume"
+    assert calls[-1][:3] == ["harbor", "jobs", "resume"]
+    assert s9.run_or_resume("new", ["t"], Path("h.json"), {}) == "run"
+    assert calls[-1][:2] == ["harbor", "run"]
+    fake_job(jobs / "zeros", ["APIConnectionError", "APIConnectionError"])
+    assert s9.run_or_resume("zeros", ["t"], Path("h.json"), {}) == "run"  # every trial failed
+    assert not (jobs / "zeros").exists() and (jobs / "failed").exists()
+
+
+def test_a_dead_server_is_restarted_and_server_errors_are_rerun(jobs_dir):
+    s9, jobs, calls = jobs_dir
+    log, servers = [], []
+
+    def start():
+        servers.append(FakeServer(log))
+        return servers[-1]
+
+    fake_job(jobs / "a", [None, "APIConnectionError"])  # finished, one trial lost to the server
+    fake_job(jobs / "b", [None, None])
+    state = s9.load_state("v06")
+    plan = [("full", "a"), ("full", "b")]
+    s9.run_plan("v06", plan, {"full": Path("h.json")}, ["t"], state, start)
+    # job a: a server started, then restarted for each retry; the errors stay in this fake, so
+    # it stops after MAX_RETRIES rounds; job b is done and clean, so it is skipped
+    resumes = [c for c in calls if "-f" in c]
+    assert len(resumes) == s9.MAX_RETRIES
+    assert all(k in resumes[0] for k in s9.SERVER_ERRORS)
+    assert state["retries"] == {"a": s9.MAX_RETRIES}
+    assert len(servers) == 1 + s9.MAX_RETRIES and log.count("stop") == len(servers)
+    saved = json.loads((jobs.parent / "state.json").read_text())["v06"]
+    assert len(saved["server_starts_s"]) == len(servers)
+    # run again: nothing left to do, so no server is started at all
+    s9.run_plan("v06", plan, {"full": Path("h.json")}, ["t"], s9.load_state("v06"), start)
+    assert len(servers) == 1 + s9.MAX_RETRIES
+
+
+def test_a_server_that_died_between_jobs_is_replaced(jobs_dir):
+    s9, jobs, calls = jobs_dir
+    log, servers = [], []
+
+    def start():
+        servers.append(FakeServer(log))
+        return servers[-1]
+
+    class DiesAfterFirstJob:
+        def __init__(self):
+            self.n = 0
+
+        def __call__(self, cmd, **kw):
+            calls.append(cmd)
+            servers[-1].up = False  # vLLM crashed during this job
+
+    s9.subprocess.run = DiesAfterFirstJob()
+    plan = [("full", "x"), ("full", "y")]
+    s9.run_plan("v06", plan, {"full": Path("h.json")}, ["t"], s9.load_state("v06"), start)
+    assert len(servers) == 2 and servers[0].up is False
+    assert [c[c.index("--job-name") + 1] for c in calls] == ["x", "y"]
+
+
+def test_gpu_hours_come_from_harbors_record(jobs_dir):
+    s9, jobs, _ = jobs_dir
+    fake_job(jobs / "a", [None])
+    assert s9.job_hours(jobs / "a") == pytest.approx(0.5)
+    assert s9.exceptions(jobs / "a") == {}
