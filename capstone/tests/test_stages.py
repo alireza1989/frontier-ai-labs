@@ -478,3 +478,23 @@ def test_a_job_does_not_start_if_its_trials_at_the_estimate_would_pass_the_cap()
     assert costs.may_start(spent=4.0, n_tasks=10, usd_per_trial=0.1, max_usd=5.0)
     assert not costs.may_start(spent=4.5, n_tasks=10, usd_per_trial=0.1, max_usd=5.0)
     assert costs.may_start(spent=100.0, n_tasks=10, usd_per_trial=0.1, max_usd=None)
+
+
+def test_the_reply_check_reads_only_the_sql_jobs_of_every_model(monkeypatch, tmp_path):
+    seen = {}
+
+    def fake_driver(mode, name, lab, driver, spec, *a, **k):
+        seen.update(name=name, lab=lab, driver=driver, jobs=spec["jobs"])
+        return {"result": {}}
+
+    monkeypatch.setattr(c, "run_driver", fake_driver)
+    jobs = lambda label: {  # noqa: E731
+        "result": {
+            "jobs": [{"job": f"{label}-k-{s}-a{i}"} for s in ("sql", "private") for i in (0, 1)]
+        }
+    }
+    parts = {"jobs_base": jobs("base"), "jobs_api": jobs("api"), "suite_sql": {"result": {}}}
+    run.reply_check(c.Mode(True, "run"), parts)
+    assert seen["lab"] == "09-rl" and seen["driver"] == "lab09_replies.py"
+    assert sorted(seen["jobs"]) == ["api", "base"]
+    assert [p.rsplit("/", 1)[1] for p in seen["jobs"]["base"]] == ["base-k-sql-a0", "base-k-sql-a1"]
