@@ -642,7 +642,7 @@ Phase 2 covers the labs that call paid model APIs. Its budget is $125 of API cal
 
 ### GPU steps wait until I have a GPU (2026-12-26)
 
-PLAN.md's Phase 3 writes the Tier 1 and Tier 2 scripts now and runs them later. Instead, every GPU step, and any laptop step that turns out to need CUDA, waits until I have a GPU; then each lab's GPU steps are written and run together, so no GPU code goes in untested. Until then the work goes on with Phase 1 and then Phase 2. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every waiting step with the hardware it needs and the course's cost estimate, and each lab's README marks those steps not run.
+My original plan's Phase 3 was to write the Tier 1 and Tier 2 scripts first and run them later. Instead, every GPU step, and any laptop step that turns out to need CUDA, waits until I have a GPU; then each lab's GPU steps are written and run together, so no GPU code goes in untested. Until then the work goes on with Phase 1 and then Phase 2. [gpu/BACKLOG.md](gpu/BACKLOG.md) lists every waiting step with the hardware it needs and the course's cost estimate, and each lab's README marks those steps not run.
 
 Update (31 December 2026): the GPU budget came on 29 December (see "API and GPU budgets" above), and from 30 December the Tier 1 steps were written and run lab by lab on rented Google Cloud machines. Tier 1 has run in every lab with a GPU Tier 1 except lab 14, whose run is in progress; lab 11's GPU step 9 and every Tier 2 are not written. [gpu/README.md](gpu/README.md) adds up the cost.
 
