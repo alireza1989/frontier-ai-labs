@@ -11,6 +11,7 @@
 #                                           (for gated models such as Gemma)
 #   gpu/gcp.sh docker NAME                  install Docker if missing (for steps that run Harbor)
 #   gpu/gcp.sh run    NAME LAB STEP [ARGS]  start ./run.sh STEP in labs/LAB in the background
+#                                           (LAB "capstone" means the capstone/ folder)
 #   gpu/gcp.sh log    NAME LAB              the last lines of that run's log
 #   gpu/gcp.sh fetch  NAME LAB              copy labs/LAB/results/ back into this checkout
 #   gpu/gcp.sh start  NAME                  start a VM that was stopped (TERMINATION_ACTION=STOP)
@@ -40,6 +41,11 @@ REMOTE=frontier-ai-labs
 
 zone_of() {
     gcloud compute instances list --filter="name=$1" --format="value(zone.basename())" | head -1
+}
+
+# labs/LAB, or capstone/ for "capstone"
+folder_of() {
+    if [ "$1" = capstone ]; then echo capstone; else echo "labs/$1"; fi
 }
 
 ssh_to() {
@@ -99,11 +105,12 @@ case "${1:-}" in
             ssh_to "$name" "sudo reboot" || true
             exit 75
         fi
-        # results/ files already on the VM are kept (not replaced by the committed copies), so a rerun
-        # of setup cannot overwrite results that were not fetched yet.
+        # results/ files already on the VM (a lab's or the capstone's) are kept, not replaced by the
+        # committed copies, so a rerun of setup cannot overwrite results that were not fetched yet.
         ssh_to "$name" "mkdir -p $REMOTE && tar -xzf repo.tar.gz -C $REMOTE --wildcards \
-            --exclude='labs/*/results/*' && { tar -xzf repo.tar.gz -C $REMOTE --wildcards \
-            --skip-old-files 'labs/*/results/*' 2>/dev/null || true; } \
+            --exclude='labs/*/results/*' --exclude='capstone/results/*' && { tar -xzf repo.tar.gz \
+            -C $REMOTE --wildcards --skip-old-files 'labs/*/results/*' 'capstone/results/*' \
+            2>/dev/null || true; } \
             && (command -v uv || curl -LsSf https://astral.sh/uv/install.sh | sh) >/dev/null \
             && { [ -f /usr/include/python3.12/Python.h ] && command -v g++ >/dev/null && command -v make >/dev/null \
                 || { sudo apt-get -o DPkg::Lock::Timeout=300 update -qq \
@@ -151,20 +158,20 @@ case "${1:-}" in
         shift 4
         # nohup, so the run goes on if the ssh connection drops; `log` shows how it is doing.
         # ~/.flab_env holds the variables `env` copied, if any.
-        ssh_to "$name" "cd $REMOTE/labs/$lab && export PATH=\$HOME/.local/bin:\$PATH \
+        ssh_to "$name" "cd $REMOTE/$(folder_of "$lab") && export PATH=\$HOME/.local/bin:\$PATH \
             && { [ ! -f ~/.flab_env ] || . ~/.flab_env; } \
             && nohup ./run.sh $step $* > run-$step.log 2>&1 < /dev/null & echo started $lab $step"
         ;;
     log)
         name=${2:?name}
         lab=${3:?lab}
-        ssh_to "$name" "tail -n 30 $REMOTE/labs/$lab/run-*.log"
+        ssh_to "$name" "tail -n 30 $REMOTE/$(folder_of "$lab")/run-*.log"
         ;;
     fetch)
         name=${2:?name}
         lab=${3:?lab}
         gcloud compute scp --zone "$(zone_of "$name")" --recurse \
-            "$name:$REMOTE/labs/$lab/results/*" "$(dirname "$0")/../labs/$lab/results/"
+            "$name:$REMOTE/$(folder_of "$lab")/results/*" "$(dirname "$0")/../$(folder_of "$lab")/results/"
         ;;
     start)
         name=${2:?name}
@@ -178,7 +185,7 @@ case "${1:-}" in
         gcloud compute instances list --format="table(name,zone.basename(),machineType.basename(),status,creationTimestamp)"
         ;;
     *)
-        sed -n '2,29p' "$0"
+        sed -n '2,30p' "$0"
         exit 2
         ;;
 esac
