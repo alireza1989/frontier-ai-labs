@@ -71,3 +71,21 @@ def test_step8_drops_are_dev_minus_test_and_every_private_task_has_a_working_ora
         runs = [p["pass_rate"] for p in h["private_runs"]]
         assert h["private"]["mean"] == pytest.approx(sum(runs) / len(runs))
         assert len(h["sealed_run"]["solved_tasks"]) == round(30 * h["sealed"])
+
+
+def test_step9_verdicts_follow_the_band_and_every_job_is_complete():
+    r = load("step9_model_swap.json")
+    a = r["analysis"]
+    assert r["incomplete_jobs"] == []
+    assert len(r["jobs"]["full"]) == 3
+    for f in a["features"]:
+        beyond = abs(f["effect_open_points"]) > a["noise_band_open_points"] + 1e-9
+        assert (f["verdict"] == "delete") == (not beyond or f["effect_open_points"] < 0)
+    for runs in r["jobs"].values():
+        for job in runs:
+            assert len(job["solved_tasks"]) == round(job["pass_rate"] * job["tasks"])
+            assert sum(job["trace_summary"]["stop_reasons"].values()) == job["tasks"]
+    gpu = json.loads((RESULTS / "gpu_runs.json").read_text())
+    assert gpu["total_cost_usd"] == pytest.approx(
+        sum(run["hours"] * run["price_per_hour_usd"] for run in gpu["runs"]), abs=0.01
+    )

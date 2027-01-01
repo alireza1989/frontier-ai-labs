@@ -8,11 +8,11 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Steps 1 to 8 have run; step 9 is written and has not run. Step 1 ran on 27 December 2026 on my M1 Pro. Steps 2 to 8 ran from 30 December 2026 to 1 January 2027 on my newer Mac (M5 Pro, 48 GB), with `claude-haiku-5-5` through the API at $0.10 per million input tokens and $0.50 per million output tokens (the prices I gave the harness), Harbor 0.31.0, and the Terminal-Bench 2 tasks in Docker. Step 4 also ran two rungs with `gpt-4o-mini`. The runs cost $18.23 by Harbor's record and $19.28 once the trials Harbor recorded nothing for are added from the agent's own logs, plus $0.59 for two rungs I threw away (see "Cost" below). Dates in this README are my local dates; the result files record UTC, which for runs late in the evening is the next day.
+Steps 1 to 9 have run. Step 1 ran on 27 December 2026 on my M1 Pro. Steps 2 to 8 ran from 30 December 2026 to 1 January 2027 on my newer Mac (M5 Pro, 48 GB), with `claude-haiku-5-5` through the API at $0.10 per million input tokens and $0.50 per million output tokens (the prices I gave the harness), Harbor 0.31.0, and the Terminal-Bench 2 tasks in Docker. Step 4 also ran two rungs with `gpt-4o-mini`. The runs cost $18.23 by Harbor's record and $19.28 once the trials Harbor recorded nothing for are added from the agent's own logs, plus $0.59 for two rungs I threw away (see "Cost" below). Step 9 ran on 1 January 2027 on one rented H100 with lab 10's open model, Qwen3-Coder-30B-A3B-Instruct FP8 on vLLM 0.36.0: 4.17 machine-hours, $27.49. Dates in this README are my local dates; the result files record UTC, which for runs late in the evening is the next day.
 
-**No change beat the noise band.** The band is 17.2 points on 30 dev tasks, so a change had to solve at least 6 more tasks than the rung below it to count. No rung of step 4 did, and no version of the search in step 7 beat any other by that much. On the sealed split, the best hand-tuned rung solved 19 of 30 tasks and the best searched version 16, a drop of 16.7 points from its dev score, just inside the band; both solved all 10 private tasks in every run. What this means is in "What the results show" below.
+**No change beat the noise band.** The band is 17.2 points on 30 dev tasks, so a change had to solve at least 6 more tasks than the rung below it to count. No rung of step 4 did, and no version of the search in step 7 beat any other by that much. On the sealed split, the best hand-tuned rung solved 19 of 30 tasks and the best searched version 16, a drop of 16.7 points from its dev score, just inside the band; both solved all 10 private tasks in every run. With the open model in step 9, the same searched harness solved 2 to 6 of 30 dev tasks, and neither any single feature nor the whole harness moved that by more than the open model's band, so every feature is on the list to delete. What this means is in "What the results show" below.
 
-Not done: step 9 (the model swap) needs lab 10's open model served on a rented H100; its code, a smoke mode and tests are written, and it has not run. Tier 2 (steps 10 and 11) needs a GPU and is not written. Both wait in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
+Not done: Tier 2 (steps 10 and 11) needs a GPU and is not written; it waits in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
 
 The lab depends on lab 10 (the loop is copied here and extended in `solution/loop.py`, `context.py` and `tools.py`) and on lab 12 (its stats code, and its 20 private tasks, of which step 1 copies 10 into `tasks/`).
 
@@ -24,7 +24,7 @@ The lab depends on lab 10 (the loop is copied here and extended in `solution/loo
 | Tier 1 | $50 to $150 more of API credit for the automated search. | $50–150 in API calls |
 | Tier 2 | One GPU. | one GPU |
 
-Tiers 0 and 1 run on a laptop and need only API credit (Docker for the tasks), except step 9, which needs a GPU for the open model. Tier 2 needs a GPU. The estimates are the course's, not measurements of mine. My runs of steps 2 to 8 cost far less than the course's estimate (see "Cost"), mainly because I used a cheap model. Step 9 needs one H100 80 GB with Docker (my estimate is in step 9).
+Tiers 0 and 1 run on a laptop and need only API credit (Docker for the tasks), except step 9, which needs a GPU for the open model. Tier 2 needs a GPU. The estimates are the course's, not measurements of mine. My runs of steps 2 to 8 cost far less than the course's estimate (see "Cost"), mainly because I used a cheap model. Step 9 needs one H100 80 GB with Docker; it took 4.17 machine-hours, $27.49.
 
 ## Setup
 
@@ -236,9 +236,45 @@ Check: A dev-to-test drop larger than your noise band means the search overfit t
 
 #### Step 9 · Swap the model
 
-Status: not run yet. The code is written and its smoke mode runs on my Mac and in CI. Needs: one H100 80 GB with Docker, on Linux (Google Cloud's `a3-highgpu-1g`), as lab 10's Tier 1 used. Run: `./run.sh step9` on the GPU machine; `./run.sh step9 --smoke` anywhere.
+Status: ran on 1 January 2027 on one spot H100 80 GB (Google Cloud `a3-highgpu-1g`, Linux, Docker), with Qwen3-Coder-30B-A3B-Instruct FP8 on vLLM 0.36.0, 4.17 machine-hours, $27.49 (`results/gpu_runs.json`). The jobs ran from commit 6468c8a; the analysis in `results/step9_model_swap.json` was rewritten by a second `./run.sh step9` at commit c4ea668, which skipped all 10 finished jobs and did not start vLLM. Needs: one H100 80 GB with Docker, on Linux. Run: `./run.sh step9` on the GPU machine; `./run.sh step9 --smoke` anywhere.
 
 Step 9 puts the tuned harness on lab 10's open model, Qwen3-Coder-30B-A3B-Instruct in Qwen's FP8 build, served by vLLM 0.36.0 with lab 10's settings (`solution/serve.py`, and `tier1/` with lab 10's pins; the tool calls are parsed with `qwen3_coder`). It then takes the harness apart one feature at a time to find which parts earn their place with the new model.
+
+**What it found.** With v06, the best searched harness, the open model solved 2 to 6 of the 30 dev tasks (14.4% on average over three runs), where `claude-haiku-5-5` solved 21 and 20 with the same harness in step 7 (v06 and v09). No run was retried for a server error and no job was incomplete. Across all 10 jobs the open model solved only 9 different tasks, and 5 of them (`hf-model-inference`, `build-pmars`, `constraints-scheduling`, `nginx-request-logging`, `sqlite-with-gcov`) account for most of the passes (`solved_tasks` in the result file).
+
+Each job ran once on the 30 dev tasks, 8 trials at a time. "Stops" counts the runs that the agent ended itself, that hit the 400,000-token budget, and that hit the 60-step budget (a trial Harbor stopped is under exceptions). "Time-outs" are commands cut off at 120 seconds. "Checks" counts how often `may_finish` sent a finish back: the requirement check, then the check for replies that admit unfinished work. The last three columns come from each job's `trace_summary`, which I added after the run on my Mac by running `step9.trace_summary()` over the job folders copied from the machine (each trial's `trajectory.jsonl` and `result.json`); nothing was rerun, and `step9.py` now computes it itself.
+
+| Job | Pass rate (solved) | Input tokens per task | Steps per task | Tool error rate | Cache hit rate | Stops: self / tokens / steps | Time-outs | Checks: requirement / finish | Exceptions |
+|---|---|---|---|---|---|---|---|---|---|
+| `full-1` | 16.7% (5) | 187,994 | 32.1 | 14.4% | 96.0% | 28 / 2 / 0 | 6 | 29 / 2 | none |
+| `full-2` | 20.0% (6) | 165,882 | 31.0 | 11.7% | 95.8% | 28 / 2 / 0 | 2 | 28 / 4 | none |
+| `full-3` | 6.7% (2) | 166,891 | 30.0 | 12.6% | 95.7% | 28 / 2 / 0 | 8 | 28 / 3 | VerifierTimeoutError 1 |
+| `no_offload` | 20.0% (6) | 205,440 | 29.7 | 15.4% | 93.8% | 24 / 5 / 0 | 9 | 27 / 2 | VerifierTimeoutError 1, AgentTimeoutError 1 |
+| `no_compaction` | 13.3% (4) | 168,902 | 28.7 | 14.2% | 96.6% | 26 / 2 / 1 | 6 | 29 / 7 | RuntimeError 1, AgentTimeoutError 1 |
+| `no_fixit_hints` | 20.0% (6) | 190,982 | 33.4 | 14.0% | 95.8% | 27 / 3 / 0 | 3 | 27 / 3 | none |
+| `no_hook_SYSTEM_EXTRA` | 16.7% (5) | 144,352 | 27.7 | 15.1% | 95.8% | 29 / 1 / 0 | 1 | 29 / 3 | none |
+| `no_hook_may_finish` | 16.7% (5) | 115,305 | 23.1 | 16.0% | 94.4% | 30 / 0 / 0 | 1 | 0 / 0 | none |
+| `no_hook_shape_output` | 20.0% (6) | 178,888 | 30.8 | 11.8% | 96.6% | 28 / 1 / 1 | 2 | 28 / 3 | none |
+| `bare` | 13.3% (4) | 137,526 | 20.3 | 16.4% | 94.0% | 28 / 1 / 1 | 3 | 0 / 0 | none |
+
+The band, the effects and the verdicts (`analysis` in the result file). A feature's effect is the mean of the three `full` runs (14.4%) minus the run without it; a negative effect means the run without the feature did better. "Tokens saved" is the `full` runs' mean input tokens a task minus the run without it, so a negative number means taking the feature out used more tokens.
+
+| Feature taken out | Pass rate without it | Effect on the open model (points) | Effect with the API model (points, source) | Tokens saved a task by keeping it | Verdict |
+|---|---|---|---|---|---|
+| offload | 20.0% | -5.6 | +6.7 (step 4's ladder (b_offload)) | -31,851 | delete |
+| compaction | 13.3% | +1.1 | +8.3 (step 7: v06 and v09 against v12) | +4,687 | delete |
+| fixit_hints | 20.0% | -5.6 | +1.7 (step 7: v06 and v09 against v07) | -17,393 | delete |
+| hook_SYSTEM_EXTRA | 16.7% | -2.2 | +1.7 (step 7: v06 and v09 against v13) | +29,236 | delete |
+| hook_may_finish | 16.7% | -2.2 | not measured | +58,284 | delete |
+| hook_shape_output | 20.0% | -5.6 | not measured | -5,299 | delete |
+
+The open model's band is 17.2 points, and every effect lies between -5.6 and +1.1 points, so every feature reads "delete". That verdict says little about the features: the band is as wide as the whole range of scores. The three `full` runs solved 5, 6 and 2 tasks (4.3 on average), so no `no_` run could have shown that a feature helps: even a run that solved nothing would be only 14.4 points below `full`. To show that a feature hurts, a run without it would have needed 10 or more tasks. The whole harness is worth 1.1 points over the bare loop (`full` 14.4% against `bare` 13.3%), which is also inside the band. On this model, with 30 tasks and these runs, I can't tell any part of the harness from no harness at all.
+
+The open model's band is exactly the same number as the API model's, 17.238541264801714 points, and that is not a bug. The band is the larger of the three runs' spread and the 95% half-width of their mean, and both depend only on the differences between the runs. The open model's `full` runs solved 5, 6 and 2 tasks; the API model's three default runs in step 2 solved 14, 18 and 17. Sorted, those are 2, 5, 6 and 14, 17, 18: the same gaps (3 and 1), so the same spread and standard deviation.
+
+What the traces show about why the open model fails. Most runs end with the agent itself saying it is done (24 to 30 of 30 in every job), not on a budget: only 0 to 5 runs a job hit the token budget and at most 1 the step budget. The requirement check fired in nearly every run (27 to 29 of 30) and the agent then stopped again, but the score with the check (`full`, 14.4% on average) is no better than without `may_finish` (16.7%, 5 tasks), while taking the hook out cut the tokens a task from about 173,600 to 115,305 and the steps from about 31 to 23. So the checks made the open model work longer without making it right more often. Cached prompt tokens were 94% to 97% of all input tokens in every job, because vLLM's prefix cache reuses each growing conversation; with Claude in steps 3 and 4 the cache hit rate could not be measured.
+
+So the list of harness code to delete after the swap is every feature of v06 (`analysis.delete`), with the reason that none of them, and not the harness as a whole, moved the open model's score by more than its noise band. The honest reading is weaker than "delete everything": the test could only have seen an effect of more than 5 tasks, and the model's low pass rate leaves little room for one. The API comparison cannot change this: every API effect is inside its own 17.2-point band.
 
 The harness is the best searched version on dev, read from the committed `results/step7_search.json` (the `search/` folder is not committed, so the GPU machine has only that file); `--harness b_offload` or `--harness v05` picks another. The jobs, each on the 30 dev tasks with the same budgets as the API runs (60 steps and 400,000 tokens a task), 8 trials at a time:
 
@@ -277,7 +313,7 @@ gpu/gcp.sh delete lab11
 
 Running it again resumes: a finished job is skipped and a job that a preemption cut short is resumed with `harbor jobs resume`; after a preemption, `gpu/gcp.sh start lab11` and the same `run` line carry on. The step needs no API key: the open model costs GPU time, so the harness's prices are 0. The result file's GPU hours are each vLLM start (the first includes the 31 GB download if the weights are not already on the machine) plus each job's time from Harbor's trial result files (the union of the trials' start-to-finish intervals, because Harbor keeps a job's first start time when it is resumed, which would count a preemption's downtime), for this harness's jobs only, priced at `FLAB_GPU_USD_PER_HOUR` (default $6.59). That leaves out setup and idle time, so the dollar figure this README will give comes from `results/gpu_runs.json`, written from the machine's run times in Google Cloud after the run.
 
-My estimate, not a measurement: step 7's v03 to v14 jobs of 30 dev tasks took 35 to 46 minutes each with 4 trials at a time (the earlier dev jobs mostly took 20 to 36; `minutes` in `results/step3_job_audit.json`), and lab 10's step 6 ran 20 tasks on this model, 8 at a time, in 0.65 GPU-hours (`labs/10-loops/results/step6_own_model.json`), so I expect about 40 to 60 minutes a job. The default harness, v06, has three settings (offloading, compaction, fix-it hints) and three hooks, so the step runs 10 jobs: three `full`, six `no_` and `bare`. That is about 7 to 10 hours of jobs, plus the server's start and setup, so about 7 to 11 machine-hours, or about $46 to $73 on spot at $6.59 an hour (11 × $6.59 = $72.49). `--harness b_offload` would run 4 jobs, about 3 to 4.5 machine-hours. On Terminal-Bench in lab 10's step 6 this model used 114,219 tokens a task on average (the same file), well under the 400,000-token budget the harness keeps, so the budget should rarely end a session here.
+My estimate before the run, not a measurement: step 7's v03 to v14 jobs of 30 dev tasks took 35 to 46 minutes each with 4 trials at a time (the earlier dev jobs mostly took 20 to 36; `minutes` in `results/step3_job_audit.json`), and lab 10's step 6 ran 20 tasks on this model, 8 at a time, in 0.65 GPU-hours (`labs/10-loops/results/step6_own_model.json`), so I expect about 40 to 60 minutes a job. The default harness, v06, has three settings (offloading, compaction, fix-it hints) and three hooks, so the step runs 10 jobs: three `full`, six `no_` and `bare`. That is about 7 to 10 hours of jobs, plus the server's start and setup, so about 7 to 11 machine-hours, or about $46 to $73 on spot at $6.59 an hour (11 × $6.59 = $72.49). `--harness b_offload` would run 4 jobs, about 3 to 4.5 machine-hours. On Terminal-Bench in lab 10's step 6 this model used 114,219 tokens a task on average (the same file), well under the 400,000-token budget the harness keeps, so the budget should rarely end a session here. What it took: the 10 jobs and the server's start came to 3.53 hours by the result file's count (each job 13 to 36 minutes by its trials' times), and the machine ran 4.17 hours in all, $27.49 at $6.59 an hour (`results/gpu_runs.json`), below the estimate of 7 to 11 hours and $46 to $73, because the jobs were shorter than I expected.
 
 Known limitations of the run loop as it ran (the code is kept as it was, so it matches the results):
 
@@ -288,7 +324,7 @@ Known limitations of the run loop as it ran (the code is kept as it was, so it m
 
 `--smoke` runs every ablation's settings and hooks through the real client and loop against a scripted stand-in for the server (`solution/fakeserver.py`) on a local folder, and prints the Harbor command each job would run. It does not start Harbor or Docker, and it writes nothing to `results/`.
 
-Check: none in the brief; the lab check asks for a list of harness code deleted after the swap, and why. That list is `analysis.delete` in the result file, once the step has run.
+Check: none in the brief; the lab check asks for a list of harness code deleted after the swap, and why. That list is `analysis.delete` in the result file: every feature of v06, because no effect beat the open model's noise band (see above for what that does and does not show).
 
 ### Tier 2 · Stretch
 
@@ -308,6 +344,8 @@ The ladder's ups and downs (+6.7, -16.7, -10.0, +10.0 points) are the size of th
 
 The search is the clearest lesson. Over 15 versions its dev scores went from 16 to 21 of 30, which looks like progress, and its best version, v06, tied the hand-tuned `b_offload` at 21. But a second run of v06 with nothing changed gave 20, taking single parts out of v06 cost one to three tasks each, and on the sealed split v06 solved 16 against `b_offload`'s 19, a drop of 16.7 points from dev. That drop is 0.6 points inside the band, so by the brief's rule the search did not overfit; my reading is that the search mostly found noise, and that picking the best of 15 noisy scores on dev chose a version whose dev score was partly luck. The hooks the search added (checks that stop the agent from ending early) made runs longer and about twice as expensive per solved sealed task, without a measurable gain. The private tasks told the two harnesses nothing: both solved all 10 every time.
 
+The model swap in step 9 points the same way. On lab 10's open model the searched harness solved about 4 of 30 dev tasks, and neither any of its six features nor the whole harness (1.1 points over the bare loop) moved that by more than the band, so the list of code to delete is all of it. With so few tasks solved, a run without a feature could not have shown that it helped, so this is "not shown to matter" on either model. The checks that keep the agent from stopping early fired in almost every open-model run and cost about 58,000 tokens a task without a measurable gain, as they did with Claude.
+
 Two problems in my harness affected the earlier runs. A command that runs past 120 seconds ended the whole trial instead of returning an error to the model, and a trial that ends in an error records no cost in Harbor. Both are described in step 3. The first ended 0 to 5 trials in each run before the fix, mostly of the same two tasks (`caffe-cifar-10` and `extract-moves-from-video`), so it lowers those pass rates and adds to the noise. It is fixed from step 7's v03 on, and in step 8's new runs; steps 2 to 6, v00 to v02 and the sealed runs of `b_offload` and v02 are from before the fix. Rerunning them would cost about $10 and many hours of Docker time, and I have not done it.
 
 ## Cost
@@ -323,7 +361,7 @@ From `totals_by_step` and `totals_by_folder` in `results/step3_job_audit.json`. 
 | Total | $18.23 | $19.28 |
 | 4, the two thrown-away rungs | $0.14 | $0.59 |
 
-So the lab cost about $19.87 of API calls counting all trials. The runs of 1 January 2027 (step 7's v03 to v14 and step 8's new runs) cost $9.40 recorded and $9.85 for all trials. Not included: step 5's and step 6's few calls (not recorded, see those steps), a few direct calls I made to check caching, and the language model that acted as step 7's proposer. Step 8's oracle and do-nothing runs make no model calls.
+So the lab cost about $19.87 of API calls counting all trials, plus $27.49 of GPU time for step 9 (`results/gpu_runs.json`: one spot H100 for 4.17 hours, at the list price, not an invoice). The runs of 1 January 2027 (step 7's v03 to v14 and step 8's new runs) cost $9.40 recorded and $9.85 for all trials. Not included: step 5's and step 6's few calls (not recorded, see those steps), a few direct calls I made to check caching, and the language model that acted as step 7's proposer. Step 8's oracle and do-nothing runs make no model calls.
 
 ## Lab checks
 
@@ -332,11 +370,11 @@ The course's success criteria for the whole lab.
 - [ ] A measured noise band, and an ablation table that reports only changes that beat it, on both dev and sealed splits. Partly: the band is measured (step 2) and the dev ablation is in step 4, where no change beat it, so the table of changes that count is empty. The sealed split ran only the final harnesses (step 8), not each rung.
 - [x] Before-and-after numbers for cache hit rate and cost per solved task. From naive to `b_offload` (step 4): cache hit rate 0 to 0 with Claude, because the route reports no cached tokens; cost per solved $0.0316 to $0.0275 counting all trials ($0.0290 to $0.0272 recorded), from one run each and without a noise band for cost. With `gpt-4o-mini`, a stable prefix took the cache hit rate from 0 to 19.3%.
 - [x] A dev-to-test gap for the searched harness, with a sentence on whether it overfit. v06, the best of the 15 searched versions on dev, went from 70.0% on dev to 53.3% on sealed, a drop of 16.7 points, 0.6 points inside the 17.2-point band, so by the brief's test it did not overfit, though it came close; the hand-tuned `b_offload` dropped 6.7 points (step 8).
-- [ ] A list of harness code you deleted after the model swap, and why. Not done: step 9's code writes that list (`analysis.delete` in `results/step9_model_swap.json`), but it needs an H100 and has not run.
+- [x] A list of harness code you deleted after the model swap, and why. Every feature of v06 (offloading, compaction, fix-it hints and its three hooks; `analysis.delete` in `results/step9_model_swap.json`), because on the open model none of them, and not the whole harness (1.1 points over the bare loop), moved the pass rate by more than the 17.2-point band. With the open model solving about 4 of 30 tasks, no run without a feature could have shown that it helped, so this list records "not shown to matter", not "shown to be useless" (step 9).
 
 ## Tests
 
-`./run.sh test` runs the 61 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and cover the metrics and the step 3 audit, the shell's handling of Harbor's command time-out, the explore helper's log, the splits, each rung of the ladder, offloading, the to-do recitation, phase compaction, the read-only explore sub-agent, hints, skills, the search folder (a version's hooks, its traces, choosing the best version), step 9 (the ablations, the keep-or-delete rule, the open model's band, the API model's effects, the server command, a dropped hook, and the smoke run against a scripted server), and the committed result files (no home paths, user names or local addresses; every search version kept; the step 8 drops and the private tasks' oracle).
+`./run.sh test` runs the 72 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and cover the metrics and the step 3 audit, the shell's handling of Harbor's command time-out, the explore helper's log, the splits, each rung of the ladder, offloading, the to-do recitation, phase compaction, the read-only explore sub-agent, hints, skills, the search folder (a version's hooks, its traces, choosing the best version), step 9 (the ablations, the keep-or-delete rule at the band, the open model's band, the API model's effects, the server command, a dropped hook, resuming, retrying and restarting, GPU hours, incomplete jobs, the trace summary, and the smoke run against a scripted server), and the committed result files (no home paths, user names or local addresses; every search version kept; the step 8 drops and the private tasks' oracle).
 
 ## Results
 
@@ -352,8 +390,10 @@ Each file records the date, hardware, OS, Python version and package versions.
 - `results/step7_search.json`: the model id, who proposed the versions, the noise band, the best version on dev, and each version's settings, `hooks.py`, the proposer's notes, score (with cost for all trials), solved tasks and stop reasons.
 - `results/step8_private_oracle.json`: the private tasks solved by their reference solutions (all 10) and by doing nothing (none).
 - `results/step8_sealed.json`: dev, sealed and private pass rates of the two harnesses, each run's solved tasks and cost, and the drops against the band. It replaces the 31 December file, which held `b_offload` and v02.
+- `results/step9_model_swap.json`: the server and model, each ablation's settings, each job's pass rate, tokens, steps, cache hit rate, exceptions, retries, GPU hours, solved tasks and `trace_summary` (added after the run, see step 9), the band, the effects, the verdicts and the list to delete.
+- `results/gpu_runs.json`: the rented machine behind step 9, its hours and cost.
 
-The Harbor job folders, with every trial's trajectory, are in `outputs/` and the search versions in `search/`; both are ignored by git. Step 9 will write `results/step9_model_swap.json`.
+The Harbor job folders, with every trial's trajectory, are in `outputs/` and the search versions in `search/`; both are ignored by git; step 9's job folders stayed on the GPU machine, which is deleted.
 
 ## Links
 

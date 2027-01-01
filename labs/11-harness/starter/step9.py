@@ -9,7 +9,10 @@ Run with ./run.sh step9                  on the GPU machine: serves the model wi
          ./run.sh step9 --smoke          on a laptop or in CI: a scripted server instead of vLLM,
                                          the loop on a local folder instead of Harbor
 
-Status: not run yet. Needs one H100 80 GB (Linux, Docker), as lab 10's Tier 1 did.
+Status: ran on 1 January 2027 on one spot H100 80 GB (Linux, Docker), jobs from commit 6468c8a and
+the analysis rewritten at c4ea668 (results/step9_model_swap.json; machine and cost in
+results/gpu_runs.json). With v06 the open model solved 2 to 6 of 30 dev tasks; no feature's effect,
+and not the whole harness's, was larger than the open model's noise band.
 
 The model is lab 10's Tier 1 model, Qwen3-Coder-30B-A3B-Instruct in FP8, served by vLLM 0.36.0
 with lab 10's settings (serve.py, tier1/). Harbor runs on the GPU machine too: the loop runs in
@@ -247,6 +250,41 @@ def malformed_calls(job: Path) -> int:
                 continue
             n += e.get("event") == "tool_result" and not (e.get("command") or "").strip()
     return n
+
+
+def trace_summary(job: Path) -> dict:
+    """What the agent's logs of a job show: why each run stopped, commands cut off at the
+    120-second limit, finishes the hooks sent back (the requirement check and the finish check),
+    compactions, and trials whose container stopped. Read from each trial's trajectory.jsonl and
+    result.json; lines cut short are skipped."""
+    out = {
+        "stop_reasons": dict(
+            Counter(r["stop_reason"] or f"harbor: {r['exception']}" for r in meta.trial_rows(job))
+        ),
+        "commands_timed_out": 0,
+        "requirement_checks": 0,
+        "finish_checks": 0,
+        "compactions": 0,
+        "trials_with_container_stopped": 0,
+    }
+    for log in job.glob("*/agent/trajectory.jsonl"):
+        stopped = False
+        for line in log.read_text().splitlines():
+            try:
+                e = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            kind = e.get("event")
+            if kind == "tool_result" and e.get("who") != "explore":
+                out["commands_timed_out"] += e.get("exit_code") == 124
+                stopped = stopped or 'service "main" is not running' in (e.get("output") or "")
+            elif kind == "finish_refused":
+                check = "check your work once more" in (e.get("reason") or "")
+                out["requirement_checks" if check else "finish_checks"] += 1
+            elif kind == "compacted":
+                out["compactions"] += 1
+        out["trials_with_container_stopped"] += stopped
+    return out
 
 
 def analyse(harness: str, jobs: dict[str, list[dict]], incomplete=()) -> dict:
@@ -568,6 +606,7 @@ def main() -> None:
         row["exceptions"] = exceptions(folder)
         row["server_error_retries"] = state["retries"].get(job, 0)
         row["malformed_tool_calls"] = malformed_calls(folder)
+        row["trace_summary"] = trace_summary(folder)
         row["gpu_hours"] = job_hours(folder)
         row["solved_tasks"] = sorted(r["task"] for r in meta.trial_rows(folder) if r["solved"])
         jobs.setdefault(ablation, []).append(row)

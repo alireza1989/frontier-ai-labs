@@ -1,0 +1,23 @@
+{
+  "what": "The rented GPU time behind step 9, written by hand from the machine's create and delete times in Google Cloud (gpu/gcp.sh does not log them). The cost is the hours the machine ran times the spot price for one H100 in gpu/README.md (the 8-GPU machine's spot price divided by 8, read on 29 December 2026); the invoice may differ.",
+  "runs": [
+    {
+      "date": "2027-01-01",
+      "provider": "Google Cloud",
+      "machine": "a3-highgpu-1g (1 x NVIDIA H100 80 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot",
+      "created": "13:10:14",
+      "deleted": "17:20:34",
+      "timezone": "UTC",
+      "hours": 4.172,
+      "price_per_hour_usd": 6.59,
+      "cost_usd": 27.49,
+      "preempted": false,
+      "note": "One machine, never stopped. ./run.sh step9 ran from commit 6468c8a: vLLM started at 13:25:42 (outputs/vllm-step9.log on the machine), the first trial started at 13:26:36 and the last trial of the last job finished at 17:17:45 (the trials' result.json files). Of the machine's 4.17 hours, results/step9_model_swap.json counts 3.53 as the server's start plus the jobs' trial time; about 0.34 hours between 13:25:42 and 17:17:45 is Harbor's time between trials, which that file does not count; the remaining 0.30 hours is setup before 13:25:42 and the end after 17:17:45, when a second ./run.sh step9 from commit c4ea668 skipped all 10 finished jobs, did not start vLLM, and rewrote the analysis (the committed result file comes from that second run). No trial was retried for a server error.",
+      "code_commit": "6468c8a"
+    }
+  ],
+  "total_hours": 4.172,
+  "total_cost_usd": 27.49
+}

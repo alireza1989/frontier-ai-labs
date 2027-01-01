@@ -1,0 +1,686 @@
+{
+  "result": {
+    "server": {
+      "model": "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8",
+      "revision": "dcaee4d4dfc5ee71ad501f01f530e5652438fde0",
+      "served_name": "qwen3-coder",
+      "max_model_len": 131072,
+      "engine": "vllm 0.36.0 (tier1/uv.lock)",
+      "tool_call_parser": "qwen3_coder",
+      "prompt_tokens_details": true
+    },
+    "harness": "v06",
+    "settings": {
+      "full": {
+        "offload_over_chars": 8000,
+        "compaction_at": 0.12,
+        "fixit_hints": true
+      },
+      "no_offload": {
+        "compaction_at": 0.12,
+        "fixit_hints": true
+      },
+      "no_compaction": {
+        "offload_over_chars": 8000,
+        "fixit_hints": true
+      },
+      "no_fixit_hints": {
+        "offload_over_chars": 8000,
+        "compaction_at": 0.12
+      },
+      "no_hook_SYSTEM_EXTRA": {
+        "offload_over_chars": 8000,
+        "compaction_at": 0.12,
+        "fixit_hints": true,
+        "drop_hooks": [
+          "SYSTEM_EXTRA"
+        ]
+      },
+      "no_hook_may_finish": {
+        "offload_over_chars": 8000,
+        "compaction_at": 0.12,
+        "fixit_hints": true,
+        "drop_hooks": [
+          "may_finish"
+        ]
+      },
+      "no_hook_shape_output": {
+        "offload_over_chars": 8000,
+        "compaction_at": 0.12,
+        "fixit_hints": true,
+        "drop_hooks": [
+          "shape_output"
+        ]
+      },
+      "bare": {
+        "drop_hooks": [
+          "SYSTEM_EXTRA",
+          "may_finish",
+          "shape_output"
+        ]
+      }
+    },
+    "hooks_py": "\"\"\"v06: the same hooks as v05 (one required check of the requirements before the run may end, the\ncommand time limit in the system prompt, the finish check and the stopped-container warning).\"\"\"\n\nimport re\n\nSYSTEM_EXTRA = (\n    \" Each command is stopped after 120 seconds: run anything longer in the background (for \"\n    \"example `nohup CMD > /tmp/log 2>&1 &`) and check on it with short commands. When you end \"\n    \"your turn, automated tests check the files and running services you leave behind.\"\n)\nUNFINISHED = re.compile(\n    r\"not (yet )?(trustworthy|reliable|verified|committed|done|finished|complete|read)\"\n    r\"|still (open|unchecked|needs?)|unchecked|\\bnext,? I('ll| will)\\b|stop here\"\n    r\"|left to do|remaining work|\\[ \\]|\\[!\\]\",\n    re.I,\n)\nMAX_NUDGES = 2\nGONE = 'service \"main\" is not running'\nCHECK = (\n    \"Before you finish, check your work once more. Re-read the task, list every requirement \"\n    \"in it (file names, paths, formats, exact outputs, services that must keep running), and \"\n    \"verify each one with a command. Fix anything that fails. Then reply with no tool call.\"\n)\n\n\ndef may_finish(agent, reply):\n    if getattr(agent, \"env_gone\", False):\n        return None  # nothing more can be done; let the run end\n    if not getattr(agent, \"v05_checked\", False):\n        agent.v05_checked = True  # the first time the agent stops, it checks the requirements\n        return CHECK\n    nudges = getattr(agent, \"v03_nudges\", 0)\n    if nudges >= MAX_NUDGES:\n        return None\n    text = reply.text or \"\"\n    if text.strip() and not UNFINISHED.search(text):\n        return None\n    agent.v03_nudges = nudges + 1\n    return (\n        \"Your reply had no tool call, which ends the run, but the task does not look finished \"\n        \"(the reply is empty or says something is still open or unchecked). Keep working with \"\n        \"the bash tool. Reply without a tool call only when the task is complete and you have \"\n        \"checked the result the way the task will be checked.\"\n    )\n\n\ndef shape_output(agent, call, code, out):\n    if GONE in out:\n        agent.env_gone = True\n        return out + (\n            \"\\n[harness: the task's container has stopped, so no command can run any more and \"\n            \"nothing you do now can change the result. Reply with a short summary and no tool \"\n            \"call.]\"\n        )\n    return out\n",
+    "tasks": [
+      "build-pmars",
+      "build-pov-ray",
+      "caffe-cifar-10",
+      "chess-best-move",
+      "circuit-fibsqrt",
+      "constraints-scheduling",
+      "custom-memory-heap-crash",
+      "distribution-search",
+      "dna-assembly",
+      "extract-moves-from-video",
+      "feal-differential-cryptanalysis",
+      "git-multibranch",
+      "hf-model-inference",
+      "kv-store-grpc",
+      "large-scale-text-editing",
+      "log-summary-date-ranges",
+      "mailman",
+      "make-doom-for-mips",
+      "nginx-request-logging",
+      "path-tracing",
+      "path-tracing-reverse",
+      "polyglot-rust-c",
+      "pypi-server",
+      "pytorch-model-recovery",
+      "raman-fitting",
+      "sanitize-git-repo",
+      "schemelike-metacircular-eval",
+      "sparql-university",
+      "sqlite-db-truncate",
+      "sqlite-with-gcov"
+    ],
+    "concurrent_trials": 8,
+    "jobs": {
+      "full": [
+        {
+          "tasks": 30,
+          "pass_rate": 0.16666666666666666,
+          "cache_hit_rate": 0.9602476110905824,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.143646408839779,
+          "steps_per_task": 32.13333333333333,
+          "input_tokens_per_task": 187993.73333333334,
+          "job": "step9-v06-full-1",
+          "exceptions": {},
+          "server_error_retries": 0,
+          "malformed_tool_calls": 0,
+          "gpu_hours": 0.2506480188888889,
+          "solved_tasks": [
+            "build-pmars",
+            "constraints-scheduling",
+            "hf-model-inference",
+            "nginx-request-logging",
+            "sqlite-with-gcov"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 28,
+              "max_tokens": 2
+            },
+            "commands_timed_out": 6,
+            "requirement_checks": 29,
+            "finish_checks": 2,
+            "compactions": 4,
+            "trials_with_container_stopped": 0
+          }
+        },
+        {
+          "tasks": 30,
+          "pass_rate": 0.2,
+          "cache_hit_rate": 0.9577253540570422,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.11710677382319173,
+          "steps_per_task": 31.033333333333335,
+          "input_tokens_per_task": 165881.93333333332,
+          "job": "step9-v06-full-2",
+          "exceptions": {},
+          "server_error_retries": 0,
+          "malformed_tool_calls": 0,
+          "gpu_hours": 0.2549309663888889,
+          "solved_tasks": [
+            "build-pmars",
+            "constraints-scheduling",
+            "git-multibranch",
+            "hf-model-inference",
+            "log-summary-date-ranges",
+            "sqlite-with-gcov"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 28,
+              "max_tokens": 2
+            },
+            "commands_timed_out": 2,
+            "requirement_checks": 28,
+            "finish_checks": 4,
+            "compactions": 5,
+            "trials_with_container_stopped": 0
+          }
+        },
+        {
+          "tasks": 30,
+          "pass_rate": 0.06666666666666667,
+          "cache_hit_rate": 0.9573282702855794,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.12604042806183116,
+          "steps_per_task": 30.0,
+          "input_tokens_per_task": 166891.13333333333,
+          "job": "step9-v06-full-3",
+          "exceptions": {
+            "VerifierTimeoutError": 1
+          },
+          "server_error_retries": 0,
+          "malformed_tool_calls": 0,
+          "gpu_hours": 0.5529235413888889,
+          "solved_tasks": [
+            "constraints-scheduling",
+            "hf-model-inference"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 28,
+              "max_tokens": 2
+            },
+            "commands_timed_out": 8,
+            "requirement_checks": 28,
+            "finish_checks": 3,
+            "compactions": 3,
+            "trials_with_container_stopped": 0
+          }
+        }
+      ],
+      "no_offload": [
+        {
+          "tasks": 30,
+          "pass_rate": 0.2,
+          "cache_hit_rate": 0.9378185538206176,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.15393794749403342,
+          "steps_per_task": 29.7,
+          "input_tokens_per_task": 205440.16666666666,
+          "job": "step9-v06-no_offload",
+          "exceptions": {
+            "VerifierTimeoutError": 1,
+            "AgentTimeoutError": 1
+          },
+          "server_error_retries": 0,
+          "malformed_tool_calls": 1,
+          "gpu_hours": 0.5920177880555555,
+          "solved_tasks": [
+            "build-pmars",
+            "hf-model-inference",
+            "log-summary-date-ranges",
+            "nginx-request-logging",
+            "path-tracing-reverse",
+            "pypi-server"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 24,
+              "max_tokens": 5,
+              "harbor: AgentTimeoutError": 1
+            },
+            "commands_timed_out": 9,
+            "requirement_checks": 27,
+            "finish_checks": 2,
+            "compactions": 13,
+            "trials_with_container_stopped": 0
+          }
+        }
+      ],
+      "no_compaction": [
+        {
+          "tasks": 30,
+          "pass_rate": 0.13333333333333333,
+          "cache_hit_rate": 0.9664537822555801,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.1425,
+          "steps_per_task": 28.733333333333334,
+          "input_tokens_per_task": 168902.3,
+          "job": "step9-v06-no_compaction",
+          "exceptions": {
+            "RuntimeError": 1,
+            "AgentTimeoutError": 1
+          },
+          "server_error_retries": 0,
+          "malformed_tool_calls": 0,
+          "gpu_hours": 0.37566828666666663,
+          "solved_tasks": [
+            "constraints-scheduling",
+            "hf-model-inference",
+            "log-summary-date-ranges",
+            "sqlite-with-gcov"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 26,
+              "max_steps": 1,
+              "harbor: AgentTimeoutError": 1,
+              "max_tokens": 2
+            },
+            "commands_timed_out": 6,
+            "requirement_checks": 29,
+            "finish_checks": 7,
+            "compactions": 0,
+            "trials_with_container_stopped": 0
+          }
+        }
+      ],
+      "no_fixit_hints": [
+        {
+          "tasks": 30,
+          "pass_rate": 0.2,
+          "cache_hit_rate": 0.9575109674480382,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.13983050847457626,
+          "steps_per_task": 33.36666666666667,
+          "input_tokens_per_task": 190981.83333333334,
+          "job": "step9-v06-no_fixit_hints",
+          "exceptions": {},
+          "server_error_retries": 0,
+          "malformed_tool_calls": 0,
+          "gpu_hours": 0.38017962527777777,
+          "solved_tasks": [
+            "build-pmars",
+            "constraints-scheduling",
+            "hf-model-inference",
+            "log-summary-date-ranges",
+            "nginx-request-logging",
+            "sqlite-with-gcov"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 27,
+              "max_tokens": 3
+            },
+            "commands_timed_out": 3,
+            "requirement_checks": 27,
+            "finish_checks": 3,
+            "compactions": 6,
+            "trials_with_container_stopped": 0
+          }
+        }
+      ],
+      "no_hook_SYSTEM_EXTRA": [
+        {
+          "tasks": 30,
+          "pass_rate": 0.16666666666666666,
+          "cache_hit_rate": 0.9579808685913533,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.1508452535760728,
+          "steps_per_task": 27.666666666666668,
+          "input_tokens_per_task": 144352.5,
+          "job": "step9-v06-no_hook_SYSTEM_EXTRA",
+          "exceptions": {},
+          "server_error_retries": 0,
+          "malformed_tool_calls": 0,
+          "gpu_hours": 0.2693123358333333,
+          "solved_tasks": [
+            "build-pmars",
+            "log-summary-date-ranges",
+            "nginx-request-logging",
+            "pypi-server",
+            "sqlite-with-gcov"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 29,
+              "max_tokens": 1
+            },
+            "commands_timed_out": 1,
+            "requirement_checks": 29,
+            "finish_checks": 3,
+            "compactions": 3,
+            "trials_with_container_stopped": 0
+          }
+        }
+      ],
+      "no_hook_may_finish": [
+        {
+          "tasks": 30,
+          "pass_rate": 0.16666666666666666,
+          "cache_hit_rate": 0.9437171919709477,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.15963855421686746,
+          "steps_per_task": 23.133333333333333,
+          "input_tokens_per_task": 115304.6,
+          "job": "step9-v06-no_hook_may_finish",
+          "exceptions": {},
+          "server_error_retries": 0,
+          "malformed_tool_calls": 0,
+          "gpu_hours": 0.2472673486111111,
+          "solved_tasks": [
+            "build-pmars",
+            "git-multibranch",
+            "hf-model-inference",
+            "nginx-request-logging",
+            "pypi-server"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 30
+            },
+            "commands_timed_out": 1,
+            "requirement_checks": 0,
+            "finish_checks": 0,
+            "compactions": 4,
+            "trials_with_container_stopped": 0
+          }
+        }
+      ],
+      "no_hook_shape_output": [
+        {
+          "tasks": 30,
+          "pass_rate": 0.2,
+          "cache_hit_rate": 0.9660264403601208,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.11805555555555555,
+          "steps_per_task": 30.766666666666666,
+          "input_tokens_per_task": 178888.13333333333,
+          "job": "step9-v06-no_hook_shape_output",
+          "exceptions": {},
+          "server_error_retries": 0,
+          "malformed_tool_calls": 0,
+          "gpu_hours": 0.2171792175,
+          "solved_tasks": [
+            "build-pmars",
+            "constraints-scheduling",
+            "hf-model-inference",
+            "log-summary-date-ranges",
+            "nginx-request-logging",
+            "sqlite-with-gcov"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 28,
+              "max_steps": 1,
+              "max_tokens": 1
+            },
+            "commands_timed_out": 2,
+            "requirement_checks": 28,
+            "finish_checks": 3,
+            "compactions": 2,
+            "trials_with_container_stopped": 0
+          }
+        }
+      ],
+      "bare": [
+        {
+          "tasks": 30,
+          "pass_rate": 0.13333333333333333,
+          "cache_hit_rate": 0.9401636149638468,
+          "cost_per_solved_usd": 0.0,
+          "cost_per_task_usd": 0.0,
+          "tool_error_rate": 0.16351118760757316,
+          "steps_per_task": 20.3,
+          "input_tokens_per_task": 137526.13333333333,
+          "job": "step9-v06-bare",
+          "exceptions": {},
+          "server_error_retries": 0,
+          "malformed_tool_calls": 0,
+          "gpu_hours": 0.3725439927777778,
+          "solved_tasks": [
+            "constraints-scheduling",
+            "git-multibranch",
+            "nginx-request-logging",
+            "sqlite-with-gcov"
+          ],
+          "trace_summary": {
+            "stop_reasons": {
+              "finished": 28,
+              "max_steps": 1,
+              "max_tokens": 1
+            },
+            "commands_timed_out": 3,
+            "requirement_checks": 0,
+            "finish_checks": 0,
+            "compactions": 0,
+            "trials_with_container_stopped": 0
+          }
+        }
+      ]
+    },
+    "incomplete_jobs": [],
+    "analysis": {
+      "harness": "v06",
+      "full_pass_rate_mean": 0.14444444444444446,
+      "whole_harness_points": 1.1111111111111127,
+      "noise_band_open_points": 17.238541264801714,
+      "noise_band_api_points": 17.238541264801714,
+      "features": [
+        {
+          "feature": "offload",
+          "what": "long tool output written to a file",
+          "pass_rate_without": 0.2,
+          "effect_open_points": -5.555555555555555,
+          "effect_api_points": 6.666666666666665,
+          "effect_api_from": "step 4's ladder (b_offload)",
+          "tokens_per_task_saved_by_removing": -31851.233333333337,
+          "verdict": "delete",
+          "why": "no effect larger than the noise band on the open model; its effect with the API model was inside the 17.2-point band (not measurable)"
+        },
+        {
+          "feature": "compaction",
+          "what": "compaction when the history passes a share of the window",
+          "pass_rate_without": 0.13333333333333333,
+          "effect_open_points": 1.1111111111111127,
+          "effect_api_points": 8.333333333333337,
+          "effect_api_from": "step 7: v06 and v09 against v12",
+          "tokens_per_task_saved_by_removing": 4686.633333333331,
+          "verdict": "delete",
+          "why": "no effect larger than the noise band on the open model; its effect with the API model was inside the 17.2-point band (not measurable)"
+        },
+        {
+          "feature": "fixit_hints",
+          "what": "hints added to failed commands",
+          "pass_rate_without": 0.2,
+          "effect_open_points": -5.555555555555555,
+          "effect_api_points": 1.6666666666666718,
+          "effect_api_from": "step 7: v06 and v09 against v07",
+          "tokens_per_task_saved_by_removing": -17392.900000000023,
+          "verdict": "delete",
+          "why": "no effect larger than the noise band on the open model; its effect with the API model was inside the 17.2-point band (not measurable)"
+        },
+        {
+          "feature": "hook_SYSTEM_EXTRA",
+          "what": "the SYSTEM_EXTRA hook",
+          "pass_rate_without": 0.16666666666666666,
+          "effect_open_points": -2.2222222222222197,
+          "effect_api_points": 1.6666666666666718,
+          "effect_api_from": "step 7: v06 and v09 against v13",
+          "tokens_per_task_saved_by_removing": 29236.43333333332,
+          "verdict": "delete",
+          "why": "no effect larger than the noise band on the open model; its effect with the API model was inside the 17.2-point band (not measurable)"
+        },
+        {
+          "feature": "hook_may_finish",
+          "what": "the may_finish hook",
+          "pass_rate_without": 0.16666666666666666,
+          "effect_open_points": -2.2222222222222197,
+          "effect_api_points": null,
+          "effect_api_from": null,
+          "tokens_per_task_saved_by_removing": 58284.333333333314,
+          "verdict": "delete",
+          "why": "no effect larger than the noise band on the open model; its effect with the API model was not measured"
+        },
+        {
+          "feature": "hook_shape_output",
+          "what": "the shape_output hook",
+          "pass_rate_without": 0.2,
+          "effect_open_points": -5.555555555555555,
+          "effect_api_points": null,
+          "effect_api_from": null,
+          "tokens_per_task_saved_by_removing": -5299.200000000012,
+          "verdict": "delete",
+          "why": "no effect larger than the noise band on the open model; its effect with the API model was not measured"
+        }
+      ],
+      "delete": [
+        "offload",
+        "compaction",
+        "fixit_hints",
+        "hook_SYSTEM_EXTRA",
+        "hook_may_finish",
+        "hook_shape_output"
+      ]
+    },
+    "gpu_machine": "a3-highgpu-1g (1 x H100 80 GB), spot",
+    "server_starts_s": [
+      55.02731275558472
+    ],
+    "gpu_hours": 3.5279564860432178,
+    "gpu_usd_per_hour_assumed": 6.59,
+    "gpu_cost_usd": 23.249233243024804,
+    "gpu_hours_note": "each vLLM start (the first one includes the 31 GB model download if the weights were not already on the machine) plus each job's time, the union of its trials' started_at to finished_at in Harbor's result files, for the jobs of this plan only; setup and idle time are not included, so the machine's bill is in results/gpu_runs.json",
+    "trace_summary_note": "Each job's trace_summary was added on 1 January 2027 on my Mac, after the run, by step9.trace_summary() over the job folders copied from the GPU machine (each trial's trajectory.jsonl and result.json); nothing was rerun. step9.py now computes it in main()."
+  },
+  "environment": {
+    "date": "2027-01-01T17:19:28+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "c4ea668939459d52f572e0c3f5c0cbd918a9a9cd",
+    "packages": {
+      "aiofile": "3.14.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "atif": "2.0.0",
+      "attrs": "26.1.0",
+      "beartype": "0.23.1",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cachetools": "7.3.6",
+      "caio": "1.0.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cryptography": "51.0.1",
+      "cyclopts": "5.9.0",
+      "dirhash": "0.5.0",
+      "dnspython": "2.9.2",
+      "docstring-parser": "0.18.0",
+      "email-validator": "2.4.0",
+      "exceptiongroup": "1.3.2",
+      "fastapi": "0.168.4",
+      "fastmcp": "4.2.11",
+      "fastmcp-slim": "4.2.11",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "griffelib": "2.5.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "harbor": "0.31.0",
+      "harbor-framework-client": "0.11.0",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "joserfc": "1.8.0",
+      "jsonref": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-path": "0.5.0",
+      "jsonschema-specifications": "2025.9.1",
+      "litellm": "1.115.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "mcp": "2.4.1",
+      "mcp-types": "2.4.1",
+      "mdurl": "0.1.2",
+      "multidict": "7.3.0",
+      "openai": "3.76.1",
+      "openapi-pydantic": "0.6.0",
+      "opentelemetry-api": "1.46.2",
+      "packaging": "26.4",
+      "pathable": "0.6.0",
+      "pathspec": "1.1.1",
+      "platformdirs": "4.16.0",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "py-key-value-aio": "0.5.0",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyjwt": "2.15.1",
+      "pyperclip": "1.11.0",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rich-rst": "2.2.0",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "scantree": "0.0.4",
+      "semver": "3.2.2",
+      "shellingham": "1.5.4",
+      "shortuuid": "1.0.13",
+      "sniffio": "1.3.1",
+      "sse-starlette": "4.0.1",
+      "starlette": "1.11.2",
+      "tenacity": "9.2.1",
+      "tiktoken": "0.14.0",
+      "tinydb": "4.9.0",
+      "tokenizers": "0.23.3",
+      "toml": "0.10.2",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "tuspy": "1.1.0",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "uncalled-for": "0.7.0",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}

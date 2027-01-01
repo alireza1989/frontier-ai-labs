@@ -318,3 +318,24 @@ def test_a_cut_state_file_or_trajectory_line_is_tolerated(jobs_dir):
     log.parent.mkdir(parents=True)
     log.write_text('{"event": "tool_result", "command": ""}\n{"event": "tool_res')
     assert s9.malformed_calls(jobs / "j") == 1
+
+
+def test_the_trace_summary_counts_stops_time_outs_checks_and_compactions(jobs_dir):
+    s9, jobs, _ = jobs_dir
+    fake_job(jobs / "j", [None, "AgentTimeoutError"])
+    events = [
+        {"event": "tool_result", "exit_code": 124, "output": "timed out"},
+        {"event": "tool_result", "exit_code": 124, "who": "explore", "output": ""},
+        {"event": "finish_refused", "reason": "Before you finish, check your work once more."},
+        {"event": "finish_refused", "reason": "Your reply had no tool call"},
+        {"event": "compacted"},
+        {"event": "tool_result", "exit_code": 1, "output": 'service "main" is not running'},
+    ]
+    log = jobs / "j" / "t0__x" / "agent" / "trajectory.jsonl"
+    log.parent.mkdir(parents=True)
+    log.write_text("\n".join(json.dumps(e) for e in events) + '\n{"event": "compa')
+    t = s9.trace_summary(jobs / "j")
+    assert t["stop_reasons"] == {"harbor: None": 1, "harbor: AgentTimeoutError": 1}
+    assert t["commands_timed_out"] == 1  # the explore helper's is not the agent's
+    assert (t["requirement_checks"], t["finish_checks"], t["compactions"]) == (1, 1, 1)
+    assert t["trials_with_container_stopped"] == 1
