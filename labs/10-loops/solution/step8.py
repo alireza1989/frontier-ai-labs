@@ -4,7 +4,9 @@ Run with ./run.sh step8            after step 7 (it reads results/step7_*; no GP
          ./run.sh step8 --smoke    on step 7's smoke run (outputs/smoke/)
          ./run.sh step8 --tag big  on step 7's run with that tag
 
-Status: not run yet. It plots tests passing against hours, shades the stalls, and writes each
+Status: ran on 31 December 2026 on step 7's results (README).
+
+It plots tests passing against hours, shades the stalls, and writes each
 stall with its sessions, their signals, the failure mode and the one-line fix from failures.py.
 The modes are my own six, because the brief refers to six from the chapter's summary without
 listing them (NOTES.md). The classification is a rule of thumb, so the result is a first draft

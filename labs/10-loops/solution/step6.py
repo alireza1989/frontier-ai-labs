@@ -4,7 +4,9 @@ Run with ./run.sh step6              on the GPU machine (after ./run.sh setup)
          ./run.sh step6 --loop-only  skip the mini-SWE-agent job (saves about an hour of GPU)
          ./run.sh step6 --smoke      on a laptop: a scripted server instead of vLLM, no Harbor
 
-Status: not run yet. It serves Qwen3-Coder-30B-A3B-Instruct (FP8) with vLLM, then runs the same
+Status: ran on 31 December 2026 on one H100 (README, results/step6_own_model.json).
+
+It serves Qwen3-Coder-30B-A3B-Instruct (FP8) with vLLM, then runs the same
 Harbor jobs as step 2 on the same 20 Terminal-Bench 2 tasks: this loop with the `baseline`
 variant, and mini-SWE-agent. The only differences from step 2 are the model, the job names and
 how many trials run at once (8 instead of 4, to save GPU time). The loop's base URL is

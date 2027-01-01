@@ -4,7 +4,9 @@ Run with ./run.sh step9               on the GPU machine (3 hours of experiments
          ./run.sh step9 --hours 8     the brief's full night
          ./run.sh step9 --smoke       on a laptop: a fake autoresearch and a scripted server
 
-Status: not run yet. In order, as the brief's check says:
+Status: ran on 31 December 2026 on one H100 for 3 hours (README).
+
+In order, as the brief's check says:
 1. checks that there is an NVIDIA GPU, and uses only the first (CUDA_VISIBLE_DEVICES=0);
 2. clones autoresearch at a pinned commit and runs `uv sync` and `uv run prepare.py` once;
 3. runs `uv run train.py` by hand, before any agent, for the baseline, and stops if it prints no

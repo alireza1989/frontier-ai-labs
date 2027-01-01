@@ -1,6 +1,7 @@
 """Checks on the committed result files themselves."""
 
 import getpass
+import gzip
 import json
 import re
 import socket
@@ -13,6 +14,9 @@ RESULTS = Path(__file__).resolve().parents[1] / "results"
 pytestmark = pytest.mark.cpu
 # GitHub's CI machines log in as "runner", an ordinary word that may appear in a result file.
 NOT_PRIVATE = {"runner"}
+# Step 7's model guessed a home folder, /home/user, in a few commands inside its container; that
+# path is the model's invention, not a real machine's, so it is taken out before the check.
+INVENTED_PATHS = ["/home/user"]
 
 
 def test_results_record_no_home_paths():
@@ -26,10 +30,16 @@ def test_results_record_no_home_paths():
         if len(n) >= 5 and n not in NOT_PRIVATE
     }
     # rglob: the first attempt of step 5 is kept in results/step5_first_attempt/
-    files = sorted([*RESULTS.rglob("*.json"), *RESULTS.rglob("*.jsonl")])
+    patterns = ["*.json", "*.jsonl", "*.jsonl.gz"]
+    files = sorted(f for pattern in patterns for f in RESULTS.rglob(pattern))
     assert files
     for path in files:
-        text = path.read_text()
+        if path.suffix == ".gz":
+            text = gzip.decompress(path.read_bytes()).decode()
+            for invented in INVENTED_PATHS:
+                text = text.replace(invented, "")
+        else:
+            text = path.read_text()
         if path.suffix == ".json":
             json.loads(text)
         assert home not in text, path.name
@@ -119,3 +129,30 @@ def test_step5_first_attempt_is_kept_with_its_blind_grading():
     for a, k in zip(answers, key, strict=True):
         assert set(a) == {"id", "question", "reference", "X", "Y"}
         assert {k["X"], k["Y"]} == {"single", "multi"}
+
+
+def test_step6_ran_step2s_20_tasks_on_the_served_model():
+    result = load("step6_own_model.json")
+    assert sorted(result["tasks"]) == sorted(load("step2_baseline.json")["tasks"])
+    assert result["loop_base_url"] == "http://localhost:8000/v1"
+    for agent in ("loop", "mini"):
+        assert result[agent]["tasks"] == 20
+        assert len(result[agent]["solved_tasks"]) == result[agent]["solved"]
+
+
+def test_step7_spec_and_tests_match_the_committed_hashes():
+    result = load("step7_overnight.json")
+    manifest = {}
+    for line in (RESULTS.parent / "overnight" / "MANIFEST.sha256").read_text().splitlines():
+        digest, rel = line.split(maxsplit=1)
+        manifest[rel] = digest
+    assert result["spec_and_tests"]["sha256"] == manifest
+    assert result["spec_and_tests"]["unchanged_at_end"]
+    assert len(result["curve"]) == len(result["sessions"]) + 1
+
+
+def test_step9_counts_add_up():
+    result = load("step9_ratchet.json")
+    assert sum(result["status_counts"].values()) == len(result["runs"])
+    assert len(result["kept"]) == result["status_counts"]["kept"]
+    assert sum(result["kept_kinds"].values()) == len(result["kept"])

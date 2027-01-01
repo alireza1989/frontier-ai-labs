@@ -87,7 +87,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 07 Post-training | one H100 (written for one A100 80 GB) | 8 to 12 GPU-hours | ran on one H100 80 GB: 3.09 machine-hours, about $20.35 |
 | 08 Thinking | one H100 (ran on one A100 40 GB, with LoRA; step 12 needs Docker) | about 15 GPU-hours | ran on one A100 40 GB: 4.61 machine-hours, $10.17 |
 | 09 RL | one or two H100s | about 20 GPU-hours | ran on two L4s (g2-standard-24): 4.06 machine-hours, about $4.87 |
-| 10 Loops | one H100 | about 15 GPU-hours | written, not run; sized for one spot H100 for about 9 to 10 hours |
+| 10 Loops | one H100 | about 15 GPU-hours | ran on one H100: 7.95 machine-hours over two sessions, $52.40 |
 | 14 Computer use | one H100 | about 10 GPU-hours | not written |
 | 15 Images | one GPU | about 4 h | ran on one L4: 0.88 machine-hours, $0.45 |
 | 16 Diffusion LM | one H100 | about 6 GPU-hours | ran on one A100 40 GB: 4.22 machine-hours, $9.30 |

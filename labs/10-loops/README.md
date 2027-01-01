@@ -14,10 +14,12 @@ Tier 0 steps 1 to 5 have run. Step 1 ran with a scripted model in a real Docker 
 
 Two faults in the code affected these runs:
 
-- A command that ran past its 120-second limit ended the whole trial, because Harbor raises an error for it and the loop's `HarborShell` did not catch it. This ended 15 of the 140 loop trials (step 4). The fix is on another branch (`10-tier1`) and will reach this lab's code when that branch merges; the results of steps 2 to 4 predate it, and I have not rerun them.
+- A command that ran past its 120-second limit ended the whole trial, because Harbor raises an error for it and the loop's `HarborShell` did not catch it. This ended 15 of the 140 loop trials (step 4). `HarborShell` now returns exit code 124 for such a command, as lab 11's does, so the model sees the time-out and the trial goes on. All of Tier 0's results (steps 2 to 4) predate that fix, and I have not rerun them. Tier 1's step 6 ran the 2 trials that hit it again with the fix.
 - In the first run of step 5 the research agents' web search most likely failed on every call, because the search function sent [httpx's default User-Agent](https://github.com/encode/httpx/blob/0.29.0/httpx/_client.py) (`python-httpx/0.29.0`), which [Wikimedia's User-Agent policy](https://meta.wikimedia.org/wiki/User-Agent_policy) refuses. The search function now sends its own name with this repository's URL as a contact, and step 5 was run again with it; that rerun is the step 5 result (step 5).
 
 Step 5's 15 questions are not from my own field, as the brief asks: I delegated them, and a language model wrote them, public-knowledge questions about computing history with reference answers. The blind grading of step 5 was also done by a language model, not by me.
+
+Tier 1 (steps 6 to 9) ran on 31 December 2026 on one spot H100 (`a3-highgpu-1g`), over two sessions of the same machine: 7.95 machine-hours, $52.40 at the spot list price (`results/gpu_runs.json`). The open model was Qwen3-Coder-30B-A3B-Instruct in FP8, served by vLLM. On step 2's 20 tasks the loop solved 4 with it and mini-SWE-agent 2, against 11 and 15 with `claude-haiku-5-5`. Left for 3 hours on a spec with 50 acceptance tests, the loop reached 23 passing at its best and ended at 10, because many sessions broke code that worked. In autoresearch's ratchet it kept no change that beat the baseline by more than the spread between runs of the unchanged model. I scaled the two eight-hour runs of the brief down to 3 hours each. Details and what failed are under each step.
 
 What step 1 shows is only that the loop, the Docker shell and the log work. The scripted model plays back two fixed replies, so it says nothing about how good a model is inside the loop.
 
@@ -31,7 +33,7 @@ What step 1 shows is only that the loop, the Docker shell and the log work. The 
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
 
-I sized Tier 1 for one spot H100 (`a3-highgpu-1g`) for about 9 to 10 hours, which at $6.59 an hour is about $60 to $66 if Google does not take the machine back. That is my estimate, not a measurement. To get there I cut the two eight-hour runs: step 7 and step 9 run 3 hours each by default (`--hours 8` gives the brief's full night). Why an H100 and not a cheaper GPU is in the Tier 1 section below.
+Before the run I sized Tier 1 for one spot H100 (`a3-highgpu-1g`) for about 9 to 10 hours, which at $6.59 an hour is about $60 to $66 if Google does not take the machine back. That is my estimate, not a measurement. To get there I cut the two eight-hour runs: step 7 and step 9 run 3 hours each by default (`--hours 8` gives the brief's full night). Why an H100 and not a cheaper GPU is in the Tier 1 section below. It took 7.95 machine-hours, $52.40, including a first session whose step 9 was killed (`results/gpu_runs.json`).
 
 ## Setup
 
@@ -188,7 +190,7 @@ Check: Grade blind: hide which system wrote each answer from the judge and from 
 
 ### Tier 1 · One rented H100
 
-Status: not run yet. Steps 6 to 9 are written, and their smoke runs and checks pass on my laptop's CPU with a scripted server in place of the model (`./run.sh tier1 --smoke`). Nothing has run on a GPU, with vLLM, or through Harbor on the GPU machine. Needs: Linux, one H100 80 GB, Docker, and room on disk for 31 GB of model weights, two Python environments, the Terminal-Bench images and autoresearch's data (the VM that `gpu/gcp.sh` makes has 200 GB). No step calls a paid API. The model, autoresearch's dataset and its attention kernels are public on Hugging Face (I checked with my token through the Hub API on 31 December 2026), so no token is needed.
+Status: ran on 31 December 2026 on one spot H100 (`a3-highgpu-1g`, us-central1-a), in two sessions of the same machine, 7.95 machine-hours, $52.40 at $6.59 an hour (`results/gpu_runs.json`). The first session (commit 7c93891) ran steps 6 to 8, with two faults in step 6 described there, and its step 9 was killed by a SIGTERM whose sender I did not find. After fixes (commit a73a9a2) the second session reran the failed parts of step 6 and all of step 9; steps 7 and 8 only rewrote their result files from the saved state. Needs: Linux, one H100 80 GB, Docker, and room on disk for 31 GB of model weights, two Python environments, the Terminal-Bench images and autoresearch's data (the VM that `gpu/gcp.sh` makes has 200 GB). No step calls a paid API. The model, autoresearch's dataset and its attention kernels are public on Hugging Face (I checked with my token through the Hub API on 31 December 2026), so no token is needed.
 
 #### Why one H100, and what I scaled
 
@@ -234,7 +236,7 @@ On a laptop, `./run.sh tier1 --smoke` (or `./run.sh step7 --smoke` and so on) ru
 
 #### Step 6 · Run on your own model
 
-Status: not run yet. Needs: one H100 80 GB and Docker, after `./run.sh setup`. Run: `./run.sh step6` (`--loop-only` skips the mini-SWE-agent job and saves about an hour).
+Status: ran on 31 December 2026 on one H100; mini-SWE-agent's job and 2 of the loop's trials ran a second time after fixes, as described below. Needs: one H100 80 GB and Docker, after `./run.sh setup`. Run: `./run.sh step6` (`--loop-only` skips the mini-SWE-agent job and saves about an hour).
 
 It starts vLLM with Qwen3-Coder-30B-A3B-Instruct-FP8 at a pinned revision, a 131,072-token context and tool calling (`solution/serve.py`, which lists each flag and the vLLM 0.36.0 file I checked it in). Then it runs step 2's two Harbor jobs on step 2's 20 tasks: this loop with the `baseline` variant, and mini-SWE-agent. The job folders go to `outputs/jobs/tier1-*`. The result, `results/step6_own_model.json`, has for each agent the pass rate, tokens and seconds per task (as in step 4's table), the GPU hours the job took, the GPU cost at an assumed $6.59 an hour, the cost per solved task, and the tasks it solved. If `results/step2_baseline.json` exists, it also has the gap in points between the API model and the open model.
 
@@ -244,11 +246,25 @@ Check: Point the loop's base URL at `http://localhost:8000/v1` and keep everythi
 
 Harbor 0.31.0 raises a RuntimeError when a command outlives its time limit, which ended a trial instead of telling the model. `harbor_agent.py` now returns exit code 124 for it, as lab 11 does; this fixes Tier 0 too. A rerun of step 6 moves a job in which every trial failed to `outputs/jobs/failed/` and starts it again, and runs the loop's trials that ended with that RuntimeError once more (`harbor jobs resume -f RuntimeError`); the result records both.
 
-Not done: the numbers are not written up here yet. Whether mini-SWE-agent reaches the bridge address from Harbor's task networks is not tested. Tier 0's step 2 has not run either, so there is no API number to compare with yet.
+What happened, from `results/step6_own_model.json` and, for the API model, `results/step2_baseline.json` (the same 20 tasks):
+
+| Agent | Model | Solved (of 20) | Tokens per task | Seconds per task |
+|---|---|---|---|---|
+| this loop | claude-haiku-5-5 (Tier 0) | 11 | 137,496 | 158 |
+| this loop | Qwen3-Coder-30B-A3B FP8 (vLLM) | 4 | 114,219 | 72 |
+| mini-SWE-agent | claude-haiku-5-5 (Tier 0) | 15 | 409,845 | 145 |
+| mini-SWE-agent | Qwen3-Coder-30B-A3B FP8 (vLLM) | 2 | 259,673 | 75 |
+
+- The open model costs the loop 35 points (55% to 20%) and mini-SWE-agent 65 points (75% to 10%). The step's own `compared_with_tier0` field says "no results/step2_baseline.json yet", because the GPU machine had the code from before Tier 0's results were committed; I took these two gaps from the two files.
+- With the open model the loop solved more than mini-SWE-agent, the reverse of Tier 0. Tier 0 showed how wide the noise is on 20 tasks (two runs of the unchanged loop disagreed on 5 tasks), so 4 against 2 says nothing about which agent is better here. The loop solved constraints-scheduling, hf-model-inference, pypi-server and sqlite-with-gcov; mini-SWE-agent solved hf-model-inference and log-summary-date-ranges.
+- GPU time: 0.65 hours for the loop's job, which includes the rerun of its 2 timed-out trials, and 0.27 hours for mini-SWE-agent's second job, so $4.28 and $1.78 at the assumed $6.59 an hour, or $1.07 and $0.89 per solved task. The trials shared one GPU, 8 at a time, so these are the jobs' wall-clock hours, not GPU work per task.
+- What failed. In the first session all 20 mini-SWE-agent trials stopped at once with "Please set `model.context_window`" (0.09 GPU-hours, recorded in `gpu_hours_of_failed_runs`), and 2 of the loop's trials ended on Harbor's command time-out error. Both are fixed as described above; the failed mini-SWE-agent job is kept in `outputs/jobs/failed/` on the machine, not committed. One loop trial of the final job ended on a `VerifierTimeoutError` (the task's tests took too long) and counts as unsolved.
+
+Not done: the comparison is on one run of each, so it carries the noise described above. The Tier 0 numbers come from my Mac with 4 trials at a time and predate the time-out fix; these come from the GPU machine with 8 at a time.
 
 #### Step 7 · Run overnight
 
-Status: not run yet. Needs: one H100 80 GB and Docker, after `./run.sh setup`. Run: `./run.sh step7` (3 hours) or `./run.sh step7 --hours 8`.
+Status: ran on 31 December 2026 on one H100, for the planned 3 hours, in the first session of the machine (commit 7c93891). Needs: one H100 80 GB and Docker, after `./run.sh setup`. Run: `./run.sh step7` (3 hours) or `./run.sh step7 --hours 8`.
 
 The spec is `overnight/SPEC.md`: notesync, a command-line tool in plain Python that turns a folder of Markdown notes into a static HTML site (front matter, a Markdown subset, wiki links with backlinks, an index, tag pages, assets) and keeps the site in sync when notes change. Its 50 acceptance tests are in `overnight/tests/test_acceptance.py`; they run the tool as a user would. `overnight/reference/` is my own implementation, written only to show that all 50 tests can pass. A CPU test runs the tests against it (all 50 pass) and against an empty folder (none pass).
 
@@ -258,10 +274,18 @@ Check: Commit the spec and the 50 tests before the run starts, and don't edit th
 
 Each session's model calls share a token budget (`loop.Config.max_tokens`, 400,000 input plus output tokens summed over the calls, the same as Tier 0). `--session-tokens N` changes it, and `--tag NAME` keeps a second run beside the first (`outputs/overnight-NAME/`, `results/step7_*-NAME.*`; step 8 takes the same `--tag`).
 
-Not done: the results are not written up here yet. The 50 tests are mine and were written together with the reference, so they check my reading of my own spec. 
+What happened, from `results/step7_overnight.json`:
+
+- The run took 3.23 hours by its own clock, with 192 sessions: the initializer and 191 workers. The last session started before the 3-hour mark, and the measurement after it took 18 minutes, because the agent's code of that moment made many tests hang until their own 60-second limits.
+- Tests passing went from 0 to 12 within the first 0.04 hours, reached 23 of 50 at its best (after session 143, at 2.27 hours) and ended at 10. 37 of the 50 tests passed at some point. 29 of the 192 measurements found 0 passing: a session had left the package unable to run at all, and a later one repaired it.
+- 158 of the 192 sessions stopped because they used up the 400,000-token budget; 34 ended on their own; sessions took 31 steps on average and none reached the 40-step limit. The budget counts the input tokens of every call, and each call resends the whole conversation, so a session of about 30 steps with a growing history reaches it. That limit, taken over from Tier 0 where it capped API cost, cut most sessions in the middle of a change. In all, the run used 74.1 million input and 1.1 million output tokens.
+- The spec and the tests were unchanged at the end (their hashes match `MANIFEST.sha256`). The result file was rewritten from the saved state by the second session, so its `committed` field and `git_commit` name commit a73a9a2; the run itself used commit 7c93891.
+
+Not done: the brief's eight hours; this ran three. I did not try a larger token budget (`--session-tokens`), which is the first thing I would change. The 50 tests are mine and were written together with the reference, so they check my reading of my own spec.
+
 #### Step 8 · Keep a failure log
 
-Status: not run yet. Needs: step 7's results, no GPU (it runs as part of `./run.sh tier1`, and also on a laptop after `gpu/gcp.sh fetch`). Run: `./run.sh step8`.
+Status: ran on 31 December 2026 on step 7's results (the second session rewrote its files from the same data). Needs: step 7's results, no GPU (it runs as part of `./run.sh tier1`, and also on a laptop after `gpu/gcp.sh fetch`). Run: `./run.sh step8`.
 
 It plots tests passing against hours, with the stalls shaded (`results/step8_curve.png`), and writes `results/step8_failures.json`. A stall is a run of consecutive worker sessions after which the best count so far did not rise. Each session in a stall gets signals from its log (the share of commands that failed, the longest run of one command, how it stopped, whether it wrote code or touched the tests, which tests stopped passing) and a mode from those signals; the stall takes its sessions' most common mode. The six modes and the one-line fix I would add to the loop for each (`solution/failures.py`):
 
@@ -274,11 +298,19 @@ It plots tests passing against hours, with the stalls shaded (`results/step8_cur
 | early_stop | The agent changed code and said it was done, but no new test passes. | Refuse to end a session until a test that failed at its start passes (step 3's check). |
 | off_task | The agent stopped without changing the code, or tried to change the tests. | Put the names of the failing tests in each session's first message. |
 
-The brief asks for the six failure modes from the chapter's summary, which the brief does not list, so these six are mine (see NOTES.md). The classification is a rule of thumb, so I will read each stall's log before I write up the failure log.
+The brief asks for the six failure modes from the chapter's summary, which the brief does not list, so these six are mine (see NOTES.md).
+
+What it found, from `results/step8_failures.json` and `results/step8_curve.png`:
+
+- 6 stalls covering 2.78 of the 3.23 hours. Because a stall ends only when the best count so far rises, the curve's long plateaus make long stalls: one ran from 0.77 to 2.26 hours over 82 sessions. By their most common session mode, 4 stalls are budget, 1 is regression and 1 is early_stop.
+- The 183 sessions inside stalls: budget 98, regression 59, early_stop 19, off_task 4, loop 3, tool_error 0.
+- The two fixes I would add first follow from those counts: raise or drop the summed token budget (the budget mode is mostly that limit, see step 7), and run the acceptance tests before each commit and refuse a commit that lowers the count (the regression mode, and the 29 measurements at 0).
+
+The modes come from the rules in `failures.classify`, not from reading the logs. I have not read the 183 sessions' logs (`results/step7_sessions.jsonl.gz`), so the labels are a first sort, not a checked failure log. A few commands in those logs use `/home/user`, a home folder the model made up inside its container; it is not a real path.
 
 #### Step 9 · Run a ratchet loop
 
-Status: not run yet. Needs: one H100 80 GB, after `./run.sh setup`. Run: `./run.sh step9` (3 hours of experiments) or `./run.sh step9 --hours 8`.
+Status: ran on 31 December 2026 on one H100 for the planned 3 hours of agent sessions, in the second session of the machine. The first session's step 9 prepared the data and ran the manual baseline, then was killed by a SIGTERM during its agent sessions; the fixes described above (commands in their own session, kill commands refused) went in before the second try, but I did not find what sent the signal. Needs: one H100 80 GB, after `./run.sh setup`. Run: `./run.sh step9` (3 hours of experiments) or `./run.sh step9 --hours 8`.
 
 In order, it checks for an NVIDIA GPU with `nvidia-smi` and uses only the first one; clones autoresearch at commit `228791f` and runs `uv sync` and `uv run prepare.py` once; runs `uv run train.py` by hand for the baseline, and stops if that prints no val_bpb; makes the branch `autoresearch/flab` and a `results.tsv` holding that baseline; then starts vLLM with sleep mode and gives this lab's loop autoresearch's `program.md`, with a short preface (the setup is done, nobody will answer questions), in sessions of up to 40 steps (model replies) until the time is up. Each new session sees the current `results.tsv` and git log.
 
@@ -288,7 +320,16 @@ The result, `results/step9_ratchet.json`, lists every training run with a status
 
 Check: Autoresearch needs a single NVIDIA GPU and `uv`; its README says to run `uv run prepare.py` once, then `uv run train.py` for a manual baseline before you start the agent. Tests check that the baseline runs before any agent and must print val_bpb, that the step stops without `nvidia-smi`, and that vLLM sleeps while training runs and wakes after it.
 
-Not done: vLLM's sleep mode has not been tried with this FP8 model. Whether a 30B model with 3B active parameters can follow `program.md` for hours is what the step will show. The hyperparameter rule is crude: a change to `WINDOW_PATTERN` counts as a hyperparameter although it changes the attention pattern, so I will read the kept diffs before judging. autoresearch downloads its data from the main branch of `karpathy/climbmix-400b-shuffle` and its attention kernel without a revision; the step records the dataset's revision, but not the kernel's.
+What happened, from `results/step9_ratchet.json`:
+
+- The manual baseline reached val_bpb 0.995692 in 300 seconds of training, with 45,060 MB of peak GPU memory (`program.md`'s example run on an H100 shows 0.997900 and the same memory).
+- vLLM's sleep mode worked with this model: the model and 27 training runs of 328 to 368 seconds each shared the GPU for 3.04 hours, over 11 sessions (8 ended at 40 steps, 2 on the token budget, 1 at the deadline).
+- The harness's own count of the 27 runs: 17 kept (their commit is still in the branch's history at the end), 8 reverted, 1 uncommitted and 1 baseline (the agent's rerun of the unchanged code).
+- The agent did not ratchet. 12 of the 17 kept commits scored worse than the manual baseline, some above 1.0, and it left them in the history instead of resetting. Its own `results.tsv` has 27 rows: 12 keep, 10 discard, 2 repeated header lines and 3 rows it wrote in the wrong format.
+- No change beat the noise. 13 runs had the baseline's model size (the same 45,060.2 MB of peak memory) and scored from 0.995463 to 0.995851. The best kept run, 0.995463, is the lowest of those 13, and `improvement` (0.000229) is smaller than that spread of 0.000388.
+- Structural or hyperparameter? The step's rule labels 9 kept changes structural, 6 hyperparameter and 2 none. Reading the diffs, most of the structural ones change the defaults of the `GPTConfig` class (`n_layer`, `n_head`), which do nothing, because `build_model_config` sets every one of those fields from `DEPTH` and `ASPECT_RATIO`; the two "none" changes left `train.py` as it was. The changes that did change the model were sizes (`DEPTH` 6 and 10, `ASPECT_RATIO` 48 and 32, all worse) and one swap of the MLP activation from squared ReLU to GELU (worse). So the agent's real attempts were hyperparameter tweaks, one small structural change, and none of them won. This reading is mine; the labels in the file are the rule's.
+
+Not done: the brief's eight hours; this ran three. The structural rule is wrong for edits that don't reach the model, as above, so the file's labels need the reading next to them. autoresearch downloads its data from the main branch of `karpathy/climbmix-400b-shuffle` (the run recorded revision 915333b) and its attention kernel without a revision, which the step does not record. I did not find what killed the first try.
 
 ### Tier 2 · Stretch
 
@@ -307,13 +348,13 @@ The course's success criteria for the whole lab.
 - [ ] A loop under 200 lines that scores within 10 points of mini-SWE-agent on the same model and tasks. Not met. The `Agent` class is 147 lines (the file, with the shells and the client, is 340). It solved 11 of 20 tasks to mini-SWE-agent's 15, a gap of 20 points (step 2); its second run solved 12, 15 points behind. With 20 tasks I can't tell whether the real gap is below or above 10 points.
 - [ ] An ablation table that names the most cost-effective autonomy ingredient, with numbers. Partly: the table is there with numbers (step 4), and the code names the done check, but no ingredient beat the noise, two of them never acted, and the name changes with the baseline run and the cost record used. So it names no ingredient I would trust.
 - [x] A single-versus-multi-agent research comparison with quality scores and token counts. Step 5: the multi-agent version used about 2.9 times the tokens and 3.1 times the money, and the judge and a blind grading scored the two about the same. Its limits: the questions came from a language model, not my field, and are easy; the blind grading was done by a language model, not by me; and the run did not log how many searches worked.
-- [ ] An overnight log with a tests-passing curve and a classified list of failures and fixes. Not done: Tier 1 needs a GPU.
+- [x] An overnight log with a tests-passing curve and a classified list of failures and fixes. Partly: steps 7 and 8, for 3 hours instead of a night, with the curve and every stall sorted into one of six modes with a fix. The modes are mine, not the chapter's, and the sorting is a rule I have not checked against the logs.
 
 ## Tests
 
-`./run.sh test` runs the 48 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and a `RecordingShell` that records commands without running them, so the guardrail tests never execute a dangerous command. They cover the loop's stop conditions, the budgets, the done check, the log, compaction, the denylist, the ablation maths, the sign test, the research agent's citation check, its count of searches and fetches, and that an HTTP error counts as a failed search or fetch. `tests/test_results.py` checks the committed result files: that they hold no home folder, user name or machine name, that both agents in step 2 ran the same 20 tasks, that cost is divided by solved tasks, that the audit agrees with the table and prices the logged replies at $0.10 and $0.50, that the blind answers file names no system, that the comparison reproduces the judge's means, that the step 5 rerun recorded the cost of every answer at those prices, and that the first attempt's blind files are complete.
+`./run.sh test` runs the 91 tests in `tests/` that are marked `cpu`, the same ones CI runs. They use scripted models and a `RecordingShell` that records commands without running them, so the guardrail tests never execute a dangerous command. They cover the loop's stop conditions, the budgets, the done check, the log, compaction, the denylist, the ablation maths, the sign test, the research agent's citation check, its count of searches and fetches, and that an HTTP error counts as a failed search or fetch. `tests/test_results.py` checks the committed result files: that they hold no home folder, user name or machine name, that both agents in step 2 ran the same 20 tasks, that cost is divided by solved tasks, that the audit agrees with the table and prices the logged replies at $0.10 and $0.50, that the blind answers file names no system, that the comparison reproduces the judge's means, that the step 5 rerun recorded the cost of every answer at those prices, and that the first attempt's blind files are complete.
 
-The 26 tests in `tests/test_tier1.py` run Tier 1 on a CPU with a scripted server (`solution/fakeserver.py`) in place of vLLM: the four smoke runs end to end, and each check listed under the Tier 1 steps. They show that the harness code works. They say nothing about how the real model does, and they don't exercise vLLM, Docker or Harbor.
+The 31 tests in `tests/test_tier1.py` run Tier 1 on a CPU with a scripted server (`solution/fakeserver.py`) in place of vLLM: the four smoke runs end to end, and each check listed under the Tier 1 steps. They show that the harness code works. They say nothing about how the real model does, and they don't exercise vLLM, Docker or Harbor. `tests/test_results.py` also checks the committed Tier 1 result files: step 6 ran step 2's 20 tasks against the local server, step 7's spec and tests match their committed hashes, step 9's counts add up, and no result file, the gzipped session logs included, names a home folder, user name or machine.
 
 ## Results
 
@@ -329,6 +370,11 @@ Each JSON file records the date, hardware, OS, Python version and package versio
 - `results/step5_blind_grades.json`: the blind grades of the rerun, by a language model, with a note on what it had seen before grading.
 - `results/step5_blind_compare.json`: the blind grades next to the judge's, the citation check, and tokens and cost per system.
 - `results/step5_first_attempt/`: the same four blind files for the first run of step 5, whose search failed. Its `step5_research.json` was overwritten by the rerun and is not kept.
+- `results/step6_own_model.json`: Tier 1's baseline on the open model: both agents' pass rate, tokens, time, GPU hours and cost, solved tasks and trial exceptions.
+- `results/step7_overnight.json` and `results/step7_sessions.jsonl.gz`: the overnight run's sessions and curve, and every session's log.
+- `results/step8_failures.json` and `results/step8_curve.png`: the stalls with their modes and fixes, and the curve.
+- `results/step9_ratchet.json`: the ratchet's training runs with their status, the kept diffs, the manual baseline and the agent's own `results.tsv` counts.
+- `results/gpu_runs.json`: the GPU machine's hours and cost, written by hand.
 
 The Harbor job folders, with every trial's `trajectory.jsonl`, are in `outputs/jobs/`, which git ignores.
 

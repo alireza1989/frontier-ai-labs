@@ -667,6 +667,15 @@ Step 7 keeps step 4's task even though step 4's probe was already at 100% on it,
 
 Steps 6 to 8 need a Hugging Face token on the rented machine for the gated Gemma weights. `gpu/gcp.sh hf-token` copies it from `HF_TOKEN` over ssh's standard input into the VM's token file.
 
+### Lab 10's Tier 1 ran: what went wrong on the way (2026-12-31)
+
+Tier 1 ran on one spot H100 in two sessions of the same machine, 7.95 machine-hours, $52.40 (`labs/10-loops/results/gpu_runs.json`). Four things came up:
+
+- mini-SWE-agent needs a context window for a model LiteLLM doesn't know, and failed all 20 trials of the first step 6 run without it. Step 6 now passes it (see the checks below) and reran the job.
+- Harbor 0.31.0's command time-out error ended 2 of the loop's trials in step 6, as it had ended 15 of the 140 loop trials in Tier 0. `HarborShell` now returns exit code 124. The 2 trials were rerun; Tier 0's results predate the fix and were not rerun.
+- The first step 9 was killed by a SIGTERM during its agent sessions, with no out-of-memory message and no preemption. The agent runs on the host, and `program.md` tells it to kill long runs, so a `kill 0`, `pkill python` or `pkill -f "uv run"` would have hit the harness; I did not confirm that from its log. The shell now starts each command in its own session and refuses kill commands, and the second try ran its 3 hours.
+- Step 7's sessions mostly ended on the loop's 400,000-token budget (158 of 192), which Tier 0 uses to cap API cost. With a local model that limit only cuts sessions short. I kept the result as it is and added `--session-tokens` for a later run.
+
 ### Lab 10's Tier 1: one H100 for about 9 hours, Qwen3-Coder in FP8, and autoresearch sharing the GPU (2026-12-31)
 
 The brief asks for one H100 for about 15 GPU-hours. I sized Tier 1 at about 9 to 10 hours on one spot H100 (`a3-highgpu-1g`, $6.59 an hour on spot in us-central1, the price in `gpu/README.md`), so about $60 to $66 if nothing is preempted. This is an estimate, not a measurement. I scaled two steps: step 7 runs 3 hours by default instead of 8, and step 9 runs 3 hours of experiments instead of 8 (about 30 five-minute training runs instead of about 100). Both take `--hours 8` for the full night. Step 6 runs 8 Harbor trials at once instead of step 2's 4, to halve its wall-clock time; the tasks, agents and variant are the same.

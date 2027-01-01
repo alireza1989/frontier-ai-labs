@@ -8,7 +8,9 @@ Run with ./run.sh step7                on the GPU machine, after step 6 (3 hours
                                        a second run beside the first (outputs/overnight-big/,
                                        results/step7_*-big.*), here with a larger token budget
 
-Status: not run yet. The spec is overnight/SPEC.md: notesync, a command-line tool that turns a
+Status: ran on 31 December 2026 on one H100 for 3 hours (README).
+
+The spec is overnight/SPEC.md: notesync, a command-line tool that turns a
 folder of Markdown notes into a static site and keeps it in sync. Its 50 acceptance tests are in
 overnight/tests/. Both are committed before the run, and MANIFEST.sha256 holds their hashes; the
 step refuses to start if the files differ from the manifest or have uncommitted changes, and

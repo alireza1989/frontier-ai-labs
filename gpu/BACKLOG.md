@@ -25,7 +25,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [08-thinking](../labs/08-thinking/) | 2 | 13 to 15 | One H100 for 20 to 40 more hours | 20–40 more GPU-hours | not written |
 | [09-rl](../labs/09-rl/) | 1 | 6 to 11 (step 11's Harbor part, `step11-harbor`, runs on a laptop with Docker) | One or two H100s; ran on one g2-standard-24 (two L4s, 24 GB each) | about 20 GPU-hours, $40–100 | ran on 31 December 2026 on two L4s (spot, us-east1-c): 4.06 machine-hours with a failed first smoke run, about $4.87; step 11's Harbor replay (laptop, Docker) not run yet |
 | [09-rl](../labs/09-rl/) | 2 | 12 to 14 | One 8×H100 node for a day | about $150–300 | not written |
-| [10-loops](../labs/10-loops/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | written, not run; sized for one spot H100 (a3-highgpu-1g) for about 9 to 10 hours, about $60 to $66 by my estimate, with steps 7 and 9 cut from 8 hours to 3 |
+| [10-loops](../labs/10-loops/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | ran on 31 December 2026 on one spot H100 (a3-highgpu-1g) in two sessions of the same machine: 7.95 machine-hours, $52.40, with steps 7 and 9 cut from 8 hours to 3 |
 | [10-loops](../labs/10-loops/) | 2 | 10 and 11 | not stated in the course | not given | not written |
 | [11-harness](../labs/11-harness/) | 1 | 9 (the model swap) | The vLLM server from lab 10 on one H100 | not given | not written |
 | [11-harness](../labs/11-harness/) | 2 | 10 and 11 | One GPU | not given | not written |
