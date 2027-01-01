@@ -13,7 +13,7 @@ This is the last part of [Frontier AI from zero](https://alidarbehani.com/2026/1
 
 | Mode | What it needs | Time |
 |---|---|---|
-| `--small` | A laptop. I ran it on a Mac with Apple silicon. The serve and run stages use `mlx_lm`, so those two need a Mac; the run stage also needs Docker. No GPU, no API key, no download beyond the labs' packages. | 102 seconds for the four stages together on my Mac, once the labs' environments were installed, 77 of them in the run stage (`results/small_run.json`) |
+| `--small` | A laptop. I ran it on a Mac with Apple silicon. The serve and run stages use `mlx_lm`, so those two need a Mac; the run stage also needs Docker. No GPU, no API key, no download beyond the labs' packages. | 59 seconds for the four stages together on my Mac, once the labs' environments were installed and Docker images were cached, 40 of them in the run stage (`results/small_run.json`) |
 | full | One H100 80 GB on Linux with CUDA, for the train, serve and run stages; Docker on the same machine for Harbor; an API key and a few dollars for the run stage's API baseline. The inspect stage runs on the H100, or on a Mac with enough memory for Qwen3-4B. | 40 to 60 GPU-hours (the course's estimate) |
 
 ## The four stages

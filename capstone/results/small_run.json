@@ -4,34 +4,34 @@
     "stages": {
       "train": {
         "status": "finished",
-        "stage_seconds": 20.4503235410084,
-        "date": "2027-01-01T00:21:25+00:00",
-        "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty"
+        "stage_seconds": 14.003597041009925,
+        "date": "2027-01-01T00:24:55+00:00",
+        "git_commit": "72bb4b2e729d8d6ae8ec5baf3f0051e97b075121"
       },
       "serve": {
         "status": "finished",
-        "stage_seconds": 1.5245080000022426,
-        "date": "2027-01-01T00:21:26+00:00",
-        "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty"
+        "stage_seconds": 1.5572340000071563,
+        "date": "2027-01-01T00:24:57+00:00",
+        "git_commit": "72bb4b2e729d8d6ae8ec5baf3f0051e97b075121"
       },
       "run": {
         "status": "finished",
-        "stage_seconds": 76.95662262500264,
-        "date": "2027-01-01T00:22:43+00:00",
-        "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty"
+        "stage_seconds": 39.83829770900775,
+        "date": "2027-01-01T00:25:37+00:00",
+        "git_commit": "72bb4b2e729d8d6ae8ec5baf3f0051e97b075121"
       },
       "inspect": {
         "status": "finished",
-        "stage_seconds": 3.4833509589661844,
-        "date": "2027-01-01T00:22:47+00:00",
-        "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty"
+        "stage_seconds": 3.5108746250043623,
+        "date": "2027-01-01T00:25:40+00:00",
+        "git_commit": "72bb4b2e729d8d6ae8ec5baf3f0051e97b075121"
       }
     },
     "ran_in_order": true,
-    "total_stage_seconds": 102.41480512497947
+    "total_stage_seconds": 58.91000337502919
   },
   "environment": {
-    "date": "2027-01-01T00:22:47+00:00",
+    "date": "2027-01-01T00:25:40+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -41,7 +41,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "b7e3c382567b4c1ab8ac6366742a690adb99ba5c-dirty",
+    "git_commit": "72bb4b2e729d8d6ae8ec5baf3f0051e97b075121",
     "packages": {
       "flab": "0.1.0",
       "iniconfig": "2.3.1",
