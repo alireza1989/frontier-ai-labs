@@ -63,6 +63,8 @@ Write the Tier 1 and Tier 2 scripts so they run on a rented GPU with one command
 ## Phase 4: capstone
 Scaffold `capstone/` from `spec/capstone.md`: the pipeline that chains the lab code (train, serve, run, inspect), configs, and the model card template. Mark it not run.
 
+Status (31 December 2026): the four stage commands are written (`capstone/stages/`, `capstone/drivers/`) and their `--small` mode ran end to end on my Mac with a tiny random model. The full run is not run yet: it needs one H100 and the pre-registered values in `capstone/configs/`.
+
 ## Done means
 - Every lab folder exists and its README states honestly what runs, what has run, and on what hardware.
 - Every laptop step has a solution, a starter, tests, and committed results from a real run.

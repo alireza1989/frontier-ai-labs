@@ -1,8 +1,10 @@
-"""What the capstone needs, stage by stage, and which of it exists.
+"""What the capstone needs, stage by stage, and how far each stage has got.
 
 `python pipeline.py status` lists each stage, the labs it reuses, how many committed result files
-each lab has, and the config file. It runs nothing and calls nothing. `python pipeline.py check`
-loads every config and reports any that does not parse.
+each lab has, whether the stage has a result file from a full run (results/) or a --small run
+(outputs/small/results/), and which pre-registered values are still unset. `python pipeline.py
+check` parses every config and lists, per stage, what a full run would refuse to start without.
+Neither runs anything else or calls anything. The stages themselves are in stages/.
 """
 
 from __future__ import annotations
@@ -10,6 +12,8 @@ from __future__ import annotations
 import sys
 import tomllib
 from pathlib import Path
+
+from stages import common
 
 ROOT = Path(__file__).resolve().parent
 LABS = ROOT.parent / "labs"
@@ -34,7 +38,7 @@ STAGES = {
         23,
         "run.toml",
         ["10-loops", "11-harness", "12-evaluation"],
-        "one H100 for serving, plus API credit for the baseline",
+        "one H100 for serving, Docker, plus API credit for the baseline",
         "results/runs.json",
     ),
     "inspect": (
@@ -52,9 +56,18 @@ def result_count(lab: str) -> int:
 
 
 def status() -> str:
-    lines = ["Capstone status. Nothing in the capstone itself has been run.", ""]
+    cfgs = common.load_configs()
+    lines = ["Capstone status. Full runs: not run yet unless a results/ file is listed.", ""]
     for name, (week, cfg, labs, hw, out) in STAGES.items():
+        full = (ROOT / "results" / f"{name}.json").exists()
+        small = (ROOT / "outputs" / "small" / "results" / f"{name}.json").exists()
         lines.append(f"{name} (week {week}): config configs/{cfg}; needs {hw}; hands over {out}")
+        lines.append(
+            f"    full run result: {'results/' + name + '.json' if full else 'none'}; "
+            f"--small result: {'yes' if small else 'none'}"
+        )
+        missing = common.missing_preregistered(cfgs, name)
+        lines.append(f"    unset before a full run: {', '.join(missing) if missing else 'nothing'}")
         for lab in labs:
             lines.append(f"    {lab}: {result_count(lab)} committed result files")
     return "\n".join(lines)
@@ -76,7 +89,17 @@ if __name__ == "__main__":
     if cmd == "status":
         print(status())
     elif cmd == "check":
-        for k, v in check().items():
+        results = check()
+        for k, v in results.items():
             print(f"{k}: {v}")
+        if set(results.values()) != {"ok"}:
+            sys.exit(1)
+        cfgs = common.load_configs()
+        for stage in common.STAGES:
+            missing = common.missing_preregistered(cfgs, stage)
+            verdict = "may start" if not missing else f"would refuse ({len(missing)} unset)"
+            print(f"full {stage}: {verdict}")
+            for m in missing:
+                print(f"    {m}")
     else:
         sys.exit("usage: python pipeline.py status|check")

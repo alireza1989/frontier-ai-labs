@@ -4,10 +4,16 @@
 from __future__ import annotations
 
 import copy
+import os
 import tomllib
 from pathlib import Path
 
-CONFIG = Path(__file__).resolve().parents[1] / "tier1.toml"
+# The capstone (capstone/stages/) runs this lab's code with its own copy of this file, merged
+# with the capstone's settings, and points FLAB_TIER1_CONFIG at it, so every process the lab
+# starts reads the same settings. Unset, it is this lab's tier1.toml.
+CONFIG = Path(
+    os.environ.get("FLAB_TIER1_CONFIG") or Path(__file__).resolve().parents[1] / "tier1.toml"
+)
 RUNS = ("countdown", "gsm8k", "gsm8k_fixed", "distill_rl")
 # Step 9's run may differ from runs.gsm8k only in these (the two fixes), and step 11's GRPO run
 # only in its starting point and length.

@@ -1,7 +1,8 @@
 # Model card: <name>
 
 Status: template. Nothing in it has been measured yet. Fill every `TODO` from a committed result
-file, and delete the sentences that do not apply.
+file, and delete the sentences that do not apply. `./run.sh report` prints the numbers this card
+asks for from results/ (train.json, serve.json, run.json, inspect.json and runs.json).
 
 ## Summary
 TODO: one paragraph. The base model, what was done to it, and the headline result with its noise band.

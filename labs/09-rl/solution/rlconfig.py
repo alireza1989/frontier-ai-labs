@@ -5,10 +5,16 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import os
 import tomllib
 from pathlib import Path
 
-CONFIG = Path(__file__).resolve().parents[1] / "tier1.toml"
+# The capstone (capstone/stages/) runs this lab's code with its own copy of this file, merged
+# with the capstone's settings, and points FLAB_TIER1_CONFIG at it, so every process the lab
+# starts reads the same settings. Unset, it is this lab's tier1.toml.
+CONFIG = Path(
+    os.environ.get("FLAB_TIER1_CONFIG") or Path(__file__).resolve().parents[1] / "tier1.toml"
+)
 # What each run may change from [train] besides its length. Step 8 compares lags, step 9 the
 # importance sampling and the precision, step 7 the number of turns.
 TESTS = {
