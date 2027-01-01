@@ -13,6 +13,9 @@
 Settings come from the capstone's copy of lab 09's tier1.toml (FLAB_TIER1_CONFIG). Lab 09
 starts from Qwen3-1.7B; here `loop.model_ref`, the one function that names the start model, is
 replaced so the loop starts from the capstone's model instead. Nothing else in the loop changes.
+
+The work runs under `if __name__ == "__main__"`: vLLM starts its engine in a spawned process,
+which imports this file again, and the work must not start a second time there.
 """
 
 from __future__ import annotations
@@ -21,16 +24,15 @@ from pathlib import Path
 
 import _spec
 
-spec = _spec.load()
 
-if spec["action"] == "tiny":
+def tiny(spec: dict) -> None:
     from solution import tiny
 
     path = tiny.make(Path(spec["dest"]))
     _spec.finish(spec, {"model": str(path.resolve()), "made_by": "labs/09-rl/solution/tiny.py"})
-    raise SystemExit(0)
 
-if spec["action"] == "harbor_tasks":
+
+def harbor_tasks(spec: dict) -> None:
     import random
 
     from solution import harbor_tasks
@@ -43,36 +45,9 @@ if spec["action"] == "harbor_tasks":
     _spec.finish(
         spec, {"path": str(Path(spec["dest"]).resolve()), "tasks": [f.name for f in folders]}
     )
-    raise SystemExit(0)
-
-from solution import loop, rlconfig  # noqa: E402
-
-small = spec["small"]
-cfg = rlconfig.load(small)
-root = rlconfig.root("solution", small)
-start = _spec.local(spec["start"])
-loop.model_ref = lambda cfg, root: (start, None)
-cfg["model"] = {"name": start, "revision": None}
-
-if spec["action"] == "sql_calibrate":
-    calibration = loop.run_calibration(cfg, root)
-    print(f"calibration: {len(calibration['selected'])} tasks in the band")
-    keep = {k: v for k, v in calibration.items() if k != "pass_rates"}
-    _spec.finish(spec, {"calibration": keep})
-    raise SystemExit(0)
-
-# sql_rl, in a fresh process: lab 09's calibration is already saved, and run_calibration returns
-# it without loading a model when its settings digest matches (the same config and start model).
-if not (root / "calibration.json").exists():
-    raise SystemExit("no calibration.json: the sql_calibrate part runs first")
-calibration = loop.run_calibration(cfg, root)
-if not calibration.get("skipped"):
-    raise SystemExit("the calibration was redone here; its settings changed between the parts")
-meta = loop.run_training("main", cfg, root, out=Path("lab09-results"))
-adapter = rlconfig.run_dir(root, "main") / "final"
 
 
-def merge(base: str, adapter: Path, dest: Path) -> None:
+def merge(base: str, adapter: Path, dest: Path, small: bool) -> None:
     """The start model with the trained LoRA adapter added into its weights, saved in full."""
     import torch
     from peft import PeftModel
@@ -85,14 +60,47 @@ def merge(base: str, adapter: Path, dest: Path) -> None:
     AutoTokenizer.from_pretrained(base).save_pretrained(dest)
 
 
-dest = Path(spec["dest"])
-merge(start, adapter, dest)
-keep = ("run", "steps", "elapsed_seconds", "train_seconds", "settings", "pool")
-result = {
-    "calibration": {k: v for k, v in calibration.items() if k not in ("pass_rates",)},
-    "record": {k: v for k, v in meta.items() if k in keep or not isinstance(v, list | dict)},
-    "gpu_hours": meta.get("elapsed_seconds", 0.0) / 3600,
-    "model": str(dest.resolve()),
-}
-_spec.finish(spec, result)
-print(f"sql_rl: merged model in {dest}")
+def sql(spec: dict) -> None:
+    from solution import loop, rlconfig
+
+    small = spec["small"]
+    cfg = rlconfig.load(small)
+    root = rlconfig.root("solution", small)
+    start = _spec.local(spec["start"])
+    loop.model_ref = lambda cfg, root: (start, None)
+    cfg["model"] = {"name": start, "revision": None}
+
+    if spec["action"] == "sql_calibrate":
+        calibration = loop.run_calibration(cfg, root)
+        print(f"calibration: {len(calibration['selected'])} tasks in the band")
+        keep = {k: v for k, v in calibration.items() if k != "pass_rates"}
+        _spec.finish(spec, {"calibration": keep})
+        return
+
+    # sql_rl, in a fresh process: lab 09's calibration is already saved, and run_calibration
+    # returns it without loading a model when its settings digest matches (the same config and
+    # start model).
+    if not (root / "calibration.json").exists():
+        raise SystemExit("no calibration.json: the sql_calibrate part runs first")
+    calibration = loop.run_calibration(cfg, root)
+    if not calibration.get("skipped"):
+        raise SystemExit("the calibration was redone here; its settings changed between the parts")
+    meta = loop.run_training("main", cfg, root, out=Path("lab09-results"))
+    adapter = rlconfig.run_dir(root, "main") / "final"
+    dest = Path(spec["dest"])
+    merge(start, adapter, dest, small)
+    keep = ("run", "steps", "elapsed_seconds", "train_seconds", "settings", "pool")
+    result = {
+        "calibration": {k: v for k, v in calibration.items() if k not in ("pass_rates",)},
+        "record": {k: v for k, v in meta.items() if k in keep or not isinstance(v, list | dict)},
+        "gpu_hours": meta.get("elapsed_seconds", 0.0) / 3600,
+        "model": str(dest.resolve()),
+    }
+    _spec.finish(spec, result)
+    print(f"sql_rl: merged model in {dest}")
+
+
+if __name__ == "__main__":
+    spec = _spec.load()
+    actions = {"tiny": tiny, "harbor_tasks": harbor_tasks}
+    actions.get(spec["action"], sql)(spec)
