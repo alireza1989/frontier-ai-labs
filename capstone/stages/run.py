@@ -35,6 +35,7 @@ import signal
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 from . import common as c
 
@@ -124,8 +125,10 @@ def build_suites(mode: c.Mode, s: dict) -> dict:
         rec = c.run_driver(
             mode, "suite_tb", "11-harness", "lab11_run.py", {"action": "tb_subset", "n": n}
         )
-        # Records hold paths relative to the repository (common.shown); Harbor runs elsewhere.
-        path = c.ROOT.parent / rec["result"]["path"]
+        # Records hold paths relative to the repository or the home folder (common.shown);
+        # Harbor runs elsewhere, so it gets the absolute path back.
+        path = Path(rec["result"]["path"]).expanduser()
+        path = path if path.is_absolute() else c.ROOT.parent / path
         out["terminal_bench"] = {"path": str(path), "tasks": rec["result"]["tasks"]}
     return out
 
@@ -299,6 +302,8 @@ def main(argv: list[str] | None = None) -> None:
         {
             "status": "finished",
             "settings": s,
+            "models": {label: c.shown(model) for label, model in models.items()}
+            | ({"api": cfgs["model"]["baselines"]["api_model"]} if with_api else {}),
             "suites": suites,
             "api": {
                 "ran": with_api,

@@ -54,29 +54,49 @@ def seconds_of(job: Path) -> dict[str, float]:
 
 
 def job_seconds(folder: Path) -> float | None:
-    """The job's wall time from Harbor's own record (its result.json's started_at and
-    finished_at), or None if it has none."""
+    """The job's time by Harbor's own record: the union of its trials' started_at to finished_at
+    intervals, overlaps merged (lab 11's step9.job_hours). Not the job's own started_at, because
+    Harbor keeps the first started_at when a job is resumed, which would count the downtime
+    between a run and its resumption. None if no trial has both times."""
     from datetime import datetime
 
-    path = folder / "result.json"
-    if not path.exists():
+    spans = []
+    for path in folder.glob("*/result.json"):
+        r = json.loads(path.read_text())
+        if r.get("started_at") and r.get("finished_at"):
+            spans.append(
+                tuple(
+                    datetime.fromisoformat(r[k].rstrip("Z")) for k in ("started_at", "finished_at")
+                )
+            )
+    if not spans:
         return None
-    r = json.loads(path.read_text())
-    if not r.get("started_at") or not r.get("finished_at"):
-        return None
-    start, end = (datetime.fromisoformat(r[k]) for k in ("started_at", "finished_at"))
-    return (end - start).total_seconds()
+    total, cur_start, cur_end = 0.0, None, None
+    for start, end in sorted(spans):
+        if cur_end is None or start > cur_end:
+            if cur_end is not None:
+                total += (cur_end - cur_start).total_seconds()
+            cur_start, cur_end = start, end
+        else:
+            cur_end = max(cur_end, end)
+    return total + (cur_end - cur_start).total_seconds()
 
 
 def run_job(name: str, suite: dict) -> tuple[Path, float]:
     """One Harbor job (lab 11's job_command, with the step cap added); reused if complete.
 
     The wall time that the GPU cost is shared over is Harbor's record of the job, so a reused
-    job is charged the same as when it ran (the time measured here is the fallback)."""
+    job is charged the same as when it ran (the time measured here is the fallback). A reused
+    job with no record stops the run rather than being charged nothing."""
     folder = bench.JOBS / name
     if len(list(folder.glob("*/result.json"))) >= len(suite["tasks"]):
         print(f"{name}: results already there, not running again")
-        return folder, job_seconds(folder) or 0.0
+        wall = job_seconds(folder)
+        if wall is None:
+            raise SystemExit(
+                f"{name}: no trial records its start and end, so its GPU time is unknown"
+            )
+        return folder, wall
     cmd = bench.job_command(
         bench.LOOP_AGENT, suite["tasks"], spec["harbor_model"], name, spec["variant"],
         concurrent=spec["concurrent"], path=suite["path"],
@@ -130,5 +150,14 @@ for suite_name, suite in spec["suites"].items():
         jobs.append({"job": name, "trials": len(trials), "wall_seconds": wall})
     if stopped:
         break
-_spec.finish(spec, {"records": records, "jobs": jobs, "api_usd": spent, "stopped": stopped})
+_spec.finish(
+    spec,
+    {
+        "harbor_model": spec["harbor_model"],
+        "records": records,
+        "jobs": jobs,
+        "api_usd": spent,
+        "stopped": stopped,
+    },
+)
 print(f"{spec['label']}: {len(records)} trials in {len(jobs)} jobs")
