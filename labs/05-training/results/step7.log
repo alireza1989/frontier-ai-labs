@@ -1,0 +1,17 @@
+== 2026-12-31T23:01:22Z ./run.sh step7
+== 05-training step7 (solution, tier1 environment)
+run                                tokens/s/GPU  TFLOP/s    MFU    HFU
+ddp-ac_none-bf16                         42,219    347.0  35.1%  35.1%
+ddp-ac_full-bf16                         39,157    321.9  32.5%  41.3%
+replicate-ac_none-bf16                   44,247    363.7  36.8%  36.8%
+replicate-ac_full-bf16                   39,392    323.8  32.7%  41.6%
+fsdp-ac_none-bf16                        49,260    404.9  40.9%  40.9%
+fsdp-ac_full-bf16                        43,211    355.2  35.9%  45.6%
+fsdp-ac_none-bf16 (step 5)               48,025    394.8  39.9%  39.9%
+fsdp-ac_none-float8 (step 5)             52,505    431.6  43.6%  43.6%
+ddp and replicate  all_reduce        4.94 GB per GPU per step,   15.18 ms at measured bus bandwidth
+fsdp               all_gather        2.21 GB per GPU per step,    8.41 ms at measured bus bandwidth
+fsdp               reduce_scatter    2.47 GB per GPU per step,    9.17 ms at measured bus bandwidth
+fsdp, float8       all_gather        1.24 GB per GPU per step,    4.71 ms at measured bus bandwidth
+fsdp, float8       reduce_scatter    2.47 GB per GPU per step,    9.17 ms at measured bus bandwidth
+wrote results/step7_mfu.json

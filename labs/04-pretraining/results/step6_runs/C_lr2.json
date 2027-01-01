@@ -1,0 +1,312 @@
+{
+  "result": {
+    "name": "C_lr2",
+    "model": {
+      "size": "C",
+      "parameters": 20656896,
+      "layers": 8,
+      "width": 384,
+      "heads": 6,
+      "context": 512,
+      "vocabulary": 16384
+    },
+    "training": {
+      "tokens": 413138944,
+      "tokens_per_parameter": 20.0,
+      "compute_6nd": 5.120500919854694e+16,
+      "steps": 6304,
+      "batch_sequences": 128,
+      "micro_batch_sequences": 128,
+      "peak_learning_rate": 0.00508442897510603,
+      "learning_rate_multiplier": 2.0,
+      "warmup_steps": 315,
+      "seed": 0,
+      "device": "cuda",
+      "compiled": true,
+      "steps_this_session": 6304,
+      "seconds_this_session": 496.8,
+      "tokens_per_second_this_session": 831663,
+      "peak_memory_gb": 9.89
+    },
+    "curve": [
+      {
+        "step": 0,
+        "tokens": 0,
+        "val_loss": 9.801939445218244
+      },
+      {
+        "step": 315,
+        "tokens": 20643840,
+        "train_loss": 6.2692718505859375,
+        "val_loss": 5.42288877728409,
+        "lr": 0.00508442897510603
+      },
+      {
+        "step": 630,
+        "tokens": 41287680,
+        "train_loss": 4.92657470703125,
+        "val_loss": 4.530363161504055,
+        "lr": 0.00505346241052519
+      },
+      {
+        "step": 945,
+        "tokens": 61931520,
+        "train_loss": 4.372143745422363,
+        "val_loss": 4.240628955673085,
+        "lr": 0.004961012386044781
+      },
+      {
+        "step": 1260,
+        "tokens": 82575360,
+        "train_loss": 4.173438549041748,
+        "val_loss": 4.1046482605990295,
+        "lr": 0.004809597022767406
+      },
+      {
+        "step": 1575,
+        "tokens": 103219200,
+        "train_loss": 4.063016414642334,
+        "val_loss": 4.021302326117426,
+        "lr": 0.0046033410344197626
+      },
+      {
+        "step": 1890,
+        "tokens": 123863040,
+        "train_loss": 3.991806983947754,
+        "val_loss": 3.9578373297873486,
+        "lr": 0.004347863051026819
+      },
+      {
+        "step": 2205,
+        "tokens": 144506880,
+        "train_loss": 3.9367997646331787,
+        "val_loss": 3.9132909415870585,
+        "lr": 0.0040501225615212745
+      },
+      {
+        "step": 2520,
+        "tokens": 165150720,
+        "train_loss": 3.887035369873047,
+        "val_loss": 3.8594099095828462,
+        "lr": 0.0037182303299463262
+      },
+      {
+        "step": 2835,
+        "tokens": 185794560,
+        "train_loss": 3.840625047683716,
+        "val_loss": 3.8261860646288395,
+        "lr": 0.003361227449713703
+      },
+      {
+        "step": 3150,
+        "tokens": 206438400,
+        "train_loss": 3.806727886199951,
+        "val_loss": 3.7882449681857766,
+        "lr": 0.002988839054711364
+      },
+      {
+        "step": 3465,
+        "tokens": 227082240,
+        "train_loss": 3.7700560092926025,
+        "val_loss": 3.7568374853285533,
+        "lr": 0.0026112093964292685
+      },
+      {
+        "step": 3780,
+        "tokens": 247726080,
+        "train_loss": 3.737950086593628,
+        "val_loss": 3.7197555301742438,
+        "lr": 0.0022386255038809215
+      },
+      {
+        "step": 4095,
+        "tokens": 268369920,
+        "train_loss": 3.696237087249756,
+        "val_loss": 3.68602753198275,
+        "lr": 0.001881236954115024
+      },
+      {
+        "step": 4410,
+        "tokens": 289013760,
+        "train_loss": 3.6671767234802246,
+        "val_loss": 3.6560861901997663,
+        "lr": 0.0015487793870631972
+      },
+      {
+        "step": 4725,
+        "tokens": 309657600,
+        "train_loss": 3.636104106903076,
+        "val_loss": 3.624610560280936,
+        "lr": 0.0012503092964700794
+      },
+      {
+        "step": 5040,
+        "tokens": 330301440,
+        "train_loss": 3.610506534576416,
+        "val_loss": 3.5986915699225843,
+        "lr": 0.0009939573214797503
+      },
+      {
+        "step": 5355,
+        "tokens": 350945280,
+        "train_loss": 3.5832176208496094,
+        "val_loss": 3.5759059144970826,
+        "lr": 0.0007867067594751322
+      },
+      {
+        "step": 5670,
+        "tokens": 371589120,
+        "train_loss": 3.5600900650024414,
+        "val_loss": 3.5583707545271177,
+        "lr": 0.0006342033337135153
+      },
+      {
+        "step": 5985,
+        "tokens": 392232960,
+        "train_loss": 3.5472614765167236,
+        "val_loss": 3.5447289581123034,
+        "lr": 0.0005406013978878952
+      },
+      {
+        "step": 6300,
+        "tokens": 412876800,
+        "train_loss": 3.535395860671997,
+        "val_loss": 3.535938302736922,
+        "lr": 0.0005084507671635813
+      },
+      {
+        "step": 6304,
+        "tokens": 413138944,
+        "train_loss": 3.5305168628692627,
+        "val_loss": 3.535430169752544,
+        "lr": 0.0005084432122968954
+      }
+    ],
+    "final": {
+      "val_loss": 3.5380932255640922,
+      "fineweb_edu_loss": 3.4469009169266416
+    },
+    "final_eval_tokens": 4000000
+  },
+  "environment": {
+    "date": "2026-12-31T15:27:03+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 12,
+      "ram_gib": 83.5,
+      "nvidia_gpus": []
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "b882b88b0d5a6693b65c73dc5d5dd2ce2457592e",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anyio": "4.17.0",
+      "blis": "1.3.4",
+      "catalogue": "2.0.10",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpathlib": "0.26.0",
+      "cloudpickle": "3.1.3",
+      "confection": "1.3.4",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.0.3.0",
+      "cycler": "0.12.1",
+      "cymem": "2.0.16",
+      "datatrove": "0.11.0",
+      "defusedxml": "0.7.1",
+      "dill": "0.4.1",
+      "fasteners": "0.20",
+      "fasttext-numpy2-wheel": "0.9.2",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "ftfy": "6.3.1",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.4",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.8.0",
+      "humanize": "4.17.0",
+      "idna": "3.22",
+      "jinja2": "3.1.6",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "loguru": "0.8.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "murmurhash": "1.0.16",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "nltk": "3.10.4",
+      "numpy": "2.4.6",
+      "nvidia-cublas": "13.1.1.3",
+      "nvidia-cuda-cupti": "13.0.85",
+      "nvidia-cuda-nvrtc": "13.0.88",
+      "nvidia-cuda-runtime": "13.0.96",
+      "nvidia-cudnn-cu13": "9.24.0.43",
+      "nvidia-cufft": "12.0.0.61",
+      "nvidia-cufile": "1.15.1.6",
+      "nvidia-curand": "10.4.0.35",
+      "nvidia-cusolver": "12.0.4.66",
+      "nvidia-cusparse": "12.6.3.3",
+      "nvidia-cusparselt-cu13": "0.8.1",
+      "nvidia-nccl-cu13": "2.30.7",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.4.5",
+      "nvidia-nvtx": "13.0.85",
+      "orjson": "3.13.0",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "preshed": "3.0.16",
+      "pyarrow": "27.0.0",
+      "pybind11": "3.1.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "setuptools": "80.10.2",
+      "shellingham": "1.5.4",
+      "smart-open": "10.1.0",
+      "spacy": "3.8.21",
+      "spacy-legacy": "3.0.12",
+      "spacy-loggers": "1.0.5",
+      "srsly": "2.5.6",
+      "sympy": "1.14.0",
+      "thinc": "10.0.0",
+      "threadpoolctl": "3.8.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.14.0",
+      "tqdm": "4.70.2",
+      "triton": "3.8.0",
+      "truststore": "0.10.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "wasabi": "1.1.3",
+      "wcwidth": "0.9.7",
+      "weasel": "1.1.0",
+      "wrapt": "2.5.2",
+      "xxhash": "3.8.2"
+    }
+  }
+}

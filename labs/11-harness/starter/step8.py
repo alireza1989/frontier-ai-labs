@@ -3,9 +3,11 @@
 
 Run with ./run.sh step8 --yes   (paid: runs of the 30 sealed tasks)
 
-Status: not run yet. Run only after step 7 is finished: this is the one time the sealed tasks run.
-The dev-to-test drop of each harness is compared with the noise band; a drop larger than the band
-means the harness was tuned to the dev split.
+Status: ran on 31 December 2026 with claude-haiku-5-5, b_offload (the best rung on dev) against
+search version v02. Neither dev-to-sealed drop is larger than the noise band. The 10 private tasks
+were not run. Run only after step 7 is finished: this is the one time the sealed tasks run. The
+dev-to-test drop of each harness is compared with the noise band; a drop larger than the band means
+the harness was tuned to the dev split.
 """
 
 from __future__ import annotations
@@ -47,6 +49,7 @@ def main() -> None:
         )
         sealed = summarise(read_job(job))
         out[label] = {
+            "harness": variant,
             "dev": dev_rate,
             "sealed": sealed["pass_rate"],
             **meta.overfit(dev_rate, sealed["pass_rate"], band_points),

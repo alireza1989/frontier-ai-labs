@@ -1,0 +1,698 @@
+{
+  "result": {
+    "what": "every Harbor job of steps 2 and 3, read back after the runs. cost_usd_all_trials takes Harbor's record where it has one and otherwise the sum of the cost of each model reply in the loop's trajectory.jsonl (mini-SWE-agent writes no such log; Harbor recorded its cost for every trial). command_timeouts are trials that ended with Harbor's 'Command timed out' RuntimeError; the verifier still ran, so some of them count as solved. log_events counts, over the job's trials, refused finishes, blocked commands, model replies by caller and stop reasons (a trial that errored has no stop event). largest_input_tokens_in_one_call is the largest prompt of any logged call (compaction starts at 70% of a 128,000-token window, 89,600 tokens). minutes is the job's wall time (4 trials at a time). Implied prices are fitted to the loop's logged replies and, for mini-SWE-agent, to Harbor's record of each trial's tokens and cost. paired compares the solved tasks of each job with each baseline run: gained and lost tasks, an exact two-sided sign test on them, and the extra cost per task over that baseline run, counting all trials. loop_runs_that_solved_each_task counts, for each task, the 7 runs of the loop (two baselines and five variants) that solved it.",
+    "tasks": 20,
+    "implied_prices_of_loop_replies": {
+      "usd_per_million_in": 0.1,
+      "usd_per_million_out": 0.5,
+      "replies": 1967,
+      "largest_difference_usd": 3.469446951953614e-18
+    },
+    "implied_prices_of_mini_swe_agent_trials": {
+      "usd_per_million_in": 0.1,
+      "usd_per_million_out": 0.5,
+      "replies": 20,
+      "largest_difference_usd": 1.1796119636642288e-16
+    },
+    "jobs": {
+      "loop-baseline": {
+        "minutes": 19.64093865,
+        "trials": 20,
+        "solved": 11,
+        "solved_tasks": [
+          "build-pov-ray",
+          "constraints-scheduling",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "log-summary-date-ranges",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sqlite-with-gcov"
+        ],
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "command_timeouts": [
+          {
+            "task": "caffe-cifar-10",
+            "solved": false
+          }
+        ],
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "log_events": {
+          "reply_agent": 229,
+          "stop_finished": 17,
+          "stop_max_tokens": 2
+        },
+        "largest_input_tokens_in_one_call": 47785,
+        "cost_usd_recorded_by_harbor": 0.4494295,
+        "cost_usd_from_agent_logs": 0.45269709999999996,
+        "cost_usd_all_trials": 0.4526971,
+        "cost_per_solved_usd_recorded": 0.040857227272727274,
+        "cost_per_solved_usd_all_trials": 0.04115428181818182,
+        "tokens_per_task_recorded": 137495.55,
+        "tokens_per_task_all_trials": 138605.15
+      },
+      "loop-baseline-rerun": {
+        "minutes": 13.073475266666666,
+        "trials": 20,
+        "solved": 12,
+        "solved_tasks": [
+          "build-pov-ray",
+          "chess-best-move",
+          "constraints-scheduling",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "log-summary-date-ranges",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery"
+        ],
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "mailman"
+          ]
+        },
+        "command_timeouts": [
+          {
+            "task": "caffe-cifar-10",
+            "solved": false
+          },
+          {
+            "task": "mailman",
+            "solved": false
+          }
+        ],
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "mailman"
+        ],
+        "log_events": {
+          "reply_agent": 208,
+          "stop_finished": 16,
+          "stop_max_tokens": 2
+        },
+        "largest_input_tokens_in_one_call": 47904,
+        "cost_usd_recorded_by_harbor": 0.3123766000000001,
+        "cost_usd_from_agent_logs": 0.34475810000000007,
+        "cost_usd_all_trials": 0.34475810000000007,
+        "cost_per_solved_usd_recorded": 0.026031383333333342,
+        "cost_per_solved_usd_all_trials": 0.028729841666666672,
+        "tokens_per_task_recorded": 106090.5,
+        "tokens_per_task_all_trials": 118049.85
+      },
+      "loop-compaction": {
+        "minutes": 14.8749255,
+        "trials": 20,
+        "solved": 11,
+        "solved_tasks": [
+          "constraints-scheduling",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "log-summary-date-ranges",
+          "mailman",
+          "path-tracing",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sqlite-with-gcov"
+        ],
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "distribution-search",
+            "mailman"
+          ]
+        },
+        "command_timeouts": [
+          {
+            "task": "caffe-cifar-10",
+            "solved": false
+          },
+          {
+            "task": "distribution-search",
+            "solved": false
+          },
+          {
+            "task": "mailman",
+            "solved": true
+          }
+        ],
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "distribution-search",
+          "mailman"
+        ],
+        "log_events": {
+          "reply_agent": 206,
+          "stop_max_tokens": 3,
+          "stop_finished": 14
+        },
+        "largest_input_tokens_in_one_call": 48241,
+        "cost_usd_recorded_by_harbor": 0.34216409999999997,
+        "cost_usd_from_agent_logs": 0.37325620000000004,
+        "cost_usd_all_trials": 0.37325620000000004,
+        "cost_per_solved_usd_recorded": 0.03110582727272727,
+        "cost_per_solved_usd_all_trials": 0.03393238181818182,
+        "tokens_per_task_recorded": 115098.85,
+        "tokens_per_task_all_trials": 126701.3
+      },
+      "loop-done_check": {
+        "minutes": 17.616814616666666,
+        "trials": 20,
+        "solved": 14,
+        "solved_tasks": [
+          "build-pov-ray",
+          "chess-best-move",
+          "constraints-scheduling",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "log-summary-date-ranges",
+          "path-tracing",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sqlite-with-gcov"
+        ],
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "mailman",
+            "sanitize-git-repo",
+            "sqlite-with-gcov"
+          ]
+        },
+        "command_timeouts": [
+          {
+            "task": "caffe-cifar-10",
+            "solved": false
+          },
+          {
+            "task": "mailman",
+            "solved": false
+          },
+          {
+            "task": "sanitize-git-repo",
+            "solved": true
+          },
+          {
+            "task": "sqlite-with-gcov",
+            "solved": true
+          }
+        ],
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "mailman",
+          "sanitize-git-repo",
+          "sqlite-with-gcov"
+        ],
+        "log_events": {
+          "reply_agent": 288,
+          "finish_refused": 18,
+          "stop_finished": 14,
+          "stop_max_tokens": 2
+        },
+        "largest_input_tokens_in_one_call": 52092,
+        "cost_usd_recorded_by_harbor": 0.36132299999999995,
+        "cost_usd_from_agent_logs": 0.4625296,
+        "cost_usd_all_trials": 0.4625296,
+        "cost_per_solved_usd_recorded": 0.02580878571428571,
+        "cost_per_solved_usd_all_trials": 0.03303782857142857,
+        "tokens_per_task_recorded": 120882.9,
+        "tokens_per_task_all_trials": 164168.0
+      },
+      "loop-evaluator": {
+        "minutes": 31.409519550000002,
+        "trials": 20,
+        "solved": 14,
+        "solved_tasks": [
+          "build-pov-ray",
+          "constraints-scheduling",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "log-summary-date-ranges",
+          "mailman",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "schemelike-metacircular-eval",
+          "sqlite-with-gcov"
+        ],
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "mailman"
+          ]
+        },
+        "command_timeouts": [
+          {
+            "task": "caffe-cifar-10",
+            "solved": false
+          },
+          {
+            "task": "mailman",
+            "solved": true
+          }
+        ],
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "mailman"
+        ],
+        "log_events": {
+          "reply_agent": 478,
+          "reply_evaluator": 129,
+          "finish_refused": 127,
+          "stop_max_tokens": 16,
+          "stop_finished": 2
+        },
+        "largest_input_tokens_in_one_call": 46095,
+        "cost_usd_recorded_by_harbor": 0.9352074000000001,
+        "cost_usd_from_agent_logs": 0.9909917,
+        "cost_usd_all_trials": 0.9909917000000001,
+        "cost_per_solved_usd_recorded": 0.06680052857142858,
+        "cost_per_solved_usd_all_trials": 0.07078512142857143,
+        "tokens_per_task_recorded": 337801.7,
+        "tokens_per_task_all_trials": 360732.45
+      },
+      "loop-guardrails": {
+        "minutes": 13.624012683333332,
+        "trials": 20,
+        "solved": 14,
+        "solved_tasks": [
+          "build-pov-ray",
+          "constraints-scheduling",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "log-summary-date-ranges",
+          "mailman",
+          "path-tracing",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sqlite-with-gcov"
+        ],
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "command_timeouts": [
+          {
+            "task": "caffe-cifar-10",
+            "solved": false
+          }
+        ],
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10"
+        ],
+        "log_events": {
+          "reply_agent": 203,
+          "stop_finished": 16,
+          "stop_max_tokens": 3
+        },
+        "largest_input_tokens_in_one_call": 48282,
+        "cost_usd_recorded_by_harbor": 0.36422780000000005,
+        "cost_usd_from_agent_logs": 0.36629300000000004,
+        "cost_usd_all_trials": 0.36629300000000004,
+        "cost_per_solved_usd_recorded": 0.026016271428571432,
+        "cost_per_solved_usd_all_trials": 0.026163785714285716,
+        "tokens_per_task_recorded": 124493.7,
+        "tokens_per_task_all_trials": 125073.5
+      },
+      "loop-progress": {
+        "minutes": 16.59913445,
+        "trials": 20,
+        "solved": 12,
+        "solved_tasks": [
+          "build-pov-ray",
+          "constraints-scheduling",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "git-multibranch",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "log-summary-date-ranges",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "sanitize-git-repo",
+          "sqlite-with-gcov"
+        ],
+        "errors": {
+          "RuntimeError": [
+            "caffe-cifar-10",
+            "mailman"
+          ]
+        },
+        "command_timeouts": [
+          {
+            "task": "caffe-cifar-10",
+            "solved": false
+          },
+          {
+            "task": "mailman",
+            "solved": false
+          }
+        ],
+        "trials_with_no_recorded_usage": [
+          "caffe-cifar-10",
+          "mailman"
+        ],
+        "log_events": {
+          "reply_agent": 226,
+          "stop_finished": 15,
+          "stop_max_tokens": 3
+        },
+        "largest_input_tokens_in_one_call": 47506,
+        "cost_usd_recorded_by_harbor": 0.40288470000000004,
+        "cost_usd_from_agent_logs": 0.4385955,
+        "cost_usd_all_trials": 0.4385955,
+        "cost_per_solved_usd_recorded": 0.033573725000000006,
+        "cost_per_solved_usd_all_trials": 0.036549625,
+        "tokens_per_task_recorded": 127605.95,
+        "tokens_per_task_all_trials": 141006.75
+      },
+      "mini-swe-agent": {
+        "minutes": 22.4911016,
+        "trials": 20,
+        "solved": 15,
+        "solved_tasks": [
+          "build-pov-ray",
+          "chess-best-move",
+          "constraints-scheduling",
+          "distribution-search",
+          "feal-differential-cryptanalysis",
+          "hf-model-inference",
+          "kv-store-grpc",
+          "log-summary-date-ranges",
+          "mailman",
+          "path-tracing",
+          "polyglot-rust-c",
+          "pypi-server",
+          "pytorch-model-recovery",
+          "schemelike-metacircular-eval",
+          "sqlite-with-gcov"
+        ],
+        "errors": {
+          "NonZeroAgentExitCodeError": [
+            "caffe-cifar-10"
+          ]
+        },
+        "command_timeouts": [],
+        "trials_with_no_recorded_usage": [],
+        "log_events": {},
+        "largest_input_tokens_in_one_call": null,
+        "cost_usd_recorded_by_harbor": 0.9901282,
+        "cost_usd_from_agent_logs": null,
+        "cost_usd_all_trials": 0.9901282,
+        "cost_per_solved_usd_recorded": 0.06600854666666667,
+        "cost_per_solved_usd_all_trials": 0.06600854666666667,
+        "tokens_per_task_recorded": 409845.3,
+        "tokens_per_task_all_trials": 409845.3
+      }
+    },
+    "paired": {
+      "loop-baseline": {
+        "loop-baseline-rerun": {
+          "gained": 3,
+          "lost": 2,
+          "sign_test_p": 1.0,
+          "extra_usd_per_task_all_trials": -0.005396949999999998
+        },
+        "loop-compaction": {
+          "gained": 3,
+          "lost": 3,
+          "sign_test_p": 1.0,
+          "extra_usd_per_task_all_trials": -0.003972044999999999
+        },
+        "loop-done_check": {
+          "gained": 3,
+          "lost": 0,
+          "sign_test_p": 0.25,
+          "extra_usd_per_task_all_trials": 0.0004916249999999984
+        },
+        "loop-evaluator": {
+          "gained": 4,
+          "lost": 1,
+          "sign_test_p": 0.375,
+          "extra_usd_per_task_all_trials": 0.026914730000000008
+        },
+        "loop-guardrails": {
+          "gained": 3,
+          "lost": 0,
+          "sign_test_p": 0.25,
+          "extra_usd_per_task_all_trials": -0.004320204999999999
+        },
+        "loop-progress": {
+          "gained": 1,
+          "lost": 0,
+          "sign_test_p": 1.0,
+          "extra_usd_per_task_all_trials": -0.0007050799999999996
+        },
+        "mini-swe-agent": {
+          "gained": 6,
+          "lost": 2,
+          "sign_test_p": 0.2890625,
+          "extra_usd_per_task_all_trials": 0.026871555000000002
+        }
+      },
+      "loop-baseline-rerun": {
+        "loop-baseline": {
+          "gained": 2,
+          "lost": 3,
+          "sign_test_p": 1.0,
+          "extra_usd_per_task_all_trials": 0.005396949999999998
+        },
+        "loop-compaction": {
+          "gained": 3,
+          "lost": 4,
+          "sign_test_p": 1.0,
+          "extra_usd_per_task_all_trials": 0.0014249049999999984
+        },
+        "loop-done_check": {
+          "gained": 3,
+          "lost": 1,
+          "sign_test_p": 0.625,
+          "extra_usd_per_task_all_trials": 0.005888574999999996
+        },
+        "loop-evaluator": {
+          "gained": 3,
+          "lost": 1,
+          "sign_test_p": 0.625,
+          "extra_usd_per_task_all_trials": 0.03231168
+        },
+        "loop-guardrails": {
+          "gained": 4,
+          "lost": 2,
+          "sign_test_p": 0.6875,
+          "extra_usd_per_task_all_trials": 0.0010767449999999983
+        },
+        "loop-progress": {
+          "gained": 2,
+          "lost": 2,
+          "sign_test_p": 1.0,
+          "extra_usd_per_task_all_trials": 0.004691869999999998
+        },
+        "mini-swe-agent": {
+          "gained": 4,
+          "lost": 1,
+          "sign_test_p": 0.375,
+          "extra_usd_per_task_all_trials": 0.032268504999999996
+        }
+      }
+    },
+    "loop_runs_that_solved_each_task": {
+      "build-pov-ray": 6,
+      "caffe-cifar-10": 0,
+      "chess-best-move": 2,
+      "constraints-scheduling": 7,
+      "distribution-search": 6,
+      "feal-differential-cryptanalysis": 7,
+      "git-multibranch": 7,
+      "hf-model-inference": 7,
+      "kv-store-grpc": 5,
+      "log-summary-date-ranges": 7,
+      "mailman": 3,
+      "path-tracing": 3,
+      "path-tracing-reverse": 0,
+      "polyglot-rust-c": 3,
+      "pypi-server": 7,
+      "pytorch-model-recovery": 7,
+      "raman-fitting": 0,
+      "sanitize-git-repo": 4,
+      "schemelike-metacircular-eval": 1,
+      "sqlite-with-gcov": 6
+    },
+    "total": {
+      "cost_usd_recorded_by_harbor": 4.1577413000000005,
+      "cost_usd_all_trials": 4.4192494
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T23:11:38+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "dc757d706a03d631f41e54aaa516ef43f3a84913-dirty",
+    "packages": {
+      "aiofile": "3.14.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "atif": "2.0.0",
+      "attrs": "26.1.0",
+      "beartype": "0.23.1",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cachetools": "7.3.6",
+      "caio": "1.0.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cryptography": "51.0.1",
+      "cyclopts": "5.9.0",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "dirhash": "0.5.0",
+      "dnspython": "2.9.2",
+      "docstring-parser": "0.18.0",
+      "email-validator": "2.4.0",
+      "exceptiongroup": "1.3.2",
+      "fastapi": "0.168.4",
+      "fastmcp": "4.2.11",
+      "fastmcp-slim": "4.2.11",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "griffelib": "2.5.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "harbor": "0.31.0",
+      "harbor-framework-client": "0.11.0",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "joserfc": "1.8.0",
+      "jsonref": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-path": "0.5.0",
+      "jsonschema-specifications": "2025.9.1",
+      "linkify-it-py": "2.2.3",
+      "litellm": "1.115.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "mcp": "2.4.1",
+      "mcp-types": "2.4.1",
+      "mdit-py-plugins": "0.8.0",
+      "mdurl": "0.1.2",
+      "mini-swe-agent": "3.1.0",
+      "multidict": "7.3.0",
+      "multiprocess": "0.70.19",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "openapi-pydantic": "0.6.0",
+      "opentelemetry-api": "1.46.2",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pathable": "0.6.0",
+      "pathspec": "1.1.1",
+      "platformdirs": "4.16.0",
+      "pluggy": "1.7.0",
+      "prompt-toolkit": "3.0.53",
+      "propcache": "0.5.4",
+      "py-key-value-aio": "0.5.0",
+      "pyarrow": "27.0.0",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyjwt": "2.15.1",
+      "pyperclip": "1.11.0",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rich-rst": "2.2.0",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "scantree": "0.0.4",
+      "semver": "3.2.2",
+      "shellingham": "1.5.4",
+      "shortuuid": "1.0.13",
+      "sniffio": "1.3.1",
+      "sse-starlette": "4.0.1",
+      "starlette": "1.11.2",
+      "tenacity": "9.2.1",
+      "textual": "8.2.8",
+      "tiktoken": "0.14.0",
+      "tinydb": "4.9.0",
+      "tokenizers": "0.23.3",
+      "toml": "0.10.2",
+      "tqdm": "4.70.2",
+      "truststore": "0.10.5",
+      "tuspy": "1.1.0",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "uncalled-for": "0.7.0",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "watchfiles": "1.3.0",
+      "wcwidth": "0.9.6",
+      "websockets": "17.4",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}

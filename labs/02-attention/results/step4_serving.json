@@ -1,0 +1,255 @@
+{
+  "result": {
+    "step": "step4",
+    "contexts": [
+      8192,
+      32768,
+      131072
+    ],
+    "kv_cache_dtypes": {
+      "qwen3-8b": [
+        "fp8",
+        "auto"
+      ],
+      "kimi-linear": [
+        "auto"
+      ]
+    },
+    "load_output_tokens": 2048,
+    "max_load": 512,
+    "architectures": {
+      "Qwen3ForCausalLM": true,
+      "KimiLinearForCausalLM": true
+    },
+    "lengths_measured": {
+      "qwen3-8b/fp8": [
+        8192,
+        32768,
+        131072
+      ],
+      "qwen3-8b/bf16": [
+        8192,
+        32768,
+        131072
+      ],
+      "kimi-linear/bf16": [
+        8192,
+        32768,
+        131072
+      ]
+    },
+    "failures_this_run": [],
+    "checks": {
+      "hybrid_supported": true,
+      "same_lengths_for_both": true,
+      "all_ran_at_once_everywhere": true
+    },
+    "rows": [
+      {
+        "model": "kimi-linear",
+        "max_model_len": 8192,
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 1297408,
+        "max_concurrency": 158.38,
+        "decode_tok_s_single": 234.63188093528316,
+        "ttft_s_single": 0.13040955199994642,
+        "load_requests": 158,
+        "peak_running": 158,
+        "preemptions": 0,
+        "all_ran_at_once": true,
+        "decode_tok_s_full": 7684.49037629552,
+        "output_tok_s_overall": 5586.101433099505
+      },
+      {
+        "model": "kimi-linear",
+        "max_model_len": 32768,
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 1977002,
+        "max_concurrency": 60.33,
+        "decode_tok_s_single": 226.9749971695311,
+        "ttft_s_single": 0.5962946780000493,
+        "load_requests": 60,
+        "peak_running": 60,
+        "preemptions": 0,
+        "all_ran_at_once": true,
+        "decode_tok_s_full": 3593.360414260793,
+        "output_tok_s_overall": 1805.0473711945422
+      },
+      {
+        "model": "kimi-linear",
+        "max_model_len": 131072,
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 2306503,
+        "max_concurrency": 17.6,
+        "decode_tok_s_single": 202.8581970583531,
+        "ttft_s_single": 3.749103476000073,
+        "load_requests": 17,
+        "peak_running": 17,
+        "preemptions": 0,
+        "all_ran_at_once": true,
+        "decode_tok_s_full": 1071.1656751634223,
+        "output_tok_s_overall": 367.5760268416388
+      },
+      {
+        "model": "qwen3-8b",
+        "max_model_len": 8192,
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 381952,
+        "max_concurrency": 46.62,
+        "decode_tok_s_single": 138.1872680236192,
+        "ttft_s_single": 0.21073206699998082,
+        "load_requests": 46,
+        "peak_running": 46,
+        "preemptions": 0,
+        "all_ran_at_once": true,
+        "decode_tok_s_full": 1982.835517978497,
+        "output_tok_s_overall": 1722.0920180292999
+      },
+      {
+        "model": "qwen3-8b",
+        "max_model_len": 8192,
+        "kv_cache_dtype": "fp8",
+        "kv_cache_tokens": 768000,
+        "max_concurrency": 93.75,
+        "decode_tok_s_single": 142.47836368826384,
+        "ttft_s_single": 0.2054218689999061,
+        "load_requests": 93,
+        "peak_running": 93,
+        "preemptions": 0,
+        "all_ran_at_once": true,
+        "decode_tok_s_full": 3939.7186206138667,
+        "output_tok_s_overall": 3026.297207546997
+      },
+      {
+        "model": "qwen3-8b",
+        "max_model_len": 32768,
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 381952,
+        "max_concurrency": 11.66,
+        "decode_tok_s_single": 117.36796224951807,
+        "ttft_s_single": 1.233671369999911,
+        "load_requests": 11,
+        "peak_running": 11,
+        "preemptions": 0,
+        "all_ran_at_once": true,
+        "decode_tok_s_full": 449.13801621821455,
+        "output_tok_s_overall": 359.37124628867787
+      },
+      {
+        "model": "qwen3-8b",
+        "max_model_len": 32768,
+        "kv_cache_dtype": "fp8",
+        "kv_cache_tokens": 768000,
+        "max_concurrency": 23.44,
+        "decode_tok_s_single": 129.97402276996837,
+        "ttft_s_single": 1.122606381999958,
+        "load_requests": 23,
+        "peak_running": 23,
+        "preemptions": 0,
+        "all_ran_at_once": true,
+        "decode_tok_s_full": 928.9726669040887,
+        "output_tok_s_overall": 627.6385147623183
+      },
+      {
+        "model": "qwen3-8b",
+        "max_model_len": 131072,
+        "kv_cache_dtype": "auto",
+        "kv_cache_tokens": 381952,
+        "max_concurrency": 2.91,
+        "decode_tok_s_single": 74.73890859150892,
+        "ttft_s_single": 11.13375632300017,
+        "load_requests": 2,
+        "peak_running": 2,
+        "preemptions": 0,
+        "all_ran_at_once": true,
+        "decode_tok_s_full": 103.4250433488801,
+        "output_tok_s_overall": 66.777880927656
+      },
+      {
+        "model": "qwen3-8b",
+        "max_model_len": 131072,
+        "kv_cache_dtype": "fp8",
+        "kv_cache_tokens": 768000,
+        "max_concurrency": 5.86,
+        "decode_tok_s_single": 99.53267508170576,
+        "ttft_s_single": 9.199155576000067,
+        "load_requests": 5,
+        "peak_running": 5,
+        "preemptions": 0,
+        "all_ran_at_once": true,
+        "decode_tok_s_full": 216.32203073634992,
+        "output_tok_s_overall": 110.3397031678348
+      }
+    ]
+  },
+  "environment": {
+    "date": "2026-12-31T22:25:03+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "c16b8958283ec684af2755c86b035146c3c41206",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+[project]
+name = "lab-04-pretraining-tier1"
+version = "0.1.0"
+description = "Lab 04, Tier 1: runs on a rented NVIDIA GPU (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    # vLLM 0.36.0 (the rewrite group below) pins torch 2.14.0, so training uses it too and
+    # both groups share one torch.
+    "torch==2.14.0",
+    # numpy 2.4: vLLM 0.36.0 pins numba 0.65.0, which needs numpy below 2.5 (Tier 0 has 2.5.5).
+    "numpy==2.4.6",
+    "pyarrow==27.0.0",
+    "tokenizers==0.23.3",
+    "huggingface-hub==2.8.0",
+    "matplotlib==3.11.2",
+    # Tier 0's data code, which Tier 1 reuses to build its corpus on the GPU machine.
+    "datatrove==0.11.0",
+    "fasttext-numpy2-wheel==0.9.2",
+    "scikit-learn==1.10.0",
+    "orjson==3.13.0",
+    "nltk==3.10.4",
+    "fasteners==0.20",
+    "regex==2026.12.23",
+    "ftfy==6.3.1",
+    "spacy==3.8.21",
+    "xxhash==3.8.2",
+]
+
+[dependency-groups]
+# Step 8's rewriting only: ./run.sh step8 adds this group for the generation run.
+rewrite = ["vllm==0.36.0"]
+
+[tool.uv]
+package = false
+# Linux only: torch from PyPI here is the CUDA build, which needs an NVIDIA GPU.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }

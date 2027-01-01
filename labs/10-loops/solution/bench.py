@@ -95,6 +95,11 @@ def run_job(
     subprocess.run(
         job_command(agent, tasks, model, name, variant),
         check=True,
-        env={**os.environ, "PYTHONPATH": str(LAB)},
+        # the lab folder first, so Harbor can import this lab's agent; any PYTHONPATH already set
+        # is kept after it
+        env={
+            **os.environ,
+            "PYTHONPATH": os.pathsep.join(filter(None, [str(LAB), os.environ.get("PYTHONPATH")])),
+        },
     )
     return folder

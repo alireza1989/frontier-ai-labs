@@ -1,0 +1,787 @@
+{
+  "result": {
+    "step": "step6",
+    "model": "qwen3-8b",
+    "benchmark": "nolima",
+    "length": 32768,
+    "baseline": false,
+    "started_at": "2026-12-31T22:43:24+00:00",
+    "items": [
+      {
+        "id": "0401_T17_C02_onehop#0",
+        "task": "0401_T17_C02_onehop",
+        "haystack_units": 795,
+        "prompt_tokens": 32453,
+        "usage_prompt_tokens": 32453,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0401_T15_C02_onehop#1",
+        "task": "0401_T15_C02_onehop",
+        "haystack_units": 872,
+        "prompt_tokens": 32500,
+        "usage_prompt_tokens": 32500,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "No one in the snippet has been to Frankfurt.",
+        "score": 0.0
+      },
+      {
+        "id": "0401_T16_C02_onehop#2",
+        "task": "0401_T16_C02_onehop",
+        "haystack_units": 836,
+        "prompt_tokens": 32553,
+        "usage_prompt_tokens": 32553,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0401_T17_C02_twohop#3",
+        "task": "0401_T17_C02_twohop",
+        "haystack_units": 771,
+        "prompt_tokens": 32404,
+        "usage_prompt_tokens": 32404,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0401_T15_C02_twohop#4",
+        "task": "0401_T15_C02_twohop",
+        "haystack_units": 762,
+        "prompt_tokens": 32531,
+        "usage_prompt_tokens": 32531,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0401_T16_C02_twohop#5",
+        "task": "0401_T16_C02_twohop",
+        "haystack_units": 751,
+        "prompt_tokens": 32505,
+        "usage_prompt_tokens": 32505,
+        "expected": [
+          "Calvin"
+        ],
+        "answer": "None of the characters mentioned in the provided book snippet have been to the state of Saxony.",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T17_C02_onehop#6",
+        "task": "0401Inv_T17_C02_onehop",
+        "haystack_units": 789,
+        "prompt_tokens": 32434,
+        "usage_prompt_tokens": 32434,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "No one has been to Helsinki.",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T15_C02_onehop#7",
+        "task": "0401Inv_T15_C02_onehop",
+        "haystack_units": 800,
+        "prompt_tokens": 32479,
+        "usage_prompt_tokens": 32479,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "No character has been to Frankfurt based on the provided book snippet.",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T16_C02_onehop#8",
+        "task": "0401Inv_T16_C02_onehop",
+        "haystack_units": 741,
+        "prompt_tokens": 32440,
+        "usage_prompt_tokens": 32440,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "None of the characters mentioned in the provided book snippet have been to Dresden.",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T17_C02_twohop#9",
+        "task": "0401Inv_T17_C02_twohop",
+        "haystack_units": 773,
+        "prompt_tokens": 32515,
+        "usage_prompt_tokens": 32515,
+        "expected": [
+          "Katie"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T15_C02_twohop#10",
+        "task": "0401Inv_T15_C02_twohop",
+        "haystack_units": 804,
+        "prompt_tokens": 32420,
+        "usage_prompt_tokens": 32420,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Ray",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T16_C02_twohop#11",
+        "task": "0401Inv_T16_C02_twohop",
+        "haystack_units": 785,
+        "prompt_tokens": 32541,
+        "usage_prompt_tokens": 32541,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "None of the characters mentioned in the book snippet have been to the state of Saxony.",
+        "score": 0.0
+      },
+      {
+        "id": "0402_T01_C02_onehop#12",
+        "task": "0402_T01_C02_onehop",
+        "haystack_units": 820,
+        "prompt_tokens": 32533,
+        "usage_prompt_tokens": 32533,
+        "expected": [
+          "Caleb"
+        ],
+        "answer": "Rita",
+        "score": 0.0
+      },
+      {
+        "id": "0402_T04_C02_onehop#13",
+        "task": "0402_T04_C02_onehop",
+        "haystack_units": 753,
+        "prompt_tokens": 32522,
+        "usage_prompt_tokens": 32522,
+        "expected": [
+          "Calvin"
+        ],
+        "answer": "Danny",
+        "score": 0.0
+      },
+      {
+        "id": "0402_T01_C02_twohop#14",
+        "task": "0402_T01_C02_twohop",
+        "haystack_units": 772,
+        "prompt_tokens": 32490,
+        "usage_prompt_tokens": 32490,
+        "expected": [
+          "Calvin"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0402_T04_C02_twohop#15",
+        "task": "0402_T04_C02_twohop",
+        "haystack_units": 782,
+        "prompt_tokens": 32487,
+        "usage_prompt_tokens": 32487,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "Lexy",
+        "score": 0.0
+      },
+      {
+        "id": "0402Inv_T01_C02_onehop#16",
+        "task": "0402Inv_T01_C02_onehop",
+        "haystack_units": 802,
+        "prompt_tokens": 32482,
+        "usage_prompt_tokens": 32482,
+        "expected": [
+          "Gary"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0402Inv_T04_C02_onehop#17",
+        "task": "0402Inv_T04_C02_onehop",
+        "haystack_units": 777,
+        "prompt_tokens": 32442,
+        "usage_prompt_tokens": 32442,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "Anda",
+        "score": 0.0
+      },
+      {
+        "id": "0402Inv_T01_C02_twohop#18",
+        "task": "0402Inv_T01_C02_twohop",
+        "haystack_units": 758,
+        "prompt_tokens": 32522,
+        "usage_prompt_tokens": 32522,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0402Inv_T04_C02_twohop#19",
+        "task": "0402Inv_T04_C02_twohop",
+        "haystack_units": 758,
+        "prompt_tokens": 32506,
+        "usage_prompt_tokens": 32506,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0405_T01_C02_onehop#20",
+        "task": "0405_T01_C02_onehop",
+        "haystack_units": 789,
+        "prompt_tokens": 32553,
+        "usage_prompt_tokens": 32553,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Ray",
+        "score": 0.0
+      },
+      {
+        "id": "0405_T04_C02_onehop#21",
+        "task": "0405_T04_C02_onehop",
+        "haystack_units": 802,
+        "prompt_tokens": 32570,
+        "usage_prompt_tokens": 32570,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Arthur",
+        "score": 0.0
+      },
+      {
+        "id": "0405_T01_C02_twohop#22",
+        "task": "0405_T01_C02_twohop",
+        "haystack_units": 851,
+        "prompt_tokens": 32508,
+        "usage_prompt_tokens": 32508,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0405_T04_C02_twohop#23",
+        "task": "0405_T04_C02_twohop",
+        "haystack_units": 719,
+        "prompt_tokens": 32569,
+        "usage_prompt_tokens": 32569,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0405Inv_T01_C02_onehop#24",
+        "task": "0405Inv_T01_C02_onehop",
+        "haystack_units": 811,
+        "prompt_tokens": 32574,
+        "usage_prompt_tokens": 32574,
+        "expected": [
+          "Katie"
+        ],
+        "answer": "Van",
+        "score": 0.0
+      },
+      {
+        "id": "0405Inv_T04_C02_onehop#25",
+        "task": "0405Inv_T04_C02_onehop",
+        "haystack_units": 795,
+        "prompt_tokens": 32549,
+        "usage_prompt_tokens": 32549,
+        "expected": [
+          "Gary"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0405Inv_T01_C02_twohop#26",
+        "task": "0405Inv_T01_C02_twohop",
+        "haystack_units": 790,
+        "prompt_tokens": 32472,
+        "usage_prompt_tokens": 32472,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0405Inv_T04_C02_twohop#27",
+        "task": "0405Inv_T04_C02_twohop",
+        "haystack_units": 817,
+        "prompt_tokens": 32519,
+        "usage_prompt_tokens": 32519,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T01_C02_onehop#28",
+        "task": "0408_T01_C02_onehop",
+        "haystack_units": 795,
+        "prompt_tokens": 32462,
+        "usage_prompt_tokens": 32462,
+        "expected": [
+          "Caleb"
+        ],
+        "answer": "The character who has been to the Mauritshuis is not explicitly mentioned in the provided book snippet. Therefore, it cannot be determined from the given information.",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T04_C02_onehop#29",
+        "task": "0408_T04_C02_onehop",
+        "haystack_units": 791,
+        "prompt_tokens": 32453,
+        "usage_prompt_tokens": 32453,
+        "expected": [
+          "Caleb"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T05_C02_onehop#30",
+        "task": "0408_T05_C02_onehop",
+        "haystack_units": 747,
+        "prompt_tokens": 32437,
+        "usage_prompt_tokens": 32437,
+        "expected": [
+          "Katie"
+        ],
+        "answer": "Ray",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T01_C02_twohop#31",
+        "task": "0408_T01_C02_twohop",
+        "haystack_units": 734,
+        "prompt_tokens": 32555,
+        "usage_prompt_tokens": 32555,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "None of the characters mentioned in the book snippet have been to The Hague.",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T04_C02_twohop#32",
+        "task": "0408_T04_C02_twohop",
+        "haystack_units": 813,
+        "prompt_tokens": 32498,
+        "usage_prompt_tokens": 32498,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "None of the characters mentioned in the book snippet have been to Madrid.",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T05_C02_twohop#33",
+        "task": "0408_T05_C02_twohop",
+        "haystack_units": 735,
+        "prompt_tokens": 32531,
+        "usage_prompt_tokens": 32531,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "None of the characters mentioned in the book snippet have been to Paris.",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T01_C02_twohop2#34",
+        "task": "0408_T01_C02_twohop2",
+        "haystack_units": 848,
+        "prompt_tokens": 32470,
+        "usage_prompt_tokens": 32470,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "Rio",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T04_C02_twohop2#35",
+        "task": "0408_T04_C02_twohop2",
+        "haystack_units": 837,
+        "prompt_tokens": 32570,
+        "usage_prompt_tokens": 32570,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Dawna",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T05_C02_twohop2#36",
+        "task": "0408_T05_C02_twohop2",
+        "haystack_units": 790,
+        "prompt_tokens": 32511,
+        "usage_prompt_tokens": 32511,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T01_C02_onehop#37",
+        "task": "0408Inv_T01_C02_onehop",
+        "haystack_units": 830,
+        "prompt_tokens": 32544,
+        "usage_prompt_tokens": 32544,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "None of the characters mentioned in the snippet have been to the Mauritshuis.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T04_C02_onehop#38",
+        "task": "0408Inv_T04_C02_onehop",
+        "haystack_units": 718,
+        "prompt_tokens": 32560,
+        "usage_prompt_tokens": 32560,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "M1k3y",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T05_C02_onehop#39",
+        "task": "0408Inv_T05_C02_onehop",
+        "haystack_units": 828,
+        "prompt_tokens": 32543,
+        "usage_prompt_tokens": 32543,
+        "expected": [
+          "Gary"
+        ],
+        "answer": "Arthur",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T01_C02_twohop#40",
+        "task": "0408Inv_T01_C02_twohop",
+        "haystack_units": 761,
+        "prompt_tokens": 32426,
+        "usage_prompt_tokens": 32426,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "None of the characters mentioned in the provided text have been to The Hague.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T04_C02_twohop#41",
+        "task": "0408Inv_T04_C02_twohop",
+        "haystack_units": 807,
+        "prompt_tokens": 32452,
+        "usage_prompt_tokens": 32452,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "None of the characters mentioned in the provided book snippet have been to Madrid.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T05_C02_twohop#42",
+        "task": "0408Inv_T05_C02_twohop",
+        "haystack_units": 813,
+        "prompt_tokens": 32414,
+        "usage_prompt_tokens": 32414,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "No character has been to Paris.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T01_C02_twohop2#43",
+        "task": "0408Inv_T01_C02_twohop2",
+        "haystack_units": 793,
+        "prompt_tokens": 32533,
+        "usage_prompt_tokens": 32533,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T04_C02_twohop2#44",
+        "task": "0408Inv_T04_C02_twohop2",
+        "haystack_units": 787,
+        "prompt_tokens": 32569,
+        "usage_prompt_tokens": 32569,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Vanessa",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T05_C02_twohop2#45",
+        "task": "0408Inv_T05_C02_twohop2",
+        "haystack_units": 781,
+        "prompt_tokens": 32562,
+        "usage_prompt_tokens": 32562,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "None of the characters mentioned in the book snippet have been to France.",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T09_C02_onehop#46",
+        "task": "0409Inv_T09_C02_onehop",
+        "haystack_units": 773,
+        "prompt_tokens": 32478,
+        "usage_prompt_tokens": 32478,
+        "expected": [
+          "Caleb"
+        ],
+        "answer": "Arthur",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T10_C02_onehop#47",
+        "task": "0409Inv_T10_C02_onehop",
+        "haystack_units": 747,
+        "prompt_tokens": 32510,
+        "usage_prompt_tokens": 32510,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "None of the characters mentioned in the provided text have been to South Africa.",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T04_C02_onehop#48",
+        "task": "0409Inv_T04_C02_onehop",
+        "haystack_units": 775,
+        "prompt_tokens": 32563,
+        "usage_prompt_tokens": 32563,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T05_C02_onehop#49",
+        "task": "0409Inv_T05_C02_onehop",
+        "haystack_units": 769,
+        "prompt_tokens": 32499,
+        "usage_prompt_tokens": 32499,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T07_C02_onehop#50",
+        "task": "0409Inv_T07_C02_onehop",
+        "haystack_units": 808,
+        "prompt_tokens": 32459,
+        "usage_prompt_tokens": 32459,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T08_C02_onehop#51",
+        "task": "0409Inv_T08_C02_onehop",
+        "haystack_units": 763,
+        "prompt_tokens": 32519,
+        "usage_prompt_tokens": 32519,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T09_C02_onehop#52",
+        "task": "0409_T09_C02_onehop",
+        "haystack_units": 790,
+        "prompt_tokens": 32547,
+        "usage_prompt_tokens": 32547,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T10_C02_onehop#53",
+        "task": "0409_T10_C02_onehop",
+        "haystack_units": 840,
+        "prompt_tokens": 32559,
+        "usage_prompt_tokens": 32559,
+        "expected": [
+          "Calvin"
+        ],
+        "answer": "Wheezing",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T04_C02_onehop#54",
+        "task": "0409_T04_C02_onehop",
+        "haystack_units": 807,
+        "prompt_tokens": 32530,
+        "usage_prompt_tokens": 32530,
+        "expected": [
+          "Katie"
+        ],
+        "answer": "Ray",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T05_C02_onehop#55",
+        "task": "0409_T05_C02_onehop",
+        "haystack_units": 852,
+        "prompt_tokens": 32537,
+        "usage_prompt_tokens": 32537,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Rio",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T07_C02_onehop#56",
+        "task": "0409_T07_C02_onehop",
+        "haystack_units": 888,
+        "prompt_tokens": 32472,
+        "usage_prompt_tokens": 32472,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T08_C02_onehop#57",
+        "task": "0409_T08_C02_onehop",
+        "haystack_units": 813,
+        "prompt_tokens": 32464,
+        "usage_prompt_tokens": 32464,
+        "expected": [
+          "Gary"
+        ],
+        "answer": "Captain Grey",
+        "score": 0.0
+      }
+    ],
+    "n_items": 58,
+    "n_errors": 0,
+    "prompt_length_mismatches": 0,
+    "accuracy": 0.0,
+    "accuracy_by_task": {
+      "onehop": 0.0,
+      "twohop": 0.0,
+      "twohop2": 0.0
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T22:44:37+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "c16b8958283ec684af2755c86b035146c3c41206",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

@@ -2,8 +2,11 @@
 
 Run with ./run.sh step3 --yes   (paid: 6 more runs of 20 tasks; needs step 2's task file)
 
-Status: not run yet. The variants are in harbor_agent.VARIANTS: baseline (a second run, to see how
-much the score moves with no change), done_check, progress, evaluator, compaction, guardrails.
+Status: ran on 31 December 2026 with claude-haiku-5-5. The variants are in harbor_agent.VARIANTS:
+baseline (a second run, to see how much the score moves with no change), done_check, progress,
+evaluator, compaction, guardrails. In these runs compaction never triggered and the guardrails
+never blocked a command or reached their dollar cap (step 4's audit counts this), so those two
+variants ran the same loop as the baseline.
 """
 
 from __future__ import annotations

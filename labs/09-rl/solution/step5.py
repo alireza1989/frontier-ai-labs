@@ -57,20 +57,22 @@ def parity(tasks, dbs, dirs, tmp: Path) -> dict:
     }
 
 
-def docker_oracle() -> dict:
+def docker_oracle(root: Path = ROOT, job: str = "oracle") -> dict:
+    """Run Harbor's oracle agent (each task's solve.sh) on the tasks in `root`, in Docker, and
+    return each task's reward."""
     jobs = Path("outputs/jobs")
     subprocess.run(
         [
             "harbor",
             "run",
             "-p",
-            str(ROOT),
+            str(root),
             "-a",
             "oracle",
             "-o",
             str(jobs),
             "--job-name",
-            "oracle",
+            job,
             "-y",
             "-q",
             "-n",
@@ -79,7 +81,7 @@ def docker_oracle() -> dict:
         check=True,
     )
     rewards = {}
-    for p in sorted((jobs / "oracle").glob("*/result.json")):
+    for p in sorted((jobs / job).glob("*/result.json")):
         r = json.loads(p.read_text())
         if "task_name" in r:
             rewards[r["task_name"]] = float(

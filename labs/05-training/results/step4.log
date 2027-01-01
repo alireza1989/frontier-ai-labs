@@ -1,0 +1,87 @@
+== 2026-12-31T22:47:16Z ./run.sh step4
+== 05-training step4 (solution, tier1 environment)
+== ddp-ac_none-bf16: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+ddp-ac_none-bf16: 84,438 tokens/s, peak 49.5 GB allocated, loss 12.153 -> 5.656
+== ddp-ac_full-bf16: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+ddp-ac_full-bf16: 78,314 tokens/s, peak 34.1 GB allocated, loss 12.153 -> 5.659
+== replicate-ac_none-bf16: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+replicate-ac_none-bf16: 88,494 tokens/s, peak 38.8 GB allocated, loss 12.153 -> 5.661
+== replicate-ac_full-bf16: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+replicate-ac_full-bf16: 78,784 tokens/s, peak 28.6 GB allocated, loss 12.153 -> 5.659
+== fsdp-ac_none-bf16: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+fsdp-ac_none-bf16: 98,520 tokens/s, peak 31.4 GB allocated, loss 12.153 -> 5.662
+== fsdp-ac_full-bf16: torchrun --nproc-per-node=2 -m solution.trainer
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+<repo>/labs/05-training/tier1/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+fsdp-ac_full-bf16: 86,422 tokens/s, peak 21.2 GB allocated, loss 12.153 -> 5.682
+
+run                       tokens/s/GPU  peak GB  predicted
+ddp-ac_none-bf16                42,219    49.48      39.41
+ddp-ac_full-bf16                39,157    34.08      31.39
+replicate-ac_none-bf16          44,247    38.80      39.41
+replicate-ac_full-bf16          39,392    28.58      31.39
+fsdp-ac_none-bf16               49,260    31.38      29.52
+fsdp-ac_full-bf16               43,211    21.16      21.50
+[pass] fsdp needs less memory per GPU than ddp (ac none): 31.38 GB against 49.48 GB
+[pass] fsdp needs less memory per GPU than replicate (ac none): 31.38 GB against 38.80 GB
+[pass] fsdp needs less memory per GPU than ddp (ac full): 21.16 GB against 34.08 GB
+[pass] fsdp needs less memory per GPU than replicate (ac full): 21.16 GB against 28.58 GB
+[pass] checkpointing cuts peak memory (ddp): 34.08 GB against 49.48 GB
+[pass] checkpointing costs tokens per second (ddp): 39,157 against 42,219 tokens/s per GPU
+[pass] checkpointing cuts peak memory (replicate): 28.58 GB against 38.80 GB
+[pass] checkpointing costs tokens per second (replicate): 39,392 against 44,247 tokens/s per GPU
+[pass] checkpointing cuts peak memory (fsdp): 21.16 GB against 31.38 GB
+[pass] checkpointing costs tokens per second (fsdp): 43,211 against 49,260 tokens/s per GPU
+[FAIL] calculator plus logits within 15% of measured peak (ddp-ac_none-bf16): measured / predicted = 1.256
+[pass] calculator plus logits within 15% of measured peak (ddp-ac_full-bf16): measured / predicted = 1.086
+[pass] calculator plus logits within 15% of measured peak (replicate-ac_none-bf16): measured / predicted = 0.984
+[pass] calculator plus logits within 15% of measured peak (replicate-ac_full-bf16): measured / predicted = 0.910
+[pass] calculator plus logits within 15% of measured peak (fsdp-ac_none-bf16): measured / predicted = 1.063
+[pass] calculator plus logits within 15% of measured peak (fsdp-ac_full-bf16): measured / predicted = 0.984
+wrote results/step4_fsdp_vs_ddp.json

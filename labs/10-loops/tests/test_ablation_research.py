@@ -161,3 +161,56 @@ def test_blind_order_is_shuffled_and_fixed():
     a = research.blind_order(["single", "multi"], 20)
     assert a == research.blind_order(["single", "multi"], 20)
     assert {tuple(x) for x in a} == {("single", "multi"), ("multi", "single")}
+
+
+def test_sign_test_on_gained_and_lost_tasks():
+    step4 = mod("step4")
+    assert step4.sign_test(0, 0) == 1.0
+    assert step4.sign_test(3, 0) == pytest.approx(0.25)  # 2 * (1/2)**3
+    assert step4.sign_test(3, 2) == 1.0
+    assert step4.sign_test(6, 2) == pytest.approx(2 * (1 + 8 + 28) / 256)
+
+
+def test_searches_and_fetches_are_counted_including_failures():
+    research, loop = mod("research"), mod("loop")
+    fetched = research.Fetched()
+
+    def broken(query):
+        raise RuntimeError("403")
+
+    agent = research.make_agent(None, fetched, search_fn=broken, fetch_fn=lambda u: "page")
+    assert agent.run_other_tool(loop.ToolCall("1", "q", "web_search"))[0] == 1
+    assert agent.run_other_tool(loop.ToolCall("2", "https://x.org", "fetch_page"))[0] == 0
+    assert fetched.tools == {"search_ok": 0, "search_error": 1, "fetch_ok": 1, "fetch_error": 0}
+
+
+def test_an_http_error_is_a_failed_search_or_fetch(monkeypatch):
+    import httpx
+
+    research = mod("research")
+
+    def refused(url, **kwargs):
+        assert "github.com" in kwargs["headers"]["User-Agent"]  # a contact, as Wikimedia asks
+        return httpx.Response(
+            403, text="Please set a user-agent", request=httpx.Request("GET", url)
+        )
+
+    monkeypatch.setattr(httpx, "get", refused)
+    with pytest.raises(httpx.HTTPStatusError):
+        research.search("ENIAC")
+    with pytest.raises(httpx.HTTPStatusError):
+        research.fetch("https://en.wikipedia.org/wiki/ENIAC")
+
+
+def test_a_failed_fetch_is_not_counted_as_fetched():
+    research, loop = mod("research"), mod("loop")
+    fetched = research.Fetched()
+
+    def broken(url):
+        raise RuntimeError("404")
+
+    agent = research.make_agent(None, fetched, search_fn=lambda q: "", fetch_fn=broken)
+    assert agent.run_other_tool(loop.ToolCall("1", "https://x.org/a", "fetch_page"))[0] == 1
+    assert fetched.urls == set() and fetched.tools["fetch_error"] == 1
+    answer = "text\nSOURCES:\nhttps://x.org/a"
+    assert research.check_citations(answer, fetched)["not_fetched"] == ["https://x.org/a"]

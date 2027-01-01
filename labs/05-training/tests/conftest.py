@@ -60,3 +60,58 @@ def step2():
 @pytest.fixture(scope="session")
 def byte_baselines():
     return load("byte_baselines")
+
+
+@pytest.fixture(scope="session")
+def llama():
+    return load("llama")
+
+
+@pytest.fixture(scope="session")
+def parallel():
+    return load("parallel")
+
+
+@pytest.fixture(scope="session")
+def tokens():
+    return load("tokens")
+
+
+@pytest.fixture(scope="session")
+def trainer():
+    return load("trainer")
+
+
+@pytest.fixture(scope="session")
+def runs():
+    return load("runs")
+
+
+@pytest.fixture(scope="session")
+def flops():
+    return load("flops")
+
+
+@pytest.fixture(scope="session")
+def traces():
+    return load("traces")
+
+
+@pytest.fixture(scope="session")
+def step4():
+    return load("step4")
+
+
+@pytest.fixture(scope="session")
+def step5():
+    return load("step5")
+
+
+@pytest.fixture(scope="session")
+def step6():
+    return load("step6")
+
+
+@pytest.fixture(scope="session")
+def step7():
+    return load("step7")

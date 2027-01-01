@@ -1,0 +1,360 @@
+{
+  "result": {
+    "small": false,
+    "gpus": 2,
+    "device": "cuda",
+    "profile_step": 8,
+    "layouts": {
+      "fsdp": {
+        "run": "profile-fsdp",
+        "median_step_s": 0.16615595245361328,
+        "trace_files": [
+          "outputs/runs/profile-fsdp/trace/rank0.json.gz",
+          "outputs/runs/profile-fsdp/trace/rank1.json.gz"
+        ],
+        "ranks": {
+          "rank0": {
+            "span_ms": 252.10105699920655,
+            "compute_busy_ms": 239.85323198890686,
+            "idle_ms": 6.081426002502441,
+            "communication_exposed_ms": 6.166399007797241,
+            "compute_streams": [
+              7,
+              18
+            ],
+            "collectives": {
+              "AllReduce": {
+                "kernels": 2,
+                "total_ms": 0.033152000427246094,
+                "hidden_ms": 0.0,
+                "streams": [
+                  17
+                ],
+                "exposed_ms": 0.033152000427246094,
+                "hidden_share": 0.0
+              },
+              "AllGather": {
+                "kernels": 45,
+                "total_ms": 18.614600997924803,
+                "hidden_ms": 17.294922986984254,
+                "streams": [
+                  22
+                ],
+                "exposed_ms": 1.3196780109405495,
+                "hidden_share": 0.9291052216973295
+              },
+              "ReduceScatter": {
+                "kernels": 31,
+                "total_ms": 27.01654299736023,
+                "hidden_ms": 22.202974000930787,
+                "streams": [
+                  26
+                ],
+                "exposed_ms": 4.813568996429442,
+                "hidden_share": 0.8218288329154558
+              }
+            }
+          },
+          "rank1": {
+            "span_ms": 252.86542899894715,
+            "compute_busy_ms": 239.751343000412,
+            "idle_ms": 6.094171995162964,
+            "communication_exposed_ms": 7.019914003372192,
+            "compute_streams": [
+              7,
+              18
+            ],
+            "collectives": {
+              "AllReduce": {
+                "kernels": 2,
+                "total_ms": 0.012704000473022461,
+                "hidden_ms": 0.0,
+                "streams": [
+                  17
+                ],
+                "exposed_ms": 0.012704000473022461,
+                "hidden_share": 0.0
+              },
+              "AllGather": {
+                "kernels": 45,
+                "total_ms": 17.694905000686646,
+                "hidden_ms": 16.37585700798035,
+                "streams": [
+                  22
+                ],
+                "exposed_ms": 1.3190479927062952,
+                "hidden_share": 0.9254560568335851
+              },
+              "ReduceScatter": {
+                "kernels": 32,
+                "total_ms": 27.77249000549317,
+                "hidden_ms": 22.084327995300296,
+                "streams": [
+                  26
+                ],
+                "exposed_ms": 5.688162010192876,
+                "hidden_share": 0.7951871795050496
+              }
+            }
+          }
+        }
+      },
+      "ddp": {
+        "run": "profile-ddp",
+        "median_step_s": 0.19467431640625,
+        "trace_files": [
+          "outputs/runs/profile-ddp/trace/rank0.json.gz",
+          "outputs/runs/profile-ddp/trace/rank1.json.gz"
+        ],
+        "ranks": {
+          "rank0": {
+            "span_ms": 306.08864800071717,
+            "compute_busy_ms": 292.4175589981079,
+            "idle_ms": 5.731932020187378,
+            "communication_exposed_ms": 7.939156982421875,
+            "compute_streams": [
+              7
+            ],
+            "collectives": {
+              "Broadcast": {
+                "kernels": 1,
+                "total_ms": 0.01030500030517578,
+                "hidden_ms": 0.0,
+                "streams": [
+                  17
+                ],
+                "exposed_ms": 0.01030500030517578,
+                "hidden_share": 0.0
+              },
+              "AllReduce": {
+                "kernels": 119,
+                "total_ms": 48.99522400856018,
+                "hidden_ms": 41.06637202644349,
+                "streams": [
+                  17
+                ],
+                "exposed_ms": 7.92885198211669,
+                "hidden_share": 0.8381709208895258
+              }
+            }
+          },
+          "rank1": {
+            "span_ms": 305.8546499996185,
+            "compute_busy_ms": 292.2367230186462,
+            "idle_ms": 5.8490829734802245,
+            "communication_exposed_ms": 7.768844007492065,
+            "compute_streams": [
+              7
+            ],
+            "collectives": {
+              "Broadcast": {
+                "kernels": 1,
+                "total_ms": 0.07644799995422363,
+                "hidden_ms": 0.0,
+                "streams": [
+                  17
+                ],
+                "exposed_ms": 0.07644799995422363,
+                "hidden_share": 0.0
+              },
+              "AllReduce": {
+                "kernels": 119,
+                "total_ms": 41.99454099464416,
+                "hidden_ms": 34.30214498710633,
+                "streams": [
+                  17
+                ],
+                "exposed_ms": 7.69239600753783,
+                "hidden_share": 0.8168239055519408
+              }
+            }
+          }
+        }
+      }
+    },
+    "nccl": {
+      "gpus": 2,
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "rows": [
+        {
+          "op": "all_gather",
+          "dtype": "bfloat16",
+          "bytes": 16777216,
+          "median_s": 7.777599990367889e-05,
+          "bus_gbs": 107.85599684206966
+        },
+        {
+          "op": "all_gather",
+          "dtype": "bfloat16",
+          "bytes": 67108864,
+          "median_s": 0.0001830879971385002,
+          "bus_gbs": 183.26942521861304
+        },
+        {
+          "op": "all_gather",
+          "dtype": "bfloat16",
+          "bytes": 268435456,
+          "median_s": 0.0005758879780769347,
+          "bus_gbs": 233.06221541243812
+        },
+        {
+          "op": "all_gather",
+          "dtype": "bfloat16",
+          "bytes": 1073741824,
+          "median_s": 0.0020440160036087037,
+          "bus_gbs": 262.65494548582603
+        },
+        {
+          "op": "reduce_scatter",
+          "dtype": "float32",
+          "bytes": 16777216,
+          "median_s": 7.396799698472024e-05,
+          "bus_gbs": 113.40861375133433
+        },
+        {
+          "op": "reduce_scatter",
+          "dtype": "float32",
+          "bytes": 67108864,
+          "median_s": 0.0001834399998188019,
+          "bus_gbs": 182.91774985359982
+        },
+        {
+          "op": "reduce_scatter",
+          "dtype": "float32",
+          "bytes": 268435456,
+          "median_s": 0.0005879999995231629,
+          "bus_gbs": 228.2614423619788
+        },
+        {
+          "op": "reduce_scatter",
+          "dtype": "float32",
+          "bytes": 1073741824,
+          "median_s": 0.0019909440279006958,
+          "bus_gbs": 269.65645667401856
+        },
+        {
+          "op": "all_reduce",
+          "dtype": "float32",
+          "bytes": 16777216,
+          "median_s": 9.996800124645233e-05,
+          "bus_gbs": 167.82586218402955
+        },
+        {
+          "op": "all_reduce",
+          "dtype": "float32",
+          "bytes": 67108864,
+          "median_s": 0.00027687999606132506,
+          "bus_gbs": 242.37527071163467
+        },
+        {
+          "op": "all_reduce",
+          "dtype": "float32",
+          "bytes": 268435456,
+          "median_s": 0.0009138559997081757,
+          "bus_gbs": 293.73933758242026
+        },
+        {
+          "op": "all_reduce",
+          "dtype": "float32",
+          "bytes": 1073741824,
+          "median_s": 0.0032967360019683836,
+          "bus_gbs": 325.69845549018805
+        }
+      ]
+    },
+    "checks": [
+      {
+        "check": "fsdp: AllGather kernels run on a stream of their own",
+        "passed": true,
+        "detail": "rank0: 45 kernels on streams [22], 17.29 of 18.61 ms under compute; rank1: 45 kernels on streams [22], 16.38 of 17.69 ms under compute"
+      },
+      {
+        "check": "fsdp: ReduceScatter kernels run on a stream of their own",
+        "passed": true,
+        "detail": "rank0: 31 kernels on streams [26], 22.20 of 27.02 ms under compute; rank1: 32 kernels on streams [26], 22.08 of 27.77 ms under compute"
+      },
+      {
+        "check": "ddp: AllReduce kernels run on a stream of their own",
+        "passed": true,
+        "detail": "rank0: 119 kernels on streams [17], 41.07 of 49.00 ms under compute; rank1: 119 kernels on streams [17], 34.30 of 41.99 ms under compute"
+      }
+    ]
+  },
+  "environment": {
+    "date": "2026-12-31T23:01:21+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 52,
+      "ram_gib": 460.4,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB",
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "2e75b04ed79f6e155abd7050f8d55fa1290cbf69",
+    "packages": {
+      "anyio": "4.17.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.4",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.16.0",
+      "torchao": "0.18.0",
+      "tqdm": "4.70.2",
+      "triton": "3.9.0",
+      "truststore": "0.10.5",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  }
+}

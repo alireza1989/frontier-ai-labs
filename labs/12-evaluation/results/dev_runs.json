@@ -1,7 +1,25 @@
 {
-  "what": "Runs before step 1's paid run. Their job folders were deleted; these numbers were read from the trial result before that.",
+  "what": "Runs that do not count towards a step's result, with what they cost.",
+  "runs_before_step1": "Their job folders were deleted; these numbers were read from the trial result before that.",
   "runs": [
     {"date": "2026-12-30", "task": "terminal-bench/build-pmars", "outcome": "errored before any model call: mini-swe-agent's install crashed (uv python install segfaulted under QEMU emulation of x86)", "cost_usd": 0.0},
     {"date": "2026-12-30", "task": "terminal-bench/build-pmars", "outcome": "ran after Rosetta was turned on; not solved", "input_tokens": 724067, "output_tokens": 23404, "cost_usd": 0.0841, "cost_limit_usd": 0.5}
-  ]
+  ],
+  "step8_judge_attempts": {
+    "what": "Judge runs over the same 50 labelled pairs that were replaced. The model thinks before answering and the thinking counts against max_tokens, so a low limit returns an empty reply (finish_reason 'length'); step 8 counts that as unparsed and as a disagreement. Only the third run is in results/step8_judge.json.",
+    "model": "anthropic/claude-haiku-5-5",
+    "attempts": [
+      {"date": "2026-12-31", "max_tokens": 5, "calls": 100, "unparsed_replies": 93, "agreement_in_order": 0.08, "agreement_swapped": 0.04, "flip_rate": 0.06, "input_tokens": 321220, "output_tokens": 486, "cost_usd": 0.032365, "kept": false},
+      {"date": "2026-12-31", "max_tokens": 1000, "calls": 100, "unparsed_replies": 13, "agreement_in_order": 0.62, "agreement_swapped": 0.72, "flip_rate": 0.18, "input_tokens": 321220, "output_tokens": 50666, "cost_usd": 0.057455, "kept": false},
+      {"date": "2026-12-31", "max_tokens": 4000, "calls": 100, "unparsed_replies": 0, "input_tokens": 321220, "output_tokens": 55877, "cost_usd": 0.0600605, "kept": true, "result_file": "results/step8_judge.json"}
+    ],
+    "checks_before_the_runs": {"what": "single calls to see what a reply looks like at each limit", "calls": 8, "cost_usd_approx": 0.003}
+  },
+  "step8_total_cost_usd": 3.87,
+  "step8_total_cost_breakdown": {
+    "harbor_runs_pairs1_and_pairs2": 3.7199502,
+    "judge_run_kept": 0.0600605,
+    "judge_runs_not_kept": 0.08982,
+    "checks_approx": 0.003
+  }
 }

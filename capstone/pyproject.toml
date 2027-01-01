@@ -6,6 +6,7 @@ description = "Capstone of Frontier AI from zero: one small model through the wh
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "flab",
+    "tomli-w==1.2.0",
 ]
 
 [dependency-groups]

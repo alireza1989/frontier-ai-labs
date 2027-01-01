@@ -1,0 +1,2862 @@
+{
+  "result": {
+    "mode": "Harbor with Docker",
+    "best": {
+      "method": "RL (GRPO from base), 100 steps",
+      "model": "gsm8k-step-00100",
+      "kind": "greedy",
+      "accuracy": 0.645,
+      "ci95": [
+        0.5765198448160798,
+        0.7080148134676072
+      ],
+      "mean_tokens_per_answer": 264.915,
+      "train_gpu_hours": 0.3426186698297228,
+      "eval_gpu_hours": 0.0019492583824997686,
+      "points_over_base_per_gpu_hour": 136.40271235880164
+    },
+    "prompt_mismatches": [],
+    "models": {
+      "base": {
+        "harbor_accuracy": 0.17,
+        "harbor_errored": 0,
+        "step11_accuracy": 0.175,
+        "agree": 181,
+        "problems": 200,
+        "per_task": [
+          {
+            "task": "p000",
+            "id": "gsm8k-10",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p001",
+            "id": "gsm8k-1022",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p002",
+            "id": "gsm8k-1058",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p003",
+            "id": "gsm8k-1069",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p004",
+            "id": "gsm8k-1071",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p005",
+            "id": "gsm8k-1111",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p006",
+            "id": "gsm8k-1112",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p007",
+            "id": "gsm8k-1124",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p008",
+            "id": "gsm8k-1133",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p009",
+            "id": "gsm8k-1145",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p010",
+            "id": "gsm8k-1162",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p011",
+            "id": "gsm8k-1165",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p012",
+            "id": "gsm8k-1166",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p013",
+            "id": "gsm8k-117",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p014",
+            "id": "gsm8k-1172",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p015",
+            "id": "gsm8k-118",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p016",
+            "id": "gsm8k-1183",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p017",
+            "id": "gsm8k-1199",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p018",
+            "id": "gsm8k-1227",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p019",
+            "id": "gsm8k-1237",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p020",
+            "id": "gsm8k-1254",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p021",
+            "id": "gsm8k-1255",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p022",
+            "id": "gsm8k-126",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p023",
+            "id": "gsm8k-1268",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p024",
+            "id": "gsm8k-1273",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p025",
+            "id": "gsm8k-15",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p026",
+            "id": "gsm8k-155",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p027",
+            "id": "gsm8k-16",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p028",
+            "id": "gsm8k-163",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p029",
+            "id": "gsm8k-186",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p030",
+            "id": "gsm8k-188",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p031",
+            "id": "gsm8k-213",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p032",
+            "id": "gsm8k-22",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p033",
+            "id": "gsm8k-250",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p034",
+            "id": "gsm8k-257",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p035",
+            "id": "gsm8k-260",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p036",
+            "id": "gsm8k-273",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p037",
+            "id": "gsm8k-289",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p038",
+            "id": "gsm8k-290",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p039",
+            "id": "gsm8k-291",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p040",
+            "id": "gsm8k-319",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p041",
+            "id": "gsm8k-330",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p042",
+            "id": "gsm8k-341",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p043",
+            "id": "gsm8k-346",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p044",
+            "id": "gsm8k-348",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p045",
+            "id": "gsm8k-367",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p046",
+            "id": "gsm8k-370",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p047",
+            "id": "gsm8k-383",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p048",
+            "id": "gsm8k-394",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p049",
+            "id": "gsm8k-396",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p050",
+            "id": "gsm8k-400",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p051",
+            "id": "gsm8k-410",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p052",
+            "id": "gsm8k-42",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p053",
+            "id": "gsm8k-424",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p054",
+            "id": "gsm8k-425",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p055",
+            "id": "gsm8k-463",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p056",
+            "id": "gsm8k-471",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p057",
+            "id": "gsm8k-520",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p058",
+            "id": "gsm8k-532",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p059",
+            "id": "gsm8k-546",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p060",
+            "id": "gsm8k-558",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p061",
+            "id": "gsm8k-587",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p062",
+            "id": "gsm8k-611",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p063",
+            "id": "gsm8k-627",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p064",
+            "id": "gsm8k-631",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p065",
+            "id": "gsm8k-637",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p066",
+            "id": "gsm8k-681",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p067",
+            "id": "gsm8k-69",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p068",
+            "id": "gsm8k-690",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p069",
+            "id": "gsm8k-707",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p070",
+            "id": "gsm8k-713",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p071",
+            "id": "gsm8k-720",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p072",
+            "id": "gsm8k-741",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p073",
+            "id": "gsm8k-748",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p074",
+            "id": "gsm8k-754",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p075",
+            "id": "gsm8k-772",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p076",
+            "id": "gsm8k-779",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p077",
+            "id": "gsm8k-793",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p078",
+            "id": "gsm8k-807",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p079",
+            "id": "gsm8k-808",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p080",
+            "id": "gsm8k-812",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p081",
+            "id": "gsm8k-82",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p082",
+            "id": "gsm8k-820",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p083",
+            "id": "gsm8k-822",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p084",
+            "id": "gsm8k-827",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p085",
+            "id": "gsm8k-83",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p086",
+            "id": "gsm8k-843",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p087",
+            "id": "gsm8k-858",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p088",
+            "id": "gsm8k-872",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p089",
+            "id": "gsm8k-887",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p090",
+            "id": "gsm8k-895",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p091",
+            "id": "gsm8k-910",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p092",
+            "id": "gsm8k-920",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p093",
+            "id": "gsm8k-923",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p094",
+            "id": "gsm8k-938",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p095",
+            "id": "gsm8k-94",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p096",
+            "id": "gsm8k-940",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p097",
+            "id": "gsm8k-951",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p098",
+            "id": "gsm8k-964",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p099",
+            "id": "gsm8k-992",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p100",
+            "id": "math500-test/algebra/1098.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p101",
+            "id": "math500-test/algebra/1184.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p102",
+            "id": "math500-test/algebra/1214.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p103",
+            "id": "math500-test/algebra/1303.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p104",
+            "id": "math500-test/algebra/1349.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p105",
+            "id": "math500-test/algebra/170.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p106",
+            "id": "math500-test/algebra/1837.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p107",
+            "id": "math500-test/algebra/1842.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p108",
+            "id": "math500-test/algebra/187.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p109",
+            "id": "math500-test/algebra/2023.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p110",
+            "id": "math500-test/algebra/2058.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p111",
+            "id": "math500-test/algebra/2159.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p112",
+            "id": "math500-test/algebra/2253.json",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p113",
+            "id": "math500-test/algebra/2264.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p114",
+            "id": "math500-test/algebra/2391.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p115",
+            "id": "math500-test/algebra/2570.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p116",
+            "id": "math500-test/algebra/291.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p117",
+            "id": "math500-test/algebra/425.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p118",
+            "id": "math500-test/algebra/478.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p119",
+            "id": "math500-test/algebra/518.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p120",
+            "id": "math500-test/algebra/524.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p121",
+            "id": "math500-test/algebra/567.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p122",
+            "id": "math500-test/algebra/733.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p123",
+            "id": "math500-test/algebra/791.json",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p124",
+            "id": "math500-test/algebra/841.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p125",
+            "id": "math500-test/algebra/849.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p126",
+            "id": "math500-test/algebra/907.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p127",
+            "id": "math500-test/counting_and_probability/10.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p128",
+            "id": "math500-test/counting_and_probability/14.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p129",
+            "id": "math500-test/counting_and_probability/199.json",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p130",
+            "id": "math500-test/counting_and_probability/230.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p131",
+            "id": "math500-test/counting_and_probability/731.json",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p132",
+            "id": "math500-test/geometry/172.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p133",
+            "id": "math500-test/geometry/226.json",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p134",
+            "id": "math500-test/geometry/229.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p135",
+            "id": "math500-test/geometry/465.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p136",
+            "id": "math500-test/geometry/483.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p137",
+            "id": "math500-test/geometry/686.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p138",
+            "id": "math500-test/geometry/702.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p139",
+            "id": "math500-test/geometry/947.json",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p140",
+            "id": "math500-test/intermediate_algebra/1168.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p141",
+            "id": "math500-test/intermediate_algebra/121.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p142",
+            "id": "math500-test/intermediate_algebra/1210.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p143",
+            "id": "math500-test/intermediate_algebra/128.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p144",
+            "id": "math500-test/intermediate_algebra/1405.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p145",
+            "id": "math500-test/intermediate_algebra/1572.json",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p146",
+            "id": "math500-test/intermediate_algebra/1791.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p147",
+            "id": "math500-test/intermediate_algebra/183.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p148",
+            "id": "math500-test/intermediate_algebra/2152.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p149",
+            "id": "math500-test/intermediate_algebra/362.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p150",
+            "id": "math500-test/intermediate_algebra/515.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p151",
+            "id": "math500-test/intermediate_algebra/955.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p152",
+            "id": "math500-test/intermediate_algebra/956.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p153",
+            "id": "math500-test/intermediate_algebra/964.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p154",
+            "id": "math500-test/number_theory/1000.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p155",
+            "id": "math500-test/number_theory/1002.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p156",
+            "id": "math500-test/number_theory/1172.json",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p157",
+            "id": "math500-test/number_theory/1201.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p158",
+            "id": "math500-test/number_theory/13.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p159",
+            "id": "math500-test/number_theory/183.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p160",
+            "id": "math500-test/number_theory/255.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p161",
+            "id": "math500-test/number_theory/357.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p162",
+            "id": "math500-test/number_theory/368.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p163",
+            "id": "math500-test/number_theory/427.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p164",
+            "id": "math500-test/number_theory/46.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p165",
+            "id": "math500-test/number_theory/533.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p166",
+            "id": "math500-test/number_theory/691.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p167",
+            "id": "math500-test/number_theory/72.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p168",
+            "id": "math500-test/number_theory/911.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p169",
+            "id": "math500-test/number_theory/914.json",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p170",
+            "id": "math500-test/number_theory/978.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p171",
+            "id": "math500-test/prealgebra/1128.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p172",
+            "id": "math500-test/prealgebra/1233.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p173",
+            "id": "math500-test/prealgebra/1247.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p174",
+            "id": "math500-test/prealgebra/1742.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p175",
+            "id": "math500-test/prealgebra/1804.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p176",
+            "id": "math500-test/prealgebra/1840.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p177",
+            "id": "math500-test/prealgebra/1924.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p178",
+            "id": "math500-test/prealgebra/1930.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p179",
+            "id": "math500-test/prealgebra/1961.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p180",
+            "id": "math500-test/prealgebra/1973.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p181",
+            "id": "math500-test/prealgebra/2037.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p182",
+            "id": "math500-test/prealgebra/2086.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p183",
+            "id": "math500-test/prealgebra/260.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p184",
+            "id": "math500-test/prealgebra/631.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p185",
+            "id": "math500-test/prealgebra/805.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p186",
+            "id": "math500-test/prealgebra/846.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p187",
+            "id": "math500-test/prealgebra/874.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p188",
+            "id": "math500-test/prealgebra/914.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p189",
+            "id": "math500-test/prealgebra/951.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p190",
+            "id": "math500-test/precalculus/1252.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p191",
+            "id": "math500-test/precalculus/1281.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p192",
+            "id": "math500-test/precalculus/1300.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p193",
+            "id": "math500-test/precalculus/190.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p194",
+            "id": "math500-test/precalculus/263.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p195",
+            "id": "math500-test/precalculus/398.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p196",
+            "id": "math500-test/precalculus/499.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p197",
+            "id": "math500-test/precalculus/675.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p198",
+            "id": "math500-test/precalculus/768.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p199",
+            "id": "math500-test/precalculus/902.json",
+            "harbor": 0.0,
+            "step11": false
+          }
+        ]
+      },
+      "gsm8k-step-00100": {
+        "harbor_accuracy": 0.65,
+        "harbor_errored": 0,
+        "step11_accuracy": 0.645,
+        "agree": 189,
+        "problems": 200,
+        "per_task": [
+          {
+            "task": "p000",
+            "id": "gsm8k-10",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p001",
+            "id": "gsm8k-1022",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p002",
+            "id": "gsm8k-1058",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p003",
+            "id": "gsm8k-1069",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p004",
+            "id": "gsm8k-1071",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p005",
+            "id": "gsm8k-1111",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p006",
+            "id": "gsm8k-1112",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p007",
+            "id": "gsm8k-1124",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p008",
+            "id": "gsm8k-1133",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p009",
+            "id": "gsm8k-1145",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p010",
+            "id": "gsm8k-1162",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p011",
+            "id": "gsm8k-1165",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p012",
+            "id": "gsm8k-1166",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p013",
+            "id": "gsm8k-117",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p014",
+            "id": "gsm8k-1172",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p015",
+            "id": "gsm8k-118",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p016",
+            "id": "gsm8k-1183",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p017",
+            "id": "gsm8k-1199",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p018",
+            "id": "gsm8k-1227",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p019",
+            "id": "gsm8k-1237",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p020",
+            "id": "gsm8k-1254",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p021",
+            "id": "gsm8k-1255",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p022",
+            "id": "gsm8k-126",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p023",
+            "id": "gsm8k-1268",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p024",
+            "id": "gsm8k-1273",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p025",
+            "id": "gsm8k-15",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p026",
+            "id": "gsm8k-155",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p027",
+            "id": "gsm8k-16",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p028",
+            "id": "gsm8k-163",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p029",
+            "id": "gsm8k-186",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p030",
+            "id": "gsm8k-188",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p031",
+            "id": "gsm8k-213",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p032",
+            "id": "gsm8k-22",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p033",
+            "id": "gsm8k-250",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p034",
+            "id": "gsm8k-257",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p035",
+            "id": "gsm8k-260",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p036",
+            "id": "gsm8k-273",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p037",
+            "id": "gsm8k-289",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p038",
+            "id": "gsm8k-290",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p039",
+            "id": "gsm8k-291",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p040",
+            "id": "gsm8k-319",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p041",
+            "id": "gsm8k-330",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p042",
+            "id": "gsm8k-341",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p043",
+            "id": "gsm8k-346",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p044",
+            "id": "gsm8k-348",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p045",
+            "id": "gsm8k-367",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p046",
+            "id": "gsm8k-370",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p047",
+            "id": "gsm8k-383",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p048",
+            "id": "gsm8k-394",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p049",
+            "id": "gsm8k-396",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p050",
+            "id": "gsm8k-400",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p051",
+            "id": "gsm8k-410",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p052",
+            "id": "gsm8k-42",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p053",
+            "id": "gsm8k-424",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p054",
+            "id": "gsm8k-425",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p055",
+            "id": "gsm8k-463",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p056",
+            "id": "gsm8k-471",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p057",
+            "id": "gsm8k-520",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p058",
+            "id": "gsm8k-532",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p059",
+            "id": "gsm8k-546",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p060",
+            "id": "gsm8k-558",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p061",
+            "id": "gsm8k-587",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p062",
+            "id": "gsm8k-611",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p063",
+            "id": "gsm8k-627",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p064",
+            "id": "gsm8k-631",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p065",
+            "id": "gsm8k-637",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p066",
+            "id": "gsm8k-681",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p067",
+            "id": "gsm8k-69",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p068",
+            "id": "gsm8k-690",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p069",
+            "id": "gsm8k-707",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p070",
+            "id": "gsm8k-713",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p071",
+            "id": "gsm8k-720",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p072",
+            "id": "gsm8k-741",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p073",
+            "id": "gsm8k-748",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p074",
+            "id": "gsm8k-754",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p075",
+            "id": "gsm8k-772",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p076",
+            "id": "gsm8k-779",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p077",
+            "id": "gsm8k-793",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p078",
+            "id": "gsm8k-807",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p079",
+            "id": "gsm8k-808",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p080",
+            "id": "gsm8k-812",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p081",
+            "id": "gsm8k-82",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p082",
+            "id": "gsm8k-820",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p083",
+            "id": "gsm8k-822",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p084",
+            "id": "gsm8k-827",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p085",
+            "id": "gsm8k-83",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p086",
+            "id": "gsm8k-843",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p087",
+            "id": "gsm8k-858",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p088",
+            "id": "gsm8k-872",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p089",
+            "id": "gsm8k-887",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p090",
+            "id": "gsm8k-895",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p091",
+            "id": "gsm8k-910",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p092",
+            "id": "gsm8k-920",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p093",
+            "id": "gsm8k-923",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p094",
+            "id": "gsm8k-938",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p095",
+            "id": "gsm8k-94",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p096",
+            "id": "gsm8k-940",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p097",
+            "id": "gsm8k-951",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p098",
+            "id": "gsm8k-964",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p099",
+            "id": "gsm8k-992",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p100",
+            "id": "math500-test/algebra/1098.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p101",
+            "id": "math500-test/algebra/1184.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p102",
+            "id": "math500-test/algebra/1214.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p103",
+            "id": "math500-test/algebra/1303.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p104",
+            "id": "math500-test/algebra/1349.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p105",
+            "id": "math500-test/algebra/170.json",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p106",
+            "id": "math500-test/algebra/1837.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p107",
+            "id": "math500-test/algebra/1842.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p108",
+            "id": "math500-test/algebra/187.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p109",
+            "id": "math500-test/algebra/2023.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p110",
+            "id": "math500-test/algebra/2058.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p111",
+            "id": "math500-test/algebra/2159.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p112",
+            "id": "math500-test/algebra/2253.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p113",
+            "id": "math500-test/algebra/2264.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p114",
+            "id": "math500-test/algebra/2391.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p115",
+            "id": "math500-test/algebra/2570.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p116",
+            "id": "math500-test/algebra/291.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p117",
+            "id": "math500-test/algebra/425.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p118",
+            "id": "math500-test/algebra/478.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p119",
+            "id": "math500-test/algebra/518.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p120",
+            "id": "math500-test/algebra/524.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p121",
+            "id": "math500-test/algebra/567.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p122",
+            "id": "math500-test/algebra/733.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p123",
+            "id": "math500-test/algebra/791.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p124",
+            "id": "math500-test/algebra/841.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p125",
+            "id": "math500-test/algebra/849.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p126",
+            "id": "math500-test/algebra/907.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p127",
+            "id": "math500-test/counting_and_probability/10.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p128",
+            "id": "math500-test/counting_and_probability/14.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p129",
+            "id": "math500-test/counting_and_probability/199.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p130",
+            "id": "math500-test/counting_and_probability/230.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p131",
+            "id": "math500-test/counting_and_probability/731.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p132",
+            "id": "math500-test/geometry/172.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p133",
+            "id": "math500-test/geometry/226.json",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p134",
+            "id": "math500-test/geometry/229.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p135",
+            "id": "math500-test/geometry/465.json",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p136",
+            "id": "math500-test/geometry/483.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p137",
+            "id": "math500-test/geometry/686.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p138",
+            "id": "math500-test/geometry/702.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p139",
+            "id": "math500-test/geometry/947.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p140",
+            "id": "math500-test/intermediate_algebra/1168.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p141",
+            "id": "math500-test/intermediate_algebra/121.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p142",
+            "id": "math500-test/intermediate_algebra/1210.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p143",
+            "id": "math500-test/intermediate_algebra/128.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p144",
+            "id": "math500-test/intermediate_algebra/1405.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p145",
+            "id": "math500-test/intermediate_algebra/1572.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p146",
+            "id": "math500-test/intermediate_algebra/1791.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p147",
+            "id": "math500-test/intermediate_algebra/183.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p148",
+            "id": "math500-test/intermediate_algebra/2152.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p149",
+            "id": "math500-test/intermediate_algebra/362.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p150",
+            "id": "math500-test/intermediate_algebra/515.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p151",
+            "id": "math500-test/intermediate_algebra/955.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p152",
+            "id": "math500-test/intermediate_algebra/956.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p153",
+            "id": "math500-test/intermediate_algebra/964.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p154",
+            "id": "math500-test/number_theory/1000.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p155",
+            "id": "math500-test/number_theory/1002.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p156",
+            "id": "math500-test/number_theory/1172.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p157",
+            "id": "math500-test/number_theory/1201.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p158",
+            "id": "math500-test/number_theory/13.json",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p159",
+            "id": "math500-test/number_theory/183.json",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p160",
+            "id": "math500-test/number_theory/255.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p161",
+            "id": "math500-test/number_theory/357.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p162",
+            "id": "math500-test/number_theory/368.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p163",
+            "id": "math500-test/number_theory/427.json",
+            "harbor": 0.0,
+            "step11": true
+          },
+          {
+            "task": "p164",
+            "id": "math500-test/number_theory/46.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p165",
+            "id": "math500-test/number_theory/533.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p166",
+            "id": "math500-test/number_theory/691.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p167",
+            "id": "math500-test/number_theory/72.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p168",
+            "id": "math500-test/number_theory/911.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p169",
+            "id": "math500-test/number_theory/914.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p170",
+            "id": "math500-test/number_theory/978.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p171",
+            "id": "math500-test/prealgebra/1128.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p172",
+            "id": "math500-test/prealgebra/1233.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p173",
+            "id": "math500-test/prealgebra/1247.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p174",
+            "id": "math500-test/prealgebra/1742.json",
+            "harbor": 1.0,
+            "step11": false
+          },
+          {
+            "task": "p175",
+            "id": "math500-test/prealgebra/1804.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p176",
+            "id": "math500-test/prealgebra/1840.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p177",
+            "id": "math500-test/prealgebra/1924.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p178",
+            "id": "math500-test/prealgebra/1930.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p179",
+            "id": "math500-test/prealgebra/1961.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p180",
+            "id": "math500-test/prealgebra/1973.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p181",
+            "id": "math500-test/prealgebra/2037.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p182",
+            "id": "math500-test/prealgebra/2086.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p183",
+            "id": "math500-test/prealgebra/260.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p184",
+            "id": "math500-test/prealgebra/631.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p185",
+            "id": "math500-test/prealgebra/805.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p186",
+            "id": "math500-test/prealgebra/846.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p187",
+            "id": "math500-test/prealgebra/874.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p188",
+            "id": "math500-test/prealgebra/914.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p189",
+            "id": "math500-test/prealgebra/951.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p190",
+            "id": "math500-test/precalculus/1252.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p191",
+            "id": "math500-test/precalculus/1281.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p192",
+            "id": "math500-test/precalculus/1300.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p193",
+            "id": "math500-test/precalculus/190.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p194",
+            "id": "math500-test/precalculus/263.json",
+            "harbor": 1.0,
+            "step11": true
+          },
+          {
+            "task": "p195",
+            "id": "math500-test/precalculus/398.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p196",
+            "id": "math500-test/precalculus/499.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p197",
+            "id": "math500-test/precalculus/675.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p198",
+            "id": "math500-test/precalculus/768.json",
+            "harbor": 0.0,
+            "step11": false
+          },
+          {
+            "task": "p199",
+            "id": "math500-test/precalculus/902.json",
+            "harbor": 0.0,
+            "step11": false
+          }
+        ]
+      }
+    },
+    "harbor_agent": "solution.harbor_agent:OneShotAgent",
+    "config": {
+      "models": {
+        "base": "Qwen/Qwen3-1.7B-Base",
+        "base_revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+        "teacher": "Qwen/Qwen3-8B",
+        "teacher_revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "data": {
+        "seed": 0,
+        "countdown": "Jiayi-Pan/Countdown-Tasks-3to4",
+        "countdown_revision": "408f70d177020686d34a56bba5952feb45aaaee4",
+        "countdown_rows": 10000,
+        "gsm8k": "openai/gsm8k",
+        "gsm8k_revision": "740312add88f781978c0658806c59bc2815b9866"
+      },
+      "lora": {
+        "rank": 32,
+        "alpha": 64
+      },
+      "grpo": {
+        "prompts_per_rollout": 32,
+        "generations": 8,
+        "updates_per_rollout": 4,
+        "micro_batch": 4,
+        "max_completion_length": 1024,
+        "max_prompt_length": 512,
+        "temperature": 1.0,
+        "lr": 2e-05,
+        "scheduler": "constant",
+        "beta": 0.0,
+        "loss_type": "grpo",
+        "scale_rewards": "group",
+        "epsilon": 0.2,
+        "epsilon_high": 0.2,
+        "format_weight": 0.1,
+        "vllm_gpu_memory": 0.35,
+        "save_steps": 20,
+        "logging_steps": 1,
+        "sample_every": 50,
+        "snapshot_steps": []
+      },
+      "runs": {
+        "countdown": {
+          "prompts_per_rollout": 32,
+          "generations": 8,
+          "updates_per_rollout": 4,
+          "micro_batch": 4,
+          "max_completion_length": 1024,
+          "max_prompt_length": 512,
+          "temperature": 1.0,
+          "lr": 2e-05,
+          "scheduler": "constant",
+          "beta": 0.0,
+          "loss_type": "grpo",
+          "scale_rewards": "group",
+          "epsilon": 0.2,
+          "epsilon_high": 0.2,
+          "format_weight": 0.1,
+          "vllm_gpu_memory": 0.35,
+          "save_steps": 20,
+          "logging_steps": 1,
+          "sample_every": 50,
+          "snapshot_steps": [],
+          "task": "countdown",
+          "start": "base",
+          "steps": 200
+        },
+        "gsm8k": {
+          "prompts_per_rollout": 32,
+          "generations": 8,
+          "updates_per_rollout": 4,
+          "micro_batch": 4,
+          "max_completion_length": 1024,
+          "max_prompt_length": 512,
+          "temperature": 1.0,
+          "lr": 2e-05,
+          "scheduler": "constant",
+          "beta": 0.0,
+          "loss_type": "grpo",
+          "scale_rewards": "group",
+          "epsilon": 0.2,
+          "epsilon_high": 0.2,
+          "format_weight": 0.1,
+          "vllm_gpu_memory": 0.35,
+          "save_steps": 20,
+          "logging_steps": 1,
+          "sample_every": 50,
+          "snapshot_steps": [
+            100
+          ],
+          "task": "gsm8k",
+          "start": "base",
+          "steps": 200
+        },
+        "gsm8k_fixed": {
+          "prompts_per_rollout": 32,
+          "generations": 8,
+          "updates_per_rollout": 4,
+          "micro_batch": 4,
+          "max_completion_length": 1024,
+          "max_prompt_length": 512,
+          "temperature": 1.0,
+          "lr": 2e-05,
+          "scheduler": "constant",
+          "beta": 0.0,
+          "loss_type": "dr_grpo",
+          "scale_rewards": "none",
+          "epsilon": 0.2,
+          "epsilon_high": 0.28,
+          "format_weight": 0.1,
+          "vllm_gpu_memory": 0.35,
+          "save_steps": 20,
+          "logging_steps": 1,
+          "sample_every": 50,
+          "snapshot_steps": [],
+          "task": "gsm8k",
+          "start": "base",
+          "steps": 200
+        },
+        "distill_rl": {
+          "prompts_per_rollout": 32,
+          "generations": 8,
+          "updates_per_rollout": 4,
+          "micro_batch": 4,
+          "max_completion_length": 1024,
+          "max_prompt_length": 512,
+          "temperature": 1.0,
+          "lr": 2e-05,
+          "scheduler": "constant",
+          "beta": 0.0,
+          "loss_type": "grpo",
+          "scale_rewards": "group",
+          "epsilon": 0.2,
+          "epsilon_high": 0.2,
+          "format_weight": 0.1,
+          "vllm_gpu_memory": 0.35,
+          "save_steps": 20,
+          "logging_steps": 1,
+          "sample_every": 50,
+          "snapshot_steps": [],
+          "task": "gsm8k",
+          "start": "distill",
+          "steps": 100
+        }
+      },
+      "traces": {
+        "teacher_prompts": 3000,
+        "keep": 1500,
+        "min_keep": 800,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "max_tokens": 1536,
+        "vllm_gpu_memory": 0.85,
+        "max_model_len": 2048,
+        "s1k": "simplescaling/s1K-1.1",
+        "s1k_revision": "96c411f1fe4c49d20f0e2a1565f61e1a28b0b84d"
+      },
+      "sft": {
+        "epochs": 3,
+        "lr": 0.0001,
+        "batch_size": 16,
+        "micro_batch": 4,
+        "max_length": 1536,
+        "warmup": 0.03,
+        "scheduler": "cosine",
+        "save_steps": 50,
+        "logging_steps": 5
+      },
+      "eval": {
+        "max_tokens": 1024,
+        "max_model_len": 2048,
+        "vllm_gpu_memory": 0.85,
+        "samples": 64,
+        "sample_temperature": 0.6,
+        "sample_top_p": 0.95
+      },
+      "harbor": {
+        "concurrency": 8,
+        "port": 8000,
+        "vllm_gpu_memory": 0.85
+      },
+      "smoke": false
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T22:26:32+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 12,
+      "ram_gib": 83.5,
+      "nvidia_gpus": [
+        "NVIDIA A100-SXM4-40GB, 40960 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "710d09f523cb8f80dd9ba87560f9ab4ffb2cfe44",
+    "packages": {
+      "accelerate": "1.16.0",
+      "agent-detector": "2.0.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anthropic": "2.25.0",
+      "anyio": "4.17.0",
+      "apache-tvm-ffi": "0.1.11",
+      "astor": "0.8.1",
+      "attrs": "26.2.0",
+      "blake3": "1.0.12",
+      "cachetools": "8.0.5",
+      "cbor2": "6.4.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "compressed-tensors": "0.20.1",
+      "contourpy": "1.4.0",
+      "cryptography": "51.0.1",
+      "cuda-bindings": "13.5.1",
+      "cuda-core": "1.3.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-python": "13.5.1",
+      "cuda-tile": "1.9.0",
+      "cuda-toolkit": "13.0.3.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "depyf": "0.20.0",
+      "detect-installer": "0.2.1",
+      "dill": "0.4.1",
+      "dnspython": "2.9.2",
+      "docstring-parser": "0.18.0",
+      "einops": "0.8.2",
+      "email-validator": "2.4.0",
+      "fastapi": "0.136.3",
+      "fastapi-cli": "0.0.35",
+      "fastapi-cloud-cli": "0.29.3",
+      "fastar": "0.12.0",
+      "fastsafetensors": "0.5.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flashinfer-python": "0.7.6.post1",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "googleapis-common-protos": "1.76.0",
+      "grpcio": "1.86.1",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.4",
+      "httptools": "0.9.0",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.9.0",
+      "humming-kernels": "0.1.20",
+      "idna": "3.22",
+      "ijson": "3.6.0",
+      "iniconfig": "2.3.1",
+      "instanttensor": "0.2.3",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "lark": "1.2.2",
+      "llguidance": "1.7.6",
+      "llvmlite": "0.47.0",
+      "loguru": "0.8.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mcp": "2.4.1",
+      "mcp-types": "2.4.1",
+      "mdurl": "0.1.2",
+      "mistral-common": "2.0.0rc1",
+      "ml-dtypes": "0.7.0",
+      "model-hosting-container-standards": "0.1.17",
+      "mpmath": "1.3.0",
+      "msgspec": "0.23.0",
+      "multidict": "7.3.0",
+      "multiprocess": "0.70.19",
+      "nccl-extensions": "0.3.0",
+      "nccl4py": "0.7.0",
+      "networkx": "3.7",
+      "ninja": "1.13.2",
+      "numba": "0.65.0",
+      "numpy": "2.4.6",
+      "nvidia-cublas": "13.1.1.3",
+      "nvidia-cuda-cccl": "13.0.85",
+      "nvidia-cuda-crt": "13.0.88",
+      "nvidia-cuda-cupti": "13.0.85",
+      "nvidia-cuda-nvcc": "13.0.88",
+      "nvidia-cuda-nvrtc": "13.0.88",
+      "nvidia-cuda-runtime": "13.0.96",
+      "nvidia-cudnn-cu13": "9.24.0.43",
+      "nvidia-cudnn-frontend": "1.35.1",
+      "nvidia-cufft": "12.0.0.61",
+      "nvidia-cufile": "1.15.1.6",
+      "nvidia-curand": "10.4.0.35",
+      "nvidia-cusolver": "12.0.4.66",
+      "nvidia-cusparse": "12.6.3.3",
+      "nvidia-cusparselt-cu13": "0.8.1",
+      "nvidia-cutlass-dsl": "4.8.0",
+      "nvidia-cutlass-dsl-libs-base": "4.8.0",
+      "nvidia-cutlass-dsl-libs-core": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu12": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu13": "4.8.0",
+      "nvidia-ml-py": "13.620.70",
+      "nvidia-nccl-cu13": "2.30.7",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.4.5",
+      "nvidia-nvtx": "13.0.85",
+      "nvidia-nvvm": "13.0.88",
+      "nvtx": "0.2.15",
+      "openai": "3.77.0",
+      "opencv-python-headless": "5.1.0.95",
+      "opentelemetry-api": "1.46.2",
+      "opentelemetry-exporter-http-transport": "0.67b2",
+      "opentelemetry-exporter-otlp": "1.46.2",
+      "opentelemetry-exporter-otlp-common": "0.67b2",
+      "opentelemetry-exporter-otlp-proto-common": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-grpc": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-http": "1.46.2",
+      "opentelemetry-proto": "1.46.2",
+      "opentelemetry-sdk": "1.46.2",
+      "opentelemetry-semantic-conventions": "0.67b2",
+      "opentelemetry-semantic-conventions-ai": "0.5.1",
+      "orjson": "3.13.0",
+      "oss-harmony": "0.0.12",
+      "outlines-core": "0.2.14",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "partial-json-parser": "0.2.1.1.post7",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "portalocker": "4.5.0",
+      "prometheus-client": "0.27.0",
+      "prometheus-fastapi-instrumentator": "8.1.1",
+      "propcache": "0.5.4",
+      "protobuf": "7.36.1",
+      "psutil": "7.2.2",
+      "py-cpuinfo": "9.0.0",
+      "pyarrow": "27.0.0",
+      "pybase64": "1.6.0",
+      "pycountry": "26.2.16",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-extra-types": "2.11.1",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyjwt": "2.15.1",
+      "pynvvideocodec": "3.0.0",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.5",
+      "python-json-logger": "4.2.0",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "pyzmq": "27.3.0",
+      "quack-kernels": "0.6.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rich-toolkit": "0.20.6",
+      "rignore": "0.8.1",
+      "rpds-py": "2026.12.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "sentry-sdk": "3.1.0",
+      "setproctitle": "1.3.8",
+      "setuptools": "80.10.2",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "sniffio": "1.3.1",
+      "sse-starlette": "5.0.1",
+      "starlette": "1.11.2",
+      "supervisor": "4.3.0",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tiktoken": "0.14.0",
+      "tilelang": "0.1.12",
+      "tokenizers": "0.23.3",
+      "tokenspeed-mla": "2.0.3",
+      "tokenspeed-triton": "3.9.10.post20261216",
+      "tomlkit": "0.15.3",
+      "torch": "2.14.0",
+      "torch-c-dlpack-ext": "0.1.5",
+      "torchaudio": "2.11.1",
+      "torchcodec": "1.0.0",
+      "torchvision": "0.29.2",
+      "tqdm": "4.70.2",
+      "transformers": "5.25.1",
+      "triton": "3.8.0",
+      "trl": "1.20.0",
+      "truststore": "0.10.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "uvloop": "0.24.0",
+      "vllm": "0.35.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4",
+      "xgrammar": "0.2.9",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1",
+      "z3-solver": "4.15.4.0"
+    }
+  }
+}

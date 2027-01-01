@@ -36,11 +36,14 @@ def load_policy(checkpoint: Path, device: str | None = None):
     return policy, pre, post
 
 
-def make_predict(policy, pre, post):
+def make_predict(policy, pre, post, task: str | None = None):
     """A function from the list of raw observations so far to the policy's next chunk, (T, 2).
 
     ACT looks at the newest observation and returns `chunk_size` actions. Diffusion Policy
     looks at the last `n_obs_steps` observations and returns `n_action_steps` actions.
+    A language-conditioned policy (SmolVLA in Tier 1) also needs the instruction: `task` is
+    added to every observation under the key "task", as a batch of one, which is where
+    lerobot-eval puts it and where the policy's preprocessor looks for it.
     """
     from lerobot.envs.utils import preprocess_observation
     from lerobot.utils.constants import OBS_STATE
@@ -49,9 +52,15 @@ def make_predict(policy, pre, post):
     window = ObsHistory(n_obs)
     is_diffusion = policy.config.type == "diffusion"
 
+    def observe(raw: dict) -> dict:
+        obs = preprocess_observation(raw)
+        if task is not None:
+            obs["task"] = [task]
+        return obs
+
     @torch.no_grad()
     def predict(history: list) -> np.ndarray:
-        frames = [pre(preprocess_observation(o)) for o in window.take(history)]
+        frames = [pre(observe(o)) for o in window.take(history)]
         if is_diffusion:
             batch = {OBS_STATE: torch.stack([f[OBS_STATE] for f in frames], dim=1)}
             # (batch, n_obs, channels, height, width), one entry per camera in `image_features`.

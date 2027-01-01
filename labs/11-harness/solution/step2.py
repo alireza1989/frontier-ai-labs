@@ -2,9 +2,9 @@
 
 Run with ./run.sh step2 --yes   (paid: 6 runs of 30 dev tasks)
 
-Status: not run yet. The two settings are the tasks' own memory limit (2,048 MB) and half of it.
-The noise band at each setting is the spread of the three runs; it is written in points before
-any change. Needs FLAB_API_MODEL.
+Status: ran on 30 December 2026 with claude-haiku-5-5 (results/step2_noise.json). The two settings
+are the tasks' own memory limit (2,048 MB) and half of it. The noise band at each setting is the
+spread of the three runs; it is written in points before any change. Needs FLAB_API_MODEL.
 """
 
 from __future__ import annotations

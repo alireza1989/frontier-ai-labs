@@ -83,15 +83,15 @@ def eval_loss(model, tokens: np.ndarray, block: int, max_tokens: int, batch: int
 # ---- tokenizer and token files -------------------------------------------------------------
 
 
-def train_tokenizer(texts: Iterator[str], path: Path) -> None:
-    """A byte-level BPE (the GPT-2 kind) with VOCAB tokens, trained on `texts`."""
+def train_tokenizer(texts: Iterator[str], path: Path, vocab: int = VOCAB) -> None:
+    """A byte-level BPE (the GPT-2 kind) with `vocab` tokens, trained on `texts`."""
     from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
 
     tok = Tokenizer(models.BPE())
     tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     tok.decoder = decoders.ByteLevel()
     trainer = trainers.BpeTrainer(
-        vocab_size=VOCAB,
+        vocab_size=vocab,
         special_tokens=[EOT],
         initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
         show_progress=False,

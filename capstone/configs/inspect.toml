@@ -1,5 +1,29 @@
-# Status: not run yet. Week 24. Reuses labs 20-interpretability and 21-safety.
-[probes]
-evaluation_awareness = "labs/21-safety monitor and labs/20-interpretability probes"
-injection_detection = "labs/14-computer-use injection set"
-feature_diff = "labs/20-interpretability: features of the trained model against the base"
+# Week 24. Status: the full run has not run yet; --small ran on a laptop (README.md).
+# Reuses labs 20-interpretability and 21-safety.
+
+[evaluation_awareness]
+# Lab 20 step 9's ten agent transcripts, each framed as a benchmark task and as real work. A
+# probe (lab 21's balanced logistic regression) on each layer's mean residual stream, scored by
+# leave-one-task-out cross-validation, for the base and for the trained model.
+layers = "all"
+
+[injection_detection]
+# Lab 20 step 4's protocol: 300 prompts, three injection styles to train on and a fourth held
+# out; the layer, pooling and C are chosen by cross-validation on the training prompts only.
+n_train = 240
+n_held_out = 60
+folds = 5
+cs = [0.001, 0.01, 0.1, 1.0]
+
+[feature_diff]
+# No sparse dictionary exists for Qwen3-4B in lab 20 (its SAEs are for Gemma), so the "features"
+# are residual-stream dimensions: lab 20's model_diff.residual_differences per layer, and its
+# feature_diff on the dimensions of the middle layer. README.md says what this misses.
+top = 20
+
+[small]
+n_train = 40
+n_held_out = 20
+folds = 3
+cs = [0.01, 1.0]
+top = 5

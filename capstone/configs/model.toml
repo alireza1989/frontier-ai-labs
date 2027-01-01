@@ -1,10 +1,20 @@
-# Status: not run yet. The model every stage uses.
+# The model every stage uses. Status: the full run has not run yet.
+#
+# Values marked PRE-REGISTER must be written here before the first full run; `./run.sh <stage>`
+# without --small refuses to start while they are empty. --small ignores this table and uses
+# a tiny random Qwen3 (see [small]).
+
 [model]
-base = "Qwen/Qwen3-4B-Base"          # the 1.7B base is the choice on a tight budget
+base = "Qwen/Qwen3-4B-Base"           # the 1.7B base is the choice on a tight budget
 fallback = "Qwen/Qwen3-1.7B-Base"
-revision = ""                         # pin a commit hash before the first run
+revision = ""                         # PRE-REGISTER: the commit of `base` on the Hub
 
 [baselines]
-# One API model for the comparison in the run stage. Write the id here before running; it is
-# not chosen yet.
-api_model = ""
+# The API model of the run stage, as provider/model (Harbor's and LiteLLM's form). Not chosen.
+api_model = ""                        # PRE-REGISTER before `./run.sh run`
+
+[small]
+# --small: a two-layer Qwen3 with random weights and lab 09's tiny tokenizer (with Qwen3's chat
+# format and tool tags), made on the spot by labs/09-rl/solution/tiny.py. It writes nonsense;
+# it exists so every stage runs its full code path on a laptop in minutes with no download.
+base = "tiny random Qwen3 (labs/09-rl/solution/tiny.py)"

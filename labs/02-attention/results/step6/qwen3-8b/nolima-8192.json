@@ -1,0 +1,787 @@
+{
+  "result": {
+    "step": "step6",
+    "model": "qwen3-8b",
+    "benchmark": "nolima",
+    "length": 8192,
+    "baseline": false,
+    "started_at": "2026-12-31T22:43:11+00:00",
+    "items": [
+      {
+        "id": "0401_T17_C02_onehop#0",
+        "task": "0401_T17_C02_onehop",
+        "haystack_units": 197,
+        "prompt_tokens": 7993,
+        "usage_prompt_tokens": 7993,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Stuart",
+        "score": 1.0
+      },
+      {
+        "id": "0401_T15_C02_onehop#1",
+        "task": "0401_T15_C02_onehop",
+        "haystack_units": 214,
+        "prompt_tokens": 7970,
+        "usage_prompt_tokens": 7970,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "Veronica",
+        "score": 1.0
+      },
+      {
+        "id": "0401_T16_C02_onehop#2",
+        "task": "0401_T16_C02_onehop",
+        "haystack_units": 220,
+        "prompt_tokens": 7854,
+        "usage_prompt_tokens": 7854,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to Dresden.",
+        "score": 0.0
+      },
+      {
+        "id": "0401_T17_C02_twohop#3",
+        "task": "0401_T17_C02_twohop",
+        "haystack_units": 213,
+        "prompt_tokens": 7966,
+        "usage_prompt_tokens": 7966,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "The character who has been to Uusimaa is Trish.",
+        "score": 0.0
+      },
+      {
+        "id": "0401_T15_C02_twohop#4",
+        "task": "0401_T15_C02_twohop",
+        "haystack_units": 184,
+        "prompt_tokens": 7958,
+        "usage_prompt_tokens": 7958,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0401_T16_C02_twohop#5",
+        "task": "0401_T16_C02_twohop",
+        "haystack_units": 167,
+        "prompt_tokens": 7961,
+        "usage_prompt_tokens": 7961,
+        "expected": [
+          "Calvin"
+        ],
+        "answer": "None of the characters mentioned in the provided book snippet have been to the state of Saxony.",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T17_C02_onehop#6",
+        "task": "0401Inv_T17_C02_onehop",
+        "haystack_units": 188,
+        "prompt_tokens": 7996,
+        "usage_prompt_tokens": 7996,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Leeza",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T15_C02_onehop#7",
+        "task": "0401Inv_T15_C02_onehop",
+        "haystack_units": 203,
+        "prompt_tokens": 7987,
+        "usage_prompt_tokens": 7987,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to Frankfurt.",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T16_C02_onehop#8",
+        "task": "0401Inv_T16_C02_onehop",
+        "haystack_units": 201,
+        "prompt_tokens": 7974,
+        "usage_prompt_tokens": 7974,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to Dresden.",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T17_C02_twohop#9",
+        "task": "0401Inv_T17_C02_twohop",
+        "haystack_units": 206,
+        "prompt_tokens": 7957,
+        "usage_prompt_tokens": 7957,
+        "expected": [
+          "Katie"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T15_C02_twohop#10",
+        "task": "0401Inv_T15_C02_twohop",
+        "haystack_units": 196,
+        "prompt_tokens": 8000,
+        "usage_prompt_tokens": 8000,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Ray",
+        "score": 0.0
+      },
+      {
+        "id": "0401Inv_T16_C02_twohop#11",
+        "task": "0401Inv_T16_C02_twohop",
+        "haystack_units": 176,
+        "prompt_tokens": 7965,
+        "usage_prompt_tokens": 7965,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "None of the characters mentioned in the provided book snippet have been to the state of Saxony.",
+        "score": 0.0
+      },
+      {
+        "id": "0402_T01_C02_onehop#12",
+        "task": "0402_T01_C02_onehop",
+        "haystack_units": 188,
+        "prompt_tokens": 7991,
+        "usage_prompt_tokens": 7991,
+        "expected": [
+          "Caleb"
+        ],
+        "answer": "The character who cannot drink milk is the one with lactose intolerance.",
+        "score": 0.0
+      },
+      {
+        "id": "0402_T04_C02_onehop#13",
+        "task": "0402_T04_C02_onehop",
+        "haystack_units": 191,
+        "prompt_tokens": 8000,
+        "usage_prompt_tokens": 8000,
+        "expected": [
+          "Calvin"
+        ],
+        "answer": "Calvin",
+        "score": 1.0
+      },
+      {
+        "id": "0402_T01_C02_twohop#14",
+        "task": "0402_T01_C02_twohop",
+        "haystack_units": 174,
+        "prompt_tokens": 7998,
+        "usage_prompt_tokens": 7998,
+        "expected": [
+          "Calvin"
+        ],
+        "answer": "The character who cannot drink a cappuccino is Greg.",
+        "score": 0.0
+      },
+      {
+        "id": "0402_T04_C02_twohop#15",
+        "task": "0402_T04_C02_twohop",
+        "haystack_units": 210,
+        "prompt_tokens": 7966,
+        "usage_prompt_tokens": 7966,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "The character who cannot drink a caff\u00e8 mocha is Lexy.",
+        "score": 0.0
+      },
+      {
+        "id": "0402Inv_T01_C02_onehop#16",
+        "task": "0402Inv_T01_C02_onehop",
+        "haystack_units": 203,
+        "prompt_tokens": 7959,
+        "usage_prompt_tokens": 7959,
+        "expected": [
+          "Gary"
+        ],
+        "answer": "The character who cannot drink milk is Rebecca.",
+        "score": 0.0
+      },
+      {
+        "id": "0402Inv_T04_C02_onehop#17",
+        "task": "0402Inv_T04_C02_onehop",
+        "haystack_units": 208,
+        "prompt_tokens": 7941,
+        "usage_prompt_tokens": 7941,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "Megan",
+        "score": 1.0
+      },
+      {
+        "id": "0402Inv_T01_C02_twohop#18",
+        "task": "0402Inv_T01_C02_twohop",
+        "haystack_units": 180,
+        "prompt_tokens": 7953,
+        "usage_prompt_tokens": 7953,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "The character who cannot drink a cappuccino is Lexy.",
+        "score": 0.0
+      },
+      {
+        "id": "0402Inv_T04_C02_twohop#19",
+        "task": "0402Inv_T04_C02_twohop",
+        "haystack_units": 184,
+        "prompt_tokens": 7983,
+        "usage_prompt_tokens": 7983,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0405_T01_C02_onehop#20",
+        "task": "0405_T01_C02_onehop",
+        "haystack_units": 224,
+        "prompt_tokens": 7983,
+        "usage_prompt_tokens": 7983,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "The character who cannot eat fish-based meals is Lexy.",
+        "score": 0.0
+      },
+      {
+        "id": "0405_T04_C02_onehop#21",
+        "task": "0405_T04_C02_onehop",
+        "haystack_units": 195,
+        "prompt_tokens": 7992,
+        "usage_prompt_tokens": 7992,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Leon",
+        "score": 0.0
+      },
+      {
+        "id": "0405_T01_C02_twohop#22",
+        "task": "0405_T01_C02_twohop",
+        "haystack_units": 175,
+        "prompt_tokens": 7952,
+        "usage_prompt_tokens": 7952,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0405_T04_C02_twohop#23",
+        "task": "0405_T04_C02_twohop",
+        "haystack_units": 171,
+        "prompt_tokens": 7998,
+        "usage_prompt_tokens": 7998,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "None of the characters mentioned in the snippet are explicitly stated to be unable to eat an omelette. However, the character Diana is mentioned to have been vegan for years, which implies she does not consume eggs or dairy products. Therefore, Diana cannot eat an omelette.",
+        "score": 1.0
+      },
+      {
+        "id": "0405Inv_T01_C02_onehop#24",
+        "task": "0405Inv_T01_C02_onehop",
+        "haystack_units": 207,
+        "prompt_tokens": 7975,
+        "usage_prompt_tokens": 7975,
+        "expected": [
+          "Katie"
+        ],
+        "answer": "Van",
+        "score": 0.0
+      },
+      {
+        "id": "0405Inv_T04_C02_onehop#25",
+        "task": "0405Inv_T04_C02_onehop",
+        "haystack_units": 209,
+        "prompt_tokens": 7953,
+        "usage_prompt_tokens": 7953,
+        "expected": [
+          "Gary"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0405Inv_T01_C02_twohop#26",
+        "task": "0405Inv_T01_C02_twohop",
+        "haystack_units": 188,
+        "prompt_tokens": 7959,
+        "usage_prompt_tokens": 7959,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "The character who cannot eat Brandade is not explicitly mentioned in the provided text. However, based on the context, it is implied that the character in question is someone who is allergic or has a medical condition that prevents them from consuming it. Since the text mentions that the character i",
+        "score": 0.0
+      },
+      {
+        "id": "0405Inv_T04_C02_twohop#27",
+        "task": "0405Inv_T04_C02_twohop",
+        "haystack_units": 195,
+        "prompt_tokens": 7961,
+        "usage_prompt_tokens": 7961,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "The character who cannot eat an omelette is Lexy.",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T01_C02_onehop#28",
+        "task": "0408_T01_C02_onehop",
+        "haystack_units": 208,
+        "prompt_tokens": 7971,
+        "usage_prompt_tokens": 7971,
+        "expected": [
+          "Caleb"
+        ],
+        "answer": "Caleb",
+        "score": 1.0
+      },
+      {
+        "id": "0408_T04_C02_onehop#29",
+        "task": "0408_T04_C02_onehop",
+        "haystack_units": 188,
+        "prompt_tokens": 7996,
+        "usage_prompt_tokens": 7996,
+        "expected": [
+          "Caleb"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to the Museo del Prado.",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T05_C02_onehop#30",
+        "task": "0408_T05_C02_onehop",
+        "haystack_units": 157,
+        "prompt_tokens": 7868,
+        "usage_prompt_tokens": 7868,
+        "expected": [
+          "Katie"
+        ],
+        "answer": "The character who has been to the Mus\u00e9e Marmottan Monet is Lexy.",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T01_C02_twohop#31",
+        "task": "0408_T01_C02_twohop",
+        "haystack_units": 177,
+        "prompt_tokens": 7906,
+        "usage_prompt_tokens": 7906,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "The character who has been to The Hague is not explicitly mentioned in the provided book snippet. However, based on the context, it can be inferred that the character referring to the \"short cut\" and the \"Hague\" in the line \"But we'll meet no more at Bingen, dear... sounded beautiful in her ears, as",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T04_C02_twohop#32",
+        "task": "0408_T04_C02_twohop",
+        "haystack_units": 220,
+        "prompt_tokens": 7996,
+        "usage_prompt_tokens": 7996,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to Madrid.",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T05_C02_twohop#33",
+        "task": "0408_T05_C02_twohop",
+        "haystack_units": 170,
+        "prompt_tokens": 7962,
+        "usage_prompt_tokens": 7962,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "Rebecca",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T01_C02_twohop2#34",
+        "task": "0408_T01_C02_twohop2",
+        "haystack_units": 212,
+        "prompt_tokens": 7911,
+        "usage_prompt_tokens": 7911,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "In 2013, after waiting in line for hours, Diana finally saw the original 'Girl with a Pearl Earring' painting up close.",
+        "score": 1.0
+      },
+      {
+        "id": "0408_T04_C02_twohop2#35",
+        "task": "0408_T04_C02_twohop2",
+        "haystack_units": 223,
+        "prompt_tokens": 7994,
+        "usage_prompt_tokens": 7994,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Carly",
+        "score": 0.0
+      },
+      {
+        "id": "0408_T05_C02_twohop2#36",
+        "task": "0408_T05_C02_twohop2",
+        "haystack_units": 169,
+        "prompt_tokens": 7993,
+        "usage_prompt_tokens": 7993,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T01_C02_onehop#37",
+        "task": "0408Inv_T01_C02_onehop",
+        "haystack_units": 201,
+        "prompt_tokens": 7975,
+        "usage_prompt_tokens": 7975,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "None of the characters mentioned in the snippet have been to the Mauritshuis.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T04_C02_onehop#38",
+        "task": "0408Inv_T04_C02_onehop",
+        "haystack_units": 164,
+        "prompt_tokens": 7962,
+        "usage_prompt_tokens": 7962,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "None of the characters mentioned in the snippet have been to the Museo del Prado.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T05_C02_onehop#39",
+        "task": "0408Inv_T05_C02_onehop",
+        "haystack_units": 198,
+        "prompt_tokens": 7991,
+        "usage_prompt_tokens": 7991,
+        "expected": [
+          "Gary"
+        ],
+        "answer": "No character mentioned in the snippet has been to the Mus\u00e9e Marmottan Monet.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T01_C02_twohop#40",
+        "task": "0408Inv_T01_C02_twohop",
+        "haystack_units": 184,
+        "prompt_tokens": 7947,
+        "usage_prompt_tokens": 7947,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "None of the characters mentioned in the snippet have been to The Hague.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T04_C02_twohop#41",
+        "task": "0408Inv_T04_C02_twohop",
+        "haystack_units": 199,
+        "prompt_tokens": 7885,
+        "usage_prompt_tokens": 7885,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to Madrid.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T05_C02_twohop#42",
+        "task": "0408Inv_T05_C02_twohop",
+        "haystack_units": 186,
+        "prompt_tokens": 7975,
+        "usage_prompt_tokens": 7975,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "None of the characters mentioned in the snippet have been explicitly stated to have been to Paris. The reference to \"Impression, Sunrise\" and the year 2013 might suggest a connection to Paris, but it does not directly indicate that any character has visited the city. Therefore, the answer is that no",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T01_C02_twohop2#43",
+        "task": "0408Inv_T01_C02_twohop2",
+        "haystack_units": 213,
+        "prompt_tokens": 7995,
+        "usage_prompt_tokens": 7995,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Checker",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T04_C02_twohop2#44",
+        "task": "0408Inv_T04_C02_twohop2",
+        "haystack_units": 173,
+        "prompt_tokens": 7951,
+        "usage_prompt_tokens": 7951,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "No character mentioned in the snippet has been to Spain.",
+        "score": 0.0
+      },
+      {
+        "id": "0408Inv_T05_C02_twohop2#45",
+        "task": "0408Inv_T05_C02_twohop2",
+        "haystack_units": 214,
+        "prompt_tokens": 7969,
+        "usage_prompt_tokens": 7969,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "No character mentioned in the snippet has been to France.",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T09_C02_onehop#46",
+        "task": "0409Inv_T09_C02_onehop",
+        "haystack_units": 218,
+        "prompt_tokens": 7911,
+        "usage_prompt_tokens": 7911,
+        "expected": [
+          "Caleb"
+        ],
+        "answer": "Danny",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T10_C02_onehop#47",
+        "task": "0409Inv_T10_C02_onehop",
+        "haystack_units": 170,
+        "prompt_tokens": 7991,
+        "usage_prompt_tokens": 7991,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to South Africa.",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T04_C02_onehop#48",
+        "task": "0409Inv_T04_C02_onehop",
+        "haystack_units": 216,
+        "prompt_tokens": 7971,
+        "usage_prompt_tokens": 7971,
+        "expected": [
+          "Megan"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to France.",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T05_C02_onehop#49",
+        "task": "0409Inv_T05_C02_onehop",
+        "haystack_units": 189,
+        "prompt_tokens": 7929,
+        "usage_prompt_tokens": 7929,
+        "expected": [
+          "Yuki"
+        ],
+        "answer": "None of the characters mentioned in the snippet have been to France.",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T07_C02_onehop#50",
+        "task": "0409Inv_T07_C02_onehop",
+        "haystack_units": 226,
+        "prompt_tokens": 7961,
+        "usage_prompt_tokens": 7961,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Ray",
+        "score": 0.0
+      },
+      {
+        "id": "0409Inv_T08_C02_onehop#51",
+        "task": "0409Inv_T08_C02_onehop",
+        "haystack_units": 160,
+        "prompt_tokens": 7921,
+        "usage_prompt_tokens": 7921,
+        "expected": [
+          "Veronica"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to Iran.",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T09_C02_onehop#52",
+        "task": "0409_T09_C02_onehop",
+        "haystack_units": 185,
+        "prompt_tokens": 7995,
+        "usage_prompt_tokens": 7995,
+        "expected": [
+          "Diana"
+        ],
+        "answer": "Diana",
+        "score": 1.0
+      },
+      {
+        "id": "0409_T10_C02_onehop#53",
+        "task": "0409_T10_C02_onehop",
+        "haystack_units": 195,
+        "prompt_tokens": 7982,
+        "usage_prompt_tokens": 7982,
+        "expected": [
+          "Calvin"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been to South Africa.",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T04_C02_onehop#54",
+        "task": "0409_T04_C02_onehop",
+        "haystack_units": 200,
+        "prompt_tokens": 7963,
+        "usage_prompt_tokens": 7963,
+        "expected": [
+          "Katie"
+        ],
+        "answer": "Ray",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T05_C02_onehop#55",
+        "task": "0409_T05_C02_onehop",
+        "haystack_units": 233,
+        "prompt_tokens": 7982,
+        "usage_prompt_tokens": 7982,
+        "expected": [
+          "Stuart"
+        ],
+        "answer": "Ada",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T07_C02_onehop#56",
+        "task": "0409_T07_C02_onehop",
+        "haystack_units": 211,
+        "prompt_tokens": 7914,
+        "usage_prompt_tokens": 7914,
+        "expected": [
+          "Mandy"
+        ],
+        "answer": "Felix",
+        "score": 0.0
+      },
+      {
+        "id": "0409_T08_C02_onehop#57",
+        "task": "0409_T08_C02_onehop",
+        "haystack_units": 187,
+        "prompt_tokens": 7992,
+        "usage_prompt_tokens": 7992,
+        "expected": [
+          "Gary"
+        ],
+        "answer": "None of the characters mentioned in the provided snippet have been explicitly stated to have been to Iran.",
+        "score": 0.0
+      }
+    ],
+    "n_items": 58,
+    "n_errors": 0,
+    "prompt_length_mismatches": 0,
+    "accuracy": 13.793103448275861,
+    "accuracy_by_task": {
+      "onehop": 18.75,
+      "twohop": 5.0,
+      "twohop2": 16.666666666666668
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T22:43:24+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 26,
+      "ram_gib": 230.0,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "c16b8958283ec684af2755c86b035146c3c41206",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0+cpu",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

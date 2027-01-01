@@ -1,0 +1,22 @@
+{
+  "what": "The rented GPU time behind Tier 1 (steps 6 to 11), written by hand from the command log (gpu/gcp.sh does not log it). The cost is the hours times a spot price for us-central1 worked out from the Google Cloud pricing page read on 31 December 2026 (see price_note); the machine ran in us-east1-c, and the invoice may differ.",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "g2-standard-24 (2 x NVIDIA L4, 24 GB each)",
+      "zone": "us-east1-c",
+      "provisioning": "spot, TERMINATION_ACTION=STOP (on-demand had no capacity in five zones)",
+      "created": "13:02:38",
+      "deleted": "17:06:20",
+      "timezone": "UTC-5",
+      "hours": 4.06,
+      "price_per_hour_usd": 1.20,
+      "price_note": "The g2-standard-24 row's spot cell did not come through when I read https://cloud.google.com/products/compute/pricing/accelerator-optimized. The two unlabelled values next to it, $1.260524606 and $0.900374712, are 63% and 45% of its on-demand price ($2.000832696), the same ratios as the 1-year and 3-year resource commitments in the other G2 rows, so I take them to be those. In the other G2 rows (g2-standard-4 to -16) the spot price is 59.8% of on demand; 0.598 x $2.000832696 is about $1.20. If $1.26 were the spot price the cost would be $5.12; on demand it would have been $8.12.",
+      "cost_usd": 4.87,
+      "note": "includes setup, a first tier1-smoke run that failed (vLLM's LoRA kernels take only float16 or bfloat16 inputs and the smoke settings were float32; fixed in commit 275f2cc), the second tier1-smoke run, and tier1. The seven training runs' step times add up to 12,088 seconds (3.36 h), from the elapsed_seconds of each run record in the result files.",
+      "code_commit": "275f2cc"
+    }
+  ],
+  "total_cost_usd": 4.87
+}

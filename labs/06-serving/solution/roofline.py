@@ -212,3 +212,13 @@ H100 = Hardware(
     bandwidth=3.35e12,
     memory_bytes=80e9,
 )
+
+# NVIDIA L4 from its datasheet: 121 TFLOP/s dense BF16 (the 242 on the sheet is with sparsity),
+# 300 GB/s, 24 GB. https://www.nvidia.com/en-us/data-center/l4/
+# Only for a cheap dry run of Tier 1 on one L4; the lab's predictions are for the H100.
+L4 = Hardware(
+    name="L4 24GB",
+    peak_flops=121e12,
+    bandwidth=300e9,
+    memory_bytes=24e9,
+)
