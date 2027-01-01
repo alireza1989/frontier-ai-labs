@@ -252,7 +252,12 @@ def run_driver(
     spec_path.write_text(json.dumps(spec, indent=1))
     cmd = driver_command(lab, driver, spec_path, env)
     environ = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}  # the lab's, not ours
-    environ |= {"PYTHONPATH": str(LABS / lab), "TQDM_DISABLE": "1", **(extra_env or {})}
+    environ |= {"PYTHONPATH": str(LABS / lab), **(extra_env or {})}
+    if mode.small:
+        # Quieter logs on a laptop. Not in a full run: vLLM's offline generate divides by the
+        # progress bar's elapsed time, which a disabled tqdm leaves at 0 (ZeroDivisionError in
+        # `_run_engine`, vllm/entrypoints/common/offline.py, on the first full run).
+        environ["TQDM_DISABLE"] = "1"
     environ.setdefault("PYTHONWARNINGS", "ignore::FutureWarning")  # deprecation notes only
     # As the labs' run.sh: vLLM must spawn its engine once the process has used CUDA.
     environ.setdefault("VLLM_WORKER_MULTIPROC_METHOD", "spawn")
