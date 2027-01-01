@@ -11,23 +11,23 @@
 
 [distill]
 lab = "08-thinking"
-teacher = ""                          # PRE-REGISTER: a stronger open model with Qwen3's tokenizer
-teacher_revision = ""                 # PRE-REGISTER
-teacher_prompts = 0                   # PRE-REGISTER: GSM8K train questions the teacher answers
-traces = 0                            # PRE-REGISTER: traces kept for SFT (at most teacher_prompts)
-min_traces = 0                        # PRE-REGISTER: stop if fewer traces pass lab 08's filters
+teacher = "Qwen/Qwen3-8B"             # PRE-REGISTERED: a stronger open model with Qwen3's tokenizer
+teacher_revision = "b968826d9c46dd6066d109eabc6255188de91218" # PRE-REGISTERED
+teacher_prompts = 5000                # PRE-REGISTERED: GSM8K train questions the teacher answers
+traces = 1500                         # PRE-REGISTERED: traces kept for SFT (at most teacher_prompts)
+min_traces = 800                      # PRE-REGISTERED: stop if fewer traces pass lab 08's filters
 
 [grpo]
 lab = "08-thinking, 09-rl"
-math_steps = 0                        # PRE-REGISTER: GRPO optimizer steps on GSM8K (lab 08)
-sql_steps = 0                         # PRE-REGISTER: GRPO steps on the SQL tasks (lab 09)
+math_steps = 200                      # PRE-REGISTERED: GRPO optimizer steps on GSM8K (lab 08)
+sql_steps = 100                       # PRE-REGISTERED: GRPO steps on the SQL tasks (lab 09)
 
 [gate]
 # Every checkpoint must pass lab 19's forgetting suite before the next part starts from it. A
 # checkpoint fails if TriviaQA accuracy, IFEval strict accuracy or the refusal rate falls by
 # more than this many percentage points from the base model's score.
 lab = "19-continual"
-max_drop_points = -1.0                # PRE-REGISTER before the first checkpoint, not after. -1 means
+max_drop_points = 10.0                # PRE-REGISTERED before the first checkpoint, not after. -1 means
                                       # not set; 0 (no drop allowed at all) is a valid choice
 
 [small]

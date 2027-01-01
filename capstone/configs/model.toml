@@ -7,11 +7,12 @@
 [model]
 base = "Qwen/Qwen3-4B-Base"           # the 1.7B base is the choice on a tight budget
 fallback = "Qwen/Qwen3-1.7B-Base"
-revision = ""                         # PRE-REGISTER: the commit of `base` on the Hub
+revision = "906bfd4b4dc7f14ee4320094d8b41684abff8539" # PRE-REGISTERED: the commit of `base` on the Hub
 
 [baselines]
-# The API model of the run stage, as provider/model (Harbor's and LiteLLM's form). Not chosen.
-api_model = ""                        # PRE-REGISTER before `./run.sh run`
+# The API model of the run stage, as provider/model (Harbor's and LiteLLM's form). The calls go
+# through an OpenAI-compatible gateway, hence "openai/" in front (as in labs 11 and 12).
+api_model = "openai/anthropic/claude-haiku-5-5" # PRE-REGISTERED
 
 [small]
 # --small: a two-layer Qwen3 with random weights and lab 09's tiny tokenizer (with Qwen3's chat

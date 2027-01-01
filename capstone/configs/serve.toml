@@ -6,26 +6,27 @@ format = "fp8"                        # vLLM's online fp8_per_tensor (lab 06, en
 
 [server]
 engine = "vllm"
-concurrency = 0                       # PRE-REGISTER: the concurrency the target applies to
+concurrency = 8                       # PRE-REGISTERED: the concurrency the target applies to
 
 [speculative]
 # The brief asks for EAGLE-3 or a diffusion drafter: "eagle3" or "dflash", each with a drafter
 # trained for the served model (lab 06 step 7, lab 16 step 8). "ngram" (prompt lookup, lab 06
 # step 7) needs no drafter; it is outside the brief, a fallback if no drafter exists for the
-# model (NOTES.md). For Qwen3-4B no drafter is chosen yet.
-method = ""                           # PRE-REGISTER: eagle3, dflash or ngram
-drafter = ""                          # PRE-REGISTER unless method = "ngram"
-drafter_revision = ""
-tokens = 0                            # PRE-REGISTER: draft tokens per step
+# model (NOTES.md). z-lab's DFlash drafter was trained for Qwen/Qwen3-4B (the instruct model), not
+# for the trained model; NOTES.md says why it is still the choice.
+method = "dflash"                     # PRE-REGISTERED: eagle3, dflash or ngram
+drafter = "z-lab/Qwen3-4B-DFlash-b16" # PRE-REGISTERED unless method = "ngram"
+drafter_revision = "b74e3a329c4d963783143b1e970d95b002be72bd"
+tokens = 15                           # PRE-REGISTERED: draft tokens per step (the model card's)
 
 [target]
 # Write these down BEFORE measuring; the capstone's check is that serving meets a target set in
 # advance, at the concurrency above.
-ttft_ms_p50 = 0                       # PRE-REGISTER
-tpot_ms_p50 = 0                       # PRE-REGISTER
+ttft_ms_p50 = 150                     # PRE-REGISTERED
+tpot_ms_p50 = 5.0                     # PRE-REGISTERED
 
 [cost]
-gpu_usd_per_hour = 0.0                # PRE-REGISTER: what the H100 costs you
+gpu_usd_per_hour = 6.59               # PRE-REGISTERED: one spot H100 on Google Cloud (gpu/README.md)
 
 [replay]
 # Agent sessions replayed against the server. Lab 06's synthetic agent trace (workloads.py):

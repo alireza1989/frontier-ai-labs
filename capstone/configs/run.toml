@@ -10,7 +10,7 @@ max_steps = 40
 sql = "labs/09-rl held-out tasks, as Harbor tasks (harbor_tasks.py)"
 private = "labs/12-evaluation/tasks (its 20 private tasks)"
 terminal_bench = "terminal-bench/terminal-bench-2, a seeded subset (lab 11's bench.py)"
-subset_size = 0                       # PRE-REGISTER: tasks per suite (0 is not allowed)
+subset_size = 20                      # PRE-REGISTERED: tasks per suite (0 is not allowed)
 
 [runs]
 repeats = 3
@@ -18,8 +18,8 @@ models = ["base", "trained", "api"]
 
 [api]
 # The API baseline. Prices are dollars per million tokens of `api_model` (configs/model.toml).
-price_in = 0.0                        # PRE-REGISTER
-price_out = 0.0                       # PRE-REGISTER
+price_in = 0.10                       # PRE-REGISTERED: claude-haiku-5-5's list price (NOTES.md)
+price_out = 0.50                      # PRE-REGISTERED
 max_usd = 5.0                         # the repo's default cap per lab run
 # The cost estimate printed before any call: tokens per trial of lab 11's b_offload rung
 # (labs/11-harness/results/step4_ladder.json), raised by the share of spending Harbor did not
