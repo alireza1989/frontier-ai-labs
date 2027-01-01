@@ -1,7 +1,30 @@
 {
-  "what": "A check run of step 5 on the first 3 questions, before the full run. Its result file was overwritten by the full run; these numbers are from its console output.",
-  "model": "claude-haiku-5-5",
-  "date": "2026-12-29",
-  "questions": 3,
-  "cost_usd": 0.0012
+  "what": "Check runs before full runs. Their result files were overwritten or written outside results/; the numbers here are from their console output or their files in outputs/.",
+  "runs": [
+    {
+      "step": "step5",
+      "what": "A check run of step 5 on the first 3 questions, before the full run. Its result file was overwritten by the full run; these numbers are from its console output.",
+      "model": "claude-haiku-5-5",
+      "date": "2026-12-29",
+      "questions": 3,
+      "cost_usd": 0.0012
+    },
+    {
+      "step": "step7",
+      "what": "A dry run of step 7 (--limit 3) on the first 3 questions, fixed pipeline and agent, before the full run. Written to outputs/dry/, which git ignores.",
+      "model": "claude-haiku-5-5",
+      "date": "2027-01-01",
+      "questions": 3,
+      "cost_usd": 0.003404
+    },
+    {
+      "step": "step6",
+      "what": "The first run of step 6 on its six default questions. Rerun after cited_ids learned to read several ids in one bracket (one answer used that form); the committed step6_agent.json is the rerun. The number is from its console output.",
+      "model": "claude-haiku-5-5",
+      "date": "2027-01-01",
+      "questions": 6,
+      "cost_usd": 0.009
+    }
+  ],
+  "total_usd_of_these_runs": 0.0136
 }

@@ -1,4 +1,4 @@
-"""What steps 2 to 5 share: the chunks, the questions, and cached rankings."""
+"""What steps 2 to 8 share: the chunks, the questions, cached rankings and the searcher."""
 
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ from .retrieve import (
 SMALL = os.environ.get("FLAB_SMALL") == "1"
 DATA = Path("outputs/data")
 GOLD = Path(__file__).resolve().parents[1] / "gold" / "questions.jsonl"
+MULTIHOP = GOLD.with_name("multihop.jsonl")  # step 8's 20 questions that need two pages
 TOKENIZER = "BAAI/bge-small-en-v1.5"  # only used to count tokens when chunking
 EMBEDDERS = {"bge-small": "BAAI/bge-small-en-v1.5", "qwen3-0.6b": "Qwen/Qwen3-Embedding-0.6B"}
 BATCH = {"bge-small": 16, "qwen3-0.6b": 4}  # small batches: this runs on a 16 GB laptop
@@ -43,6 +44,10 @@ class Data:
 
 def load_questions() -> list[dict]:
     return [json.loads(line) for line in GOLD.read_text().splitlines()]
+
+
+def load_multihop() -> list[dict]:
+    return [json.loads(line) for line in MULTIHOP.read_text().splitlines()]
 
 
 def _chunker_source() -> str:
@@ -91,8 +96,8 @@ def bm25_rankings(data: Data, k: int = POOL) -> list[list[int]]:
     return bm25_search(index, [q["question"] for q in data.questions], k)
 
 
-def dense_rankings(data: Data, name: str, device: str, work: Path, k: int = POOL):
-    """Rankings from an embedding model; the chunk vectors are cached in `work`."""
+def chunk_vectors(data: Data, name: str, device: str, work: Path):
+    """The embedding model and its vectors for every chunk, cached in `work`."""
     model_id = EMBEDDERS[name]
     key = hashlib.sha256(("".join(c["text"] for c in data.chunks) + model_id).encode()).hexdigest()[
         :12
@@ -105,6 +110,12 @@ def dense_rankings(data: Data, name: str, device: str, work: Path, k: int = POOL
         vectors = embed(model, [c["text"] for c in data.chunks], "document", BATCH[name])
         work.mkdir(parents=True, exist_ok=True)
         np.save(path, vectors)
+    return model, vectors
+
+
+def dense_rankings(data: Data, name: str, device: str, work: Path, k: int = POOL):
+    """Rankings from an embedding model; the chunk vectors are cached in `work`."""
+    model, vectors = chunk_vectors(data, name, device, work)
     table = vector_table(work / f"lancedb_{name}", vectors)
     queries = embed(model, [q["question"] for q in data.questions], "query")
     return vector_search(table, queries, k)
@@ -167,3 +178,32 @@ def final_rankings(data: Data, device: str, work: Path) -> list[list[int]]:
         order = rerank(ce, q["question"], [data.chunks[i]["text"] for i in fused])
         out.append([fused[i] for i in order])
     return out
+
+
+class Searcher:
+    """The full pipeline of `final_rankings`, for one query at a time: the agent's search tool,
+    and the fixed pipeline of steps 7 and 8.
+
+    `final_rankings` embeds all questions in one batch; here each query is embedded alone, so
+    a tiny numerical difference can reorder near-ties. Step 7 records how often the top 5 here
+    equals what step 5 showed the model.
+    """
+
+    def __init__(self, data: Data, device: str, work: Path):
+        from sentence_transformers import CrossEncoder
+
+        self.texts = [c["text"] for c in data.chunks]
+        self.bm25 = bm25_index(self.texts)
+        self.embedder, vectors = chunk_vectors(data, "bge-small", device, work)
+        self.table = vector_table(work / "lancedb_bge-small", vectors)
+        self.ce = CrossEncoder(RERANKER, device=device)
+
+    def __call__(self, query: str, k: int = 5) -> list[int]:
+        from .metrics import rrf
+        from .retrieve import rerank
+
+        bm25 = bm25_search(self.bm25, [query], POOL)[0]
+        dense = vector_search(self.table, embed(self.embedder, [query], "query"), POOL)[0]
+        fused = rrf([bm25, dense], k=60, top=POOL)
+        order = rerank(self.ce, query, [self.texts[i] for i in fused])
+        return [fused[i] for i in order][:k]

@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5 ran on 29 December 2026 on my new Mac (M5 Pro) with `claude-haiku-5-5`, for $0.042; its hand check of 30 answers was done by a language model, not by me (see step 5). Steps 6 to 8 (Tier 1) are not written; they also need API credit. Step 3 also ran with the Qwen3 embedding model on the M5 Pro.
+Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5 ran on 29 December 2026 on my new Mac (M5 Pro) with `claude-haiku-5-5`, for $0.042; its hand check of 30 answers was done by a language model, not by me (see step 5). Step 3 also ran with the Qwen3 embedding model on the M5 Pro. Tier 1 (steps 6 to 8, agentic search) ran on 1 January 2027 (UTC, the date in the result files) on the M5 Pro with the same `claude-haiku-5-5`, for $0.18 in all, dry runs included. Its hand checks were also done by a language model, and the 20 multi-hop questions of step 8 were written by a language model.
 
 ## Hardware
 
@@ -17,7 +17,7 @@ Steps 1 to 4 ran on my Mac and their results are committed in `results/`. Step 5
 | Tier 0 | A laptop, plus up to $10 of API credit for the answering step. | $0 to 10, 8 to 10 h |
 | Tier 1 | About $10 of API credit for agentic search. | about $10, 4 to 6 h |
 
-Steps 1, 2 and 4 ran on an M1 Pro with 16 GB. Step 3's committed run and step 5 ran on an M5 Pro with 48 GB; apart from retrieving the top 5 chunks, step 5 only makes API calls. No GPU is needed. Tier 1 needs API credit only, so the CPU build of torch is always the one it uses on Linux.
+Steps 1, 2 and 4 ran on an M1 Pro with 16 GB. Step 3's committed run and steps 5 to 8 ran on an M5 Pro with 48 GB; apart from retrieval, which runs the Tier 0 models on the laptop, steps 5 to 8 only make API calls. No GPU is needed. Tier 1 needs API credit only, so the CPU build of torch is always the one it uses on Linux. The course estimates about $10 for Tier 1; with `claude-haiku-5-5` at $0.10 and $0.50 per million input and output tokens it cost $0.18.
 
 ## Setup
 
@@ -85,9 +85,72 @@ The answer call asks for temperature 0 with LiteLLM's `drop_params`, so the temp
 
 ### Tier 1 · Agentic search
 
-Steps 6 (give an agent tools), 7 (compare) and 8 (try multi-hop questions) are not written and not run. They need about $10 of API credit and a model id from me.
+All three steps call a paid API and take a litellm model id with `--model`; use step 5's, `claude-haiku-5-5`, so that the answer model is the same and only retrieval differs. Each prints a cost estimate before it starts, stops once the running cost reaches `--budget` (default $5), and records the model id, the tokens and the dollars of every call. `--limit N` runs only the first N questions and writes to `outputs/dry/` instead of `results/`, which is how I did the 3-question dry run first (`results/dev_runs.json`).
+
+#### Step 6 · Give an agent tools
+
+Status: ran on 1 January 2027 with `claude-haiku-5-5`, six questions in 29 s, model loading included, for $0.0065. Run: `./run.sh step6 --model claude-haiku-5-5`
+
+The agent (`solution/agent.py`) is a plain loop around the model's tool calls, with three tools (`solution/tools.py`):
+
+- `search(query)` runs the best Tier 0 pipeline (BM25 and bge-small fused by RRF, then re-ranked) on the agent's own query and returns the top 5 chunks, each after its id in square brackets. That is exactly what the fixed pipeline shows the model, so one search with the question itself gives the agent the fixed pipeline's view.
+- `read_page(page, start)` returns a page's chunks in order, three at a time, with a header saying how many chunks the page has.
+- `grep(pattern)` finds lines matching a case-insensitive regular expression anywhere in the corpus and returns up to 20, each after its chunk id, plus how many matched in all. It skips each chunk's title line, or a pattern matching a page title would match every chunk of that page.
+
+The model can call them as often as it likes, several at once if it wants, until it answers without a tool call. Two caps limit each run: 10 model calls that may use tools, and 100,000 input and output tokens summed over the calls. After a cap, one more call with tools switched off (`tool_choice="none"`) asks for an answer from what it has found, so every question gets an answer. The system prompt asks it to cite chunk ids as step 5's does, to cite only ids its tools showed it, and to say so if the documentation does not have the answer. The answer call uses the same settings as step 5's (temperature 0 with `drop_params`, so this model samples at its default; at most 2,000 output tokens per call).
+
+Step 6 runs the agent on the six questions whose gold page the Tier 0 pipeline did not have in its top 10 (step 4) and prints every tool call. Result (`results/step6_agent.json`): all six answers cite the gold page. For q040 (limit how long a query may run) it searched for `statement_timeout` by name, which the question never mentions; for q078 ("count up automatically") it searched for identity columns and `serial`; for q093 (promote a standby) a grep for `pg_ctl promote|pg_promote` found the `pg_ctl` page the pipeline never ranked. It needed two or three tool calls each. I ran this step twice, because I changed the citation parser after the first run (one answer put two ids in one bracket). The first run got 4 of 6: it cited other fair pages for q093 and q096. The parser change did not cause the difference; the answers are sampled, so a rerun can differ.
+
+#### Step 7 · Compare
+
+Status: ran on 1 January 2027 with `claude-haiku-5-5`, 100 questions in 8 minutes for $0.135. The hand check of 30 answers per approach was done by a language model. Run: `./run.sh step7 --model claude-haiku-5-5`
+
+For each of the 100 questions it runs the fixed pipeline (the top 5 chunks and one answer call, the code of step 5) and then the agent, and records both answers, the chunk ids each was shown, the tokens, the dollars and the seconds from the question to the answer, retrieval and tool time included. The models are warmed up first, so the first question's time does not include loading them. Accuracy is graded as in step 5: automatically, whether the answer cites a chunk of the gold page, and by hand for the same 30 random questions as step 5's hand check (`results/step7_hand_check.md`). The step checks that the model id is step 5's. `./run.sh step7 --rescore` recomputes the automatic checks from the saved answers without calling the API; I used it after teaching the citation parser to read several ids in one bracket (`[a.html#1, b.html#0]`), which four of the agent's answers used. The parser reads all of step 5's answers the same way as before.
+
+The fixed pipeline here is a fresh run, not step 5's answers, because step 5 did not time each question. Its top 5 chunks were the same as step 5's for all 100 questions, and it used the same 278,622 input tokens; its answers are new samples.
+
+Result (`results/step7_compare.json`, `results/step7_hand_check.md`):
+
+| | cites the gold page (of 100) | correct in the hand check (of 30) | input tokens per question (mean) | output tokens per question (mean) | dollars per question (mean) | seconds per question (median / mean / max) |
+|---|---|---|---|---|---|---|
+| fixed pipeline | 85 | 26 (2 partly, 2 wrong) | 2,786 | 268 | $0.00041 | 1.4 / 1.6 / 4.7 |
+| agent | 99 | 30 | 7,010 | 467 | $0.00093 | 2.7 / 3.1 / 8.8 |
+
+- The agent cited the gold page for 14 questions the fixed pipeline missed and lost none: +14 points, with a 95% bootstrap interval of +8 to +21. Its only miss, q093 (promote a standby), cites `warm-standby` pages, which also answer it (one of my two-valid-pages labels from step 4).
+- It cost 2.3 times as much per question and took about twice as long, because each answer needs at least two model calls (2.16 on average) and each call resends the history. The most expensive question used 32,728 input tokens, far under the 100,000 cap; no run hit either cap. The code does not ask for prompt caching, and the costs count every input token at the full price; caching the resent history would cut the agent's cost.
+- It searched little: 88 of 100 runs were one round of tool calls and then the answer. It made 146 searches, 40 greps and 8 `read_page` calls in all (1.94 tool calls per question; 23 questions used one call, 65 used two, the rest three to five).
+- By type, the agent cited the gold page for 25 of 25 keyword, 24 of 24 paraphrase, 26 of 26 code and 24 of 25 natural questions; the fixed pipeline for 24, 19, 24 and 18. So the gains are on the paraphrased and everyday-language questions, where the agent rewrites the question in the documentation's words before searching.
+- In the hand check the agent answered all 30 correctly, the fixed pipeline 26 (as in step 5, its misses are questions whose answering chunk was not among its five, and it said so rather than guess). The agent's answers are longer (median 655 characters against 411) and are not much better supported by their citations: 24 of 30 fully supported against 21 of 30. Its typical lapse is a claim that is in none of the chunks it cites, or a correct claim after the wrong citation.
+- The automatic check undercounts both: q050 and q098 are correct fixed-pipeline answers that cite a page other than the gold one.
+
+#### Step 8 · Try multi-hop questions
+
+Status: ran on 1 January 2027 with `claude-haiku-5-5`, 20 questions in 1.5 minutes for $0.031. The questions and the check of the answers were made by a language model. Run: `./run.sh step8 --model claude-haiku-5-5`
+
+The 20 questions are in `gold/multihop.jsonl`. **They were written by a language model, not by me**, from the corpus, on 1 January 2027 after steps 6 and 7 had been written but before step 8 ran. Each needs two facts from two different pages: 13 are bridges (the first page gives a name that leads to the second, for example "what type does `now()` return, and how many bytes does that type take?"), 5 ask for two unrelated facts from two pages, and 2 compare two values. Each lists the pages that answer each part (its hops), an evidence phrase for each hop, and a reference answer. `tests/test_gold.py` checks that each evidence phrase is on its pages and that no single page contains both, which is how I made sure no question can be answered from one page by those phrases. The questions lean toward settings, types and error codes, because those have facts that can be checked exactly; they are easier than real multi-hop questions, which often need reasoning across pages rather than two lookups. After the run, one reference answer (m11) turned out to be wrong and was corrected (see the hand check); no question or gold page was changed.
+
+Result (`results/step8_multihop.json`, `results/step8_hand_check.md`):
+
+| | correct (of 20) | partly | wrong | both hops cited | both hops shown | dollars per question (mean) | seconds per question (median) |
+|---|---|---|---|---|---|---|---|
+| fixed pipeline | 11 | 7 | 2 | 9 | 11 | $0.00040 | 1.5 |
+| agent | 20 | 0 | 0 | 19 | 20 | $0.00116 | 2.8 |
+
+The agent handles them and the fixed pipeline does not. The fixed pipeline's five chunks held a chunk from both gold pages for only 11 of the 20 questions, because one query has to find two pages at once; where a page was missing, it answered the part it could and said which part the chunks did not cover, without guessing. The agent usually searched once per part (14 of the 20 runs made exactly two tool calls) and was shown both gold pages every time. The "both hops cited" count undercounts both approaches a little: fixed m08 and agent m14 are correct but cite another page for one part.
+
+### Failure types
+
+The course asks for a list of failure types with an example of each. These are from the committed runs.
+
+- **Chunking.** q061 asks what the `relkind` column of `pg_class` contains. The catalog page is a long table of columns that the chunker cut into pieces, and the row defining `relkind` landed in `catalog-pg-class.html#2`. The fixed pipeline was shown chunks #0 (which says "see relkind") and #3 but not #2, so its answer inferred two codes from a query on another page and said the list was not in its sources (step 7, partly correct). The agent grepped for `relkind` and quoted the full list from #2. A second case is m11 in step 8: the fixed pipeline was shown the gold page `auth-password.html`, but its chunk #2, not #1, which holds the answer, so page-level recall counted a hit that did not help. A third is in the grep tool itself: in step 6 the agent grepped for `ON ALL TABLES IN SCHEMA` and got nothing, because the synopsis on `sql-grant.html` puts `ON` and `ALL TABLES IN SCHEMA` on separate lines and grep works line by line (it found the page with a search instead).
+- **Synonyms.** q078 asks how to make a column "count up automatically". None of the fixed pipeline's five chunks is about identity columns or `serial`, and it answered that its sources do not cover this. The agent's first search was for "identity column GENERATED AS IDENTITY auto-increment", words the question does not use. q040 ("limit how long a query may run") is the same kind: the fixed pipeline was shown the SQL `LIMIT` clause, and the agent searched for `statement_timeout` by name.
+- **Exact codes.** q050 asks what SQLSTATE 40P01 means. The gold page, the list of error codes, was not in the fixed pipeline's top 5 (its chunk ranked 6th in step 4); the answer was right but came from another page. The agent's first call was `grep("40P01")`, which finds the code's line in the list at once. In step 8 the fixed pipeline could not find 57014 (m06) or 25006 (m18) at all, while the agent found both.
+- **Multi-hop.** m02 asks what type `now()` returns and how many bytes that type takes. The fixed pipeline's one query found neither page and it answered nothing; the agent searched for each part and answered. Across the 20 questions, the fixed pipeline was shown both pages for 11 and the agent for all 20 (step 8).
+- **More than one valid page (a labelling failure, not a retrieval one).** The agent's one miss in step 7, q093, cites `warm-standby` pages that do answer the question; my gold page is `app-pg-ctl`.
 
 ## What the results show
+
+This section covers Tier 0's retrieval. The comparison of the fixed pipeline with the agent (Tier 1) is under steps 7 and 8 above: on these questions the agent cited the gold page for 99 of 100 against 85, answered all 30 hand-checked questions and all 20 multi-hop questions correctly (against 26 and 11), and cost about 2.3 to 2.9 times as much per question and took about twice as long.
 
 Recall on the 100 questions. These numbers are from `results/step4_rerank.json` and `results/step2_bm25.json`.
 
@@ -127,35 +190,41 @@ Six questions are still missed at recall@10: q040, q049, q077, q078, q093 and q0
 - More than one valid page. q093 asks how to promote a standby. The gold page is `app-pg-ctl`, never in the top 50 for any system, and the top results (`hot-standby`, `warm-standby-failover`) are fair answers. q049 (how many rows to "sample" for statistics) has gold `runtime-config-query` at rank 14 to 20 everywhere, and its top results (`planner-stats`, `sql-analyze`) are also fair. Both are partly my labels: the evidence phrase of q049 is on 11 pages and q093's on 19.
 - Wrong sense of a word. q040 asks how to limit how long a query may run and got `queries-limit` (the SQL LIMIT clause) first. The answer is the `statement_timeout` setting, which no system found in its top 50.
 - Exact codes in a long table, a recall@5 miss rather than a recall@10 one. q050 asks about SQLSTATE 40P01. The gold page is the list of all error codes, and its best chunk came 6th in the final pipeline, behind pages that mention serialization failures. It is a hit at 10.
-- Chunking and multi-hop. I did not find an example of a chunk boundary splitting an answer, and every question has one gold page, so I have no multi-hop example. Multi-hop is Tier 1.
+- Chunking and multi-hop. I did not find an example of a chunk boundary splitting an answer in Tier 0, and every question has one gold page. Tier 1 has examples of both (see "Failure types" under Tier 1).
 
 ## Lab checks
 
 The course's success criteria for the whole lab.
 
 - [x] A table of recall for each step, with the gain each part added (above; recall@10 and recall@5).
-- [ ] A cost and latency comparison between the fixed pipeline and the agent. Needs Tier 1.
-- [ ] A list of failure types with an example of each: chunking, synonyms, exact codes, multi-hop. Synonyms and exact codes have examples above; chunking and multi-hop do not.
+- [x] A cost and latency comparison between the fixed pipeline and the agent (step 7, with step 8 for the multi-hop questions).
+- [x] A list of failure types with an example of each: chunking, synonyms, exact codes, multi-hop ("Failure types" under Tier 1).
 
 ## What is not done or not tested
 
-- Tier 1 is not written.
+- Tier 1 ran once, with one model. The agent and the fixed pipeline both sample at the model's default temperature, so a rerun gives different answers; with 100 and 20 questions, differences of a few questions mean little. I did not try another model, other caps, or other tools.
+- All hand checks in Tier 1 (30 answers per approach in step 7, 40 answers in step 8) were done by a language model, with no second pass, and I have not read them myself. The step 8 check compares each answer with the reference answer only; it does not check that every claim is in the cited chunks.
+- The 20 multi-hop questions were written by a language model and lean toward exact facts (defaults, types, error codes). Its reference answer for m11 was wrong and was corrected after the run.
+- The latency numbers are from one Mac and one network, through the gateway described in `NOTES.md`; they include the retrieval models running on the laptop (0.14 s per question for the fixed pipeline's search, 0.21 s of tool time per question for the agent, on average) and say nothing about a server under load. The code does not ask for prompt caching.
 - Qwen3-Reranker-0.6B was not run.
 - One corpus, two embedding models, one re-ranker, one set of questions I wrote myself, one run each. No hyperparameter was tuned, on purpose.
 - The result files record the commit the code was based on with `-dirty`, because I ran the steps before committing the code that produced them; step 3's was rerun from a clean commit.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. They need no network: RRF against hand-computed scores, recall@k, the chunker (every chunk starts with the title, fits the budget, no text lost), the citation parser, the shape of the questions, that every evidence phrase is on its gold page (skipped until step 1 has downloaded the corpus), and that the committed results carry no home paths and passed their checks. `FLAB_CODE=starter ./run.sh test` runs them on the starter, where the tests of the functions with a `TODO` fail until you fill them in.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. They need no network: RRF against hand-computed scores, recall@k, the chunker (every chunk starts with the title, fits the budget, no text lost), the citation parser (including several ids in one bracket), the shape of the questions, that every evidence phrase is on its gold page (skipped until step 1 has downloaded the corpus), and that the committed results carry no home paths and passed their checks. For Tier 1 they test the three tools on a tiny made-up corpus (paging, chunk ids, case-insensitive grep, the grep cap, bad arguments), the agent loop with a scripted model (it stops on an answer, at the step cap and at the token cap, and after a cap asks once more with tools off), the scoring of one-hop and two-hop answers, that step 7's hand-check sample is step 5's, that step 7 used step 5's model, and that the multi-hop questions have two hops whose evidence phrases are on their pages and never both on one page. `FLAB_CODE=starter ./run.sh test` runs them on the starter, where the tests of the functions with a `TODO` fail until you fill them in.
 
 ## Results
 
-In `results/`, each with the date, hardware, OS, Python version and package versions: `step1_corpus.json`, `step2_bm25.json`, `step3_embeddings.json`, `step4_rerank.json`.
+In `results/`, each with the date, hardware, OS, Python version and package versions: `step1_corpus.json`, `step2_bm25.json`, `step3_embeddings.json`, `step4_rerank.json`, `step5_answers.json`, `step6_agent.json` (the traces of step 6), `step7_compare.json` (every answer, the chunks each approach was shown, tokens, dollars and seconds, and a summary), `step8_multihop.json`. The hand checks are `step5_hand_check.md`, `step7_hand_check.md` and `step8_hand_check.md`, and the check runs are in `dev_runs.json`. The result files record the commit the code was based on with `-dirty`, because I ran the Tier 1 steps before committing their code.
+
+API cost of Tier 1, all with `claude-haiku-5-5`: step 6 $0.0065 (plus $0.0090 for its first run), step 7 $0.1347 (plus $0.0034 for the dry run), step 8 $0.0311, $0.185 in all. The calls went through a gateway, and the costs are the provider's list price for the tokens used (see `NOTES.md`).
 
 ## Where I checked tool behaviour
 
 - bm25s 0.3.17 defaults (k1 1.5, b 0.75, method "lucene"): read from `BM25.__init__` in [bm25s/__init__.py at 0.3.17](https://github.com/xhluca/bm25s/blob/0.3.17/bm25s/__init__.py) and confirmed against the installed package's signature.
 - bge-small: its sentence-transformers config has empty prompts, so the retrieval instruction "Represent this sentence for searching relevant passages: " is added to queries by hand, as the [model card](https://huggingface.co/BAAI/bge-small-en-v1.5) says. Documents get no prefix.
+- litellm 1.115.0 turns `tool_choice="none"`, which the agent uses for its answer call after a cap, into Anthropic's `{"type": "none"}`: `_map_tool_choice` in `litellm/llms/anthropic/chat/transformation.py` of the installed package ([on GitHub](https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/llms/anthropic/chat/transformation.py)). No run hit a cap, so that call was never made in the committed runs; the tests cover it with a scripted model.
 - LanceDB 0.42.1: I use `table.search(vector).metric("cosine").limit(k)`. I ran it once on a toy set and the step 3 numbers came out as expected for bge-small, but there is no test of it in `tests/`.
 
 ## Links

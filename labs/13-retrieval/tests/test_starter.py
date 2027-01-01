@@ -6,7 +6,8 @@ import pytest
 
 MODULES = [
     "corpus", "chunk", "metrics", "retrieve", "shared", "answer",
-    "step1", "step2", "step3", "step4", "step5",
+    "tools", "agent", "grade", "compare",
+    "step1", "step2", "step3", "step4", "step5", "step6", "step7", "step8",
 ]  # fmt: skip
 
 

@@ -17,11 +17,17 @@ def build_prompt(question: str, chunks: list[dict]) -> str:
 
 
 def cited_ids(answer: str) -> list[str]:
-    """Chunk ids in square brackets in an answer, in order, without repeats."""
+    """Chunk ids in square brackets in an answer, in order, without repeats.
+
+    A bracket may hold one id, [a.html#2], or several separated by commas or semicolons,
+    [a.html#2, b.html#0], a form the agent of step 6 sometimes writes.
+    """
     seen: list[str] = []
-    for found in re.findall(r"\[([^\[\]\s]+#\d+)\]", answer):
-        if found not in seen:
-            seen.append(found)
+    for group in re.findall(r"\[([^\[\]]+)\]", answer):
+        for part in re.split(r"[,;]", group):
+            found = part.strip()
+            if re.fullmatch(r"[^\s#]+#\d+", found) and found not in seen:
+                seen.append(found)
     return seen
 
 

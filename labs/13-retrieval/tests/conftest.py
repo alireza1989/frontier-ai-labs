@@ -25,3 +25,18 @@ def metrics():
 @pytest.fixture(scope="session")
 def answer():
     return load("answer")
+
+
+@pytest.fixture(scope="session")
+def tools():
+    return load("tools")
+
+
+@pytest.fixture(scope="session")
+def agent():
+    return load("agent")
+
+
+@pytest.fixture(scope="session")
+def grade():
+    return load("grade")

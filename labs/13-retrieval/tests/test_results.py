@@ -27,7 +27,7 @@ def test_results_record_no_home_paths():
 
 
 def test_every_committed_check_passed():
-    for path in sorted(RESULTS.glob("step[1-4]*.json")):
+    for path in sorted(RESULTS.glob("step[1-8]*.json")):
         result = json.loads(path.read_text())["result"]
         failed = [name for name, ok in result.get("checks", {}).items() if not ok]
         assert not failed, f"{path.name}: {failed}"

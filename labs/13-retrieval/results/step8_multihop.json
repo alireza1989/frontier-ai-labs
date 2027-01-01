@@ -1,0 +1,2156 @@
+{
+  "result": {
+    "step": "13-retrieval step8",
+    "model": "claude-haiku-5-5",
+    "caps": {
+      "max_steps": 10,
+      "max_tokens": 100000
+    },
+    "checks": {
+      "both_approaches_ran_every_question": true
+    },
+    "summary": {
+      "fixed": {
+        "answers": 20,
+        "all_hops_cited": 9,
+        "hops_cited_counts": {
+          "0": 2,
+          "1": 9,
+          "2": 9
+        },
+        "all_hops_shown": 11,
+        "cited_nothing": 1,
+        "cited_an_id_not_shown": 0,
+        "answer_chars_median": 270.0,
+        "per_question": {
+          "input_tokens": {
+            "mean": 2862.0,
+            "median": 2958.0,
+            "max": 3320,
+            "total": 57240
+          },
+          "output_tokens": {
+            "mean": 219.95,
+            "median": 214.5,
+            "max": 464,
+            "total": 4399
+          },
+          "cost_usd": {
+            "mean": 0.000396175,
+            "median": 0.00039359999999999997,
+            "max": 0.0004837,
+            "total": 0.0079235
+          },
+          "seconds": {
+            "mean": 1.517118908453267,
+            "median": 1.4825262500089593,
+            "max": 2.6782279170001857,
+            "total": 30.34237816906534
+          }
+        },
+        "retrieval_seconds_mean": 0.14181842914840673,
+        "all_hops_cited_by_type": {
+          "bridge": 5,
+          "comparison": 1,
+          "pair": 3
+        }
+      },
+      "agent": {
+        "answers": 20,
+        "all_hops_cited": 19,
+        "hops_cited_counts": {
+          "1": 1,
+          "2": 19
+        },
+        "all_hops_shown": 20,
+        "cited_nothing": 0,
+        "cited_an_id_not_shown": 0,
+        "answer_chars_median": 303.5,
+        "per_question": {
+          "input_tokens": {
+            "mean": 9821.35,
+            "median": 7299.5,
+            "max": 23227,
+            "total": 196427
+          },
+          "output_tokens": {
+            "mean": 354.8,
+            "median": 291.5,
+            "max": 966,
+            "total": 7096
+          },
+          "cost_usd": {
+            "mean": 0.001159535,
+            "median": 0.0008603499999999999,
+            "max": 0.0026501,
+            "total": 0.023190699999999998
+          },
+          "seconds": {
+            "mean": 2.9281434624950635,
+            "median": 2.7636738330184016,
+            "max": 6.836521250021178,
+            "total": 58.56286924990127
+          }
+        },
+        "tool_seconds_mean": 0.25067105839261783,
+        "stop_reasons": {
+          "answered": 20
+        },
+        "steps_counts": {
+          "2": 15,
+          "3": 2,
+          "4": 3
+        },
+        "tool_calls": {
+          "search": 36,
+          "grep": 9,
+          "read_page": 2
+        },
+        "tool_calls_per_question_counts": {
+          "1": 1,
+          "2": 14,
+          "3": 2,
+          "4": 3
+        },
+        "tool_calls_per_question": 2.35,
+        "all_hops_cited_by_type": {
+          "bridge": 12,
+          "comparison": 2,
+          "pair": 5
+        }
+      },
+      "agent_minus_fixed_all_hops_cited": {
+        "gained": 11,
+        "lost": 1,
+        "ci95": [
+          0.25,
+          0.75
+        ]
+      }
+    },
+    "cost_usd": 0.0311142,
+    "rows": [
+      {
+        "id": "m01",
+        "question": "What type of value does gen_random_uuid return, and how many bits long is a value of that type?",
+        "gold": [
+          [
+            "functions-uuid.html"
+          ],
+          [
+            "datatype-uuid.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "`gen_random_uuid()` returns a value of type `uuid` [functions-uuid.html#0]. A UUID is a 128-bit quantity [datatype-uuid.html#0].",
+          "shown": [
+            "pgcrypto.html#14",
+            "datatype-uuid.html#0",
+            "functions-uuid.html#0",
+            "xfunc-c.html#4",
+            "datatype-bit.html#1"
+          ],
+          "cited": [
+            "functions-uuid.html#0",
+            "datatype-uuid.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2,
+          "input_tokens": 2437,
+          "output_tokens": 181,
+          "cost_usd": 0.0003342,
+          "seconds": 1.567766791966278,
+          "retrieval_seconds": 0.1292916249949485
+        },
+        "agent": {
+          "answer": "`gen_random_uuid()` returns a `uuid` value, which is a version 4 (random) UUID. A `uuid` is a 128-bit quantity, written as 32 hexadecimal digits in groups separated by hyphens [functions-uuid.html#0] [datatype-uuid.html#0].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 7288,
+          "output_tokens": 216,
+          "cost_usd": 0.0008368,
+          "tool_seconds": 0.26275137497577816,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "gen_random_uuid function returns version 4 UUID"
+              },
+              "shown": [
+                "functions-uuid.html#0",
+                "functions-uuid.html#1",
+                "pgcrypto.html#15",
+                "uuid-ossp.html#1",
+                "pgcrypto.html#14"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "uuid data type size 128 bits"
+              },
+              "shown": [
+                "datatype-uuid.html#0",
+                "datatype-net-types.html#0",
+                "pgcrypto.html#14",
+                "storage-toast.html#1",
+                "datatype-uuid.html#1"
+              ]
+            }
+          ],
+          "seen": [
+            "functions-uuid.html#0",
+            "functions-uuid.html#1",
+            "pgcrypto.html#15",
+            "uuid-ossp.html#1",
+            "pgcrypto.html#14",
+            "datatype-uuid.html#0",
+            "datatype-net-types.html#0",
+            "storage-toast.html#1",
+            "datatype-uuid.html#1"
+          ],
+          "seconds": 2.4672753749764524,
+          "cited": [
+            "functions-uuid.html#0",
+            "datatype-uuid.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m02",
+        "question": "What data type does the now() function return, and how many bytes does a value of that type take to store?",
+        "gold": [
+          [
+            "functions-datetime.html"
+          ],
+          [
+            "datatype-datetime.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The provided sources don't say what data type `now()` returns or how many bytes it takes to store. They only cover C-language function argument passing, PL/Python data conversion, CREATE AGGREGATE, and character types.",
+          "shown": [
+            "xfunc-c.html#4",
+            "plpython-data.html#1",
+            "sql-createaggregate.html#7",
+            "xfunc-c.html#5",
+            "datatype-character.html#2"
+          ],
+          "cited": [],
+          "cited_only_shown": true,
+          "hops_cited": 0,
+          "hops_shown": 0,
+          "input_tokens": 2809,
+          "output_tokens": 108,
+          "cost_usd": 0.0003349,
+          "seconds": 1.057489832979627,
+          "retrieval_seconds": 0.14482566696824506
+        },
+        "agent": {
+          "answer": "`now()` returns `timestamp with time zone` (alias `timestamptz`). A value of that type takes 8 bytes of storage. [functions-datetime.html#27] [functions-datetime.html#26] [datatype-datetime.html#0]",
+          "stop": "answered",
+          "steps": 3,
+          "calls": 3,
+          "input_tokens": 14289,
+          "output_tokens": 355,
+          "cost_usd": 0.0016064,
+          "tool_seconds": 0.32100170897319913,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "now() function returns timestamp with time zone"
+              },
+              "shown": [
+                "functions-datetime.html#27",
+                "functions-datetime.html#20",
+                "functions-datetime.html#26",
+                "functions-datetime.html#25",
+                "functions-datetime.html#8"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "timestamp with time zone storage size bytes"
+              },
+              "shown": [
+                "functions-admin.html#32",
+                "datatype-datetime.html#5",
+                "functions-json.html#44",
+                "datatype.html#3",
+                "functions-admin.html#34"
+              ]
+            },
+            {
+              "tool": "grep",
+              "arguments": {
+                "pattern": "timestamp.*8 bytes|8 bytes.*timestamp"
+              },
+              "shown": [
+                "datatype-datetime.html#0"
+              ]
+            }
+          ],
+          "seen": [
+            "functions-datetime.html#27",
+            "functions-datetime.html#20",
+            "functions-datetime.html#26",
+            "functions-datetime.html#25",
+            "functions-datetime.html#8",
+            "functions-admin.html#32",
+            "datatype-datetime.html#5",
+            "functions-json.html#44",
+            "datatype.html#3",
+            "functions-admin.html#34",
+            "datatype-datetime.html#0"
+          ],
+          "seconds": 3.689569999987725,
+          "cited": [
+            "functions-datetime.html#27",
+            "functions-datetime.html#26",
+            "datatype-datetime.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m03",
+        "question": "What type does inet_client_addr return, and how much storage does a value of that type need?",
+        "gold": [
+          [
+            "functions-info.html"
+          ],
+          [
+            "datatype-net-types.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "`inet_client_addr()` returns type `inet` [functions-info.html#1]. An `inet` value needs 7 or 19 bytes of storage [datatype-net-types.html#0].",
+          "shown": [
+            "datatype-net-types.html#3",
+            "functions-info.html#1",
+            "sql-createtype.html#7",
+            "datatype-net-types.html#0",
+            "typeconv-query.html#0"
+          ],
+          "cited": [
+            "functions-info.html#1",
+            "datatype-net-types.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2,
+          "input_tokens": 2719,
+          "output_tokens": 133,
+          "cost_usd": 0.0003384,
+          "seconds": 1.0408062080387026,
+          "retrieval_seconds": 0.14297683304175735
+        },
+        "agent": {
+          "answer": "`inet_client_addr()` returns type `inet` [functions-info.html#1]. A value of type `inet` needs 7 bytes for IPv4 or 19 bytes for IPv6 [datatype-net-types.html#0].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 7240,
+          "output_tokens": 256,
+          "cost_usd": 0.0008519999999999999,
+          "tool_seconds": 0.27026508399285376,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "inet_client_addr returns inet"
+              },
+              "shown": [
+                "functions-info.html#1",
+                "monitoring-stats.html#59",
+                "ddl-rowsecurity.html#8",
+                "functions-net.html#3",
+                "functions-net.html#2"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "inet data type storage size bytes IPv4 IPv6"
+              },
+              "shown": [
+                "datatype-net-types.html#0",
+                "datatype-net-types.html#1",
+                "auth-pg-hba-conf.html#6",
+                "datatype-binary.html#0",
+                "functions-net.html#2"
+              ]
+            }
+          ],
+          "seen": [
+            "functions-info.html#1",
+            "monitoring-stats.html#59",
+            "ddl-rowsecurity.html#8",
+            "functions-net.html#3",
+            "functions-net.html#2",
+            "datatype-net-types.html#0",
+            "datatype-net-types.html#1",
+            "auth-pg-hba-conf.html#6",
+            "datatype-binary.html#0"
+          ],
+          "seconds": 2.137926166993566,
+          "cited": [
+            "functions-info.html#1",
+            "datatype-net-types.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m04",
+        "question": "What type does pg_database_size return, and what is the largest value that type can hold?",
+        "gold": [
+          [
+            "functions-admin.html"
+          ],
+          [
+            "datatype-numeric.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The sources don't say what `pg_database_size` returns, so I can't give its return type or the largest value it can hold.\n\nThey do show that related size functions such as `pg_indexes_size`, `pg_relation_size`, and `pg_table_size` return `bigint` [functions-admin.html#22], but that doesn't confirm the type for `pg_database_size`.",
+          "shown": [
+            "libpq-exec.html#16",
+            "lo-intro.html#0",
+            "monitoring-stats.html#44",
+            "functions-admin.html#22",
+            "catalog-pg-type.html#0"
+          ],
+          "cited": [
+            "functions-admin.html#22"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 1,
+          "input_tokens": 2622,
+          "output_tokens": 339,
+          "cost_usd": 0.0004317,
+          "seconds": 1.8443915829993784,
+          "retrieval_seconds": 0.12816370802465826
+        },
+        "agent": {
+          "answer": "`pg_database_size` returns `bigint` (for both the `name` and `oid` argument forms) [functions-admin.html#21]. A bigint is an 8-byte integer, and its largest value is 9223372036854775807 (2^63 \u2212 1) [datatype-numeric.html#0].",
+          "stop": "answered",
+          "steps": 4,
+          "calls": 4,
+          "input_tokens": 23227,
+          "output_tokens": 440,
+          "cost_usd": 0.0025426999999999997,
+          "tool_seconds": 0.29573191597592086,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "pg_database_size function returns bigint"
+              },
+              "shown": [
+                "functions-admin.html#22",
+                "functions-admin.html#32",
+                "functions-admin.html#34",
+                "functions-admin.html#33",
+                "functions-admin.html#35"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "bigint range -9223372036854775808 to +9223372036854775807 8 bytes"
+              },
+              "shown": [
+                "datatype-numeric.html#0",
+                "sql-createsequence.html#3",
+                "functions-admin.html#22",
+                "rangetypes.html#1",
+                "datatype-numeric.html#1"
+              ]
+            },
+            {
+              "tool": "grep",
+              "arguments": {
+                "pattern": "pg_database_size"
+              },
+              "shown": [
+                "ecpg-variables.html#10",
+                "ecpg-variables.html#11",
+                "functions-admin.html#21"
+              ]
+            },
+            {
+              "tool": "read_page",
+              "arguments": {
+                "page": "functions-admin.html#21"
+              },
+              "shown": [
+                "functions-admin.html#21",
+                "functions-admin.html#22",
+                "functions-admin.html#23"
+              ]
+            }
+          ],
+          "seen": [
+            "functions-admin.html#22",
+            "functions-admin.html#32",
+            "functions-admin.html#34",
+            "functions-admin.html#33",
+            "functions-admin.html#35",
+            "datatype-numeric.html#0",
+            "sql-createsequence.html#3",
+            "rangetypes.html#1",
+            "datatype-numeric.html#1",
+            "ecpg-variables.html#10",
+            "ecpg-variables.html#11",
+            "functions-admin.html#21",
+            "functions-admin.html#23"
+          ],
+          "seconds": 4.393975667015184,
+          "cited": [
+            "functions-admin.html#21",
+            "datatype-numeric.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m05",
+        "question": "What SQLSTATE code does PostgreSQL use for a detected deadlock, and by default how long does a session wait on a lock before it checks for a deadlock?",
+        "gold": [
+          [
+            "errcodes-appendix.html",
+            "mvcc-serialization-failure-handling.html"
+          ],
+          [
+            "runtime-config-locks.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "PostgreSQL uses SQLSTATE **40P01** (`deadlock_detected`) for a detected deadlock [mvcc-serialization-failure-handling.html#0].\n\nThe sources do not give the default for how long a session waits before checking for a deadlock. They mention only the `deadlock_timeout` setting, without its default value [runtime-config-logging.html#19].",
+          "shown": [
+            "explicit-locking.html#7",
+            "mvcc-serialization-failure-handling.html#0",
+            "runtime-config-logging.html#19",
+            "runtime-config-client.html#7",
+            "explicit-locking.html#9"
+          ],
+          "cited": [
+            "mvcc-serialization-failure-handling.html#0",
+            "runtime-config-logging.html#19"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 1,
+          "input_tokens": 3216,
+          "output_tokens": 262,
+          "cost_usd": 0.0004526,
+          "seconds": 1.783207125030458,
+          "retrieval_seconds": 0.20090900000650436
+        },
+        "agent": {
+          "answer": "A detected deadlock raises SQLSTATE **40P01** (`deadlock_detected`) [errcodes-appendix.html#6][mvcc-serialization-failure-handling.html#0].\n\nBy default, a session waits **1 second** (`deadlock_timeout = 1s`) on a lock before checking for a deadlock condition [runtime-config-locks.html#0].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 7768,
+          "output_tokens": 251,
+          "cost_usd": 0.0009023,
+          "tool_seconds": 0.24648937495658174,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "deadlock_timeout default wait on lock before checking for deadlock"
+              },
+              "shown": [
+                "runtime-config-locks.html#0",
+                "runtime-config-logging.html#19",
+                "explicit-locking.html#7",
+                "dynamic-trace.html#10",
+                "runtime-config-client.html#8"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "SQLSTATE 40P01 deadlock_detected"
+              },
+              "shown": [
+                "mvcc-serialization-failure-handling.html#0",
+                "errcodes-appendix.html#6",
+                "explicit-locking.html#7",
+                "explicit-locking.html#6",
+                "ecpg-errors.html#5"
+              ]
+            }
+          ],
+          "seen": [
+            "runtime-config-locks.html#0",
+            "runtime-config-logging.html#19",
+            "explicit-locking.html#7",
+            "dynamic-trace.html#10",
+            "runtime-config-client.html#8",
+            "mvcc-serialization-failure-handling.html#0",
+            "errcodes-appendix.html#6",
+            "explicit-locking.html#6",
+            "ecpg-errors.html#5"
+          ],
+          "seconds": 3.1685846659820527,
+          "cited": [
+            "errcodes-appendix.html#6",
+            "mvcc-serialization-failure-handling.html#0",
+            "runtime-config-locks.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m06",
+        "question": "What is the default value of statement_timeout, and what SQLSTATE code and condition name does PostgreSQL use for a canceled query?",
+        "gold": [
+          [
+            "runtime-config-client.html"
+          ],
+          [
+            "errcodes-appendix.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The default value of `statement_timeout` is zero, which disables the timeout [runtime-config-client.html#6].\n\nThe sources do not give the SQLSTATE code or condition name PostgreSQL uses for a canceled query.",
+          "shown": [
+            "runtime-config-client.html#6",
+            "runtime-config-client.html#7",
+            "runtime-config-client.html#8",
+            "server-start.html#3",
+            "functions-datetime.html#27"
+          ],
+          "cited": [
+            "runtime-config-client.html#6"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 1,
+          "input_tokens": 3036,
+          "output_tokens": 160,
+          "cost_usd": 0.0003836,
+          "seconds": 1.0756775829941034,
+          "retrieval_seconds": 0.14891454199096188
+        },
+        "agent": {
+          "answer": "**statement_timeout** defaults to **0**, which disables the timeout. Values without units are taken as milliseconds [runtime-config-client.html#6].\n\nA canceled query uses SQLSTATE **57014**, with the condition name **query_canceled** [errcodes-appendix.html#8].",
+          "stop": "answered",
+          "steps": 4,
+          "calls": 4,
+          "input_tokens": 22353,
+          "output_tokens": 441,
+          "cost_usd": 0.0024558,
+          "tool_seconds": 0.281921332993079,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "statement_timeout default value"
+              },
+              "shown": [
+                "runtime-config-client.html#7",
+                "runtime-config-client.html#8",
+                "libpq-connect.html#9",
+                "functions-datetime.html#27",
+                "runtime-config-connection.html#5"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "query_canceled SQLSTATE 57014"
+              },
+              "shown": [
+                "contrib-dblink-cancel-query.html#0",
+                "errcodes-appendix.html#8",
+                "hot-standby.html#6",
+                "libpq-cancel.html#0",
+                "libpq-cancel.html#3"
+              ]
+            },
+            {
+              "tool": "grep",
+              "arguments": {
+                "pattern": "statement_timeout \\(integer\\)|statement_timeout.*default"
+              },
+              "shown": [
+                "runtime-config-client.html#6"
+              ]
+            },
+            {
+              "tool": "read_page",
+              "arguments": {
+                "page": "runtime-config-client.html#6"
+              },
+              "shown": [
+                "runtime-config-client.html#6",
+                "runtime-config-client.html#7",
+                "runtime-config-client.html#8"
+              ]
+            }
+          ],
+          "seen": [
+            "runtime-config-client.html#7",
+            "runtime-config-client.html#8",
+            "libpq-connect.html#9",
+            "functions-datetime.html#27",
+            "runtime-config-connection.html#5",
+            "contrib-dblink-cancel-query.html#0",
+            "errcodes-appendix.html#8",
+            "hot-standby.html#6",
+            "libpq-cancel.html#0",
+            "libpq-cancel.html#3",
+            "runtime-config-client.html#6"
+          ],
+          "seconds": 3.5753665840020403,
+          "cited": [
+            "runtime-config-client.html#6",
+            "errcodes-appendix.html#8"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m07",
+        "question": "How many times larger is the default effective_cache_size than the default shared_buffers?",
+        "gold": [
+          [
+            "runtime-config-resource.html"
+          ],
+          [
+            "runtime-config-query.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The sources don't give the default value of `effective_cache_size`, so I can't compute the ratio. They do state that the default `shared_buffers` is typically 128 megabytes [runtime-config-resource.html#0].",
+          "shown": [
+            "runtime-config-resource.html#0",
+            "runtime-config-resource.html#16",
+            "runtime-config-resource.html#7",
+            "runtime-config-wal.html#11",
+            "runtime-config-resource.html#6"
+          ],
+          "cited": [
+            "runtime-config-resource.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 1,
+          "input_tokens": 2980,
+          "output_tokens": 200,
+          "cost_usd": 0.00039799999999999997,
+          "seconds": 1.5556253339746036,
+          "retrieval_seconds": 0.14223687496269122
+        },
+        "agent": {
+          "answer": "The default `effective_cache_size` is 4GB [runtime-config-query.html#8], and the default `shared_buffers` is typically 128MB [runtime-config-resource.html#0]. So effective_cache_size is **32 times** larger.\n\nThe shared_buffers default can be less than 128MB if the kernel settings don't support it, so the ratio would differ on such systems.",
+          "stop": "answered",
+          "steps": 3,
+          "calls": 3,
+          "input_tokens": 14621,
+          "output_tokens": 534,
+          "cost_usd": 0.0017291,
+          "tool_seconds": 0.34067454206524417,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "effective_cache_size default value"
+              },
+              "shown": [
+                "runtime-config-query.html#7",
+                "runtime-config-resource.html#17",
+                "sql-createindex.html#6",
+                "runtime-config-resource.html#16",
+                "runtime-config-resource.html#7"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "shared_buffers default value"
+              },
+              "shown": [
+                "runtime-config-resource.html#8",
+                "runtime-config-resource.html#0",
+                "runtime-config-vacuum.html#6",
+                "runtime-config-resource.html#6",
+                "runtime-config-resource.html#7"
+              ]
+            },
+            {
+              "tool": "grep",
+              "arguments": {
+                "pattern": "effective_cache_size.*default|default.*effective_cache_size|The default is .*4GB|4 gigabytes"
+              },
+              "shown": [
+                "runtime-config-query.html#8",
+                "sql-createindex.html#6"
+              ]
+            }
+          ],
+          "seen": [
+            "runtime-config-query.html#7",
+            "runtime-config-resource.html#17",
+            "sql-createindex.html#6",
+            "runtime-config-resource.html#16",
+            "runtime-config-resource.html#7",
+            "runtime-config-resource.html#8",
+            "runtime-config-resource.html#0",
+            "runtime-config-vacuum.html#6",
+            "runtime-config-resource.html#6",
+            "runtime-config-query.html#8"
+          ],
+          "seconds": 3.515175584005192,
+          "cited": [
+            "runtime-config-query.html#8",
+            "runtime-config-resource.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m08",
+        "question": "On which TCP port does the server listen by default, and which environment variable sets the port that libpq clients connect to?",
+        "gold": [
+          [
+            "runtime-config-connection.html"
+          ],
+          [
+            "libpq-envars.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The server listens on **5432** by default, though the source says this is the value \"normally\" set at compilation [app-postgres.html#4]. Clients use the **PGPORT** environment variable to set the port they connect to [app-clusterdb.html#1][app-pg-dumpall.html#8].",
+          "shown": [
+            "app-clusterdb.html#1",
+            "app-postgres.html#4",
+            "app-pg-dumpall.html#8",
+            "app-createdb.html#2",
+            "app-vacuumdb.html#4"
+          ],
+          "cited": [
+            "app-postgres.html#4",
+            "app-clusterdb.html#1",
+            "app-pg-dumpall.html#8"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 0,
+          "hops_shown": 0,
+          "input_tokens": 2992,
+          "output_tokens": 369,
+          "cost_usd": 0.0004837,
+          "seconds": 2.3023270840058103,
+          "retrieval_seconds": 0.14549008395988494
+        },
+        "agent": {
+          "answer": "The server listens on TCP port 5432 by default (the `port` setting) [runtime-config-connection.html#0]. On the client side, libpq uses the `PGPORT` environment variable to set the port it connects to; it behaves the same as the `port` connection parameter [libpq-envars.html#0].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 7304,
+          "output_tokens": 207,
+          "cost_usd": 0.0008338999999999999,
+          "tool_seconds": 0.24564720800844952,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "default TCP port server listens on"
+              },
+              "shown": [
+                "runtime-config-connection.html#0",
+                "app-postgres.html#3",
+                "app-postgres.html#4",
+                "runtime-config-connection.html#2",
+                "app-clusterdb.html#1"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "PGPORT environment variable libpq default port"
+              },
+              "shown": [
+                "libpq-envars.html#0",
+                "install-post.html#2",
+                "pgupgrade.html#1",
+                "app-postgres.html#4",
+                "libpq-pgservice.html#0"
+              ]
+            }
+          ],
+          "seen": [
+            "runtime-config-connection.html#0",
+            "app-postgres.html#3",
+            "app-postgres.html#4",
+            "runtime-config-connection.html#2",
+            "app-clusterdb.html#1",
+            "libpq-envars.html#0",
+            "install-post.html#2",
+            "pgupgrade.html#1",
+            "libpq-pgservice.html#0"
+          ],
+          "seconds": 2.6619437080225907,
+          "cited": [
+            "runtime-config-connection.html#0",
+            "libpq-envars.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m09",
+        "question": "What SQLSTATE code does a unique_violation error have, and which clause lets an INSERT skip the rows that would cause it instead of failing?",
+        "gold": [
+          [
+            "errcodes-appendix.html"
+          ],
+          [
+            "sql-insert.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "A unique_violation has SQLSTATE **23505** [mvcc-serialization-failure-handling.html#0].\n\nThe **ON CONFLICT DO NOTHING** clause lets an INSERT skip conflicting rows instead of raising the error [sql-insert.html#5].",
+          "shown": [
+            "sql-insert.html#5",
+            "plpgsql-errors-and-messages.html#2",
+            "errcodes-appendix.html#1",
+            "mvcc-serialization-failure-handling.html#0",
+            "plpgsql-control-structures.html#16"
+          ],
+          "cited": [
+            "mvcc-serialization-failure-handling.html#0",
+            "sql-insert.html#5"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 2,
+          "input_tokens": 3320,
+          "output_tokens": 215,
+          "cost_usd": 0.0004395,
+          "seconds": 1.4398429170250893,
+          "retrieval_seconds": 0.14337262499611825
+        },
+        "agent": {
+          "answer": "The SQLSTATE code for unique_violation is **23505** (Class 23, integrity constraint violation) [errcodes-appendix.html#4].\n\nThe clause is **ON CONFLICT**, used with **DO NOTHING**. It replaces the unique-violation error for each conflicting row with \"avoid inserting that row\" [sql-insert.html#5].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 8260,
+          "output_tokens": 244,
+          "cost_usd": 0.0009479999999999998,
+          "tool_seconds": 0.2449183749849908,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "unique_violation SQLSTATE error code 23505"
+              },
+              "shown": [
+                "mvcc-serialization-failure-handling.html#0",
+                "plpgsql-errors-and-messages.html#1",
+                "errcodes-appendix.html#4",
+                "errcodes-appendix.html#1",
+                "ecpg-errors.html#10"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "INSERT ON CONFLICT DO NOTHING skip rows"
+              },
+              "shown": [
+                "sql-insert.html#5",
+                "sql-createpolicy.html#5",
+                "sql-insert.html#6",
+                "sql-createpolicy.html#4",
+                "sql-createview.html#6"
+              ]
+            }
+          ],
+          "seen": [
+            "mvcc-serialization-failure-handling.html#0",
+            "plpgsql-errors-and-messages.html#1",
+            "errcodes-appendix.html#4",
+            "errcodes-appendix.html#1",
+            "ecpg-errors.html#10",
+            "sql-insert.html#5",
+            "sql-createpolicy.html#5",
+            "sql-insert.html#6",
+            "sql-createpolicy.html#4",
+            "sql-createview.html#6"
+          ],
+          "seconds": 2.0468357499921694,
+          "cited": [
+            "errcodes-appendix.html#4",
+            "sql-insert.html#5"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m10",
+        "question": "Which state does pg_stat_activity show for a session that is inside a transaction but not running a query, and which setting ends such sessions after a time limit, with what default?",
+        "gold": [
+          [
+            "monitoring-stats.html"
+          ],
+          [
+            "runtime-config-client.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The state is **\"idle in transaction\"** (or **\"idle in transaction (aborted)\"** if the transaction has failed) [monitoring-stats.html#46].\n\nThe sources do not name the setting that ends such sessions after a time limit, so I can't give its default.",
+          "shown": [
+            "monitoring-stats.html#46",
+            "runtime-config-logging.html#18",
+            "runtime-config-statistics.html#0",
+            "monitoring-stats.html#58",
+            "monitoring-stats.html#4"
+          ],
+          "cited": [
+            "monitoring-stats.html#46"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 1,
+          "input_tokens": 3029,
+          "output_tokens": 245,
+          "cost_usd": 0.0004254,
+          "seconds": 1.6482964170281775,
+          "retrieval_seconds": 0.13027987501118332
+        },
+        "agent": {
+          "answer": "A session that is in a transaction but not running a query shows the state **`idle in transaction`** in `pg_stat_activity`. If it has an error, the state is `idle in transaction (aborted)` [monitoring-stats.html#10].\n\nThe setting that ends such sessions is **`idle_in_transaction_session_timeout`**. It terminates any session that has been idle within an open transaction for longer than the specified time. The default is **0**, which disables the timeout [runtime-config-client.html#8].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 7749,
+          "output_tokens": 491,
+          "cost_usd": 0.0010203999999999999,
+          "tool_seconds": 0.24281995795900002,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "pg_stat_activity state idle in transaction"
+              },
+              "shown": [
+                "monitoring-stats.html#46",
+                "monitoring-stats.html#30",
+                "monitoring-stats.html#10",
+                "monitoring-stats.html#55",
+                "monitoring-stats.html#2"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "idle_in_transaction_session_timeout default"
+              },
+              "shown": [
+                "runtime-config-client.html#8",
+                "runtime-config-client.html#7",
+                "transaction-iso.html#13",
+                "runtime-config-replication.html#5",
+                "runtime-config-wal.html#10"
+              ]
+            }
+          ],
+          "seen": [
+            "monitoring-stats.html#46",
+            "monitoring-stats.html#30",
+            "monitoring-stats.html#10",
+            "monitoring-stats.html#55",
+            "monitoring-stats.html#2",
+            "runtime-config-client.html#8",
+            "runtime-config-client.html#7",
+            "transaction-iso.html#13",
+            "runtime-config-replication.html#5",
+            "runtime-config-wal.html#10"
+          ],
+          "seconds": 3.182467207952868,
+          "cited": [
+            "monitoring-stats.html#10",
+            "runtime-config-client.html#8"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m11",
+        "question": "What is the default value of password_encryption, and which pg_hba.conf authentication methods can use a password stored that way?",
+        "gold": [
+          [
+            "runtime-config-connection.html"
+          ],
+          [
+            "auth-password.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The default value of `password_encryption` is `scram-sha-256` [runtime-config-connection.html#7].\n\nA password stored as SCRAM-SHA-256 can be used by the `scram-sha-256` method, which performs SCRAM-SHA-256 verification, and by the `md5` method, which performs SCRAM-SHA-256 or MD5 authentication [auth-pg-hba-conf.html#9]. The sources don't say whether the `password` method can use stored hashes, so I can't confirm that.",
+          "shown": [
+            "runtime-config-connection.html#7",
+            "auth-pg-hba-conf.html#9",
+            "auth-password.html#2",
+            "app-initdb.html#2",
+            "runtime-config-connection.html#8"
+          ],
+          "cited": [
+            "runtime-config-connection.html#7",
+            "auth-pg-hba-conf.html#9"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 2,
+          "input_tokens": 2498,
+          "output_tokens": 464,
+          "cost_usd": 0.0004818,
+          "seconds": 2.6782279170001857,
+          "retrieval_seconds": 0.1446251249872148
+        },
+        "agent": {
+          "answer": "**Default:** `password_encryption` defaults to `scram-sha-256` [runtime-config-connection.html#7].\n\n**Methods:** The hash type determines which pg_hba.conf methods can use the stored password [auth-password.html#1]:\n\n- **SCRAM-SHA-256 hash:** usable with `scram-sha-256`, `password` (sent in plain text), and `md5`, which automatically switches to SCRAM [auth-password.html#1][auth-password.html#0].\n- **MD5 hash:** usable only with `md5` and `password` (again sent in plain text) [auth-password.html#1]. MD5 is deprecated [runtime-config-connection.html#7].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 4691,
+          "output_tokens": 485,
+          "cost_usd": 0.0007116,
+          "tool_seconds": 0.17332712502684444,
+          "trace": [
+            {
+              "tool": "grep",
+              "arguments": {
+                "pattern": "password_encryption"
+              },
+              "shown": [
+                "auth-password.html#1",
+                "auth-password.html#2",
+                "encryption-options.html#0",
+                "libpq-misc.html#1",
+                "libpq-misc.html#2",
+                "runtime-config-connection.html#6",
+                "sql-createrole.html#3"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "password_encryption default scram-sha-256 pg_hba.conf authentication methods password stored"
+              },
+              "shown": [
+                "auth-password.html#0",
+                "auth-password.html#2",
+                "runtime-config-connection.html#7",
+                "auth-pg-hba-conf.html#9",
+                "auth-password.html#1"
+              ]
+            }
+          ],
+          "seen": [
+            "auth-password.html#1",
+            "auth-password.html#2",
+            "encryption-options.html#0",
+            "libpq-misc.html#1",
+            "libpq-misc.html#2",
+            "runtime-config-connection.html#6",
+            "sql-createrole.html#3",
+            "auth-password.html#0",
+            "runtime-config-connection.html#7",
+            "auth-pg-hba-conf.html#9"
+          ],
+          "seconds": 2.8820602920022793,
+          "cited": [
+            "runtime-config-connection.html#7",
+            "auth-password.html#1",
+            "auth-password.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m12",
+        "question": "What is the default setting of huge_pages, and which Linux kernel setting do you change to reserve huge pages for the server?",
+        "gold": [
+          [
+            "runtime-config-resource.html"
+          ],
+          [
+            "kernel-resources.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The default for `huge_pages` is `try`, which requests huge pages and falls back to normal pages if that fails [runtime-config-resource.html#1].\n\nTo reserve huge pages on Linux, set `vm.nr_hugepages` with sysctl, for example `sysctl -w vm.nr_hugepages=3170`. Add it to `/etc/sysctl.conf` so it persists across reboots [kernel-resources.html#14].",
+          "shown": [
+            "kernel-resources.html#15",
+            "runtime-config-resource.html#2",
+            "runtime-config-resource.html#1",
+            "kernel-resources.html#14",
+            "kernel-resources.html#13"
+          ],
+          "cited": [
+            "runtime-config-resource.html#1",
+            "kernel-resources.html#14"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2,
+          "input_tokens": 2707,
+          "output_tokens": 248,
+          "cost_usd": 0.0003947,
+          "seconds": 1.6137325420277193,
+          "retrieval_seconds": 0.14593950001290068
+        },
+        "agent": {
+          "answer": "The default for `huge_pages` is `try`: the server requests huge pages and falls back to normal pages if that fails [runtime-config-resource.html#1].\n\nOn Linux, you reserve huge pages with the `vm.nr_hugepages` sysctl (for example, `sysctl -w vm.nr_hugepages=3170`, then add it to `/etc/sysctl.conf` so it persists across reboots). For non-default sizes, you can write to `/sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages` instead [kernel-resources.html#14].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 7052,
+          "output_tokens": 327,
+          "cost_usd": 0.0008686999999999998,
+          "tool_seconds": 0.2536086669424549,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "huge_pages default try configuration parameter"
+              },
+              "shown": [
+                "runtime-config-resource.html#1",
+                "runtime-config-preset.html#0",
+                "runtime-config-resource.html#2",
+                "kernel-resources.html#15",
+                "kernel-resources.html#14"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "Linux vm.nr_hugepages kernel setting reserve huge pages PostgreSQL"
+              },
+              "shown": [
+                "kernel-resources.html#15",
+                "kernel-resources.html#14",
+                "runtime-config-resource.html#2",
+                "kernel-resources.html#0",
+                "runtime-config-resource.html#1"
+              ]
+            }
+          ],
+          "seen": [
+            "runtime-config-resource.html#1",
+            "runtime-config-preset.html#0",
+            "runtime-config-resource.html#2",
+            "kernel-resources.html#15",
+            "kernel-resources.html#14",
+            "kernel-resources.html#0"
+          ],
+          "seconds": 2.3514589999685995,
+          "cited": [
+            "runtime-config-resource.html#1",
+            "kernel-resources.html#14"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m13",
+        "question": "What default fillfactor do B-tree indexes use, and what is the default fillfactor of a table?",
+        "gold": [
+          [
+            "sql-createindex.html"
+          ],
+          [
+            "sql-createtable.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "B-tree indexes use a default fillfactor of 90 [sql-createindex.html#5]. A table's default fillfactor is 100 (complete packing) [sql-createtable.html#29].",
+          "shown": [
+            "sql-createindex.html#5",
+            "sql-createindex.html#4",
+            "sql-createtable.html#29",
+            "sql-createindex.html#6",
+            "routine-reindex.html#0"
+          ],
+          "cited": [
+            "sql-createindex.html#5",
+            "sql-createtable.html#29"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2,
+          "input_tokens": 2936,
+          "output_tokens": 65,
+          "cost_usd": 0.00032609999999999996,
+          "seconds": 0.6908633750281297,
+          "retrieval_seconds": 0.12865295802475885
+        },
+        "agent": {
+          "answer": "B-tree indexes use a default fillfactor of 90, and any integer from 10 to 100 can be set [sql-createindex.html#5]. A table's default fillfactor is 100 (complete packing) [sql-createtable.html#29].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 4956,
+          "output_tokens": 202,
+          "cost_usd": 0.0005966,
+          "tool_seconds": 0.19762737496057525,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "fillfactor default B-tree index table storage parameter"
+              },
+              "shown": [
+                "sql-createindex.html#5",
+                "sql-createindex.html#4",
+                "sql-createtable.html#28",
+                "sql-createindex.html#6",
+                "sql-createtable.html#29"
+              ]
+            },
+            {
+              "tool": "grep",
+              "arguments": {
+                "pattern": "fillfactor.*default|default.*fillfactor"
+              },
+              "shown": [
+                "sql-createindex.html#5",
+                "sql-createtable.html#29"
+              ]
+            }
+          ],
+          "seen": [
+            "sql-createindex.html#5",
+            "sql-createindex.html#4",
+            "sql-createtable.html#28",
+            "sql-createindex.html#6",
+            "sql-createtable.html#29"
+          ],
+          "seconds": 1.9152261249837466,
+          "cited": [
+            "sql-createindex.html#5",
+            "sql-createtable.html#29"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m14",
+        "question": "Which program restores a pg_dump archive in the custom format, and which of its options runs the data loading and index creation in several concurrent sessions?",
+        "gold": [
+          [
+            "app-pgdump.html"
+          ],
+          [
+            "app-pgrestore.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "pg_restore restores a custom-format archive created by pg_dump. Its -j (--jobs) option runs the data loading, index creation, and constraint creation concurrently, using up to the given number of concurrent sessions [app-pgrestore.html#2] [app-pgdump.html#1] [populate.html#5].",
+          "shown": [
+            "app-pgdump.html#1",
+            "app-pgdump.html#10",
+            "populate.html#5",
+            "app-pgrestore.html#0",
+            "app-pgrestore.html#2"
+          ],
+          "cited": [
+            "app-pgrestore.html#2",
+            "app-pgdump.html#1",
+            "populate.html#5"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2,
+          "input_tokens": 2980,
+          "output_tokens": 104,
+          "cost_usd": 0.00035,
+          "seconds": 1.010848541976884,
+          "retrieval_seconds": 0.13419170799897984
+        },
+        "agent": {
+          "answer": "The program is **pg_restore**, and the option is **`-j number-of-jobs` / `--jobs=number-of-jobs`**. It runs the data loading, index creation, and constraint creation concurrently, using up to the given number of concurrent sessions [app-pgrestore.html#2] [app-pgrestore.html#3]. Multiple jobs are supported only with the custom and directory archive formats [app-pgrestore.html#3].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 4593,
+          "output_tokens": 256,
+          "cost_usd": 0.0005873,
+          "tool_seconds": 0.1385737499804236,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "pg_restore -j jobs number of concurrent jobs custom format archive"
+              },
+              "shown": [
+                "app-pgrestore.html#2",
+                "populate.html#5",
+                "app-pgrestore.html#3",
+                "app-pgdump.html#4",
+                "app-pgdump.html#24"
+              ]
+            }
+          ],
+          "seen": [
+            "app-pgrestore.html#2",
+            "populate.html#5",
+            "app-pgrestore.html#3",
+            "app-pgdump.html#4",
+            "app-pgdump.html#24"
+          ],
+          "seconds": 2.0800778749980964,
+          "cited": [
+            "app-pgrestore.html#2",
+            "app-pgrestore.html#3"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m15",
+        "question": "What are the default values of max_connections and max_prepared_transactions?",
+        "gold": [
+          [
+            "runtime-config-connection.html"
+          ],
+          [
+            "runtime-config-resource.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The default for `max_connections` is typically 100, though it may be lower if kernel settings don't support that many [runtime-config-connection.html#1]. The default for `max_prepared_transactions` is zero, which disables the prepared-transaction feature [runtime-config-resource.html#3].",
+          "shown": [
+            "runtime-config-resource.html#3",
+            "runtime-config-connection.html#1",
+            "hot-standby.html#9",
+            "runtime-config-resource.html#18",
+            "hot-standby.html#10"
+          ],
+          "cited": [
+            "runtime-config-connection.html#1",
+            "runtime-config-resource.html#3"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2,
+          "input_tokens": 2808,
+          "output_tokens": 175,
+          "cost_usd": 0.0003683,
+          "seconds": 1.084060417022556,
+          "retrieval_seconds": 0.127919333986938
+        },
+        "agent": {
+          "answer": "- **max_connections:** The default is typically 100, but it may be lower if the kernel settings won't support it; initdb determines the value. [runtime-config-connection.html#1]\n- **max_prepared_transactions:** The default is 0, which disables the prepared-transaction feature. [runtime-config-resource.html#3]",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 7214,
+          "output_tokens": 208,
+          "cost_usd": 0.0008254,
+          "tool_seconds": 0.24283225002000108,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "max_connections default value"
+              },
+              "shown": [
+                "runtime-config-connection.html#1",
+                "runtime-config-connection.html#2",
+                "runtime-config-resource.html#18",
+                "hot-standby.html#10",
+                "app-postgres.html#3"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "max_prepared_transactions default value"
+              },
+              "shown": [
+                "runtime-config-resource.html#3",
+                "runtime-config-locks.html#1",
+                "hot-standby.html#9",
+                "pgbench.html#36",
+                "runtime-config-locks.html#2"
+              ]
+            }
+          ],
+          "seen": [
+            "runtime-config-connection.html#1",
+            "runtime-config-connection.html#2",
+            "runtime-config-resource.html#18",
+            "hot-standby.html#10",
+            "app-postgres.html#3",
+            "runtime-config-resource.html#3",
+            "runtime-config-locks.html#1",
+            "hot-standby.html#9",
+            "pgbench.html#36",
+            "runtime-config-locks.html#2"
+          ],
+          "seconds": 2.0802979999571107,
+          "cited": [
+            "runtime-config-connection.html#1",
+            "runtime-config-resource.html#3"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m16",
+        "question": "What are the default values of checkpoint_timeout and bgwriter_delay?",
+        "gold": [
+          [
+            "runtime-config-wal.html"
+          ],
+          [
+            "runtime-config-resource.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The default for `checkpoint_timeout` is five minutes (5min) [runtime-config-wal.html#10]. The default for `bgwriter_delay` is 200 milliseconds (200ms) [runtime-config-resource.html#13].",
+          "shown": [
+            "runtime-config-wal.html#10",
+            "runtime-config-resource.html#14",
+            "wal-configuration.html#3",
+            "runtime-config-resource.html#13",
+            "wal-configuration.html#1"
+          ],
+          "cited": [
+            "runtime-config-wal.html#10",
+            "runtime-config-resource.html#13"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2,
+          "input_tokens": 2775,
+          "output_tokens": 230,
+          "cost_usd": 0.00039249999999999995,
+          "seconds": 1.3419613750302233,
+          "retrieval_seconds": 0.14961158303776756
+        },
+        "agent": {
+          "answer": "- **checkpoint_timeout:** defaults to five minutes (5min). [runtime-config-wal.html#10]\n- **bgwriter_delay:** defaults to 200 milliseconds (200ms). [runtime-config-resource.html#13]",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 7295,
+          "output_tokens": 191,
+          "cost_usd": 0.000825,
+          "tool_seconds": 0.24031916697276756,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "checkpoint_timeout default value"
+              },
+              "shown": [
+                "runtime-config-wal.html#10",
+                "wal-configuration.html#3",
+                "wal-configuration.html#1",
+                "runtime-config-replication.html#14",
+                "runtime-config-wal.html#11"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "bgwriter_delay default value"
+              },
+              "shown": [
+                "runtime-config-resource.html#14",
+                "runtime-config-resource.html#13",
+                "runtime-config-wal.html#8",
+                "runtime-config-resource.html#15",
+                "runtime-config-wal.html#10"
+              ]
+            }
+          ],
+          "seen": [
+            "runtime-config-wal.html#10",
+            "wal-configuration.html#3",
+            "wal-configuration.html#1",
+            "runtime-config-replication.html#14",
+            "runtime-config-wal.html#11",
+            "runtime-config-resource.html#14",
+            "runtime-config-resource.html#13",
+            "runtime-config-wal.html#8",
+            "runtime-config-resource.html#15"
+          ],
+          "seconds": 1.952009792032186,
+          "cited": [
+            "runtime-config-wal.html#10",
+            "runtime-config-resource.html#13"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m17",
+        "question": "Which module logs the execution plans of slow statements automatically, and what are the defaults of its minimum-duration setting and of log_min_duration_statement?",
+        "gold": [
+          [
+            "auto-explain.html"
+          ],
+          [
+            "runtime-config-logging.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The **auto_explain** module logs execution plans of slow statements automatically [auto-explain.html#0].\n\n- **auto_explain.log_min_duration:** The default is -1, which disables plan logging [auto-explain.html#0].\n- **log_min_duration_statement:** The sources do not cover this setting, so I can't give its default.",
+          "shown": [
+            "auto-explain.html#0",
+            "auto-explain.html#3",
+            "auto-explain.html#1",
+            "auto-explain.html#4",
+            "auto-explain.html#2"
+          ],
+          "cited": [
+            "auto-explain.html#0"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 1,
+          "input_tokens": 2991,
+          "output_tokens": 232,
+          "cost_usd": 0.0004151,
+          "seconds": 1.3566050839726813,
+          "retrieval_seconds": 0.13080120895756409
+        },
+        "agent": {
+          "answer": "**auto_explain** is the module. It logs execution plans of slow statements automatically, without running EXPLAIN by hand [auto-explain.html#3].\n\n- **auto_explain.log_min_duration**: defaults to **-1**, which disables plan logging. Setting it to 0 logs all plans [auto-explain.html#0].\n- **log_min_duration_statement**: defaults to **-1**, which disables logging of statement durations [runtime-config-logging.html#9].",
+          "stop": "answered",
+          "steps": 4,
+          "calls": 4,
+          "input_tokens": 21671,
+          "output_tokens": 966,
+          "cost_usd": 0.0026501,
+          "tool_seconds": 0.3284195419983007,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "auto_explain log_min_duration default"
+              },
+              "shown": [
+                "auto-explain.html#3",
+                "auto-explain.html#0",
+                "auto-explain.html#1",
+                "runtime-config-logging.html#13",
+                "auto-explain.html#2"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "log_min_duration_statement default value"
+              },
+              "shown": [
+                "runtime-config-logging.html#10",
+                "runtime-config-logging.html#9",
+                "runtime-config-logging.html#8",
+                "runtime-config-logging.html#15",
+                "auto-explain.html#3"
+              ]
+            },
+            {
+              "tool": "grep",
+              "arguments": {
+                "pattern": "log_min_duration_statement.*(default|disabled|-1)"
+              },
+              "shown": []
+            },
+            {
+              "tool": "grep",
+              "arguments": {
+                "pattern": "-1 \\(the default\\)|disables logging statement"
+              },
+              "shown": [
+                "auto-explain.html#0",
+                "role-attributes.html#2",
+                "runtime-config-logging.html#9",
+                "runtime-config-logging.html#10",
+                "runtime-config-logging.html#19",
+                "runtime-config-replication.html#4",
+                "runtime-config-resource.html#11",
+                "sql-createdatabase.html#4",
+                "sql-createrole.html#2"
+              ]
+            }
+          ],
+          "seen": [
+            "auto-explain.html#3",
+            "auto-explain.html#0",
+            "auto-explain.html#1",
+            "runtime-config-logging.html#13",
+            "auto-explain.html#2",
+            "runtime-config-logging.html#10",
+            "runtime-config-logging.html#9",
+            "runtime-config-logging.html#8",
+            "runtime-config-logging.html#15",
+            "role-attributes.html#2",
+            "runtime-config-logging.html#19",
+            "runtime-config-replication.html#4",
+            "runtime-config-resource.html#11",
+            "sql-createdatabase.html#4",
+            "sql-createrole.html#2"
+          ],
+          "seconds": 6.836521250021178,
+          "cited": [
+            "auto-explain.html#3",
+            "auto-explain.html#0",
+            "runtime-config-logging.html#9"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m18",
+        "question": "What SQLSTATE code does PostgreSQL raise when a read-only transaction tries to write, and which setting makes new transactions read-only by default?",
+        "gold": [
+          [
+            "errcodes-appendix.html"
+          ],
+          [
+            "runtime-config-client.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The sources don't give the SQLSTATE code for a write attempt in a read-only transaction, so I can't answer that part.\n\nThe setting that makes new transactions read-only by default is `default_transaction_read_only`. It controls the default read-only status of each new transaction, and its default is off (read/write) [runtime-config-client.html#4].",
+          "shown": [
+            "sql-set-transaction.html#3",
+            "runtime-config-client.html#4",
+            "sql-start-transaction.html#0",
+            "runtime-config-client.html#5",
+            "transaction-iso.html#13"
+          ],
+          "cited": [
+            "runtime-config-client.html#4"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 1,
+          "hops_shown": 1,
+          "input_tokens": 3220,
+          "output_tokens": 279,
+          "cost_usd": 0.0004615,
+          "seconds": 2.3512729160138406,
+          "retrieval_seconds": 0.1456179580418393
+        },
+        "agent": {
+          "answer": "The SQLSTATE is **25006** (`read_only_sql_transaction`) [errcodes-appendix.html#5].\n\nThe setting is **`default_transaction_read_only`**, a boolean that sets the default read-only status of each new transaction [runtime-config-client.html#4] [runtime-config-client.html#5]. Its current-transaction counterpart, `transaction_read_only`, is initialized from it at the start of each transaction [runtime-config-client.html#5].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 4775,
+          "output_tokens": 440,
+          "cost_usd": 0.0006975,
+          "tool_seconds": 0.19060975103639066,
+          "trace": [
+            {
+              "tool": "grep",
+              "arguments": {
+                "pattern": "read_only_sql_transaction|default_transaction_read_only"
+              },
+              "shown": [
+                "errcodes-appendix.html#5",
+                "libpq-connect.html#35",
+                "libpq-status.html#3",
+                "protocol-flow.html#22",
+                "protocol-flow.html#23",
+                "runtime-config-client.html#4",
+                "runtime-config-client.html#5",
+                "sql-set-transaction.html#2"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "cannot execute in a read-only transaction SQLSTATE"
+              },
+              "shown": [
+                "sql-set-transaction.html#1",
+                "runtime-config-client.html#5",
+                "spi-spi-execute.html#1",
+                "xact-locking.html#0",
+                "sql-set-transaction.html#0"
+              ]
+            }
+          ],
+          "seen": [
+            "errcodes-appendix.html#5",
+            "libpq-connect.html#35",
+            "libpq-status.html#3",
+            "protocol-flow.html#22",
+            "protocol-flow.html#23",
+            "runtime-config-client.html#4",
+            "runtime-config-client.html#5",
+            "sql-set-transaction.html#2",
+            "sql-set-transaction.html#1",
+            "spi-spi-execute.html#1",
+            "xact-locking.html#0",
+            "sql-set-transaction.html#0"
+          ],
+          "seconds": 2.926836040976923,
+          "cited": [
+            "errcodes-appendix.html#5",
+            "runtime-config-client.html#4",
+            "runtime-config-client.html#5"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m19",
+        "question": "Which system view lists the replication slots that exist, and how many replication slots can the server support by default?",
+        "gold": [
+          [
+            "view-pg-replication-slots.html"
+          ],
+          [
+            "runtime-config-replication.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The `pg_replication_slots` view lists all replication slots that currently exist on the cluster, along with their state [view-pg-replication-slots.html#0]. By default, the server can support 10 replication slots, set by `max_replication_slots` [runtime-config-replication.html#1].",
+          "shown": [
+            "view-pg-replication-slots.html#0",
+            "runtime-config-replication.html#1",
+            "logicaldecoding-catalogs.html#0",
+            "view-pg-replication-slots.html#3",
+            "runtime-config-replication.html#9"
+          ],
+          "cited": [
+            "view-pg-replication-slots.html#0",
+            "runtime-config-replication.html#1"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2,
+          "input_tokens": 2123,
+          "output_tokens": 214,
+          "cost_usd": 0.0003193,
+          "seconds": 1.3741655419580638,
+          "retrieval_seconds": 0.14114783296827227
+        },
+        "agent": {
+          "answer": "The `pg_replication_slots` view lists all replication slots that currently exist in the cluster, along with their state [view-pg-replication-slots.html#0]. By default, the server can support 10 replication slots, set by `max_replication_slots`, which can only be changed at server start [runtime-config-replication.html#1].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 6582,
+          "output_tokens": 212,
+          "cost_usd": 0.0007641999999999999,
+          "tool_seconds": 0.24754954100353643,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "pg_replication_slots view lists replication slots"
+              },
+              "shown": [
+                "view-pg-replication-slots.html#0",
+                "logicaldecoding-catalogs.html#0",
+                "monitoring-stats.html#31",
+                "monitoring-stats.html#6",
+                "view-pg-replication-slots.html#3"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "max_replication_slots default value"
+              },
+              "shown": [
+                "runtime-config-replication.html#4",
+                "runtime-config-replication.html#17",
+                "runtime-config-replication.html#1",
+                "runtime-config-replication.html#11",
+                "runtime-config-replication.html#16"
+              ]
+            }
+          ],
+          "seen": [
+            "view-pg-replication-slots.html#0",
+            "logicaldecoding-catalogs.html#0",
+            "monitoring-stats.html#31",
+            "monitoring-stats.html#6",
+            "view-pg-replication-slots.html#3",
+            "runtime-config-replication.html#4",
+            "runtime-config-replication.html#17",
+            "runtime-config-replication.html#1",
+            "runtime-config-replication.html#11",
+            "runtime-config-replication.html#16"
+          ],
+          "seconds": 1.833856208017096,
+          "cited": [
+            "view-pg-replication-slots.html#0",
+            "runtime-config-replication.html#1"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      },
+      {
+        "id": "m20",
+        "question": "Which psql meta-command shows how long each statement takes, and which EXPLAIN option actually runs the statement to show its real run times?",
+        "gold": [
+          [
+            "app-psql.html"
+          ],
+          [
+            "sql-explain.html"
+          ]
+        ],
+        "fixed": {
+          "answer": "The `\\timing` meta-command shows how long each SQL statement takes. It turns the display on or off, and the display is in milliseconds [app-psql.html#54]. The `ANALYZE` option of `EXPLAIN` actually executes the statement and adds actual run time statistics to the plan [sql-explain.html#1].",
+          "shown": [
+            "app-psql.html#54",
+            "sql-explain.html#1",
+            "app-psql.html#56",
+            "pgtesttiming.html#1",
+            "app-psql.html#11"
+          ],
+          "cited": [
+            "app-psql.html#54",
+            "sql-explain.html#1"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2,
+          "input_tokens": 3042,
+          "output_tokens": 176,
+          "cost_usd": 0.0003922,
+          "seconds": 1.5252095829928294,
+          "retrieval_seconds": 0.1314005409949459
+        },
+        "agent": {
+          "answer": "The psql meta-command is `\\timing`. With `on`, it shows how long each SQL statement takes, in milliseconds, with longer intervals also shown as minutes:seconds [app-psql.html#54].\n\nThe EXPLAIN option is `ANALYZE`. It causes the statement to be actually executed, and it adds actual run-time statistics to the plan, such as the elapsed time in each plan node and the rows actually returned [sql-explain.html#1]. Because the statement really runs, side effects happen too. For data-changing statements, wrap it in `BEGIN;` \u2026 `ROLLBACK;` [sql-explain.html#1].",
+          "stop": "answered",
+          "steps": 2,
+          "calls": 2,
+          "input_tokens": 7499,
+          "output_tokens": 374,
+          "cost_usd": 0.0009369000000000001,
+          "tool_seconds": 0.24833312502596527,
+          "trace": [
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "psql \\timing show how long each statement takes"
+              },
+              "shown": [
+                "app-psql.html#54",
+                "pgtesttiming.html#1",
+                "app-psql.html#55",
+                "app-psql.html#37",
+                "app-psql.html#53"
+              ]
+            },
+            {
+              "tool": "search",
+              "arguments": {
+                "query": "EXPLAIN ANALYZE option executes the statement and shows actual run time"
+              },
+              "shown": [
+                "sql-explain.html#1",
+                "using-explain.html#39",
+                "using-explain.html#35",
+                "sql-explain.html#5",
+                "using-explain.html#21"
+              ]
+            }
+          ],
+          "seen": [
+            "app-psql.html#54",
+            "pgtesttiming.html#1",
+            "app-psql.html#55",
+            "app-psql.html#37",
+            "app-psql.html#53",
+            "sql-explain.html#1",
+            "using-explain.html#39",
+            "using-explain.html#35",
+            "sql-explain.html#5",
+            "using-explain.html#21"
+          ],
+          "seconds": 2.8654039580142125,
+          "cited": [
+            "app-psql.html#54",
+            "sql-explain.html#1"
+          ],
+          "cited_only_shown": true,
+          "hops_cited": 2,
+          "hops_shown": 2
+        }
+      }
+    ],
+    "seconds": 95.55110762501135,
+    "rescored": {
+      "date": "2027-01-01T04:46:54+00:00",
+      "what": "checks and summary recomputed from the saved answers by --rescore"
+    }
+  },
+  "environment": {
+    "date": "2027-01-01T04:39:47+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "a3f94ad07975466f11a17552b513d301d2a8154b-dirty",
+    "packages": {
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "bm25s": "0.3.17",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cachetools": "7.3.6",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "deprecation": "2.1.0",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "joblib": "1.6.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kernels": "0.19.3",
+      "lance-namespace": "0.13.0",
+      "lance-namespace-urllib3-client": "0.13.0",
+      "lancedb": "0.42.1",
+      "litellm": "1.115.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "multidict": "7.3.0",
+      "narwhals": "2.31.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "propcache": "0.5.4",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "sentence-transformers": "6.3.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sniffio": "1.3.1",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}
