@@ -39,14 +39,30 @@ def filled() -> dict:
     return cfgs
 
 
+def blank() -> dict:
+    """The configs as they were before the pre-registration: every PRE-REGISTER value unset."""
+    cfgs = copy.deepcopy(c.load_configs())
+    for stage in c.STAGES:
+        for dotted, rule in c.PREREGISTERED[stage]:
+            *path, key = dotted.split(".")
+            c.get(cfgs, ".".join(path))[key] = {"text": "", "positive": 0}.get(rule, -1.0)
+    return cfgs
+
+
 # --- pre-registration ---------------------------------------------------------------------------
 
 
-def test_the_committed_configs_leave_every_preregistered_value_unset():
-    cfgs = c.load_configs()
+def test_blank_configs_leave_every_preregistered_value_unset():
+    cfgs = blank()
     for stage in c.STAGES:
         assert c.missing_preregistered(cfgs, stage), stage
     assert len(c.missing_preregistered(cfgs, "train")) == len(c.PREREGISTERED["train"])
+
+
+def test_the_committed_configs_have_every_preregistered_value():
+    cfgs = c.load_configs()
+    for stage in c.STAGES:
+        assert c.missing_preregistered(cfgs, stage) == [], stage
 
 
 def test_filled_configs_may_start_every_stage():
@@ -76,7 +92,7 @@ def test_an_allowed_drop_of_zero_can_be_preregistered_and_minus_one_means_unset(
     cfgs = filled()
     cfgs["train"]["gate"]["max_drop_points"] = 0.0
     assert c.missing_preregistered(cfgs, "train") == []
-    assert c.load_configs()["train"]["gate"]["max_drop_points"] == -1.0  # the committed sentinel
+    assert blank()["train"]["gate"]["max_drop_points"] == -1.0  # the sentinel before it is written
     cfgs["train"]["gate"]["max_drop_points"] = -1.0
     assert "max_drop_points is not set" in c.missing_preregistered(cfgs, "train")[0]
 
@@ -104,7 +120,7 @@ def test_refuse_full_exits_while_a_value_is_unset(monkeypatch, capsys):
     monkeypatch.setattr(c, "has_cuda", lambda: True)
     monkeypatch.setattr(c, "uncommitted_configs", lambda: False)
     with pytest.raises(SystemExit) as e:
-        c.refuse_full(c.load_configs(), "serve")
+        c.refuse_full(blank(), "serve")
     assert e.value.code == c.EXIT_NOT_READY
     assert "serve.target.ttft_ms_p50 is not set" in capsys.readouterr().err
     c.refuse_full(filled(), "serve")  # everything set: returns
@@ -135,8 +151,10 @@ def test_unknown_git_state_counts_as_uncommitted_unless_a_commit_copy(monkeypatc
 
 
 @pytest.mark.parametrize("module", [train, serve, run, inspect_stage])
-def test_every_stage_refuses_a_full_run_with_the_committed_configs(module, monkeypatch):
+def test_every_stage_refuses_a_full_run_with_unset_values(module, monkeypatch):
     monkeypatch.setattr(c, "has_cuda", lambda: True)
+    cfgs = blank()
+    monkeypatch.setattr(c, "load_configs", lambda *a: cfgs)
     with pytest.raises(SystemExit) as e:
         module.main([])
     assert e.value.code == c.EXIT_NOT_READY
