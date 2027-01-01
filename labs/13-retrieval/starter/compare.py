@@ -21,7 +21,7 @@ import torch
 
 from .agent import Caps, LiteLLMModel, run_agent
 from .answer import ask
-from .grade import score, summarize
+from .grade import pages_of, score, summarize
 from .metrics import paired_gain
 from .shared import DATA, Searcher, load_data
 from .tools import Tools
@@ -119,6 +119,12 @@ def summary(rows: list[dict], n_hops: int, types: dict | None = None) -> dict:
             "cited_nothing": sum(not x["cited"] for x in runs),
             "cited_an_id_not_shown": sum(not x["cited_only_shown"] for x in runs),
             "answer_chars_median": statistics.median(len(x["answer"]) for x in runs) if runs else 0,
+            # breadth: the automatic check rewards citing many ids on many pages
+            "cited_ids_mean": statistics.fmean([len(x["cited"]) for x in runs] or [0]),
+            "cited_pages_mean": statistics.fmean([len(pages_of(x["cited"])) for x in runs] or [0]),
+            "chunks_shown_mean": statistics.fmean(
+                [len(x["seen"] if side == "agent" else x["shown"]) for x in runs] or [0]
+            ),
             "per_question": summarize(runs),
         }
     agent = [r["agent"] for r in rows]
@@ -146,10 +152,18 @@ def summary(rows: list[dict], n_hops: int, types: dict | None = None) -> dict:
     fixed_hit = [r["fixed"]["hops_cited"] == n_hops for r in rows]
     agent_hit = [r["agent"]["hops_cited"] == n_hops for r in rows]
     gained, lost, low, high = paired_gain(fixed_hit, agent_hit) if rows else (0, 0, 0.0, 0.0)
+    gained_ids = [
+        r["id"] for r, f, a in zip(rows, fixed_hit, agent_hit, strict=True) if a and not f
+    ]
     out["agent_minus_fixed_all_hops_cited"] = {
         "gained": gained,
         "lost": lost,
         "ci95": [low, high],
+        "gained_ids": gained_ids,
+        # gains where the fixed pipeline had been shown every gold page but cited another page
+        "gained_where_fixed_was_shown_all_gold_pages": [
+            r["id"] for r in rows if r["id"] in gained_ids and r["fixed"]["hops_shown"] == n_hops
+        ],
     }
     return out
 

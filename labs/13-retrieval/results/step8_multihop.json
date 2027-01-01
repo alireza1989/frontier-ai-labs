@@ -22,6 +22,9 @@
         "cited_nothing": 1,
         "cited_an_id_not_shown": 0,
         "answer_chars_median": 270.0,
+        "cited_ids_mean": 1.7,
+        "cited_pages_mean": 1.7,
+        "chunks_shown_mean": 5.0,
         "per_question": {
           "input_tokens": {
             "mean": 2862.0,
@@ -51,8 +54,8 @@
         "retrieval_seconds_mean": 0.14181842914840673,
         "all_hops_cited_by_type": {
           "bridge": 5,
-          "comparison": 1,
-          "pair": 3
+          "comparison": 0,
+          "pair": 4
         }
       },
       "agent": {
@@ -66,6 +69,9 @@
         "cited_nothing": 0,
         "cited_an_id_not_shown": 0,
         "answer_chars_median": 303.5,
+        "cited_ids_mean": 2.25,
+        "cited_pages_mean": 2.0,
+        "chunks_shown_mean": 9.65,
         "per_question": {
           "input_tokens": {
             "mean": 9821.35,
@@ -115,8 +121,8 @@
         "tool_calls_per_question": 2.35,
         "all_hops_cited_by_type": {
           "bridge": 12,
-          "comparison": 2,
-          "pair": 5
+          "comparison": 1,
+          "pair": 6
         }
       },
       "agent_minus_fixed_all_hops_cited": {
@@ -125,6 +131,23 @@
         "ci95": [
           0.25,
           0.75
+        ],
+        "gained_ids": [
+          "m02",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m17",
+          "m18"
+        ],
+        "gained_where_fixed_was_shown_all_gold_pages": [
+          "m09",
+          "m11"
         ]
       }
     },
@@ -2039,7 +2062,7 @@
     ],
     "seconds": 95.55110762501135,
     "rescored": {
-      "date": "2027-01-01T04:46:54+00:00",
+      "date": "2027-01-01T04:55:18+00:00",
       "what": "checks and summary recomputed from the saved answers by --rescore"
     }
   },

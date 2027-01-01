@@ -55,6 +55,9 @@
         "cited_nothing": 3,
         "cited_an_id_not_shown": 0,
         "answer_chars_median": 411.0,
+        "cited_ids_mean": 1.7,
+        "cited_pages_mean": 1.37,
+        "chunks_shown_mean": 5.0,
         "per_question": {
           "input_tokens": {
             "mean": 2786.22,
@@ -100,6 +103,9 @@
         "cited_nothing": 0,
         "cited_an_id_not_shown": 0,
         "answer_chars_median": 654.5,
+        "cited_ids_mean": 2.78,
+        "cited_pages_mean": 1.69,
+        "chunks_shown_mean": 7.59,
         "per_question": {
           "input_tokens": {
             "mean": 7010.18,
@@ -162,6 +168,27 @@
         "ci95": [
           0.08,
           0.21
+        ],
+        "gained_ids": [
+          "q023",
+          "q032",
+          "q038",
+          "q040",
+          "q042",
+          "q049",
+          "q050",
+          "q051",
+          "q077",
+          "q078",
+          "q095",
+          "q096",
+          "q098",
+          "q100"
+        ],
+        "gained_where_fixed_was_shown_all_gold_pages": [
+          "q023",
+          "q051",
+          "q098"
         ]
       }
     },
@@ -8764,7 +8791,7 @@
     ],
     "seconds": 490.5899399580085,
     "rescored": {
-      "date": "2027-01-01T04:46:53+00:00",
+      "date": "2027-01-01T04:55:10+00:00",
       "what": "checks and summary recomputed from the saved answers by --rescore"
     }
   },
