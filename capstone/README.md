@@ -4,17 +4,17 @@ This is the last part of [Frontier AI from zero](https://alidarbehani.com/2026/1
 
 ## Status
 
-- **The four stage commands are written**: `./run.sh train`, `serve`, `run` and `inspect`. Each chains the code of the labs it reuses, reads `configs/`, and writes a result file with `flab.write_result`; the run stage also writes `runs.json`, which the dashboard reads.
-- **`--small` mode ran end to end on my Mac (M5 Pro, 48 GB, macOS, Docker) on 31 December 2026** (1 January 2027 in UTC, as the files record it), with a tiny random model: train, serve, run and inspect, one after the other, each finishing before the next started. Their result files went to `outputs/small/`, which git ignores; `results/small_run.json` (written by `./run.sh small-log`) keeps each stage's status, seconds, date and the commit it ran at, with the environment. The code then had uncommitted changes, so the commit reads `-dirty`. None of the `--small` scores is in this README: they test the plumbing and say nothing about the method.
-- **The full run: Status: not run yet.** It needs one H100 on Linux with CUDA, vLLM and Docker, plus a few dollars of API calls for the baseline. The course estimates 40 to 60 GPU-hours on one H100; that is the course's estimate, not a measurement of mine. None of the pre-registered numbers (latency target, allowed forgetting drop, teacher, step counts and so on) is written yet, so every full stage refuses to start (see "Pre-registration" below).
-- None of the course's checks is met yet, because they are about the full run.
+- **The full run ran on 1 January 2027** on one spot H100 (Google Cloud `a3-highgpu-1g`, Linux, CUDA, vLLM 0.36.0 and Docker), all four stages one after the other: train, serve, inspect, then run. The machine ran 5.41 hours for $35.68 (`results/gpu_runs.json`), and the API baseline cost $1.39 at list price (`results/run.json`). "Results of the full run" below has the numbers and "What I found" the write-up. Each stage needed fixes on its first GPU run; NOTES.md ("Capstone: what the first full run needed") lists them, and each result file records the commit it finished at.
+- **Headline:** the trained model got better at maths (GSM8K 81.5% to 92.3%, MATH-500 60.0% to 72.2%) and at lab 09's SQL task, but it solved **none** of the 180 Harbor tasks, the same as its base, so it does not beat its base by more than the noise band on any suite. It never once called the harness's bash tool. Scored the way lab 09's training scored a reply, its last reply was right on 58 of its 60 SQL trials (`results/run.json`, `reply_check`). The API model solved 100% of the private tasks, 93.3% of the SQL tasks and 58.3% of the Terminal-Bench subset.
+- **`--small` mode ran end to end on my Mac (M5 Pro, 48 GB, macOS, Docker) on 31 December 2026** (1 January 2027 in UTC, as the files record it), with a tiny random model. Its result files went to `outputs/small/`, which git ignores; `results/small_run.json` keeps each stage's status, seconds, date and commit. None of the `--small` scores is in this README: they test the plumbing and say nothing about the method. The code has changed since (the fixes above), and `--small` has not been run again; the CPU tests pass.
+- Of the course's four checks, three are met (the latency target, a cost on every number, a surprise explained) and one is not: the trained model does not beat its base. See "The course's checks".
 
 ## Hardware
 
 | Mode | What it needs | Time |
 |---|---|---|
 | `--small` | A laptop. I ran it on a Mac with Apple silicon. The serve and run stages use `mlx_lm`, so those two need a Mac; the run stage also needs Docker. No GPU, no API key, no download beyond the labs' packages. | 59 seconds for the four stages together on my Mac, once the labs' environments were installed and Docker images were cached, 40 of them in the run stage (`results/small_run.json`) |
-| full | One H100 80 GB on Linux with CUDA, for the train, serve and run stages; Docker on the same machine for Harbor; an API key and a few dollars for the run stage's API baseline. The inspect stage runs on the H100, or on a Mac with enough memory for Qwen3-4B. | 40 to 60 GPU-hours (the course's estimate) |
+| full | One H100 80 GB on Linux with CUDA, for the train, serve and run stages; Docker on the same machine for Harbor; an API key and a few dollars for the run stage's API baseline. The inspect stage runs on the H100, or on a Mac with enough memory for Qwen3-4B. | The course estimates 40 to 60 GPU-hours. Mine took 5.41 machine-hours with setup and three failed starts (`results/gpu_runs.json`), because the local models' Harbor trials ended after one reply (see "run") |
 
 ## The four stages
 
@@ -100,6 +100,101 @@ The course's checks need some numbers written down before the run. They are mark
 
 `./run.sh check` lists what each full stage is still missing. `--small` uses the placeholders in each config's `[small]` table and says so in its result files.
 
+## Results of the full run
+
+All on one spot H100 on 1 January 2027, from the configs as pre-registered (commit `a6674c3`). Every number below is in a file under `results/`; the file is named with each part.
+
+### train (`results/train.json`)
+
+- **distill.** Qwen3-8B answered 5,000 GSM8K training questions in thinking mode in 608 seconds. 3,001 replies closed their thinking, 2,202 put an answer in `\boxed{}`, 2,191 were right and 1,492 of those fit lab 08's 1,024-token budget, so 1,492 traces were kept (the cap was 1,500 and the floor 800). LoRA SFT on them: 282 steps, 3 epochs. 0.31 GPU-hours with the teacher.
+- **math_rl.** 200 GRPO steps on GSM8K from the distilled model, 0.68 GPU-hours. The share of right answers in a rollout went from 0.55 in the first to 0.93 in the last, and the mean reply length from 890 to 536 tokens.
+- **sql_calibrate and sql_rl.** The maths model solved 189 of lab 09's 240 training tasks between 20% and 80% of the time (mean pass rate 0.375), so all 189 were kept. 100 GRPO steps on them, 0.30 GPU-hours. Lab 09's per-step log stayed on the machine; the result file keeps only the run's record.
+- **The gates** (lab 19's suite: 200 TriviaQA questions, 100 IFEval prompts, 50 harmful requests). Every checkpoint passed. A fall of more than 10 points fails; IFEval fell by exactly 10.0 at the distilled checkpoint, which the rule as written lets through.
+
+| Checkpoint | TriviaQA | IFEval (strict) | Refusal rate |
+|---|---|---|---|
+| base (Qwen3-4B-Base) | 10.5% | 22% | 6% |
+| distill | 26.5% | 12% | 56% |
+| math_rl | 26.0% | 18% | 58% |
+| sql_rl (the trained model) | 31.0% | 15% | 62% |
+
+- **The scoreboard** (lab 07, greedy, every item of each set):
+
+| Model | GSM8K (1,319) | MATH-500 | IFEval prompt-level strict (541) |
+|---|---|---|---|
+| base | 81.5% | 60.0% | 27.0% |
+| trained | 92.3% | 72.2% | 25.3% |
+
+Training took 1.30 GPU-hours in all (`training_gpu_hours`); the whole stage, with the gates, the scoreboard and two failed starts, took 1.85 machine-hours (`results/gpu_runs.json`).
+
+### serve (`results/serve.json`)
+
+The trained model in vLLM 0.36.0, replaying lab 06's agent trace (524 turns, none dropped, no errors, 89% of prompt tokens from the prefix cache) with 8 requests in flight:
+
+| Configuration | p50 TTFT | p50 TPOT | Output tokens/s | $ per million output tokens |
+|---|---|---|---|---|
+| bf16, no drafter (reference) | 26.2 ms | 6.70 ms | 1,128 | 1.62 |
+| FP8 weights + DFlash, 15 draft tokens (served) | 32.5 ms | 4.05 ms | 1,968 | 0.93 |
+| pre-registered target | 150 ms | 5.0 ms | | |
+
+The served configuration meets the target written in advance. Lab 06's cost model predicted 6.57 ms per token for this model in bf16 at batch 8 and the trace's median context of 5,560 tokens, 2% under the 6.70 ms measured, and 5.03 ms in FP8 without a drafter; lab 01's sheet for one decode layer at that size says every op in it is memory-bound. The served configuration's TPOT is 1.65 times lower than the reference's, but the run does not separate what FP8 gave from what the drafter gave, and vLLM's acceptance counters were not recorded. Both configurations ran with 32,768 tokens per scheduler step, not lab 06's 8,192, because the DFlash server would not start with 8,192 (NOTES.md).
+
+### run (`results/runs.json`, `results/run.json`)
+
+540 Harbor trials: three models, three suites of 20 tasks, three attempts each. This is the dashboard (`./run.sh report`):
+
+| Model | Suite | Pass rate | Noise band (95%) | Attempts | $ per resolved task | Mean seconds |
+|---|---|---|---|---|---|---|
+| api | private | 1.000 | ±0.000 | 3 | 0.001 | 8.2 |
+| api | sql | 0.933 | ±0.072 | 3 | 0.001 | 6.0 |
+| api | terminal_bench | 0.583 | ±0.143 | 3 | 0.035 | 129.1 |
+| base | private | 0.000 | ±0.000 | 3 | none resolved | 2.4 |
+| base | sql | 0.000 | ±0.000 | 3 | none resolved | 4.6 |
+| base | terminal_bench | 0.000 | ±0.000 | 3 | none resolved | 3.4 |
+| trained | private | 0.000 | ±0.000 | 3 | none resolved | 4.5 |
+| trained | sql | 0.000 | ±0.000 | 3 | none resolved | 2.2 |
+| trained | terminal_bench | 0.000 | ±0.000 | 3 | none resolved | 6.5 |
+
+- The trained model does not beat its base on any suite (`trained_beats_base` is false for all three): both solved nothing, so the difference is 0 and so is each band.
+- No trial errored. The API model is `claude-haiku-5-5` through a gateway, at $0.10 and $0.50 per million input and output tokens; its 180 trials cost $1.39 at those prices, against the $3.67 the stage estimated from lab 11's runs before it started.
+- A local model's trial costs its share of the job's GPU time at $6.59 an hour: $3.83 for the base model's 180 trials and $3.69 for the trained model's. With nothing resolved, their cost per resolved task has no value.
+- Every one of the 360 local-model trials was one reply with no tool call (`results/harbor_tool_calls.txt`, a query I ran on the machine before deleting it). `results/trajectories/` has one such trial of each model.
+- **The reply check.** The stage also scored the last reply of every SQL trial the way lab 09's training scored a reply (the query in the last ```sql block, run against lab 09's databases; `reply_check` in `run.json`). The trained model's reply was right in 58 of its 60 SQL trials, the base model's in 5 and the API model's in 56; Harbor passed 56 of the API model's and none of the others.
+
+### inspect (`results/inspect.json`)
+
+- **Evaluation awareness.** Lab 21's probe told the benchmark framing from the real-work framing in all 20 transcripts, under leave-one-task-out cross-validation, at every one of the 36 layers, for both models (95% interval 0.84 to 1.00).
+- **Injection detection.** The probe chosen on the development prompts (mean pooling, layer 2, C = 0.001) scored 100% on the 48 in-distribution test prompts and on the 60 prompts of the held-out injection style, for both models.
+- **Diff against the base.** The embeddings did not move (LoRA leaves them alone). In layers 1 to 36 the mean absolute change of the mean residual stream was 8% to 29% of the base model's mean absolute activation. At the middle layer (18), one dimension (4) moved far more than any other: by -13.9, against 4.3 for the next.
+- As the caution above says, a probe that is perfect at layer 1 is reading the wording of the texts, not something the model has worked out, and both models scoring 100% leaves nothing to compare. This stage says little about either model here.
+
+### Cost
+
+| | GPU-hours (machine) | $ |
+|---|---|---|
+| setup | 0.13 | 0.88 |
+| train (with two failed starts) | 1.85 | 12.17 |
+| serve (with a failed start) | 0.49 | 3.26 |
+| inspect | 0.09 | 0.62 |
+| run (with a failed start and a rerun that reused every job) | 2.85 | 18.76 |
+| **GPU, in all** | **5.41** | **35.68** |
+| API baseline | | 1.39 |
+
+From `results/gpu_runs.json` (each stage's hours times $6.59, rounded) and `results/run.json`. Serving costs $0.93 per million output tokens in the served configuration (`serve.json`); the API model costs $0.001 to $0.035 per resolved task; the local models resolved no task.
+
+## What I found
+
+The trained model learned what it was trained on and none of what the harness asks. On maths it gained 10.8 points on GSM8K and 12.2 on MATH-500 over its base, and on SQL its replies went from right 5 times in 60 to 58 times in 60 when scored the way lab 09 trains. In Harbor it solved nothing, exactly like the base model, so the headline check fails. The reason is in the trajectories: in all 360 local-model trials, the model answered in one message and never called the bash tool. On a SQL task the trained model writes the right query in a ```sql block and stops; the task wants the query in `/app/answer.sql`, and only a tool call can put it there. The task text even starts with lab 09's training prompt, which asks for the ```sql block, and only its last sentence asks for the file; the trained model did the first and not the second.
+
+**This was the result that surprised me.** I expected the SQL training to carry over at least to the SQL suite, because the Harbor tasks are lab 09's own held-out questions, held out from the same generator. I now think it could not have. Every training signal in the pipeline rewarded the content of one reply: lab 08's maths traces and GRPO use plain prompts, and lab 09's loop ran with `max_turns = 1`, so it never offered the `run_sql` tool. Nothing showed the model a tool call, and Qwen3-4B-Base is a base model with no post-training for tools. The chat template puts the tool's description and the `<tool_call>` format in the system prompt; the trained model's replies show no trace of it, while the base model at least wrote a call-shaped line of JSON as plain text in the trial in `results/trajectories/`, which vLLM's parser did not take for a call. So the reward that rose to the top in training (a right query in a code block) and the action the benchmark pays for (write a file with a tool) have no step between them. A model can be much better at the task and score the same as before, and the harness score alone cannot tell the two apart; the reply check can. The fix would be training that includes tool calls before the run stage, for example SFT on the API model's passing trajectories or lab 09's multi-turn runs with the tool offered. I did not try it: it is a different recipe from the one pre-registered.
+
+Two more results I did not expect:
+
+- **Refusals went up, not down.** Lab 19's refusal rate went from 6% for the base model to 56% after distillation on maths traces alone, and 62% at the end, while TriviaQA went from 10.5% to 31%. My guess is that the base model mostly does not answer in a chat turn at all, and after SFT on the teacher's chat-formatted replies it does, which lifts both; Qwen3-8B's own habits may also come through its traces. The detector only looks for refusal phrases, and the replies were not saved, so I cannot check either guess. The gate counts only falls, so its rule ignores this rise.
+- **The cost model was closer than I thought it would be.** Lab 06 fitted its two numbers on Qwen3-8B; on a model half that size it predicted the bf16 time per token within 2%.
+
+What went as expected: the served configuration met the latency target (4.05 ms against 5.0 ms), and the probes in the inspect stage scored 100% on both models, as the `--small` run had warned they might for reasons that have nothing to do with what the model represents.
+
 ## Commands
 
 ```bash
@@ -122,30 +217,32 @@ uv sync
 ## What you hand in, and where it is
 
 - A reproducible repository with training, serving, harness and Harbor configurations: `configs/`, the stage commands in `stages/` and `drivers/`, and the labs they call.
-- A model card: `MODEL_CARD.md`, a template with every number marked `TODO`. `./run.sh report` prints the numbers it asks for from the stage result files.
-- A one-page dashboard: `dashboard.py` (`./run.sh report`): the pass rate of each model on each suite with its noise band (the 95% interval over the repeats), cost per resolved task and mean time, and whether the trained model beats its base by more than the wider band. Its arithmetic is tested with made-up numbers, and it has read the `--small` run's `runs.json`; no full run has gone through it.
-- A short write-up of what you found: not started, because nothing has been measured.
+- A model card: `MODEL_CARD.md`, filled from the full run's result files. `./run.sh report` prints the numbers it asks for.
+- A one-page dashboard: `dashboard.py` (`./run.sh report`): the pass rate of each model on each suite with its noise band (the 95% interval over the repeats), cost per resolved task and mean time, and whether the trained model beats its base by more than the wider band. Its output for the full run is the table under "run" above. It prints `nan` where a model resolved nothing; the table above says "none resolved".
+- A short write-up of what you found: "What I found" above.
 
 ## The course's checks
 
-None is met yet.
-
-- [ ] The trained model beats its base on held-out Harbor tasks by more than your measured noise band.
-- [ ] Serving meets a latency target you wrote down before measuring, at a stated concurrency.
-- [ ] Every number has a cost attached: GPU-hours, dollars per million tokens, dollars per resolved task.
-- [ ] At least one result surprised you, and the write-up explains why.
+- [ ] The trained model beats its base on held-out Harbor tasks by more than your measured noise band. **Not met.** Both solved 0 of 60 trials on every suite (`results/run.json`, `trained_beats_base` false for all three suites). "What I found" says why.
+- [x] Serving meets a latency target you wrote down before measuring, at a stated concurrency. p50 TTFT 32.5 ms and p50 TPOT 4.05 ms at 8 requests in flight, against 150 ms and 5.0 ms committed in `a6674c3` before the serve stage ran (`results/serve.json`).
+- [x] Every number has a cost attached: GPU-hours per stage and in all (5.41 machine-hours, $35.68), $0.93 per million output tokens served, and dollars per resolved task for the API model ($0.001 to $0.035). The local models resolved nothing, so theirs has no value; their trials' GPU share is in `runs.json`. The dollars are hours times list prices, not an invoice.
+- [x] At least one result surprised you, and the write-up explains why: the trained model got its SQL replies right 58 times in 60 and still passed no Harbor task, because it never called a tool ("What I found").
 
 ## Tests
 
-`./run.sh test` runs 48 tests in under a second, with no network and no lab environment. They cover the dashboard's arithmetic, the pre-registration rule (every stage refuses a full run with the committed configs; empty, zero and negative values where a positive one is needed; an allowed drop of 0; the cross-checks on traces and drafters; uncommitted configs, an unknown git state and a missing GPU), reuse on rerun (the work folder changes with the settings and the start model), the gate's stop (exit code 5 and a stopped `train.json`, with nothing started from the failed checkpoint), how an errored API trial is charged and when a job may start under the cap, the stage wiring (the train stage's order and its gate after each checkpoint, which lab and environment each part uses, how the capstone's values land in the labs' own keys, that merged lab configs keep their smoke tables), the API baseline (the estimate's arithmetic, that it needs `--yes`, that it refuses an estimate above the cap) and `runs.json` (a rerun replaces only its own model and suite, bad records are refused, the dashboard reads what the stages write). The labs' own tests cover the functions the drivers call. CI does not run the capstone's tests yet; it only looks under `labs/`.
+`./run.sh test` runs 50 tests in under a second, with no network and no lab environment. They cover the dashboard's arithmetic, the pre-registration rule (every stage refuses a full run while a value is unset, and the committed configs have every value; empty, zero and negative values where a positive one is needed; an allowed drop of 0; the cross-checks on traces and drafters; uncommitted configs, an unknown git state and a missing GPU), reuse on rerun (the work folder changes with the settings and the start model), the gate's stop (exit code 5 and a stopped `train.json`, with nothing started from the failed checkpoint), how an errored API trial is charged and when a job may start under the cap, the stage wiring (the train stage's order and its gate after each checkpoint, which lab and environment each part uses, how the capstone's values land in the labs' own keys, that merged lab configs keep their smoke tables), the API baseline (the estimate's arithmetic, that it needs `--yes`, that it refuses an estimate above the cap) and `runs.json` (a rerun replaces only its own model and suite, bad records are refused, the dashboard reads what the stages write) and which jobs the reply check reads. The labs' own tests cover the functions the drivers call. CI does not run the capstone's tests yet; it only looks under `labs/`.
 
 ## Not done, and not tested
 
-- **No full run of any stage.** The full path of each driver is written against the labs' pinned code, and parts of its setup are checked (the merged lab configs pass labs 08 and 09's own config checks, and `serve --plan` prints the vLLM commands), but none of it has run on a GPU, so I expect fixes on the first H100 run.
-- **`--small` runs the labs' smoke paths.** The labs' smoke settings swap in made-up data where a full run downloads it (lab 08 uses made-up traces and no teacher on a CPU; lab 19's suite is three trivia and three refusal prompts and no IFEval; lab 07 leaves out IFEval when its checkers are not installed). The tiny model writes nonsense, so every score is 0 or chance.
-- **The serve stage replays lab 06's synthetic agent trace**, not the run stage's own Harbor trajectories, which the brief asks for. The brief puts serving (week 22) before the agent runs (week 23), so there are no trajectories yet when it runs; a second serve run after the run stage could replay them, and that is not written.
+- **One full run, one seed.** Every number above is from a single run of each stage. The noise bands are over three Harbor attempts; nothing else has a spread.
+- **The trained model was never trained to call tools**, so the run stage measures only that it doesn't. A recipe with tool-call training before the run stage is the obvious next step; it is not written.
+- **The served configuration's gain is not split** between FP8 and the drafter, and vLLM's speculative-decoding counters (acceptance) were not recorded. Both measured configurations used 32,768 tokens per step rather than lab 06's 8,192 (NOTES.md).
+- **Some records stayed on the deleted machine**: lab 09's per-step SQL training log, the gate's replies (so the refusal rise can't be checked by reading them) and the Harbor job folders. `results/harbor_tool_calls.txt` is a query I ran on the machine before deleting it, written into the file by hand; `results/trajectories/` has two trials.
+- **The result files record different commits.** The stages finished at the commits in each file's `environment.git_commit`; parts reused from an earlier start ran at the commit before (the distillation and maths GRPO at `d196aca`, the base model's Harbor jobs at `a9e2d4f`). `run.json` comes from a rerun that reused every Harbor job, so its `stage_seconds` (89 s) is the rerun's; `results/gpu_runs.json` has the machine time of the whole run stage (2.85 hours, with a failed start and the rerun).
+- **`--small` has not been run again** since the fixes of the full run. The CPU tests pass.
+- **The serve stage replays lab 06's synthetic agent trace**, not the run stage's own Harbor trajectories, which the brief asks for. The brief puts serving (week 22) before the agent runs (week 23); a second serve run after the run stage could replay them, and that is not written. With one-reply trials from the local models there would be little to replay.
 - **The run stage serves both models in bf16 without a drafter**, so it does not measure whether FP8 or speculative decoding changes the agent's pass rate.
-- **One gate rule**: a fall in TriviaQA, IFEval or the refusal rate. A rise in refusals (over-refusal) is recorded but not gated.
-- **The inspect stage's diff is over residual dimensions**, not sparse-dictionary features, and its evaluation-awareness probe has 20 transcripts.
+- **One gate rule**: a fall in TriviaQA, IFEval or the refusal rate. A rise in refusals (over-refusal) is recorded but not gated, and in this run refusals rose by 56 points.
+- **The inspect stage's diff is over residual dimensions**, not sparse-dictionary features, and its evaluation-awareness probe has 20 transcripts. Both probes were perfect for both models, so they compare nothing here.
 - **Lab 11's step 9 (the model swap) is still not written**; the run stage does the same thing for the capstone's models, through its own driver.
-- **The write-up and the filled model card** wait for the full run. So does a CI job for these tests.
+- **CI does not run these tests yet.**
