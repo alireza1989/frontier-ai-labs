@@ -1,18 +1,52 @@
-# Status: not run yet. Week 22. Reuses labs 01-gpu, 06-serving, 16-diffusion-lm.
+# Week 22. Status: the full run has not run yet; --small ran on a laptop (README.md).
+# Reuses labs 01-gpu, 06-serving and 16-diffusion-lm.
+
 [quantize]
-format = "fp8"
+format = "fp8"                        # vLLM's online fp8_per_tensor (lab 06, engines.py)
 
 [server]
 engine = "vllm"
-speculative = "eagle3"                # or a diffusion drafter from lab 16
-concurrency = 0                       # state the concurrency the target applies to
+concurrency = 0                       # PRE-REGISTER: the concurrency the target applies to
+
+[speculative]
+# The brief asks for EAGLE-3 or a diffusion drafter: "eagle3" or "dflash", each with a drafter
+# trained for the served model (lab 06 step 7, lab 16 step 8). "ngram" (prompt lookup, lab 06
+# step 7) needs no drafter; it is outside the brief, a fallback if no drafter exists for the
+# model (NOTES.md). For Qwen3-4B no drafter is chosen yet.
+method = ""                           # PRE-REGISTER: eagle3, dflash or ngram
+drafter = ""                          # PRE-REGISTER unless method = "ngram"
+drafter_revision = ""
+tokens = 0                            # PRE-REGISTER: draft tokens per step
 
 [target]
 # Write these down BEFORE measuring; the capstone's check is that serving meets a target set in
-# advance. Leave at 0 until you have written your own numbers.
-ttft_ms_p50 = 0
-tpot_ms_p50 = 0
+# advance, at the concurrency above.
+ttft_ms_p50 = 0                       # PRE-REGISTER
+tpot_ms_p50 = 0                       # PRE-REGISTER
+
+[cost]
+gpu_usd_per_hour = 0.0                # PRE-REGISTER: what the H100 costs you
 
 [replay]
-traces = "agent traces recorded by the run stage or lab 10 and 11"
-roofline = "labs/06-serving/solution/roofline.py"
+# Agent sessions replayed against the server. Lab 06's synthetic agent trace (workloads.py):
+# a shared system prompt and a history that grows each turn. The run stage's own Harbor
+# trajectories would be better; they need the run stage first (README.md, "Not done").
+sessions = 64
+session_rate = 1.0                    # new sessions per second
+max_model_len = 32768
+
+[roofline]
+# The roofline estimate of a decode step (labs/06-serving/solution/roofline.py, the H100 numbers
+# lab 06 fitted in step 8), at the target concurrency and the trace's median context.
+hardware = "H100 SXM (lab 06, roofline.H100)"
+
+[small]
+# --small on a Mac: lab 06's Tier 0 path (mlx_lm server, its step 3 trace of agent sessions).
+# FP8 and vLLM's speculative decoding need CUDA and are skipped. Placeholders, not choices:
+concurrency = 1
+ttft_ms_p50 = 1000
+tpot_ms_p50 = 50
+gpu_usd_per_hour = 1.0
+sessions = 2
+turns = 3
+max_tokens = 24

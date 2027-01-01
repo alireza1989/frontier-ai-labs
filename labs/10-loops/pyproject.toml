@@ -11,6 +11,8 @@ dependencies = [
     "harbor==0.31.0",
     "mini-swe-agent==3.1.0",
     "litellm==1.115.0",
+    # Tier 1 step 8 plots the tests-passing curve
+    "matplotlib==3.11.2",
 ]
 
 [dependency-groups]

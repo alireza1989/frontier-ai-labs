@@ -37,7 +37,7 @@ Then add `~/.ssh/id_ed25519_signing.pub` at GitHub, Settings, SSH and GPG keys, 
 
 ## 5. Claude Code memory
 
-The three notes live on the old machine in `~/.claude/projects/-Users-alireza-Desktop-frontier-ai-labs/memory/`. Either copy that folder to the matching folder for the new path (Claude Code names it after the repo's path), or just paste the three decisions into the first prompt below. They are already in the prompt.
+The three notes live on the old machine in `~/.claude/projects/<folder named after the repo's path>/memory/`. Either copy that folder to the matching folder for the new path (Claude Code names it after the repo's path), or just paste the three decisions into the first prompt below. They are already in the prompt.
 
 ## 6. Keys and credit
 

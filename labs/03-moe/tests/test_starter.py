@@ -4,7 +4,19 @@ import importlib
 
 import pytest
 
-MODULES = ["moe", "model", "data", "corpus", "routing", "analysis", "step1", "step2", "step3"]
+MODULES = [
+    "moe",
+    "model",
+    "data",
+    "corpus",
+    "routing",
+    "analysis",
+    "serving",
+    "profiling",
+    "offload",
+    "probe",
+    *(f"step{i}" for i in range(1, 8)),
+]
 
 
 @pytest.mark.cpu

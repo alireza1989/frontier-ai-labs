@@ -283,7 +283,7 @@ The course's success criteria for the whole lab.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 50, and they take about 4 seconds. They download nothing and need no trained model. Against the starter, the 29 that test the TODO functions fail until you write them. They check:
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 53, and they take a few seconds. They download nothing and need no trained model. Against the starter, the 31 that test the TODO functions fail until you write them. They check:
 
 - Rectified flow (`flow.py`): that the path runs from noise at t = 0 to data at t = 1; that the loss is zero for the exact velocity towards a single data point, and that it targets the velocity of its own noise; that Euler sampling with that exact velocity lands on the point, and that it reads the velocity at the start of each step; label dropout; and that guidance gives unconditional + g × (conditional − unconditional) at g = 0, 1, 2 and 4, calling the model once at g = 1.
 - The DiT (`dit.py`): that unpatchify undoes patchify and that patches go row by row; that a block with zero modulation is the identity, and that every block of a new DiT starts that way; that a block otherwise matches adaLN-Zero worked out by hand; that the model outputs zero at initialisation; that time and label reach the output once the weights move off zero; and that the full model has about 10M parameters.

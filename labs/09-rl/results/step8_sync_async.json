@@ -1,0 +1,2198 @@
+{
+  "result": {
+    "summary": {
+      "steps": 100,
+      "common_time_seconds": 1536.9616245870002,
+      "runs": {
+        "main": {
+          "steps": 100,
+          "wall_seconds": 1853.9170609020002,
+          "mean_step_seconds": 18.53917060902,
+          "mean_lag": 0,
+          "reward_last_steps": 0.999609375,
+          "reward_at_common_time": 0.99921875,
+          "steps_by_common_time": 81
+        },
+        "lag1": {
+          "steps": 100,
+          "wall_seconds": 1562.2799861550002,
+          "mean_step_seconds": 15.622799861550002,
+          "mean_lag": 0.99,
+          "reward_last_steps": 1.0,
+          "reward_at_common_time": 1.0,
+          "steps_by_common_time": 98
+        },
+        "lag2": {
+          "steps": 100,
+          "wall_seconds": 1536.9616245870002,
+          "mean_step_seconds": 15.369616245870002,
+          "mean_lag": 1.97,
+          "reward_last_steps": 0.999609375,
+          "reward_at_common_time": 0.999609375,
+          "steps_by_common_time": 100
+        }
+      }
+    },
+    "layout": "split",
+    "runs": {
+      "main": {
+        "run": "main",
+        "settings": {
+          "layout": "split",
+          "dtype": "bfloat16",
+          "prompts_per_step": 16,
+          "samples_per_prompt": 8,
+          "max_turns": 1,
+          "max_tokens": 384,
+          "max_model_len": 4096,
+          "temperature": 1.0,
+          "lr": 2e-05,
+          "lora_rank": 32,
+          "lora_alpha": 64,
+          "max_grad_norm": 1.0,
+          "micro_batch_tokens": 8192,
+          "tis": true,
+          "tis_cap": 2.0,
+          "lag": 0,
+          "steps": 200,
+          "save_every": 10,
+          "seed": 0,
+          "vllm_gpu_memory": 0.85,
+          "vllm_gpu_memory_colocate": 0.35,
+          "gradient_checkpointing": true
+        },
+        "model": {
+          "name": "Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+        },
+        "steps": 200,
+        "ended_early": null,
+        "elapsed_seconds": 3578.79537985,
+        "gpus": 2,
+        "sampler": "vllm",
+        "resumed_from_step": null,
+        "last_process_started": "2026-12-31T18:31:21+00:00",
+        "finished_at": "2026-12-31T19:31:00+00:00",
+        "training_tasks": 44
+      },
+      "lag1": {
+        "run": "lag1",
+        "settings": {
+          "layout": "split",
+          "dtype": "bfloat16",
+          "prompts_per_step": 16,
+          "samples_per_prompt": 8,
+          "max_turns": 1,
+          "max_tokens": 384,
+          "max_model_len": 4096,
+          "temperature": 1.0,
+          "lr": 2e-05,
+          "lora_rank": 32,
+          "lora_alpha": 64,
+          "max_grad_norm": 1.0,
+          "micro_batch_tokens": 8192,
+          "tis": true,
+          "tis_cap": 2.0,
+          "lag": 1,
+          "steps": 100,
+          "save_every": 10,
+          "seed": 0,
+          "vllm_gpu_memory": 0.85,
+          "vllm_gpu_memory_colocate": 0.35,
+          "gradient_checkpointing": true
+        },
+        "model": {
+          "name": "Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+        },
+        "steps": 100,
+        "ended_early": null,
+        "elapsed_seconds": 1562.2799861550002,
+        "gpus": 2,
+        "sampler": "vllm",
+        "resumed_from_step": null,
+        "last_process_started": "2026-12-31T20:04:41+00:00",
+        "finished_at": "2026-12-31T20:30:44+00:00",
+        "training_tasks": 44
+      },
+      "lag2": {
+        "run": "lag2",
+        "settings": {
+          "layout": "split",
+          "dtype": "bfloat16",
+          "prompts_per_step": 16,
+          "samples_per_prompt": 8,
+          "max_turns": 1,
+          "max_tokens": 384,
+          "max_model_len": 4096,
+          "temperature": 1.0,
+          "lr": 2e-05,
+          "lora_rank": 32,
+          "lora_alpha": 64,
+          "max_grad_norm": 1.0,
+          "micro_batch_tokens": 8192,
+          "tis": true,
+          "tis_cap": 2.0,
+          "lag": 2,
+          "steps": 100,
+          "save_every": 10,
+          "seed": 0,
+          "vllm_gpu_memory": 0.85,
+          "vllm_gpu_memory_colocate": 0.35,
+          "gradient_checkpointing": true
+        },
+        "model": {
+          "name": "Qwen/Qwen3-1.7B",
+          "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+        },
+        "steps": 100,
+        "ended_early": null,
+        "elapsed_seconds": 1536.9616245870002,
+        "gpus": 2,
+        "sampler": "vllm",
+        "resumed_from_step": null,
+        "last_process_started": "2026-12-31T20:31:51+00:00",
+        "finished_at": "2026-12-31T20:57:29+00:00",
+        "training_tasks": 44
+      }
+    },
+    "curves": {
+      "main": [
+        {
+          "step": 0,
+          "reward_mean": 0.57578125,
+          "elapsed_seconds": 25.440393802000017,
+          "lag": 0
+        },
+        {
+          "step": 1,
+          "reward_mean": 0.7890625,
+          "elapsed_seconds": 48.510503021999966,
+          "lag": 0
+        },
+        {
+          "step": 2,
+          "reward_mean": 0.7890625,
+          "elapsed_seconds": 73.25247858400007,
+          "lag": 0
+        },
+        {
+          "step": 3,
+          "reward_mean": 0.9453125,
+          "elapsed_seconds": 95.22366964399998,
+          "lag": 0
+        },
+        {
+          "step": 4,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 114.862906071,
+          "lag": 0
+        },
+        {
+          "step": 5,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 133.593046964,
+          "lag": 0
+        },
+        {
+          "step": 6,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 151.87733988500008,
+          "lag": 0
+        },
+        {
+          "step": 7,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 169.99906741400014,
+          "lag": 0
+        },
+        {
+          "step": 8,
+          "reward_mean": 0.90625,
+          "elapsed_seconds": 189.49299138300012,
+          "lag": 0
+        },
+        {
+          "step": 9,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 208.60192645799998,
+          "lag": 0
+        },
+        {
+          "step": 10,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 229.14587503200005,
+          "lag": 0
+        },
+        {
+          "step": 11,
+          "reward_mean": 0.9140625,
+          "elapsed_seconds": 248.63275596099993,
+          "lag": 0
+        },
+        {
+          "step": 12,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 268.00488692199997,
+          "lag": 0
+        },
+        {
+          "step": 13,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 285.9378743980001,
+          "lag": 0
+        },
+        {
+          "step": 14,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 305.3205566670001,
+          "lag": 0
+        },
+        {
+          "step": 15,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 323.70241480000004,
+          "lag": 0
+        },
+        {
+          "step": 16,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 341.69588631400006,
+          "lag": 0
+        },
+        {
+          "step": 17,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 359.6471482339998,
+          "lag": 0
+        },
+        {
+          "step": 18,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 378.587273396,
+          "lag": 0
+        },
+        {
+          "step": 19,
+          "reward_mean": 0.9375,
+          "elapsed_seconds": 398.08473925299995,
+          "lag": 0
+        },
+        {
+          "step": 20,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 418.1994663830001,
+          "lag": 0
+        },
+        {
+          "step": 21,
+          "reward_mean": 0.9453125,
+          "elapsed_seconds": 437.39451820500017,
+          "lag": 0
+        },
+        {
+          "step": 22,
+          "reward_mean": 0.9453125,
+          "elapsed_seconds": 457.4482170340002,
+          "lag": 0
+        },
+        {
+          "step": 23,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 475.41380453500005,
+          "lag": 0
+        },
+        {
+          "step": 24,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 493.5802274560001,
+          "lag": 0
+        },
+        {
+          "step": 25,
+          "reward_mean": 0.9765625,
+          "elapsed_seconds": 512.7668283809999,
+          "lag": 0
+        },
+        {
+          "step": 26,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 530.619539407,
+          "lag": 0
+        },
+        {
+          "step": 27,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 550.4256313159999,
+          "lag": 0
+        },
+        {
+          "step": 28,
+          "reward_mean": 0.96875,
+          "elapsed_seconds": 575.5916206719999,
+          "lag": 0
+        },
+        {
+          "step": 29,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 601.414626023,
+          "lag": 0
+        },
+        {
+          "step": 30,
+          "reward_mean": 0.96875,
+          "elapsed_seconds": 627.532264337,
+          "lag": 0
+        },
+        {
+          "step": 31,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 645.9036388079999,
+          "lag": 0
+        },
+        {
+          "step": 32,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 664.387829152,
+          "lag": 0
+        },
+        {
+          "step": 33,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 682.9420191849999,
+          "lag": 0
+        },
+        {
+          "step": 34,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 701.7550563760001,
+          "lag": 0
+        },
+        {
+          "step": 35,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 720.538909201,
+          "lag": 0
+        },
+        {
+          "step": 36,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 739.3699313370003,
+          "lag": 0
+        },
+        {
+          "step": 37,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 757.4041858410001,
+          "lag": 0
+        },
+        {
+          "step": 38,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 776.6333952519999,
+          "lag": 0
+        },
+        {
+          "step": 39,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 794.5447413870002,
+          "lag": 0
+        },
+        {
+          "step": 40,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 813.688931703,
+          "lag": 0
+        },
+        {
+          "step": 41,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 831.5326270690002,
+          "lag": 0
+        },
+        {
+          "step": 42,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 850.3623578440001,
+          "lag": 0
+        },
+        {
+          "step": 43,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 868.5825432669999,
+          "lag": 0
+        },
+        {
+          "step": 44,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 886.269475131,
+          "lag": 0
+        },
+        {
+          "step": 45,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 903.8672349640001,
+          "lag": 0
+        },
+        {
+          "step": 46,
+          "reward_mean": 0.96875,
+          "elapsed_seconds": 922.6068011410002,
+          "lag": 0
+        },
+        {
+          "step": 47,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 941.546946209,
+          "lag": 0
+        },
+        {
+          "step": 48,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 959.0049545920001,
+          "lag": 0
+        },
+        {
+          "step": 49,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 977.1442044559999,
+          "lag": 0
+        },
+        {
+          "step": 50,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 998.4431851499999,
+          "lag": 0
+        },
+        {
+          "step": 51,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1015.7719475069998,
+          "lag": 0
+        },
+        {
+          "step": 52,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1033.5067975719999,
+          "lag": 0
+        },
+        {
+          "step": 53,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1051.2211950659998,
+          "lag": 0
+        },
+        {
+          "step": 54,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1068.876385003,
+          "lag": 0
+        },
+        {
+          "step": 55,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1085.378352528,
+          "lag": 0
+        },
+        {
+          "step": 56,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1102.771508716,
+          "lag": 0
+        },
+        {
+          "step": 57,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1120.4300018019999,
+          "lag": 0
+        },
+        {
+          "step": 58,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1137.431670857,
+          "lag": 0
+        },
+        {
+          "step": 59,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1155.0428826030002,
+          "lag": 0
+        },
+        {
+          "step": 60,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1173.5694847610002,
+          "lag": 0
+        },
+        {
+          "step": 61,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1190.355489312,
+          "lag": 0
+        },
+        {
+          "step": 62,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 1207.9224785679999,
+          "lag": 0
+        },
+        {
+          "step": 63,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1225.7388047610002,
+          "lag": 0
+        },
+        {
+          "step": 64,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1243.5592285850003,
+          "lag": 0
+        },
+        {
+          "step": 65,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1260.8575419899998,
+          "lag": 0
+        },
+        {
+          "step": 66,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1277.8353559329998,
+          "lag": 0
+        },
+        {
+          "step": 67,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 1295.090986049,
+          "lag": 0
+        },
+        {
+          "step": 68,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1312.8215658140002,
+          "lag": 0
+        },
+        {
+          "step": 69,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1329.8928801920001,
+          "lag": 0
+        },
+        {
+          "step": 70,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1348.091149881,
+          "lag": 0
+        },
+        {
+          "step": 71,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1365.423807306,
+          "lag": 0
+        },
+        {
+          "step": 72,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1382.5421879250002,
+          "lag": 0
+        },
+        {
+          "step": 73,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1399.574122902,
+          "lag": 0
+        },
+        {
+          "step": 74,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1416.7391958060002,
+          "lag": 0
+        },
+        {
+          "step": 75,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1433.704073075,
+          "lag": 0
+        },
+        {
+          "step": 76,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1451.269665154,
+          "lag": 0
+        },
+        {
+          "step": 77,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1468.2386407160002,
+          "lag": 0
+        },
+        {
+          "step": 78,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1485.972450071,
+          "lag": 0
+        },
+        {
+          "step": 79,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1503.334440054,
+          "lag": 0
+        },
+        {
+          "step": 80,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1521.883605564,
+          "lag": 0
+        },
+        {
+          "step": 81,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1539.512194455,
+          "lag": 0
+        },
+        {
+          "step": 82,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1557.243696337,
+          "lag": 0
+        },
+        {
+          "step": 83,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1574.2374735920002,
+          "lag": 0
+        },
+        {
+          "step": 84,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1591.5244411889998,
+          "lag": 0
+        },
+        {
+          "step": 85,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1608.4856632800002,
+          "lag": 0
+        },
+        {
+          "step": 86,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1625.6220889830001,
+          "lag": 0
+        },
+        {
+          "step": 87,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1643.390536296,
+          "lag": 0
+        },
+        {
+          "step": 88,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1661.007157303,
+          "lag": 0
+        },
+        {
+          "step": 89,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1678.7109450090002,
+          "lag": 0
+        },
+        {
+          "step": 90,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 1697.3548904670001,
+          "lag": 0
+        },
+        {
+          "step": 91,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1715.250476273,
+          "lag": 0
+        },
+        {
+          "step": 92,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1732.405839915,
+          "lag": 0
+        },
+        {
+          "step": 93,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1750.4282544900002,
+          "lag": 0
+        },
+        {
+          "step": 94,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1767.5801795789998,
+          "lag": 0
+        },
+        {
+          "step": 95,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1784.7667123709998,
+          "lag": 0
+        },
+        {
+          "step": 96,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1801.602545412,
+          "lag": 0
+        },
+        {
+          "step": 97,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1818.862717162,
+          "lag": 0
+        },
+        {
+          "step": 98,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1836.181438653,
+          "lag": 0
+        },
+        {
+          "step": 99,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1853.9170609020002,
+          "lag": 0
+        }
+      ],
+      "lag1": [
+        {
+          "step": 0,
+          "reward_mean": 0.58984375,
+          "elapsed_seconds": 24.365480830000706,
+          "lag": 0
+        },
+        {
+          "step": 1,
+          "reward_mean": 0.58125,
+          "elapsed_seconds": 41.01521435199993,
+          "lag": 1
+        },
+        {
+          "step": 2,
+          "reward_mean": 0.6828125,
+          "elapsed_seconds": 58.85786936400018,
+          "lag": 1
+        },
+        {
+          "step": 3,
+          "reward_mean": 0.89765625,
+          "elapsed_seconds": 75.36118165000062,
+          "lag": 1
+        },
+        {
+          "step": 4,
+          "reward_mean": 0.9765625,
+          "elapsed_seconds": 91.18208734500058,
+          "lag": 1
+        },
+        {
+          "step": 5,
+          "reward_mean": 0.9765625,
+          "elapsed_seconds": 106.5244566220008,
+          "lag": 1
+        },
+        {
+          "step": 6,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 121.67529432500032,
+          "lag": 1
+        },
+        {
+          "step": 7,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 137.1184902750001,
+          "lag": 1
+        },
+        {
+          "step": 8,
+          "reward_mean": 0.921875,
+          "elapsed_seconds": 152.9113948160002,
+          "lag": 1
+        },
+        {
+          "step": 9,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 168.41537551500005,
+          "lag": 1
+        },
+        {
+          "step": 10,
+          "reward_mean": 0.953125,
+          "elapsed_seconds": 185.31926414700047,
+          "lag": 1
+        },
+        {
+          "step": 11,
+          "reward_mean": 0.8984375,
+          "elapsed_seconds": 201.24680142100078,
+          "lag": 1
+        },
+        {
+          "step": 12,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 217.32071097400058,
+          "lag": 1
+        },
+        {
+          "step": 13,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 232.2311619860002,
+          "lag": 1
+        },
+        {
+          "step": 14,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 248.00081365700044,
+          "lag": 1
+        },
+        {
+          "step": 15,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 263.4051753930007,
+          "lag": 1
+        },
+        {
+          "step": 16,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 278.26301763100037,
+          "lag": 1
+        },
+        {
+          "step": 17,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 293.1688776640003,
+          "lag": 1
+        },
+        {
+          "step": 18,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 309.2733030170002,
+          "lag": 1
+        },
+        {
+          "step": 19,
+          "reward_mean": 0.9296875,
+          "elapsed_seconds": 325.2973794060008,
+          "lag": 1
+        },
+        {
+          "step": 20,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 341.88003981900056,
+          "lag": 1
+        },
+        {
+          "step": 21,
+          "reward_mean": 0.9296875,
+          "elapsed_seconds": 357.71821171100055,
+          "lag": 1
+        },
+        {
+          "step": 22,
+          "reward_mean": 0.9375,
+          "elapsed_seconds": 373.53736424399995,
+          "lag": 1
+        },
+        {
+          "step": 23,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 388.57715148600073,
+          "lag": 1
+        },
+        {
+          "step": 24,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 404.15626920200066,
+          "lag": 1
+        },
+        {
+          "step": 25,
+          "reward_mean": 0.9453125,
+          "elapsed_seconds": 420.06463165200057,
+          "lag": 1
+        },
+        {
+          "step": 26,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 435.25242252800035,
+          "lag": 1
+        },
+        {
+          "step": 27,
+          "reward_mean": 0.9453125,
+          "elapsed_seconds": 451.7347846290004,
+          "lag": 1
+        },
+        {
+          "step": 28,
+          "reward_mean": 0.9375,
+          "elapsed_seconds": 467.0005401080007,
+          "lag": 1
+        },
+        {
+          "step": 29,
+          "reward_mean": 0.9453125,
+          "elapsed_seconds": 483.6261496300003,
+          "lag": 1
+        },
+        {
+          "step": 30,
+          "reward_mean": 0.9453125,
+          "elapsed_seconds": 499.80813820000003,
+          "lag": 1
+        },
+        {
+          "step": 31,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 515.2762836870006,
+          "lag": 1
+        },
+        {
+          "step": 32,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 530.7871886370003,
+          "lag": 1
+        },
+        {
+          "step": 33,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 546.0969324590005,
+          "lag": 1
+        },
+        {
+          "step": 34,
+          "reward_mean": 0.9609375,
+          "elapsed_seconds": 561.6736309170001,
+          "lag": 1
+        },
+        {
+          "step": 35,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 577.4365803350001,
+          "lag": 1
+        },
+        {
+          "step": 36,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 593.295048557,
+          "lag": 1
+        },
+        {
+          "step": 37,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 608.7121353910006,
+          "lag": 1
+        },
+        {
+          "step": 38,
+          "reward_mean": 0.9765625,
+          "elapsed_seconds": 624.5800835630007,
+          "lag": 1
+        },
+        {
+          "step": 39,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 639.5185746370007,
+          "lag": 1
+        },
+        {
+          "step": 40,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 656.073780965,
+          "lag": 1
+        },
+        {
+          "step": 41,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 671.1386185210004,
+          "lag": 1
+        },
+        {
+          "step": 42,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 686.6215155420005,
+          "lag": 1
+        },
+        {
+          "step": 43,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 702.1564872230001,
+          "lag": 1
+        },
+        {
+          "step": 44,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 717.0072810010006,
+          "lag": 1
+        },
+        {
+          "step": 45,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 731.5568989450003,
+          "lag": 1
+        },
+        {
+          "step": 46,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 746.8704015680005,
+          "lag": 1
+        },
+        {
+          "step": 47,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 762.7098689460008,
+          "lag": 1
+        },
+        {
+          "step": 48,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 778.0643058550004,
+          "lag": 1
+        },
+        {
+          "step": 49,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 794.1837160190007,
+          "lag": 1
+        },
+        {
+          "step": 50,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 810.4775868550005,
+          "lag": 1
+        },
+        {
+          "step": 51,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 825.3625196950006,
+          "lag": 1
+        },
+        {
+          "step": 52,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 840.9954827280008,
+          "lag": 1
+        },
+        {
+          "step": 53,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 856.5302130530008,
+          "lag": 1
+        },
+        {
+          "step": 54,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 872.2445429010004,
+          "lag": 1
+        },
+        {
+          "step": 55,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 886.4974302159999,
+          "lag": 1
+        },
+        {
+          "step": 56,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 901.7309435750003,
+          "lag": 1
+        },
+        {
+          "step": 57,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 916.7840418490005,
+          "lag": 1
+        },
+        {
+          "step": 58,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 931.8155786079997,
+          "lag": 1
+        },
+        {
+          "step": 59,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 947.1057970740012,
+          "lag": 1
+        },
+        {
+          "step": 60,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 963.1494260869995,
+          "lag": 1
+        },
+        {
+          "step": 61,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 977.8466776030009,
+          "lag": 1
+        },
+        {
+          "step": 62,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 993.4431076200008,
+          "lag": 1
+        },
+        {
+          "step": 63,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1009.0709628400009,
+          "lag": 1
+        },
+        {
+          "step": 64,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1024.6739658680008,
+          "lag": 1
+        },
+        {
+          "step": 65,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1039.4797250319998,
+          "lag": 1
+        },
+        {
+          "step": 66,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1054.5769582290004,
+          "lag": 1
+        },
+        {
+          "step": 67,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1070.2720947700009,
+          "lag": 1
+        },
+        {
+          "step": 68,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1085.4233499709999,
+          "lag": 1
+        },
+        {
+          "step": 69,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1100.6548515590011,
+          "lag": 1
+        },
+        {
+          "step": 70,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1116.5376488459997,
+          "lag": 1
+        },
+        {
+          "step": 71,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1132.0711680190007,
+          "lag": 1
+        },
+        {
+          "step": 72,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1147.218992571,
+          "lag": 1
+        },
+        {
+          "step": 73,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1162.357776097001,
+          "lag": 1
+        },
+        {
+          "step": 74,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1177.7751798260006,
+          "lag": 1
+        },
+        {
+          "step": 75,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1192.4723365700002,
+          "lag": 1
+        },
+        {
+          "step": 76,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1207.9185738589995,
+          "lag": 1
+        },
+        {
+          "step": 77,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1222.6195235269997,
+          "lag": 1
+        },
+        {
+          "step": 78,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1238.1470702670003,
+          "lag": 1
+        },
+        {
+          "step": 79,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1253.2726319210005,
+          "lag": 1
+        },
+        {
+          "step": 80,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1269.5753550239997,
+          "lag": 1
+        },
+        {
+          "step": 81,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1285.402662896001,
+          "lag": 1
+        },
+        {
+          "step": 82,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1300.595272769001,
+          "lag": 1
+        },
+        {
+          "step": 83,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1315.5787219020012,
+          "lag": 1
+        },
+        {
+          "step": 84,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1331.1108992849995,
+          "lag": 1
+        },
+        {
+          "step": 85,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1346.2234997570004,
+          "lag": 1
+        },
+        {
+          "step": 86,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1361.3754188419998,
+          "lag": 1
+        },
+        {
+          "step": 87,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1376.798555327,
+          "lag": 1
+        },
+        {
+          "step": 88,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1392.3054971610009,
+          "lag": 1
+        },
+        {
+          "step": 89,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1407.8325115899997,
+          "lag": 1
+        },
+        {
+          "step": 90,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1423.6616730680007,
+          "lag": 1
+        },
+        {
+          "step": 91,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1439.4848469710005,
+          "lag": 1
+        },
+        {
+          "step": 92,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1454.916163668001,
+          "lag": 1
+        },
+        {
+          "step": 93,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1470.5367168330004,
+          "lag": 1
+        },
+        {
+          "step": 94,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1485.8643355490012,
+          "lag": 1
+        },
+        {
+          "step": 95,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1501.0279849280005,
+          "lag": 1
+        },
+        {
+          "step": 96,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1515.7974805080003,
+          "lag": 1
+        },
+        {
+          "step": 97,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1531.151973086001,
+          "lag": 1
+        },
+        {
+          "step": 98,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1546.774641987001,
+          "lag": 1
+        },
+        {
+          "step": 99,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1562.2799861550002,
+          "lag": 1
+        }
+      ],
+      "lag2": [
+        {
+          "step": 0,
+          "reward_mean": 0.58359375,
+          "elapsed_seconds": 25.297349837999718,
+          "lag": 0
+        },
+        {
+          "step": 1,
+          "reward_mean": 0.60390625,
+          "elapsed_seconds": 42.12071740600004,
+          "lag": 1
+        },
+        {
+          "step": 2,
+          "reward_mean": 0.53515625,
+          "elapsed_seconds": 59.88543739200031,
+          "lag": 2
+        },
+        {
+          "step": 3,
+          "reward_mean": 0.76328125,
+          "elapsed_seconds": 77.82507445699957,
+          "lag": 2
+        },
+        {
+          "step": 4,
+          "reward_mean": 0.88984375,
+          "elapsed_seconds": 95.05852070299989,
+          "lag": 2
+        },
+        {
+          "step": 5,
+          "reward_mean": 0.9609375,
+          "elapsed_seconds": 110.43276744600007,
+          "lag": 2
+        },
+        {
+          "step": 6,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 126.04999261100056,
+          "lag": 2
+        },
+        {
+          "step": 7,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 141.65503451699988,
+          "lag": 2
+        },
+        {
+          "step": 8,
+          "reward_mean": 0.9375,
+          "elapsed_seconds": 157.5474956199996,
+          "lag": 2
+        },
+        {
+          "step": 9,
+          "reward_mean": 0.9609375,
+          "elapsed_seconds": 173.3260715159995,
+          "lag": 2
+        },
+        {
+          "step": 10,
+          "reward_mean": 0.953125,
+          "elapsed_seconds": 190.29155642399928,
+          "lag": 2
+        },
+        {
+          "step": 11,
+          "reward_mean": 0.8515625,
+          "elapsed_seconds": 206.02195202000075,
+          "lag": 2
+        },
+        {
+          "step": 12,
+          "reward_mean": 0.9765625,
+          "elapsed_seconds": 222.12289527699977,
+          "lag": 2
+        },
+        {
+          "step": 13,
+          "reward_mean": 0.9765625,
+          "elapsed_seconds": 237.61946782999985,
+          "lag": 2
+        },
+        {
+          "step": 14,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 253.71057350999945,
+          "lag": 2
+        },
+        {
+          "step": 15,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 269.05244706399935,
+          "lag": 2
+        },
+        {
+          "step": 16,
+          "reward_mean": 0.9765625,
+          "elapsed_seconds": 284.2856878290004,
+          "lag": 2
+        },
+        {
+          "step": 17,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 299.3109007309995,
+          "lag": 2
+        },
+        {
+          "step": 18,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 314.5603996509999,
+          "lag": 2
+        },
+        {
+          "step": 19,
+          "reward_mean": 0.9609375,
+          "elapsed_seconds": 330.3457187309996,
+          "lag": 2
+        },
+        {
+          "step": 20,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 346.9304060930008,
+          "lag": 2
+        },
+        {
+          "step": 21,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 362.77418440899964,
+          "lag": 2
+        },
+        {
+          "step": 22,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 378.3471157240001,
+          "lag": 2
+        },
+        {
+          "step": 23,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 393.35683824199987,
+          "lag": 2
+        },
+        {
+          "step": 24,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 408.90463983100017,
+          "lag": 2
+        },
+        {
+          "step": 25,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 424.24701558800007,
+          "lag": 2
+        },
+        {
+          "step": 26,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 439.52512613699946,
+          "lag": 2
+        },
+        {
+          "step": 27,
+          "reward_mean": 0.984375,
+          "elapsed_seconds": 454.93150430100104,
+          "lag": 2
+        },
+        {
+          "step": 28,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 469.997429123001,
+          "lag": 2
+        },
+        {
+          "step": 29,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 485.3045898620003,
+          "lag": 2
+        },
+        {
+          "step": 30,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 501.4968832800005,
+          "lag": 2
+        },
+        {
+          "step": 31,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 516.696965643001,
+          "lag": 2
+        },
+        {
+          "step": 32,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 532.1412643750009,
+          "lag": 2
+        },
+        {
+          "step": 33,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 547.6747147589995,
+          "lag": 2
+        },
+        {
+          "step": 34,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 563.0038774900004,
+          "lag": 2
+        },
+        {
+          "step": 35,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 578.4357556430004,
+          "lag": 2
+        },
+        {
+          "step": 36,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 593.6817276750007,
+          "lag": 2
+        },
+        {
+          "step": 37,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 608.8225891250004,
+          "lag": 2
+        },
+        {
+          "step": 38,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 623.996783939001,
+          "lag": 2
+        },
+        {
+          "step": 39,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 638.7982656160002,
+          "lag": 2
+        },
+        {
+          "step": 40,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 655.0842235250002,
+          "lag": 2
+        },
+        {
+          "step": 41,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 670.4542761360008,
+          "lag": 2
+        },
+        {
+          "step": 42,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 685.3952906440009,
+          "lag": 2
+        },
+        {
+          "step": 43,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 700.6098483980004,
+          "lag": 2
+        },
+        {
+          "step": 44,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 715.4345742919995,
+          "lag": 2
+        },
+        {
+          "step": 45,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 729.726945552,
+          "lag": 2
+        },
+        {
+          "step": 46,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 745.1238486700004,
+          "lag": 2
+        },
+        {
+          "step": 47,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 760.7403384320005,
+          "lag": 2
+        },
+        {
+          "step": 48,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 774.9869656930005,
+          "lag": 2
+        },
+        {
+          "step": 49,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 790.3658956740001,
+          "lag": 2
+        },
+        {
+          "step": 50,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 806.4252797829995,
+          "lag": 2
+        },
+        {
+          "step": 51,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 821.0225941240005,
+          "lag": 2
+        },
+        {
+          "step": 52,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 836.0553369810004,
+          "lag": 2
+        },
+        {
+          "step": 53,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 851.0444184499993,
+          "lag": 2
+        },
+        {
+          "step": 54,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 866.2334013580003,
+          "lag": 2
+        },
+        {
+          "step": 55,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 880.1698888339997,
+          "lag": 2
+        },
+        {
+          "step": 56,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 894.942189931,
+          "lag": 2
+        },
+        {
+          "step": 57,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 909.6572802930004,
+          "lag": 2
+        },
+        {
+          "step": 58,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 924.5086482610004,
+          "lag": 2
+        },
+        {
+          "step": 59,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 939.179021848,
+          "lag": 2
+        },
+        {
+          "step": 60,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 955.0785335229994,
+          "lag": 2
+        },
+        {
+          "step": 61,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 969.4710057640004,
+          "lag": 2
+        },
+        {
+          "step": 62,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 984.8416051860004,
+          "lag": 2
+        },
+        {
+          "step": 63,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 999.9650258210004,
+          "lag": 2
+        },
+        {
+          "step": 64,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1015.0179727489995,
+          "lag": 2
+        },
+        {
+          "step": 65,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1029.620619976,
+          "lag": 2
+        },
+        {
+          "step": 66,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1044.0358471029995,
+          "lag": 2
+        },
+        {
+          "step": 67,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1059.514834169,
+          "lag": 2
+        },
+        {
+          "step": 68,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1074.246100794,
+          "lag": 2
+        },
+        {
+          "step": 69,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1088.7221331349992,
+          "lag": 2
+        },
+        {
+          "step": 70,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1104.1720114210002,
+          "lag": 2
+        },
+        {
+          "step": 71,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1119.3778266549998,
+          "lag": 2
+        },
+        {
+          "step": 72,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1133.8421740140002,
+          "lag": 2
+        },
+        {
+          "step": 73,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1148.315271759,
+          "lag": 2
+        },
+        {
+          "step": 74,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1163.387089705,
+          "lag": 2
+        },
+        {
+          "step": 75,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1177.8381737729997,
+          "lag": 2
+        },
+        {
+          "step": 76,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1192.8921424340006,
+          "lag": 2
+        },
+        {
+          "step": 77,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1207.5068825479993,
+          "lag": 2
+        },
+        {
+          "step": 78,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1222.53316678,
+          "lag": 2
+        },
+        {
+          "step": 79,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1236.9391223580005,
+          "lag": 2
+        },
+        {
+          "step": 80,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1252.5722585439999,
+          "lag": 2
+        },
+        {
+          "step": 81,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1267.825590163,
+          "lag": 2
+        },
+        {
+          "step": 82,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1282.8870899619997,
+          "lag": 2
+        },
+        {
+          "step": 83,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1297.6877154329995,
+          "lag": 2
+        },
+        {
+          "step": 84,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1312.9748427430004,
+          "lag": 2
+        },
+        {
+          "step": 85,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1327.4650832730003,
+          "lag": 2
+        },
+        {
+          "step": 86,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1341.9648808839993,
+          "lag": 2
+        },
+        {
+          "step": 87,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1357.010227492001,
+          "lag": 2
+        },
+        {
+          "step": 88,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1371.9515117890005,
+          "lag": 2
+        },
+        {
+          "step": 89,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1386.7706055609997,
+          "lag": 2
+        },
+        {
+          "step": 90,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1402.670762885,
+          "lag": 2
+        },
+        {
+          "step": 91,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1417.9237552070008,
+          "lag": 2
+        },
+        {
+          "step": 92,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1432.6509207979998,
+          "lag": 2
+        },
+        {
+          "step": 93,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1447.7738964929995,
+          "lag": 2
+        },
+        {
+          "step": 94,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1462.8461313860007,
+          "lag": 2
+        },
+        {
+          "step": 95,
+          "reward_mean": 0.9921875,
+          "elapsed_seconds": 1477.7372936379998,
+          "lag": 2
+        },
+        {
+          "step": 96,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1492.5024895210008,
+          "lag": 2
+        },
+        {
+          "step": 97,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1507.286005889,
+          "lag": 2
+        },
+        {
+          "step": 98,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1522.2081463440009,
+          "lag": 2
+        },
+        {
+          "step": 99,
+          "reward_mean": 1.0,
+          "elapsed_seconds": 1536.9616245870002,
+          "lag": 2
+        }
+      ]
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T20:57:37+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 24,
+      "ram_gib": 94.3,
+      "nvidia_gpus": [
+        "NVIDIA L4, 23034 MiB",
+        "NVIDIA L4, 23034 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "275f2cc84c8fa88111b3b190052841cc549f09d2",
+    "packages": {
+      "accelerate": "1.16.0",
+      "agent-detector": "2.0.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anthropic": "2.25.0",
+      "anyio": "4.17.0",
+      "apache-tvm-ffi": "0.1.11",
+      "astor": "0.8.1",
+      "attrs": "26.2.0",
+      "blake3": "1.0.12",
+      "cachetools": "8.0.5",
+      "cbor2": "6.4.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "compressed-tensors": "0.20.1",
+      "contourpy": "1.4.0",
+      "cryptography": "51.0.1",
+      "cuda-bindings": "13.5.1",
+      "cuda-core": "1.3.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-python": "13.5.1",
+      "cuda-tile": "1.9.0",
+      "cuda-toolkit": "13.0.3.0",
+      "cycler": "0.12.1",
+      "depyf": "0.20.0",
+      "detect-installer": "0.2.1",
+      "dill": "0.4.1",
+      "dnspython": "2.9.2",
+      "docstring-parser": "0.18.0",
+      "einops": "0.8.2",
+      "email-validator": "2.4.0",
+      "fastapi": "0.136.3",
+      "fastapi-cli": "0.0.35",
+      "fastapi-cloud-cli": "0.29.3",
+      "fastar": "0.12.0",
+      "fastsafetensors": "0.5.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flashinfer-python": "0.7.6.post1",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "googleapis-common-protos": "1.76.0",
+      "grpcio": "1.86.1",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.4",
+      "httptools": "0.9.0",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.9.0",
+      "humming-kernels": "0.1.20",
+      "idna": "3.22",
+      "ijson": "3.6.0",
+      "instanttensor": "0.2.3",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "lark": "1.2.2",
+      "llguidance": "1.7.6",
+      "llvmlite": "0.47.0",
+      "loguru": "0.8.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mcp": "2.4.1",
+      "mcp-types": "2.4.1",
+      "mdurl": "0.1.2",
+      "meteorjson": "3.13.0",
+      "mistral-common": "2.0.0rc1",
+      "ml-dtypes": "0.7.0",
+      "model-hosting-container-standards": "0.1.17",
+      "mpmath": "1.3.0",
+      "msgspec": "0.23.0",
+      "multidict": "7.3.0",
+      "nccl-extensions": "0.3.0",
+      "nccl4py": "0.7.0",
+      "networkx": "3.7",
+      "ninja": "1.13.2",
+      "numba": "0.65.0",
+      "numpy": "2.4.6",
+      "nvidia-cublas": "13.1.1.3",
+      "nvidia-cuda-cccl": "13.0.85",
+      "nvidia-cuda-crt": "13.0.88",
+      "nvidia-cuda-cupti": "13.0.85",
+      "nvidia-cuda-nvcc": "13.0.88",
+      "nvidia-cuda-nvrtc": "13.0.88",
+      "nvidia-cuda-runtime": "13.0.96",
+      "nvidia-cudnn-cu13": "9.24.0.43",
+      "nvidia-cudnn-frontend": "1.35.1",
+      "nvidia-cufft": "12.0.0.61",
+      "nvidia-cufile": "1.15.1.6",
+      "nvidia-curand": "10.4.0.35",
+      "nvidia-cusolver": "12.0.4.66",
+      "nvidia-cusparse": "12.6.3.3",
+      "nvidia-cusparselt-cu13": "0.8.1",
+      "nvidia-cutlass-dsl": "4.8.0",
+      "nvidia-cutlass-dsl-libs-base": "4.8.0",
+      "nvidia-cutlass-dsl-libs-core": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu12": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu13": "4.8.0",
+      "nvidia-ml-py": "13.620.70",
+      "nvidia-nccl-cu13": "2.30.7",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.4.5",
+      "nvidia-nvtx": "13.0.85",
+      "nvidia-nvvm": "13.0.88",
+      "nvtx": "0.2.15",
+      "openai": "3.77.0",
+      "opencv-python-headless": "5.1.0.95",
+      "opentelemetry-api": "1.46.2",
+      "opentelemetry-exporter-http-transport": "0.67b2",
+      "opentelemetry-exporter-otlp": "1.46.2",
+      "opentelemetry-exporter-otlp-common": "0.67b2",
+      "opentelemetry-exporter-otlp-proto-common": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-grpc": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-http": "1.46.2",
+      "opentelemetry-proto": "1.46.2",
+      "opentelemetry-sdk": "1.46.2",
+      "opentelemetry-semantic-conventions": "0.67b2",
+      "opentelemetry-semantic-conventions-ai": "0.5.1",
+      "oss-harmony": "0.0.12",
+      "outlines-core": "0.2.14",
+      "packaging": "26.4",
+      "partial-json-parser": "0.2.1.1.post7",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "portalocker": "4.5.0",
+      "prometheus-client": "0.27.0",
+      "prometheus-fastapi-instrumentator": "8.1.1",
+      "propcache": "0.5.4",
+      "protobuf": "7.36.1",
+      "psutil": "7.2.2",
+      "py-cpuinfo": "9.0.0",
+      "pybase64": "1.6.0",
+      "pycountry": "26.2.16",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-extra-types": "2.11.1",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyjwt": "2.15.1",
+      "pynvvideocodec": "3.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.5",
+      "python-json-logger": "4.2.0",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "pyzmq": "27.3.0",
+      "quack-kernels": "0.6.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rich-toolkit": "0.20.6",
+      "rignore": "0.8.1",
+      "rpds-py": "2026.12.2",
+      "safetensors": "0.8.0",
+      "scipy": "1.18.1",
+      "sentencepiece": "0.2.3",
+      "sentry-sdk": "3.1.0",
+      "setproctitle": "1.3.8",
+      "setuptools": "80.10.2",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "sniffio": "1.3.1",
+      "sse-starlette": "5.0.1",
+      "starlette": "1.11.2",
+      "supervisor": "4.3.0",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tiktoken": "0.14.0",
+      "tilelang": "0.1.12",
+      "tokenizers": "0.23.3",
+      "tokenspeed-mla": "2.0.3",
+      "tokenspeed-triton": "3.9.10.post20261216",
+      "tomlkit": "0.15.3",
+      "torch": "2.14.0",
+      "torch-c-dlpack-ext": "0.1.5",
+      "torchaudio": "2.11.1",
+      "torchcodec": "1.0.0",
+      "torchvision": "0.29.2",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "triton": "3.8.0",
+      "truststore": "0.10.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "uvloop": "0.24.0",
+      "vllm": "0.36.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4",
+      "xgrammar": "0.2.9",
+      "yarl": "1.25.1",
+      "z3-solver": "4.15.4.0"
+    }
+  }
+}

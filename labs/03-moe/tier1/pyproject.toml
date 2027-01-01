@@ -1,0 +1,30 @@
+[project]
+name = "lab-03-moe-tier1"
+version = "0.1.0"
+description = "Lab 03, Tier 1: runs on a rented NVIDIA GPU (Linux), in its own environment"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "flab",
+    # vLLM 0.36.0 pins torch 2.14.0 and needs transformers >=5.18.0,<5.28.0 (its metadata on
+    # PyPI); 5.27.1 is the version the lab's main environment uses on a Mac.
+    "vllm==0.36.0",
+    "torch==2.14.0",
+    "transformers==5.27.1",
+    "numpy==2.4.6",
+    "matplotlib==3.11.2",
+    "huggingface-hub==2.8.0",
+    "pyarrow==27.0.0",
+    "safetensors==0.8.0",
+    "tokenizers==0.23.3",
+    # Step 6 builds llama.cpp from source with this cmake, so the build doesn't depend on the
+    # version the machine's image happens to ship.
+    "cmake==4.5.1",
+]
+
+[tool.uv]
+package = false
+# Linux only: torch and vLLM from PyPI here are CUDA builds, which need an NVIDIA GPU.
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }

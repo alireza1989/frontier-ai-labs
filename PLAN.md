@@ -52,16 +52,24 @@ Write and run the starters, solutions and tests for the Tier 0 steps that need o
 
 Before each lab, tell me roughly how long its runs will take on my Mac.
 
+Status (31 December 2026): done. Every lab's laptop steps are written and have run, apart from the gaps each lab README lists (for example lab 20's browser step 1 and the Llama-3.1-8B row of lab 02, which is gated).
+
 ## Phase 2: API and Docker labs
 Ask me for the budget first. Labs: 08-thinking, 09-rl (Tier 0), 10-loops, 11-harness, 12-evaluation, 14-computer-use, 21-safety, the answering steps of 13-retrieval, the SQL simulator in 17-world-models, and the labelling step of 04-pretraining. Use LiteLLM so any provider works, read keys from the environment, and record model ids and dollar cost in `results/`.
+
+Status (31 December 2026): done. The paid laptop steps of these labs ran between 29 and 31 December 2026; each lab README gives its cost, and `gpu/BACKLOG.md` lists them. Each lab README says what was not done, for example lab 10's step 1 `--live` check and lab 14's QuarantineReader. Lab 13's Tier 1 (agentic search), which needs its own yes on cost, is not written.
 
 ## Phase 3: GPU tiers
 Deferred on 2026-12-26: GPU steps are written and run together once I have a GPU, not written now. Until then, go on with Phase 1 and Phase 2. `gpu/BACKLOG.md` lists every waiting step; add any laptop step that turns out to need CUDA to it.
 
 Write the Tier 1 and Tier 2 scripts so they run on a rented GPU with one command. Add `gpu/README.md`: which GPU each lab needs, how to set up a fresh box with uv, how to copy results back, and an estimate of GPU-hours per lab taken from the course. Mark every script not run until it has been run. I will run them later, or start a Claude Code session on the GPU box.
 
+Status (31 December 2026): the GPU budget was set on 29 December (NOTES.md), and Tier 1 has been written and run, each lab on its own rented Google Cloud machines, several at once, for every lab with a GPU Tier 1 except lab 14, whose run is in progress. Lab 11's GPU step 9 is not written. No Tier 2 is written. `gpu/README.md` has the machines and what they cost, and `gpu/BACKLOG.md` the status of every GPU step.
+
 ## Phase 4: capstone
 Scaffold `capstone/` from `spec/capstone.md`: the pipeline that chains the lab code (train, serve, run, inspect), configs, and the model card template. Mark it not run.
+
+Status (31 December 2026): the four stage commands are written (`capstone/stages/`, `capstone/drivers/`) and their `--small` mode ran end to end on my Mac with a tiny random model. The full run is not run yet: it needs one H100 and the pre-registered values in `capstone/configs/`.
 
 ## Done means
 - Every lab folder exists and its README states honestly what runs, what has run, and on what hardware.

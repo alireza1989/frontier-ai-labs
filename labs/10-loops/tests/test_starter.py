@@ -20,6 +20,15 @@ pytestmark = pytest.mark.cpu
         "step3",
         "step4",
         "step5",
+        "serve",
+        "fakeserver",
+        "overnight",
+        "failures",
+        "ratchet",
+        "step6",
+        "step7",
+        "step8",
+        "step9",
     ],
 )
 def test_starter_module_imports(module):

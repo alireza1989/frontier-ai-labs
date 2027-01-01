@@ -118,7 +118,7 @@ def need_api() -> str:
 def run_job(name: str, tasks: list[str], model: str, **kw) -> Path:
     """Run one job unless its folder already has results; return the folder."""
     folder = JOBS / name
-    if len(list(folder.glob("*/result.json"))) >= len(tasks):
+    if len(list(folder.glob("*/result.json"))) >= len(tasks) * kw.get("samples", 1):
         print(f"{name}: results already there, not running again")
         return folder
     subprocess.run(job_command(tasks, model, name, **kw), check=True)

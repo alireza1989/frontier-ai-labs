@@ -1,13 +1,35 @@
-# Status: not run yet. Week 23. Reuses labs 10-loops, 11-harness, 12-evaluation.
+# Week 23. Status: the full run has not run yet; --small ran on a laptop (README.md).
+# Reuses labs 10-loops, 11-harness and 12-evaluation (and lab 09's SQL task set).
+
 [harness]
-lab = "11-harness"                    # the harness tuned in lab 11, with the loop of lab 10
+lab = "11-harness"                    # lab 10's loop as lab 11 extended it, as a Harbor agent
+variant = "b_offload"                 # lab 11's best rung on its dev split
+max_steps = 40
 
 [suites]
-sql = "labs/09-rl held-out tasks (Harbor task set)"
-private = "labs/12-evaluation private tasks"
-terminal_bench = "terminal-bench/terminal-bench-2, a subset"
-subset_size = 0                       # choose and write down the subset before running
+sql = "labs/09-rl held-out tasks, as Harbor tasks (harbor_tasks.py)"
+private = "labs/12-evaluation/tasks (its 20 private tasks)"
+terminal_bench = "terminal-bench/terminal-bench-2, a seeded subset (lab 11's bench.py)"
+subset_size = 0                       # PRE-REGISTER: tasks per suite (0 is not allowed)
 
 [runs]
 repeats = 3
-models = ["base", "trained", "api baseline"]
+models = ["base", "trained", "api"]
+
+[api]
+# The API baseline. Prices are dollars per million tokens of `api_model` (configs/model.toml).
+price_in = 0.0                        # PRE-REGISTER
+price_out = 0.0                       # PRE-REGISTER
+max_usd = 5.0                         # the repo's default cap per lab run
+# The cost estimate printed before any call: tokens per trial of lab 11's b_offload rung
+# (labs/11-harness/results/step4_ladder.json), raised by the share of spending Harbor did not
+# record in lab 11's runs (results/step3_job_audit.json); see stages/run.py.
+
+[small]
+# --small: 2 tasks of the SQL and private suites, 2 repeats (the fewest that give a noise band),
+# base and trained models served by mlx_lm on this Mac, Terminal-Bench and the API skipped.
+subset_size = 2
+repeats = 2
+max_steps = 3
+price_in = 0.10
+price_out = 0.50

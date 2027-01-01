@@ -8,6 +8,13 @@ requires-python = ">=3.12,<3.14"
 dependencies = [
     "flab",
     "litellm==1.115.0",
+    # Tier 1's code runs here on a tiny random model (smoke runs and the CPU tests); the GPU
+    # runs use tier1/, with vLLM and the CUDA build of torch.
+    "torch==2.16.0",
+    "transformers==5.27.1",
+    "peft==0.22.0",
+    "scipy==1.18.1",
+    "matplotlib==3.11.2",
 ]
 
 [dependency-groups]
@@ -27,6 +34,14 @@ conflicts = [
 
 [tool.uv.sources]
 flab = { path = "../../common", editable = true }
+# On Linux, take torch from PyTorch's CPU-only index so `uv sync` doesn't download several GB of
+# CUDA libraries. macOS wheels on PyPI already include MPS support. See NOTES.md.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

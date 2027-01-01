@@ -1,0 +1,22 @@
+{
+  "what": "The rented GPU time behind Tier 1 (steps 7 to 12), written by hand from the command log (gpu/gcp.sh does not log it). The cost is the hours times the spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100, 40 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot, TERMINATION_ACTION=STOP",
+      "created": "12:55:36",
+      "deleted": "17:32:27",
+      "timezone": "UTC-5",
+      "hours": 4.61,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 10.17,
+      "preemptions": 0,
+      "note": "Includes setup, two tier1-smoke runs and two tier1 runs. The first tier1-smoke run failed when vLLM's engine, started as a forked subprocess, could not use CUDA that the parent process had already initialised; run.sh now sets VLLM_WORKER_MULTIPROC_METHOD=spawn (commit 89ae50e) and the second smoke run passed. The first tier1 run trained and evaluated steps 7 to 10 and stopped in step 11, because only 899 of the teacher's 3,000 replies passed the filters and min_keep was 1,000. With min_keep lowered to 800 (commit 710d09f, which changes only that line of tier1.toml), the second tier1 run skipped the finished training runs and saved evaluations, reused the teacher's replies, and ran steps 11, 8 and 12. Every result file records commit 710d09f because the second run rewrote them, including steps 7, 9 and 10, from the saved models and evaluations; the training behind steps 7 to 10 ran in the first tier1 run, from the commit before 710d09f. After the run, record.start in step7_countdown.json, step7_gsm8k.json, step9_gsm8k_fixed.json and step11_distill.json was changed by hand from the VM's home path to \"~\" (NOTES.md).",
+      "code_commit": "710d09f"
+    }
+  ],
+  "total_cost_usd": 10.17
+}

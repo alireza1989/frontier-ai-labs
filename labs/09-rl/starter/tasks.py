@@ -182,6 +182,15 @@ TEMPLATES = [
 ]
 
 
+def template_of(question: str) -> int | None:
+    """The index in TEMPLATES of the template a question was made from, or None."""
+    for i, (_, q, _, _) in enumerate(TEMPLATES):
+        head, tail = q.split("{")[0], q.split("}")[-1]
+        if question.startswith(head) and question.endswith(tail):
+            return i
+    return None
+
+
 def build_dbs(folder: Path) -> list[Path]:
     """The visible database (seed 0) and the two hidden ones, as files in `folder`."""
     folder.mkdir(parents=True, exist_ok=True)

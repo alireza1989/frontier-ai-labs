@@ -1,0 +1,301 @@
+{
+  "result": {
+    "model": "1B",
+    "seq": 2048,
+    "gpus": 2,
+    "flops_rule": "PaLM appendix B: 6 x matmul weights (block matrices and output head) + 12 x layers x heads x head_dim x seq per token; HFU adds one forward pass of the blocks for full activation checkpointing",
+    "rows": [
+      {
+        "name": "ddp-ac_none-bf16",
+        "layout": "ddp",
+        "ac": "none",
+        "precision": "bf16",
+        "tokens_per_s_per_gpu": 42218.96567838344,
+        "median_step_s": 0.19403601837158202,
+        "model_flops_per_token": 8219787264,
+        "achieved_tflops_per_gpu": 347.0309163824294,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "peak": {
+          "name": "H100 SXM",
+          "bf16": 989000000000000.0,
+          "fp8": 1979000000000000.0,
+          "source": "https://www.nvidia.com/en-us/data-center/h100/"
+        },
+        "mfu_bf16_peak": 0.35089071423905904,
+        "hfu_bf16_peak": 0.35089071423905904,
+        "mfu_fp8_peak": null
+      },
+      {
+        "name": "ddp-ac_full-bf16",
+        "layout": "ddp",
+        "ac": "full",
+        "precision": "bf16",
+        "tokens_per_s_per_gpu": 39156.83680659096,
+        "median_step_s": 0.20920995330810546,
+        "model_flops_per_token": 8219787264,
+        "achieved_tflops_per_gpu": 321.86086848134283,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "peak": {
+          "name": "H100 SXM",
+          "bf16": 989000000000000.0,
+          "fp8": 1979000000000000.0,
+          "source": "https://www.nvidia.com/en-us/data-center/h100/"
+        },
+        "mfu_bf16_peak": 0.32544071636131733,
+        "hfu_bf16_peak": 0.41312164415250263,
+        "mfu_fp8_peak": null
+      },
+      {
+        "name": "replicate-ac_none-bf16",
+        "layout": "replicate",
+        "ac": "none",
+        "precision": "bf16",
+        "tokens_per_s_per_gpu": 44247.10789634852,
+        "median_step_s": 0.18514204406738283,
+        "model_flops_per_token": 8219787264,
+        "achieved_tflops_per_gpu": 363.7018139552394,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "peak": {
+          "name": "H100 SXM",
+          "bf16": 989000000000000.0,
+          "fp8": 1979000000000000.0,
+          "source": "https://www.nvidia.com/en-us/data-center/h100/"
+        },
+        "mfu_bf16_peak": 0.36774703129953423,
+        "hfu_bf16_peak": 0.36774703129953423,
+        "mfu_fp8_peak": null
+      },
+      {
+        "name": "replicate-ac_full-bf16",
+        "layout": "replicate",
+        "ac": "full",
+        "precision": "bf16",
+        "tokens_per_s_per_gpu": 39391.86003707834,
+        "median_step_s": 0.2079617462158203,
+        "model_flops_per_token": 8219787264,
+        "achieved_tflops_per_gpu": 323.7927094380471,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "peak": {
+          "name": "H100 SXM",
+          "bf16": 989000000000000.0,
+          "fp8": 1979000000000000.0,
+          "source": "https://www.nvidia.com/en-us/data-center/h100/"
+        },
+        "mfu_bf16_peak": 0.3273940439211801,
+        "hfu_bf16_peak": 0.415601241364927,
+        "mfu_fp8_peak": null
+      },
+      {
+        "name": "fsdp-ac_none-bf16",
+        "layout": "fsdp",
+        "ac": "none",
+        "precision": "bf16",
+        "tokens_per_s_per_gpu": 49260.23406072348,
+        "median_step_s": 0.1663004684448242,
+        "model_flops_per_token": 8219787264,
+        "achieved_tflops_per_gpu": 404.9086445539939,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "peak": {
+          "name": "H100 SXM",
+          "bf16": 989000000000000.0,
+          "fp8": 1979000000000000.0,
+          "source": "https://www.nvidia.com/en-us/data-center/h100/"
+        },
+        "mfu_bf16_peak": 0.40941217851768846,
+        "hfu_bf16_peak": 0.40941217851768846,
+        "mfu_fp8_peak": null
+      },
+      {
+        "name": "fsdp-ac_full-bf16",
+        "layout": "fsdp",
+        "ac": "full",
+        "precision": "bf16",
+        "tokens_per_s_per_gpu": 43211.131417088,
+        "median_step_s": 0.18958078002929687,
+        "model_flops_per_token": 8219787264,
+        "achieved_tflops_per_gpu": 355.1863076852102,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "peak": {
+          "name": "H100 SXM",
+          "bf16": 989000000000000.0,
+          "fp8": 1979000000000000.0,
+          "source": "https://www.nvidia.com/en-us/data-center/h100/"
+        },
+        "mfu_bf16_peak": 0.359136812624075,
+        "hfu_bf16_peak": 0.4558962141117707,
+        "mfu_fp8_peak": null
+      },
+      {
+        "name": "fsdp-ac_none-bf16 (step 5)",
+        "layout": "fsdp",
+        "ac": "none",
+        "precision": "bf16",
+        "tokens_per_s_per_gpu": 48025.04414983195,
+        "median_step_s": 0.1705776672363281,
+        "model_flops_per_token": 8219787264,
+        "achieved_tflops_per_gpu": 394.7556462558264,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "peak": {
+          "name": "H100 SXM",
+          "bf16": 989000000000000.0,
+          "fp8": 1979000000000000.0,
+          "source": "https://www.nvidia.com/en-us/data-center/h100/"
+        },
+        "mfu_bf16_peak": 0.3991462550615029,
+        "hfu_bf16_peak": 0.3991462550615029,
+        "mfu_fp8_peak": null
+      },
+      {
+        "name": "fsdp-ac_none-float8 (step 5)",
+        "layout": "fsdp",
+        "ac": "none",
+        "precision": "float8",
+        "tokens_per_s_per_gpu": 52504.88080286649,
+        "median_step_s": 0.15602359008789063,
+        "model_flops_per_token": 8219787264,
+        "achieved_tflops_per_gpu": 431.57895052124013,
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "peak": {
+          "name": "H100 SXM",
+          "bf16": 989000000000000.0,
+          "fp8": 1979000000000000.0,
+          "source": "https://www.nvidia.com/en-us/data-center/h100/"
+        },
+        "mfu_bf16_peak": 0.4363791208505967,
+        "hfu_bf16_peak": 0.4363791208505967,
+        "mfu_fp8_peak": 0.218079307994563
+      }
+    ],
+    "communication": {
+      "ddp and replicate": {
+        "all_reduce": {
+          "bytes": 4943257600.0,
+          "seconds_at_measured_bus_bandwidth": 0.015177405715849088
+        }
+      },
+      "fsdp": {
+        "all_gather": {
+          "bytes": 2208958464.0,
+          "seconds_at_measured_bus_bandwidth": 0.008410115636369028
+        },
+        "reduce_scatter": {
+          "bytes": 2471628800.0,
+          "seconds_at_measured_bus_bandwidth": 0.00916584320095808
+        }
+      },
+      "fsdp, float8": {
+        "all_gather": {
+          "bytes": 1235879936.0,
+          "seconds_at_measured_bus_bandwidth": 0.004705336629828253
+        },
+        "reduce_scatter": {
+          "bytes": 2471628800.0,
+          "seconds_at_measured_bus_bandwidth": 0.00916584320095808
+        }
+      }
+    },
+    "exposed_from_step6": {
+      "fsdp": {
+        "rank0": {
+          "span_ms": 252.10105699920655,
+          "communication_exposed_ms": 6.166399007797241,
+          "idle_ms": 6.081426002502441
+        },
+        "rank1": {
+          "span_ms": 252.86542899894715,
+          "communication_exposed_ms": 7.019914003372192,
+          "idle_ms": 6.094171995162964
+        }
+      },
+      "ddp": {
+        "rank0": {
+          "span_ms": 306.08864800071717,
+          "communication_exposed_ms": 7.939156982421875,
+          "idle_ms": 5.731932020187378
+        },
+        "rank1": {
+          "span_ms": 305.8546499996185,
+          "communication_exposed_ms": 7.768844007492065,
+          "idle_ms": 5.8490829734802245
+        }
+      }
+    }
+  },
+  "environment": {
+    "date": "2026-12-31T23:01:23+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 52,
+      "ram_gib": 460.4,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB",
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "2e75b04ed79f6e155abd7050f8d55fa1290cbf69",
+    "packages": {
+      "anyio": "4.17.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.4",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "torch": "2.16.0",
+      "torchao": "0.18.0",
+      "tqdm": "4.70.2",
+      "triton": "3.9.0",
+      "truststore": "0.10.5",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6"
+    }
+  }
+}
