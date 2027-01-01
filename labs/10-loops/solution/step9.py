@@ -195,7 +195,9 @@ def run_sessions(server, repo: Path, work: Path, state: dict, hours: float, max_
         return before + time.time() - t0
 
     model = OpenAIModel(serve.SERVED_NAME, base_url=server.url, api_key=server.api_key)
-    shell = ratchet.GpuShareShell(repo, server, work / "runs.jsonl", now)
+    state["tries"] = state.get("tries", 0) + 1
+    state_path.write_text(json.dumps(state, indent=1))
+    shell = ratchet.GpuShareShell(repo, server, work / "runs.jsonl", now, attempt=state["tries"])
     while now() < hours * 3600 and len(state["sessions"]) < max_sessions:
         k = len(state["sessions"])
         prompt = PREFACE.format(

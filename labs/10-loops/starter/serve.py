@@ -11,8 +11,10 @@ Flags, checked against vLLM v0.36.0
 vllm/entrypoints/common/cli_args.py):
 
 - `--enable-auto-tool-choice --tool-call-parser qwen3_coder`: the model's tool calls come back as
-  OpenAI `tool_calls`, which the loop reads (`qwen3_coder` is registered in
-  vllm/tool_parsers/__init__.py).
+  OpenAI `tool_calls`, which the loop reads. vLLM's docs name `qwen3_xml` for Qwen3-Coder
+  (docs/features/tool_calling.md); in v0.36.0 `qwen3_coder` and `qwen3_xml` both map to
+  `Qwen3EngineToolParser` (vllm/tool_parsers/__init__.py), so they are the same parser. The run
+  used `qwen3_coder`.
 - `--max-model-len 131072`: the loop's `Config.context_window` is 128,000 tokens.
 - `--api-key`: a random key per start. Step 6 listens on all interfaces so that mini-SWE-agent,
   which Harbor runs inside each task's container, can reach the server; the key keeps anyone

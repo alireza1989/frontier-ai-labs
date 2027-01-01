@@ -82,9 +82,13 @@ class GpuShareShell(LocalShell):
         record: Path,
         clock: Callable[[], float],
         train_timeout: int = 660,
+        attempt: int = 1,
     ):
         super().__init__(repo)
         self.repo, self.server, self.record, self.clock = repo, server, record, clock
+        # Which start of step 9 this is: after a crash or preemption the clock starts again from
+        # the last saved session, so `t_s` alone can't tell two starts' runs apart.
+        self.attempt = attempt
         self.train_timeout = train_timeout
         # The harness runs inside the lab's uv environment; train.py needs autoresearch's own.
         self.env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
@@ -130,7 +134,8 @@ class GpuShareShell(LocalShell):
         log = self.repo / "run.log"
         if log.exists() and log.stat().st_mtime >= t0:
             text += "\n" + log.read_text(errors="replace")
-        row = {"t_s": round(self.clock(), 1), "commit": commit, "dirty": dirty, "exit_code": code}
+        row = {"t_s": round(self.clock(), 1), "try": self.attempt, "commit": commit, "dirty": dirty}
+        row["exit_code"] = code
         row["seconds"] = round(time.time() - t0, 1)
         row.update(parse_summary(text))
         with self.record.open("a") as f:
@@ -168,8 +173,8 @@ def tally(records: list[dict], history: set[str], base: str) -> list[dict]:
     `history` holds the commits in the branch's history at the end (`git rev-list HEAD`) and
     `base` the commit the agent started from. A run is 'uncommitted' if train.py had changes
     that were not committed, 'crash' if it printed no val_bpb, 'baseline' if it trained `base`,
-    'kept' if its commit is in `history` and 'reverted' if not. A commit trained more than once
-    is counted once, by its last run.
+    'kept' if its commit is in `history` and 'reverted' if not. Every run is listed, so a commit
+    trained twice gives two runs with the same status.
     """
     raise NotImplementedError("TODO: write tally, see its docstring")
 
@@ -192,8 +197,11 @@ def summarise(repo: Path, records: list[dict], base: str, baseline_bpb: float) -
     counts: dict[str, int] = {}
     for r in runs:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    kept = []
-    for r in sorted((r for r in runs if r["status"] == "kept"), key=lambda r: r["t_s"]):
+    kept, seen = [], set()
+    for r in runs:  # one entry per kept commit, in the order the runs were recorded
+        if r["status"] != "kept" or r["commit"] in seen:
+            continue
+        seen.add(r["commit"])
         parent = git(repo, "rev-parse", f"{r['commit']}^")
         diff = git(repo, "diff", parent, r["commit"], "--", "train.py")
         kept.append(
@@ -212,6 +220,9 @@ def summarise(repo: Path, records: list[dict], base: str, baseline_bpb: float) -
     return {
         "runs": runs,
         "status_counts": counts,
+        "note": "status_counts counts runs; `kept` and `kept_kinds` count kept commits. Kept "
+        "means still in the branch's history at the end, which includes commits that undo "
+        "an earlier change.",
         "kept": kept,
         "kept_kinds": kinds,
         "baseline_val_bpb": baseline_bpb,

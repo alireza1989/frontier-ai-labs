@@ -16,6 +16,7 @@ trusting it.
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 
 from .ingredients import WRITES
@@ -23,8 +24,10 @@ from .ingredients import WRITES
 # mode -> (what it looks like in the log, the one-line fix I would add to the loop)
 MODES: dict[str, tuple[str, str]] = {
     "regression": (
-        "Tests that passed before the session fail after it.",
-        "Run the acceptance tests before each commit and refuse a commit that lowers the count.",
+        "Tests that passed before the session fail after it (committed or not: the harness "
+        "measures the working tree).",
+        "At the end of each session, commit the changes if the tests pass as well as before, "
+        "else reset them.",
     ),
     "tool_error": (
         "Half or more of the session's commands failed (wrong paths, syntax errors, bad calls).",
@@ -36,7 +39,7 @@ MODES: dict[str, tuple[str, str]] = {
     ),
     "budget": (
         "The session ran out of steps, tokens or time, or the model call failed, mid-change.",
-        "Tell the agent ten steps before its step budget ends to commit and update PROGRESS.md.",
+        "Warn the agent before its step or token budget runs out, so it commits or undoes.",
     ),
     "early_stop": (
         "The agent changed code and said it was done, but no new test passes.",
@@ -100,6 +103,62 @@ def classify(sig: dict) -> str:
     raise NotImplementedError("TODO: write classify, see its docstring")
 
 
+GIT_COMMIT = re.compile(r"\bgit\b[^\n|;&]*\bcommit\b")
+
+
+def commit_audit(sessions: list[dict], curve: list[dict], events: list[dict], stalls: list[dict]):
+    """How much of the work was committed. The curve measures the working tree after each session,
+    and a point's `commit` is HEAD at that moment, so an unfinished edit counts as much as a commit.
+    """
+    after = {p["session"]: p for p in curve if p["session"] is not None}
+    before, previous = {}, curve[0]
+    for s in sessions:
+        before[s["session"]] = previous
+        previous = after.get(s["session"], previous)
+    moved = [
+        s
+        for s in sessions
+        if s["session"] in after
+        and after[s["session"]].get("commit") != before[s["session"]].get("commit")
+    ]
+    commits = [
+        e
+        for e in events
+        if e["event"] == "tool_result" and GIT_COMMIT.search(str(e.get("command", "")))
+    ]
+    zeros = [p for p in curve[1:] if p["passed"] == 0]
+    record = {s["session"]: s for s in sessions}
+    regressions = [
+        r["session"] for st in stalls for r in st["session_modes"] if r["mode"] == "regression"
+    ]
+    still = [k for k in regressions if after[k].get("commit") == before[k].get("commit")]
+    spread: dict[str, list[int]] = {}
+    for p in curve:
+        spread.setdefault(str(p.get("commit")), []).append(p["passed"])
+    return {
+        "note": "the curve measures the working tree; `commit` in each point is HEAD then",
+        "sessions": len(sessions),
+        "sessions_that_moved_head": len(moved),
+        "workers_that_moved_head": sum(s["kind"] == "worker" for s in moved),
+        "git_commit_commands": len(commits),
+        "git_commit_commands_exit_0": sum(e.get("exit_code") == 0 for e in commits),
+        "regression_sessions": len(regressions),
+        "regression_sessions_head_unchanged": len(still),
+        "of_those_ended_on_token_budget": sum(
+            record[k]["stop_reason"] == "max_tokens" for k in still
+        ),
+        "zero_pass_points": len(zeros),
+        "zero_pass_points_head_unchanged": sum(
+            p.get("commit") == before[p["session"]].get("commit") for p in zeros
+        ),
+        "commits_measured_with_a_spread_of_10_or_more": {
+            c: {"min": min(v), "max": max(v), "points": len(v)}
+            for c, v in spread.items()
+            if max(v) - min(v) >= 10
+        },
+    }
+
+
 def stall_mode(modes: list[str]) -> str:
     counts = Counter(modes)
     return max(counts, key=lambda m: (counts[m], -ORDER.index(m)))
@@ -144,6 +203,7 @@ def failure_log(sessions: list[dict], curve: list[dict], events: list[dict]) -> 
         )
     counts = Counter(s["mode"] for s in stalls)
     return {
+        "commit_audit": commit_audit(sessions, curve, events, stalls),
         "modes": {m: {"looks_like": a, "fix": b} for m, (a, b) in MODES.items()},
         "stalls": stalls,
         "stall_counts": {m: counts.get(m, 0) for m in MODES},

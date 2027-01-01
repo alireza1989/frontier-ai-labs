@@ -117,6 +117,13 @@ def test_harbor_shell_turns_a_command_time_out_into_exit_124():
     try:
         shell = harbor_agent.HarborShell(TimingOut(), loop)
         assert shell.run("anything", timeout=1) == (124, "timed out after 1 s")
+
+        class OtherError:
+            async def exec(self, command, timeout_sec=None):
+                raise RuntimeError("a lock timed out while starting the container")
+
+        with pytest.raises(RuntimeError, match="lock"):
+            harbor_agent.HarborShell(OtherError(), loop).run("anything", timeout=1)
     finally:
         loop.call_soon_threadsafe(loop.stop)
 
@@ -317,6 +324,29 @@ def test_failure_log_reads_the_session_logs():
     assert log["stalls"][0]["fix"] == failures.MODES[log["stalls"][0]["mode"]][1]
 
 
+def test_commit_audit_separates_commits_from_the_working_tree():
+    failures = load("failures")
+    sessions = [session(0, "initializer"), session(1), session(2), session(3)]
+    for s, stop in zip(sessions, ["finished", "max_tokens", "max_tokens", "finished"], strict=True):
+        s["stop_reason"] = stop
+    curve = [
+        {"session": None, "passed": 0, "passing": [], "commit": None},
+        {"session": 0, "passed": 2, "passing": ["a", "b"], "commit": "c0"},
+        {"session": 1, "passed": 0, "passing": [], "commit": "c0"},  # a half-done edit
+        {"session": 2, "passed": 1, "passing": ["a"], "commit": "c0"},
+        {"session": 3, "passed": 2, "passing": ["a", "b"], "commit": "c1"},
+    ]
+    commit = {"event": "tool_result", "command": "git add -A && git commit -m x", "exit_code": 0}
+    events = [{"session": 0, **commit}, {"session": 3, **commit}]
+    audit = failures.failure_log(sessions, curve, events)["commit_audit"]
+    assert audit["sessions_that_moved_head"] == 2 and audit["workers_that_moved_head"] == 1
+    assert audit["git_commit_commands"] == 2
+    assert audit["zero_pass_points"] == audit["zero_pass_points_head_unchanged"] == 1
+    assert audit["regression_sessions"] == audit["regression_sessions_head_unchanged"] == 1
+    assert audit["of_those_ended_on_token_budget"] == 1
+    assert audit["commits_measured_with_a_spread_of_10_or_more"] == {}
+
+
 # Step 9 ------------------------------------------------------------------------------------
 
 
@@ -356,16 +386,17 @@ def test_tally():
         {"commit": "c4", "dirty": False, "val_bpb": 0.97, "t_s": 7},
     ]
     runs = ratchet.tally(records, history={"base", "c1", "c4"}, base="base")
-    status = {r["commit"] + ("*" if r["dirty"] else ""): r["status"] for r in runs}
-    assert status == {
-        "base": "baseline",
-        "c1": "kept",
-        "c2": "reverted",
-        "c3": "crash",
-        "c1*": "uncommitted",
-        "c4": "kept",
-    }
-    assert next(r for r in runs if r["commit"] == "c4")["val_bpb"] == 0.97
+    # every run is kept, in order, including the two runs of c4
+    assert [r["status"] for r in runs] == [
+        "baseline",
+        "kept",
+        "reverted",
+        "crash",
+        "uncommitted",
+        "kept",
+        "kept",
+    ]
+    assert [r["val_bpb"] for r in runs if r["commit"] == "c4"] == [1.2, 0.97]
 
 
 def fake_repo(tmp_path, step9) -> tuple[Path, str]:
@@ -388,7 +419,7 @@ def test_vllm_sleeps_while_training_and_runs_are_recorded(fake, tmp_path):
         assert code == 0 and server.events == ["sleep", "wake"]
     rows = [json.loads(line) for line in record.read_text().splitlines()]
     assert len(rows) == 1 and rows[0]["val_bpb"] == pytest.approx(1.2)
-    assert rows[0]["dirty"] is False
+    assert rows[0]["dirty"] is False and rows[0]["try"] == 1
 
 
 def test_kill_pattern():
@@ -425,6 +456,7 @@ def test_step9_keeps_the_log_of_an_interrupted_session(fake, tmp_path):
     with fake.FakeServer(lambda m: "nothing to do") as server:
         step9.run_sessions(server, repo, tmp_path, state, hours=1, max_sessions=1)
     assert len(state["sessions"]) == 1 and len(state["interrupted_sessions"]) == 1
+    assert state["tries"] == 1
     kept = tmp_path / "sessions" / state["interrupted_sessions"][0]
     assert kept.read_text() == '{"event": "start"}\n'
 

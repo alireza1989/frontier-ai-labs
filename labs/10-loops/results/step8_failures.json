@@ -9,10 +9,65 @@
     "elapsed_hours": 3.225649027095901,
     "figure": "step8_curve.png",
     "classified_by": "the rules in failures.classify, not read by a person yet",
+    "commit_audit": {
+      "note": "the curve measures the working tree; `commit` in each point is HEAD then",
+      "sessions": 192,
+      "sessions_that_moved_head": 15,
+      "workers_that_moved_head": 14,
+      "git_commit_commands": 16,
+      "git_commit_commands_exit_0": 16,
+      "regression_sessions": 59,
+      "regression_sessions_head_unchanged": 56,
+      "of_those_ended_on_token_budget": 52,
+      "zero_pass_points": 29,
+      "zero_pass_points_head_unchanged": 29,
+      "commits_measured_with_a_spread_of_10_or_more": {
+        "630a058": {
+          "min": 0,
+          "max": 16,
+          "points": 9
+        },
+        "8464425": {
+          "min": 0,
+          "max": 16,
+          "points": 8
+        },
+        "d8470d7": {
+          "min": 0,
+          "max": 17,
+          "points": 7
+        },
+        "395a1a0": {
+          "min": 0,
+          "max": 16,
+          "points": 14
+        },
+        "047267c": {
+          "min": 3,
+          "max": 13,
+          "points": 7
+        },
+        "f5f7274": {
+          "min": 0,
+          "max": 12,
+          "points": 5
+        },
+        "7747df9": {
+          "min": 0,
+          "max": 21,
+          "points": 62
+        },
+        "6bd03e6": {
+          "min": 0,
+          "max": 23,
+          "points": 37
+        }
+      }
+    },
     "modes": {
       "regression": {
-        "looks_like": "Tests that passed before the session fail after it.",
-        "fix": "Run the acceptance tests before each commit and refuse a commit that lowers the count."
+        "looks_like": "Tests that passed before the session fail after it (committed or not: the harness measures the working tree).",
+        "fix": "At the end of each session, commit the changes if the tests pass as well as before, else reset them."
       },
       "tool_error": {
         "looks_like": "Half or more of the session's commands failed (wrong paths, syntax errors, bad calls).",
@@ -24,7 +79,7 @@
       },
       "budget": {
         "looks_like": "The session ran out of steps, tokens or time, or the model call failed, mid-change.",
-        "fix": "Tell the agent ten steps before its step budget ends to commit and update PROGRESS.md."
+        "fix": "Warn the agent before its step or token budget runs out, so it commits or undoes."
       },
       "early_stop": {
         "looks_like": "The agent changed code and said it was done, but no new test passes.",
@@ -50,7 +105,7 @@
         "end_h": 0.13727777777777778,
         "passed": 12,
         "mode": "budget",
-        "fix": "Tell the agent ten steps before its step budget ends to commit and update PROGRESS.md.",
+        "fix": "Warn the agent before its step or token budget runs out, so it commits or undoes.",
         "session_modes": [
           {
             "session": 3,
@@ -187,7 +242,7 @@
         "end_h": 0.16255555555555556,
         "passed": 13,
         "mode": "budget",
-        "fix": "Tell the agent ten steps before its step budget ends to commit and update PROGRESS.md.",
+        "fix": "Warn the agent before its step or token budget runs out, so it commits or undoes.",
         "session_modes": [
           {
             "session": 11,
@@ -511,7 +566,7 @@
         "end_h": 0.7542500000000001,
         "passed": 17,
         "mode": "regression",
-        "fix": "Run the acceptance tests before each commit and refuse a commit that lowers the count.",
+        "fix": "At the end of each session, commit the changes if the tests pass as well as before, else reset them.",
         "session_modes": [
           {
             "session": 27,
@@ -1274,7 +1329,7 @@
         "end_h": 2.25825,
         "passed": 21,
         "mode": "budget",
-        "fix": "Tell the agent ten steps before its step budget ends to commit and update PROGRESS.md.",
+        "fix": "Warn the agent before its step or token budget runs out, so it commits or undoes.",
         "session_modes": [
           {
             "session": 61,
@@ -3000,7 +3055,7 @@
         "end_h": 2.924777777777778,
         "passed": 23,
         "mode": "budget",
-        "fix": "Tell the agent ten steps before its step budget ends to commit and update PROGRESS.md.",
+        "fix": "Warn the agent before its step or token budget runs out, so it commits or undoes.",
         "session_modes": [
           {
             "session": 144,
@@ -3952,19 +4007,17 @@
     "stall_hours": 2.7820277777777775
   },
   "environment": {
-    "date": "2026-12-31T22:54:17+00:00",
+    "date": "2027-01-01T02:23:29+00:00",
     "hardware": {
-      "machine": "x86_64",
-      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
-      "cpu_count": 26,
-      "ram_gib": 230.0,
-      "nvidia_gpus": [
-        "NVIDIA H100 80GB HBM3, 81559 MiB"
-      ]
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
     },
-    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
-    "python": "3.12.3",
-    "git_commit": "a73a9a2d71d93774ee692779de4ac6e60d25bd73",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "00f06d3c39331c97005364ed77997302e1478e5c-dirty",
     "packages": {
       "aiofile": "3.14.0",
       "aiohappyeyeballs": "2.7.1",
