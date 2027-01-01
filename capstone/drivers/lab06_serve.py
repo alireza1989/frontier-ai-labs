@@ -187,6 +187,14 @@ def configure_engines():
     return engines
 
 
+# Tokens per scheduler step (--max-num-batched-tokens) for both measured configurations. Lab 06
+# uses 8,192; with it, vLLM 0.36.0's DFlash drafter stopped the server during its warm-up with a
+# device-side assert ("index out of bounds ... < 40960", the drafter's RoPE table), for the
+# trained model and for Qwen/Qwen3-4B alike. With 32,768, lab 16 step 8's setting, it starts.
+# The bf16 reference gets the same value so the two differ only in FP8 and the drafter.
+SERVE_CHUNK = 32768
+
+
 def knobs_for(engines, name: str):
     """The bf16 reference, or FP8 weights with the pre-registered drafter. eagle3 and dflash use
     lab 16's `speculative_config` (a drafter at a pinned revision); ngram takes lab 06 step 7's
@@ -196,7 +204,7 @@ def knobs_for(engines, name: str):
     from solution import step7
 
     if name == "bf16":
-        return engines.Knobs()
+        return engines.Knobs(chunk=SERVE_CHUNK)
     s = spec["speculative"]
     if s["method"] == "ngram":
         draft = {**step7.CONFIGS["ngram"], "num_speculative_tokens": s["tokens"]}
@@ -205,7 +213,7 @@ def knobs_for(engines, name: str):
             s["method"], s["drafter"], s["drafter_revision"], s["tokens"]
         )
         draft = _json.loads(flag[1])
-    return engines.Knobs(fp8_weights=True, speculative=draft)
+    return engines.Knobs(fp8_weights=True, speculative=draft, chunk=SERVE_CHUNK)
 
 
 def vllm_command(engines, knobs) -> list[str]:
