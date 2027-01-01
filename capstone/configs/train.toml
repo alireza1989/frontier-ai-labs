@@ -1,4 +1,4 @@
-# Week 21. Status: the full run has not run yet; --small ran on a laptop (README.md).
+# Week 21. Status: the full run ran on 1 January 2027 on one H100; --small ran on a laptop (README.md).
 # Reuses labs 07-posttraining, 08-thinking, 09-rl and 19-continual. Order:
 #   1. distill: a stronger open model writes reasoning traces; LoRA SFT of the base on them
 #      (lab 08, step 11's code)

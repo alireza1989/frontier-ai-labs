@@ -1,4 +1,4 @@
-# Week 22. Status: the full run has not run yet; --small ran on a laptop (README.md).
+# Week 22. Status: the full run ran on 1 January 2027 on one H100; --small ran on a laptop (README.md).
 # Reuses labs 01-gpu, 06-serving and 16-diffusion-lm.
 
 [quantize]

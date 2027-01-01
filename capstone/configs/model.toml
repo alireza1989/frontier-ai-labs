@@ -1,4 +1,4 @@
-# The model every stage uses. Status: the full run has not run yet.
+# The model every stage uses. Status: the full run ran on 1 January 2027 (README.md).
 #
 # Values marked PRE-REGISTER must be written here before the first full run; `./run.sh <stage>`
 # without --small refuses to start while they are empty. --small ignores this table and uses
