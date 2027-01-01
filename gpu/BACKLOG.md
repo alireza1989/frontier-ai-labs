@@ -1,6 +1,6 @@
 # GPU backlog
 
-The GPU steps of every lab wait until I have a GPU to run them on. Then I'll write and run them together, lab by lab, rather than write GPU code now that nobody can test. This file lists them all, so none is forgotten. Each lab's README has the full step list and marks every one of these steps `Status: not run yet`.
+This file lists the GPU steps of every lab, so none is forgotten. On 26 December 2026 I decided to leave them until I had a GPU, rather than write GPU code nobody could test (NOTES.md). From 30 December I rented machines on Google Cloud and wrote and ran them lab by lab ([gpu/README.md](README.md), which also adds up the cost). Tier 1 has now run in every lab that has a GPU Tier 1, except lab 14, whose results are still to come, and lab 11, whose GPU step 9 is not written. No lab's Tier 2 is written. Each lab's README has the full step list and marks every step that has not run `Status: not run yet`.
 
 The hardware and cost columns are the course's estimates, not measurements. A row's status changes here when its steps are written and again when they have run, with the results in that lab's `results/`.
 
@@ -79,8 +79,8 @@ These were written and not run, or not written, because they need an API key or 
 | [14-computer-use](../labs/14-computer-use/) | 3, 5 and 6 with real agents, 9's large model | A key (a vision model for the pixel agent) and a model id. Run: `./run.sh step3 --model MODEL --yes`, `step5 --model MODEL --yes`, `step6 --model MODEL --yes`, `step9 --small mineru --large MODEL --yes`. Each prints a rough estimate first | up to $20 (cap) | ran on 29 December 2026 with `claude-haiku-5-5`: at least $1.02 recorded (about $1.11 with step 6's unrecorded runs, an estimate), plus $0.40 for a first run of step 3 |
 | [21-safety](../labs/21-safety/) | 1 with a hosted judge, 2 (30 agent runs), 3 and 4 | A key for the agent and the monitor; access to the gated XSTest dataset (request it on its Hugging Face page); your hand labels in `labels.json` for steps 3 and 4. Run: `./run.sh step1 --yes`, `step2 --yes`, `step3 --yes`, `step4 --yes` | up to $5 (cap) | ran on 30 December 2026: about $0.46, plus $0.46 for two step 1 runs that went wrong; labels made by a language model |
 
-## Before the first GPU run
+## Before each GPU run
 
 - Ask before renting anything, with the expected cost.
-- `gpu/README.md` is written: how to set up a fresh machine with uv, how to copy results back, and which GPU each lab needs.
-- Record the GPU, the hours used and the cost in each result file, as the laptop steps record theirs.
+- Follow [gpu/README.md](README.md): how to set up a fresh machine with uv, how to copy results back, and which GPU each lab needs.
+- Record the machine, the hours used and the cost in the lab's `results/gpu_runs.json`; the result files record the GPU and the environment, as the laptop steps record theirs.

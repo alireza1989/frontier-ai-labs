@@ -60,7 +60,7 @@ The result files record the GPU (`environment.hardware.nvidia_gpus`), the OS and
 
 ## Prices
 
-Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Labs 15 and 20 ran in us-west1-a and lab 06's L4 dry run in us-east1-c, and their `gpu_runs.json` files use the us-central1 L4 price, so those costs are approximate:
+Google Cloud's list prices for us-central1 (the page's default region), read on 29 December 2026 from https://cloud.google.com/products/compute/pricing/accelerator-optimized, per hour for the whole machine. Labs 15, 20 and 21 ran in us-west1-a, and lab 06's L4 dry run, lab 17's step 8 and lab 19 in us-east1-c, and their `gpu_runs.json` files use the us-central1 L4 price, so those costs are approximate (lab 09 also ran in us-east1-c; its file explains its price):
 
 | Machine | GPU | On demand | Spot |
 |---|---|---|---|
@@ -97,4 +97,8 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 20 Interpretability | one GPU | about 8 GPU-hours | ran on L4s: 1.95 machine-hours on two machines, $1.00 |
 | 21 Safety | one GPU | 3 to 4 h | ran on L4s, two machines: 3.0 machine-hours with a reclaimed spot VM and a failed attempt, $2.42 |
 
-Labs 11, 12 and 13 need API credit for Tier 1, not a GPU.
+Labs 11, 12 and 13 need API credit for Tier 1, not a GPU, except lab 11's step 9 (the model swap), which needs lab 10's vLLM server on one H100 and is not written.
+
+## What the GPU runs cost
+
+Each lab's `results/gpu_runs.json` records its machines, hours and cost. Adding up their totals gives at most 58.58 machine-hours and at most $183.73 for the 17 labs whose Tier 1 ran on a rented GPU (labs 01 to 10 and 15 to 21). Lab 17's share (at most 7.10 hours and $8.62) is an upper bound, because one of its machines was found stopped with no recorded stop time; that is why both totals are upper bounds. The largest shares are lab 10 ($52.40), lab 04 ($27.38), lab 07 ($20.35) and lab 06 ($18.02). These are the hours times the list prices above, not the invoice: the disks of stopped machines and lab 04's snapshot are not counted. Lab 14's GPU run is not in this total yet; it will be added with its results.
