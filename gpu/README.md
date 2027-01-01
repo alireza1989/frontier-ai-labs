@@ -96,7 +96,7 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 19 Continual | one H100 | about 15 GPU-hours | ran on one L4: 4.87 machine-hours over two runs, $2.49 |
 | 20 Interpretability | one GPU | about 8 GPU-hours | ran on L4s: 1.95 machine-hours on two machines, $1.00 |
 | 21 Safety | one GPU | 3 to 4 h | ran on L4s, two machines: 3.0 machine-hours with a reclaimed spot VM and a failed attempt, $2.42 |
-| Capstone | one H100 80 GB, with Docker | 40 to 60 GPU-hours | ran on one H100 on 1 January 2027, all four stages: 5.41 machine-hours with setup and three failed starts, $35.68 (`capstone/results/gpu_runs.json`; `gpu/gcp.sh run NAME capstone STAGE`), plus $1.39 of API calls for the baseline |
+| Capstone | one H100 80 GB, with Docker | 40 to 60 GPU-hours | ran on one H100 on 1 January 2027, all four stages: 5.41 machine-hours with setup and four failed starts, $35.68 (`capstone/results/gpu_runs.json`; `gpu/gcp.sh run NAME capstone STAGE`), plus $1.39 of API calls for the baseline |
 
 Labs 11, 12 and 13 need API credit for Tier 1, not a GPU, except lab 11's step 9 (the model swap), which needs lab 10's vLLM server on one H100:
 
