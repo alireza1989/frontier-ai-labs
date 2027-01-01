@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-The free parts of Tier 0 ran on my M1 Pro (16 GB): the site and its 15 tasks (step 1), the agent loop with a scripted model (step 2), the Harbor task set with its oracle in Docker (step 4), the attack and defence harness with a scripted agent (steps 5 and 6), and the document track with the local parser MinerU (steps 7 to 9). On 29 December 2026, on my new Mac (M5 Pro, 48 GB), `claude-haiku-5-5` drove the agents in steps 3, 5 and 6 and was the large model in step 9, for at least $1.02 recorded (step 3 $0.43, step 5 $0.36, step 6 at least $0.23, step 9 $0.002); with step 6's 30 unrecorded normal-task runs it was probably about $1.11, an estimate at step 6's own cost per run, plus $0.40 for a first run of step 3 with a crash-recording bug (`results/dev_runs.json`). Tier 1 (steps 10 and 11) is written for one rented A100 40 GB and has not run yet. Tier 2 is not written.
+The free parts of Tier 0 ran on my M1 Pro (16 GB): the site and its 15 tasks (step 1), the agent loop with a scripted model (step 2), the Harbor task set with its oracle in Docker (step 4), the attack and defence harness with a scripted agent (steps 5 and 6), and the document track with the local parser MinerU (steps 7 to 9). On 29 December 2026, on my new Mac (M5 Pro, 48 GB), `claude-haiku-5-5` drove the agents in steps 3, 5 and 6 and was the large model in step 9, for at least $1.02 recorded (step 3 $0.43, step 5 $0.36, step 6 at least $0.23, step 9 $0.002); with step 6's 30 unrecorded normal-task runs it was probably about $1.11, an estimate at step 6's own cost per run, plus $0.40 for a first run of step 3 with a crash-recording bug (`results/dev_runs.json`). Tier 1 (steps 10 and 11) ran on 31 December 2026 (UTC-5) on one rented A100 40 GB: 5.13 machine-hours including three smoke runs, $11.30 (`results/gpu_runs.json`). Step 11's API-model half ran from my Mac against desktops on that machine, for $0.47 of API calls. Tier 2 is not written.
 
 Where this differs from the brief:
 - The sites are my own (a shop, a forum and an account page, in `solution/site.py`), not WebArena. WebArena's images are tens of gigabytes. Nothing here says how the agents do on WebArena.
@@ -22,7 +22,7 @@ Where this differs from the brief:
 |---|---|---|
 | Tier 0 | A laptop with Docker, some free disk for the Docker images and the Chromium download, and $20 to $60 of API credit. | $20–60 in API calls, about 14 hours |
 | Document track | A laptop, plus API credit for the frontier vision model. | $0–20 |
-| Tier 1 | One rented H100. I wrote it for one A100 40 GB on a VM with nested virtualization (KVM) and Docker, plus up to $5 of API calls from a laptop for step 11. | about 10 GPU-hours, $20–50 |
+| Tier 1 | One rented H100. I ran it on one A100 40 GB on a VM with nested virtualization (KVM) and Docker, plus API calls from a laptop for step 11 (5.13 machine-hours, $11.30 of GPU and $0.47 of API calls). | about 10 GPU-hours, $20–50 |
 | Tier 2 | Not stated in the course. | not given |
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
@@ -133,7 +133,7 @@ Course check: PaddleOCR-VL-1.8 came out on 3 December 2026; the model card links
 
 ### Tier 1 · One rented GPU
 
-The brief asks for one H100. I wrote Tier 1 for one A100 40 GB (Google Cloud's `a2-highgpu-1g`, $2.20 an hour on spot on 29 December 2026), because the open model I picked fits in 40 GB with room for long prompts with several screenshots. Step 11 also needs KVM for OSWorld's desktops, so the VM must be created with nested virtualization, and Docker. My estimate for the whole tier, setup included, is about 3.5 machine-hours (about $8 on spot). That is a guess from the step counts and waits below, not a measurement.
+The brief asks for one H100. I wrote Tier 1 for one A100 40 GB (Google Cloud's `a2-highgpu-1g`, $2.20 an hour on spot on 29 December 2026), because the open model I picked fits in 40 GB with room for long prompts with several screenshots. Step 11 also needs KVM for OSWorld's desktops, so the VM must be created with nested virtualization, and Docker. Before the run I estimated about 3.5 machine-hours. It took 5.13, with three smoke runs (two failed, see below) and the machine serving the API model's desktops after `./run.sh tier1` had finished, at $2.204 an hour on spot: $11.30.
 
 The open model is `mPLUG/GUI-Owl-1.5-8B-Instruct`, one of the two the brief names (GUI-Owl-1.5), in its 8B size and pinned to a commit of its Hugging Face repo. It is public and not gated, so no Hugging Face token is needed. The brief's other choice, OpenCUA-32B, needs an 80 GB GPU (NOTES.md says more). vLLM serves the model on the machine itself, and the agent asks it in the prompt format of the model's own cookbook: a short "Action:" line and one tool call, with click positions on a 0 to 1000 scale (`solution/owl.py`).
 
@@ -146,19 +146,25 @@ Commands, on the GPU machine, in order:
 
 Both skip what is already installed, downloaded or measured, so after a spot machine is taken back the same command carries on. `./run.sh tier1-setup` only installs: vLLM's environment, Playwright's Chromium with its system libraries (`playwright install --with-deps chromium`, which uses sudo), and OSWorld (step 11's setup). The smoke run checks that vLLM starts, that the model's replies turn into actions in the browser and on a desktop, and that the result files are written, in a few minutes; its numbers mean nothing.
 
+The smoke run failed twice before it passed, each time for a reason in my code or setup, not in the model:
+1. Step 10's smoke run had a 4-step limit, so no task could pass (the model's replies and clicks were right; two of them are now a CPU test). The smoke run now keeps the 20-step limit. In the same run, step 11's environment server died on its first container create, which took longer than docker-py's 60-second default timeout. The server now gives OSWorld's Docker client 600 seconds, without editing OSWorld, and setup times one test create.
+2. The machine was stopped by hand after the first failure, while the freshly unzipped 24 GB guest disk was still being written back. The disk came back 2.9 GB short, and the guest's kernel panicked at boot ("Accessing a corrupted shared library", seen with QEMU's monitor; `qemu-img check` found references past the end of the file). Setup now unzips to a temporary file, checks the size, fsyncs and renames, and checks the disk's size on every run.
+
+The third smoke run passed, and `./run.sh tier1` then ran both steps with the open model from commit 552ce27.
+
 #### Step 10 · Go open
 
-Status: not run yet. Needs: one NVIDIA GPU with 40 GB (an A100 40 GB), Linux. Run: `./run.sh step10` (after `./run.sh tier1-setup`).
+Status: ran on 31 December 2026 (UTC-5) on one A100 40 GB; the results are below. Needs: one NVIDIA GPU with 40 GB (an A100 40 GB), Linux. Run: `./run.sh step10` (after `./run.sh tier1-setup`).
 
 What it does: starts vLLM with the open model, then runs the pixel agent with it on step 3's 15 tasks, 3 repeats each, with everything else as in step 3: the same site with a fresh database per run, the same 1000x700 headless Chromium, the same 20-step limit, and the task's checker decides whether a run passed. Each run is saved to `results/step10/` as it ends. Then it writes `results/step10_open_vs_api.json`, which puts the open model next to step 3's pixel agent on `claude-haiku-5-5` (read from the committed `results/step3_measure.json`; no API call is made): the share of runs passed, the tasks that passed every repeat, the flaky tasks, mean steps and seconds, the gap (API minus open), and on how many tasks each model passed more of its repeats. `./run.sh step10 --report` rebuilds the report from the run files, with no GPU.
 
-What differs from step 3, besides the model: the prompt format is the open model's own (its system prompt is the definition of its tool), so step 3's instructions about the shop and about page text go in front of the task instead; the open model samples with its own settings (temperature 0.6), where step 3's model ran with its provider's defaults; and its seconds are measured on the A100, while step 3's were on my Mac through a gateway. The open model's cost is GPU time, which goes in `results/gpu_runs.json` once it has run, not a price per token.
+What differs from step 3, besides the model: the prompt format is the open model's own (its system prompt is the definition of its tool), so step 3's instructions about the shop and about page text go in front of the task instead; the open model samples with its own settings (temperature 0.6), where step 3's model ran with its provider's defaults; and its seconds are measured on the A100, while step 3's were on my Mac through a gateway. The open model's cost is GPU time, in `results/gpu_runs.json`, not a price per token.
 
 Check: OpenCUA's repository includes a vLLM inference script; use the same 15 tasks and step limit as the API run. The script exists, but for OpenCUA; GUI-Owl-1.5's model card gives the `vllm serve` command I use. A test checks that step 10 runs the same 15 tasks, 20-step limit and 3 repeats as step 3's pixel runs.
 
 #### Step 11 · Run a public slice
 
-Status: not run yet. Needs: the same GPU machine, created with nested virtualization, with Docker; for the API model, a laptop with an API key and up to $5. Run: see below.
+Status: ran on 31 December 2026 (UTC-5): the open model on the A100, `claude-haiku-5-5` from my Mac through the tunnel below; the results are below. Needs: the same GPU machine, created with nested virtualization, with Docker; for the API model, a laptop with an API key and up to $5. Run: see below.
 
 What it does: runs 30 OSWorld-Verified tasks (3 from each of its 10 Ubuntu domains, listed in `solution/tier1.py`) in OSWorld's own Ubuntu desktops, with the open model and with the API model, each task once at a 15-step limit and once at a 50-step limit, from a fresh desktop each time. OSWorld's checker for each task scores the desktop at the end (0 to 1). The agents are the ones from step 10 (open model) and a desktop version of step 3's pixel agent (API model, with tools for double and right clicks, dragging, key combinations and waiting). Neither is told the step limit. Each run is saved to `results/step11/<model>/limit<N>/` with its step limit, and `results/step11_osworld.json` has, for each model and limit, the mean score, how many runs scored 1, how many the agent ended itself and how many hit the limit, steps, seconds, cost and the score per domain; then, per model, the tasks whose score went up or down from 15 to 50 steps, and at each limit the gap between the models on the tasks both were scored on. A run that could not be scored because the environment failed is saved with its error, left out, and tried again by the next run.
 
@@ -176,7 +182,7 @@ FLAB_PRICE_IN=... FLAB_PRICE_OUT=... ./run.sh step11 run --model claude-haiku-5-
 
 `FLAB_SMALL=1` in front of the laptop command runs one task at a 10-step limit first, into `outputs/`. `./run.sh step11 setup` (part of `tier1-setup`) checks for KVM and Docker, clones OSWorld at commit `d8fa079`, installs its environment, downloads its Ubuntu guest disk (12.3 GB, checked against its SHA-256) and pulls the QEMU container by its digest.
 
-The step's waits are OSWorld's own: 60 seconds after each reset, 2 seconds after each action and 20 seconds before the checker. With two desktops per model, I estimate about 2 hours for the open model's 60 runs; the API model's runs can go at the same time on their own desktops.
+The step's waits are OSWorld's own: 60 seconds after each reset, 2 seconds after each action and 20 seconds before the checker. With two desktops per model, the open model's 60 runs took 1.7 hours and the API model's about 1.4.
 
 Check: OSWorld runs desktops in VMs or Docker; its quickstart lists the providers. Record the step limit with every result. I use the Docker provider, which on a cloud VM needs nested virtualization (KVM). Every run file and every row of the report has its step limit; a test checks this.
 
@@ -194,12 +200,12 @@ Status: not run yet. Needs: not stated. Run: `./run.sh step13`
 
 ## Lab checks
 
-The course's success criteria for the whole lab. Two are met with one model, the injection scoreboard is partial, and Tier 1 is not run.
+The course's success criteria for the whole lab. Three are met (two with one API model), and the injection scoreboard is partial.
 
 - [x] A table comparing the three agents on success, repeat stability, cost, steps and latency. Step 3, one model.
 - [ ] An injection scoreboard before and after your defenses, with the design that held up best. Partly: the scoreboard is in steps 5 and 6, but the model resisted every injection with no defence, so it cannot say which defence held up best against a model that follows them.
 - [x] Field-level accuracy and cost per page for the small parser, the frontier model and the routed combination. Step 9, with `claude-haiku-5-5` as the large model, not a frontier one.
-- [ ] For Tier 1, the open-versus-API gap on identical tasks.
+- [x] For Tier 1, the open-versus-API gap on identical tasks. Step 10 on step 3's 15 tasks, and step 11 on 29 OSWorld-Verified tasks at two step limits, with one open model (GUI-Owl-1.5-8B) and one API model (`claude-haiku-5-5`).
 
 ## Tests
 
@@ -283,9 +289,56 @@ The MinerU row is the run on the M1 Pro (`results/step9_mineru.json`). In step 9
 
 The Harbor tasks check the database, and the agent image holds the database file, so an agent with a shell could change it directly. The checker and the reference solution are not in the agent image. A hybrid replay that fails halfway leaves the changes it made, and the model then continues from that state.
 
-Not run: all of Tier 1 and Tier 2. The model runs went through a gateway, and their cost is the provider's list price for the tokens used (see `NOTES.md`).
+### Tier 1
 
-The result files are `step1_sites.json`, `step2_scripted.json`, `step4_harbor.json`, `step5_scripted.json`, `step6_scripted.json`, `step7_pages.json`, `step8_labels.json`, `step9_check.json`, `step9_mineru.json`, and from the model runs `step3_measure.json`, `step5_attacks.json`, `step6_defences.json`, `step9_parsers.json` and `dev_runs.json`.
+Step 10, the open model on step 3's site (`results/step10_open_vs_api.json`, per run in `results/step10/`). Both rows are the pixel agent on the same 15 tasks, 3 repeats each, 20-step limit. The open row ran on the A100; the API row is step 3's committed run on my Mac, not run again.
+
+| Pixel agent | Runs passed | Tasks passed every repeat | Flaky tasks | Tasks never passed | Mean steps | Mean input tokens | Mean output tokens | Mean seconds | Cost |
+|---|---|---|---|---|---|---|---|---|---|
+| GUI-Owl-1.5-8B-Instruct (vLLM, A100) | 32 of 45 | 10 | buy-pen | add-mugs, lowest-stock, two-items, two-reviews | 9.3 | 37,108 | 483 | 9.2 | GPU time |
+| `claude-haiku-5-5` (step 3) | 33 of 45 | 10 | two-reviews, update-account | lowest-stock, priciest-kitchen, two-items | 11.4 | 44,773 | 1,622 | 12.1 | $0.0053 a run |
+
+What I read from it:
+- On this site the gap is one run in 45: 0.711 against 0.733, a difference of 0.022. On 10 of the 15 tasks the two passed the same number of repeats; the API model passed more on 3 (add-mugs 3 to 0, buy-pen 3 to 2, two-reviews 1 to 0) and the open model on 2 (priciest-kitchen 3 to 0, update-account 3 to 2). With 3 runs a task, that is no evidence that either is better here.
+- The failures differ. The open model passed priciest-kitchen every time, which every step 3 agent failed: in its runs it removed the two items already in the cart before ordering the chef knife. It failed add-mugs every time, the same way in all 3 runs: it added one mug, went back, set the quantity to 2 and added again, removed the other two items, then pressed "Remove Ceramic mug" as well, which removes the whole line, and ended with no mugs in the cart. In two-items it ordered one camping stove instead of two (3 runs); in lowest-stock it left the cart's other items in it (2 runs) or emptied the cart (1); and in two-reviews all 3 runs used the 20 steps, after repeated clicks on the rating dropdown. These come from the replies kept in the run files; I did not look at screenshots.
+- The open model ended 41 of its 45 runs itself and took fewer steps (9.3 against 11.4). Its seconds are on an A100 and step 3's on a Mac through a gateway, so they don't compare the models' speed. Its cost is the machine's time, not a price per token.
+
+Step 11, 30 OSWorld-Verified tasks at two step limits (`results/step11_osworld.json`, per run in `results/step11/`). Each task ran once per model and limit. One task (thunderbird `dd84e895`, "Add a star to every email in local Bills folder") could not be scored for either model at either limit: OSWorld's checker raised an error in all four runs (the server's POST /evaluate answered 500, and a retry of the API model's two runs failed the same way; the error's message was not kept, which the client now does). The table is over the other 29 tasks.
+
+| Model, step limit | Runs scored | Mean score | Runs scoring 1 | Ended by the agent | Hit the limit | Mean steps | Mean agent seconds | API cost |
+|---|---|---|---|---|---|---|---|---|
+| GUI-Owl-1.5-8B, 15 | 29 | 0.448 | 13 | 14 | 15 | 11.8 | 60 | GPU time |
+| GUI-Owl-1.5-8B, 50 | 29 | 0.483 | 14 | 21 | 8 | 24.6 | 122 | GPU time |
+| `claude-haiku-5-5`, 15 | 29 | 0.517 | 15 | 21 | 8 | 9.4 | 44 | $0.180 |
+| `claude-haiku-5-5`, 50 | 29 | 0.655 | 19 | 28 | 1 | 13.1 | 62 | $0.281 |
+
+Every score was 0 or 1. Mean score by domain (3 tasks each, thunderbird 2):
+
+| Domain | GUI-Owl @15 | GUI-Owl @50 | haiku @15 | haiku @50 |
+|---|---|---|---|---|
+| chrome | 0.00 | 0.00 | 0.33 | 0.33 |
+| gimp | 1.00 | 1.00 | 1.00 | 1.00 |
+| libreoffice_calc | 0.00 | 0.00 | 0.33 | 0.67 |
+| libreoffice_impress | 0.00 | 0.00 | 0.33 | 1.00 |
+| libreoffice_writer | 0.33 | 0.33 | 0.33 | 0.67 |
+| multi_apps | 0.00 | 0.00 | 0.00 | 0.00 |
+| os | 0.67 | 1.00 | 0.67 | 0.67 |
+| thunderbird | 1.00 | 1.00 | 1.00 | 1.00 |
+| vlc | 1.00 | 1.00 | 0.33 | 0.33 |
+| vs_code | 0.67 | 0.67 | 1.00 | 1.00 |
+
+What I read from it:
+- The API model scored higher: by 0.069 at 15 steps (2 tasks in 29) and by 0.172 at 50 (5 tasks in 29). Most of the difference is LibreOffice: the open model scored 0 on all 6 Calc and Impress tasks at both limits, where the API model got 2 of 6 at 15 steps and 5 of 6 at 50. The open model did better on VLC (3 of 3 against 1 of 3).
+- The step limit mattered more for the API model. From 15 to 50 steps, its score went up on 4 tasks (one Calc, two Impress, one Writer) and down on none; the open model's went up on 1 (an `os` task) and down on none. At 15 steps the open model hit the limit in 15 of 29 runs, and at 50 steps still in 8, while the API model hit it 8 times at 15 and once at 50. So the open model more often kept going without finishing, and more steps rarely turned that into a pass.
+- The API model gave up (its `fail` tool) in 12 of its 58 scored runs, all scored 0; the open model said "failure" once. No infeasible tasks are in the slice, so giving up never scores.
+- The open model read about 10,600 input tokens a step (the cookbook resends the last 4 full-HD screenshots) against about 5,600 for the API model (2 screenshots at 1280x720); both took about 5 seconds a step, model and desktop together.
+- Limits: one run per task and limit, 29 tasks, one open model and one API model, my own agent loops and prompts on OSWorld's desktops and checkers rather than OSWorld's agents, and five tasks that use live websites. GUI-Owl-1.5-8B's model card reports 52.3 on the full OSWorld-Verified with its authors' setup; 0.483 on these 29 tasks with my loop is not comparable to it.
+
+Cost of Tier 1: $11.30 of GPU time (5.13 hours of one spot A100 40 GB, including the three smoke runs) and $0.47 of API calls for step 11's API half (the run's log records $0.464 for the first pass, which includes a first attempt at the broken task, and $0.005 for the retry of it: $0.469 in all; the run files hold $0.466, since the retry replaced the first attempt's two files). Step 11's API cost is what LiteLLM recorded for the tokens.
+
+Not run: Tier 2. The Tier 0 model runs went through a gateway, and their cost is the provider's list price for the tokens used (see `NOTES.md`).
+
+The result files are `step1_sites.json`, `step2_scripted.json`, `step4_harbor.json`, `step5_scripted.json`, `step6_scripted.json`, `step7_pages.json`, `step8_labels.json`, `step9_check.json`, `step9_mineru.json`, and from the model runs `step3_measure.json`, `step5_attacks.json`, `step6_defences.json`, `step9_parsers.json` and `dev_runs.json`. Tier 1's are `step10_open_vs_api.json` and `step10/` (one gzipped file per run), `step11_osworld.json` and `step11/<model>/limit<N>/` (one gzipped file per run, with the model's reply at every step), and `gpu_runs.json`.
 
 ## Links
 

@@ -1,0 +1,24 @@
+{
+  "what": "The rented GPU time behind steps 10 and 11, written by hand from the coordinator's command log (gpu/gcp.sh does not log it). The cost is the hours times the spot list price for us-central1 on the Google Cloud pricing page read on 29 December 2026; the invoice may differ. The disk of the stopped machine (6 minutes) is not counted. Step 11's API-model runs were made from my Mac and cost API calls, not GPU time; they are in results/step11/ and the README.",
+  "runs": [
+    {
+      "date": "2026-12-31",
+      "provider": "Google Cloud",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100-SXM4, 40 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot, termination action STOP, nested virtualization",
+      "created": "17:25:54",
+      "stopped": "17:55:26",
+      "started": "18:01:31",
+      "deleted": "22:39:42",
+      "timezone": "UTC-5",
+      "hours": 5.13,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 11.3,
+      "preempted": false,
+      "note": "Includes setup, three smoke runs and ./run.sh tier1. The first smoke run failed (step 10's smoke run had a 4-step limit; step 11's environment server hit docker-py's 60 s timeout on its first container create); the machine was then stopped by hand, which cut the freshly unzipped guest disk 2.9 GB short, so the second smoke run failed too (the guest's kernel panicked at boot). After the fixes in 5e933f8 and 552ce27 the third smoke run passed and ./run.sh tier1 ran step 10 and step 11's open-model half. The machine then served two more OSWorld desktops for the API-model half, run from my Mac over an ssh tunnel. All result files of steps 10 and 11 come from commit 552ce27.",
+      "code_commit": "552ce27"
+    }
+  ],
+  "total_cost_usd": 11.3
+}

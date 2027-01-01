@@ -1,7 +1,9 @@
 """Step 11: 30 OSWorld-Verified tasks in OSWorld's own desktops, with the open and the API model,
 at two step limits.
 
-Status: not run yet. Needs a Linux machine with KVM (on Google Cloud, a VM created with nested
+Status: ran on 31 December 2026 (UTC-5): the open model on one A100 40 GB, claude-haiku-5-5 from
+my Mac through the tunnel (results/step11/ and results/step11_osworld.json). Needs a Linux
+machine with KVM (on Google Cloud, a VM created with nested
 virtualization), Docker, and for the open model one NVIDIA GPU with 40 GB. The API model's runs
 are made from a laptop, through an ssh tunnel to the same desktops.
 

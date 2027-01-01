@@ -23,6 +23,7 @@ On the desktop each action becomes one line of pyautogui code, which is what OSW
 from __future__ import annotations
 
 import base64
+import json
 import re
 import time
 from dataclasses import dataclass, field
@@ -156,6 +157,11 @@ class BrowserScreen:
         return "ok"
 
 
+class EnvError(OSError):
+    """The environment server answered with an error (an OSError, so the agent loop passes it
+    on as an environment failure rather than a failed action)."""
+
+
 class OSWorldScreen:
     """One lane of the OSWorld environment server (osworld_server.py) as a screen. Step 11 uses
     it, from the GPU machine for the open model and through an ssh tunnel from a laptop for the
@@ -167,9 +173,20 @@ class OSWorldScreen:
         self._png = b""
 
     def _post(self, path: str, payload: dict, timeout: float) -> dict:
+        """POST to the server. An error answer raises EnvError with the server's message, which
+        the first run lost (its result files say only "HTTP Error 500")."""
+        import urllib.error
+
         from .serve import post_json
 
-        return post_json(self.base_url + path, payload, timeout)
+        try:
+            return post_json(self.base_url + path, payload, timeout)
+        except urllib.error.HTTPError as err:
+            try:
+                detail = json.loads(err.read()).get("error", "")
+            except (ValueError, OSError):
+                detail = ""
+            raise EnvError(f"{path}: HTTP {err.code}: {detail}") from err
 
     def _keep(self, answer: dict) -> None:
         self._png = base64.b64decode(answer["screenshot"])

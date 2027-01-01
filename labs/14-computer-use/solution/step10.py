@@ -1,7 +1,8 @@
 """Step 10: the pixel agent with an open model, on the same 15 tasks, against step 3's API run.
 
-Status: not run yet. Needs one NVIDIA GPU with 40 GB (an A100 40 GB) on Linux, with Playwright's
-Chromium installed (`./run.sh tier1-setup` does both).
+Status: ran on 31 December 2026 (UTC-5) on one A100 40 GB (results/step10/ and
+results/step10_open_vs_api.json). Needs one NVIDIA GPU with 40 GB (an A100 40 GB) on Linux, with
+Playwright's Chromium installed (`./run.sh tier1-setup` does both).
 
     ./run.sh step10                    starts vLLM, runs 15 tasks x 3 repeats, writes the report
     ./run.sh step10 --server-url URL   uses a vLLM server that is already running

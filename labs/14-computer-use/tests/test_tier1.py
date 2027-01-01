@@ -439,7 +439,7 @@ def test_the_environment_server_and_client_speak_the_same_protocol(monkeypatch):
         screen.finish("success")
         assert desk.actions == ["pyautogui.hotkey('ctrl', 's')", "DONE"]
         assert screen.evaluate() == 1.0
-        with pytest.raises(OSError):  # a server error reaches the client as an error
+        with pytest.raises(OSError, match="unknown path /nowhere"):  # with the server's message
             screen._post("/nowhere", {}, timeout=5)
     finally:
         httpd.shutdown()
