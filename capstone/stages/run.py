@@ -124,7 +124,9 @@ def build_suites(mode: c.Mode, s: dict) -> dict:
         rec = c.run_driver(
             mode, "suite_tb", "11-harness", "lab11_run.py", {"action": "tb_subset", "n": n}
         )
-        out["terminal_bench"] = {"path": rec["result"]["path"], "tasks": rec["result"]["tasks"]}
+        # Records hold paths relative to the repository (common.shown); Harbor runs elsewhere.
+        path = c.ROOT.parent / rec["result"]["path"]
+        out["terminal_bench"] = {"path": str(path), "tasks": rec["result"]["tasks"]}
     return out
 
 
