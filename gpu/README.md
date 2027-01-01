@@ -1,6 +1,6 @@
 # Running the GPU tiers
 
-Tier 1 and Tier 2 of most labs need an NVIDIA GPU. I rent one on Google Cloud for each lab, run its GPU steps, copy the results back and delete the machine. `gpu/gcp.sh` does each of those, with the `gcloud` command-line tool; another cloud works the same way if you replace those commands.
+Tier 1 and Tier 2 of most labs, and the capstone's full run, need an NVIDIA GPU. I rent one on Google Cloud for each lab, run its GPU steps, copy the results back and delete the machine. `gpu/gcp.sh` does each of those, with the `gcloud` command-line tool; another cloud works the same way if you replace those commands.
 
 ## How a lab's GPU steps run
 
@@ -96,9 +96,10 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 19 Continual | one H100 | about 15 GPU-hours | ran on one L4: 4.87 machine-hours over two runs, $2.49 |
 | 20 Interpretability | one GPU | about 8 GPU-hours | ran on L4s: 1.95 machine-hours on two machines, $1.00 |
 | 21 Safety | one GPU | 3 to 4 h | ran on L4s, two machines: 3.0 machine-hours with a reclaimed spot VM and a failed attempt, $2.42 |
+| Capstone | one H100 80 GB, with Docker | 40 to 60 GPU-hours | ran on one H100 on 1 January 2027, all four stages: 5.41 machine-hours with setup and three failed starts, $35.68 (`capstone/results/gpu_runs.json`; `gpu/gcp.sh run NAME capstone STAGE`), plus $1.39 of API calls for the baseline |
 
 Labs 11, 12 and 13 need API credit for Tier 1, not a GPU, except lab 11's step 9 (the model swap), which needs lab 10's vLLM server on one H100 and is not written.
 
 ## What the GPU runs cost
 
-Each lab's `results/gpu_runs.json` records its machines, hours and cost. Adding up their runs gives at most 63.71 machine-hours and at most $195.03 for the 18 labs whose Tier 1 ran on a rented GPU (labs 01 to 10 and 14 to 21). Lab 17's share (at most 7.10 hours and $8.62) is an upper bound, because one of its machines was found stopped with no recorded stop time; that is why both totals are upper bounds. The largest shares are lab 10 ($52.40), lab 04 ($27.38), lab 07 ($20.35) and lab 06 ($18.02). These are the hours times the list prices above (lab 09's $1.20 an hour is worked out from the list, not read from it), not the invoice: the disks of stopped machines and lab 04's snapshot are not counted. Lab 14's share is 5.13 hours and $11.30; its step 11 API calls ($0.47) are not GPU time and are not in this total.
+Each lab's `results/gpu_runs.json` records its machines, hours and cost, and `capstone/results/gpu_runs.json` the capstone's. Adding up their runs gives at most 69.12 machine-hours and at most $230.71: at most 63.71 hours and $195.03 for the 18 labs whose Tier 1 ran on a rented GPU (labs 01 to 10 and 14 to 21), and 5.41 hours and $35.68 for the capstone's full run. Lab 17's share (at most 7.10 hours and $8.62) is an upper bound, because one of its machines was found stopped with no recorded stop time; that is why the totals are upper bounds. The largest shares are lab 10 ($52.40), the capstone ($35.68), lab 04 ($27.38), lab 07 ($20.35) and lab 06 ($18.02). These are the hours times the list prices above (lab 09's $1.20 an hour is worked out from the list, not read from it), not the invoice: the disks of stopped machines and lab 04's snapshot are not counted. Lab 14's share is 5.13 hours and $11.30; its step 11 API calls ($0.47) are not GPU time and are not in this total, and neither are the capstone's API calls ($1.39).
