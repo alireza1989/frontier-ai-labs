@@ -274,13 +274,19 @@ def run_unit(name: str, kind: str, model, tok, setting: str, batch: int) -> None
             "records": records,
         },
     )
-    with open(path, "rb") as f, gzip.open(str(path) + ".gz", "wb", compresslevel=9, mtime=0) as g:
-        g.write(f.read())
-    path.unlink()
+    gzip_file(path)
     print(
         f"{name} {setting} bs{batch}: accuracy {summary['accuracy']:.3f}, "
         f"{summary['tokens_per_second']:.1f} tok/s"
     )
+
+
+def gzip_file(path: Path) -> None:
+    """Replace `path` with `path`.gz, as `gzip -9 -n` would (no name or time in the header)."""
+    with open(path, "rb") as f, open(str(path) + ".gz", "wb") as out:
+        with gzip.GzipFile(filename="", mode="wb", compresslevel=9, fileobj=out, mtime=0) as g:
+            g.write(f.read())
+    path.unlink()
 
 
 def models_to_eval() -> list[tuple[str, str, Path | None, bool]]:
