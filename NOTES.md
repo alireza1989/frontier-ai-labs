@@ -808,7 +808,7 @@ A review of the pull request found three things in the run stage's code, fixed a
 
 ### Tier 2: budget and order (2027-01-02)
 
-On 1 January 2027 the user asked me to run every lab's Tier 2 and to make the decisions. Tier 1 and the capstone had used $258.20 of rented GPU time against a target of $1,500 and a hard cap of $2,000, so I gave Tier 2 per-lab caps adding up to about $1,150 and a rule to start nothing new once the Tier 2 spend passes $1,200. API calls for Tier 2 are capped at $40 in all.
+On 1 January 2027 I decided to run every lab's Tier 2, and left the choices to a language model working for me under the rules below. Tier 1 and the capstone had used $258.20 of rented GPU time against a target of $1,500 and a hard cap of $2,000, so Tier 2 got per-lab caps adding up to about $1,150 and a rule to start nothing new once the Tier 2 spend passes $1,200. API calls for Tier 2 are capped at $40 in all.
 
 - The project's H100 quota is 8 GPUs in us-central1. The labs that need a whole 8-GPU node (03, 05, 06) and lab 01 run one at a time on H100s; every other lab's Tier 2 uses A100s or L4s, whose quota is separate.
 - Google Cloud's smallest B200 machine has 8 GPUs and the project has no B200 quota, so lab 01's Tier 2 runs on an H100 instead of the brief's single B200.
