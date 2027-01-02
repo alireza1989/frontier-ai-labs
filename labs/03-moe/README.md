@@ -10,7 +10,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 - Tier 0 (steps 1 to 3) is written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026, in about 29 minutes for the three steps, not counting the first download of OLMoE. Every check passed. Steps 2 and 3 used OLMoE-1B-7B-0924 instead of the brief's Qwen3-30B-A3B, which needs a Mac with 32 GB or more.
 - Tier 1 (steps 4 to 7) ran on 31 December 2026 on one rented H100 80 GB, in 0.94 machine-hours over three attempts (two stopped on missing build tools), about $6.21. Every check passed. Steps 4 and 5 used the brief's Qwen3 models (in FP8), step 6 Qwen3-30B-A3B in llama.cpp's 4-bit format, and step 7 OLMoE-1B-7B-0924 again.
-- Tier 2 ran on 2 January 2027 on one rented node of 8 H100s, in 0.80 machine-hours, about $42.15, after a dry run on two L4s (about $0.29). It serves MiniMax-M2.7 (230 GB in FP8) instead of the brief's MiniMax M3, which has no FP8 checkpoint of that size (see Tier 2). Under expert parallelism with a dispatch and a combine, communication took 18.6% of a decode step at 64 concurrent requests.
+- Tier 2 ran on 2 January 2027 on one rented node of 8 H100s, in 0.80 machine-hours, about $42.15, after a dry run on two L4s (about $0.34). It serves MiniMax-M2.7 (230 GB in FP8) instead of the brief's MiniMax M3, which has no FP8 checkpoint of that size (see Tier 2). Under expert parallelism with a dispatch and a combine, communication took 18.6% of a decode step at 64 concurrent requests.
 
 ## Hardware
 
@@ -425,7 +425,7 @@ What it leaves out: one model (OLMoE, not the brief's Qwen3-30B-A3B), and routin
 
 #### Stretch · Tensor against expert parallelism
 
-Status: ran on 2 January 2027 on one rented node of 8 H100 80 GB (Google Cloud `a3-highgpu-8g`, spot, us-central1-a, NVLink between every pair of GPUs): 0.80 machine-hours, about $42.15 at $52.70 an hour, after a dry run on two L4s (`g2-standard-24`, 0.29 hours, about $0.29) (`results/gpu_runs.json`). Every check passed. Needs: 8 NVIDIA GPUs of 80 GB on one Linux machine, room for the 230 GB model (in RAM or on disk), the CUDA toolkit (`nvcc`) and Nsight Systems. Run: `./run.sh tier2 --download`, then `./run.sh tier2`; `./run.sh tier2 --plan` and `--reanalyze` work on a laptop
+Status: ran on 2 January 2027 on one rented node of 8 H100 80 GB (Google Cloud `a3-highgpu-8g`, spot, us-central1-a, NVLink between every pair of GPUs): 0.80 machine-hours, about $42.15 at $52.70 an hour, after a dry run on two L4s (`g2-standard-24`, 0.29 hours, about $0.34) (`results/gpu_runs.json`). Every check passed. Needs: 8 NVIDIA GPUs of 80 GB on one Linux machine, room for the 230 GB model (in RAM or on disk), the CUDA toolkit (`nvcc`) and Nsight Systems. Run: `./run.sh tier2 --download`, then `./run.sh tier2`; `./run.sh tier2 --plan` and `--reanalyze` work on a laptop
 
 Check: The brief gives no check line for Tier 2; its success criterion is being able to say what fraction of a decode step is communication under expert parallelism. The step checks that every request got exactly the tokens it asked for, that the traced steps were all decode steps with the whole profiled batch, and that the traced step is within 15% of the time per output token measured without the profiler.
 
