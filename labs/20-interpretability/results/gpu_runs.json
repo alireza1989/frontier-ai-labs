@@ -68,12 +68,12 @@
       "provisioning": "spot",
       "created": "04:32",
       "stopped": "05:28",
-      "deleted": null,
+      "deleted": "12:26",
       "timezone": "UTC",
       "hours": 0.929,
       "price_per_hour_usd": 0.51,
       "cost_usd": 0.47,
-      "note": "step 11, second try, with 60 million training tokens to shorten the time a preemption could cost (50 minutes of training). The gcloud login expired during the run, so the results were copied with plain ssh and the machine was shut down from inside at 05:28 UTC (\"stopped\"); the hours and cost run to that stop. Its 200 GB disk is billed until the machine is deleted, which needs a new gcloud login."
+      "note": "step 11, second try, with 60 million training tokens to shorten the time a preemption could cost (50 minutes of training). The gcloud login expired during the run, so the results were copied with plain ssh and the machine was shut down from inside at 05:28 UTC (\"stopped\"); the hours and cost run to that stop. Its 200 GB disk was billed until the machine was deleted at 12:26 UTC, after a new gcloud login; that disk charge is not counted."
     }
   ],
   "total_cost_usd": 5.7,

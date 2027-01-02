@@ -24,6 +24,7 @@
       "provisioning": "spot, termination action STOP",
       "tier": 2,
       "name": "lab16t2a",
+      "deleted": "12:26:40",
       "intervals_utc": [
         "03:51:46-04:01:37",
         "04:12:29-09:51:38"
@@ -33,7 +34,7 @@
       "price_per_hour_usd": 8.816,
       "cost_usd": 51.28,
       "step": "step 10",
-      "note": "Google stopped the spot machine at 04:01:37, while the first starts were failing (a relative path, then pyarrow's NumPy requirement); I started it again at 04:12:29. Then a 16-step probe, which ran out of memory in d1's sampler until the sampler ran under no_grad and failed once on Python 3.12's random.seed, the 1,472-step run resumed from the probe's checkpoint (04:28 to about 09:35), d1's evaluation of LLaDA and of the last checkpoint, and the report. The machine was powered off from inside at 09:51:38, because my gcloud login had expired (see NOTES.md); its disk is not counted.",
+      "note": "Google stopped the spot machine at 04:01:37, while the first starts were failing (a relative path, then pyarrow's NumPy requirement); I started it again at 04:12:29. Then a 16-step probe, which ran out of memory in d1's sampler until the sampler ran under no_grad and failed once on Python 3.12's random.seed, the 1,472-step run resumed from the probe's checkpoint (04:28 to about 09:35), d1's evaluation of LLaDA and of the last checkpoint, and the report. The machine was powered off from inside at 09:51:38, because my gcloud login had expired (see NOTES.md); its disk's charge until the machine was deleted at 12:26:40 UTC, once gcloud's login worked again, is not counted.",
       "code_commit": "55d5d5d"
     },
     {
@@ -44,6 +45,7 @@
       "provisioning": "spot, termination action STOP",
       "tier": 2,
       "name": "lab16t2b",
+      "deleted": "12:26:40",
       "intervals_utc": [
         "03:52:16-09:57:30"
       ],
@@ -52,7 +54,7 @@
       "price_per_hour_usd": 2.204,
       "cost_usd": 13.42,
       "step": "step 11",
-      "note": "Setup, the training data, the block-diffusion fine-tune (4.31 hours of steps, ending at about 08:35), then the evaluations of Qwen2.5-1.5B-Instruct, NVIDIA's Fast_dLLM_v2_1.5B and my checkpoints (about 08:45 to 09:57; a waiting script that matched its own command line held the start for about 10 minutes). Powered off from inside at 09:57:30; its disk is not counted.",
+      "note": "Setup, the training data, the block-diffusion fine-tune (4.31 hours of steps, ending at about 08:35), then the evaluations of Qwen2.5-1.5B-Instruct, NVIDIA's Fast_dLLM_v2_1.5B and my checkpoints (about 08:45 to 09:57; a waiting script that matched its own command line held the start for about 10 minutes). Powered off from inside at 09:57:30; its disk's charge until the machine was deleted at 12:26:40 UTC, once gcloud's login worked again, is not counted.",
       "code_commit": "88210e6 (data and training), 5d786d8 (evaluations). step11_train_bd.json records 5d786d8, because the evaluation code was copied to the machine while the training ran; the training process had loaded 88210e6."
     },
     {
@@ -63,6 +65,7 @@
       "provisioning": "spot, termination action STOP",
       "tier": 2,
       "name": "lab16t2c",
+      "deleted": "12:26:40",
       "intervals_utc": [
         "04:28:46-06:36:09"
       ],
@@ -71,7 +74,7 @@
       "price_per_hour_usd": 2.204,
       "cost_usd": 4.68,
       "step": "step 11, AR control",
-      "note": "Setup, the same training data, the AR control's fine-tune and its evaluations (one evaluation failed on gzip.open's missing mtime argument and was run again after the fix). Powered off from inside at 06:36:09; its disk is not counted.",
+      "note": "Setup, the same training data, the AR control's fine-tune and its evaluations (one evaluation failed on gzip.open's missing mtime argument and was run again after the fix). Powered off from inside at 06:36:09; its disk's charge until the machine was deleted at 12:26:40 UTC, once gcloud's login worked again, is not counted.",
       "code_commit": "9144214 (data and training), 5d786d8 (evaluations)"
     }
   ],
