@@ -296,11 +296,16 @@ def models_to_eval() -> list[tuple[str, str, Path | None, bool]]:
     return out
 
 
-def evaluate() -> None:
+def evaluate(only: str | None) -> None:
+    """Every model and setting without a result file; `only` (a comma-separated list of name
+    prefixes) limits it, so two machines can share the work."""
     import torch
 
     tok = bd.tokenizer()
+    prefixes = tuple(only.split(",")) if only else ("",)
     for name, kind, weights, main in models_to_eval():
+        if not name.startswith(prefixes):
+            continue
         if kind == "ar":
             settings = ["greedy"]
         else:
@@ -453,6 +458,9 @@ def main() -> None:
     p.add_argument("--tokens", type=int, default=40_000_000, help="training tokens (rows of 2,048)")
     p.add_argument("--batch", type=int, default=32, help="rows of 2,048 tokens per optimizer step")
     p.add_argument("--lr", type=float, default=2e-5, help="the paper's rate for the 1.5B model")
+    p.add_argument(
+        "--only", help="eval: only models whose names start with these (comma-separated)"
+    )
     a = p.parse_args()
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
     if a.stage in ("all", "data"):
@@ -460,7 +468,7 @@ def main() -> None:
     if a.stage in ("all", "train"):
         train(a.objective, a.batch, a.lr)
     if a.stage in ("all", "eval"):
-        evaluate()
+        evaluate(a.only)
     if a.stage in ("all", "report"):
         report()
 
