@@ -30,6 +30,11 @@ MODULES = [
     "step6",
     "step7",
     "step8",
+    "d1",
+    "d1_train",
+    "step10",
+    "blockdiff",
+    "step11",
 ]
 
 

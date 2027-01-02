@@ -1,0 +1,27 @@
+[project]
+name = "lab-16-diffusion-lm-tier2-fdv2"
+version = "0.1.0"
+description = "Lab 16, Tier 2 step 11: Fast-dLLM v2's block-diffusion recipe on Qwen2.5-1.5B-Instruct"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "flab",
+    # Fast-dLLM v2's model code (modeling.py in Efficient-Large-Model/Fast_dLLM_v2_1.5B) was
+    # written for transformers 4.53.1 (its config.json and v2/requirements.txt), and trains with
+    # torch's flex_attention. torch 2.7.1 was the release when transformers 4.53.1 came out.
+    "torch==2.7.1",
+    "transformers==4.53.1",
+    "einops==0.8.1",
+    "safetensors==0.5.3",
+    "numpy==2.2.6",
+    # GSM8K's test file is parquet (gsm8k.py)
+    "pyarrow==20.0.0",
+    "matplotlib==3.10.3",
+]
+
+[tool.uv]
+package = false
+# Linux only: the CUDA build of torch.
+environments = ["sys_platform == 'linux'"]
+
+[tool.uv.sources]
+flab = { path = "../../../common", editable = true }
