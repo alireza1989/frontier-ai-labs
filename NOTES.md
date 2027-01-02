@@ -806,6 +806,32 @@ A review of the pull request found three things in the run stage's code, fixed a
 - No result file recorded the API model's id or the base model's revision; `run.json` named the models only as api, base and trained. The stage now writes them under `models`, and the driver writes the Harbor model name with each job list.
 - The Terminal-Bench path from a record could start with `~` (`common.shown`), which joining it to the repository root would break. It is expanded first now. It did not happen in this run.
 
+### Tier 2: budget and order (2027-01-02)
+
+On 1 January 2027 the user asked me to run every lab's Tier 2 and to make the decisions. Tier 1 and the capstone had used $258.20 of rented GPU time against a target of $1,500 and a hard cap of $2,000, so I gave Tier 2 per-lab caps adding up to about $1,150 and a rule to start nothing new once the Tier 2 spend passes $1,200. API calls for Tier 2 are capped at $40 in all.
+
+- The project's H100 quota is 8 GPUs in us-central1. The labs that need a whole 8-GPU node (03, 05, 06) and lab 01 run one at a time on H100s; every other lab's Tier 2 uses A100s or L4s, whose quota is separate.
+- Google Cloud's smallest B200 machine has 8 GPUs and the project has no B200 quota, so lab 01's Tier 2 runs on an H100 instead of the brief's single B200.
+- Two steps ask for a day on an 8-GPU node (lab 09's step 12 and lab 17's step 9). At $52.70 an hour that is over $1,200 each, the whole Tier 2 budget, so each lab does them scaled down or not at all and says so.
+- Lab 16's step 9 (Mercury 2's API) needs an Inception Labs key, which I don't have.
+- Each lab's Tier 2 was written and run by a language model working from the brief, under the same rules as the rest of the repo. The choices a person would make (models, sizes, how far to scale a step down) were made by it, and each lab's entry below gives them.
+
+### Lab 03 Tier 2: MiniMax-M2.7 instead of MiniMax M3, in vLLM 0.36.0 (2027-01-02)
+
+The brief suggests MiniMax M3 "in FP8 (about 230 GB, fits in 8x80 GB)". On the Hub on 1 January 2027, MiniMaxAI/MiniMax-M3 (commit 8f11016) is a 427B-parameter vision-language MoE, 854 GB in bfloat16. Its only 8-bit checkpoint, MiniMaxAI/MiniMax-M3-MXFP8 (d2be410), is 444 GB of MXFP8, a format the H100 has no tensor cores for. vLLM 0.36.0 registers the model, but its own recipe (recipes/models/MiniMaxAI/MiniMax-M3.yaml at v0.36.0) does not list the H100 as verified, caps the 8xH100 context at 128K, and says M3 support "hasn't shipped in a stable wheel". 230 GB is the size of MiniMax's M2 series. Tier 2 uses MiniMaxAI/MiniMax-M2.7 (0a65367): 229.5B parameters, about 10B per token, 62 layers of 256 experts with 8 per token, block FP8 (128 x 128), 230.1 GB. vLLM's recipe lists the H100 as verified for it. transformers 5.27.1 has `minimax_m2` built in, so no `--trust-remote-code`.
+
+- vLLM, not SGLang: Tier 2 reuses lab 03's `tier1/` environment (vLLM 0.36.0) unchanged.
+- vLLM's M2.7 recipe says pure TP8 fails (1536/8 = 192 is not a multiple of the 128 block). At v0.36.0 that is out of date: `refine_fp8_moe_block_shape` in vllm/model_executor/layers/fused_moe/oracle/fp8.py refines the scales to 64 x 64 and uses the Triton MoE kernel. The H100 log said "FP8 MoE block scales refined from [128, 128] to [64, 64]", and tp8 served. The expert-parallel layouts used FlashInferExperts, so the layouts differ in expert kernel too.
+- With `--enable-expert-parallel` and one data-parallel rank, no all2all kernels run (`use_all2all_kernels` needs dp > 1, fused_moe/config.py); the combine is the TP all-reduce. With `--data-parallel-size 8 --enable-expert-parallel` on an H100 node the backend is `allgather_reducescatter` (`_resolve_all2all_backend` in vllm/config/parallel.py), so dispatch is an NCCL all-gather and combine an NCCL reduce-scatter. DeepEP is not installed or used.
+- Trace: `--profiler-config '{"profiler": "cuda"}'` and nsys `--capture-range=cudaProfilerApi --capture-range-end repeat --trace-fork-before-exec=true --cuda-graph-trace=node`, as in vLLM's docs/contributing/profiling.md at v0.36.0. vLLM's workers put an NVTX range `execute_context_..._generation_...` around each step. nsys 2026.5.2 named the report `<name>.1.nsys-rep`.
+- A pitfall in nsys's SQLite export: correlation ids are per process, so joining kernels to launch calls by id alone mixes up the workers (the dry run counted about 8% too many steps). `read_trace` also matches the process (top bits of globalPid/globalTid).
+- MiniMax normalises q and k over all heads, so under TP vLLM all-reduces the sums of squares (`minimax_reduce_qk_rms_kernel_lamport_float4`) after the qkv projection. By position it looked like the previous layer's combine, so the classifier counts any communication kernel with "qk" in its name as attention's.
+- In tp8 and tp8-ep the fused FlashInfer all-reduce kernels (`twoshotAllreduceKernel`, `rmsNormLamport`) overlap other kernels for most of their time, so the README gives the communication share as a range, from the time no compute runs to the kernels' own time. NCCL's kernels in dp8-ep overlap nothing.
+- Download: 230.2 GB in 63 s (3.67 GB/s) into /dev/shm on the a3-highgpu-8g, so a separate download machine would not have helped. `run.sh` sets `HF_HUB_CACHE` and `HF_XET_CACHE` (not `HF_HOME`, so the token file is still found) under /dev/shm when it has 400 GB free. On 2 L4s the download ran at 0.19 GB/s to the boot disk and about 1.4 GB/s to /dev/shm.
+- Server start-up was over half the machine time (601, 1,171 and 280 s). tp8-ep spent most of its start-up compiling FlashInfer's MoE kernels with nvcc; dp8-ep reused them.
+- A `--reanalyze` on a laptop first overwrote the layout files' `environment` with the laptop's. `tier2.py` now keeps the measured environment and adds `analysis_environment`. The three layout files carry the environment copied from `results/tier2/download.json` (same run, same machine) with an `environment_note`.
+- The dry run: 2 L4s (g2-standard-24, us-east4-c, after stock-outs in us-central1-a/b/c, us-east1-b/c/d and us-east4-a), OLMoE-1B-7B in bf16 as tp2, tp2-ep and dp2-ep, outputs only. Its cost uses the g2-standard-24 spot price gpu/README.md works out for lab 09 (about $1.20 an hour), so it is an estimate.
+
 ## Checked against the pinned versions (2026-12-24)
 
 - All 52 package versions that the briefs pin exist on PyPI.
