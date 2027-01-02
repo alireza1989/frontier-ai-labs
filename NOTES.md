@@ -834,6 +834,14 @@ The brief suggests MiniMax M3 "in FP8 (about 230 GB, fits in 8x80 GB)". On the H
 - A `--reanalyze` on a laptop first overwrote the layout files' `environment` with the laptop's. `tier2.py` now keeps the measured environment and adds `analysis_environment`. The three layout files carry the environment copied from `results/tier2/download.json` (same run, same machine) with an `environment_note`.
 - The dry run used 2 L4s (g2-standard-24, us-east4-c), after stock-outs in us-central1-a/b/c, us-east1-b/c/d and us-east4-a. It ran OLMoE-1B-7B in bf16 as tp2, tp2-ep and dp2-ep and wrote to outputs/ only. Its cost uses the g2-standard-24 spot price gpu/README.md works out for lab 09 (about $1.20 an hour), so it is an estimate.
 
+### Lab 20 Tier 2: no A100 80GB quota, and a2 machines get a pd-standard boot disk (2027-01-02)
+
+The project has 0 A100 80GB GPUs (spot and on-demand) in every region checked, so step 10 ran Qwen3-30B-A3B (61.1 GB) on `a2-highgpu-2g` (two A100 40GB) with `device_map="auto"`. `gpu/gcp.sh` doesn't set a boot disk type, and on that A2 machine Google gave a pd-standard disk, where g2 machines got pd-balanced. Writing the 61 GB download to it was throttled so hard that the downloader's threads hung in uninterruptible I/O (`rq_qos_wait`) for over 15 minutes. After a reboot `HF_HUB_CACHE` pointed at `/dev/shm` (the machine has 167 GB of RAM): download 35 s, load 85 s.
+
+### Lab 20 Tier 2: design choices (2027-01-02)
+
+Step 10 probes single tokens, not windows: a window-level domain probe is trivially 100%. It reuses lab 03's corpus and analysis code through importlib, so the numbers pair with lab 03's step 3. The probes are a PyTorch logistic regression with scikit-learn's objective (tested against it), because scikit-learn on 82k tokens × 6,144 features was too slow. Step 11 uses Qwen2.5-0.5B (base), a literal 0.5B model, and a TopK SAE, so sparsity is set by k instead of a penalty to tune. SAELens 6.59.1 with transformer-lens 4 has no HookedTransformer, so the model goes in as `AutoModelForCausalLM` through SAELens's `HookedProxyLM` (checked in sae_lens/load_model.py). Position 0 is excluded because its residual norm is 96 times the rest. Step 4's injection task saturates again, so step 11 also scores the SAE on step 10's token-domain task. With datasets 5.2.0 and pyarrow 27.0.0, `load_dataset(..., streaming=True)` left the process hanging at exit in pyarrow's thread pool whenever a stream was left unfinished; `own_sae.stream` reads row groups with pyarrow over `HfFileSystem` instead. A spot L4 was preempted 26 minutes into a 100M-token run; the committed run used 60M tokens. The gcloud login expired during the run; the results were copied with plain ssh using gcloud's key and host alias, and the machine was shut down from inside.
+
 ## Checked against the pinned versions (2026-12-24)
 
 - All 52 package versions that the briefs pin exist on PyPI.

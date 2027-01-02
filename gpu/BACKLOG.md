@@ -41,7 +41,7 @@ The hardware and cost columns are the course's estimates, not measurements. A ro
 | [19-continual](../labs/19-continual/) | 1 | 6 to 9 | One H100 for about 15 hours | about 15 GPU-hours, $30–60 | ran on 31 December 2026 on one L4 (spot, stop on reclaim): 4.87 machine-hours over two runs (the first one's self-distillation collapsed and its step 9 ran out of memory; fixed and rerun), $2.49 |
 | [19-continual](../labs/19-continual/) | 2 | 10 to 12 | not stated in the course | not given | not written |
 | [20-interpretability](../labs/20-interpretability/) | 1 | 6 to 9 (steps 6 to 8 need the Gemma licence and `gpu/gcp.sh hf-token`) | One GPU; ran on one L4 (24 GB) at a time | about 8 GPU-hours, $10–40 | ran on 31 December 2026 on L4s (spot), two machines: 1.95 machine-hours, including six runs of step 8, $1.00 |
-| [20-interpretability](../labs/20-interpretability/) | 2 | 10 and 11 | not stated in the course | not given | not written |
+| [20-interpretability](../labs/20-interpretability/) | 2 | 10 and 11 (no Hugging Face licence needed) | step 10: 80 GB of GPU memory, ran on two A100 40GB (a2-highgpu-2g); step 11: one L4 | not given | ran on 2 January 2027 (spot): 2.3 machine-hours on three machines, about $4.70; all checks pass; step 11 trained on 60M tokens after a preemption |
 | [21-safety](../labs/21-safety/) | 1 | 5 to 7 (also needs a judge's API key) | One GPU for 3 to 4 hours | about $10–20, 3–4 h | ran on 31 December 2026 on L4s, two machines (a spot VM that Google reclaimed, then an on-demand one): 3.0 machine-hours, $2.42, plus about $0.55 of judge calls with `gpt-4o-mini` |
 
 By the course's estimates, Tier 1 of these labs comes to about $330–750 of rented GPU time in all. Tier 2 is larger, and several of its estimates are not given.
