@@ -1,5 +1,5 @@
 {
-  "what": "The rented GPU time behind steps 6 to 9, on two machines, written by hand from my command log. The cost is the hours times the us-central1 spot price on the Google Cloud pricing page read on 29 December 2026; the invoice may differ.",
+  "what": "The rented GPU time behind steps 6 to 11, written by hand from my command log. The cost is the hours times the us-central1 spot price on the Google Cloud pricing page (read on 29 December 2026 for Tier 1; for Tier 2, the prices in gpu/README.md); the invoice may differ.",
   "runs": [
     {
       "date": "2026-12-31",
@@ -28,8 +28,50 @@
       "price_per_hour_usd": 0.5108,
       "cost_usd": 0.55,
       "note": "step 8 ran three more times on this machine: first recording the run-to-run baseline; then a start of the diagnostics run that died when Ubuntu's unattended upgrades replaced the NVIDIA driver's libraries; after a reboot, the diagnostics (base weight and buffer comparisons, adapter-off passes before and after training); then the run with the extra 300 MB allocation. Runs 4 and 5 compared adapter off with the run-to-run difference only and failed; before run 6 the extra-allocation pass was added to the baseline, which can only loosen the check, and it still failed. Only the last run's result is committed."
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "machine": "a2-highgpu-2g (2 x NVIDIA A100 40GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot",
+      "created": "04:01",
+      "deleted": "04:55",
+      "timezone": "UTC",
+      "hours": 0.904,
+      "price_per_hour_usd": 4.4,
+      "cost_usd": 3.98,
+      "note": "step 10. My project has no A100 80GB quota in any region, so two A100 40GB held the 61 GB model. The first download stalled: the machine's boot disk is pd-standard, whose writes were throttled, and the downloader's threads hung waiting on it; after a reboot the model was downloaded to /dev/shm (RAM) in 35 seconds and loaded in 85. The first full run failed my top-k check, which was wrong about bf16 ties; the analysis was rerun from the saved routing with the fixed check (about 9 minutes). Only the second run's result is committed."
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "zone": "us-central1-c",
+      "provisioning": "spot",
+      "created": "04:02",
+      "deleted": "04:31",
+      "timezone": "UTC",
+      "hours": 0.492,
+      "price_per_hour_usd": 0.51,
+      "cost_usd": 0.25,
+      "note": "step 11, first try, with 100 million training tokens: Google took the spot machine back (and deleted it) about 26 minutes into training. Nothing was kept."
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot",
+      "created": "04:32",
+      "deleted": "05:28 (stopped from inside the machine; see note)",
+      "timezone": "UTC",
+      "hours": 0.929,
+      "price_per_hour_usd": 0.51,
+      "cost_usd": 0.47,
+      "note": "step 11, second try, with 60 million training tokens to shorten the time a preemption could cost (50 minutes of training). The gcloud login expired during the run, so the results were copied with plain ssh and the machine was shut down from inside; its 200 GB disk is billed until the machine is deleted, which needs a new gcloud login."
     }
   ],
-  "total_cost_usd": 1.0,
-  "total_hours": 1.95
+  "total_cost_usd": 5.7,
+  "total_hours": 4.275
 }

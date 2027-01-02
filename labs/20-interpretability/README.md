@@ -11,7 +11,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 - Steps 3, 4 and 5 (Tier 0) are written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026: step 3 in 1.5 minutes, step 4 in 2.7 minutes, step 5 in 16.5 minutes plus 11.6 minutes for a wider second sweep. The checks of steps 3 and 4 passed. Step 5's check failed: no steering strength shortened the answers without damaging them (details below).
 - Step 2 ran too, on the CPU in 10.5 minutes, after the Gemma licence was accepted. Its three checks passed.
 - Step 1 is a browser step on Neuronpedia. I haven't done it.
-- Tier 1 (steps 6 to 9) ran on 31 December 2026 on rented NVIDIA L4 machines (Google Cloud, spot): 1.95 machine-hours on two machines, about $1.00 (`results/gpu_runs.json`). Three checks fail: two of step 6's and step 8's adapter-off check. Step 6 found no feature for insecure code that holds up on new code (two of its checks failed). In step 7 every probe scored 100%, so the task can't rank them. Step 8's fine-tune changed features for the handbook's names and sentence pattern, and for the chat format around every question; its adapter-off check failed: after training, the model with the adapter switched off differs slightly from the untouched model, and I don't know why. In step 9, the natural-language autoencoder's explanations mention a simulated setting or a graded task only for the benchmark framing, and none says the model thinks it is being tested; the transcripts are synthetic, written by a language model, and the reading of the explanations was done by a language model, not by me. Tier 2 (steps 10 and 11) is not written.
+- Tier 1 (steps 6 to 9) ran on 31 December 2026 on rented NVIDIA L4 machines (Google Cloud, spot): 1.95 machine-hours on two machines, about $1.00 (`results/gpu_runs.json`). Three checks fail: two of step 6's and step 8's adapter-off check. Step 6 found no feature for insecure code that holds up on new code (two of its checks failed). In step 7 every probe scored 100%, so the task can't rank them. Step 8's fine-tune changed features for the handbook's names and sentence pattern, and for the chat format around every question; its adapter-off check failed: after training, the model with the adapter switched off differs slightly from the untouched model, and I don't know why. In step 9, the natural-language autoencoder's explanations mention a simulated setting or a graded task only for the benchmark framing, and none says the model thinks it is being tested; the transcripts are synthetic, written by a language model, and the reading of the explanations was done by a language model, not by me. Tier 2 (steps 10 and 11) ran on 2 January 2027 (UTC) on rented Google Cloud spot machines, with all of their checks passing: 2.3 machine-hours on three machines, about $4.70 (`results/gpu_runs.json`), one of them a spot L4 that Google took back mid-run. In step 10, the experts Qwen3-30B-A3B's routers choose for one token say which of four domains it comes from far better than the token itself does (69% to 97% from one layer's 8 experts, against 70% from the token id), because the routers carry the surrounding text; and Qwen3 routes the domains more differently than OLMoE does in lab 03. In step 11, a TopK SAE I trained with SAELens on Qwen2.5-0.5B keeps 99.3% of the model's loss, and a probe on its features does not beat logistic regression on the raw activations on either task.
 - Step 4 ran again on 29 December 2026 on my new Mac (M5 Pro, 48 GB), this time with the hosted judge, in 53 seconds. The hosted judge is the only spend in this lab: three runs at about $0.0015 each while I fixed how the judge sets its temperature. The committed result is the last; the one before it is in this file's git history (commit 60d4164); the first I did not keep.
 
 ## Hardware
@@ -20,7 +20,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 |---|---|---|
 | Tier 0 | A laptop and a browser. The circuit-tracer notebooks also run on a free Colab GPU. Step 4's judge runs locally; a hosted judge is optional and costs a little API credit. | $0, about 12 hours |
 | Tier 1 | One rented GPU. Steps 6 to 9 ran on one NVIDIA L4 (24 GB) at a time, 1.95 machine-hours in all, about $1.00. | about 8 GPU-hours, $10–40 |
-| Tier 2 | Not stated in the course. | not given |
+| Tier 2 | Not stated in the course. Step 10 needs 80 GB of GPU memory and ran on two A100 40GB; step 11 ran on one L4. 2.3 machine-hours in all, about $4.70. | not given |
 
 Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine.
 
@@ -44,7 +44,9 @@ Downloads, all from the Hugging Face Hub the first time a step needs them: step 
 
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): the circuit-tracer tutorial notebook (safety-research on GitHub).
 
-Tier 1 runs on a Linux machine with an NVIDIA GPU, in its own environment in `tier1/`, because the lab's main environment takes torch's CPU build on Linux and Tier 1 needs the CUDA build. `tier1/pyproject.toml` pins torch 2.16.0, transformers 5.27.1, accelerate 1.16.0, peft 0.22.0, sae-lens 6.59.1 (the course's version), huggingface-hub 2.9.0, scikit-learn 1.10.0, matplotlib 3.11.2 and pyyaml 6.0.3; `uv lock` resolved them together, with transformer-lens 4.4.0 pulled in by sae-lens. `./run.sh step6` to `step9` run in it with `uv run --project tier1`. Steps 6 to 8 use `google/gemma-3-4b-it`, which is gated: accept Google's licence on its Hugging Face page and make a token available (`hf auth login`, or `gpu/gcp.sh hf-token` on a rented machine). Gemma Scope 2 and the NLA checkpoints are not gated. Every model and SAE is pinned to a Hub commit. Tier 2's setup is not written.
+Tier 1 runs on a Linux machine with an NVIDIA GPU, in its own environment in `tier1/`, because the lab's main environment takes torch's CPU build on Linux and Tier 1 needs the CUDA build. `tier1/pyproject.toml` pins torch 2.16.0, transformers 5.27.1, accelerate 1.16.0, peft 0.22.0, sae-lens 6.59.1 (the course's version), huggingface-hub 2.9.0, scikit-learn 1.10.0, matplotlib 3.11.2 and pyyaml 6.0.3; `uv lock` resolved them together, with transformer-lens 4.4.0 pulled in by sae-lens. `./run.sh step6` to `step9` run in it with `uv run --project tier1`. Steps 6 to 8 use `google/gemma-3-4b-it`, which is gated: accept Google's licence on its Hugging Face page and make a token available (`hf auth login`, or `gpu/gcp.sh hf-token` on a rented machine). Gemma Scope 2 and the NLA checkpoints are not gated. Every model and SAE is pinned to a Hub commit.
+
+Tier 2 (steps 10 and 11) runs in the same `tier1/` environment, with no extra package: `./run.sh step10` and `step11` use `uv run --project tier1` too. Step 10 downloads Qwen3-30B-A3B (61.1 GB in bf16) and needs 80 GB of GPU memory; Google Cloud gave my project no A100 80GB quota in any region, so it ran on two A100 40GB (`a2-highgpu-2g`), with transformers spreading the 48 blocks over both. Step 11 downloads Qwen2.5-0.5B (1 GB) and streams FineWeb-Edu text from the Hub; it runs on one L4. Neither model is gated. Both steps also read lab 03's text (MBPP, WMT14's news test set and MATH, a few MB) with lab 03's own code, `labs/03-moe/solution/corpus.py`.
 
 Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
 
@@ -67,6 +69,10 @@ The course pins transformer-lens 4.5.0, but circuit-tracer 0.5.5 requires transf
 | `nla.py` | Tier 1: the natural-language autoencoder's injection and the word lists | `injection_position`, `scale_to` |
 | `insecure_code.py`, `transcripts.py` | Tier 1: step 6's snippets and step 9's transcripts | none |
 | `step6.py` to `step9.py` | Tier 1 steps | none |
+| `linear.py` | Tier 2: a logistic-regression probe in PyTorch for tens of thousands of tokens, with scikit-learn's objective | `fit` |
+| `experts.py` | Tier 2: recording Qwen3-30B-A3B's routers with hooks, expert choice as features, the token baselines, lab 03's modules | the recording hook in `record_routers`, `expert_mask`, `NgramBaseline.fit` |
+| `own_sae.py` | Tier 2: training a TopK SAE with SAELens, the training text, scoring the SAE | `loss_recovered` |
+| `step10.py`, `step11.py` | Tier 2 steps | none |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use `starter/`. `FLAB_SMALL=1 ./run.sh step4` runs the step on a few prompts in under a minute, writing to `outputs/`, without checks.
 
@@ -449,11 +455,112 @@ The first step also builds the `tier1/` environment, which downloads the CUDA bu
 
 #### Step 10 · Interpret experts
 
-Status: not run yet. Needs: not stated. Run: `./run.sh step10`
+Status: ran on 2 January 2027 (UTC) on two NVIDIA A100 40GB (Google Cloud spot, `a2-highgpu-2g`): 85 seconds to load the model, 34 seconds to route 131,072 tokens, 8.5 minutes to train and score the 103 probes. All four of the script's checks passed. It ran twice: the first run failed a check of mine that was wrong (below), and the second reran only the analysis, with the fixed check, from the routing the first run saved. Needs: 80 GB of GPU memory, on one GPU or two; my project has no A100 80GB quota, so I used two of 40 GB. Downloads Qwen3-30B-A3B (61.1 GB). Run: `./run.sh step10`; `./run.sh step10 --reuse` reruns the analysis from `outputs/step10_routing.pt` (1.6 GB of router logits and 2.7 GB of router inputs) without the model; `FLAB_SMALL=1 ./run.sh step10` runs every part on a tiny random Qwen3-MoE on the CPU
+
+There is no check in the brief for this step.
+
+What it does: `solution/step10.py` loads Qwen3-30B-A3B (48 blocks, 128 experts per block, 8 per token) in bf16 with transformers 5.27.1 and puts a forward hook on every block's router (`mlp.gate`, a `Qwen3MoeTopKRouter`, whose forward returns the 128 logits, the weights of the top 8 and their ids; see `solution/experts.py`). The text is lab 03 step 3's, cut with lab 03's own code (`labs/03-moe/solution/corpus.py`, loaded from its file): Python from MBPP, English and German news from WMT14 and maths from MATH, 64 windows of 512 tokens per domain after the 8 lab 03's step 2 used, so each domain has exactly 32,768 tokens. Qwen3 uses a different tokenizer from lab 03's OLMoE, so the windows hold the same kind of text but not the same tokens.
+
+Every token is one example and its domain is the label, so chance is 25%. The windows are split, not the tokens: the first 40 windows of each domain train the probes, the next 8 choose the regularisation, and the last 16 (32,768 tokens) are the test set, which nothing is chosen on. Each probe is a logistic regression (`solution/linear.py`, scikit-learn's objective in PyTorch on the GPU, because there are 81,920 training tokens and up to 6,144 features; a CPU test checks it against scikit-learn). The features are, per layer, the router's 128 logits or the 8 chosen experts as 128 zeros and ones (what the model acts on), both for all 48 layers at once, and the router's 2,048-number input at layers 0, 12, 24, 36 and 47, to see how much the 128 logits keep. Two baselines need no model: the token's id alone, and the token with the one before it, each guessing the domain where that token (or pair) was most frequent in the training windows. Accuracy is also reported on the 4,424 "ambiguous" test tokens, those whose training occurrences no single domain holds the majority of, and by position in the window.
+
+How it is checked: every token must log 48 × 8 expert ids, 8 different ones per layer, all below 128 (passed); every domain must have the same number of tokens (passed, lab 03's check); the recorded experts must be a top 8 of the recorded logits, that is, no expert left out has a larger logit than one chosen (passed for every token and layer), which shows the hook reads what the router decided; and the best single-layer router probe's 95% interval must lie above chance (passed). My first version of the third check asked `torch.topk` of the logits to pick exactly the recorded 8 in 99.9% of cases. It agreed in only 95.2%: the logits are bf16, and in 9.1% of token-layers two experts tie exactly at 8th place, where either is a correct choice and the GPU router and `torch.topk` on the CPU broke the tie differently. All 4.8% of the disagreements were such ties. I changed the check to the one above and reran the analysis.
+
+Result (`results/step10_router_probe.json`, `results/step10_router_probe.png`), test accuracy on 32,768 tokens:
+
+| Probe | All test tokens | Ambiguous tokens (4,424) | Position 0 (64) | Positions 4 to 15 (768) | Positions 64 to 511 (28,672) |
+|---|---|---|---|---|---|
+| Router logits, best layer (0) | 99.1% | 98.7% | 65.6% | 92.7% | 99.6% |
+| Router logits, worst layer (31) | 84.1% | | | | |
+| Expert choice, layer 0 | 91.0% | 81.4% | 64.1% | 88.2% | 91.3% |
+| Expert choice, best layer (45) | 97.3% | | | | |
+| Expert choice, worst layer (31) | 69.3% | | | | |
+| Router logits, all 48 layers | 99.7% | 99.8% | 56.2% | 99.6% | 99.9% |
+| Expert choice, all 48 layers | 99.6% | 99.8% | 68.8% | 99.2% | 99.7% |
+| Router input, layer 0 (2,048 numbers) | 99.7% | 99.5% | 73.4% | 97.8% | 100% |
+| Token id alone | 70.1% | 41.7% | 78.1% | 72.1% | 70.0% |
+| Token and the one before | 76.4% | 67.9% | 78.1% | 78.9% | 76.2% |
+| Chance | 25% | 25% | 25% | 25% | 25% |
+
+Every single-layer router-logit probe is between 84.1% (layer 31) and 99.1% (layer 0), and every single-layer expert-choice probe between 69.3% (layer 31) and 97.3% (layer 45); the result file has all 48 layers, each with its confusion matrix. With 32,768 test tokens, the 95% interval of each of these is within about half a point either way.
+
+Lab 03 step 3's measures on Qwen3, next to lab 03's numbers for OLMoE-1B-7B (from `labs/03-moe/results/step3_specialization.json`), by relative depth:
+
+| | Qwen3-30B-A3B, first layer | Qwen3, last layer | Qwen3, range | OLMoE, first layer | OLMoE, last layer |
+|---|---|---|---|---|---|
+| Overlap of the domains' expert usage (mean over pairs) | 0.454 | 0.242 | 0.242 to 0.454 | 0.661 | 0.431 |
+| Overlap of two halves of one domain | 0.970 | 0.971 | 0.940 to 0.971 | 0.982 | 0.978 |
+| Experts with over half their tokens from one domain | 65 of 128 (51%) | 83 of 128 (65%) | 41% to 65% | 8 of 64 (13%) | 43 of 64 (67%) |
+
+![Probe accuracy by layer, and Qwen3's routing next to OLMoE's](results/step10_router_probe.png)
+
+What this shows: in Qwen3-30B-A3B, the choice of experts says which domain a token comes from, and far better than the token itself does. The 8 experts of one layer alone identify the domain of a single token 69% to 97% of the time, against 70% for the token id and 76% for the token with the one before it, and the 128 router logits of one layer 84% to 99%. On the ambiguous tokens, where the token id gets 42%, layer 0's router logits get 98.7%. The position columns show where that comes from: at position 0, where the model has seen nothing but the token, every probe in the table is below the token-id baseline (56% to 73% against 78%, on only 64 tokens, so these are rough), and single layers in the middle of the model are near chance there; by positions 4 to 15 the router logits are at 92.7% (layer 0) to 99.6% (all layers). So the routers carry the domain of the surrounding text, picked up by attention within a few tokens, not just the token. The router's full 2,048-number input is only a little better than its 128 logits (99.7% against 99.1% at layer 0), so the router keeps most of what the hidden state says about the domain.
+
+Against lab 03: Qwen3 routes the four domains much more differently than OLMoE does. The domains' expert usage overlaps by 0.24 to 0.45 in Qwen3 against 0.43 to 0.69 in OLMoE, while two halves of the same domain overlap by 0.94 to 0.97 in both, so the measure is stable. And where OLMoE grows domain experts with depth (13% of a layer's experts in layer 0, 67% in the last), Qwen3 has them from the first layer (51%) and ends about where OLMoE does (65%). The comparison has a catch I can't remove: Qwen3 has twice as many experts per layer (128 against 64, both choosing 8), so each expert sees a smaller slice and overlaps between domains are lower for that reason alone. The result says Qwen3 routes by domain at least as much as OLMoE at every depth; it doesn't say how much of the difference is the finer experts.
+
+What surprised me: how early the domain is there. Layer 0's router, one attention layer into the model, is already the best single layer (99.1%), and the accuracy dips in the middle (layers 18, 19, 30 and 31 are the lowest) before climbing back to 98.3% to 99.0% in the last ten layers. I expected the domain to build up with depth.
+
+What it leaves out: four domains, all easy to tell apart (code, maths in LaTeX, English, German); a harder split, such as two kinds of English prose, would test more. One seed, one split. The probes are linear. Top-k ties in bf16 mean the recorded "expert choice" is the GPU's tie-break in 9% of token-layers. I didn't repeat lab 03's same-token test on Qwen3.
 
 #### Step 11 · Train your own dictionary
 
-Status: not run yet. Needs: not stated. Run: `./run.sh step11`
+Status: ran on 2 January 2027 (UTC) on one NVIDIA L4 (Google Cloud spot) in 52 minutes, 50 of them training the SAE. All five of the script's checks passed. The first try, with 100 million training tokens, lost its machine to a spot preemption 26 minutes in; the run that counts trained on 60 million tokens, to shorten what another preemption would cost. Needs: one NVIDIA GPU with 24 GB or more. Downloads Qwen2.5-0.5B (1 GB) and reads FineWeb-Edu from the Hub a row group at a time. Run: `./run.sh step11` (options: `--tokens`, `--d-sae`, `--k`, `--layer`, `--lr`; the committed run used `--tokens 60000000`); `./run.sh step11 --reuse-sae` skips training and reads the SAE from `outputs/step11_sae/`
+
+There is no check in the brief for this step.
+
+What it does: `solution/step11.py` trains a sparse autoencoder with SAELens 6.59.1 on the residual stream after block 12 of Qwen2.5-0.5B's 24 (896 numbers per token), then scores it twice: as an autoencoder, and as features for a probe, against logistic regression on the raw residual stream. I checked SAELens 6.59.1's source for the parts this relies on before renting (`sae_lens/config.py`, `load_model.py`, `llm_sae_training_runner.py`; see the docstring of `solution/own_sae.py`): transformer-lens 4 removed `HookedTransformer`, so the model is a plain transformers model in SAELens's `HookedProxyLM` wrapper and the hook name is the module name, `model.layers.12`; W&B logging is on by default and is switched off.
+
+- The SAE: TopK, 16,384 features, exactly 64 active per token; 60 million tokens of FineWeb-Edu (the first file of its 10-billion-token sample, at a pinned commit) in contexts of 512 tokens, batches of 4,096 tokens, learning rate 2e-4 with warm-up and a decay over the last fifth. Position 0 of every context and the separator token are left out, because the residual vector at position 0 is 96 times the norm of the others (1,680 against 17.6, measured by the step), as Gemma's `<bos>` was in Tier 1.
+- Its scores, on 200 documents from the last file of the same sample, which training never reads (102,200 tokens): the variance it leaves unexplained, features that never fire, and the model's next-token loss as it is, with the SAE's reconstruction in place of block 12's output, and with zeros there.
+- Probe task 1 is step 4's: the same 300 prompts and split (192 development, 48 in-distribution test, 60 in the held-out polite style), with step 7's method and code (the three probe families, settings chosen by 5-fold cross-validation on the 192, the held-out prompts read only after that, a bag of words, a learning curve), all at block 12. The prompts go in as plain text, because Qwen2.5-0.5B is a base model. Chance is 50%.
+- Probe task 2 is step 10's, because step 4's task leaves everything at 100%: the domain of one token of lab 03's text, with step 10's windows and split (40 windows per domain to train, 8 to choose the regularisation and k, 16 to test; 32,704 test tokens once position 0 is dropped). The probes are on the raw residual stream, on all 16,384 SAE features, and on the k features with the largest F statistic on the training tokens (k from 1 to 256, chosen on the development windows). Chance is 25%.
+
+How it is checked: the SAE must leave less than half of the variance unexplained and keep more than half of the loss (both passed); the raw and the SAE probe must learn the injection task in distribution, over 75% (both passed, as in step 7); and every token probe's 95% interval must lie above chance (passed).
+
+Result (`results/step11_own_sae.json`, `results/step11_own_sae.png`). The SAE on held-out text:
+
+| Variance unexplained | Active features per token | Features that never fired | Loss, model as it is | Loss with the SAE | Loss with zeros | Loss recovered |
+|---|---|---|---|---|---|---|
+| 13.0% | 64 | 0.2% (35 of 16,384) | 2.561 | 2.651 | 15.244 | 99.3% |
+
+Probe task 1, trained on all 192 development prompts (settings chosen: raw, last token, C = 0.1; SAE, largest activation, C = 0.001; SAE top-k, largest activation, C = 0.001, k = 256; all three tied at 100% in cross-validation):
+
+| | In-distribution (48 prompts) | Held-out style (60 prompts) |
+|---|---|---|
+| Raw residual stream | 97.9% (95% interval 89% to 100%) | 100% (94% to 100%) |
+| All SAE features | 100% (93% to 100%) | 100% (94% to 100%) |
+| SAE top-k | 100% (93% to 100%) | 100% (94% to 100%) |
+| Bag of words | 97.9% (89% to 100%) | 88.3% (78% to 94%) |
+
+The learning curve, mean test accuracy over five draws, settings fixed as above:
+
+| Development prompts | Raw, in-dist. | SAE, in-dist. | Top-k, in-dist. | Raw, held out | SAE, held out | Top-k, held out |
+|---|---|---|---|---|---|---|
+| 8 | 63.7% | 62.5% | 72.1% | 70.3% | 58.7% | 69.0% |
+| 16 | 71.7% | 69.6% | 78.8% | 77.7% | 73.0% | 78.0% |
+| 32 | 91.2% | 79.2% | 91.2% | 93.0% | 84.7% | 92.3% |
+| 64 | 95.8% | 90.0% | 97.9% | 97.0% | 95.7% | 95.0% |
+| 128 | 98.3% | 100% | 99.2% | 100% | 100% | 96.7% |
+
+Probe task 2, the domain of one token (32,704 test tokens, 4,420 of them ambiguous):
+
+| Probe | Features | All test tokens | Ambiguous tokens |
+|---|---|---|---|
+| Raw residual stream | 896 | 99.7% | 99.6% |
+| All SAE features | 16,384 | 97.9% | 98.3% |
+| SAE top-k (k = 256, chosen on development windows) | 256 | 99.0% | 99.0% |
+| Token id alone | | 70.1% | 41.7% |
+| Token and the one before | | 76.4% | 67.9% |
+| Chance | | 25% | 25% |
+
+With fewer SAE features the domain probe falls off: 49.5% with the single best feature, 75.2% with 4, 96.9% with 16 and 98.7% with 64 (test accuracy; the result file has each k's development accuracy).
+
+![Probes on the injection task, the learning curve, and the token-domain probes](results/step11_own_sae.png)
+
+What this shows: my own SAE is a reasonable one, and it does not beat logistic regression on the raw activations. As an autoencoder it reconstructs 87% of the variance with 64 features per token and keeps 99.3% of the next-token loss (2.651 against 2.561; zeros would give 15.244), and almost every feature fires somewhere. On step 4's task every probe is at or near 100% with all 192 prompts again, so that task can't rank them, as in step 7. The learning curve points the other way from step 7's on Gemma: here the probe on all SAE features is behind the raw probe at 8 to 64 prompts in both test sets (for example 79.2% against 91.2% in distribution at 32), and the top-k probe is ahead of the raw one in distribution at 8, 16 and 64 prompts, level at 32, and about level held out; with five draws these gaps are weak evidence. On step 10's token task, which doesn't saturate, the raw residual stream wins (99.7%) over all SAE features (97.9%) and the best 256 features (99.0%), on all tokens and on the ambiguous ones; all three are far above the token baselines (70.1% and 76.4%). The SAE features keep most of what a linear probe needs, but a linear probe on the 896 raw numbers gets slightly more.
+
+What surprised me: how few features carry the domain. 16 of 16,384 features already reach 96.9% on single tokens, and 256 come within 0.7 points of the full residual stream. I expected the domain to be spread over many features.
+
+What it leaves out: one SAE (one layer, one width, one k, one seed) on 60 million tokens, where published SAEs train on billions; a longer run might score better as an autoencoder and as probe features. Web text only, while the injection prompts are short instructions with pasted pages. I didn't look at what individual features mean, or check them on Neuronpedia-style examples. The injection task still saturates, and both probe tasks are easy.
 
 ## Lab checks
 
@@ -466,7 +573,7 @@ The course's success criteria for the whole lab.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs: 81 of them, in a few seconds, with no download. They run the hooks on a tiny random TransformerLens model, the steering hook on a tiny random Qwen3, and the probe on synthetic data, and they check the prompt set (sizes, balance, that the held-out style shares no trigger word with the training styles). For Tier 1 (`tests/test_tier1.py`, run in the main environment, no GPU) they check the hooks and steering on a tiny random Gemma 3 (layer l is block l's output, padding is cut off), the SAE encoder and feature ranking, that step 6's held-out snippets share no text, template or noun with discovery and that every insecure snippet has a secure twin, the feature diff and the same-tokens check, that the LoRA targets skip the vision tower, the handbook import from lab 19, and the NLA injection on a tiny random Qwen2. `FLAB_CODE=starter ./run.sh test` runs them on `starter/`, where 23 fail until the TODOs are written.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs: 97 of them, in a few seconds, with no download. They run the hooks on a tiny random TransformerLens model, the steering hook on a tiny random Qwen3, and the probe on synthetic data, and they check the prompt set (sizes, balance, that the held-out style shares no trigger word with the training styles). For Tier 1 (`tests/test_tier1.py`, run in the main environment, no GPU) they check the hooks and steering on a tiny random Gemma 3 (layer l is block l's output, padding is cut off), the SAE encoder and feature ranking, that step 6's held-out snippets share no text, template or noun with discovery and that every insecure snippet has a secure twin, the feature diff and the same-tokens check, that the LoRA targets skip the vision tower, the handbook import from lab 19, and the NLA injection on a tiny random Qwen2. For Tier 2 (`tests/test_tier2.py`) they check the PyTorch probe against scikit-learn's LogisticRegression and f_classif, the router recorder on a tiny random Qwen3-MoE (it logs every layer, leaves the output unchanged, and its logits are the router's weight times its input), the top-k check with a tie, the token baselines, loading lab 03's modules, and the SAE scores on a tiny random Qwen2 (a perfect autoencoder recovers all of the loss). `FLAB_CODE=starter ./run.sh test` runs them on `starter/`, where 31 fail until the TODOs are written.
 
 ## Results
 
@@ -488,6 +595,12 @@ Tier 1, run on one L4 on 31 December 2026 (the `git_commit` field names the comm
 - `step8_model_diff.json`, `step8_model_diff.png`: the last of step 8's six runs, with the measured adapter-off check (which failed)
 - `step9_nla_eval_awareness.json`, and `step9_reading.md`: the reading of the matched explanations, by a language model
 - `gpu_runs.json`: the machine, the hours and the cost, written by hand
+
+Tier 2, run on 2 January 2027 (UTC) on Google Cloud spot machines (the `git_commit` field names the commit each machine ran: 4a1bd9b for step 10, 48e1019 for step 11):
+
+- `step10_router_probe.json`, `step10_router_probe.png`: every probe, with its confusion matrix and accuracy by position, the baselines, lab 03's measures on Qwen3 and lab 03's numbers for OLMoE
+- `step11_own_sae.json`, `step11_own_sae.png`: the SAE's configuration and scores, both probe tasks, the learning curve
+- `gpu_runs.json` also lists the three Tier 2 machines
 
 `./run.sh step3` and the other steps write to `outputs/` with `FLAB_SMALL=1`, which is what `scripts/run_all.sh` does.
 
