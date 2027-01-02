@@ -7,6 +7,9 @@
 #   ./run.sh tier1        run steps 4, 6, 5 and 7 one after the other (Linux, one H100)
 #   ./run.sh tier1-smoke  the same with FLAB_SMALL=1: short contexts and few items, in
 #                         outputs/solution-small/, to check both models load before the long run
+#   ./run.sh tier2        Tier 2: train and compare three small models (one NVIDIA GPU, Linux);
+#                         --phase time|data|train|eval|report runs one part, --arm one model.
+#                         FLAB_SMALL=1 runs it at a toy size on a laptop CPU in a few minutes
 #
 # Steps and tests run solution/. Put FLAB_CODE=starter in front to run starter/.
 set -euo pipefail
@@ -22,7 +25,7 @@ STEPS=(
     "step5|1|no GPU: it reads the results of steps 4 and 6 (network once)|Check the calculator"
     "step6|1|one H100 (80 GB), Linux|Measure effective context"
     "step7|1|no GPU: it reads the results of steps 4 to 6|Write up"
-    "tier2|2|one H100 for 12 to 20 hours|Full attention against a Gated DeltaNet hybrid, trained from scratch"
+    "tier2|2|one NVIDIA GPU for many hours (see README; FLAB_SMALL=1 runs on a laptop CPU)|Full attention against a Gated DeltaNet hybrid, trained from scratch"
 )
 
 # shellcheck source-path=SCRIPTDIR
@@ -50,6 +53,16 @@ run_tier1() {
     return "$status"
 }
 
+# Tier 2 runs in its own environment, tier2/: torch 2.16.0 (the CUDA build on Linux) and
+# flash-linear-attention 0.6.2. On a Mac the same environment has the CPU build, which the
+# small run (FLAB_SMALL=1) uses, without flash-linear-attention's kernels.
+run_tier2() {
+    local pkg
+    pkg=$(code_package)
+    echo "== $LAB tier2 ($pkg, tier2 environment)"
+    uv run --project tier2 python -m "$pkg.stretch" "$@"
+}
+
 case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
@@ -57,5 +70,6 @@ case "${1:-list}" in
     step4 | step5 | step6 | step7) run_step "$1" "${@:2}" ;;
     tier1) run_tier1 "${@:2}" ;;
     tier1-smoke) FLAB_SMALL=1 run_tier1 "${@:2}" ;;
+    tier2) run_tier2 "${@:2}" ;;
     *) not_written "$1" ;;
 esac
