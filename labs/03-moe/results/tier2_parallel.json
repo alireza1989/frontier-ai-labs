@@ -155,71 +155,98 @@
     "failed_layouts": {},
     "communication_at_profiled_batch": {
       "tp8": {
-        "median_span_us": 13871.25797826087,
+        "median_span_us": 13672.247,
         "median_shares": {
           "dispatch": 0.0,
-          "combine": 0.05744432505958486,
-          "other_comm": 0.09605361017262254,
-          "compute": 0.8774843386170342,
-          "communication": 0.15437037369181622,
-          "exposed_communication": 0.07826521975543657,
-          "idle": 0.0487196885340314
+          "combine": 0.058376760795765065,
+          "other_comm": 0.0867263493829735,
+          "compute": 0.8877401514406755,
+          "stream_dispatch": 0.0,
+          "stream_combine": 0.04007128407049686,
+          "stream_other_comm": 0.07239965254983557,
+          "stream_compute": 0.8498469761782856,
+          "communication": 0.14569657311312234,
+          "stream_communication": 0.11282103774105778,
+          "idle": 0.03763184747643525
         },
         "communication_share_range": [
-          0.14404658640841056,
-          0.1745465915826932
+          0.14065011694659452,
+          0.16644824193206223
+        ],
+        "stream_communication_share_range": [
+          0.11063589000125107,
+          0.1226858710744109
         ],
         "checks": {
           "decode_steps_only": true,
-          "batch_in_trace": 64.0,
+          "one_stream_per_gpu": true,
+          "batch_in_trace": 64,
           "batch_matches": true,
-          "trace_step_over_measured_tpot": 0.983892829940863,
+          "trace_step_over_measured_tpot": 0.9697769166691718,
           "trace_step_matches": true
         }
       },
       "tp8-ep": {
-        "median_span_us": 14250.972369565217,
+        "median_span_us": 14121.892204545455,
         "median_shares": {
           "dispatch": 0.0,
-          "combine": 0.2127054436533052,
-          "other_comm": 0.08298812375504362,
-          "compute": 0.8840340835867015,
-          "communication": 0.29624637245246316,
-          "exposed_communication": 0.07448691140867922,
-          "idle": 0.04996870521062014
+          "combine": 0.21358064181351916,
+          "other_comm": 0.08339516190027113,
+          "compute": 0.8938660730237753,
+          "stream_dispatch": 0.0,
+          "stream_combine": 0.11159048863717899,
+          "stream_other_comm": 0.06986863839451565,
+          "stream_compute": 0.7789204371753341,
+          "communication": 0.2969758037137903,
+          "stream_communication": 0.18150160098578788,
+          "idle": 0.03977226176399949
         },
         "communication_share_range": [
-          0.2744008641699843,
-          0.3055185633258901
+          0.27650675924386914,
+          0.30809308607998803
+        ],
+        "stream_communication_share_range": [
+          0.17094532595122483,
+          0.18693780837845056
         ],
         "checks": {
           "decode_steps_only": true,
-          "batch_in_trace": 64.0,
+          "one_stream_per_gpu": true,
+          "batch_in_trace": 64,
           "batch_matches": true,
-          "trace_step_over_measured_tpot": 1.0033032199932297,
+          "trace_step_over_measured_tpot": 0.9942156614854212,
           "trace_step_matches": true
         }
       },
       "dp8-ep": {
-        "median_span_us": 16114.061173913044,
+        "median_span_us": 16082.533613636364,
         "median_shares": {
-          "dispatch": 0.07246193482551597,
-          "combine": 0.11355101467413767,
+          "dispatch": 0.07236080297536304,
+          "combine": 0.11369966039899754,
           "other_comm": 0.0,
-          "compute": 0.7639045061378338,
-          "communication": 0.18608944027457108,
-          "exposed_communication": 0.18549921214421167,
-          "idle": 0.0580048547521574
+          "compute": 0.7667558745081544,
+          "stream_dispatch": 0.07236080297536304,
+          "stream_combine": 0.11369966039899754,
+          "stream_other_comm": 0.0,
+          "stream_compute": 0.7589410492438187,
+          "communication": 0.1857365439653967,
+          "stream_communication": 0.1857365439653967,
+          "idle": 0.05540904851201355
         },
         "communication_share_range": [
-          0.17883183483521534,
-          0.1924549984520101
+          0.178896362402708,
+          0.19218428870954773
+        ],
+        "stream_communication_share_range": [
+          0.178896362402708,
+          0.19218428870954773
         ],
         "checks": {
           "decode_steps_only": true,
-          "batch_in_trace": 64.0,
+          "one_stream_per_gpu": true,
+          "batch_in_trace": 64,
           "batch_matches": true,
-          "trace_step_over_measured_tpot": 0.9916261456091846,
+          "trace_step_over_measured_tpot": 0.9896860044653594,
           "trace_step_matches": true
         }
       }
@@ -481,7 +508,7 @@
     }
   },
   "analysis_environment": {
-    "date": "2027-01-02T04:47:23+00:00",
+    "date": "2027-01-02T05:10:31+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -491,7 +518,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "70d8a68d57377714f53530be820e32ecf29ebc79-dirty",
+    "git_commit": "dbdac2d086b1eed61cdfbf561268a082bacec624-dirty",
     "packages": {
       "annotated-doc": "0.0.7",
       "annotated-types": "0.8.0",

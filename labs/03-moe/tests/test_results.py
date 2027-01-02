@@ -155,6 +155,7 @@ def test_tier2_measured_every_layout_and_concurrency_with_a_passing_trace():
         assert comm["checks"]["decode_steps_only"] is True, name
         assert comm["checks"]["batch_matches"] is True, name
         assert comm["checks"]["trace_step_matches"] is True, name
+        assert comm["checks"]["one_stream_per_gpu"] is True, name
     for name in ("tp8", "tp8-ep", "dp8-ep"):
         trace = tier1_result(f"tier2/{name}.json")["trace"]
         assert len(trace["gpus"]) == 8, name
@@ -163,8 +164,18 @@ def test_tier2_measured_every_layout_and_concurrency_with_a_passing_trace():
             assert s["communication"] == pytest.approx(
                 s["dispatch"] + s["combine"] + s["other_comm"]
             )
-            assert s["exposed_communication"] <= s["communication"] + 1e-9
-            assert gpu["steps"] >= 20
+            assert s["stream_communication"] <= s["communication"] + 1e-9
+            total = (
+                sum(
+                    v
+                    for k, v in s.items()
+                    if k.startswith("stream_") and k != ("stream_communication")
+                )
+                + s["idle"]
+            )
+            assert total == pytest.approx(1.0)  # stream order and idle time fill the step
+            assert gpu["steps"] >= 20 and gpu["streams"] == 1
+        assert trace["first_step_left_out"] is True
 
 
 def test_tier2_only_data_parallel_expert_parallelism_dispatches():
@@ -181,7 +192,8 @@ def test_tier2_every_request_got_all_its_tokens_and_the_gpu_machine_is_recorded(
         assert record["environment"]["hardware"]["nvidia_gpus"], name  # the H100 node's
         for row in record["result"]["rows"]:
             assert len(row["runs"]) == 3
-            # the server's usage said 256 tokens for every request (tier2.py stops if not);
-            # one streamed token can carry no text (a piece of a multi-byte character), so
-            # a request can have one text event fewer
+            # Every request's token count (the server's usage) was checked during the run:
+            # tier2.py stops if any request got other than 256. What the file keeps is the
+            # median number of text events per request; one token can carry no text (a
+            # piece of a multi-byte character), so it can be one short.
             assert all(run["pieces_per_request"] >= 255 for run in row["runs"])
