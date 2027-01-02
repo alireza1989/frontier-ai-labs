@@ -22,6 +22,12 @@ MODULES = [
     "step6",
     "step7",
     "nolima_names",
+    "tier2",
+    "lm",
+    "fineweb",
+    "train",
+    "recall",
+    "stretch",
 ]
 
 

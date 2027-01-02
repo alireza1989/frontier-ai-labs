@@ -194,6 +194,9 @@ class GatedDeltaNetFLA(nn.Module):
             layer_idx=layer_idx,
         )
 
+    # torch.compile leaves this layer alone: its Triton kernels are already fused, and tracing
+    # into them made compiling the hybrid take many minutes on the first try.
+    @torch.compiler.disable
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return self.layer(x)[0]
 
