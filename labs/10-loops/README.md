@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Tier 0 steps 1 to 5 have run. Step 1 ran with a scripted model in a real Docker container. Steps 2 to 5 ran on 31 December 2026 on my newer Mac (M5 Pro, 48 GB), with `claude-haiku-5-5` through the API at $0.10 per million input tokens and $0.50 per million output tokens (the prices I gave the harness), Harbor 0.31.0, mini-swe-agent 3.1.0 and the Terminal-Bench 2 tasks in Docker. Steps 2 and 3 cost $4.16 by Harbor's record and $4.42 once the trials Harbor recorded nothing for are added from the loop's own logs (`results/step4_audit.json`). Step 5 ran twice: the answers of the run reported here cost $0.07 by its own record, and those of a first run, whose search failed, $0.11 by their token counts; neither recorded the judge's calls. Step 1's `--live` mode has not run. Tier 1 ran on a rented H100 (see below); Tier 2 is not written and waits in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
+Tier 0 steps 1 to 5 have run. Step 1 ran with a scripted model in a real Docker container. Steps 2 to 5 ran on 31 December 2026 on my newer Mac (M5 Pro, 48 GB), with `claude-haiku-5-5` through the API at $0.10 per million input tokens and $0.50 per million output tokens (the prices I gave the harness), Harbor 0.31.0, mini-swe-agent 3.1.0 and the Terminal-Bench 2 tasks in Docker. Steps 2 and 3 cost $4.16 by Harbor's record and $4.42 once the trials Harbor recorded nothing for are added from the loop's own logs (`results/step4_audit.json`). Step 5 ran twice: the answers of the run reported here cost $0.07 by its own record, and those of a first run, whose search failed, $0.11 by their token counts; neither recorded the judge's calls. Step 1's `--live` mode ran on 1 January 2027 with the same model: two model calls, 979 input and 99 output tokens, $0.00015 at those prices (`results/step1_live.json`); I ran it three times in all, about $0.0004, because the first two recorded no cost. Tier 1 ran on a rented H100 (see below); Tier 2 is not written and waits in [gpu/BACKLOG.md](../../gpu/BACKLOG.md).
 
 **With 20 tasks, no difference in this lab is larger than the noise.** Two runs of the unchanged loop solved 11 and 12 tasks, but they disagreed on 5 of the 20. Two of the five ingredients, compaction and guardrails, never acted in their runs, so those runs were in effect two more runs of the same loop: the four solved 11, 12, 11 and 14 tasks. mini-SWE-agent solved 15, 20 points above the loop's first run, so the course's 10-point check failed in this run, but even that gap is not clearly larger than the noise (step 2).
 
@@ -65,7 +65,7 @@ Pass rates in steps 2 to 4 are out of 20 tasks, so one task is 5 points. "Cost p
 
 #### Step 1 · Write the loop
 
-Status: run (scripted model). Needs: Docker. Run: `./run.sh step1`; `./run.sh step1 --live` does the same task with a real model (paid, a few cents; not run yet).
+Status: run (scripted model, and live with `claude-haiku-5-5`). Needs: Docker, and an API key for `--live`. Run: `./run.sh step1`; `./run.sh step1 --live` does the same task with a real model (paid, a fraction of a cent; set `FLAB_API_MODEL`, `OPENAI_BASE_URL` if you use a gateway, and `FLAB_PRICE_IN` and `FLAB_PRICE_OUT` so the cost is recorded). The live run with `claude-haiku-5-5` wrote the file and stopped after two model calls, with the log's events in order: start, model_call, model_reply, tool_result, model_call, model_reply, end (`results/step1_live.json`).
 
 Check: Run one trivial task by hand ("create hello.txt") and read the JSONL log. Every model call, tool call and result should be there in order.
 
@@ -362,6 +362,7 @@ The 32 tests in `tests/test_tier1.py` run Tier 1 on a CPU with a scripted server
 Each JSON file records the date, hardware, OS, Python version and package versions.
 
 - `results/step1_run.json` and `results/step1_log.jsonl`: the scripted step 1 run and its log.
+- `results/step1_live.json` and `results/step1_live_log.jsonl`: step 1 with `claude-haiku-5-5`, and its log.
 - `results/step2_baseline.json`: the 20 tasks, the model id, and the loop's and mini-SWE-agent's pass rate, cost, tokens and time (its `paid_runs` field is wrong, see step 2).
 - `results/step3_variants.json`: the second baseline run and the five ingredients, one row each.
 - `results/step4_table.json`: the ablation table, the second baseline run and the name the step picked.
