@@ -31,6 +31,7 @@
     },
     {
       "date": "2027-01-02",
+      "tier": 2,
       "provider": "Google Cloud",
       "machine": "a2-highgpu-2g (2 x NVIDIA A100 40GB)",
       "zone": "us-central1-a",
@@ -45,6 +46,7 @@
     },
     {
       "date": "2027-01-02",
+      "tier": 2,
       "provider": "Google Cloud",
       "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
       "zone": "us-central1-c",
@@ -59,6 +61,7 @@
     },
     {
       "date": "2027-01-02",
+      "tier": 2,
       "provider": "Google Cloud",
       "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
       "zone": "us-central1-a",
