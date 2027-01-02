@@ -200,12 +200,13 @@ def label_of(name: str) -> str:
 
 
 def plot(vllm_rows: dict | None, mlx_rows: dict | None, path: Path) -> None:
-    """Tier 0's curve (step5_curve.json) with step 13's greedy points on it."""
+    """Tier 0's curve (step5_curve.json, in grey) with step 13's greedy points on it: one colour
+    per model, a star where MLX scored it (Tier 0's harness), a diamond where vLLM did."""
     from flab import plot as fplot
 
     curve = T.read_json(T.LAB / "results" / "step5_curve.json")["result"]["lines"]
     fplot.use_style()
-    fig, ax = fplot.plt.subplots(figsize=(8.6, 5.4))
+    fig, ax = fplot.plt.subplots(figsize=(10.5, 5.4))
     for family, pts in curve.items():
         ax.plot(
             [p["mean_tokens"] for p in pts],
@@ -213,32 +214,51 @@ def plot(vllm_rows: dict | None, mlx_rows: dict | None, path: Path) -> None:
             marker="o",
             markersize=3,
             linewidth=1,
-            alpha=0.45,
+            color="0.6",
+            alpha=0.8,
             linestyle="--" if "ceiling" in family else "-",
-            label=f"Tier 0: {family}",
         )
-    markers = {"mlx": ("*", 13), "vllm": ("D", 6)}
+        last = pts[-1]
+        ax.annotate(
+            family,
+            (last["mean_tokens"], last["accuracy"]),
+            fontsize=7,
+            color="0.4",
+            xytext=(4, 2),
+            textcoords="offset points",
+        )
+    names = ["base"] + sorted(
+        {n for rows in (vllm_rows, mlx_rows) if rows for n in rows if n.startswith("step13-")}
+    )
+    colours = dict(
+        zip(names, fplot.plt.rcParams["axes.prop_cycle"].by_key()["color"], strict=False)
+    )
+    markers = {"mlx": ("*", 14), "vllm": ("D", 7)}
     for kind, rows in (("mlx", mlx_rows), ("vllm", vllm_rows)):
-        if not rows:
-            continue
-        for name, r in rows.items():
-            if name.startswith("base") and kind == "mlx":
-                continue  # Tier 0's greedy point is the same measurement
+        for name in names:
+            if not rows or name not in rows:
+                continue
+            r = rows[name]
             m, size = markers[kind]
             where = "MLX" if kind == "mlx" else "vLLM"
+            label = label_of(name) + (
+                " (Tier 0's own point)" if kind == "mlx" and name == "base" else ""
+            )
             ax.plot(
                 [r["mean_tokens"]],
                 [r["accuracy"]],
                 marker=m,
                 markersize=size,
                 linestyle="none",
-                label=f"step 13 ({where}): {label_of(name)}",
+                color=colours[name],
+                label=f"{where}: {label}",
             )
     ax.set_xscale("log")
     ax.set_xlabel("mean generated tokens per problem (log scale)")
     ax.set_ylabel("accuracy on the 200 problems")
-    ax.set_title("Qwen3-0.6B: Tier 0's curve and step 13's shorter greedy answers")
-    ax.legend(fontsize=6.5, loc="lower right")
+    ax.set_title("Qwen3-0.6B: Tier 0's curve (grey) and step 13's greedy answers")
+    ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.12, 1.0))
+    fig.subplots_adjust(left=0.07, right=0.66)
     print(f"wrote {fplot.save(fig, path)}")
 
 
@@ -321,10 +341,16 @@ def main() -> None:
     p.add_argument("--stage", help="train one run only, e.g. step13-alpha-0.2")
     p.add_argument("--stop-after", type=int, help="stop after N steps (to test resuming)")
     p.add_argument("--mlx", action="store_true", help="score the copied-back models with MLX")
+    p.add_argument("--plot", action="store_true", help="redraw step13_curve.png from the results")
     p.add_argument("--in-process", action="store_true", help=argparse.SUPPRESS)
     a = p.parse_args()
     cfg = T.load(smoke=a.smoke)
     base, out = T.root(__package__, a.smoke), T.results(__package__, a.smoke)
+    if a.plot:
+        files = [out / "step13_length.json", out / "step13_mlx.json"]
+        rows = [T.read_json(f)["result"]["models"] if f.exists() else None for f in files]
+        plot(rows[0], rows[1], out / "step13_curve.png")
+        return
     if a.mlx:
         mlx_rows = run_mlx(cfg, base, out)
         vllm = out / "step13_length.json"

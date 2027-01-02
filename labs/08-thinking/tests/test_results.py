@@ -60,3 +60,32 @@ def test_gpu_cost_adds_up():
         assert abs(total - g["total_cost_usd"]) < 0.01
         for r in g["runs"]:
             assert abs(r["hours"] * r["price_per_hour_usd"] - r["cost_usd"]) < 0.02
+
+
+def test_step13_easy_numbers_follow_from_the_per_problem_table():
+    path = RESULTS / "step13_length.json"
+    if not path.exists():
+        return
+    r = json.loads(path.read_text())["result"]
+    easy = set(r["easy_problems"])
+    base = [x["tokens"] for x in r["per_problem"]["base"] if x["id"] in easy]
+    for name, rows in r["per_problem"].items():
+        assert len(rows) == 200
+        e = [x for x in rows if x["id"] in easy]
+        mean = sum(x["tokens"] for x in e) / len(e)
+        assert abs(mean - r["models"][name]["easy"]["mean_tokens"]) < 1e-9
+        if name != "base":
+            cut = 1 - mean / (sum(base) / len(base))
+            assert abs(cut - r["models"][name]["easy_token_cut_vs_base"]) < 1e-9
+
+
+def test_step14_merge_costs_the_paths_plus_its_reply():
+    path = RESULTS / "step14_parallel.json"
+    if not path.exists():
+        return
+    r = json.loads(path.read_text())["result"]
+    for row in r["merge"].values():
+        assert row["mean_tokens"] > r["paths"]["mean_tokens_of_four"]
+        n = row["matched_self_consistency_n"]
+        if n is not None:
+            assert r["self_consistency"][n - 1]["mean_tokens"] >= row["mean_tokens"]
