@@ -391,6 +391,7 @@ LOG_KEEP = re.compile(
     r"|expert parallelism is enabled|block scales|complete checkpoint blocks|deepgemm)"
 )
 PATH = re.compile(r"(/[\w.\-]+){2,}")
+PROGRESS = re.compile(r"\|\s*\d+/\d+ \[")
 
 
 def kv_cache_tokens(log: str) -> list[int]:
@@ -403,8 +404,9 @@ def notable_lines(log: str, limit: int = 40) -> list[str]:
     """The log lines about MoE kernels and communication, without paths or timestamps,
     each kept once."""
     seen, out = set(), []
-    for line in log.splitlines():
-        if not LOG_KEEP.search(line) or "Traceback" in line:
+    for line in log.replace("\r", "\n").splitlines():
+        # progress bars (tqdm's "| 8/1524 [00:12<...") are not choices
+        if not LOG_KEEP.search(line) or "Traceback" in line or PROGRESS.search(line):
             continue
         text = PATH.sub("<path>", line.split("] ", 1)[-1]).strip()
         if text and text not in seen:
@@ -465,7 +467,12 @@ def roles(names: list[str], all2all: bool) -> list[str]:
     expert without).
 
     Every other communication kernel is "other_comm": attention's all-reduce, gathering the
-    logits, data parallelism's bookkeeping.
+    logits, data parallelism's bookkeeping. That includes a communication kernel with "qk"
+    in its name wherever it runs: MiniMax normalises q and k over all heads, so with tensor
+    parallelism vLLM adds up the norms' sums of squares across GPUs
+    (minimax_reduce_qk_rms_kernel_lamport). It runs at the start of attention, after the
+    q, k, v projection and before any attention kernel, so by position alone it would pass
+    for the previous layer's combine.
     """
     # BEGIN SOLUTION
     out, last = [], None
@@ -474,6 +481,9 @@ def roles(names: list[str], all2all: bool) -> list[str]:
         if kind is None:
             out.append("compute")
             last = anchor(name) or last
+            continue
+        if "qk" in name.lower():
+            out.append("other_comm")
             continue
         after = last == "experts"
         if all2all and kind == "gather":

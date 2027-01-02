@@ -193,6 +193,7 @@ LOG = "\n".join(
         "allgather_reducescatter",
         "(APIServer pid=5) INFO 01-01 10:00:03 [utils.py:1] non-default args: "
         "{'enable_expert_parallel': True}",
+        "DeepGEMM warmup:   1%|          | 8/1524 [00:12<34:36,  1.37s/it]",
     ]
 )
 
@@ -206,7 +207,7 @@ def test_notable_log_lines_keep_the_moe_choices_without_paths(parallel):
     assert any("TRITON Fp8 MoE backend" in x for x in lines)
     assert any("allgather_reducescatter" in x for x in lines)
     assert not any("/home/" in x for x in lines)
-    assert not any("non-default args" in x for x in lines)
+    assert not any("non-default args" in x or "warmup:" in x for x in lines)
 
 
 # Which kernels are communication, and their roles
@@ -242,6 +243,14 @@ def test_roles_under_tensor_parallelism(parallel):
     got = parallel.roles(layer * 2, all2all=False)
     comm = [(n, r) for n, r in zip(layer * 2, got, strict=True) if r != "compute"]
     assert [r for _, r in comm] == ["other_comm", "combine"] * 2
+
+
+def test_minimax_qk_norm_all_reduce_belongs_to_attention(parallel):
+    qk = "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<bf16, 8>"
+    fused = "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<8, bf16>"
+    layer = [OPROJ, qk, ATTN, OPROJ, fused, TOPK, EXPERT, MOESUM, fused]
+    got = parallel.roles(layer * 2, all2all=False)
+    assert [r for r in got if r != "compute"] == ["other_comm", "other_comm", "combine"] * 2
 
 
 def test_roles_under_data_parallel_expert_parallelism(parallel):

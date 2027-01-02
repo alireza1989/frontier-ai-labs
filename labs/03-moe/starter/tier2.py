@@ -552,6 +552,9 @@ def main(argv: list[str] | None = None) -> int:
             if sqlite.is_file() and path.is_file():
                 record = json.loads(path.read_text())["result"]
                 record["trace"] = analyze(name, sqlite, sweep_tpot(record["rows"]))
+                log = WORK / f"{name}.log"
+                if log.is_file():
+                    record["log_lines"] = notable_lines(log.read_text(errors="replace"))
                 print_trace(name, record["trace"])
                 write_result(path, record)
     else:
