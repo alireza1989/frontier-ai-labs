@@ -853,6 +853,24 @@ Tier 2 (steps 13 to 15) ran on 2 January 2027 (UTC) on two spot `a2-highgpu-1g` 
 - **Step 15's search ran twice.** The first run's beam-versus-best-of-N table was empty because the code looked for a family name that didn't match ("best-of-N, PRM last step" against "best-of-N, PRM, last step"); fixed and tested in bc08ada, and the search stage rerun on the same machine. I shipped the fix with `git archive` over ssh (what `gpu/gcp.sh setup` does) because gcloud's login had expired. The rerun's beam search accuracies differ from the first run's by up to 5.5 points (vLLM's sampling in the search is not seeded per request); both files are committed (`step15_search.json`, `step15_search_first_run.json`). Beam search scored below best-of-N at every N in both runs, but every 95% interval of the difference includes 0, so the gap is within the noise.
 - **gcloud's login expired mid-run** ("Reauthentication failed. cannot prompt during non-interactive execution"). I copied the results back with scp and `~/.ssh/google_compute_engine`, and stopped both machines from inside (`sync; sudo poweroff`). The hours in gpu_runs.json end at those stops; the stopped disks' charge until deletion is not counted.
 
+### Lab 16 Tier 2: d1 at half its batch, Fast-dLLM v2's recipe at 1.3% of its tokens (2027-01-02)
+
+Tier 2 (steps 10 and 11) ran on 2 January 2027 (UTC) on three spot A100 40 GB machines (14.03 machine-hours, $69.38; `labs/16-diffusion-lm/results/gpu_runs.json`).
+
+- Step 10 runs d1 (github.com/dllm-reasoning/d1 at faf85d6, Apache-2.0) unchanged, through `solution/d1_train.py`, in `tier2-d1/` with d1's env.yml pins, with these changes:
+  - Two pins changed for Python 3.12: wandb 0.19.8 instead of 0.15.3 (0.15.3's dependency pathtools needs the removed `imp` module to build), and pyarrow 19.0.1 (newer ones need NumPy 2, which d1's pins exclude).
+  - d1's sampler (`DiffuGRPOTrainer.generate`) has no `torch.no_grad()`, so autograd keeps activations for every denoising pass. That ran out of memory on a 40 GB A100, so I wrap it in `no_grad`; the sampled tokens are the same.
+  - d1 passes a one-element tensor to accelerate's `set_seed`, which Python 3.12's `random.seed` refuses; it is now cast to int.
+  - d1's script never resumes (`trainer.train()` has no argument); `d1_train.py` resumes from the last checkpoint.
+  - d1's data loader takes the Countdown data at the Hub's latest revision; it is now pinned to lab 08's revision.
+  - d1's Countdown evaluation prompt asks for `\boxed{}` while its training prompt and reward use `<answer>` tags. I kept both as d1 has them.
+  - Scale: 4 A100 40 GB (the 80 GB quota is 0 in every region I checked), 1,472 steps at half d1's batch against d1's 5,000 on 8 A100 80 GB, chosen for a budget of about $50.
+- Step 11:
+  - The Fast-dLLM v2 repository's training script (`v2/train_scripts/finetune_alpaca.sh`) starts from the already-converted Fast_dLLM_v2_7B. The recipe itself (block-diffusion masks, complementary masks, token shift) lives in the Hub checkpoint's `modeling.py`. So I load Qwen2.5-1.5B-Instruct's weights into that class and train with my own loop instead of LMFlow.
+  - The paper's abstract says about 1B tokens, but its appendix A.1 gives 3.15B for the 1.5B model (1.31B for 7B). I trained on 40M.
+  - Model choices: Qwen2.5-1.5B-Instruct so NVIDIA's Fast_dLLM_v2_1.5B is a same-weights reference; the Nemotron math (70%) and chat (30%) rows with thinking off; an AR control on the same data, which is the paper's Nemo-FT baseline.
+- gcloud's login expired during the run. I finished over direct ssh and powered the machines off from inside (`sync; sudo poweroff`); the hours end at those stops, and the stopped disks' charge until deletion is not counted.
+
 ## Checked against the pinned versions (2026-12-24)
 
 - All 52 package versions that the briefs pin exist on PyPI.
