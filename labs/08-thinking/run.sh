@@ -17,6 +17,7 @@
 #   ./run.sh tier2          steps 13, 14 and 15
 #   ./run.sh step13 --mlx   (on a Mac, after copying step 13's adapters back) scores step 13's
 #                           models with Tier 0's MLX code, for Tier 0's chart
+#   ./run.sh tier2-compare  paired comparisons with intervals from Tier 2's result files (laptop)
 #   ./run.sh trace-lengths  measures the brief's trace datasets on a laptop (step 11's choice)
 #   ./run.sh think-token    checks the base model's </think> row on a laptop (why only 2 of
 #                           44,800 GRPO replies passed the format check)
@@ -112,6 +113,11 @@ case "${1:-list}" in
         for step in "${TIER2_ORDER[@]}"; do
             run_in_tier1 "$step"
         done
+        ;;
+    tier2-compare)
+        pkg=$(code_package)
+        echo "== $LAB tier 2 paired comparisons ($pkg)"
+        uv run python -m "$pkg.tier2_compare"
         ;;
     trace-lengths)
         pkg=$(code_package)
