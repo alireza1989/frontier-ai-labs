@@ -510,7 +510,7 @@ def download() -> None:
                 "revision": MODEL.revision,
                 "bytes": size,
                 "seconds": seconds,
-                "hf_home_in_ram": os.environ.get("HF_HOME", "").startswith("/dev/shm"),
+                "cache_in_ram": os.environ.get("HF_HUB_CACHE", "").startswith("/dev/shm"),
             },
         )
 

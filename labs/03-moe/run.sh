@@ -77,8 +77,10 @@ run_tier1() {
 }
 
 # Tier 2 needs the 230 GB model in the Hugging Face cache. A machine with much more RAM than
-# that (an a3-highgpu-8g has 1,872 GB) keeps it in /dev/shm: no disk limits the download or
-# the loading, and it is gone with the machine. Elsewhere the usual cache is used.
+# that (an a3-highgpu-8g has 1,872 GB) keeps the cache's files in /dev/shm: no disk limits the
+# download or the loading, and they are gone with the machine. (The token file stays where
+# huggingface_hub looks for it.) Elsewhere the usual cache is used. On the dry-run machine
+# (2 L4s), downloads into /dev/shm ran at about 1.4 GB/s and into its boot disk at 0.19 GB/s.
 run_tier2() {
     local pkg arg free
     for arg in "$@"; do
@@ -89,13 +91,14 @@ run_tier2() {
                 ;;
         esac
     done
-    if [ -z "${HF_HOME:-}" ] && [ -d /dev/shm ]; then
+    if [ -z "${HF_HUB_CACHE:-}" ] && [ -d /dev/shm ]; then
         free=$(df -BG --output=avail /dev/shm 2> /dev/null | tail -1 | tr -dc 0-9)
         if [ "${free:-0}" -ge 400 ]; then
-            export HF_HOME=/dev/shm/hf
+            export HF_HUB_CACHE=/dev/shm/hf/hub HF_XET_CACHE=/dev/shm/hf/xet
         fi
     fi
-    echo "Hugging Face cache: ${HF_HOME:-the default}"
+    export HF_XET_HIGH_PERFORMANCE=1
+    echo "Hugging Face cache: ${HF_HUB_CACHE:-the default}"
     case " $* " in
         *" --no-nsys "* | *" --download "*) ;;
         *) bash ../01-gpu/tier1/install_nsys.sh ;;
