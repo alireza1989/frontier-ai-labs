@@ -1,0 +1,92 @@
+{
+  "result": {
+    "files": {
+      "SFT/math/math_v1.jsonl": {
+        "samples_read": 29212,
+        "rows": 13671
+      },
+      "SFT/chat/chat.jsonl": {
+        "samples_read": 11659,
+        "rows": 5859
+      }
+    },
+    "rows": 19530,
+    "tokens": 39997440,
+    "trained_tokens": 34988777,
+    "mask_pad_tokens": 0,
+    "seq_len": 2048,
+    "block": null,
+    "dataset": "nvidia/Llama-Nemotron-Post-Training-Dataset",
+    "revision": "ab2a40d258a6a4d9d4c277d702aeea445081766c",
+    "objective": "ar"
+  },
+  "environment": {
+    "date": "2027-01-02T04:36:02+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 12,
+      "ram_gib": 83.5,
+      "nvidia_gpus": [
+        "NVIDIA A100-SXM4-40GB, 40960 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "914421434bbee0a7cb79df3997bbb654dde8a473",
+    "packages": {
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "einops": "0.8.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "hf-xet": "1.8.2",
+      "huggingface-hub": "0.36.2",
+      "idna": "3.22",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.10.3",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.2.6",
+      "nvidia-cublas-cu12": "12.6.4.1",
+      "nvidia-cuda-cupti-cu12": "12.6.80",
+      "nvidia-cuda-nvrtc-cu12": "12.6.77",
+      "nvidia-cuda-runtime-cu12": "12.6.77",
+      "nvidia-cudnn-cu12": "9.5.1.17",
+      "nvidia-cufft-cu12": "11.3.0.4",
+      "nvidia-cufile-cu12": "1.11.1.6",
+      "nvidia-curand-cu12": "10.3.7.77",
+      "nvidia-cusolver-cu12": "11.7.1.2",
+      "nvidia-cusparse-cu12": "12.5.4.2",
+      "nvidia-cusparselt-cu12": "0.6.3",
+      "nvidia-nccl-cu12": "2.26.2",
+      "nvidia-nvjitlink-cu12": "12.6.85",
+      "nvidia-nvtx-cu12": "12.6.77",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pyarrow": "20.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2027.1.1",
+      "requests": "2.34.2",
+      "safetensors": "0.5.3",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.7.1",
+      "tqdm": "4.70.2",
+      "transformers": "4.53.1",
+      "triton": "3.3.1",
+      "typing-extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1"
+    }
+  }
+}

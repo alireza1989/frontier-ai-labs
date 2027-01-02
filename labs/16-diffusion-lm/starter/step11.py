@@ -111,7 +111,9 @@ def train(objective: str, batch: int, lr: float) -> None:
             "objective": objective,
             "base": bd.BASE_REPO,
             "base_revision": bd.BASE_REVISION,
-            "model_code": f"{bd.REF_REPO}@{bd.REF_REVISION} modeling.py",
+            "model_code": f"{bd.REF_REPO}@{bd.REF_REVISION} modeling.py"
+            if objective == "bd"
+            else "transformers Qwen2ForCausalLM",
             "lr": lr,
             "rows_per_step": batch,
             "seq_len": bd.SEQ_LEN,
@@ -353,6 +355,7 @@ def report() -> None:
         if step is not None:
             t = train_info[u["kind"]]
             tokens = step * t["rows_per_step"] * t["seq_len"]
+        first50 = [r for r in u["records"] if r["id"] < N_BATCH1]
         rows.append(
             {
                 "model": u["model"],
@@ -371,6 +374,7 @@ def report() -> None:
                         "truncated",
                     )
                 },
+                "accuracy_first_50": sum(r["correct"] for r in first50) / len(first50),
             }
         )
     rows.sort(key=lambda r: (r["model"], r["setting"], r["batch_size"]))
@@ -438,18 +442,22 @@ def plot(rows: list[dict], train_info: dict, path: Path) -> None:
     ax.set_ylim(0, 1)
     ax.legend(fontsize=8)
     ax = axes[2]
+    finals = {}
+    for r in rows:  # the last saved step of each fine-tune
+        if r["train_step"] is not None:
+            finals[r["kind"]] = max(finals.get(r["kind"], 0), r["train_step"])
+    names = {"qwen": "Qwen2.5 (AR)", "ref": "NVIDIA's v2", f"bd-step{finals.get('bd')}": "mine",
+             f"ar-step{finals.get('ar')}": "AR control"}  # fmt: skip
     for b, m in ((1, "o"), (32, "s")):
         for r in rows:
-            if r["batch_size"] == b:
-                ax.scatter(r["tokens_per_second"], r["accuracy"], marker=m)
-                ax.annotate(
-                    f"{r['model']} {r['setting']} bs{b}",
-                    (r["tokens_per_second"], r["accuracy"]),
-                    fontsize=6,
-                )
+            if r["batch_size"] == b and r["model"] in names:
+                x, y = r["tokens_per_second"], r["accuracy_first_50"]
+                ax.scatter(x, y, marker=m, color="tab:blue" if b == 1 else "tab:orange")
+                ax.annotate(f"{names[r['model']]} {r['setting']}", (x, y), fontsize=6)
+    ax.set_title("circles: batch 1, squares: batch 32 (first 50 problems)", fontsize=9)
     ax.set_xscale("log")
     ax.set_xlabel("tokens per second (log)")
-    ax.set_ylabel("accuracy")
+    ax.set_ylabel("GSM8K accuracy, first 50 problems")
     fig.tight_layout()
     fplot.save(fig, path)
 
