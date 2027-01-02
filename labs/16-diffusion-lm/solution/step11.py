@@ -33,6 +33,7 @@ import gzip
 import importlib.util
 import json
 import os
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -141,6 +142,7 @@ def batch_sample_fn():
             path.write_bytes(r.read())
     spec = importlib.util.spec_from_file_location("fastdllm_v2_generation", path)
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module  # its @auto_docstring looks the module up by name
     spec.loader.exec_module(module)
     return module.Fast_dLLM_QwenForCausalLM.batch_sample
 
@@ -170,7 +172,9 @@ def answer_bd(model, tok, sample, batch_ids: list[list[int]], setting: dict) -> 
 
     lens = [len(x) for x in batch_ids]
     width = max(lens)
-    x = torch.tensor([ids + [bd.MASK_ID] * (width - len(ids)) for ids in batch_ids], device="cuda")
+    x = torch.tensor(
+        [ids + [bd.MASK_ID] * (width - len(ids)) for ids in batch_ids], device=model.device
+    )
     out = sample(
         model,
         x,
@@ -180,7 +184,7 @@ def answer_bd(model, tok, sample, batch_ids: list[list[int]], setting: dict) -> 
         max_new_tokens=MAX_NEW,
         mask_id=bd.MASK_ID,
         min_len=min(lens),
-        seq_len=torch.tensor(lens, device="cuda"),
+        seq_len=torch.tensor(lens, device=model.device),
         stop_token=bd.STOP_ID,
         **setting,
     )
@@ -192,9 +196,9 @@ def answer_ar(model, tok, batch_ids: list[list[int]]) -> list[list[int]]:
 
     width = max(len(x) for x in batch_ids)
     pad = tok.pad_token_id
-    x = torch.tensor([[pad] * (width - len(ids)) + ids for ids in batch_ids], device="cuda")
+    x = torch.tensor([[pad] * (width - len(ids)) + ids for ids in batch_ids], device=model.device)
     mask = torch.tensor(
-        [[0] * (width - len(ids)) + [1] * len(ids) for ids in batch_ids], device="cuda"
+        [[0] * (width - len(ids)) + [1] * len(ids) for ids in batch_ids], device=model.device
     )
     out = model.generate(
         input_ids=x,
