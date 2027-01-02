@@ -1,5 +1,5 @@
 {
-  "what": "The rented GPU time behind steps 5 to 8 (Tier 1) and steps 10 and 11 (Tier 2), written by hand from the coordinator's command log (gpu/gcp.sh does not log it). The cost is the hours times the spot list price for us-central1 on the Google Cloud pricing page read on 29 December 2026; the invoice may differ. The machine was stopped, not deleted, so its disk (with the downloaded models) still costs a little until it is deleted; that is not counted here.",
+  "what": "The rented GPU time behind steps 5 to 8 (Tier 1) and steps 10 and 11 (Tier 2), written by hand from the coordinator's command log (gpu/gcp.sh does not log it). The cost is the hours times the spot list price for us-central1 on the Google Cloud pricing page read on 29 December 2026; the invoice may differ. The Tier 1 machine was stopped, then deleted nine minutes later; its disk's charge in between is not counted here.",
   "runs": [
     {
       "date": "2026-12-31",
@@ -9,6 +9,7 @@
       "provisioning": "spot, termination action STOP",
       "created": "11:28:35",
       "stopped": "15:41:43",
+      "deleted": "15:50:15",
       "timezone": "UTC-5",
       "hours": 4.22,
       "price_per_hour_usd": 2.204,

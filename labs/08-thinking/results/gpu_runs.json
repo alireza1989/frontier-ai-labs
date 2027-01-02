@@ -28,12 +28,12 @@
       "preemptions": 0,
       "tier": 2,
       "name": "lab08t2",
-      "deleted": "12:26:40",
+      "deleted": "12:26:38",
       "created": "03:38:31",
       "stopped": "05:50:14",
       "hours": 2.195,
       "cost_usd": 4.84,
-      "note": "Tier 2 step 13 (three GRPO runs and their vLLM scores). Created with gpu/gcp.sh; the start is the instance's creationTimestamp. gcloud's login expired during the run, so the results and adapters were copied back with scp using the Compute Engine ssh key, and the machine was stopped from inside (sync, then sudo poweroff) at the time given. It was deleted at 12:26:40 UTC, once gcloud's login worked again; the hours end at the stop, and the stopped disk's charge until deletion is not included.",
+      "note": "Tier 2 step 13 (three GRPO runs and their vLLM scores). Created with gpu/gcp.sh; the start is the instance's creationTimestamp. gcloud's login expired during the run, so the results and adapters were copied back with scp using the Compute Engine ssh key, and the machine was stopped from inside (sync, then sudo poweroff) at the time given. It was deleted at 12:26:38 UTC, once gcloud's login worked again; the hours end at the stop, and the stopped disk's charge until deletion is not included.",
       "code_commit": "6306cbb"
     },
     {
