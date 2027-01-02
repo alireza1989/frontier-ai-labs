@@ -81,6 +81,7 @@ from .parallel import (
     run_batch,
     server_command,
     shares,
+    startup_lines,
     summarize_batch,
 )
 
@@ -267,34 +268,51 @@ def export_sqlite(nsys: str, name: str) -> Path | None:
 
 
 def analyze(name: str, sqlite: Path, measured_tpot_s: float | None) -> dict:
-    """Each GPU's decode step from the trace, split by role, and the checks on it."""
+    """Each GPU's decode steps from the trace, split by role, and the checks on them.
+
+    The first traced step is left out: it holds the start of the profiler, and its
+    communication kernels ran far longer than in the steps after it (on tp8's GPU 0, 6.78 ms
+    against about 1.95 ms)."""
     all2all = name.startswith("dp")
     gpus = {}
     batch_per_gpu = []
     decode_only = True
+    one_stream = True
     for device, trace in read_trace(sqlite).items():
-        starts, names = trace["step_starts"], trace["step_names"]
+        starts, names = trace["step_starts"][1:], trace["step_names"][1:]
         if len(starts) < 3:
             continue
         g = gpu_steps(trace["kernels"], starts, all2all)
         decode_only &= all(ctx == 0 for ctx, _, _, _ in names)
-        batch_per_gpu.append(statistics.median(gen for _, _, gen, _ in names))
+        one_stream &= trace["streams"] == 1
+        batch_per_gpu.append({gen for _, _, gen, _ in names[:-1]})  # the steps measured
         top = sorted(g["kernels"].items(), key=lambda kv: -kv[1]["us"])
         gpus[str(device)] = {
             "steps": g["steps"],
+            "streams": trace["streams"],
             "span_us": g["span_us"],
             "us": g["us"],
-            "exposed_comm_us": g["exposed_comm_us"],
+            "stream_us": g["stream_us"],
             "idle_us": g["idle_us"],
             "shares": shares(g),
             "top_kernels": [{"name": k, "role": r} | v for (k, r), v in top[:15]],
             "comm_kernels": [{"name": k, "role": r} | v for (k, r), v in top if r != "compute"],
         }
+        if len(gpus) == 1:  # every kernel of the first GPU, for reading later
+            gpus[str(device)]["all_kernels"] = [{"name": k, "role": r} | v for (k, r), v in top]
     if not gpus:
         raise RuntimeError(f"no GPU in {sqlite} has two traced steps")
-    # With tensor parallelism every GPU sees the whole batch; with data parallelism each
-    # sees its own share, and the shares add up to the batch.
-    batch = sum(batch_per_gpu) if all2all else statistics.median(batch_per_gpu)
+    # With tensor parallelism every GPU sees the whole batch in every step; with data
+    # parallelism each sees its own share, the same in every step, and the shares add up to
+    # the batch.
+    steady = all(len(b) == 1 for b in batch_per_gpu)
+    sizes = [next(iter(b)) for b in batch_per_gpu] if steady else []
+    if not steady:
+        batch = None
+    elif all2all:
+        batch = sum(sizes)
+    else:
+        batch = sizes[0] if len(set(sizes)) == 1 else None
     span = statistics.median(g["span_us"] for g in gpus.values())
     median_share = {
         key: statistics.median(g["shares"][key] for g in gpus.values())
@@ -302,20 +320,27 @@ def analyze(name: str, sqlite: Path, measured_tpot_s: float | None) -> dict:
     }
     checks = {
         "decode_steps_only": decode_only,
+        "one_stream_per_gpu": one_stream,
         "batch_in_trace": batch,
         "batch_matches": batch == PROFILE_CONCURRENCY,
     }
     if measured_tpot_s:
         checks["trace_step_over_measured_tpot"] = span / 1e6 / measured_tpot_s
         checks["trace_step_matches"] = abs(span / 1e6 / measured_tpot_s - 1) <= STEP_TOLERANCE
+
+    def share_range(key):
+        return [
+            min(g["shares"][key] for g in gpus.values()),
+            max(g["shares"][key] for g in gpus.values()),
+        ]
+
     return {
+        "first_step_left_out": True,
         "gpus": gpus,
         "median_span_us": span,
         "median_shares": median_share,
-        "communication_share_range": [
-            min(g["shares"]["communication"] for g in gpus.values()),
-            max(g["shares"]["communication"] for g in gpus.values()),
-        ],
+        "communication_share_range": share_range("communication"),
+        "stream_communication_share_range": share_range("stream_communication"),
         "checks": checks,
     }
 
@@ -356,6 +381,7 @@ def run_layout(name: str, nsys: str | None) -> None:
     finally:
         stop_server(proc)
     state["log_lines"] = notable_lines(log_path.read_text(errors="replace"))
+    state["startup_lines"] = startup_lines(log_path.read_text(errors="replace"))
     if nsys:
         sqlite = export_sqlite(nsys, name)
         if sqlite is None:
@@ -415,12 +441,13 @@ def settings() -> dict:
 
 def print_trace(name: str, trace: dict) -> None:
     s = trace["median_shares"]
-    lo, hi = trace["communication_share_range"]
+    lo, hi = trace["stream_communication_share_range"]
     print(
-        f"{name}: traced decode step {trace['median_span_us'] / 1e3:.2f} ms; dispatch "
-        f"{s['dispatch']:.1%}, combine {s['combine']:.1%}, other communication "
-        f"{s['other_comm']:.1%}, compute {s['compute']:.1%}, idle {s['idle']:.1%} "
-        f"(communication {lo:.1%} to {hi:.1%} across GPUs)"
+        f"{name}: traced decode step {trace['median_span_us'] / 1e3:.2f} ms; in stream order "
+        f"dispatch {s['stream_dispatch']:.1%}, combine {s['stream_combine']:.1%}, other "
+        f"communication {s['stream_other_comm']:.1%}, compute {s['stream_compute']:.1%}, idle "
+        f"{s['idle']:.1%} (communication {lo:.1%} to {hi:.1%} across GPUs; kernel time "
+        f"{s['communication']:.1%})"
     )
     for key, ok in trace["checks"].items():
         print(f"  {key}: {ok}")
@@ -454,6 +481,7 @@ def summarize(wanted: list[str]) -> dict | None:
             "median_span_us": r["trace"]["median_span_us"],
             "median_shares": r["trace"]["median_shares"],
             "communication_share_range": r["trace"]["communication_share_range"],
+            "stream_communication_share_range": r["trace"]["stream_communication_share_range"],
             "checks": r["trace"]["checks"],
         }
         for name, r in layouts.items()
@@ -496,30 +524,51 @@ def draw(summary: dict, path: Path) -> None:
     a.legend()
     b.set_ylabel("time per output token, ms (median request)")
     b.set_title("Time per output token")
-    # Communication kernels can run while compute kernels do (in the tensor-parallel layouts
-    # vLLM's all-reduce kernels start early and wait), so their times are drawn side by side,
-    # with the time no compute kernel ran beside them, rather than stacked into the step.
+    # Two bars per layout, each stacked by role: the communication kernels' own start-to-end
+    # time, which counts time they overlap other kernels, and their time in stream order,
+    # which doesn't (parallel.stream_order).
     comm = summary["communication_at_profiled_batch"]
-    parts = [
-        ("dispatch", "dispatch"),
-        ("combine", "combine"),
-        ("other_comm", "other communication"),
-        ("exposed_communication", "all communication, no compute running"),
-    ]
     names = list(comm)
-    width = 0.2
-    for i, (color, (key, label)) in enumerate(zip(plot.COLORS, parts, strict=False)):
-        ms = [comm[n]["median_span_us"] * comm[n]["median_shares"][key] / 1e3 for n in names]
-        xs = [j + (i - 1.5) * width for j in range(len(names))]
-        c.bar(xs, ms, width=width, color=color, label=label)
+    parts = [("dispatch", "dispatch"), ("combine", "combine"), ("other_comm", "other comm.")]
+    width, top = 0.36, 0.0
+    for k, (prefix, hatch, _what) in enumerate(
+        [("", "//", "kernel time"), ("stream_", "", "stream order")]
+    ):
+        bottoms = [0.0] * len(names)
+        xs = [j + (k - 0.5) * width for j in range(len(names))]
+        for color, (key, label) in zip(plot.COLORS, parts, strict=False):
+            ms = [
+                comm[n]["median_span_us"] * comm[n]["median_shares"][prefix + key] / 1e3
+                for n in names
+            ]
+            c.bar(
+                xs,
+                ms,
+                width=width,
+                bottom=bottoms,
+                color=color,
+                hatch=hatch,
+                edgecolor="white",
+                label=label if k == 0 else None,
+            )
+            bottoms = [x + y for x, y in zip(bottoms, ms, strict=True)]
+            top = max(top, *bottoms)
+    from matplotlib.patches import Patch
+
+    handles, _ = c.get_legend_handles_labels()
+    handles += [
+        Patch(facecolor="lightgray", hatch="//", edgecolor="white", label="kernel time"),
+        Patch(facecolor="lightgray", label="stream order"),
+    ]
+    c.legend(handles=handles, fontsize=8, ncols=2)
+    c.set_ylim(0, top * 1.45)
     c.set_xticks(range(len(names)))
     c.set_xticklabels([f"{n}\n(step {comm[n]['median_span_us'] / 1e3:.1f} ms)" for n in names])
-    c.set_ylabel("ms per decode step (median GPU)")
+    c.set_ylabel("ms per decode step (median across the 8 GPUs)")
     c.set_title(
         f"Communication in one decode step, {summary['settings']['profile']['concurrency']} "
         "requests"
     )
-    c.legend(fontsize=8)
     fig.tight_layout()
     print(f"Wrote {plot.save(fig, path)}")
 
@@ -581,6 +630,7 @@ def main(argv: list[str] | None = None) -> int:
                 log = WORK / f"{name}.log"
                 if log.is_file():
                     record["log_lines"] = notable_lines(log.read_text(errors="replace"))
+                    record["startup_lines"] = startup_lines(log.read_text(errors="replace"))
                 print_trace(name, record["trace"])
                 write_keeping_environment(path, record, json.loads(path.read_text()))
     else:

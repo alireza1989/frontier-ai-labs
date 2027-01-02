@@ -393,6 +393,28 @@ LOG_KEEP = re.compile(
 )
 PATH = re.compile(r"(/[\w.\-]+){2,}")
 PROGRESS = re.compile(r"\|\s*\d+/\d+ \[")
+# Start-up and memory lines of the first worker and engine, kept so the README's start-up
+# and memory numbers come from a committed file.
+STARTUP_KEEP = re.compile(
+    r"Loading weights took|Model loading took|torch.compile took|Available KV cache memory"
+    r"|JIT kernel warmup finished|Enabled custom fusions|Graph capturing finished"
+    r"|Actual usage is|init engine|GPU KV cache size"
+)
+FIRST_RANK = re.compile(r"^\((Worker(_TP0|_TP0_EP0|_DP0_EP0)?|EngineCore(_DP0)?) pid=\d+\)")
+
+
+def startup_lines(log: str) -> list[str]:
+    """The first worker's and engine's lines about loading, compiling, memory and the KV
+    cache, with paths cut out, each kept once."""
+    seen, out = set(), []
+    for line in log.replace("\r", "\n").splitlines():
+        line = line[line.find("(") :] if "(" in line else line
+        if FIRST_RANK.match(line) and STARTUP_KEEP.search(line):
+            text = PATH.sub("<path>", line).strip()[:500]
+            if text not in seen:
+                seen.add(text)
+                out.append(text)
+    return out
 
 
 def kv_cache_tokens(log: str) -> list[int]:
@@ -516,20 +538,31 @@ def length(spans: list[tuple[float, float]]) -> float:
     return sum(e - s for s, e in merge(spans))
 
 
-def exposed(comm: list[tuple[float, float]], compute: list[tuple[float, float]]) -> float:
-    """How long communication ran while no compute kernel did: the length of the union of
-    `comm` minus its overlap with the union of `compute`."""
+def stream_order(spans: list[tuple[float, float]]) -> list[float]:
+    """Each kernel's own time on a stream where kernels can overlap their neighbours.
+
+    The kernels are (start, end) on one CUDA stream. On an H100, vLLM launches kernels with
+    programmatic dependent launch (PDL): a kernel may start before the one ahead of it has
+    finished, and then waits, resident on the GPU, until its inputs are ready. So a kernel's
+    start-to-end time can include waiting for the kernel before it. Here the kernels are
+    taken in the order they finished, and each is charged only the part of its time that no
+    kernel which finished before it already covers: usually from the previous kernel's end
+    to its own. The charges never overlap, and with the gaps where nothing ran they add up
+    to the whole span. Returns the charges, in the order of `spans`.
+    """
     # BEGIN SOLUTION
-    a, b = merge(comm), merge(compute)
-    overlap, j = 0.0, 0
-    for s, e in a:
-        while j < len(b) and b[j][1] <= s:
-            j += 1
-        k = j
-        while k < len(b) and b[k][0] < e:
-            overlap += min(e, b[k][1]) - max(s, b[k][0])
-            k += 1
-    return length(a) - overlap
+    out = [0.0] * len(spans)
+    covered: list[list[float]] = []  # merged, in order; every end <= the current kernel's
+    for i in sorted(range(len(spans)), key=lambda i: spans[i][1]):
+        s, e = spans[i]
+        overlap, j = 0.0, len(covered)
+        while j > 0 and covered[j - 1][1] > s:
+            j -= 1
+            overlap += covered[j][1] - max(covered[j][0], s)
+        out[i] = (e - s) - overlap
+        start = min(s, covered[j][0]) if j < len(covered) else s
+        covered[j:] = [[start, e]]
+    return out
     # END SOLUTION
 
 
@@ -540,11 +573,12 @@ def gpu_steps(kernels: list[tuple], step_starts: list[float], all2all: bool) -> 
     step_starts: when each step's first kernel started; a step runs until the next one
     starts, so there is one step fewer than starts.
 
-    Returns per-step averages in microseconds: the step ("span_us"), each role's kernel time
-    ("us" by role), the communication that no compute kernel overlapped ("exposed_comm_us"),
-    and the time no kernel ran ("idle_us"); plus each kernel's time and calls per step, keyed
-    by (name, role), and the number of steps. Kernels inside a CUDA graph can run side by
-    side, so the roles' times can add up to more than the step.
+    Returns per-step averages in microseconds: the step ("span_us"); each role's kernel
+    time, start to end ("us" by role), which counts time kernels overlap twice; each role's
+    time in stream order ("stream_us" by role, see stream_order), which doesn't; and the
+    time no kernel ran ("idle_us"). The stream-order times and the idle time add up to the
+    step. Plus each kernel's time and calls per step, keyed by (name, role), and the number
+    of steps.
     """
     steps = len(step_starts) - 1
     if steps < 1:
@@ -556,33 +590,39 @@ def gpu_steps(kernels: list[tuple], step_starts: list[float], all2all: bool) -> 
     labels = []
     for a, b in zip(step_starts, step_starts[1:], strict=False):
         labels += roles([k[2] for k in inside if a <= k[0] < b], all2all)
-    spans = {role: [] for role in ROLES}
+    clipped = [(s, min(e, hi)) for s, e, _ in inside]
+    charges = stream_order(clipped)
+    us = dict.fromkeys(ROLES, 0.0)
+    stream_us = dict.fromkeys(ROLES, 0.0)
     table: dict[str, dict] = {}
-    for (s, e, name), role in zip(inside, labels, strict=True):
-        spans[role].append((s, min(e, hi)))
+    for (s, e, name), role, (cs, ce), charge in zip(inside, labels, clipped, charges, strict=True):
+        us[role] += (ce - cs) / 1e3 / steps
+        stream_us[role] += charge / 1e3 / steps
         # a kernel can have two roles (vLLM's all-reduce is attention's and the experts')
         row = table.setdefault((name[:240], role), {"us": 0.0, "calls": 0})
         row["us"] += (e - s) / 1e3 / steps
         row["calls"] += 1 / steps
-    comm = spans["dispatch"] + spans["combine"] + spans["other_comm"]
-    busy = length([x for v in spans.values() for x in v])
+    busy = length(clipped)
     return {
         "steps": steps,
         "span_us": (hi - lo) / 1e3 / steps,
-        "us": {role: sum(e - s for s, e in v) / 1e3 / steps for role, v in spans.items()},
-        "exposed_comm_us": exposed(comm, spans["compute"]) / 1e3 / steps,
+        "us": us,
+        "stream_us": stream_us,
         "idle_us": ((hi - lo) - busy) / 1e3 / steps,
         "kernels": table,
     }
 
 
 def shares(gpu: dict) -> dict:
-    """Each role's kernel time as a share of the step, and the exposed communication's."""
+    """Each role's time as a share of the step: kernel time (start to end) under the role's
+    name, stream-order time under "stream_<role>", both summed over the three kinds of
+    communication, and the idle time."""
     span = gpu["span_us"]
+    comm = ("dispatch", "combine", "other_comm")
     out = {role: us / span for role, us in gpu["us"].items()}
-    comm = gpu["us"]["dispatch"] + gpu["us"]["combine"] + gpu["us"]["other_comm"]
-    out["communication"] = comm / span
-    out["exposed_communication"] = gpu["exposed_comm_us"] / span
+    out |= {f"stream_{role}": us / span for role, us in gpu["stream_us"].items()}
+    out["communication"] = sum(gpu["us"][r] for r in comm) / span
+    out["stream_communication"] = sum(gpu["stream_us"][r] for r in comm) / span
     out["idle"] = gpu["idle_us"] / span
     return out
 
@@ -592,9 +632,10 @@ NVTX_STEP = re.compile(r"^execute_context_(\d+)\((\d+)\)_generation_(\d+)\((\d+)
 
 def read_trace(sqlite: Path) -> dict[int, dict]:
     """Per GPU (device id), from an nsys sqlite export: its kernels (start, end, name) in
-    nanoseconds sorted by start, and its steps: the NVTX ranges vLLM's worker puts around
-    each engine step when the profiler is on (execute_context_<n>(<tokens>)_generation_<n>
-    (<tokens>), gpu_worker.py), each with the start of the first kernel launched inside it.
+    nanoseconds sorted by start, how many CUDA streams they ran on, and its steps: the NVTX
+    ranges vLLM's worker puts around each engine step when the profiler is on
+    (execute_context_<n>(<tokens>)_generation_<n>(<tokens>), gpu_worker.py), each with the
+    start of the first kernel launched inside it.
 
     A kernel belongs to a step if the call that launched it (cudaLaunchKernel,
     cuLaunchKernel or the cudaGraphLaunch of the CUDA graph it is a node of) started inside
@@ -612,7 +653,8 @@ def read_trace(sqlite: Path) -> dict[int, dict]:
             for t in launch_tables
         )
         kernels = con.execute(
-            "SELECT k.deviceId, k.start, k.end, COALESCE(d.value, s.value), l.ls, l.tid "
+            "SELECT k.deviceId, k.start, k.end, COALESCE(d.value, s.value), l.ls, l.tid, "
+            "k.streamId "
             "FROM CUPTI_ACTIVITY_KIND_KERNEL AS k "
             "LEFT JOIN StringIds AS s ON k.shortName = s.id "
             "LEFT JOIN StringIds AS d ON k.demangledName = d.id "
@@ -637,9 +679,10 @@ def read_trace(sqlite: Path) -> dict[int, dict]:
     for v in steps_by_tid.values():
         v.sort()
     gpus: dict[int, dict] = {}
-    for device, start, end, name, launch, tid in kernels:
-        gpu = gpus.setdefault(device, {"kernels": [], "first": {}})
+    for device, start, end, name, launch, tid, stream in kernels:
+        gpu = gpus.setdefault(device, {"kernels": [], "first": {}, "streams": set()})
         gpu["kernels"].append((start, end, name or "?"))
+        gpu["streams"].add(stream)
         for i, (rs, re_, _) in enumerate(steps_by_tid.get(tid, [])):
             if launch is not None and rs <= launch <= re_:
                 gpu["first"].setdefault((tid, i), start)
@@ -651,5 +694,6 @@ def read_trace(sqlite: Path) -> dict[int, dict]:
             "kernels": gpu["kernels"],
             "step_starts": [t for _, t in firsts],
             "step_names": [steps_by_tid[tid][i][2] for (tid, i), _ in firsts],
+            "streams": len(gpu["streams"]),
         }
     return out

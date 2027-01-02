@@ -204,6 +204,26 @@ def test_kv_cache_sizes_are_read_from_every_engine(parallel):
     assert parallel.kv_cache_tokens(LOG) == [1_234_567, 180_224]
 
 
+def test_startup_lines_keep_the_first_ranks_memory_lines_without_paths(parallel):
+    log = "\n".join(
+        [
+            "(Worker_TP0 pid=1) INFO 01-02 04:02:16 [default_loader.py:581] Loading weights "
+            "took 17.35 seconds",
+            "(Worker_TP1 pid=2) INFO 01-02 04:02:16 [default_loader.py:581] Loading weights "
+            "took 17.40 seconds",
+            "(Worker_DP0_EP0 pid=3) INFO 01-02 04:36:32 [gpu_worker.py:905] Available KV "
+            "cache memory: 39.07 GiB",
+            "Capturing CUDA graphs:  96%|##| 49/51 [00:21<00:01](Worker_TP0 pid=1) INFO "
+            "[model_runner.py:1295] Graph capturing finished in 20 secs, took 0.78 GiB",
+            "(EngineCore pid=4) INFO [core.py:433] init engine took 506.58 s, cache in "
+            "/home/someone/.cache/vllm",
+        ]
+    )
+    lines = parallel.startup_lines(log)
+    assert len(lines) == 4 and not any("TP1" in x or "/home/" in x for x in lines)
+    assert lines[2].startswith("(Worker_TP0 pid=1)")
+
+
 def test_notable_log_lines_keep_the_moe_choices_without_paths(parallel):
     lines = parallel.notable_lines(LOG)
     assert any("TRITON Fp8 MoE backend" in x for x in lines)
@@ -275,11 +295,20 @@ def test_roles_under_data_parallel_expert_parallelism(parallel):
     assert parallel.roles([EXPERT, ALLREDUCE], all2all=True)[1] == "other_comm"
 
 
-def test_exposed_counts_only_communication_no_compute_overlaps(parallel):
-    assert parallel.exposed([(0, 10)], []) == 10
-    assert parallel.exposed([(0, 10)], [(2, 4), (6, 7)]) == 7
-    assert parallel.exposed([(0, 10), (5, 12)], [(11, 20)]) == 11
-    assert parallel.exposed([(0, 5), (10, 15)], [(4, 11)]) == 8
+def test_stream_order_charges_each_kernel_from_the_end_of_the_one_before(parallel):
+    assert parallel.stream_order([(0, 10), (10, 15)]) == [10, 5]
+    # a gap stays uncharged
+    assert parallel.stream_order([(0, 10), (12, 15)]) == [10, 3]
+    # launched early (PDL) at 4, waits for the kernel before it to end at 10: charged 10-15
+    assert parallel.stream_order([(0, 10), (4, 15)]) == [10, 5]
+    # an all-reduce that starts at 10 and lingers to 30 while the next kernel (PDL) starts
+    # at 12 and ends at 35: the all-reduce is charged 20, the next kernel only 5
+    assert parallel.stream_order([(0, 10), (10, 30), (12, 35)]) == [10, 20, 5]
+    # the charges never overlap: with the gaps they add up to the span
+    spans = [(0, 10), (4, 15), (15, 18), (20, 30), (22, 24)]
+    assert parallel.stream_order(spans) == [10, 5, 3, 8, 2]
+    assert sum(parallel.stream_order(spans)) == 28  # 0-18 and 20-30
+    assert parallel.stream_order([]) == []
 
 
 def test_a_steps_first_all_reduce_is_not_the_last_steps_combine(parallel):
@@ -311,13 +340,33 @@ def test_gpu_steps_split_a_step_into_roles_and_idle_time(parallel):
     assert g["us"]["combine"] == pytest.approx(0.015)
     assert g["us"]["compute"] == pytest.approx(0.050)
     assert g["idle_us"] == pytest.approx(0.025)
-    assert g["exposed_comm_us"] == pytest.approx(0.025)
+    assert g["stream_us"] == pytest.approx(g["us"])  # nothing overlaps here
     s = parallel.shares(g)
-    assert s["communication"] == pytest.approx(0.25)
+    assert s["communication"] == s["stream_communication"] == pytest.approx(0.25)
     assert s["dispatch"] + s["combine"] + s["other_comm"] + s["compute"] + s["idle"] == (
         pytest.approx(1.0)
     )
     assert g["kernels"][(GATHER, "dispatch")] == {"us": pytest.approx(0.01), "calls": 1}
+
+
+def test_an_early_launched_kernel_waiting_for_a_combine_is_not_compute(parallel):
+    # tensor parallelism, one stream: the combine runs 40-70; the next kernel is launched
+    # early (PDL) at 45 and can only finish after it, at 80
+    kernels = [(0, 20, ATTN), (20, 40, EXPERT), (40, 70, ALLREDUCE), (45, 80, OPROJ)]
+    kernels += [(100 + s, 100 + e, n) for s, e, n in kernels]
+    g = parallel.gpu_steps(kernels, [0, 100, 200], all2all=False)
+    assert g["us"]["combine"] == pytest.approx(0.030)
+    assert g["stream_us"]["combine"] == pytest.approx(0.030)
+    assert g["stream_us"]["compute"] == pytest.approx(0.050)  # 0-40, then 70-80
+    assert g["us"]["compute"] == pytest.approx(0.075)  # start to end counts 45-70 too
+    assert g["idle_us"] == pytest.approx(0.020)
+    assert sum(g["stream_us"].values()) + g["idle_us"] == pytest.approx(g["span_us"])
+
+
+KERNEL_INSERT = (
+    "INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL "
+    "(start, end, deviceId, correlationId, globalPid, shortName, demangledName) VALUES "
+)
 
 
 def make_export(path):
@@ -329,7 +378,8 @@ def make_export(path):
         """
         CREATE TABLE StringIds (id INTEGER PRIMARY KEY, value TEXT);
         CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start INT, end INT, deviceId INT,
-            correlationId INT, globalPid INT, shortName INT, demangledName INT);
+            correlationId INT, globalPid INT, shortName INT, demangledName INT,
+            streamId INT DEFAULT 7);
         CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start INT, end INT, globalTid INT,
             correlationId INT);
         CREATE TABLE NVTX_EVENTS (start INT, end INT, globalTid INT, text TEXT, textId INT,
@@ -357,19 +407,17 @@ def make_export(path):
             )
             # a CUDA graph: two kernels with the graph launch's correlation id
             con.execute(
-                "INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?,?,?,?,?,1,1)",
+                KERNEL_INSERT + "(?,?,?,?,?,1,1)",
                 (t0 + 5_000, t0 + 400_000, device, cid, gpid),
             )
             con.execute(
-                "INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?,?,?,?,?,2,2)",
+                KERNEL_INSERT + "(?,?,?,?,?,2,2)",
                 (t0 + 400_000, t0 + 500_000, device, cid, gpid),
             )
     # a kernel launched outside any step range (sampling, say) belongs to no step
     tid0 = (1000 << 24) + 7
     con.execute(f"INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (60000, 60100, {tid0}, 99)")
-    con.execute(
-        f"INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (600000, 610000, 0, 99, {1000 << 24}, 1, 1)"
-    )
+    con.execute(KERNEL_INSERT + f"(600000, 610000, 0, 99, {1000 << 24}, 1, 1)")
     con.commit()
     con.close()
 
@@ -382,6 +430,7 @@ def test_read_trace_finds_each_gpus_steps_through_the_launch_calls(parallel, tmp
     assert trace[0]["step_starts"] == [5_000, 1_005_000, 2_005_000]
     assert trace[1]["step_starts"] == [5_010, 1_005_010, 2_005_010]
     assert trace[0]["step_names"] == [(0, 0, 4, 4)] * 3
+    assert trace[0]["streams"] == trace[1]["streams"] == 1
     # every kernel once, though each correlation id exists in both processes
     assert len(trace[0]["kernels"]) == 7 and len(trace[1]["kernels"]) == 6
     g = parallel.gpu_steps(trace[0]["kernels"], trace[0]["step_starts"], all2all=True)

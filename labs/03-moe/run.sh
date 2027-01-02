@@ -77,10 +77,10 @@ run_tier1() {
 }
 
 # Tier 2 needs the 230 GB model in the Hugging Face cache. A machine with much more RAM than
-# that (an a3-highgpu-8g has 1,872 GB) keeps the cache's files in /dev/shm: no disk limits the
-# download or the loading, and they are gone with the machine. (The token file stays where
-# huggingface_hub looks for it.) Elsewhere the usual cache is used. On the dry-run machine
-# (2 L4s), downloads into /dev/shm ran at about 1.4 GB/s and into its boot disk at 0.19 GB/s.
+# that (the a3-highgpu-8g has 1,842.6 GiB, by results/tier2/download.json) keeps the cache's
+# files in /dev/shm: no disk limits the download or the loading, and they are gone with the
+# machine. (The token file stays where huggingface_hub looks for it.) Elsewhere the usual
+# cache is used.
 run_tier2() {
     local pkg arg free
     for arg in "$@"; do
