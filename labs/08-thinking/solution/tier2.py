@@ -253,7 +253,15 @@ class Reply:
 class VLLMGenerator:
     """Replies from vLLM's offline engine in bf16. Sampling settings are always explicit; the
     model's generation_config.json (which for Qwen3-0.6B sets temperature 0.6, top-k 20) is
-    ignored with `generation_config="vllm"`."""
+    ignored with `generation_config="vllm"`, which loads no generation config and uses vLLM's
+    defaults (`ModelConfig.generation_config` in vLLM 0.35.0's
+    https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/config/model.py).
+
+    A reply's `finish` comes from vLLM's `CompletionOutput`: `finish_reason` "length" is a cut
+    reply; otherwise `stop_reason` is the stop string that ended it, a stop token id, or None when
+    the model wrote its end-of-text token
+    (https://github.com/vllm-project/vllm/blob/v0.35.0/vllm/outputs.py). No stop token ids are
+    passed here, so a reply that isn't cut or stopped by a string ended with the EOS token."""
 
     def __init__(self, model: Path, max_model_len: int, gpu_memory: float, seed: int = 0):
         from vllm import LLM
@@ -502,7 +510,11 @@ def summary(name: str, correct: list[bool], tokens: list[float], extra: dict | N
 
 def grpo_config(run: dict, cfg: dict, out: Path):
     """TRL 1.20.0's GRPOConfig for a Tier 2 run: as Tier 1's (train.grpo_args), with one reward
-    function, no stop string (the chat model ends its turn itself) and Tier 2's settings."""
+    function, no stop string (the chat model ends its turn itself) and Tier 2's settings.
+
+    With loss_type "dr_grpo" TRL sums the token losses and divides by the number of replies times
+    `max_completion_length`, a constant, not by each reply's length (`_compute_loss` in
+    https://github.com/huggingface/trl/blob/v1.20.0/trl/trainer/grpo_trainer.py)."""
     from trl import GRPOConfig
 
     from .train import _common
@@ -601,7 +613,11 @@ def train_grpo(
     """One GRPO run with LoRA, resumable, as Tier 1's train.train_stage.
 
     `rows` have "prompt" (chat text) and "gold". `rewards_of(prompts, completions, gold, lengths)`
-    returns (rewards, right). A finished run is not run again. Its merged bf16 model is saved to
+    returns (rewards, right). TRL 1.20.0 calls the reward function with `prompts`, `completions`,
+    `completion_ids`, every dataset column ("gold") and `trainer_state` as keyword arguments
+    (`_calculate_rewards` in grpo_trainer.py, link in `grpo_config`); the lengths are those of
+    `completion_ids`, and step 13's penalty groups replies by prompt. A finished run is not run
+    again. Its merged bf16 model is saved to
     models/<name>/final and its LoRA adapters to models/<name>/adapter (small, for copying back).
     """
     import torch
