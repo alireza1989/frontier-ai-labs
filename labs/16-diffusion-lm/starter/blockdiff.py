@@ -215,8 +215,10 @@ def train(
     log,
     device: str = "cuda",
 ) -> dict:
-    """Full fine-tuning in bf16 with fp32 master weights and AdamW (as DeepSpeed's bf16 mode
-    does): the model's weights and gradients are bf16, the optimizer keeps fp32 copies.
+    """Full fine-tuning with bf16 weights and fp32 master weights for AdamW. The gradients of
+    the `batch` micro-batches accumulate in bf16 in each parameter's `.grad`; after the last one
+    they are cast to fp32, clipped to norm 1.0 and applied to the fp32 copies, which are then
+    copied back into the bf16 weights.
 
     One optimizer step is `batch` rows of SEQ_LEN, one row per forward pass. The learning rate
     warms up linearly over `warmup_share` of the steps, then stays constant. After the steps in

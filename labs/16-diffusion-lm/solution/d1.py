@@ -4,9 +4,9 @@ d1 (https://github.com/dllm-reasoning/d1, Apache-2.0) is research code, not a pa
 it and run its scripts from their folders. `fetch()` downloads the repository at a pinned commit
 into outputs/d1/ (nothing from it is committed here). The training itself is d1's
 `diffu-grpo/diffu_grpo_train.py` with d1's own config (`slurm_scripts/train.yaml`) and its
-Countdown settings (`slurm_scripts/countdown_base.sbatch`); `d1_train.py` starts it with two
-additions that change no training step: it logs every call of the Countdown reward, and it resumes
-from the last checkpoint after a spot machine comes back.
+Countdown settings (`slurm_scripts/countdown_base.sbatch`); `d1_train.py` starts it with six
+additions that change no training step (its docstring lists them), among them a log of every call
+of the Countdown reward and resuming from the last checkpoint.
 
 The helpers below read those logs. They need only the standard library, so the CPU tests can
 import them.
@@ -62,6 +62,25 @@ def fetch() -> Path:
         root.mkdir(parents=True, exist_ok=True)
         tar.extractall(root, members=members, filter="data")
     return root
+
+
+def true_micro_steps(logged: list[int]) -> list[int]:
+    """d1's micro-step counter (`self._step`, logged as `trainer_step`) for one rank's reward calls,
+    with the restarts undone. The trainer does not save `self._step` in its checkpoints, so a
+    resumed run counts from 0 again. Each rollout round is NUM_ITERATIONS optimizer steps of
+    GRAD_ACCUM micro-steps, and a checkpoint saved after round r resumes at round r + 1, so after
+    a drop the first call belongs to the round after the last one logged. This assumes no round
+    was lost between the checkpoint and the stop, which held for step 10's only resume (at the end
+    of its 16-step probe)."""
+    # BEGIN SOLUTION
+    per_round = NUM_ITERATIONS * GRAD_ACCUM
+    out, offset = [], 0
+    for i, step in enumerate(logged):
+        if i and step + offset < out[-1]:
+            offset = (out[-1] // per_round + 1) * per_round - step
+        out.append(step + offset)
+    return out
+    # END SOLUTION
 
 
 def completions_per_step(gpus: int) -> int:

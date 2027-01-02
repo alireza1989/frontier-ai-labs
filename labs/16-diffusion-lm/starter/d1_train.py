@@ -20,8 +20,11 @@ step:
    passes; that ran out of memory on a 40 GB A100 (d1 trained on 80 GB ones). The tokens it
    samples are the same either way.
 6. The mask seed that d1 passes to accelerate's `set_seed` is turned into an int first. d1 passes
-   a one-element tensor, which Python 3.10 (d1's version) accepted in `random.seed` and Python
-   3.12 refuses; torch and NumPy, which draw the masks, read the same number either way.
+   a one-element tensor. Python 3.10 (d1's version) accepted it in `random.seed` by hashing the
+   object (a tensor hashes by identity, so Python's own generator got a seed unrelated to the
+   value); Python 3.12 refuses it. The masks are drawn only by `torch.rand` in d1's
+   `forward_process`, and `torch.manual_seed` reads the tensor's value either way, so the masks
+   are the same.
 
 `$D1_GRPO_DIR` is d1's `diffu-grpo/` folder, which must be on the import path.
 """

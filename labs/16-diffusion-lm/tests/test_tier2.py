@@ -5,7 +5,6 @@ The training and decoding themselves (d1's trainer, Fast-dLLM v2's model code) n
 their own environments (tier2-d1/, tier2-fdv2/), so they are not tested here.
 """
 
-import json
 import re
 from pathlib import Path
 
@@ -57,11 +56,19 @@ def test_window_means_and_first_last(d1):
     assert (fl["first"], fl["last"], fl["change"]) == (0.5, 3.5, 3.0)
 
 
+def test_true_micro_steps_undoes_the_restart(d1):
+    # step 10's run: a 16-step probe (rounds at micro-steps 0-1 and 16-17), then a resume whose
+    # counter restarted at 0 although it was at micro-step 32
+    logged = [0, 1, 16, 17, 0, 1, 16, 17, 2896, 2897]
+    assert d1.true_micro_steps(logged) == [0, 1, 16, 17, 32, 33, 48, 49, 2928, 2929]
+    assert d1.true_micro_steps([0, 1, 16, 17]) == [0, 1, 16, 17]
+
+
 def test_d1_batch_and_pins(d1):
     # d1's config: 6 completions per micro-batch, 2 micro-batches per step, on every GPU
     assert d1.completions_per_step(8) == 96
     assert d1.completions_per_step(4) == 48
-    for sha in (d1.D1_COMMIT, d1.LLADA_REVISION):
+    for sha in (d1.D1_COMMIT, d1.LLADA_REVISION, load("step10").COUNTDOWN_REVISION):
         assert re.fullmatch(r"[0-9a-f]{40}", sha)
 
 
@@ -149,4 +156,4 @@ def test_d1_accelerate_config_keeps_d1_settings(tmp_path, monkeypatch):
     monkeypatch.setattr(step10, "WORK", tmp_path / "work")
     path = step10.accelerate_config(root, 4)
     assert path.read_text() == "zero_stage: 2\nnum_processes: 4\n"
-    assert json.dumps(str(path))
+    assert path.is_absolute()  # the command runs in d1's folder

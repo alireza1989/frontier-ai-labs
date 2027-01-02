@@ -5641,7 +5641,7 @@
     ]
   },
   "environment": {
-    "date": "2027-01-02T09:52:14+00:00",
+    "date": "2027-01-02T10:15:24+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -5651,7 +5651,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "5d786d81f402135780166f22d9e9a97866256bf7-dirty",
+    "git_commit": "978462952bf41dd621f85cecb20fd1d98445aae6-dirty",
     "packages": {
       "annotated-doc": "0.0.7",
       "annotated-types": "0.8.0",

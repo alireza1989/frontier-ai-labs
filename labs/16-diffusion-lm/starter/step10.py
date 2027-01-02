@@ -312,13 +312,35 @@ def paired(evals: dict) -> dict | None:
 
 
 def write_samples(calls: list[dict], gpus: int) -> None:
-    """The first and last rollouts' completions (every GPU's micro-batch), in full."""
+    """The first and last rollouts' completions (every GPU's micro-batch), in full.
+
+    `trainer_step` is d1's micro-step counter as logged. It restarted at 0 when the run resumed
+    from its probe's checkpoint (d1 does not save it), so it reads 32 too low after the resume;
+    `micro_step` undoes that (d1.true_micro_steps) and `global_step` is the optimizer step it
+    belongs to (two micro-steps a step)."""
+    fixed = {}
+    for rank in {c["rank"] for c in calls}:
+        mine = [c for c in calls if c["rank"] == rank]
+        for c, step in zip(
+            mine, d1.true_micro_steps([c["trainer_step"] for c in mine]), strict=True
+        ):
+            fixed[id(c)] = step
     picks = calls[:gpus] + calls[-gpus:]
     rows = [
-        {k: c[k] for k in ("trainer_step", "rank", "numbers", "targets", "rewards", "completions")}
+        {
+            "trainer_step": c["trainer_step"],
+            "micro_step": fixed[id(c)],
+            "global_step": fixed[id(c)] // d1.GRAD_ACCUM,
+            **{k: c[k] for k in ("rank", "numbers", "targets", "rewards", "completions")},
+        }
         for c in picks
     ]
-    write_result(OUT / "step10_samples.json", {"calls": rows})
+    note = (
+        "trainer_step is d1's micro-step counter as logged; it restarted at 0 when the run resumed "
+        "from the 16-step probe's checkpoint, so it is 32 too low for every call after the resume. "
+        "micro_step corrects it and global_step is the optimizer step (two micro-steps a step)."
+    )
+    write_result(OUT / "step10_samples.json", {"note": note, "calls": rows})
 
 
 def plot(rows: list[dict], lab08: list[dict], window: int, path: Path) -> None:

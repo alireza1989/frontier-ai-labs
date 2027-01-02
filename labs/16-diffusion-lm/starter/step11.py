@@ -8,7 +8,7 @@ explains the recipe.
 
     ./run.sh step11 data                  tokenize and pack the training data (CPU, about 10 min)
     ./run.sh step11 train                 the block-diffusion fine-tune (resumes after a stop)
-    ./run.sh step11 train --objective=ar  the same data and steps with the ordinary AR loss, as
+    ./run.sh step11 train --objective=ar  the same data source, rows and steps with the AR loss, as
                                           a control (the paper's "Nemo-FT" baseline)
     ./run.sh step11 eval                  GSM8K for every model and setting that has no file yet
     ./run.sh step11 report                the summary and plots, from results/ (no GPU)
@@ -334,6 +334,18 @@ def evaluate(only: str | None) -> None:
 # --- report ------------------------------------------------------------------------------------
 
 
+def wave_times(unit: dict) -> dict[bool, list[float] | None]:
+    """The [shortest, longest] seconds of a unit's waves (batches), split by whether the wave
+    holds a reply cut off at MAX_NEW tokens. A wave ends with its slowest reply, so at batch 32
+    the time mostly follows the longest reply in it."""
+    size = unit["batch_size"]
+    out: dict[bool, list[float]] = {True: [], False: []}
+    for i, w in enumerate(unit["waves"]):
+        part = unit["records"][i * size : (i + 1) * size]
+        out[any(r["tokens"] >= MAX_NEW for r in part)].append(w["seconds"])
+    return {k: [min(v), max(v)] if v else None for k, v in out.items()}
+
+
 def report() -> None:
     units = measure.read_units(UNITS)
     if not units:
@@ -356,6 +368,7 @@ def report() -> None:
             t = train_info[u["kind"]]
             tokens = step * t["rows_per_step"] * t["seq_len"]
         first50 = [r for r in u["records"] if r["id"] < N_BATCH1]
+        waves = wave_times(u)
         rows.append(
             {
                 "model": u["model"],
@@ -375,6 +388,8 @@ def report() -> None:
                     )
                 },
                 "accuracy_first_50": sum(r["correct"] for r in first50) / len(first50),
+                "wave_seconds_with_a_512_token_reply": waves[True],
+                "wave_seconds_without": waves[False],
             }
         )
     rows.sort(key=lambda r: (r["model"], r["setting"], r["batch_size"]))
@@ -414,7 +429,7 @@ def plot(rows: list[dict], train_info: dict, path: Path) -> None:
     curves = (
         ("bd", "t1.0", "block diffusion, threshold 1.0"),
         ("bd", "t0.9", "block diffusion, threshold 0.9"),
-        ("ar", "greedy", "AR control (same data)"),
+        ("ar", "greedy", "AR control (same data source, rows, steps)"),
     )
     for kind, setting, label in curves:
         pts = sorted(
