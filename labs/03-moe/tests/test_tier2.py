@@ -194,6 +194,8 @@ LOG = "\n".join(
         "(APIServer pid=5) INFO 01-01 10:00:03 [utils.py:1] non-default args: "
         "{'enable_expert_parallel': True}",
         "DeepGEMM warmup:   1%|          | 8/1524 [00:12<34:36,  1.37s/it]",
+        "(Worker_TP0_EP0 pid=3) INFO 01-02 04:14:00 [utils.py:486]   moe       |    62 | "
+        "FlashInferExperts [w=float8_e4m3fn, a=float8_e4m3fn] | model.layers.[0-61].experts",
     ]
 )
 
@@ -206,6 +208,7 @@ def test_notable_log_lines_keep_the_moe_choices_without_paths(parallel):
     lines = parallel.notable_lines(LOG)
     assert any("TRITON Fp8 MoE backend" in x for x in lines)
     assert any("allgather_reducescatter" in x for x in lines)
+    assert any("FlashInferExperts" in x for x in lines)
     assert not any("/home/" in x for x in lines)
     assert not any("non-default args" in x or "warmup:" in x for x in lines)
 

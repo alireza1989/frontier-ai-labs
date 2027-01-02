@@ -378,8 +378,9 @@ KV_LINE = re.compile(r"GPU KV cache size: ([\d,]+) tokens")
 # Lines worth keeping from the log: which MoE kernels and which all2all backend vLLM chose,
 # and how it sharded the FP8 blocks. Paths are cut out before they are saved.
 LOG_KEEP = re.compile(
-    r"(?i)(all2all|all-reduce backends|moe backend|moe kernel|moe config"
-    r"|expert parallelism is enabled|block scales|complete checkpoint blocks|deepgemm)"
+    r"(?i)(all2all|all-reduce backends|moe backend|moe kernel|moe config|backends selected"
+    r"|\b(moe|linear)\s+\|\s+\d+\s+\||expert parallelism is enabled|block scales"
+    r"|complete checkpoint blocks|deepgemm)"
 )
 PATH = re.compile(r"(/[\w.\-]+){2,}")
 PROGRESS = re.compile(r"\|\s*\d+/\d+ \[")
