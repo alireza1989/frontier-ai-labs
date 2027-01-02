@@ -871,6 +871,16 @@ Tier 2 (steps 10 and 11) ran on 2 January 2027 (UTC) on three spot A100 40 GB ma
   - Model choices: Qwen2.5-1.5B-Instruct so NVIDIA's Fast_dLLM_v2_1.5B is a same-weights reference; the Nemotron math (70%) and chat (30%) rows with thinking off; an AR control on the same data source, rows and steps (not the same samples: without mask padding its rows hold 29,212 math and 11,659 chat samples against 28,774 and 11,482), which is the paper's Nemo-FT baseline.
 - gcloud's login expired during the run. I finished over direct ssh and powered the machines off from inside (`sync; sudo poweroff`); the hours end at those stops, and the stopped disks' charge until deletion is not counted.
 
+### Lab 02 Tier 2: three 150M models on A100 40 GB machines at 2.0B tokens each (2027-01-02)
+
+The brief asks for 2 to 3B tokens on one H100. Lab 02 was not on the H100 track and had a $60 cap, so I timed the three models on an A100 40GB (120k, 110k and 114k tokens/s for full attention, the hybrid and the gated model) and an L4 (27k, 22k and 25k at micro-batch 8). Both cost about the same per token, and the A100 is about 4.5 times faster, so I trained on A100s at 2.0B tokens per model (3,814 steps of 524,288 tokens), the low end of the brief. 3B was estimated at $48 for training alone.
+
+- The three models trained at once on three spot A100 40GB machines. Each machine downloaded and tokenized FineWeb-Edu itself (about 21 minutes). The SHA-256 of the training tokens, recorded in each model's result file, matched across machines.
+- The hybrid uses flash-linear-attention 0.6.2's `GatedDeltaNet` with 6 heads of 128 and `expand_v=1`, so its projections match attention's shapes. The lab also has the layer in plain PyTorch, and on the GPU the two match within 0.6%.
+- torch.compile is kept off that layer: tracing into its kernels made compiling the hybrid take more than ten minutes on the first timed run.
+- My gcloud login expired at about 05:00 UTC and gcloud refused every call until 12:26, so the three machines sat idle for 9.03 hours ($19.90) after their runs had finished. That idle time is in the cost.
+- Result: the recall gap went both ways. Full attention found 25 and 13 points more pass keys inside the training length. The hybrid scored 14 to 21 points higher on zero-shot MQAR at 64 to 256 pairs and kept working past the 2,048-token training length, where full attention's loss rose above 5. One seed and one untuned learning rate per model.
+
 ## Checked against the pinned versions (2026-12-24)
 
 - All 52 package versions that the briefs pin exist on PyPI.

@@ -439,7 +439,7 @@ Step 10's and step 11's summaries (`step10_diffu_grpo.json`, `step11_convert.jso
 - An LLM judge for steps 2 and 3, and a blind comparison of the infills.
 - A second seed, a learning-rate search, or a longer run for the diffusion twin, which is still improving when it stops.
 - MDLM's sampling cache, so the diffusion times are not what a good sampler gives.
-- A fair accuracy comparison with the AR model: Qwen2.5 needs a longer limit than 256 tokens (step 6). Rerunning only its two step 6 units with 512 tokens would take a few minutes on the stopped machine; it needs a `--max-tokens` option that I have not added.
+- A fair accuracy comparison with the AR model: Qwen2.5 needs a longer limit than 256 tokens (step 6). Rerunning only its two step 6 units with 512 tokens would take a few minutes on a new GPU machine (the Tier 1 machine is deleted); it needs a `--max-tokens` option that I have not added.
 - More than one run of each Tier 1 setting, error bars, or the peak GPU memory.
 - Profiling why the dual cache alone made both dLLMs slower at batch 1 (step 5), or why a LLaDA pass costs three times a Dream pass at batch 32 (step 7).
 - An LLM judge or a second dataset for Tier 1: accuracy is GSM8K's exact answer only, on 200 problems for step 6, 64 for step 7 and 128 for step 8.
