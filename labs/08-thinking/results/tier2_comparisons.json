@@ -95,7 +95,7 @@
     }
   },
   "environment": {
-    "date": "2027-01-02T07:53:55+00:00",
+    "date": "2027-01-02T07:54:32+00:00",
     "hardware": {
       "machine": "arm64",
       "cpu": "Apple M5 Pro",
@@ -105,7 +105,7 @@
     },
     "os": "macOS-26.6.2-arm64-arm-64bit",
     "python": "3.12.13",
-    "git_commit": "105ae09786c9ff462a81cf9af79a4be6bafe2ecf-dirty",
+    "git_commit": "bae545d505159e0288a8356f8ac147aab3ba14a4",
     "packages": {
       "accelerate": "1.16.0",
       "aiohappyeyeballs": "2.7.1",
