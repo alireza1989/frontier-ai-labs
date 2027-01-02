@@ -62,7 +62,7 @@ def fit(X, y, C: float, device: str = "cpu", max_iter: int = 300) -> Probe:
     n, d = x.shape
     k = int(y_t.max()) + 1
     mean = x.mean(0)
-    std = x.std(0)
+    std = x.std(0, correction=0)  # as StandardScaler computes it
     std = torch.where(std > 0, std, torch.ones_like(std))
     x = (x - mean) / std
     W = torch.zeros(d, k, device=device, requires_grad=True)
