@@ -19,14 +19,14 @@ STEPS=(
     "step7|1|one NVIDIA GPU, 24 GB or more (sized for an L4), Gemma licence|Replicate the reality check"
     "step8|1|one NVIDIA GPU, 24 GB or more (sized for an L4), Gemma licence|Diff your own fine-tune"
     "step9|1|one NVIDIA GPU, 24 GB or more (sized for an L4)|Read an agent's mind"
-    "step10|2|not stated|Interpret experts"
-    "step11|2|not stated|Train your own dictionary"
+    "step10|2|one NVIDIA GPU with 80 GB (an A100 80GB)|Interpret experts"
+    "step11|2|one NVIDIA GPU, 24 GB or more (sized for an L4)|Train your own dictionary"
 )
 
 # shellcheck source-path=SCRIPTDIR
 source ../../scripts/lab.sh
 
-# Tier 1 steps run in their own environment (tier1/: the CUDA build of torch, peft, sae-lens), on
+# Tier 1 and 2 steps run in their own environment (tier1/: the CUDA build of torch, peft, sae-lens), on
 # Linux with an NVIDIA GPU. The lab's main environment keeps the CPU build of torch.
 run_tier1() {
     local pkg
@@ -41,6 +41,6 @@ case "${1:-list}" in
     list | -h | --help) list_steps ;;
     test) run_tests "${@:2}" ;;
     step2 | step3 | step4 | step5) run_step "$1" "${@:2}" ;;
-    step6 | step7 | step8 | step9) run_tier1 "$1" "${@:2}" ;;
+    step6 | step7 | step8 | step9 | step10 | step11) run_tier1 "$1" "${@:2}" ;;
     *) not_written "$1" ;;
 esac
