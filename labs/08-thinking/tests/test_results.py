@@ -100,3 +100,21 @@ def test_step15_compares_beam_search_with_best_of_n_at_each_n():
         pytest.skip(f"{path.name} not committed yet")
     r = json.loads(path.read_text())["result"]
     assert {m["n"] for m in r["matched"]} == {b["n"] for b in r["beam_search"]}
+
+
+def test_tier2_comparisons_follow_from_step13s_mac_scores():
+    comp, mlx = RESULTS / "tier2_comparisons.json", RESULTS / "step13_mlx.json"
+    if not (comp.exists() and mlx.exists()):
+        pytest.skip("tier2_comparisons.json or step13_mlx.json not committed yet")
+    c = json.loads(comp.read_text())["result"]["step13_mlx"]
+    m = json.loads(mlx.read_text())["result"]
+    easy = set(m["easy_problems"])
+
+    def easy_tokens(rows):
+        e = [x["tokens"] for x in rows if x["id"] in easy]
+        return sum(e) / len(e)
+
+    ref = easy_tokens(m["per_problem"]["base (rerun on this Mac)"])
+    for name, rows in m["per_problem"].items():
+        if name.startswith("step13-"):
+            assert abs(c[name]["easy_token_cut_vs_rerun"] - (1 - easy_tokens(rows) / ref)) < 1e-9
