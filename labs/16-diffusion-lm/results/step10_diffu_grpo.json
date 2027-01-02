@@ -1,0 +1,5717 @@
+{
+  "result": {
+    "what": "d1's diffu-GRPO on LLaDA-8B-Instruct for Countdown (3 numbers), d1's config on 4 GPUs, against lab 08's GRPO run on Qwen3-1.7B-Base (Countdown with 3 or 4 numbers).",
+    "scale": {
+      "gpus": 4,
+      "paper_gpus": 8,
+      "optimizer_steps": 1472,
+      "paper_steps": 5000,
+      "completions_per_step": 48,
+      "paper_completions_per_step": 96,
+      "completions_sampled": 8832,
+      "paper_completions_sampled": 60000,
+      "training_hours": 5.144663683970769,
+      "training_gpu_hours": 20.578654735883077
+    },
+    "d1": {
+      "rollouts": 368,
+      "reward_mean": {
+        "first": 0.228,
+        "last": 0.2718333333333333,
+        "change": 0.04383333333333331
+      },
+      "correct_rate": {
+        "first": 0.14833333333333334,
+        "last": 0.19333333333333333,
+        "change": 0.044999999999999984
+      },
+      "answer_block_rate": {
+        "first": 0.945,
+        "last": 0.9783333333333333,
+        "change": 0.033333333333333326
+      },
+      "completion_length": {
+        "first": 222.83333841959634,
+        "last": 222.74306106567383,
+        "change": -0.09027735392251657
+      },
+      "kl_last": 0.09670847660861909,
+      "zero_std_ratio": {
+        "first": 0.3125,
+        "last": 0.3854166666666667,
+        "change": 0.07291666666666669
+      },
+      "window_rollouts": 25
+    },
+    "lab08": {
+      "rollouts": 50,
+      "reward_mean": {
+        "first": 0.006510416666666667,
+        "last": 0.4947916666666667,
+        "change": 0.48828125
+      },
+      "correct_rate": {
+        "first": 0.006510416666666667,
+        "last": 0.4947916666666667,
+        "change": 0.48828125
+      },
+      "completions_sampled": 12800,
+      "training_gpu_hours": 0.8506452777755512,
+      "window_rollouts": 3
+    },
+    "eval_paired": {
+      "both_right": 15,
+      "only_base_right": 28,
+      "only_final_right": 34,
+      "both_wrong": 179
+    },
+    "eval": {
+      "base": {
+        "checkpoint": null,
+        "checkpoint_step": 0,
+        "problems": 256,
+        "correct": 43,
+        "accuracy": 0.16796875
+      },
+      "final": {
+        "checkpoint": "checkpoint-1472",
+        "checkpoint_step": 1472,
+        "problems": 256,
+        "correct": 49,
+        "accuracy": 0.19140625
+      }
+    },
+    "rollouts": [
+      {
+        "rollout": 0,
+        "completions_so_far": 24,
+        "hours": 0.017303618126445347,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 0.06921447250578139
+      },
+      {
+        "rollout": 1,
+        "completions_so_far": 48,
+        "hours": 0.029989458256297643,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 0.11995783302519057
+      },
+      {
+        "rollout": 2,
+        "completions_so_far": 72,
+        "hours": 0.04524761968188816,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 0.18099047872755264
+      },
+      {
+        "rollout": 3,
+        "completions_so_far": 96,
+        "hours": 0.057766039040353566,
+        "n": 24,
+        "reward_mean": 0.5041666666666667,
+        "correct_rate": 0.4583333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 0.23106415616141426
+      },
+      {
+        "rollout": 4,
+        "completions_so_far": 120,
+        "hours": 0.07536572807364994,
+        "n": 24,
+        "reward_mean": 0.09583333333333334,
+        "correct_rate": 0.0,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 0.30146291229459976
+      },
+      {
+        "rollout": 5,
+        "completions_so_far": 144,
+        "hours": 0.08885768122143216,
+        "n": 24,
+        "reward_mean": 0.15833333333333335,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.8333333333333334,
+        "gpu_hours": 0.35543072488572863
+      },
+      {
+        "rollout": 6,
+        "completions_so_far": 168,
+        "hours": 0.10409755123986138,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 0.4163902049594455
+      },
+      {
+        "rollout": 7,
+        "completions_so_far": 192,
+        "hours": 0.11664863030115763,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 0.4665945212046305
+      },
+      {
+        "rollout": 8,
+        "completions_so_far": 216,
+        "hours": 0.13179085764620038,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 0.5271634305848015
+      },
+      {
+        "rollout": 9,
+        "completions_so_far": 240,
+        "hours": 0.14434756100177765,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 0.5773902440071106
+      },
+      {
+        "rollout": 10,
+        "completions_so_far": 264,
+        "hours": 0.1595005049308141,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 0.6380020197232564
+      },
+      {
+        "rollout": 11,
+        "completions_so_far": 288,
+        "hours": 0.1720693013403151,
+        "n": 24,
+        "reward_mean": 0.125,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 0.6882772053612604
+      },
+      {
+        "rollout": 12,
+        "completions_so_far": 312,
+        "hours": 0.1871969183286031,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 0.7487876733144124
+      },
+      {
+        "rollout": 13,
+        "completions_so_far": 336,
+        "hours": 0.19972696589099037,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 0.7989078635639615
+      },
+      {
+        "rollout": 14,
+        "completions_so_far": 360,
+        "hours": 0.21485662864314184,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 0.8594265145725674
+      },
+      {
+        "rollout": 15,
+        "completions_so_far": 384,
+        "hours": 0.22741081615289052,
+        "n": 24,
+        "reward_mean": 0.1625,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 0.9096432646115621
+      },
+      {
+        "rollout": 16,
+        "completions_so_far": 408,
+        "hours": 0.24429642975330354,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 0.9771857190132142
+      },
+      {
+        "rollout": 17,
+        "completions_so_far": 432,
+        "hours": 0.25679792198869916,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 1.0271916879547967
+      },
+      {
+        "rollout": 18,
+        "completions_so_far": 456,
+        "hours": 0.271889942155944,
+        "n": 24,
+        "reward_mean": 0.3125,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 1.087559768623776
+      },
+      {
+        "rollout": 19,
+        "completions_so_far": 480,
+        "hours": 0.28441654834482405,
+        "n": 24,
+        "reward_mean": 0.24166666666666667,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 1.1376661933792962
+      },
+      {
+        "rollout": 20,
+        "completions_so_far": 504,
+        "hours": 0.2995553403430515,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 1.198221361372206
+      },
+      {
+        "rollout": 21,
+        "completions_so_far": 528,
+        "hours": 0.3121102359559801,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 1.2484409438239203
+      },
+      {
+        "rollout": 22,
+        "completions_so_far": 552,
+        "hours": 0.32724467787477707,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 1.3089787114991083
+      },
+      {
+        "rollout": 23,
+        "completions_so_far": 576,
+        "hours": 0.3397727970944511,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 1.3590911883778043
+      },
+      {
+        "rollout": 24,
+        "completions_so_far": 600,
+        "hours": 0.3548917884959115,
+        "n": 24,
+        "reward_mean": 0.35833333333333334,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 1.419567153983646
+      },
+      {
+        "rollout": 25,
+        "completions_so_far": 624,
+        "hours": 0.36743052946196664,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 1.4697221178478665
+      },
+      {
+        "rollout": 26,
+        "completions_so_far": 648,
+        "hours": 0.38256652706199223,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 1.530266108247969
+      },
+      {
+        "rollout": 27,
+        "completions_so_far": 672,
+        "hours": 0.3951017286380132,
+        "n": 24,
+        "reward_mean": 0.24166666666666667,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 1.5804069145520527
+      },
+      {
+        "rollout": 28,
+        "completions_so_far": 696,
+        "hours": 0.4102453368239933,
+        "n": 24,
+        "reward_mean": 0.3625,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 1.6409813472959731
+      },
+      {
+        "rollout": 29,
+        "completions_so_far": 720,
+        "hours": 0.42279513518015543,
+        "n": 24,
+        "reward_mean": 0.27499999999999997,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 1.6911805407206217
+      },
+      {
+        "rollout": 30,
+        "completions_so_far": 744,
+        "hours": 0.4379395551813973,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 1.7517582207255893
+      },
+      {
+        "rollout": 31,
+        "completions_so_far": 768,
+        "hours": 0.45050357951058284,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 1.8020143180423314
+      },
+      {
+        "rollout": 32,
+        "completions_so_far": 792,
+        "hours": 0.46742900497383544,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 1.8697160198953418
+      },
+      {
+        "rollout": 33,
+        "completions_so_far": 816,
+        "hours": 0.47992964804172517,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 1.9197185921669007
+      },
+      {
+        "rollout": 34,
+        "completions_so_far": 840,
+        "hours": 0.495026202334298,
+        "n": 24,
+        "reward_mean": 0.125,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 1.980104809337192
+      },
+      {
+        "rollout": 35,
+        "completions_so_far": 864,
+        "hours": 0.5075594728522831,
+        "n": 24,
+        "reward_mean": 0.27499999999999997,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 2.0302378914091324
+      },
+      {
+        "rollout": 36,
+        "completions_so_far": 888,
+        "hours": 0.5227031647496754,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 2.0908126589987015
+      },
+      {
+        "rollout": 37,
+        "completions_so_far": 912,
+        "hours": 0.535254125462638,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 2.141016501850552
+      },
+      {
+        "rollout": 38,
+        "completions_so_far": 936,
+        "hours": 0.5503830856084824,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 2.2015323424339295
+      },
+      {
+        "rollout": 39,
+        "completions_so_far": 960,
+        "hours": 0.5629279418124093,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 2.2517117672496374
+      },
+      {
+        "rollout": 40,
+        "completions_so_far": 984,
+        "hours": 0.5780796443753772,
+        "n": 24,
+        "reward_mean": 0.27499999999999997,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 2.3123185775015087
+      },
+      {
+        "rollout": 41,
+        "completions_so_far": 1008,
+        "hours": 0.5906321765316858,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 2.362528706126743
+      },
+      {
+        "rollout": 42,
+        "completions_so_far": 1032,
+        "hours": 0.6057600288920932,
+        "n": 24,
+        "reward_mean": 0.35000000000000003,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 2.423040115568373
+      },
+      {
+        "rollout": 43,
+        "completions_so_far": 1056,
+        "hours": 0.618274097442627,
+        "n": 24,
+        "reward_mean": 0.27499999999999997,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 2.473096389770508
+      },
+      {
+        "rollout": 44,
+        "completions_so_far": 1080,
+        "hours": 0.6333858646286858,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 2.5335434585147434
+      },
+      {
+        "rollout": 45,
+        "completions_so_far": 1104,
+        "hours": 0.645931573179033,
+        "n": 24,
+        "reward_mean": 0.2333333333333333,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.8333333333333334,
+        "gpu_hours": 2.583726292716132
+      },
+      {
+        "rollout": 46,
+        "completions_so_far": 1128,
+        "hours": 0.6610754271348317,
+        "n": 24,
+        "reward_mean": 0.3958333333333333,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 2.644301708539327
+      },
+      {
+        "rollout": 47,
+        "completions_so_far": 1152,
+        "hours": 0.6736294535133573,
+        "n": 24,
+        "reward_mean": 0.1625,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 2.6945178140534294
+      },
+      {
+        "rollout": 48,
+        "completions_so_far": 1176,
+        "hours": 0.6905724167161518,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 2.762289666864607
+      },
+      {
+        "rollout": 49,
+        "completions_so_far": 1200,
+        "hours": 0.7030831168757544,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 2.8123324675030177
+      },
+      {
+        "rollout": 50,
+        "completions_so_far": 1224,
+        "hours": 0.718175870511267,
+        "n": 24,
+        "reward_mean": 0.3541666666666667,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 2.872703482045068
+      },
+      {
+        "rollout": 51,
+        "completions_so_far": 1248,
+        "hours": 0.7307336699962615,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 2.922934679985046
+      },
+      {
+        "rollout": 52,
+        "completions_so_far": 1272,
+        "hours": 0.7459039167563121,
+        "n": 24,
+        "reward_mean": 0.12916666666666668,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 2.9836156670252483
+      },
+      {
+        "rollout": 53,
+        "completions_so_far": 1296,
+        "hours": 0.758443682524893,
+        "n": 24,
+        "reward_mean": 0.24166666666666667,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 3.033774730099572
+      },
+      {
+        "rollout": 54,
+        "completions_so_far": 1320,
+        "hours": 0.773574080268542,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 3.094296321074168
+      },
+      {
+        "rollout": 55,
+        "completions_so_far": 1344,
+        "hours": 0.7861149879958894,
+        "n": 24,
+        "reward_mean": 0.12916666666666668,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 3.1444599519835577
+      },
+      {
+        "rollout": 56,
+        "completions_so_far": 1368,
+        "hours": 0.8012358909183078,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 3.2049435636732313
+      },
+      {
+        "rollout": 57,
+        "completions_so_far": 1392,
+        "hours": 0.8137786208921008,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 3.2551144835684034
+      },
+      {
+        "rollout": 58,
+        "completions_so_far": 1416,
+        "hours": 0.8289092939429813,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 3.315637175771925
+      },
+      {
+        "rollout": 59,
+        "completions_so_far": 1440,
+        "hours": 0.8414328451289071,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 3.3657313805156286
+      },
+      {
+        "rollout": 60,
+        "completions_so_far": 1464,
+        "hours": 0.8565951585769653,
+        "n": 24,
+        "reward_mean": 0.09166666666666667,
+        "correct_rate": 0.0,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 3.4263806343078613
+      },
+      {
+        "rollout": 61,
+        "completions_so_far": 1488,
+        "hours": 0.8691318443086412,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 3.476527377234565
+      },
+      {
+        "rollout": 62,
+        "completions_so_far": 1512,
+        "hours": 0.8842758768796921,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 3.5371035075187685
+      },
+      {
+        "rollout": 63,
+        "completions_so_far": 1536,
+        "hours": 0.8968321748574575,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 3.58732869942983
+      },
+      {
+        "rollout": 64,
+        "completions_so_far": 1560,
+        "hours": 0.914569174779786,
+        "n": 24,
+        "reward_mean": 0.31666666666666665,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 3.658276699119144
+      },
+      {
+        "rollout": 65,
+        "completions_so_far": 1584,
+        "hours": 0.9271027116643058,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 3.708410846657223
+      },
+      {
+        "rollout": 66,
+        "completions_so_far": 1608,
+        "hours": 0.94227990521325,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 3.769119620853
+      },
+      {
+        "rollout": 67,
+        "completions_so_far": 1632,
+        "hours": 0.9547856242126889,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 3.8191424968507555
+      },
+      {
+        "rollout": 68,
+        "completions_so_far": 1656,
+        "hours": 0.9699141228199005,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 3.879656491279602
+      },
+      {
+        "rollout": 69,
+        "completions_so_far": 1680,
+        "hours": 0.9824634977844027,
+        "n": 24,
+        "reward_mean": 0.4375,
+        "correct_rate": 0.375,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 3.9298539911376107
+      },
+      {
+        "rollout": 70,
+        "completions_so_far": 1704,
+        "hours": 0.9976122005118264,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 3.9904488020473057
+      },
+      {
+        "rollout": 71,
+        "completions_so_far": 1728,
+        "hours": 1.01016335758898,
+        "n": 24,
+        "reward_mean": 0.24166666666666667,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 4.04065343035592
+      },
+      {
+        "rollout": 72,
+        "completions_so_far": 1752,
+        "hours": 1.0252789902687072,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 4.101115961074829
+      },
+      {
+        "rollout": 73,
+        "completions_so_far": 1776,
+        "hours": 1.0378277167346743,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 4.151310866938697
+      },
+      {
+        "rollout": 74,
+        "completions_so_far": 1800,
+        "hours": 1.0529678914282057,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 4.211871565712823
+      },
+      {
+        "rollout": 75,
+        "completions_so_far": 1824,
+        "hours": 1.0655026312669118,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 4.262010525067647
+      },
+      {
+        "rollout": 76,
+        "completions_so_far": 1848,
+        "hours": 1.080618630912569,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 4.322474523650276
+      },
+      {
+        "rollout": 77,
+        "completions_so_far": 1872,
+        "hours": 1.093154379328092,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 4.372617517312368
+      },
+      {
+        "rollout": 78,
+        "completions_so_far": 1896,
+        "hours": 1.1082588685883417,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 4.433035474353367
+      },
+      {
+        "rollout": 79,
+        "completions_so_far": 1920,
+        "hours": 1.1207560226652358,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 4.483024090660943
+      },
+      {
+        "rollout": 80,
+        "completions_so_far": 1944,
+        "hours": 1.1377200859122807,
+        "n": 24,
+        "reward_mean": 0.39999999999999997,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 4.550880343649123
+      },
+      {
+        "rollout": 81,
+        "completions_so_far": 1968,
+        "hours": 1.1502194333076476,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 4.600877733230591
+      },
+      {
+        "rollout": 82,
+        "completions_so_far": 1992,
+        "hours": 1.1653200262784957,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 4.661280105113983
+      },
+      {
+        "rollout": 83,
+        "completions_so_far": 2016,
+        "hours": 1.1778434304396312,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 4.711373721758525
+      },
+      {
+        "rollout": 84,
+        "completions_so_far": 2040,
+        "hours": 1.192979940507147,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 4.771919762028588
+      },
+      {
+        "rollout": 85,
+        "completions_so_far": 2064,
+        "hours": 1.2055229193634458,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 4.822091677453783
+      },
+      {
+        "rollout": 86,
+        "completions_so_far": 2088,
+        "hours": 1.2206584742996427,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 4.882633897198571
+      },
+      {
+        "rollout": 87,
+        "completions_so_far": 2112,
+        "hours": 1.2331958893272612,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 4.932783557309045
+      },
+      {
+        "rollout": 88,
+        "completions_so_far": 2136,
+        "hours": 1.248336498737335,
+        "n": 24,
+        "reward_mean": 0.19999999999999998,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 4.99334599494934
+      },
+      {
+        "rollout": 89,
+        "completions_so_far": 2160,
+        "hours": 1.2608559727668762,
+        "n": 24,
+        "reward_mean": 0.125,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 5.043423891067505
+      },
+      {
+        "rollout": 90,
+        "completions_so_far": 2184,
+        "hours": 1.2759765638245477,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 5.103906255298191
+      },
+      {
+        "rollout": 91,
+        "completions_so_far": 2208,
+        "hours": 1.288524283303155,
+        "n": 24,
+        "reward_mean": 0.3125,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 5.15409713321262
+      },
+      {
+        "rollout": 92,
+        "completions_so_far": 2232,
+        "hours": 1.3036453686157863,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 5.214581474463145
+      },
+      {
+        "rollout": 93,
+        "completions_so_far": 2256,
+        "hours": 1.3161798379156324,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 5.26471935166253
+      },
+      {
+        "rollout": 94,
+        "completions_so_far": 2280,
+        "hours": 1.3313138069046868,
+        "n": 24,
+        "reward_mean": 0.3541666666666667,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 5.325255227618747
+      },
+      {
+        "rollout": 95,
+        "completions_so_far": 2304,
+        "hours": 1.3438615016142528,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 5.375446006457011
+      },
+      {
+        "rollout": 96,
+        "completions_so_far": 2328,
+        "hours": 1.3608263076013989,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 5.4433052304055956
+      },
+      {
+        "rollout": 97,
+        "completions_so_far": 2352,
+        "hours": 1.3733258575201035,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 5.493303430080414
+      },
+      {
+        "rollout": 98,
+        "completions_so_far": 2376,
+        "hours": 1.3884198770258163,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 5.553679508103265
+      },
+      {
+        "rollout": 99,
+        "completions_so_far": 2400,
+        "hours": 1.4009404720862706,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 5.603761888345082
+      },
+      {
+        "rollout": 100,
+        "completions_so_far": 2424,
+        "hours": 1.4160716083976959,
+        "n": 24,
+        "reward_mean": 0.125,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 5.664286433590783
+      },
+      {
+        "rollout": 101,
+        "completions_so_far": 2448,
+        "hours": 1.4286184781127507,
+        "n": 24,
+        "reward_mean": 0.2333333333333333,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.8333333333333334,
+        "gpu_hours": 5.714473912451003
+      },
+      {
+        "rollout": 102,
+        "completions_so_far": 2472,
+        "hours": 1.4437244638469484,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 5.774897855387794
+      },
+      {
+        "rollout": 103,
+        "completions_so_far": 2496,
+        "hours": 1.4562813120418125,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 5.82512524816725
+      },
+      {
+        "rollout": 104,
+        "completions_so_far": 2520,
+        "hours": 1.4714296790626313,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 5.885718716250525
+      },
+      {
+        "rollout": 105,
+        "completions_so_far": 2544,
+        "hours": 1.4839769922362434,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 5.935907968944973
+      },
+      {
+        "rollout": 106,
+        "completions_so_far": 2568,
+        "hours": 1.499127319984966,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 5.996509279939864
+      },
+      {
+        "rollout": 107,
+        "completions_so_far": 2592,
+        "hours": 1.5116843233505886,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 6.046737293402354
+      },
+      {
+        "rollout": 108,
+        "completions_so_far": 2616,
+        "hours": 1.5268314278788038,
+        "n": 24,
+        "reward_mean": 0.39999999999999997,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 6.107325711515215
+      },
+      {
+        "rollout": 109,
+        "completions_so_far": 2640,
+        "hours": 1.5393386697769165,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 6.157354679107666
+      },
+      {
+        "rollout": 110,
+        "completions_so_far": 2664,
+        "hours": 1.5544662751091851,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 6.2178651004367405
+      },
+      {
+        "rollout": 111,
+        "completions_so_far": 2688,
+        "hours": 1.5669912810458078,
+        "n": 24,
+        "reward_mean": 0.19999999999999998,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 6.267965124183231
+      },
+      {
+        "rollout": 112,
+        "completions_so_far": 2712,
+        "hours": 1.5839470040135915,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 6.335788016054366
+      },
+      {
+        "rollout": 113,
+        "completions_so_far": 2736,
+        "hours": 1.596422363056077,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 6.385689452224308
+      },
+      {
+        "rollout": 114,
+        "completions_so_far": 2760,
+        "hours": 1.6115586768918568,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 6.446234707567427
+      },
+      {
+        "rollout": 115,
+        "completions_so_far": 2784,
+        "hours": 1.6240893455346426,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 6.49635738213857
+      },
+      {
+        "rollout": 116,
+        "completions_so_far": 2808,
+        "hours": 1.6392296928829617,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 6.556918771531847
+      },
+      {
+        "rollout": 117,
+        "completions_so_far": 2832,
+        "hours": 1.65178257783254,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 6.60713031133016
+      },
+      {
+        "rollout": 118,
+        "completions_so_far": 2856,
+        "hours": 1.6669171404176288,
+        "n": 24,
+        "reward_mean": 0.19999999999999998,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 6.667668561670515
+      },
+      {
+        "rollout": 119,
+        "completions_so_far": 2880,
+        "hours": 1.6794500898652607,
+        "n": 24,
+        "reward_mean": 0.31666666666666665,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 6.717800359461043
+      },
+      {
+        "rollout": 120,
+        "completions_so_far": 2904,
+        "hours": 1.694576807949278,
+        "n": 24,
+        "reward_mean": 0.12916666666666668,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 6.778307231797112
+      },
+      {
+        "rollout": 121,
+        "completions_so_far": 2928,
+        "hours": 1.7071099309126536,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 6.8284397236506145
+      },
+      {
+        "rollout": 122,
+        "completions_so_far": 2952,
+        "hours": 1.7222461503744126,
+        "n": 24,
+        "reward_mean": 0.3125,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 6.888984601497651
+      },
+      {
+        "rollout": 123,
+        "completions_so_far": 2976,
+        "hours": 1.7347738226917055,
+        "n": 24,
+        "reward_mean": 0.09583333333333334,
+        "correct_rate": 0.0,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 6.939095290766822
+      },
+      {
+        "rollout": 124,
+        "completions_so_far": 3000,
+        "hours": 1.7499013988839256,
+        "n": 24,
+        "reward_mean": 0.3958333333333333,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 6.999605595535702
+      },
+      {
+        "rollout": 125,
+        "completions_so_far": 3024,
+        "hours": 1.7624591628710429,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.0498366514841715
+      },
+      {
+        "rollout": 126,
+        "completions_so_far": 3048,
+        "hours": 1.7775896275043488,
+        "n": 24,
+        "reward_mean": 0.125,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 7.110358510017395
+      },
+      {
+        "rollout": 127,
+        "completions_so_far": 3072,
+        "hours": 1.7901490545272827,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.160596218109131
+      },
+      {
+        "rollout": 128,
+        "completions_so_far": 3096,
+        "hours": 1.8071612887912327,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 7.228645155164931
+      },
+      {
+        "rollout": 129,
+        "completions_so_far": 3120,
+        "hours": 1.819651335477829,
+        "n": 24,
+        "reward_mean": 0.23750000000000002,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 7.278605341911316
+      },
+      {
+        "rollout": 130,
+        "completions_so_far": 3144,
+        "hours": 1.8347510127226512,
+        "n": 24,
+        "reward_mean": 0.10000000000000002,
+        "correct_rate": 0.0,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.339004050890605
+      },
+      {
+        "rollout": 131,
+        "completions_so_far": 3168,
+        "hours": 1.8472729808092117,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.389091923236847
+      },
+      {
+        "rollout": 132,
+        "completions_so_far": 3192,
+        "hours": 1.862400190035502,
+        "n": 24,
+        "reward_mean": 0.24166666666666667,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 7.449600760142008
+      },
+      {
+        "rollout": 133,
+        "completions_so_far": 3216,
+        "hours": 1.8749236455228593,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.499694582091437
+      },
+      {
+        "rollout": 134,
+        "completions_so_far": 3240,
+        "hours": 1.8900557302104102,
+        "n": 24,
+        "reward_mean": 0.10000000000000002,
+        "correct_rate": 0.0,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.560222920841641
+      },
+      {
+        "rollout": 135,
+        "completions_so_far": 3264,
+        "hours": 1.9026102709770203,
+        "n": 24,
+        "reward_mean": 0.35000000000000003,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 7.610441083908081
+      },
+      {
+        "rollout": 136,
+        "completions_so_far": 3288,
+        "hours": 1.9177635388241874,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.6710541552967495
+      },
+      {
+        "rollout": 137,
+        "completions_so_far": 3312,
+        "hours": 1.9302980463372337,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.721192185348935
+      },
+      {
+        "rollout": 138,
+        "completions_so_far": 3336,
+        "hours": 1.9454239063792758,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 7.781695625517103
+      },
+      {
+        "rollout": 139,
+        "completions_so_far": 3360,
+        "hours": 1.9579621326261096,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.8318485305044385
+      },
+      {
+        "rollout": 140,
+        "completions_so_far": 3384,
+        "hours": 1.9731361871295505,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 7.892544748518202
+      },
+      {
+        "rollout": 141,
+        "completions_so_far": 3408,
+        "hours": 1.9856840927733315,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 7.942736371093326
+      },
+      {
+        "rollout": 142,
+        "completions_so_far": 3432,
+        "hours": 2.0008238801028995,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.003295520411598
+      },
+      {
+        "rollout": 143,
+        "completions_so_far": 3456,
+        "hours": 2.0133768905533684,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.053507562213474
+      },
+      {
+        "rollout": 144,
+        "completions_so_far": 3480,
+        "hours": 2.0303437671396467,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 8.121375068558587
+      },
+      {
+        "rollout": 145,
+        "completions_so_far": 3504,
+        "hours": 2.042885635164049,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 8.171542540656196
+      },
+      {
+        "rollout": 146,
+        "completions_so_far": 3528,
+        "hours": 2.0579925052987207,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.231970021194883
+      },
+      {
+        "rollout": 147,
+        "completions_so_far": 3552,
+        "hours": 2.070521563556459,
+        "n": 24,
+        "reward_mean": 0.4708333333333334,
+        "correct_rate": 0.4166666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 8.282086254225836
+      },
+      {
+        "rollout": 148,
+        "completions_so_far": 3576,
+        "hours": 2.085627246234152,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.342508984936607
+      },
+      {
+        "rollout": 149,
+        "completions_so_far": 3600,
+        "hours": 2.0981385609838696,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.392554243935479
+      },
+      {
+        "rollout": 150,
+        "completions_so_far": 3624,
+        "hours": 2.113273558086819,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 8.453094232347276
+      },
+      {
+        "rollout": 151,
+        "completions_so_far": 3648,
+        "hours": 2.1258114880985683,
+        "n": 24,
+        "reward_mean": 0.5125000000000001,
+        "correct_rate": 0.4583333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.503245952394273
+      },
+      {
+        "rollout": 152,
+        "completions_so_far": 3672,
+        "hours": 2.1409572021166485,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.563828808466594
+      },
+      {
+        "rollout": 153,
+        "completions_so_far": 3696,
+        "hours": 2.154216153356764,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 8.616864613427056
+      },
+      {
+        "rollout": 154,
+        "completions_so_far": 3720,
+        "hours": 2.1694880875613953,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.677952350245581
+      },
+      {
+        "rollout": 155,
+        "completions_so_far": 3744,
+        "hours": 2.1820089309745363,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.728035723898145
+      },
+      {
+        "rollout": 156,
+        "completions_so_far": 3768,
+        "hours": 2.198038681877984,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 8.792154727511935
+      },
+      {
+        "rollout": 157,
+        "completions_so_far": 3792,
+        "hours": 2.2105923858616086,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 8.842369543446434
+      },
+      {
+        "rollout": 158,
+        "completions_so_far": 3816,
+        "hours": 2.2258467484845057,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 8.903386993938023
+      },
+      {
+        "rollout": 159,
+        "completions_so_far": 3840,
+        "hours": 2.238401736948225,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 8.9536069477929
+      },
+      {
+        "rollout": 160,
+        "completions_so_far": 3864,
+        "hours": 2.2553425543175805,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 9.021370217270322
+      },
+      {
+        "rollout": 161,
+        "completions_so_far": 3888,
+        "hours": 2.2678570579820208,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 9.071428231928083
+      },
+      {
+        "rollout": 162,
+        "completions_so_far": 3912,
+        "hours": 2.2829589288102254,
+        "n": 24,
+        "reward_mean": 0.3958333333333333,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 9.131835715240902
+      },
+      {
+        "rollout": 163,
+        "completions_so_far": 3936,
+        "hours": 2.2954802486631607,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 9.181920994652643
+      },
+      {
+        "rollout": 164,
+        "completions_so_far": 3960,
+        "hours": 2.3105825080474216,
+        "n": 24,
+        "reward_mean": 0.10000000000000002,
+        "correct_rate": 0.0,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 9.242330032189686
+      },
+      {
+        "rollout": 165,
+        "completions_so_far": 3984,
+        "hours": 2.3230926924943924,
+        "n": 24,
+        "reward_mean": 0.43333333333333335,
+        "correct_rate": 0.375,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 9.29237076997757
+      },
+      {
+        "rollout": 166,
+        "completions_so_far": 4008,
+        "hours": 2.338219232492977,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 9.352876929971908
+      },
+      {
+        "rollout": 167,
+        "completions_so_far": 4032,
+        "hours": 2.350726397766007,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 9.402905591064028
+      },
+      {
+        "rollout": 168,
+        "completions_so_far": 4056,
+        "hours": 2.3658600845601825,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 9.46344033824073
+      },
+      {
+        "rollout": 169,
+        "completions_so_far": 4080,
+        "hours": 2.3784122093518576,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 9.51364883740743
+      },
+      {
+        "rollout": 170,
+        "completions_so_far": 4104,
+        "hours": 2.393537087837855,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 9.57414835135142
+      },
+      {
+        "rollout": 171,
+        "completions_so_far": 4128,
+        "hours": 2.4060871067974303,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 9.624348427189721
+      },
+      {
+        "rollout": 172,
+        "completions_so_far": 4152,
+        "hours": 2.4212376107109916,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 9.684950442843967
+      },
+      {
+        "rollout": 173,
+        "completions_so_far": 4176,
+        "hours": 2.433800254530377,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 9.735201018121508
+      },
+      {
+        "rollout": 174,
+        "completions_so_far": 4200,
+        "hours": 2.448958243197865,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 9.79583297279146
+      },
+      {
+        "rollout": 175,
+        "completions_so_far": 4224,
+        "hours": 2.461497132844395,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 9.84598853137758
+      },
+      {
+        "rollout": 176,
+        "completions_so_far": 4248,
+        "hours": 2.4783561455541188,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 9.913424582216475
+      },
+      {
+        "rollout": 177,
+        "completions_so_far": 4272,
+        "hours": 2.490867621898651,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 9.963470487594604
+      },
+      {
+        "rollout": 178,
+        "completions_so_far": 4296,
+        "hours": 2.505958959394031,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 10.023835837576124
+      },
+      {
+        "rollout": 179,
+        "completions_so_far": 4320,
+        "hours": 2.5184690129094656,
+        "n": 24,
+        "reward_mean": 0.10000000000000002,
+        "correct_rate": 0.0,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.073876051637862
+      },
+      {
+        "rollout": 180,
+        "completions_so_far": 4344,
+        "hours": 2.5335847304264703,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 10.134338921705881
+      },
+      {
+        "rollout": 181,
+        "completions_so_far": 4368,
+        "hours": 2.54611505832937,
+        "n": 24,
+        "reward_mean": 0.39999999999999997,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.18446023331748
+      },
+      {
+        "rollout": 182,
+        "completions_so_far": 4392,
+        "hours": 2.5612396772702537,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.244958709081015
+      },
+      {
+        "rollout": 183,
+        "completions_so_far": 4416,
+        "hours": 2.5737733032306034,
+        "n": 24,
+        "reward_mean": 0.4375,
+        "correct_rate": 0.375,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.295093212922414
+      },
+      {
+        "rollout": 184,
+        "completions_so_far": 4440,
+        "hours": 2.5889188129372065,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 10.355675251748826
+      },
+      {
+        "rollout": 185,
+        "completions_so_far": 4464,
+        "hours": 2.601473036408424,
+        "n": 24,
+        "reward_mean": 0.24166666666666667,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 10.405892145633697
+      },
+      {
+        "rollout": 186,
+        "completions_so_far": 4488,
+        "hours": 2.6166390585899353,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 10.466556234359741
+      },
+      {
+        "rollout": 187,
+        "completions_so_far": 4512,
+        "hours": 2.62919479197926,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.51677916791704
+      },
+      {
+        "rollout": 188,
+        "completions_so_far": 4536,
+        "hours": 2.6443650558922025,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.57746022356881
+      },
+      {
+        "rollout": 189,
+        "completions_so_far": 4560,
+        "hours": 2.6569221607844034,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 10.627688643137613
+      },
+      {
+        "rollout": 190,
+        "completions_so_far": 4584,
+        "hours": 2.672064034938812,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.688256139755248
+      },
+      {
+        "rollout": 191,
+        "completions_so_far": 4608,
+        "hours": 2.6846074580483967,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.738429832193587
+      },
+      {
+        "rollout": 192,
+        "completions_so_far": 4632,
+        "hours": 2.7014409596390196,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 10.805763838556079
+      },
+      {
+        "rollout": 193,
+        "completions_so_far": 4656,
+        "hours": 2.7146142574151355,
+        "n": 24,
+        "reward_mean": 0.3625,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.858457029660542
+      },
+      {
+        "rollout": 194,
+        "completions_so_far": 4680,
+        "hours": 2.7299294499556224,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 10.91971779982249
+      },
+      {
+        "rollout": 195,
+        "completions_so_far": 4704,
+        "hours": 2.7424405880769096,
+        "n": 24,
+        "reward_mean": 0.39999999999999997,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 10.969762352307638
+      },
+      {
+        "rollout": 196,
+        "completions_so_far": 4728,
+        "hours": 2.7575744152069093,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 11.030297660827637
+      },
+      {
+        "rollout": 197,
+        "completions_so_far": 4752,
+        "hours": 2.7701046519147026,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 11.08041860765881
+      },
+      {
+        "rollout": 198,
+        "completions_so_far": 4776,
+        "hours": 2.7852443856663176,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 11.14097754266527
+      },
+      {
+        "rollout": 199,
+        "completions_so_far": 4800,
+        "hours": 2.7977747045622934,
+        "n": 24,
+        "reward_mean": 0.39999999999999997,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 11.191098818249174
+      },
+      {
+        "rollout": 200,
+        "completions_so_far": 4824,
+        "hours": 2.8128943832715354,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 11.251577533086142
+      },
+      {
+        "rollout": 201,
+        "completions_so_far": 4848,
+        "hours": 2.825429598953989,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 11.301718395815955
+      },
+      {
+        "rollout": 202,
+        "completions_so_far": 4872,
+        "hours": 2.8405819433927535,
+        "n": 24,
+        "reward_mean": 0.3958333333333333,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 11.362327773571014
+      },
+      {
+        "rollout": 203,
+        "completions_so_far": 4896,
+        "hours": 2.853146531648106,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 11.412586126592425
+      },
+      {
+        "rollout": 204,
+        "completions_so_far": 4920,
+        "hours": 2.8683000816901525,
+        "n": 24,
+        "reward_mean": 0.19999999999999998,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 11.47320032676061
+      },
+      {
+        "rollout": 205,
+        "completions_so_far": 4944,
+        "hours": 2.8808528555764092,
+        "n": 24,
+        "reward_mean": 0.3625,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 11.523411422305637
+      },
+      {
+        "rollout": 206,
+        "completions_so_far": 4968,
+        "hours": 2.8960215275817447,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 11.584086110326979
+      },
+      {
+        "rollout": 207,
+        "completions_so_far": 4992,
+        "hours": 2.90857023537159,
+        "n": 24,
+        "reward_mean": 0.39166666666666666,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 11.63428094148636
+      },
+      {
+        "rollout": 208,
+        "completions_so_far": 5016,
+        "hours": 2.9255494594573976,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 11.70219783782959
+      },
+      {
+        "rollout": 209,
+        "completions_so_far": 5040,
+        "hours": 2.938041948080063,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 11.752167792320252
+      },
+      {
+        "rollout": 210,
+        "completions_so_far": 5064,
+        "hours": 2.953138093219863,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 11.812552372879452
+      },
+      {
+        "rollout": 211,
+        "completions_so_far": 5088,
+        "hours": 2.965681825545099,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 11.862727302180396
+      },
+      {
+        "rollout": 212,
+        "completions_so_far": 5112,
+        "hours": 2.980798221959008,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 11.923192887836032
+      },
+      {
+        "rollout": 213,
+        "completions_so_far": 5136,
+        "hours": 2.9933296548657946,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 11.973318619463178
+      },
+      {
+        "rollout": 214,
+        "completions_so_far": 5160,
+        "hours": 3.008475135432349,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.033900541729396
+      },
+      {
+        "rollout": 215,
+        "completions_so_far": 5184,
+        "hours": 3.0210154077741835,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 12.084061631096734
+      },
+      {
+        "rollout": 216,
+        "completions_so_far": 5208,
+        "hours": 3.0361629468864866,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 12.144651787545946
+      },
+      {
+        "rollout": 217,
+        "completions_so_far": 5232,
+        "hours": 3.048719385994805,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.19487754397922
+      },
+      {
+        "rollout": 218,
+        "completions_so_far": 5256,
+        "hours": 3.0638661011722355,
+        "n": 24,
+        "reward_mean": 0.3625,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.255464404688942
+      },
+      {
+        "rollout": 219,
+        "completions_so_far": 5280,
+        "hours": 3.0763945352368887,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.305578140947555
+      },
+      {
+        "rollout": 220,
+        "completions_so_far": 5304,
+        "hours": 3.09154381705655,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.3661752682262
+      },
+      {
+        "rollout": 221,
+        "completions_so_far": 5328,
+        "hours": 3.104098686642117,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.416394746568468
+      },
+      {
+        "rollout": 222,
+        "completions_so_far": 5352,
+        "hours": 3.1192903139193855,
+        "n": 24,
+        "reward_mean": 0.09166666666666667,
+        "correct_rate": 0.0,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 12.477161255677542
+      },
+      {
+        "rollout": 223,
+        "completions_so_far": 5376,
+        "hours": 3.131848642627398,
+        "n": 24,
+        "reward_mean": 0.35833333333333334,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 12.527394570509593
+      },
+      {
+        "rollout": 224,
+        "completions_so_far": 5400,
+        "hours": 3.148752713004748,
+        "n": 24,
+        "reward_mean": 0.24166666666666667,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 12.595010852018993
+      },
+      {
+        "rollout": 225,
+        "completions_so_far": 5424,
+        "hours": 3.1612605133983824,
+        "n": 24,
+        "reward_mean": 0.3541666666666667,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 12.64504205359353
+      },
+      {
+        "rollout": 226,
+        "completions_so_far": 5448,
+        "hours": 3.17635267217954,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.70541068871816
+      },
+      {
+        "rollout": 227,
+        "completions_so_far": 5472,
+        "hours": 3.1888746157619687,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.755498463047875
+      },
+      {
+        "rollout": 228,
+        "completions_so_far": 5496,
+        "hours": 3.203990176849895,
+        "n": 24,
+        "reward_mean": 0.43333333333333335,
+        "correct_rate": 0.375,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 12.81596070739958
+      },
+      {
+        "rollout": 229,
+        "completions_so_far": 5520,
+        "hours": 3.216518725819058,
+        "n": 24,
+        "reward_mean": 0.4375,
+        "correct_rate": 0.375,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.866074903276232
+      },
+      {
+        "rollout": 230,
+        "completions_so_far": 5544,
+        "hours": 3.2316231944825913,
+        "n": 24,
+        "reward_mean": 0.3625,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 12.926492777930365
+      },
+      {
+        "rollout": 231,
+        "completions_so_far": 5568,
+        "hours": 3.2441724831528136,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 12.976689932611254
+      },
+      {
+        "rollout": 232,
+        "completions_so_far": 5592,
+        "hours": 3.2593231486611898,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 13.037292594644759
+      },
+      {
+        "rollout": 233,
+        "completions_so_far": 5616,
+        "hours": 3.2718805777364306,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.087522310945722
+      },
+      {
+        "rollout": 234,
+        "completions_so_far": 5640,
+        "hours": 3.2870355492830274,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 13.14814219713211
+      },
+      {
+        "rollout": 235,
+        "completions_so_far": 5664,
+        "hours": 3.2995913370450336,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 13.198365348180134
+      },
+      {
+        "rollout": 236,
+        "completions_so_far": 5688,
+        "hours": 3.3147447581423655,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 13.258979032569462
+      },
+      {
+        "rollout": 237,
+        "completions_so_far": 5712,
+        "hours": 3.327296317021052,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.309185268084208
+      },
+      {
+        "rollout": 238,
+        "completions_so_far": 5736,
+        "hours": 3.3424251146448984,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.369700458579594
+      },
+      {
+        "rollout": 239,
+        "completions_so_far": 5760,
+        "hours": 3.3549724486801358,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.419889794720543
+      },
+      {
+        "rollout": 240,
+        "completions_so_far": 5784,
+        "hours": 3.371862296130922,
+        "n": 24,
+        "reward_mean": 0.39999999999999997,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 13.487449184523689
+      },
+      {
+        "rollout": 241,
+        "completions_so_far": 5808,
+        "hours": 3.3843654913372463,
+        "n": 24,
+        "reward_mean": 0.23750000000000002,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 13.537461965348985
+      },
+      {
+        "rollout": 242,
+        "completions_so_far": 5832,
+        "hours": 3.3994625409444175,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.59785016377767
+      },
+      {
+        "rollout": 243,
+        "completions_so_far": 5856,
+        "hours": 3.411988982492023,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.647955929968091
+      },
+      {
+        "rollout": 244,
+        "completions_so_far": 5880,
+        "hours": 3.4271279518471824,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.70851180738873
+      },
+      {
+        "rollout": 245,
+        "completions_so_far": 5904,
+        "hours": 3.439674514200952,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 13.758698056803809
+      },
+      {
+        "rollout": 246,
+        "completions_so_far": 5928,
+        "hours": 3.45481636484464,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.81926545937856
+      },
+      {
+        "rollout": 247,
+        "completions_so_far": 5952,
+        "hours": 3.467366779512829,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.869467118051316
+      },
+      {
+        "rollout": 248,
+        "completions_so_far": 5976,
+        "hours": 3.4825143680969872,
+        "n": 24,
+        "reward_mean": 0.09583333333333334,
+        "correct_rate": 0.0,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 13.930057472387949
+      },
+      {
+        "rollout": 249,
+        "completions_so_far": 6000,
+        "hours": 3.495067253311475,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 13.9802690132459
+      },
+      {
+        "rollout": 250,
+        "completions_so_far": 6024,
+        "hours": 3.510216764410337,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.040867057641348
+      },
+      {
+        "rollout": 251,
+        "completions_so_far": 6048,
+        "hours": 3.5227593759033415,
+        "n": 24,
+        "reward_mean": 0.35833333333333334,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.091037503613366
+      },
+      {
+        "rollout": 252,
+        "completions_so_far": 6072,
+        "hours": 3.5379101221428977,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.15164048857159
+      },
+      {
+        "rollout": 253,
+        "completions_so_far": 6096,
+        "hours": 3.5504552433888117,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.201820973555247
+      },
+      {
+        "rollout": 254,
+        "completions_so_far": 6120,
+        "hours": 3.5655943301651214,
+        "n": 24,
+        "reward_mean": 0.09583333333333334,
+        "correct_rate": 0.0,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.262377320660486
+      },
+      {
+        "rollout": 255,
+        "completions_so_far": 6144,
+        "hours": 3.5781484001874926,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 14.31259360074997
+      },
+      {
+        "rollout": 256,
+        "completions_so_far": 6168,
+        "hours": 3.5950014297829735,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 14.380005719131894
+      },
+      {
+        "rollout": 257,
+        "completions_so_far": 6192,
+        "hours": 3.6074979082743326,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.42999163309733
+      },
+      {
+        "rollout": 258,
+        "completions_so_far": 6216,
+        "hours": 3.6226010404692754,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 14.490404161877102
+      },
+      {
+        "rollout": 259,
+        "completions_so_far": 6240,
+        "hours": 3.6351394287745156,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 14.540557715098062
+      },
+      {
+        "rollout": 260,
+        "completions_so_far": 6264,
+        "hours": 3.6502619773811764,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.601047909524706
+      },
+      {
+        "rollout": 261,
+        "completions_so_far": 6288,
+        "hours": 3.6628102142943275,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 14.65124085717731
+      },
+      {
+        "rollout": 262,
+        "completions_so_far": 6312,
+        "hours": 3.677954970465766,
+        "n": 24,
+        "reward_mean": 0.47500000000000003,
+        "correct_rate": 0.4166666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 14.711819881863065
+      },
+      {
+        "rollout": 263,
+        "completions_so_far": 6336,
+        "hours": 3.6905138483312396,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.762055393324959
+      },
+      {
+        "rollout": 264,
+        "completions_so_far": 6360,
+        "hours": 3.7056563299894334,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 14.822625319957734
+      },
+      {
+        "rollout": 265,
+        "completions_so_far": 6384,
+        "hours": 3.7182051102320353,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.872820440928141
+      },
+      {
+        "rollout": 266,
+        "completions_so_far": 6408,
+        "hours": 3.733355067637232,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.933420270548927
+      },
+      {
+        "rollout": 267,
+        "completions_so_far": 6432,
+        "hours": 3.7459129914310245,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 14.983651965724098
+      },
+      {
+        "rollout": 268,
+        "completions_so_far": 6456,
+        "hours": 3.7610542422533033,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 15.044216969013213
+      },
+      {
+        "rollout": 269,
+        "completions_so_far": 6480,
+        "hours": 3.773614600499471,
+        "n": 24,
+        "reward_mean": 0.5875,
+        "correct_rate": 0.5416666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 15.094458401997883
+      },
+      {
+        "rollout": 270,
+        "completions_so_far": 6504,
+        "hours": 3.7887633213731977,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 15.15505328549279
+      },
+      {
+        "rollout": 271,
+        "completions_so_far": 6528,
+        "hours": 3.8013153508636686,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 15.205261403454674
+      },
+      {
+        "rollout": 272,
+        "completions_so_far": 6552,
+        "hours": 3.8181653569142022,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 15.272661427656809
+      },
+      {
+        "rollout": 273,
+        "completions_so_far": 6576,
+        "hours": 3.8306704153617224,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 15.32268166144689
+      },
+      {
+        "rollout": 274,
+        "completions_so_far": 6600,
+        "hours": 3.845792512430085,
+        "n": 24,
+        "reward_mean": 0.3958333333333333,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 15.38317004972034
+      },
+      {
+        "rollout": 275,
+        "completions_so_far": 6624,
+        "hours": 3.8583349519968033,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 15.433339807987213
+      },
+      {
+        "rollout": 276,
+        "completions_so_far": 6648,
+        "hours": 3.873467460340924,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 15.493869841363695
+      },
+      {
+        "rollout": 277,
+        "completions_so_far": 6672,
+        "hours": 3.8860260218381883,
+        "n": 24,
+        "reward_mean": 0.3958333333333333,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 15.544104087352753
+      },
+      {
+        "rollout": 278,
+        "completions_so_far": 6696,
+        "hours": 3.901182106137276,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 15.604728424549103
+      },
+      {
+        "rollout": 279,
+        "completions_so_far": 6720,
+        "hours": 3.9145145189762114,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 15.658058075904846
+      },
+      {
+        "rollout": 280,
+        "completions_so_far": 6744,
+        "hours": 3.9297930020756193,
+        "n": 24,
+        "reward_mean": 0.16666666666666666,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 15.719172008302477
+      },
+      {
+        "rollout": 281,
+        "completions_so_far": 6768,
+        "hours": 3.9423483599556817,
+        "n": 24,
+        "reward_mean": 0.17083333333333336,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 15.769393439822727
+      },
+      {
+        "rollout": 282,
+        "completions_so_far": 6792,
+        "hours": 3.9574963452418643,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 15.829985380967457
+      },
+      {
+        "rollout": 283,
+        "completions_so_far": 6816,
+        "hours": 3.9706934554047053,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 15.882773821618821
+      },
+      {
+        "rollout": 284,
+        "completions_so_far": 6840,
+        "hours": 3.9859641348653367,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 15.943856539461347
+      },
+      {
+        "rollout": 285,
+        "completions_so_far": 6864,
+        "hours": 3.998468767338329,
+        "n": 24,
+        "reward_mean": 0.39999999999999997,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 15.993875069353315
+      },
+      {
+        "rollout": 286,
+        "completions_so_far": 6888,
+        "hours": 4.013605615231726,
+        "n": 24,
+        "reward_mean": 0.24166666666666667,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 16.054422460926904
+      },
+      {
+        "rollout": 287,
+        "completions_so_far": 6912,
+        "hours": 4.026147226227654,
+        "n": 24,
+        "reward_mean": 0.27499999999999997,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 16.104588904910617
+      },
+      {
+        "rollout": 288,
+        "completions_so_far": 6936,
+        "hours": 4.042993616130617,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.171974464522467
+      },
+      {
+        "rollout": 289,
+        "completions_so_far": 6960,
+        "hours": 4.0554926100704405,
+        "n": 24,
+        "reward_mean": 0.47500000000000003,
+        "correct_rate": 0.4166666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.221970440281762
+      },
+      {
+        "rollout": 290,
+        "completions_so_far": 6984,
+        "hours": 4.0706367822488145,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.282547128995258
+      },
+      {
+        "rollout": 291,
+        "completions_so_far": 7008,
+        "hours": 4.08316345638699,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 16.33265382554796
+      },
+      {
+        "rollout": 292,
+        "completions_so_far": 7032,
+        "hours": 4.098273840149243,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.393095360596973
+      },
+      {
+        "rollout": 293,
+        "completions_so_far": 7056,
+        "hours": 4.110827453666263,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.443309814665053
+      },
+      {
+        "rollout": 294,
+        "completions_so_far": 7080,
+        "hours": 4.125971525245243,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.50388610098097
+      },
+      {
+        "rollout": 295,
+        "completions_so_far": 7104,
+        "hours": 4.138524958557553,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 16.55409983423021
+      },
+      {
+        "rollout": 296,
+        "completions_so_far": 7128,
+        "hours": 4.153669296767976,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 16.614677187071905
+      },
+      {
+        "rollout": 297,
+        "completions_so_far": 7152,
+        "hours": 4.1661907855669655,
+        "n": 24,
+        "reward_mean": 0.5499999999999999,
+        "correct_rate": 0.5,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.664763142267862
+      },
+      {
+        "rollout": 298,
+        "completions_so_far": 7176,
+        "hours": 4.181337191065152,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.72534876426061
+      },
+      {
+        "rollout": 299,
+        "completions_so_far": 7200,
+        "hours": 4.193884526226256,
+        "n": 24,
+        "reward_mean": 0.3625,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.775538104905024
+      },
+      {
+        "rollout": 300,
+        "completions_so_far": 7224,
+        "hours": 4.209032753772206,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.836131015088824
+      },
+      {
+        "rollout": 301,
+        "completions_so_far": 7248,
+        "hours": 4.221580061713855,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.88632024685542
+      },
+      {
+        "rollout": 302,
+        "completions_so_far": 7272,
+        "hours": 4.236736314495404,
+        "n": 24,
+        "reward_mean": 0.47500000000000003,
+        "correct_rate": 0.4166666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.946945257981618
+      },
+      {
+        "rollout": 303,
+        "completions_so_far": 7296,
+        "hours": 4.249261341161198,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 16.99704536464479
+      },
+      {
+        "rollout": 304,
+        "completions_so_far": 7320,
+        "hours": 4.266226016481718,
+        "n": 24,
+        "reward_mean": 0.2041666666666667,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 17.06490406592687
+      },
+      {
+        "rollout": 305,
+        "completions_so_far": 7344,
+        "hours": 4.278731135196156,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 17.114924540784624
+      },
+      {
+        "rollout": 306,
+        "completions_so_far": 7368,
+        "hours": 4.293818249503771,
+        "n": 24,
+        "reward_mean": 0.3625,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 17.175272998015085
+      },
+      {
+        "rollout": 307,
+        "completions_so_far": 7392,
+        "hours": 4.306341811087396,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 17.225367244349584
+      },
+      {
+        "rollout": 308,
+        "completions_so_far": 7416,
+        "hours": 4.321465417014228,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 17.285861668056913
+      },
+      {
+        "rollout": 309,
+        "completions_so_far": 7440,
+        "hours": 4.3339945054716535,
+        "n": 24,
+        "reward_mean": 0.10000000000000002,
+        "correct_rate": 0.0,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 17.335978021886614
+      },
+      {
+        "rollout": 310,
+        "completions_so_far": 7464,
+        "hours": 4.34912692533599,
+        "n": 24,
+        "reward_mean": 0.3958333333333333,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 17.39650770134396
+      },
+      {
+        "rollout": 311,
+        "completions_so_far": 7488,
+        "hours": 4.361673762334718,
+        "n": 24,
+        "reward_mean": 0.19999999999999998,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 17.44669504933887
+      },
+      {
+        "rollout": 312,
+        "completions_so_far": 7512,
+        "hours": 4.376822313865026,
+        "n": 24,
+        "reward_mean": 0.35833333333333334,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 17.507289255460105
+      },
+      {
+        "rollout": 313,
+        "completions_so_far": 7536,
+        "hours": 4.389368960327572,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 17.55747584131029
+      },
+      {
+        "rollout": 314,
+        "completions_so_far": 7560,
+        "hours": 4.4045087973276775,
+        "n": 24,
+        "reward_mean": 0.5125000000000001,
+        "correct_rate": 0.4583333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 17.61803518931071
+      },
+      {
+        "rollout": 315,
+        "completions_so_far": 7584,
+        "hours": 4.417062821785609,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 17.668251287142436
+      },
+      {
+        "rollout": 316,
+        "completions_so_far": 7608,
+        "hours": 4.432211186091105,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 17.72884474436442
+      },
+      {
+        "rollout": 317,
+        "completions_so_far": 7632,
+        "hours": 4.44475277463595,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 17.7790110985438
+      },
+      {
+        "rollout": 318,
+        "completions_so_far": 7656,
+        "hours": 4.459862252540058,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 17.839449010160234
+      },
+      {
+        "rollout": 319,
+        "completions_so_far": 7680,
+        "hours": 4.473175829582744,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 17.892703318330977
+      },
+      {
+        "rollout": 320,
+        "completions_so_far": 7704,
+        "hours": 4.490285818046994,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 17.961143272187975
+      },
+      {
+        "rollout": 321,
+        "completions_so_far": 7728,
+        "hours": 4.502848681873745,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 18.01139472749498
+      },
+      {
+        "rollout": 322,
+        "completions_so_far": 7752,
+        "hours": 4.517957112524244,
+        "n": 24,
+        "reward_mean": 0.47500000000000003,
+        "correct_rate": 0.4166666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 18.071828450096977
+      },
+      {
+        "rollout": 323,
+        "completions_so_far": 7776,
+        "hours": 4.530483123130269,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 18.121932492521076
+      },
+      {
+        "rollout": 324,
+        "completions_so_far": 7800,
+        "hours": 4.545619879166285,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 18.18247951666514
+      },
+      {
+        "rollout": 325,
+        "completions_so_far": 7824,
+        "hours": 4.558174085617066,
+        "n": 24,
+        "reward_mean": 0.35833333333333334,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 18.232696342468262
+      },
+      {
+        "rollout": 326,
+        "completions_so_far": 7848,
+        "hours": 4.5733022722270755,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 18.293209088908302
+      },
+      {
+        "rollout": 327,
+        "completions_so_far": 7872,
+        "hours": 4.585855900711484,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 18.343423602845935
+      },
+      {
+        "rollout": 328,
+        "completions_so_far": 7896,
+        "hours": 4.601685985459222,
+        "n": 24,
+        "reward_mean": 0.35833333333333334,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 18.406743941836886
+      },
+      {
+        "rollout": 329,
+        "completions_so_far": 7920,
+        "hours": 4.614311999347475,
+        "n": 24,
+        "reward_mean": 0.4666666666666666,
+        "correct_rate": 0.4166666666666667,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 18.4572479973899
+      },
+      {
+        "rollout": 330,
+        "completions_so_far": 7944,
+        "hours": 4.629482265313467,
+        "n": 24,
+        "reward_mean": 0.4708333333333334,
+        "correct_rate": 0.4166666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 18.517929061253867
+      },
+      {
+        "rollout": 331,
+        "completions_so_far": 7968,
+        "hours": 4.64203481177489,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 18.56813924709956
+      },
+      {
+        "rollout": 332,
+        "completions_so_far": 7992,
+        "hours": 4.657182318700684,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 18.628729274802737
+      },
+      {
+        "rollout": 333,
+        "completions_so_far": 8016,
+        "hours": 4.6697374006112415,
+        "n": 24,
+        "reward_mean": 0.10000000000000002,
+        "correct_rate": 0.0,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 18.678949602444966
+      },
+      {
+        "rollout": 334,
+        "completions_so_far": 8040,
+        "hours": 4.684873480333223,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 18.73949392133289
+      },
+      {
+        "rollout": 335,
+        "completions_so_far": 8064,
+        "hours": 4.697420871125328,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 18.78968348450131
+      },
+      {
+        "rollout": 336,
+        "completions_so_far": 8088,
+        "hours": 4.714385339286593,
+        "n": 24,
+        "reward_mean": 0.35833333333333334,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 18.85754135714637
+      },
+      {
+        "rollout": 337,
+        "completions_so_far": 8112,
+        "hours": 4.726878998279571,
+        "n": 24,
+        "reward_mean": 0.1625,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 18.907515993118285
+      },
+      {
+        "rollout": 338,
+        "completions_so_far": 8136,
+        "hours": 4.741993418004777,
+        "n": 24,
+        "reward_mean": 0.2791666666666667,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 18.96797367201911
+      },
+      {
+        "rollout": 339,
+        "completions_so_far": 8160,
+        "hours": 4.754514087637266,
+        "n": 24,
+        "reward_mean": 0.47500000000000003,
+        "correct_rate": 0.4166666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.018056350549063
+      },
+      {
+        "rollout": 340,
+        "completions_so_far": 8184,
+        "hours": 4.76965348607964,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.07861394431856
+      },
+      {
+        "rollout": 341,
+        "completions_so_far": 8208,
+        "hours": 4.782209263443947,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.128837053775786
+      },
+      {
+        "rollout": 342,
+        "completions_so_far": 8232,
+        "hours": 4.797356627451049,
+        "n": 24,
+        "reward_mean": 0.24166666666666667,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9166666666666666,
+        "gpu_hours": 19.189426509804196
+      },
+      {
+        "rollout": 343,
+        "completions_so_far": 8256,
+        "hours": 4.809907497233815,
+        "n": 24,
+        "reward_mean": 0.35833333333333334,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 19.23962998893526
+      },
+      {
+        "rollout": 344,
+        "completions_so_far": 8280,
+        "hours": 4.825032649702496,
+        "n": 24,
+        "reward_mean": 0.3625,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.300130598809982
+      },
+      {
+        "rollout": 345,
+        "completions_so_far": 8304,
+        "hours": 4.837585137486458,
+        "n": 24,
+        "reward_mean": 0.35833333333333334,
+        "correct_rate": 0.2916666666666667,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 19.35034054994583
+      },
+      {
+        "rollout": 346,
+        "completions_so_far": 8328,
+        "hours": 4.852720960709783,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.410883842839134
+      },
+      {
+        "rollout": 347,
+        "completions_so_far": 8352,
+        "hours": 4.865261698431439,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.461046793725757
+      },
+      {
+        "rollout": 348,
+        "completions_so_far": 8376,
+        "hours": 4.880380425718095,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.52152170287238
+      },
+      {
+        "rollout": 349,
+        "completions_so_far": 8400,
+        "hours": 4.892932117448913,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 19.57172846979565
+      },
+      {
+        "rollout": 350,
+        "completions_so_far": 8424,
+        "hours": 4.9080695939064025,
+        "n": 24,
+        "reward_mean": 0.24583333333333335,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 19.63227837562561
+      },
+      {
+        "rollout": 351,
+        "completions_so_far": 8448,
+        "hours": 4.92061594804128,
+        "n": 24,
+        "reward_mean": 0.1625,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 0.875,
+        "gpu_hours": 19.68246379216512
+      },
+      {
+        "rollout": 352,
+        "completions_so_far": 8472,
+        "hours": 4.937584468258752,
+        "n": 24,
+        "reward_mean": 0.39999999999999997,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.750337873035008
+      },
+      {
+        "rollout": 353,
+        "completions_so_far": 8496,
+        "hours": 4.950082058707873,
+        "n": 24,
+        "reward_mean": 0.20833333333333334,
+        "correct_rate": 0.125,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 19.800328234831493
+      },
+      {
+        "rollout": 354,
+        "completions_so_far": 8520,
+        "hours": 4.9651980566316185,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.860792226526474
+      },
+      {
+        "rollout": 355,
+        "completions_so_far": 8544,
+        "hours": 4.97773726079199,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.91094904316796
+      },
+      {
+        "rollout": 356,
+        "completions_so_far": 8568,
+        "hours": 4.992883866429329,
+        "n": 24,
+        "reward_mean": 0.17500000000000002,
+        "correct_rate": 0.08333333333333333,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 19.971535465717317
+      },
+      {
+        "rollout": 357,
+        "completions_so_far": 8592,
+        "hours": 5.00542036778397,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 20.02168147113588
+      },
+      {
+        "rollout": 358,
+        "completions_so_far": 8616,
+        "hours": 5.0205497195985584,
+        "n": 24,
+        "reward_mean": 0.25,
+        "correct_rate": 0.16666666666666666,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 20.082198878394234
+      },
+      {
+        "rollout": 359,
+        "completions_so_far": 8640,
+        "hours": 5.033066169222196,
+        "n": 24,
+        "reward_mean": 0.2833333333333333,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 20.132264676888784
+      },
+      {
+        "rollout": 360,
+        "completions_so_far": 8664,
+        "hours": 5.04820175535149,
+        "n": 24,
+        "reward_mean": 0.28750000000000003,
+        "correct_rate": 0.20833333333333334,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 20.19280702140596
+      },
+      {
+        "rollout": 361,
+        "completions_so_far": 8688,
+        "hours": 5.06159830417898,
+        "n": 24,
+        "reward_mean": 0.32083333333333336,
+        "correct_rate": 0.25,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 20.24639321671592
+      },
+      {
+        "rollout": 362,
+        "completions_so_far": 8712,
+        "hours": 5.076824189821879,
+        "n": 24,
+        "reward_mean": 0.1375,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 20.307296759287517
+      },
+      {
+        "rollout": 363,
+        "completions_so_far": 8736,
+        "hours": 5.089329737822215,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 20.35731895128886
+      },
+      {
+        "rollout": 364,
+        "completions_so_far": 8760,
+        "hours": 5.104452796975772,
+        "n": 24,
+        "reward_mean": 0.21250000000000002,
+        "correct_rate": 0.125,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 20.417811187903087
+      },
+      {
+        "rollout": 365,
+        "completions_so_far": 8784,
+        "hours": 5.116973874171575,
+        "n": 24,
+        "reward_mean": 0.325,
+        "correct_rate": 0.25,
+        "answer_block_rate": 1.0,
+        "gpu_hours": 20.4678954966863
+      },
+      {
+        "rollout": 366,
+        "completions_so_far": 8808,
+        "hours": 5.1321189281013275,
+        "n": 24,
+        "reward_mean": 0.3958333333333333,
+        "correct_rate": 0.3333333333333333,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 20.52847571240531
+      },
+      {
+        "rollout": 367,
+        "completions_so_far": 8832,
+        "hours": 5.144663683970769,
+        "n": 24,
+        "reward_mean": 0.13333333333333333,
+        "correct_rate": 0.041666666666666664,
+        "answer_block_rate": 0.9583333333333334,
+        "gpu_hours": 20.578654735883077
+      }
+    ],
+    "lab08_rollouts": [
+      {
+        "step": 0,
+        "completions_so_far": 256,
+        "gpu_hours": 0.008952501092222242,
+        "reward_mean": 0.00390625,
+        "correct_rate": 0.00390625,
+        "length_mean": 353.02734375
+      },
+      {
+        "step": 4,
+        "completions_so_far": 512,
+        "gpu_hours": 0.023955546483610923,
+        "reward_mean": 0.015625,
+        "correct_rate": 0.015625,
+        "length_mean": 368.12109375
+      },
+      {
+        "step": 8,
+        "completions_so_far": 768,
+        "gpu_hours": 0.039672056653333114,
+        "reward_mean": 0.0,
+        "correct_rate": 0.0,
+        "length_mean": 458.828125
+      },
+      {
+        "step": 12,
+        "completions_so_far": 1024,
+        "gpu_hours": 0.05533814645972187,
+        "reward_mean": 0.00390625,
+        "correct_rate": 0.00390625,
+        "length_mean": 470.9921875
+      },
+      {
+        "step": 16,
+        "completions_so_far": 1280,
+        "gpu_hours": 0.07112675910944366,
+        "reward_mean": 0.0,
+        "correct_rate": 0.0,
+        "length_mean": 523.43359375
+      },
+      {
+        "step": 20,
+        "completions_so_far": 1536,
+        "gpu_hours": 0.08687353277777662,
+        "reward_mean": 0.0078125,
+        "correct_rate": 0.0078125,
+        "length_mean": 513.03125
+      },
+      {
+        "step": 24,
+        "completions_so_far": 1792,
+        "gpu_hours": 0.10273085613666517,
+        "reward_mean": 0.01953125,
+        "correct_rate": 0.01953125,
+        "length_mean": 559.48828125
+      },
+      {
+        "step": 28,
+        "completions_so_far": 2048,
+        "gpu_hours": 0.11815212563277644,
+        "reward_mean": 0.01171875,
+        "correct_rate": 0.01171875,
+        "length_mean": 496.04296875
+      },
+      {
+        "step": 32,
+        "completions_so_far": 2304,
+        "gpu_hours": 0.1345221722491658,
+        "reward_mean": 0.01953125,
+        "correct_rate": 0.01953125,
+        "length_mean": 595.421875
+      },
+      {
+        "step": 36,
+        "completions_so_far": 2560,
+        "gpu_hours": 0.15055081120611058,
+        "reward_mean": 0.02734375,
+        "correct_rate": 0.02734375,
+        "length_mean": 566.01171875
+      },
+      {
+        "step": 40,
+        "completions_so_far": 2816,
+        "gpu_hours": 0.16662677653861085,
+        "reward_mean": 0.0234375,
+        "correct_rate": 0.0234375,
+        "length_mean": 558.91796875
+      },
+      {
+        "step": 44,
+        "completions_so_far": 3072,
+        "gpu_hours": 0.18314122483472173,
+        "reward_mean": 0.02734375,
+        "correct_rate": 0.02734375,
+        "length_mean": 603.78515625
+      },
+      {
+        "step": 48,
+        "completions_so_far": 3328,
+        "gpu_hours": 0.2006911594119438,
+        "reward_mean": 0.01953125,
+        "correct_rate": 0.01953125,
+        "length_mean": 632.6875
+      },
+      {
+        "step": 52,
+        "completions_so_far": 3584,
+        "gpu_hours": 0.21794797309638778,
+        "reward_mean": 0.02734375,
+        "correct_rate": 0.02734375,
+        "length_mean": 616.27734375
+      },
+      {
+        "step": 56,
+        "completions_so_far": 3840,
+        "gpu_hours": 0.2348212693338874,
+        "reward_mean": 0.02734375,
+        "correct_rate": 0.02734375,
+        "length_mean": 610.15625
+      },
+      {
+        "step": 60,
+        "completions_so_far": 4096,
+        "gpu_hours": 0.25284158315333216,
+        "reward_mean": 0.0390625,
+        "correct_rate": 0.0390625,
+        "length_mean": 710.1640625
+      },
+      {
+        "step": 64,
+        "completions_so_far": 4352,
+        "gpu_hours": 0.26918864174194307,
+        "reward_mean": 0.1015625,
+        "correct_rate": 0.1015625,
+        "length_mean": 612.12109375
+      },
+      {
+        "step": 68,
+        "completions_so_far": 4608,
+        "gpu_hours": 0.2866697231216642,
+        "reward_mean": 0.078125,
+        "correct_rate": 0.078125,
+        "length_mean": 656.2109375
+      },
+      {
+        "step": 72,
+        "completions_so_far": 4864,
+        "gpu_hours": 0.3036690955313859,
+        "reward_mean": 0.07421875,
+        "correct_rate": 0.07421875,
+        "length_mean": 628.78515625
+      },
+      {
+        "step": 76,
+        "completions_so_far": 5120,
+        "gpu_hours": 0.32122509339082994,
+        "reward_mean": 0.07421875,
+        "correct_rate": 0.07421875,
+        "length_mean": 666.75390625
+      },
+      {
+        "step": 80,
+        "completions_so_far": 5376,
+        "gpu_hours": 0.3391562686236073,
+        "reward_mean": 0.140625,
+        "correct_rate": 0.140625,
+        "length_mean": 687.8671875
+      },
+      {
+        "step": 84,
+        "completions_so_far": 5632,
+        "gpu_hours": 0.35736585744055155,
+        "reward_mean": 0.1328125,
+        "correct_rate": 0.1328125,
+        "length_mean": 730.5078125
+      },
+      {
+        "step": 88,
+        "completions_so_far": 5888,
+        "gpu_hours": 0.37524034477110657,
+        "reward_mean": 0.15234375,
+        "correct_rate": 0.15234375,
+        "length_mean": 676.11328125
+      },
+      {
+        "step": 92,
+        "completions_so_far": 6144,
+        "gpu_hours": 0.3933964515208285,
+        "reward_mean": 0.18359375,
+        "correct_rate": 0.18359375,
+        "length_mean": 719.5234375
+      },
+      {
+        "step": 96,
+        "completions_so_far": 6400,
+        "gpu_hours": 0.41140493162638464,
+        "reward_mean": 0.25390625,
+        "correct_rate": 0.25390625,
+        "length_mean": 705.6875
+      },
+      {
+        "step": 100,
+        "completions_so_far": 6656,
+        "gpu_hours": 0.42967003456805125,
+        "reward_mean": 0.21484375,
+        "correct_rate": 0.21484375,
+        "length_mean": 745.3359375
+      },
+      {
+        "step": 104,
+        "completions_so_far": 6912,
+        "gpu_hours": 0.44771109673138487,
+        "reward_mean": 0.33984375,
+        "correct_rate": 0.33984375,
+        "length_mean": 705.6484375
+      },
+      {
+        "step": 108,
+        "completions_so_far": 7168,
+        "gpu_hours": 0.46548172497055124,
+        "reward_mean": 0.31640625,
+        "correct_rate": 0.31640625,
+        "length_mean": 685.79296875
+      },
+      {
+        "step": 112,
+        "completions_so_far": 7424,
+        "gpu_hours": 0.4834192487619396,
+        "reward_mean": 0.328125,
+        "correct_rate": 0.328125,
+        "length_mean": 706.40625
+      },
+      {
+        "step": 116,
+        "completions_so_far": 7680,
+        "gpu_hours": 0.5019050548369403,
+        "reward_mean": 0.2421875,
+        "correct_rate": 0.2421875,
+        "length_mean": 784.87890625
+      },
+      {
+        "step": 120,
+        "completions_so_far": 7936,
+        "gpu_hours": 0.5203621836986063,
+        "reward_mean": 0.23828125,
+        "correct_rate": 0.23828125,
+        "length_mean": 773.73046875
+      },
+      {
+        "step": 124,
+        "completions_so_far": 8192,
+        "gpu_hours": 0.5385658519249961,
+        "reward_mean": 0.34375,
+        "correct_rate": 0.34375,
+        "length_mean": 718.3515625
+      },
+      {
+        "step": 128,
+        "completions_so_far": 8448,
+        "gpu_hours": 0.5564539681433297,
+        "reward_mean": 0.3671875,
+        "correct_rate": 0.3671875,
+        "length_mean": 695.9296875
+      },
+      {
+        "step": 132,
+        "completions_so_far": 8704,
+        "gpu_hours": 0.5746935720555523,
+        "reward_mean": 0.3046875,
+        "correct_rate": 0.3046875,
+        "length_mean": 737.27734375
+      },
+      {
+        "step": 136,
+        "completions_so_far": 8960,
+        "gpu_hours": 0.5920904402508306,
+        "reward_mean": 0.421875,
+        "correct_rate": 0.421875,
+        "length_mean": 647.3203125
+      },
+      {
+        "step": 140,
+        "completions_so_far": 9216,
+        "gpu_hours": 0.6102324956483298,
+        "reward_mean": 0.34765625,
+        "correct_rate": 0.34765625,
+        "length_mean": 721.33984375
+      },
+      {
+        "step": 144,
+        "completions_so_far": 9472,
+        "gpu_hours": 0.6281160599105512,
+        "reward_mean": 0.40625,
+        "correct_rate": 0.40625,
+        "length_mean": 698.328125
+      },
+      {
+        "step": 148,
+        "completions_so_far": 9728,
+        "gpu_hours": 0.6460321624783287,
+        "reward_mean": 0.37109375,
+        "correct_rate": 0.37109375,
+        "length_mean": 708.2265625
+      },
+      {
+        "step": 152,
+        "completions_so_far": 9984,
+        "gpu_hours": 0.6637292021677736,
+        "reward_mean": 0.35546875,
+        "correct_rate": 0.35546875,
+        "length_mean": 695.8828125
+      },
+      {
+        "step": 156,
+        "completions_so_far": 10240,
+        "gpu_hours": 0.6816246120877725,
+        "reward_mean": 0.4140625,
+        "correct_rate": 0.4140625,
+        "length_mean": 717.4375
+      },
+      {
+        "step": 160,
+        "completions_so_far": 10496,
+        "gpu_hours": 0.6992301461105503,
+        "reward_mean": 0.453125,
+        "correct_rate": 0.453125,
+        "length_mean": 656.7109375
+      },
+      {
+        "step": 164,
+        "completions_so_far": 10752,
+        "gpu_hours": 0.7163768970002736,
+        "reward_mean": 0.4375,
+        "correct_rate": 0.4375,
+        "length_mean": 644.484375
+      },
+      {
+        "step": 168,
+        "completions_so_far": 11008,
+        "gpu_hours": 0.7337952314736075,
+        "reward_mean": 0.40625,
+        "correct_rate": 0.40625,
+        "length_mean": 670.3984375
+      },
+      {
+        "step": 172,
+        "completions_so_far": 11264,
+        "gpu_hours": 0.7514193386230515,
+        "reward_mean": 0.35546875,
+        "correct_rate": 0.35546875,
+        "length_mean": 710.83203125
+      },
+      {
+        "step": 176,
+        "completions_so_far": 11520,
+        "gpu_hours": 0.7679670344433295,
+        "reward_mean": 0.51171875,
+        "correct_rate": 0.51171875,
+        "length_mean": 597.58203125
+      },
+      {
+        "step": 180,
+        "completions_so_far": 11776,
+        "gpu_hours": 0.784718908501662,
+        "reward_mean": 0.515625,
+        "correct_rate": 0.515625,
+        "length_mean": 618.3515625
+      },
+      {
+        "step": 184,
+        "completions_so_far": 12032,
+        "gpu_hours": 0.8001383719522175,
+        "reward_mean": 0.6171875,
+        "correct_rate": 0.6171875,
+        "length_mean": 508.30078125
+      },
+      {
+        "step": 188,
+        "completions_so_far": 12288,
+        "gpu_hours": 0.8169924864697184,
+        "reward_mean": 0.4921875,
+        "correct_rate": 0.4921875,
+        "length_mean": 629.62109375
+      },
+      {
+        "step": 192,
+        "completions_so_far": 12544,
+        "gpu_hours": 0.8343544987880509,
+        "reward_mean": 0.421875,
+        "correct_rate": 0.421875,
+        "length_mean": 680.83203125
+      },
+      {
+        "step": 196,
+        "completions_so_far": 12800,
+        "gpu_hours": 0.8506452777755512,
+        "reward_mean": 0.5703125,
+        "correct_rate": 0.5703125,
+        "length_mean": 571.4375
+      }
+    ],
+    "trainer_steps": [
+      {
+        "step": 1,
+        "reward": 0.16875001788139343,
+        "completion_length": 240.56250762939453,
+        "kl": 0.0,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 9,
+        "reward": 0.39375004172325134,
+        "completion_length": 216.62500762939453,
+        "kl": 0.001515320356702432,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 17,
+        "reward": 0.12708333879709244,
+        "completion_length": 227.6666717529297,
+        "kl": 0.001272252935450524,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 25,
+        "reward": 0.2083333358168602,
+        "completion_length": 228.7916717529297,
+        "kl": 0.001803249935619533,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00024855314404703677
+      },
+      {
+        "step": 33,
+        "reward": 0.2500000074505806,
+        "completion_length": 218.6666717529297,
+        "kl": 0.002263901405967772,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 41,
+        "reward": 0.22500000894069672,
+        "completion_length": 223.06250762939453,
+        "kl": 0.0041748787043616176,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 9.398496331414208e-05
+      },
+      {
+        "step": 49,
+        "reward": 0.2083333432674408,
+        "completion_length": 241.0625,
+        "kl": 0.01048710523173213,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 57,
+        "reward": 0.16458334028720856,
+        "completion_length": 203.9166717529297,
+        "kl": 0.019576446153223515,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 65,
+        "reward": 0.19375000894069672,
+        "completion_length": 230.81250762939453,
+        "kl": 0.03198823891580105,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 0.0001145737842307426
+      },
+      {
+        "step": 73,
+        "reward": 0.2770833373069763,
+        "completion_length": 216.0416717529297,
+        "kl": 0.0430601853877306,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.00010416666918899864
+      },
+      {
+        "step": 81,
+        "reward": 0.18958334624767303,
+        "completion_length": 203.4166717529297,
+        "kl": 0.03377050254493952,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 89,
+        "reward": 0.2645833492279053,
+        "completion_length": 223.375,
+        "kl": 0.05275481939315796,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 8.573388186050579e-05
+      },
+      {
+        "step": 97,
+        "reward": 0.3395833373069763,
+        "completion_length": 210.8125,
+        "kl": 0.07104641944169998,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 9.314456110587344e-05
+      },
+      {
+        "step": 105,
+        "reward": 0.22291667759418488,
+        "completion_length": 213.4166717529297,
+        "kl": 0.04119427688419819,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0005609257350442931
+      },
+      {
+        "step": 113,
+        "reward": 0.3187500238418579,
+        "completion_length": 207.1666717529297,
+        "kl": 0.028290290385484695,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.00036416607326827943
+      },
+      {
+        "step": 121,
+        "reward": 0.22500000894069672,
+        "completion_length": 238.6666717529297,
+        "kl": 0.009858832694590092,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 129,
+        "reward": 0.17083334922790527,
+        "completion_length": 243.2291717529297,
+        "kl": 0.0069050174206495285,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 137,
+        "reward": 0.20000001788139343,
+        "completion_length": 225.00000762939453,
+        "kl": 0.005968704586848617,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 145,
+        "reward": 0.2083333507180214,
+        "completion_length": 238.9791717529297,
+        "kl": 0.005895977606996894,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 153,
+        "reward": 0.22708334028720856,
+        "completion_length": 228.64583587646484,
+        "kl": 0.005742579232901335,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.42318040668033e-05
+      },
+      {
+        "step": 161,
+        "reward": 0.22500000149011612,
+        "completion_length": 247.2916717529297,
+        "kl": 0.005755660822615027,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00016830522508826107
+      },
+      {
+        "step": 169,
+        "reward": 0.3125000149011612,
+        "completion_length": 223.25000762939453,
+        "kl": 0.008241573814302683,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.00019551160221453756
+      },
+      {
+        "step": 177,
+        "reward": 0.20416668057441711,
+        "completion_length": 241.7291717529297,
+        "kl": 0.006650515832006931,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0005486466689035296
+      },
+      {
+        "step": 185,
+        "reward": 0.27916667610406876,
+        "completion_length": 232.2916717529297,
+        "kl": 0.00891905464231968,
+        "zero_std_ratio": 0.0,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 193,
+        "reward": 0.24375002086162567,
+        "completion_length": 231.0416717529297,
+        "kl": 0.012754019815474749,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 201,
+        "reward": 0.32083335518836975,
+        "completion_length": 222.3541717529297,
+        "kl": 0.012538683600723743,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00010584250412648544
+      },
+      {
+        "step": 209,
+        "reward": 0.18541666865348816,
+        "completion_length": 233.2916717529297,
+        "kl": 0.018532410264015198,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 217,
+        "reward": 0.15000000596046448,
+        "completion_length": 230.08333587646484,
+        "kl": 0.029467265121638775,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 225,
+        "reward": 0.24791668355464935,
+        "completion_length": 231.64583587646484,
+        "kl": 0.035291556268930435,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.00037340355629567057
+      },
+      {
+        "step": 233,
+        "reward": 0.17291668057441711,
+        "completion_length": 236.89583587646484,
+        "kl": 0.03425203077495098,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 241,
+        "reward": 0.12916667014360428,
+        "completion_length": 236.43750762939453,
+        "kl": 0.04432907700538635,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 9.21828905120492e-05
+      },
+      {
+        "step": 249,
+        "reward": 0.22291668504476547,
+        "completion_length": 233.27083587646484,
+        "kl": 0.03267829120159149,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 257,
+        "reward": 0.2645833417773247,
+        "completion_length": 218.20833587646484,
+        "kl": 0.023452909663319588,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 9.842519648373127e-05
+      },
+      {
+        "step": 265,
+        "reward": 0.2083333358168602,
+        "completion_length": 221.3125,
+        "kl": 0.020183655433356762,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 9.144111390924081e-05
+      },
+      {
+        "step": 273,
+        "reward": 0.3020833358168602,
+        "completion_length": 214.14583587646484,
+        "kl": 0.018726120702922344,
+        "zero_std_ratio": 0.0,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 281,
+        "reward": 0.2812500149011612,
+        "completion_length": 221.8541717529297,
+        "kl": 0.018799060955643654,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 8.361203799722716e-05
+      },
+      {
+        "step": 289,
+        "reward": 0.17291667312383652,
+        "completion_length": 225.14583587646484,
+        "kl": 0.025031080469489098,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 9.889240755001083e-05
+      },
+      {
+        "step": 297,
+        "reward": 0.24791668355464935,
+        "completion_length": 223.43750762939453,
+        "kl": 0.043668756261467934,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 305,
+        "reward": 0.22500000149011612,
+        "completion_length": 208.4791717529297,
+        "kl": 0.04953432083129883,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 313,
+        "reward": 0.19166667014360428,
+        "completion_length": 208.58333587646484,
+        "kl": 0.06928426772356033,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 321,
+        "reward": 0.26875002682209015,
+        "completion_length": 224.9166717529297,
+        "kl": 0.053714798763394356,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.00026298283773940057
+      },
+      {
+        "step": 329,
+        "reward": 0.19166667759418488,
+        "completion_length": 234.1666717529297,
+        "kl": 0.055517200380563736,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 337,
+        "reward": 0.2458333522081375,
+        "completion_length": 228.45833587646484,
+        "kl": 0.05947895161807537,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00018422992434352636
+      },
+      {
+        "step": 345,
+        "reward": 0.2083333358168602,
+        "completion_length": 235.3541717529297,
+        "kl": 0.04650665447115898,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 353,
+        "reward": 0.16250000894069672,
+        "completion_length": 226.39583587646484,
+        "kl": 0.05596747808158398,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 361,
+        "reward": 0.28125,
+        "completion_length": 223.52084350585938,
+        "kl": 0.04487701505422592,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00010229132749373093
+      },
+      {
+        "step": 369,
+        "reward": 0.2083333358168602,
+        "completion_length": 218.0416717529297,
+        "kl": 0.1015351191163063,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00012042389425914735
+      },
+      {
+        "step": 377,
+        "reward": 0.2812500149011612,
+        "completion_length": 217.37500762939453,
+        "kl": 0.10231277346611023,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.00022542831720784307
+      },
+      {
+        "step": 385,
+        "reward": 0.19166667014360428,
+        "completion_length": 232.52083587646484,
+        "kl": 0.08599764853715897,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0008169934735633433
+      },
+      {
+        "step": 393,
+        "reward": 0.24791669100522995,
+        "completion_length": 227.52083587646484,
+        "kl": 0.0618562214076519,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 401,
+        "reward": 0.17916668206453323,
+        "completion_length": 213.1041717529297,
+        "kl": 0.05577104724943638,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 409,
+        "reward": 0.24166669696569443,
+        "completion_length": 226.58333587646484,
+        "kl": 0.05265914462506771,
+        "zero_std_ratio": 0.0,
+        "clip_ratio": 0.00024768823641352355
+      },
+      {
+        "step": 417,
+        "reward": 0.2666666954755783,
+        "completion_length": 228.27084350585938,
+        "kl": 0.05741395242512226,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0001020408162730746
+      },
+      {
+        "step": 425,
+        "reward": 0.1875000074505806,
+        "completion_length": 233.56250762939453,
+        "kl": 0.050121232867240906,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 433,
+        "reward": 0.30416668951511383,
+        "completion_length": 225.83333587646484,
+        "kl": 0.037363842129707336,
+        "zero_std_ratio": 0.0,
+        "clip_ratio": 9.252405288862064e-05
+      },
+      {
+        "step": 441,
+        "reward": 0.166666679084301,
+        "completion_length": 230.0625,
+        "kl": 0.031707970425486565,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00035935614141635597
+      },
+      {
+        "step": 449,
+        "reward": 0.3020833432674408,
+        "completion_length": 220.52084350585938,
+        "kl": 0.03291619010269642,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 457,
+        "reward": 0.21249999850988388,
+        "completion_length": 228.6041717529297,
+        "kl": 0.043015262112021446,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 9.384384611621499e-05
+      },
+      {
+        "step": 465,
+        "reward": 0.22708335518836975,
+        "completion_length": 225.89583587646484,
+        "kl": 0.049423469230532646,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 9.117432637140155e-05
+      },
+      {
+        "step": 473,
+        "reward": 0.25833335518836975,
+        "completion_length": 200.08333587646484,
+        "kl": 0.07423270493745804,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 481,
+        "reward": 0.1666666865348816,
+        "completion_length": 219.6666717529297,
+        "kl": 0.1357598900794983,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00018794457719195634
+      },
+      {
+        "step": 489,
+        "reward": 0.20416667312383652,
+        "completion_length": 200.625,
+        "kl": 0.1391429416835308,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 497,
+        "reward": 0.30416668206453323,
+        "completion_length": 212.0,
+        "kl": 0.10538257658481598,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 505,
+        "reward": 0.16875001043081284,
+        "completion_length": 235.52083587646484,
+        "kl": 0.06268641725182533,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 513,
+        "reward": 0.18541666865348816,
+        "completion_length": 223.08333587646484,
+        "kl": 0.038276033475995064,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 521,
+        "reward": 0.19375000149011612,
+        "completion_length": 235.4791717529297,
+        "kl": 0.029923638328909874,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.00018367153825238347
+      },
+      {
+        "step": 529,
+        "reward": 0.24583333730697632,
+        "completion_length": 217.9791717529297,
+        "kl": 0.03203269839286804,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 537,
+        "reward": 0.22500000149011612,
+        "completion_length": 231.45833587646484,
+        "kl": 0.028632311150431633,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0002537356922402978
+      },
+      {
+        "step": 545,
+        "reward": 0.2500000223517418,
+        "completion_length": 233.4166717529297,
+        "kl": 0.03227800875902176,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 9.110787505051121e-05
+      },
+      {
+        "step": 553,
+        "reward": 0.18958334624767303,
+        "completion_length": 219.7291717529297,
+        "kl": 0.0416719987988472,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00010584250412648544
+      },
+      {
+        "step": 561,
+        "reward": 0.17291668057441711,
+        "completion_length": 214.1666717529297,
+        "kl": 0.0469850841909647,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 569,
+        "reward": 0.21249999850988388,
+        "completion_length": 227.81250762939453,
+        "kl": 0.06764886528253555,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.169934881152585e-05
+      },
+      {
+        "step": 577,
+        "reward": 0.3020833432674408,
+        "completion_length": 214.87500762939453,
+        "kl": 0.07420599460601807,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00017810640565585345
+      },
+      {
+        "step": 585,
+        "reward": 0.3791666775941849,
+        "completion_length": 212.50000762939453,
+        "kl": 0.08387450128793716,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 593,
+        "reward": 0.21250000596046448,
+        "completion_length": 216.0,
+        "kl": 0.12409327179193497,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 9.124087227974087e-05
+      },
+      {
+        "step": 601,
+        "reward": 0.3604166954755783,
+        "completion_length": 221.37500762939453,
+        "kl": 0.08327251672744751,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 609,
+        "reward": 0.2666666805744171,
+        "completion_length": 228.64584350585938,
+        "kl": 0.043349284678697586,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00017618040146771818
+      },
+      {
+        "step": 617,
+        "reward": 0.21250001341104507,
+        "completion_length": 223.75000762939453,
+        "kl": 0.043802285566926,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 625,
+        "reward": 0.19166667759418488,
+        "completion_length": 218.83333587646484,
+        "kl": 0.039794785901904106,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.26719551696442e-05
+      },
+      {
+        "step": 633,
+        "reward": 0.2645833417773247,
+        "completion_length": 214.20834350585938,
+        "kl": 0.04256223887205124,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 9.051412052940577e-05
+      },
+      {
+        "step": 641,
+        "reward": 0.21041668206453323,
+        "completion_length": 212.9375,
+        "kl": 0.0501615684479475,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00019747542683035135
+      },
+      {
+        "step": 649,
+        "reward": 0.30416668206453323,
+        "completion_length": 224.08333587646484,
+        "kl": 0.046283213421702385,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0006382202845998108
+      },
+      {
+        "step": 657,
+        "reward": 0.2666666731238365,
+        "completion_length": 226.3541717529297,
+        "kl": 0.0345985759049654,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 665,
+        "reward": 0.15416667610406876,
+        "completion_length": 229.39584350585938,
+        "kl": 0.03205603454262018,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 673,
+        "reward": 0.21041667461395264,
+        "completion_length": 238.9375,
+        "kl": 0.028047481551766396,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.00016276042151730508
+      },
+      {
+        "step": 681,
+        "reward": 0.21250000596046448,
+        "completion_length": 233.8541717529297,
+        "kl": 0.027813991531729698,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 689,
+        "reward": 0.26875001937150955,
+        "completion_length": 233.4166717529297,
+        "kl": 0.030088722705841064,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.256275032181293e-05
+      },
+      {
+        "step": 697,
+        "reward": 0.2083333432674408,
+        "completion_length": 232.4375,
+        "kl": 0.03470532037317753,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 705,
+        "reward": 0.22708335518836975,
+        "completion_length": 231.20833587646484,
+        "kl": 0.03615630976855755,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 713,
+        "reward": 0.18958333879709244,
+        "completion_length": 242.12500762939453,
+        "kl": 0.03434072621166706,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.00016276042151730508
+      },
+      {
+        "step": 721,
+        "reward": 0.28541669249534607,
+        "completion_length": 238.70833587646484,
+        "kl": 0.03485521674156189,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 729,
+        "reward": 0.34375,
+        "completion_length": 235.39584350585938,
+        "kl": 0.03583068586885929,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 737,
+        "reward": 0.20625001192092896,
+        "completion_length": 229.7291717529297,
+        "kl": 0.049346307292580605,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00027984255575574934
+      },
+      {
+        "step": 745,
+        "reward": 0.2291666865348816,
+        "completion_length": 232.64583587646484,
+        "kl": 0.0600750558078289,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 753,
+        "reward": 0.24791669845581055,
+        "completion_length": 235.39583587646484,
+        "kl": 0.06247454881668091,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 8.585165051044896e-05
+      },
+      {
+        "step": 761,
+        "reward": 0.1937500163912773,
+        "completion_length": 222.0625,
+        "kl": 0.09097796678543091,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 769,
+        "reward": 0.32083334028720856,
+        "completion_length": 209.62500762939453,
+        "kl": 0.08937358856201172,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0002620544983074069
+      },
+      {
+        "step": 777,
+        "reward": 0.322916679084301,
+        "completion_length": 234.125,
+        "kl": 0.10126097872853279,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0002580992877483368
+      },
+      {
+        "step": 785,
+        "reward": 0.24791668355464935,
+        "completion_length": 225.45834350585938,
+        "kl": 0.13889800012111664,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 9.936407150235027e-05
+      },
+      {
+        "step": 793,
+        "reward": 0.2666666880249977,
+        "completion_length": 218.9166717529297,
+        "kl": 0.1653233841061592,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 801,
+        "reward": 0.2645833417773247,
+        "completion_length": 228.75,
+        "kl": 0.10852443426847458,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00017098594253184274
+      },
+      {
+        "step": 809,
+        "reward": 0.3229166716337204,
+        "completion_length": 226.5416717529297,
+        "kl": 0.1005154550075531,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00026220129802823067
+      },
+      {
+        "step": 817,
+        "reward": 0.2812500149011612,
+        "completion_length": 225.64583587646484,
+        "kl": 0.0985170528292656,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 825,
+        "reward": 0.35625001788139343,
+        "completion_length": 219.39583587646484,
+        "kl": 0.0791308619081974,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0003891078813467175
+      },
+      {
+        "step": 833,
+        "reward": 0.23124999552965164,
+        "completion_length": 223.25,
+        "kl": 0.06819378770887852,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 0.00017682466568658128
+      },
+      {
+        "step": 841,
+        "reward": 0.24375000596046448,
+        "completion_length": 229.3541717529297,
+        "kl": 0.06242939457297325,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0005769702984252945
+      },
+      {
+        "step": 849,
+        "reward": 0.1937500163912773,
+        "completion_length": 232.1666717529297,
+        "kl": 0.05987123027443886,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.153946691891178e-05
+      },
+      {
+        "step": 857,
+        "reward": 0.17291668057441711,
+        "completion_length": 218.14583587646484,
+        "kl": 0.05996498838067055,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 865,
+        "reward": 0.19166668504476547,
+        "completion_length": 217.58333587646484,
+        "kl": 0.06381264701485634,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 873,
+        "reward": 0.30625003576278687,
+        "completion_length": 221.31250762939453,
+        "kl": 0.06987108662724495,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 881,
+        "reward": 0.26874999701976776,
+        "completion_length": 222.875,
+        "kl": 0.07784159481525421,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 889,
+        "reward": 0.22500000894069672,
+        "completion_length": 229.52084350585938,
+        "kl": 0.07613465934991837,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 897,
+        "reward": 0.2979166731238365,
+        "completion_length": 218.25000762939453,
+        "kl": 0.07663514837622643,
+        "zero_std_ratio": 0.0,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 905,
+        "reward": 0.23125001043081284,
+        "completion_length": 213.0416717529297,
+        "kl": 0.06926693022251129,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 913,
+        "reward": 0.43541668355464935,
+        "completion_length": 215.1666717529297,
+        "kl": 0.07310556247830391,
+        "zero_std_ratio": 0.0,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 921,
+        "reward": 0.34166668355464935,
+        "completion_length": 219.2916717529297,
+        "kl": 0.07594749704003334,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 929,
+        "reward": 0.2291666939854622,
+        "completion_length": 228.14583587646484,
+        "kl": 0.09318149089813232,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.383634849451482e-05
+      },
+      {
+        "step": 937,
+        "reward": 0.1562500149011612,
+        "completion_length": 230.18750762939453,
+        "kl": 0.09790218248963356,
+        "zero_std_ratio": 0.75,
+        "clip_ratio": 0.00018395879305899143
+      },
+      {
+        "step": 945,
+        "reward": 0.24791666865348816,
+        "completion_length": 235.5416717529297,
+        "kl": 0.09139999002218246,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.00018288310093339533
+      },
+      {
+        "step": 953,
+        "reward": 0.2083333358168602,
+        "completion_length": 236.37500762939453,
+        "kl": 0.07977289333939552,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 961,
+        "reward": 0.3187500163912773,
+        "completion_length": 234.3541717529297,
+        "kl": 0.07875188812613487,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 8.632597018731758e-05
+      },
+      {
+        "step": 969,
+        "reward": 0.2458333671092987,
+        "completion_length": 216.89583587646484,
+        "kl": 0.09749976173043251,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 977,
+        "reward": 0.2666666805744171,
+        "completion_length": 222.83333587646484,
+        "kl": 0.1009129136800766,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 9.012256487039849e-05
+      },
+      {
+        "step": 985,
+        "reward": 0.22708334028720856,
+        "completion_length": 224.20834350585938,
+        "kl": 0.09862556681036949,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 993,
+        "reward": 0.11666666716337204,
+        "completion_length": 213.4166717529297,
+        "kl": 0.10898912325501442,
+        "zero_std_ratio": 0.75,
+        "clip_ratio": 8.626638737041503e-05
+      },
+      {
+        "step": 1001,
+        "reward": 0.28333334624767303,
+        "completion_length": 217.00000762939453,
+        "kl": 0.0934566967189312,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1009,
+        "reward": 0.22708335518836975,
+        "completion_length": 228.02084350585938,
+        "kl": 0.07461835071444511,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 8.272667037090287e-05
+      },
+      {
+        "step": 1017,
+        "reward": 0.11666668206453323,
+        "completion_length": 236.9791717529297,
+        "kl": 0.05775458365678787,
+        "zero_std_ratio": 0.75,
+        "clip_ratio": 0.0005435495695564896
+      },
+      {
+        "step": 1025,
+        "reward": 0.229166679084301,
+        "completion_length": 226.00000762939453,
+        "kl": 0.060267308726906776,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 1033,
+        "reward": 0.21250001341104507,
+        "completion_length": 242.52084350585938,
+        "kl": 0.04887860827147961,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 0.0002520116759114899
+      },
+      {
+        "step": 1041,
+        "reward": 0.28541669249534607,
+        "completion_length": 225.64583587646484,
+        "kl": 0.04994788020849228,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1049,
+        "reward": 0.39791665971279144,
+        "completion_length": 232.25,
+        "kl": 0.049480125308036804,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1057,
+        "reward": 0.2291666716337204,
+        "completion_length": 236.2291717529297,
+        "kl": 0.04845667816698551,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00016629869060125202
+      },
+      {
+        "step": 1065,
+        "reward": 0.2458333522081375,
+        "completion_length": 228.81250762939453,
+        "kl": 0.05027235299348831,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00018348744924878702
+      },
+      {
+        "step": 1073,
+        "reward": 0.41875001788139343,
+        "completion_length": 223.56250762939453,
+        "kl": 0.05896846950054169,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1081,
+        "reward": 0.24583334475755692,
+        "completion_length": 229.14583587646484,
+        "kl": 0.06354273110628128,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.000176058521901723
+      },
+      {
+        "step": 1089,
+        "reward": 0.2666666805744171,
+        "completion_length": 224.58334350585938,
+        "kl": 0.08422030508518219,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00020610057981684804
+      },
+      {
+        "step": 1097,
+        "reward": 0.28333334624767303,
+        "completion_length": 214.375,
+        "kl": 0.09638892486691475,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 8.753501606406644e-05
+      },
+      {
+        "step": 1105,
+        "reward": 0.3020833432674408,
+        "completion_length": 217.9166717529297,
+        "kl": 0.12078221514821053,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0001808515444281511
+      },
+      {
+        "step": 1113,
+        "reward": 0.19166668504476547,
+        "completion_length": 226.70834350585938,
+        "kl": 0.14290763437747955,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1121,
+        "reward": 0.16875001043081284,
+        "completion_length": 204.00000762939453,
+        "kl": 0.12867221236228943,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1129,
+        "reward": 0.3020833432674408,
+        "completion_length": 237.33333587646484,
+        "kl": 0.08652067929506302,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00030966143822297454
+      },
+      {
+        "step": 1137,
+        "reward": 0.30625002831220627,
+        "completion_length": 232.25,
+        "kl": 0.06301233544945717,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0003778805330512114
+      },
+      {
+        "step": 1145,
+        "reward": 0.25833335518836975,
+        "completion_length": 216.83333587646484,
+        "kl": 0.06080390140414238,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0004098758799955249
+      },
+      {
+        "step": 1153,
+        "reward": 0.3812500089406967,
+        "completion_length": 226.83334350585938,
+        "kl": 0.055305952206254005,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1161,
+        "reward": 0.21041666716337204,
+        "completion_length": 228.375,
+        "kl": 0.06769945286214352,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 8.138021075865254e-05
+      },
+      {
+        "step": 1169,
+        "reward": 0.30625002086162567,
+        "completion_length": 223.33334350585938,
+        "kl": 0.07198723033070564,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.000290319680061657
+      },
+      {
+        "step": 1177,
+        "reward": 0.15416666865348816,
+        "completion_length": 232.25000762939453,
+        "kl": 0.08674613013863564,
+        "zero_std_ratio": 0.75,
+        "clip_ratio": 8.25082533992827e-05
+      },
+      {
+        "step": 1185,
+        "reward": 0.43541671335697174,
+        "completion_length": 233.89584350585938,
+        "kl": 0.10003312304615974,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1193,
+        "reward": 0.3437500149011612,
+        "completion_length": 216.9791717529297,
+        "kl": 0.0900726430118084,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0001998401276068762
+      },
+      {
+        "step": 1201,
+        "reward": 0.17500001937150955,
+        "completion_length": 215.06250762939453,
+        "kl": 0.07829417660832405,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 0.0003172465294483118
+      },
+      {
+        "step": 1209,
+        "reward": 0.32500000298023224,
+        "completion_length": 231.5416717529297,
+        "kl": 0.06367854587733746,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00033894082298502326
+      },
+      {
+        "step": 1217,
+        "reward": 0.17083335667848587,
+        "completion_length": 204.6666717529297,
+        "kl": 0.09280732274055481,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0002755191599135287
+      },
+      {
+        "step": 1225,
+        "reward": 0.2854166775941849,
+        "completion_length": 223.58334350585938,
+        "kl": 0.07283926010131836,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 9.15080527192913e-05
+      },
+      {
+        "step": 1233,
+        "reward": 0.17500001937150955,
+        "completion_length": 227.20833587646484,
+        "kl": 0.09863578528165817,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 9.960159513866529e-05
+      },
+      {
+        "step": 1241,
+        "reward": 0.2979166954755783,
+        "completion_length": 205.00000762939453,
+        "kl": 0.10679490864276886,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1249,
+        "reward": 0.3229166865348816,
+        "completion_length": 228.27083587646484,
+        "kl": 0.10079009458422661,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1257,
+        "reward": 0.4187500327825546,
+        "completion_length": 221.6041717529297,
+        "kl": 0.0891948975622654,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00039357555215246975
+      },
+      {
+        "step": 1265,
+        "reward": 0.229166679084301,
+        "completion_length": 223.14584350585938,
+        "kl": 0.09200291335582733,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1273,
+        "reward": 0.24791666865348816,
+        "completion_length": 224.1041717529297,
+        "kl": 0.10236023738980293,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1281,
+        "reward": 0.30416668951511383,
+        "completion_length": 210.7916717529297,
+        "kl": 0.11531628668308258,
+        "zero_std_ratio": 0.0,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1289,
+        "reward": 0.3604166582226753,
+        "completion_length": 223.4375,
+        "kl": 0.10263266414403915,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00031427979411091655
+      },
+      {
+        "step": 1297,
+        "reward": 0.28333334624767303,
+        "completion_length": 221.9375,
+        "kl": 0.11372952163219452,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 9.61538462433964e-05
+      },
+      {
+        "step": 1305,
+        "reward": 0.21041668206453323,
+        "completion_length": 214.6666717529297,
+        "kl": 0.0903819315135479,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1313,
+        "reward": 0.4125000238418579,
+        "completion_length": 234.45833587646484,
+        "kl": 0.08093305677175522,
+        "zero_std_ratio": 0.0,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1321,
+        "reward": 0.3604166954755783,
+        "completion_length": 217.375,
+        "kl": 0.08754859864711761,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 9.99200638034381e-05
+      },
+      {
+        "step": 1329,
+        "reward": 0.18958333879709244,
+        "completion_length": 221.2291717529297,
+        "kl": 0.10646950080990791,
+        "zero_std_ratio": 0.625,
+        "clip_ratio": 9.231905278284103e-05
+      },
+      {
+        "step": 1337,
+        "reward": 0.26875001937150955,
+        "completion_length": 215.14583587646484,
+        "kl": 0.10478423908352852,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.00018245211686007679
+      },
+      {
+        "step": 1345,
+        "reward": 0.2604166865348816,
+        "completion_length": 203.93750762939453,
+        "kl": 0.10060929507017136,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1353,
+        "reward": 0.37708334624767303,
+        "completion_length": 212.8541717529297,
+        "kl": 0.08551733195781708,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.000108318890852388
+      },
+      {
+        "step": 1361,
+        "reward": 0.23125001043081284,
+        "completion_length": 216.2916717529297,
+        "kl": 0.0865546390414238,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.00017655367264524102
+      },
+      {
+        "step": 1369,
+        "reward": 0.30000001192092896,
+        "completion_length": 210.87500762939453,
+        "kl": 0.07930224761366844,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1377,
+        "reward": 0.3604166954755783,
+        "completion_length": 227.125,
+        "kl": 0.06817134097218513,
+        "zero_std_ratio": 0.125,
+        "clip_ratio": 0.0005224248161539435
+      },
+      {
+        "step": 1385,
+        "reward": 0.26875001192092896,
+        "completion_length": 233.20834350585938,
+        "kl": 0.08542143180966377,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1393,
+        "reward": 0.21041668951511383,
+        "completion_length": 237.77083587646484,
+        "kl": 0.10109605640172958,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1401,
+        "reward": 0.20416667312383652,
+        "completion_length": 221.77084350585938,
+        "kl": 0.10566340014338493,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 8.202099706977606e-05
+      },
+      {
+        "step": 1409,
+        "reward": 0.30416668951511383,
+        "completion_length": 223.7916717529297,
+        "kl": 0.08706914633512497,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1417,
+        "reward": 0.2875000089406967,
+        "completion_length": 225.5416717529297,
+        "kl": 0.0816155169159174,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.0005696614389307797
+      },
+      {
+        "step": 1425,
+        "reward": 0.24791669845581055,
+        "completion_length": 223.02084350585938,
+        "kl": 0.08585120737552643,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.0
+      },
+      {
+        "step": 1433,
+        "reward": 0.2666666805744171,
+        "completion_length": 214.9166717529297,
+        "kl": 0.09925500303506851,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 0.00017793594452086836
+      },
+      {
+        "step": 1441,
+        "reward": 0.30416667461395264,
+        "completion_length": 203.08333587646484,
+        "kl": 0.09772120416164398,
+        "zero_std_ratio": 0.375,
+        "clip_ratio": 9.720062371343374e-05
+      },
+      {
+        "step": 1449,
+        "reward": 0.23125001788139343,
+        "completion_length": 226.33333587646484,
+        "kl": 0.09164924174547195,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 0.00017831678269430995
+      },
+      {
+        "step": 1457,
+        "reward": 0.26875001937150955,
+        "completion_length": 212.2916717529297,
+        "kl": 0.09997732937335968,
+        "zero_std_ratio": 0.5,
+        "clip_ratio": 9.225092071574181e-05
+      },
+      {
+        "step": 1465,
+        "reward": 0.2645833417773247,
+        "completion_length": 224.06250762939453,
+        "kl": 0.10571838170289993,
+        "zero_std_ratio": 0.25,
+        "clip_ratio": 0.00010330578516004607
+      }
+    ]
+  },
+  "environment": {
+    "date": "2027-01-02T10:15:24+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "978462952bf41dd621f85cecb20fd1d98445aae6-dirty",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "multiprocess": "0.70.19",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "xxhash": "4.1.0"
+    }
+  }
+}

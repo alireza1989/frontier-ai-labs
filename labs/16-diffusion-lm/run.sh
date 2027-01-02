@@ -6,6 +6,7 @@
 #   ./run.sh test     run this lab's CPU tests
 #   ./run.sh smoke    check the Tier 1 dLLM code on a CPU with small random models
 #   ./run.sh tier1    run steps 5 to 8 one after another (on the GPU machine)
+#   ./run.sh step10 train|eval|report, ./run.sh step11 data|train|eval|report   Tier 2, in stages
 #
 # Tier 1 steps 5 to 7 run every model and then the step's report. Name models to run only those,
 # and pass flags with "=", for example: ./run.sh step6 dream --batch1-n=200
@@ -25,8 +26,8 @@ STEPS=(
     "step7|1|one NVIDIA GPU with 40 GB (an A100 40 GB)|Find the crossover"
     "step8|1|one NVIDIA GPU with 40 GB (an A100 40 GB)|Draft with diffusion"
     "step9|1|an API key for Mercury 2 (a few dollars)|Try the commercial edge"
-    "step10|2|2 to 8 GPUs|RL a dLLM"
-    "step11|2|2 to 8 GPUs|Convert an AR model"
+    "step10|2|4 NVIDIA GPUs with 40 GB each (4 A100 40 GB)|RL a dLLM"
+    "step11|2|one NVIDIA GPU with 40 GB (an A100 40 GB)|Convert an AR model"
 )
 
 # shellcheck source-path=SCRIPTDIR
@@ -82,6 +83,21 @@ run_models() {
     fi
 }
 
+# Tier 2 runs in two more environments: tier2-d1/ (d1's pinned versions, step 10) and tier2-fdv2/
+# (Fast-dLLM v2's transformers 4.53.1, step 11). Their reports need no GPU and run in the main
+# environment, so they also work on a Mac.
+run_tier2() {
+    local step=$1 project=$2 pkg
+    pkg=$(code_package)
+    shift 2
+    if [ "${1:-}" = report ]; then
+        run_step "$step" report
+        return
+    fi
+    echo "== $LAB $step ($pkg, $project environment)"
+    uv run --project "$project" python -m "$pkg.$step" "$@"
+}
+
 # A written step gets its own line above the last one, for example:
 #   step1 | step2) run_step "$1" "${@:2}" ;;
 case "${1:-list}" in
@@ -96,6 +112,8 @@ case "${1:-list}" in
             run_vllm step8 "${@:2}" && run_vllm step8 --report
         fi
         ;;
+    step10) run_tier2 step10 tier2-d1 "${@:2}" ;;
+    step11) run_tier2 step11 tier2-fdv2 "${@:2}" ;;
     smoke) FLAB_SMALL=1 run_tier1 smoke "${@:2}" ;;
     tier1)
         for step in step5 step6 step7; do run_models "$step"; done

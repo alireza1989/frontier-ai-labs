@@ -12,7 +12,8 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 - The brief's paid judge is not used (see step 2). The Tier 0 numbers come from GPT-2 small and from the twins' own held-out loss.
 - Tier 1 steps 5 to 8 ran on 31 December 2026 on one rented NVIDIA A100 with 40 GB (Google Cloud spot, us-central1). The machine ran for 4.22 hours, including setup and downloads, which cost about $9.30 at the list price (`results/gpu_runs.json`). Each step ran once. On the real models, my batched decoder gave exactly the same tokens as Fast-dLLM's own functions in all five comparisons (step 5).
 - The main results: Qwen2.5-7B-Instruct in vLLM had more throughput than both diffusion models at every batch size from 1 to 32, so there is no crossover to name on this GPU (step 7). Fast-dLLM's parallel decoding made LLaDA and Dream about twice as fast as one token a pass (step 5). DFlash sped Qwen3-8B up 4.6 times at one request and 1.9 times at 32, against 2.3 and 1.9 for EAGLE-3 (step 8). Qwen2.5's GSM8K accuracy in steps 6 and 7 is held down by the 256-token cap, which cut off 72 of its 200 answers (step 6).
-- Step 9 needs no GPU but costs a few dollars and an Inception Labs key; it is not written and I have not checked that API. Tier 2 (steps 10 and 11) is not written. All are in `gpu/BACKLOG.md`.
+- Step 9 needs no GPU but costs a few dollars and an Inception Labs key; it is not written and I have not checked that API. It is in `gpu/BACKLOG.md`.
+- Tier 2 steps 10 and 11 ran on 2 January 2027 on rented A100s with 40 GB (Google Cloud spot, us-central1-a): step 10 on one machine with 4 of them for 5.82 hours, step 11 on two machines with one each for 6.09 and 2.12 hours, about $69.40 in all (`results/gpu_runs.json`). Both are scaled down from the papers and say how: step 10 ran d1's own training at half its batch for 29% of its steps, step 11 used 1.3% of Fast-dLLM v2's training tokens. Step 10's RL moved LLaDA's training a little (the share of sampled answers that are right went from 0.148 to 0.193, the mean reward from 0.228 to 0.272) and its Countdown test score not measurably (43 to 49 of 256). Step 11's conversion of Qwen2.5-1.5B-Instruct kept 46.0% on 200 GSM8K problems against the AR model's 73.5%, of which 13 points are lost by the AR model too when fine-tuned on the same data source; parallel decoding made it 1.5 times as fast as the AR model at batch 1 and about as fast at batch 32.
 
 ## Hardware
 
@@ -20,7 +21,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 |---|---|---|
 | Tier 0 | A laptop, ideally with Apple silicon or a GPU. About 1 GB of disk. | $0, about 10 h |
 | Tier 1 | The course says one H100. It ran on one A100 with 40 GB (below): 4.22 machine-hours, about $9.30. | about 6 GPU-hours, $15 to 30 |
-| Tier 2 | 2 to 8 GPUs. | not given |
+| Tier 2 | The course says 2 to 8 GPUs. It ran on A100s with 40 GB: 4 for step 10 (5.82 machine-hours), 1 for step 11 plus 1 for its control (6.09 and 2.12), about $69.40. | not given |
 
 On my M1 Pro, the two twins trained for 1,906 s and 2,044 s (those are in the result file). The other times are my rough readings of the clock, not logged: step 1 about 70 minutes with the data, step 2 about 15 minutes, step 3 about 8 and step 4 about 30. The course's estimates are its own. Other programs (a virtual machine and several GB of swap) were using the machine the whole time. The code takes `--device cpu`, `mps` or `cuda`. I ran `mps` for the committed results and `cpu` only for the small runs that `scripts/run_all.sh` does. I have not run it on CUDA.
 
@@ -55,6 +56,15 @@ Tier 1 runs on Linux with an NVIDIA GPU, in two environments of its own, because
 
 `./run.sh smoke` checks the dLLM half on any CPU, Mac or Linux, once it has downloaded about 15 MB of tokenizers, Fast-dLLM's code and GSM8K's test file (the first run also installs `tier1/`); after that it took roughly 5 seconds on my Mac (my reading of the clock, not logged). It builds 2-layer LLaDA and Dream models with random weights and the real tokenizers and checks that my batched decoder gives the same tokens as Fast-dLLM's own functions on one prompt for each cache setting, that a batch of three prompts of different lengths gives each the same tokens as running it alone, and that parallel decoding fills more than one token in some passes. On 31 December 2026 all of these held on my Mac, and on the A100 before the steps ran; that run's log is not kept in the repo. Random weights say nothing about quality or speed. It writes `outputs/solution-small/smoke.json`, which is not committed.
 
+### Tier 2 setup
+
+Tier 2 runs in two more environments, because d1 and Fast-dLLM v2 pin different versions again:
+
+- `tier2-d1/` for step 10 has the versions d1's `env.yml` pins: torch 2.6.0, transformers 4.49.0, accelerate 1.4.0, PEFT 0.15.1, bitsandbytes 0.45.3, DeepSpeed 0.16.4, datasets 3.3.2 and TRL at the commit d1 names (`0f88c17`, a 0.16 development version). Two pins had to change for Python 3.12: wandb 0.19.8 instead of 0.15.3 (which needs Python's removed `imp` module to build; d1 only imports it, and the run reports to nothing) and pyarrow 19.0.1 (newer ones need NumPy 2, which d1's pins exclude). d1 itself (Apache-2.0) is downloaded from GitHub at commit `faf85d6` into `outputs/d1/`.
+- `tier2-fdv2/` for step 11 has torch 2.7.1 and transformers 4.53.1, the version Fast-dLLM v2's model code was written for. The model code comes with NVIDIA's checkpoint on the Hub (`Efficient-Large-Model/Fast_dLLM_v2_1.5B`, Apache-2.0, pinned), and Fast-dLLM's decoding function is downloaded from GitHub at the same commit as Tier 1.
+
+Both are Linux only. `./run.sh step10 report` and `./run.sh step11 report` need no GPU and run in the main environment, also on a Mac.
+
 ## Starter and solution
 
 There are two copies of the code. `solution/` is complete. `starter/` is the same code with the core logic of some functions replaced by `raise NotImplementedError("TODO: ...")`; each function's docstring says what to write. The starter imports and runs up to the first TODO.
@@ -75,6 +85,8 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `serve.py` | Tier 1: vLLM's server and the clients that time it | none |
 | `measure.py`, `bench.py` | Tier 1: settings, throughput, the crossover, and one unit of work per result file | none |
 | `smoke.py`, `step5.py` to `step8.py` | Tier 1: the CPU check and the steps | none |
+| `d1.py`, `d1_train.py`, `step10.py` | Tier 2: downloads d1, starts its diffu-GRPO training with a reward log, runs its evaluation, and reads the log into rollouts | `rollouts`, `true_micro_steps` |
+| `blockdiff.py`, `step11.py` | Tier 2: Fast-dLLM v2's recipe: the training data, packing with mask padding, the training loop, and the GSM8K evaluation of every model | `pack` |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
 
@@ -83,7 +95,7 @@ FLAB_CODE=starter ./run.sh step1   # runs starter/step1.py until it reaches a TO
 FLAB_CODE=starter ./run.sh test    # runs the same tests against your code
 ```
 
-Step 1 needs every TODO in the first three files. Steps 5 to 7 and `./run.sh smoke` need the three in `decode.py` (step 5's comparison with Fast-dLLM's own functions tells you whether yours behave the same; `./run.sh smoke` does it on a CPU). Step 8 has no TODO. Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results. `FLAB_SMALL=1` runs any Tier 0 step at a tiny size (600 stories, 20 training steps, a 2-layer model) in under a minute; `scripts/run_all.sh` does this, and the small runs write to `outputs/solution-small/`, not to `results/`.
+Step 1 needs every TODO in the first three files. Steps 5 to 7 and `./run.sh smoke` need the three in `decode.py` (step 5's comparison with Fast-dLLM's own functions tells you whether yours behave the same; `./run.sh smoke` does it on a CPU). Step 8 has no TODO. Step 10's report needs `rollouts` and `true_micro_steps`, and step 11's data needs `pack`. Starter runs write to `outputs/starter/`, which git ignores, so they never overwrite the committed results. `FLAB_SMALL=1` runs any Tier 0 step at a tiny size (600 stories, 20 training steps, a 2-layer model) in under a minute; `scripts/run_all.sh` does this, and the small runs write to `outputs/solution-small/`, not to `results/`.
 
 ## Steps
 
@@ -290,10 +302,88 @@ Status: not run yet. Not written. Needs: an Inception Labs key for Mercury 2 and
 ### Tier 2 · Stretch
 
 #### Step 10 · RL a dLLM
-Status: not run yet. Not written. Needs: 2 to 8 GPUs.
+
+Status: ran on 2 January 2027 on one rented machine with 4 NVIDIA A100s with 40 GB each (Google Cloud `a2-highgpu-4g`, spot, us-central1-a). Run: `./run.sh step10 train --max-steps=1472`, then `./run.sh step10 eval` and `./run.sh step10 report` (the report also runs on a Mac). The run I report was a 16-step probe (`--max-steps=16`) that `./run.sh step10 train --max-steps=1472` then resumed from its checkpoint, so its 1,472 steps include the probe's 16.
+
+The brief gives no check for this step. What I compare: the share of sampled answers that are right, per rollout, against the Countdown GRPO run of lab 08 (`labs/08-thinking/results/step7_countdown.json`), and d1's own evaluation of LLaDA before and after training.
+
+What runs. The training is d1's own code at commit `faf85d6` (`diffu-grpo/diffu_grpo_train.py` and its `DiffuGRPOTrainer`), with d1's config (`slurm_scripts/train.yaml`) and its Countdown settings (`countdown_base.sbatch`): LLaDA-8B-Instruct loaded in 4 bits with LoRA of rank 128 on every linear layer, 6 answers per prompt of 256 tokens each, sampled with 128 denoising steps in blocks of 32 at temperature 0.9, 8 policy updates per batch of answers (d1's μ), learning rate 3e-6, KL weight 0.04, clipping at 0.5, and 15% of the prompt masked at random for each log-probability estimate (d1's estimator: one forward pass with the whole answer masked). The reward is d1's: 1 for a right equation, 0.1 for an answer block with a wrong one, 0 with no answer block. The prompts are TinyZero's Countdown problems with 3 numbers, the data lab 08 used (pinned to the same revision; lab 08 also had problems with 4 numbers). `solution/d1_train.py` starts d1's script and adds six things, none of which changes a training step: a log of every reward call with its answers, a copy of the trainer's log, the pinned data revision, resuming from a checkpoint, running d1's sampler under `torch.no_grad()` (d1's [`generate`](https://github.com/dllm-reasoning/d1/blob/faf85d6dcea40477c722c467023c73b08a46cb82/diffu-grpo/diffu_grpo_trainer.py#L151) has no `no_grad` and is [called](https://github.com/dllm-reasoning/d1/blob/faf85d6dcea40477c722c467023c73b08a46cb82/diffu-grpo/diffu_grpo_trainer.py#L410-L432) outside one, which ran out of memory on a 40 GB A100; d1 trained on 80 GB ones), and passing d1's mask seed to `set_seed` as an int (d1's [`forward_process`](https://github.com/dllm-reasoning/d1/blob/faf85d6dcea40477c722c467023c73b08a46cb82/diffu-grpo/diffu_grpo_trainer.py#L242-L243) passes an element of a [tensor of seeds](https://github.com/dllm-reasoning/d1/blob/faf85d6dcea40477c722c467023c73b08a46cb82/diffu-grpo/diffu_grpo_trainer.py#L456), which Python 3.10, d1's version, accepted in `random.seed` by hashing the object and Python 3.12 refuses; only `torch.rand` draws the masks, and `torch.manual_seed` reads the same value either way). Resuming is needed because d1's script [calls `trainer.train()` with no argument](https://github.com/dllm-reasoning/d1/blob/faf85d6dcea40477c722c467023c73b08a46cb82/diffu-grpo/diffu_grpo_train.py#L119), and the data revision because its [loader](https://github.com/dllm-reasoning/d1/blob/faf85d6dcea40477c722c467023c73b08a46cb82/diffu-grpo/data_utils.py#L80) takes the Hub's latest.
+
+Scale. d1 trained on 8 A100s with 80 GB for 5,000 steps (paper, appendix D.1). Here: 4 A100s with 40 GB, so half d1's batch (48 answers a step instead of 96: 6 answers of one prompt per GPU, two micro-batches a step), for 1,472 steps. That is 29% of d1's steps and about 15% of the answers d1 sampled (8,832 against 60,000), chosen to fit about $50 of GPU time. d1's own reward curve for this run (`media/rl_curves_train.png` in its repository) rises from about 0.25 to about 0.30 over the first 1,000 steps and to about 0.35 by 5,000.
+
+The run resumed once, from the probe's checkpoint at step 16. d1's trainer does not save its micro-step counter (`self._step`) in checkpoints, so after the resume it counted from 0 again, and the `trainer_step` in the reward log is 32 too low (16 steps of 2 micro-batches) for every call after it: the last rollout is logged as 2896 and 2897 but belongs to optimizer step 1464. This does no harm here, because d1 uses that counter only modulo its μ (8) to pick the mask seed and modulo the gradient accumulation (2) to pick the buffered batch, and the resume point, 16 (like any checkpoint, a multiple of `SAVE_STEPS`, 64), is a multiple of 8, so both indices are the same as without the restart; when to sample new answers is decided by the saved optimizer step. `results/step10_samples.json` shows the logged `trainer_step` and, next to it, the corrected `micro_step` and the optimizer step `global_step` (`d1.true_micro_steps`).
+
+The machine ran from 03:51 to 09:51 UTC with one stop: Google took the spot machine back 10 minutes after I created it, while I was still fixing the first starts' errors, and I started it again 11 minutes later. Training ran 1,472 steps in 5.14 hours (20.6 GPU-hours, from the reward log's clock, which includes loading the model); d1's evaluation of the two models took about 15 minutes. Each GPU held about 10.5 GB early in training (my reading of nvidia-smi, not logged).
+
+Result (`results/step10_diffu_grpo.json`; each number is over the first or the last 25 rollouts, 600 answers each; a rollout is one micro-batch on every GPU, 4 prompts with 6 answers each):
+
+| | First 25 rollouts | Last 25 rollouts |
+|---|---|---|
+| Mean reward (d1's: 1, 0.1 or 0) | 0.228 | 0.272 |
+| Share of answers with a right equation | 0.148 | 0.193 |
+| Share of answers with an answer block | 0.945 | 0.978 |
+
+d1's own evaluation (`results/step10/eval_base.json`, `eval_final.json`; 256 problems with 3 numbers, 256 tokens, 128 steps, greedy, with d1's [prompt](https://github.com/dllm-reasoning/d1/blob/faf85d6dcea40477c722c467023c73b08a46cb82/eval/countdown.py#L7-L18), which asks for the expression in `\boxed{}`, and d1's [parser](https://github.com/dllm-reasoning/d1/blob/faf85d6dcea40477c722c467023c73b08a46cb82/eval/parse_and_get_acc.py#L221-L227), which falls back to the `<answer>` block when there is no `\boxed{}`):
+
+| Model | Right of 256 | Accuracy | d1's paper, same setting |
+|---|---|---|---|
+| LLaDA-8B-Instruct | 43 | 16.8% | 19.5% |
+| after 1,472 steps of diffu-GRPO | 49 | 19.1% | 31.3% (best checkpoint of 5,000 steps) |
+
+The two files contain d1's 256 Countdown test problems (`dataset/countdown_cd3_test.jsonl` in d1's repository, Apache-2.0, Copyright the d1 authors), one per item with the model's extracted answer.
+
+On the same problems, 15 were right both times, 28 only before training, 34 only after, and 179 neither (`eval_paired`). 34 against 28 is well within chance: a two-sided sign test on the 62 problems that changed gives p = 0.53 (my arithmetic, not in the file).
+
+![Share of answers correct per rollout, d1 against lab 08](results/step10_curves.png)
+
+What it shows. At 29% of d1's steps and half its batch, diffu-GRPO moved LLaDA a little during training and not measurably on d1's test set. The share of sampled answers that are right rose from 0.148 to 0.193 over 368 rollouts, flat at first and rising slowly later: between 0.142 and 0.163 in each of the first seven windows of 25 rollouts (600 answers each, the first 4,200 answers), then between 0.173 and 0.215, with 0.185 in the last, shorter window (`rollouts` in the summary); that matches the shape of d1's own curve, which gains about 0.05 of reward in its first 1,000 steps. The answers did not get longer (about 223 tokens, `completion_length`), and the share of prompts whose 6 answers all scored the same, which give GRPO nothing to learn from, went from 0.31 to 0.39. My LLaDA baseline is 2.7 points below d1's reported 19.5%; I did not find the cause (d1 also reports its RL models at their best checkpoint, evaluated every 100 steps from step 600, while I evaluated only the last one).
+
+Against lab 08's autoregressive run the difference is large in both directions. Lab 08's Qwen3-1.7B-Base started near zero (0.007) and reached 0.495 of its answers right after 12,800 answers; LLaDA starts at 0.15 (it is an instruction-tuned 8B model, and 95% of its answers already have an answer block) and gains 0.045 in 8,832 answers. The two tasks differ too: lab 08's problems have 3 or 4 numbers, its reward is correctness only (its format reward was almost never earned), and its answers could be 1,024 tokens long (635 on average). Per answer, d1's loop cost 8.4 GPU-seconds against lab 08's 0.24 (20.6 GPU-hours for 8,832 answers, against 0.85 for 12,800), about 35 times as much, for three reasons I can name: LLaDA needs 128 full forward passes over prompt and answer to write 256 tokens with no KV cache, the model is about five times larger and runs in 4 bits, and each batch of answers is trained on 8 times (d1's μ). Lab 08 generated with vLLM. So with one GPU-hour the AR model learned the task from scratch, and with 20 the dLLM barely moved; this run says little about what diffu-GRPO does at d1's full length.
+
+A sampled answer from the last rollout (`results/step10_samples.json`, numbers [49, 98, 90], target 88; reward 0.1): the reasoning ends "7. Subtracting 49 from 90 gives us 89, which is just one unit away from our target." and the answer block says `98-90-49`, which is -41. The arithmetic in the reasoning is often wrong in this way.
 
 #### Step 11 · Convert an AR model
-Status: not run yet. Not written. Needs: 2 to 8 GPUs.
+
+Status: ran on 2 January 2027 on rented NVIDIA A100s with 40 GB (Google Cloud `a2-highgpu-1g`, spot, us-central1-a): the block-diffusion fine-tune and every evaluation on one machine, the AR control's fine-tune and its evaluation on a second machine of the same type at the same time. Run: `./run.sh step11 data`, `./run.sh step11 train`, `./run.sh step11 train --objective=ar` (the control), `./run.sh step11 eval` and `./run.sh step11 report`.
+
+The brief gives no check for this step. What I measure: GSM8K accuracy and tokens per second for the AR model, for my conversion of it, and for NVIDIA's own conversion of the same model, with the same prompt and answer check as steps 5 to 8.
+
+The recipe. Fast-dLLM v2's training code is in the model file NVIDIA published with its checkpoints (`modeling.py` in `Efficient-Large-Model/Fast_dLLM_v2_1.5B`, Apache-2.0); `solution/blockdiff.py` explains it. In short, the answer is cut into blocks of 32 tokens, a random share of each block is replaced by a mask token, and the model learns to fill the masks while it sees its own block both ways and the clean blocks before it ([`block_diff_mask`](https://huggingface.co/Efficient-Large-Model/Fast_dLLM_v2_1.5B/blob/25093b6f63300adfd57f72145083c8a528fe4f16/modeling.py#L44-L87)); every sequence is trained twice in the same batch with [complementary masks](https://huggingface.co/Efficient-Large-Model/Fast_dLLM_v2_1.5B/blob/25093b6f63300adfd57f72145083c8a528fe4f16/modeling.py#L600-L613), so every answer token is predicted once; and the hidden state at position i - 1 predicts token i, as in the AR model the weights come from (the paper calls this the token shift): the model's [loss](https://huggingface.co/Efficient-Large-Model/Fast_dLLM_v2_1.5B/blob/25093b6f63300adfd57f72145083c8a528fe4f16/modeling.py#L641) is transformers' [`ForCausalLMLoss`](https://github.com/huggingface/transformers/blob/v4.53.1/src/transformers/loss/loss_utils.py#L45-L67), which shifts the labels by one. The conversion is therefore: load Qwen2.5-1.5B-Instruct's weights into that model class (every name matches), add the mask token (id 151665, a spare row of Qwen2.5's embedding), and fine-tune on chat data with every sample padded with mask tokens to a whole number of blocks. Decoding is Fast-dLLM's own [`batch_sample`](https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v2/generation_functions.py#L17) (`v2/generation_functions.py`): blocks left to right, each in sub-blocks of 8, filling every masked position whose probability is above a threshold.
+
+What I chose. The AR model is Qwen2.5-1.5B-Instruct, the smaller of the paper's two, so NVIDIA's `Fast_dLLM_v2_1.5B` is a reference made from the same weights with the full recipe. The data is the paper's source, NVIDIA's Llama-Nemotron post-training dataset (CC-BY-4.0, pinned), which the paper only calls "a subset"; I took the first rows with thinking off from its math file (70% of the tokens) and its chat file (30%), about 40 million tokens in rows of 2,048 (`results/step11_data_bd.json`). Full fine-tuning in bf16 with fp32 master weights and AdamW, learning rate 2e-5 (the paper's for 1.5B), warm-up over the first 8.3% of steps (the paper's 500 of 6,000), then constant, 32 rows of 2,048 tokens a step. The control trains the AR model on the same data source, the same number of rows and steps and the same settings with the ordinary next-token loss (its rows are the start of the same stream without the mask padding, so it read 29,212 math and 11,659 chat samples against 28,774 and 11,482, `results/step11_data_ar.json`), as the paper's "Nemo-FT" baseline does, so that a change in accuracy can be split into what the data did and what the conversion did.
+
+Scale. The paper trained the 1.5B model for 6,000 steps of 256 rows of 2,048 tokens, 3.15 billion tokens, on 64 A100s for about 8 hours (paper, section 4.1 and appendix A.1; its abstract says about 1 billion tokens, which matches the 7B run, 1.31 billion). Here: about 40 million tokens, 1.3% of that, on one A100 with 40 GB.
+
+Machines and times (`results/step11_train_bd.json`, `step11_train_ar.json`): the block-diffusion fine-tune took 4.31 hours (610 steps, 40.0 million tokens, 2,575 tokens a second, at most 30.7 GB of GPU memory), the AR control 1.35 hours (8,246 tokens a second; it runs each row once, not as two views of twice the length). The data (`results/step11_data_bd.json`) holds 19,530 rows, 34.4 million answer tokens that are trained on and 0.62 million mask tokens of padding (1.6%), from the first 28,774 math rows and 11,482 chat rows with thinking off. Twelve of the 610 steps (fifteen for the control) logged a NaN loss: a row with no answer token in it, such as a piece of a long question, gives a mean over no tokens. PyTorch returns NaN for that loss and a zero gradient (I checked this on a CPU), the gradient norm stayed finite at those steps, and the loss after them was normal.
+
+Result on the first 200 GSM8K test problems at batch 32, and on the first 50 at batch 1 (`results/step11_convert.json`, built from the files in `results/step11/`). Every row ran on lab16t2b except the AR control's, which ran on lab16t2c, a second machine of the same type (`a2-highgpu-1g`, one A100 40 GB), so its speeds come from a different GPU of the same model:
+
+| Model | Decoding | Accuracy, 200 problems | Tokens/s, batch 32 | Accuracy, first 50, batch 1 | Tokens/s, batch 1 | Answers cut off at 512 tokens, of 200 |
+|---|---|---|---|---|---|---|
+| Qwen2.5-1.5B-Instruct (AR) | greedy, KV cache | 73.5% | 388.1 | 70% | 31.3 | 4 |
+| AR control: the same, fine-tuned on my 40 M tokens with next-token loss | greedy, KV cache | 60.5% | 389.9 | 52% | 29.1 | 27 |
+| NVIDIA's Fast_dLLM_v2_1.5B (about 3.15 B tokens) | threshold 1.0 | 61.5% | 334.6 | 60% | 27.5 | 9 |
+| | threshold 0.9 | 60.5% | 426.4 | 56% | 53.8 | 8 |
+| | threshold 0.9, sub-block cache | 60.0% | 414.3 | 60% | 53.5 | 10 |
+| Mine: Qwen2.5-1.5B-Instruct after 40 M tokens of the recipe | threshold 1.0 | 46.0% | 357.6 | 54% | 27.6 | 23 |
+| | threshold 0.9 | 40.0% | 423.0 | 50% | 45.6 | 28 |
+| | threshold 0.9, sub-block cache | 42.5% | 405.4 | 48% | 43.9 | 23 |
+
+And along the way (batch 32, 200 problems; the checkpoints kept at 1/8, 1/4, 1/2 and all of the tokens):
+
+| Training tokens | 0 | 5.0 M | 10.0 M | 20.0 M | 40.0 M |
+|---|---|---|---|---|---|
+| Mine, threshold 1.0 | 0.0% | 26.5% | 37.5% | 44.0% | 46.0% |
+| Mine, threshold 0.9 | 0.0% | 27.5% | 35.5% | 40.0% | 40.0% |
+| AR control | (73.5%, the model before fine-tuning) | 64.0% | 64.0% | 61.0% | 60.5% |
+
+![Training loss, accuracy against training tokens, and accuracy against speed](results/step11_convert.png)
+
+What it shows.
+
+- Quality. After 1.3% of the paper's tokens my conversion keeps 46.0% of 200 problems right, against 73.5% for the AR model it came from, and it was still improving (26.5, 37.5, 44.0, 46.0 as the tokens doubled), though the last doubling added only 2 points. The AR weights loaded as they are into the block-diffusion model answer nothing: they end their replies after about 7 tokens, so the conversion is learned, not free. Most of the AR model's loss is not the conversion at all: the AR control, trained on the same data source, rows and steps with the ordinary loss, fell from 73.5% to 60.5%. My reading is that the Llama-Nemotron math answers (written by Llama-3.3-70B, with the answer in `\boxed{}`) pull the model away from the prompt's "The answer is N" format and from its own style; I did not check this beyond noting that the control's answers got longer (294 tokens on average against 249) and were cut off more often (27 against 4). Against the control, my conversion loses another 14.5 points. NVIDIA's conversion, with about 80 times my tokens, scores 61.5%, level with my AR control. The paper's own table points the same way at full scale: 62.0% on GSM8K for its block-diffusion 1.5B model against 58.5% for Qwen2.5-1.5B fine-tuned on the same data with the ordinary loss, and 57.0% for the original (with lm-evaluation-harness's prompt, not mine, so these numbers are not comparable with my table, only their order is). So at full scale the conversion costs nothing against the same data; at 1.3% of the tokens it still costs 14.5 points.
+- Speed. Both decoders are plain PyTorch in transformers, so this compares the two decoding schemes in the same framework, not against a serving engine (vLLM ran a 7B model at 1,978 tokens a second at batch 32 in step 7). At batch 1, parallel decoding at threshold 0.9 made NVIDIA's model 1.7 times as fast as the AR model (53.8 against 31.3 tokens a second) and mine 1.5 times (45.6); at threshold 1.0, one token a pass, both are slightly slower than AR. At batch 32 the tokens per second mostly measure the longest reply in each wave of 32, because a wave ends with its slowest reply (`wave_seconds_with_a_512_token_reply` and `wave_seconds_without` in the summary): the AR model's waves that held a reply cut off at 512 tokens took 20.1 to 20.9 s, the others 12.8 to 17.2 s, and every wave of the AR control held one (21.1 to 21.7 s). Comparing only waves that held a 512-token reply, the AR model took 20.1 to 20.9 s, NVIDIA's model at threshold 0.9 15.8 to 18.5 s, mine at 0.9 13.6 to 19.6 s (the 13.6 s wave is the last one, with 8 rows), and both at threshold 1.0 about 20 to 21.7 s. So at batch 32 parallel decoding gains much less than at batch 1 (426 against 388 tokens a second overall, 1.1 times). My guess, which I did not test, is that with 32 rows a forward pass already keeps the GPU busy, so filling several tokens per pass saves less. The sub-block cache did not speed anything up here. Threshold 0.9 (with or without the sub-block cache) cost NVIDIA's model 1 to 1.5 points on the 200 problems and 0 to 4 on the 50 at batch 1, and mine 3.5 to 6 points on the 200 and 4 to 6 at batch 1; it also sped mine up less (1.5 against 1.7 times at batch 1). My guess is that a model trained less is less sure of its tokens, so fewer pass the threshold together and those that do are more often wrong; I did not count passes per token to check.
+- Batch 1 against batch 32. On the same 50 problems, accuracy differs by up to 8 points between the two batch sizes for my model and by 2 to 4 for the others (`accuracy_first_50` in the summary). Fast-dLLM's `batch_sample` pads shorter prompts on the right with mask tokens, which are then filled as part of the answer, and bf16 results change with the batch shape, as steps 6 and 8 found; I did not separate the two.
 
 ## Lab checks
 
@@ -306,7 +396,7 @@ The course's success criteria for the whole lab.
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/`, the same ones CI runs. There are 101, and they take about 2 seconds. They download nothing and need no trained model or GPU. Against the starter, the ones that test the TODO functions fail until you write them (36 do). They check:
+`./run.sh test` runs the tests in `tests/`, the same ones CI runs. There are 116, and they take about 2 seconds. They download nothing and need no trained model or GPU. Against the starter, the ones that test the TODO functions fail until you write them (40 do). They check:
 
 - Masked diffusion (`diffusion.py`): position 0 is never hidden, a share t of tokens is hidden at time t, each sequence has its own t, hidden tokens are replaced by MASK and the others are untouched, the loss with uniform logits is log(vocabulary) over t, it ignores positions that are not hidden and doubles when t halves, MASK and the reserved ids cannot be predicted, a reverse step reveals a share (t minus s) over t of the hidden tokens and never changes a revealed one, and the last step reveals everything.
 - The model (`model.py`): causal logits do not depend on later tokens and bidirectional ones do, decoding with the key/value cache gives the same logits as one full pass, one optimiser step lowers the loss for both kinds, the untrained loss is near log of the vocabulary, and the default twin has about 23 M parameters.
@@ -317,6 +407,7 @@ The course's success criteria for the whole lab.
 - Tier 1's decoding rules (`decode.py`): the threshold picks every confident masked position and always at least one per row, never a position that is not masked; without a threshold, the k most confident; LLaDA's split of a block's tokens over its passes; and Dream's shift of the logits by one position.
 - Tier 1's batched decoder, with a fake model whose prediction depends only on the position: the three cache settings give the same answer, a confident model fills a block in one pass and an unsure one a token per pass, the padding is masked and the prompts kept, and stopping early changes no text.
 - Tier 1's throughput, the crossover (including no crossover, and the AR model ahead from batch 1), skipping finished result files (plain or gzipped), the prompt-hash check for files with different numbers of problems, reading vLLM's metrics, step 6's grid, the vLLM command line with its pinned revision, and that every model, the data and Fast-dLLM are pinned to a commit.
+- Tier 2: how step 10 groups d1's logged reward calls into rollouts, undoes the restart of d1's micro-step counter after a resume, and reads lab 08's run, that d1's accelerate config keeps its settings with the GPU count changed, how step 11 marks the trained tokens of a sample and pads each sample with mask tokens to whole blocks (no block holds two samples), its cut of a reply at the stop token and 512 tokens, and that the models, data and code are pinned to commits.
 - That no result file, including the gzipped ones in subfolders, contains a home folder path, or the user or machine name of the computer running the tests, and that every starter module imports.
 
 Not tested here: the steps end to end (I ran them), GPT-2 scoring against a reference, and the numbers in the README (they come from the result files). The agreement of `decode.py` with Fast-dLLM's own code needs Fast-dLLM's model files and transformers 4.49.0, so it is checked by `./run.sh smoke` on small random models and by step 5 on the real ones, not by these tests.
@@ -333,11 +424,15 @@ Not tested here: the steps end to end (I ran them), GPT-2 scoring against a refe
 | `step6/*.json.gz`, `step6_frontier.json`, `.png` | Step 6: one file per model, setting and batch size, with every reply; the summary and the plot |
 | `step7/*.json.gz`, `step7_crossover.json`, `.png` | Step 7: one file per model and batch size; the throughputs and the crossover |
 | `step8/*.json.gz`, `step8_speculative.json`, `.png` | Step 8: one file per server and concurrency, with every reply and vLLM's speculative counters; the summary |
-| `gpu_runs.json` | The rented machine, its hours and its cost |
+| `step10/eval_base.json`, `eval_final.json`, `step10_diffu_grpo.json`, `step10_curves.png`, `step10_samples.json` | Step 10: d1's evaluation of each model with every problem's result; the summary with every rollout of d1 and of lab 08; the plot; the first and last rollouts' answers in full |
+| `step11/*.json.gz`, `step11_convert.json`, `.png`, `step11_data_*.json`, `step11_train_*.json` | Step 11: one file per model, setting and batch size, with every reply; the summary and the plot; the training data's counts; each fine-tune's settings, time and loss per step |
+| `gpu_runs.json` | The rented machines, their hours and their cost |
 
-Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field is the last commit before the run, marked dirty if the code was not committed yet. The trained twins are not saved in the repo. Steps 1 to 4 cost nothing; steps 5 to 8 cost about $9.30 of GPU time.
+Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run. The `git_commit` field is the last commit before the run, marked dirty if the code was not committed yet. The trained twins are not saved in the repo. Steps 1 to 4 cost nothing; steps 5 to 8 cost about $9.30 of GPU time, steps 10 and 11 about $69.40.
 
 The per-unit files of steps 6 to 8 are gzipped (`gzip -9 -n`), which takes them from 6 MB to about 1.5 MB; nothing was removed from them. `solution/measure.py` reads a `.json.gz` wherever the `.json` is missing. The per-unit files were written on the A100 from commit `71d99a0`. The three summaries (`step6_frontier`, `step7_crossover`, `step8_speculative`) were rebuilt from them on my Mac with `./run.sh step6 report` (and `step7`, `step8`) after I fixed step 6's check, so their `environment` names the Mac, not the A100; the numbers in them come only from the per-unit files.
+
+Step 10's and step 11's summaries (`step10_diffu_grpo.json`, `step11_convert.json` and their plots) were also rebuilt on my Mac with `./run.sh step10 report` and `./run.sh step11 report`, from the files written on the GPU machines (step 10's from its reward log, which stays in `outputs/` because it holds every answer, 5.7 MB). Step 11's AR control ran on a second machine; its `step11_train_ar.json` names Fast-dLLM v2's model code in `model_code`, which is wrong (it trained transformers' own Qwen2 model); the code now writes the right name.
 
 ## What I did not do
 
@@ -349,8 +444,10 @@ The per-unit files of steps 6 to 8 are gzipped (`gzip -9 -n`), which takes them 
 - Profiling why the dual cache alone made both dLLMs slower at batch 1 (step 5), or why a LLaDA pass costs three times a Dream pass at batch 32 (step 7).
 - An LLM judge or a second dataset for Tier 1: accuracy is GSM8K's exact answer only, on 200 problems for step 6, 64 for step 7 and 128 for step 8.
 - SGLang. Step 8 runs in vLLM (see step 8), and the brief's `pip install sglang dflash` is not used.
-- Speeding up Fast-dLLM's code (CUDA graphs, a vectorised cache write), or trying Fast-dLLM v2.
-- Step 9 (Mercury 2's API), which needs an Inception Labs key and a few dollars; I have not checked its API. Steps 10 and 11 (Tier 2, 2 to 8 GPUs).
+- Speeding up Fast-dLLM's code (CUDA graphs, a vectorised cache write).
+- Step 9 (Mercury 2's API), which needs an Inception Labs key and a few dollars; I have not checked its API.
+- Step 10 at d1's scale (8 A100s with 80 GB, 5,000 steps, about 7 times this run's answers), d1's SFT stage before RL, an evaluation of intermediate checkpoints (d1 reports its best one), or more than one seed. A run this short cannot say whether diffu-GRPO works; it shows what it costs per answer next to an AR run.
+- Step 11 at the paper's scale (3.15 billion tokens on 64 A100s), the paper's other benchmarks, the 7B model, a second seed, or a count of forward passes per token. The AR baselines ran in transformers, not vLLM, so the speed comparison is between decoding schemes in one framework and says nothing about a served AR model. I did not look into why the AR control lost 13 points on GSM8K beyond its longer answers.
 
 ## Links
 
@@ -373,4 +470,10 @@ The per-unit files of steps 6 to 8 are gzipped (`gzip -9 -n`), which takes them 
 - Qwen2.5-7B-Instruct: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
 - DFlash: https://github.com/z-lab/dflash
 - d1: https://github.com/dllm-reasoning/d1
+- d1 paper (Zhao et al., 2025): https://arxiv.org/abs/2504.12216
+- Fast-dLLM v2 paper (Wu et al., 2025): https://arxiv.org/abs/2509.26328
+- Fast-dLLM v2 1.5B, NVIDIA's checkpoint and model code: https://huggingface.co/Efficient-Large-Model/Fast_dLLM_v2_1.5B
+- Qwen2.5-1.5B-Instruct: https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
+- Llama-Nemotron post-training dataset: https://huggingface.co/datasets/nvidia/Llama-Nemotron-Post-Training-Dataset
+- Countdown data (TinyZero): https://huggingface.co/datasets/Jiayi-Pan/Countdown-Tasks-3to4
 - Mercury 2: https://www.inceptionlabs.ai/

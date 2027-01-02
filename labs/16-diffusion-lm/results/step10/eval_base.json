@@ -1,0 +1,3975 @@
+{
+  "result": {
+    "model": "GSAI-ML/LLaDA-8B-Instruct",
+    "revision": "08b83a6feb34df1a6011b80c3c00c7563e963b07",
+    "checkpoint": null,
+    "checkpoint_step": 0,
+    "problems": 256,
+    "correct": 43,
+    "accuracy": 0.16796875,
+    "gen_length": 256,
+    "diffusion_steps": 128,
+    "block_length": 32,
+    "mean_seconds_per_batch_of_8": 42.80970473587513,
+    "gpus": 4,
+    "d1_commit": "faf85d6dcea40477c722c467023c73b08a46cb82",
+    "items": [
+      {
+        "question": "Numbers: [49, 55, 53]\nTarget: 51",
+        "extracted_answer": "49 + 55 - 53",
+        "evaluation_result": 51,
+        "ground_truth": [
+          [
+            49,
+            55,
+            53
+          ],
+          51
+        ],
+        "is_correct": true,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [38, 92, 52]\nTarget: 78",
+        "extracted_answer": "92 - 14",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            38,
+            92,
+            52
+          ],
+          78
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [67, 47, 25]\nTarget: 5",
+        "extracted_answer": "\nTo create an arithmetic expression that evaluates to the target number 5 using the numbers 67, 47, and 25, we need to consider the operations +, -, *, and / and ensure each number is used exactly once.\n\n1. Let's start by considering the largest numbers first: 77, 47, and 25.\n2. We can try to use these numbers to form an expression that results to 5.\n\n.\n\n3.<|eot_id|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            67,
+            47,
+            25
+          ],
+          5
+        ],
+        "is_correct": false,
+        "effective_tokens": 98
+      },
+      {
+        "question": "Numbers: [43, 41, 24]\nTarget: 26",
+        "extracted_answer": "41 - 24",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            43,
+            41,
+            24
+          ],
+          26
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [53, 56, 46]\nTarget: 63",
+        "extracted_answer": "53 + 56 - 46",
+        "evaluation_result": 63,
+        "ground_truth": [
+          [
+            53,
+            56,
+            46
+          ],
+          63
+        ],
+        "is_correct": true,
+        "effective_tokens": 217
+      },
+      {
+        "question": "Numbers: [8, 58, 90]\nTarget: 24",
+        "extracted_answer": "90-58",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            8,
+            58,
+            90
+          ],
+          24
+        ],
+        "is_correct": false,
+        "effective_tokens": 227
+      },
+      {
+        "question": "Numbers: [72, 91, 49]\nTarget: 30",
+        "extracted_answer": "79 - 49",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            72,
+            91,
+            49
+          ],
+          30
+        ],
+        "is_correct": false,
+        "effective_tokens": 224
+      },
+      {
+        "question": "Numbers: [9, 89, 69]\nTarget: 29",
+        "extracted_answer": "9 + 89 - 69",
+        "evaluation_result": 29,
+        "ground_truth": [
+          [
+            9,
+            89,
+            69
+          ],
+          29
+        ],
+        "is_correct": true,
+        "effective_tokens": 223
+      },
+      {
+        "question": "Numbers: [25, 53, 8]\nTarget: 36",
+        "extracted_answer": "(53 - 25) - 8 + 16",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            25,
+            53,
+            8
+          ],
+          36
+        ],
+        "is_correct": false,
+        "effective_tokens": 231
+      },
+      {
+        "question": "Numbers: [4, 73, 84]\nTarget: 44",
+        "extracted_answer": "73*4-4+4",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            4,
+            73,
+            84
+          ],
+          44
+        ],
+        "is_correct": false,
+        "effective_tokens": 226
+      },
+      {
+        "question": "Numbers: [6, 34, 51]\nTarget: 4",
+        "extracted_answer": "11 - 7",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            6,
+            34,
+            51
+          ],
+          4
+        ],
+        "is_correct": false,
+        "effective_tokens": 219
+      },
+      {
+        "question": "Numbers: [91, 85, 36]\nTarget: 30",
+        "extracted_answer": "91 - 85 - 36",
+        "evaluation_result": -30,
+        "ground_truth": [
+          [
+            91,
+            85,
+            36
+          ],
+          30
+        ],
+        "is_correct": false,
+        "effective_tokens": 194
+      },
+      {
+        "question": "Numbers: [39, 96, 72]\nTarget: 52",
+        "extracted_answer": "(96 - 39) / 72",
+        "evaluation_result": 0.7916666666666666,
+        "ground_truth": [
+          [
+            39,
+            96,
+            72
+          ],
+          52
+        ],
+        "is_correct": false,
+        "effective_tokens": 247
+      },
+      {
+        "question": "Numbers: [43, 58, 61]\nTarget: 46",
+        "extracted_answer": "89 - 43",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            43,
+            58,
+            61
+          ],
+          46
+        ],
+        "is_correct": false,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [13, 49, 80]\nTarget: 44",
+        "extracted_answer": "80 / 13",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            13,
+            49,
+            80
+          ],
+          44
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [20, 28, 19]\nTarget: 67",
+        "extracted_answer": "(28 + 19) * 20",
+        "evaluation_result": 940,
+        "ground_truth": [
+          [
+            20,
+            28,
+            19
+          ],
+          67
+        ],
+        "is_correct": false,
+        "effective_tokens": 221
+      },
+      {
+        "question": "Numbers: [90, 70, 30]\nTarget: 10",
+        "extracted_answer": "(90 - 70) - 30",
+        "evaluation_result": -10,
+        "ground_truth": [
+          [
+            90,
+            70,
+            30
+          ],
+          10
+        ],
+        "is_correct": false,
+        "effective_tokens": 170
+      },
+      {
+        "question": "Numbers: [48, 96, 26]\nTarget: 74",
+        "extracted_answer": "(48 + 96) + 26 - 96",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            48,
+            96,
+            26
+          ],
+          74
+        ],
+        "is_correct": false,
+        "effective_tokens": 206
+      },
+      {
+        "question": "Numbers: [38, 100, 89]\nTarget: 49",
+        "extracted_answer": "89-88+38+100",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            38,
+            100,
+            89
+          ],
+          49
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [36, 29, 100]\nTarget: 93",
+        "extracted_answer": "100 - 29",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            36,
+            29,
+            100
+          ],
+          93
+        ],
+        "is_correct": false,
+        "effective_tokens": 208
+      },
+      {
+        "question": "Numbers: [50, 49, 28]\nTarget: 27",
+        "extracted_answer": "55 - 28",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            50,
+            49,
+            28
+          ],
+          27
+        ],
+        "is_correct": false,
+        "effective_tokens": 208
+      },
+      {
+        "question": "Numbers: [48, 54, 19]\nTarget: 25",
+        "extracted_answer": "48 - 54 + 19",
+        "evaluation_result": 13,
+        "ground_truth": [
+          [
+            48,
+            54,
+            19
+          ],
+          25
+        ],
+        "is_correct": false,
+        "effective_tokens": 206
+      },
+      {
+        "question": "Numbers: [73, 42, 78]\nTarget: 37",
+        "extracted_answer": "78 - 42",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            73,
+            42,
+            78
+          ],
+          37
+        ],
+        "is_correct": false,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [54, 70, 8]\nTarget: 8",
+        "extracted_answer": "(70 - 54)/8",
+        "evaluation_result": 2.0,
+        "ground_truth": [
+          [
+            54,
+            70,
+            8
+          ],
+          8
+        ],
+        "is_correct": false,
+        "effective_tokens": 217
+      },
+      {
+        "question": "Numbers: [46, 35, 19]\nTarget: 100",
+        "extracted_answer": "46 + 35 + 19",
+        "evaluation_result": 100,
+        "ground_truth": [
+          [
+            46,
+            35,
+            19
+          ],
+          100
+        ],
+        "is_correct": true,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [20, 41, 53]\nTarget: 74",
+        "extracted_answer": "74",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            20,
+            41,
+            53
+          ],
+          74
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [29, 46, 36]\nTarget: 39",
+        "extracted_answer": "46 - 29 - 26",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            29,
+            46,
+            36
+          ],
+          39
+        ],
+        "is_correct": false,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [30, 87, 4]\nTarget: 33",
+        "extracted_answer": "30 / 4 + 87",
+        "evaluation_result": 94.5,
+        "ground_truth": [
+          [
+            30,
+            87,
+            4
+          ],
+          33
+        ],
+        "is_correct": false,
+        "effective_tokens": 216
+      },
+      {
+        "question": "Numbers: [57, 96, 38]\nTarget: 77",
+        "extracted_answer": "77",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            57,
+            96,
+            38
+          ],
+          77
+        ],
+        "is_correct": false,
+        "effective_tokens": 217
+      },
+      {
+        "question": "Numbers: [51, 99, 13]\nTarget: 61",
+        "extracted_answer": "99 - 51 + 13",
+        "evaluation_result": 61,
+        "ground_truth": [
+          [
+            51,
+            99,
+            13
+          ],
+          61
+        ],
+        "is_correct": true,
+        "effective_tokens": 245
+      },
+      {
+        "question": "Numbers: [96, 99, 35]\nTarget: 32",
+        "extracted_answer": "99 / 35",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            96,
+            99,
+            35
+          ],
+          32
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [41, 24, 83]\nTarget: 18",
+        "extracted_answer": "18",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            41,
+            24,
+            83
+          ],
+          18
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [75, 17, 27]\nTarget: 6",
+        "extracted_answer": "75 - 17 - 17",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            75,
+            17,
+            27
+          ],
+          6
+        ],
+        "is_correct": false,
+        "effective_tokens": 181
+      },
+      {
+        "question": "Numbers: [32, 66, 34]\nTarget: 68",
+        "extracted_answer": "66 - 32 + 34",
+        "evaluation_result": 68,
+        "ground_truth": [
+          [
+            32,
+            66,
+            34
+          ],
+          68
+        ],
+        "is_correct": true,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [80, 1, 21]\nTarget: 60",
+        "extracted_answer": "80 - 1",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            80,
+            1,
+            21
+          ],
+          60
+        ],
+        "is_correct": false,
+        "effective_tokens": 228
+      },
+      {
+        "question": "Numbers: [82, 35, 4]\nTarget: 58",
+        "extracted_answer": "82 - 4",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            82,
+            35,
+            4
+          ],
+          58
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [80, 54, 39]\nTarget: 65",
+        "extracted_answer": "80 - 54 + 39",
+        "evaluation_result": 65,
+        "ground_truth": [
+          [
+            80,
+            54,
+            39
+          ],
+          65
+        ],
+        "is_correct": true,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [74, 5, 20]\nTarget: 99",
+        "extracted_answer": "74 + 25",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            74,
+            5,
+            20
+          ],
+          99
+        ],
+        "is_correct": false,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [78, 48, 45]\nTarget: 75",
+        "extracted_answer": "78 - 48 + 45",
+        "evaluation_result": 75,
+        "ground_truth": [
+          [
+            78,
+            48,
+            45
+          ],
+          75
+        ],
+        "is_correct": true,
+        "effective_tokens": 193
+      },
+      {
+        "question": "Numbers: [66, 71, 46]\nTarget: 51",
+        "extracted_answer": "71 - 66",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            66,
+            71,
+            46
+          ],
+          51
+        ],
+        "is_correct": false,
+        "effective_tokens": 231
+      },
+      {
+        "question": "Numbers: [80, 60, 63]\nTarget: 83",
+        "extracted_answer": "83",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            80,
+            60,
+            63
+          ],
+          83
+        ],
+        "is_correct": false,
+        "effective_tokens": 222
+      },
+      {
+        "question": "Numbers: [43, 23, 64]\nTarget: 44",
+        "extracted_answer": "43 - 23",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            43,
+            23,
+            64
+          ],
+          44
+        ],
+        "is_correct": false,
+        "effective_tokens": 223
+      },
+      {
+        "question": "Numbers: [70, 8, 87]\nTarget: 25",
+        "extracted_answer": "87 - 70 - 8 - 70",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            70,
+            8,
+            87
+          ],
+          25
+        ],
+        "is_correct": false,
+        "effective_tokens": 229
+      },
+      {
+        "question": "Numbers: [99, 79, 3]\nTarget: 23",
+        "extracted_answer": "79 - 99 + 3",
+        "evaluation_result": -17,
+        "ground_truth": [
+          [
+            99,
+            79,
+            3
+          ],
+          23
+        ],
+        "is_correct": false,
+        "effective_tokens": 146
+      },
+      {
+        "question": "Numbers: [67, 14, 9]\nTarget: 72",
+        "extracted_answer": "+14 - 9",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            67,
+            14,
+            9
+          ],
+          72
+        ],
+        "is_correct": false,
+        "effective_tokens": 222
+      },
+      {
+        "question": "Numbers: [31, 27, 78]\nTarget: 20",
+        "extracted_answer": "78 - 27 - 31",
+        "evaluation_result": 20,
+        "ground_truth": [
+          [
+            31,
+            27,
+            78
+          ],
+          20
+        ],
+        "is_correct": true,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [24, 24, 34]\nTarget: 34",
+        "extracted_answer": "24 + 24 - 14",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            24,
+            24,
+            34
+          ],
+          34
+        ],
+        "is_correct": false,
+        "effective_tokens": 205
+      },
+      {
+        "question": "Numbers: [46, 21, 17]\nTarget: 42",
+        "extracted_answer": "21 + 17",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            46,
+            21,
+            17
+          ],
+          42
+        ],
+        "is_correct": false,
+        "effective_tokens": 217
+      },
+      {
+        "question": "Numbers: [48, 29, 16]\nTarget: 93",
+        "extracted_answer": "29 + 16 - 48",
+        "evaluation_result": -3,
+        "ground_truth": [
+          [
+            48,
+            29,
+            16
+          ],
+          93
+        ],
+        "is_correct": false,
+        "effective_tokens": 222
+      },
+      {
+        "question": "Numbers: [73, 49, 43]\nTarget: 79",
+        "extracted_answer": "73 - 49 + 43",
+        "evaluation_result": 67,
+        "ground_truth": [
+          [
+            73,
+            49,
+            43
+          ],
+          79
+        ],
+        "is_correct": false,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [69, 18, 7]\nTarget: 58",
+        "extracted_answer": "69 + 18 - 29",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            69,
+            18,
+            7
+          ],
+          58
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [79, 80, 47]\nTarget: 48",
+        "extracted_answer": "79 - 31",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            79,
+            80,
+            47
+          ],
+          48
+        ],
+        "is_correct": false,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [76, 46, 26]\nTarget: 4",
+        "extracted_answer": "76/26",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            76,
+            46,
+            26
+          ],
+          4
+        ],
+        "is_correct": false,
+        "effective_tokens": 241
+      },
+      {
+        "question": "Numbers: [37, 71, 3]\nTarget: 37",
+        "extracted_answer": "37 - 3",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            37,
+            71,
+            3
+          ],
+          37
+        ],
+        "is_correct": false,
+        "effective_tokens": 222
+      },
+      {
+        "question": "Numbers: [13, 98, 99]\nTarget: 12",
+        "extracted_answer": "99 - 98",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            13,
+            98,
+            99
+          ],
+          12
+        ],
+        "is_correct": false,
+        "effective_tokens": 235
+      },
+      {
+        "question": "Numbers: [75, 96, 36]\nTarget: 57",
+        "extracted_answer": "96 - 36",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            75,
+            96,
+            36
+          ],
+          57
+        ],
+        "is_correct": false,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [83, 29, 100]\nTarget: 12",
+        "extracted_answer": "100 - 83 / 29",
+        "evaluation_result": 97.13793103448276,
+        "ground_truth": [
+          [
+            83,
+            29,
+            100
+          ],
+          12
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [18, 75, 68]\nTarget: 25",
+        "extracted_answer": "18 + 75 - 68",
+        "evaluation_result": 25,
+        "ground_truth": [
+          [
+            18,
+            75,
+            68
+          ],
+          25
+        ],
+        "is_correct": true,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [57, 78, 55]\nTarget: 80",
+        "extracted_answer": "(57 + 78) - 55",
+        "evaluation_result": 80,
+        "ground_truth": [
+          [
+            57,
+            78,
+            55
+          ],
+          80
+        ],
+        "is_correct": true,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [74, 56, 53]\nTarget: 71",
+        "extracted_answer": "56 + 53",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            74,
+            56,
+            53
+          ],
+          71
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [77, 19, 52]\nTarget: 6",
+        "extracted_answer": "358 / 52",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            77,
+            19,
+            52
+          ],
+          6
+        ],
+        "is_correct": false,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [4, 7, 37]\nTarget: 48",
+        "extracted_answer": "4 + 7 + 37 + 1",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            4,
+            7,
+            37
+          ],
+          48
+        ],
+        "is_correct": false,
+        "effective_tokens": 228
+      },
+      {
+        "question": "Numbers: [92, 63, 72]\nTarget: 43",
+        "extracted_answer": "92 - 63 + 72",
+        "evaluation_result": 101,
+        "ground_truth": [
+          [
+            92,
+            63,
+            72
+          ],
+          43
+        ],
+        "is_correct": false,
+        "effective_tokens": 214
+      },
+      {
+        "question": "Numbers: [64, 27, 74]\nTarget: 37",
+        "extracted_answer": "27 - 64",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            64,
+            27,
+            74
+          ],
+          37
+        ],
+        "is_correct": false,
+        "effective_tokens": 221
+      },
+      {
+        "question": "Numbers: [37, 1, 20]\nTarget: 18",
+        "extracted_answer": "37 - 20",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            37,
+            1,
+            20
+          ],
+          18
+        ],
+        "is_correct": false,
+        "effective_tokens": 221
+      },
+      {
+        "question": "Numbers: [97, 98, 97]\nTarget: 99",
+        "extracted_answer": "98 + 97",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            97,
+            98,
+            97
+          ],
+          99
+        ],
+        "is_correct": false,
+        "effective_tokens": 202
+      },
+      {
+        "question": "Numbers: [88, 84, 69]\nTarget: 73",
+        "extracted_answer": "88 - 15",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            88,
+            84,
+            69
+          ],
+          73
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [74, 37, 48]\nTarget: 24",
+        "extracted_answer": "37 - 13",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            74,
+            37,
+            48
+          ],
+          24
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [69, 31, 78]\nTarget: 40",
+        "extracted_answer": "78-69+31",
+        "evaluation_result": 40,
+        "ground_truth": [
+          [
+            69,
+            31,
+            78
+          ],
+          40
+        ],
+        "is_correct": true,
+        "effective_tokens": 219
+      },
+      {
+        "question": "Numbers: [92, 1, 1]\nTarget: 46",
+        "extracted_answer": "92 / 2",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            92,
+            1,
+            1
+          ],
+          46
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [33, 20, 7]\nTarget: 6",
+        "extracted_answer": " (33 - 20) / 7",
+        "evaluation_result": 1.8571428571428572,
+        "ground_truth": [
+          [
+            33,
+            20,
+            7
+          ],
+          6
+        ],
+        "is_correct": false,
+        "effective_tokens": 222
+      },
+      {
+        "question": "Numbers: [78, 89, 97]\nTarget: 86",
+        "extracted_answer": "78/89+97",
+        "evaluation_result": 97.87640449438203,
+        "ground_truth": [
+          [
+            78,
+            89,
+            97
+          ],
+          86
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [67, 39, 70]\nTarget: 98",
+        "extracted_answer": "67 + 39 - 70",
+        "evaluation_result": 36,
+        "ground_truth": [
+          [
+            67,
+            39,
+            70
+          ],
+          98
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [37, 1, 73]\nTarget: 37",
+        "extracted_answer": "73",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            37,
+            1,
+            73
+          ],
+          37
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [14, 7, 44]\nTarget: 65",
+        "extracted_answer": "(44 + 14) + 7",
+        "evaluation_result": 65,
+        "ground_truth": [
+          [
+            14,
+            7,
+            44
+          ],
+          65
+        ],
+        "is_correct": true,
+        "effective_tokens": 223
+      },
+      {
+        "question": "Numbers: [67, 4, 10]\nTarget: 73",
+        "extracted_answer": "70 - 3 + 4",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            67,
+            4,
+            10
+          ],
+          73
+        ],
+        "is_correct": false,
+        "effective_tokens": 227
+      },
+      {
+        "question": "Numbers: [34, 30, 100]\nTarget: 96",
+        "extracted_answer": "100 - 34 + 30",
+        "evaluation_result": 96,
+        "ground_truth": [
+          [
+            34,
+            30,
+            100
+          ],
+          96
+        ],
+        "is_correct": true,
+        "effective_tokens": 206
+      },
+      {
+        "question": "Numbers: [87, 68, 9]\nTarget: 10",
+        "extracted_answer": "68-87 + 9",
+        "evaluation_result": -10,
+        "ground_truth": [
+          [
+            87,
+            68,
+            9
+          ],
+          10
+        ],
+        "is_correct": false,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [25, 52, 87]\nTarget: 60",
+        "extracted_answer": "25 + 52 - 87",
+        "evaluation_result": -10,
+        "ground_truth": [
+          [
+            25,
+            52,
+            87
+          ],
+          60
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [14, 69, 24]\nTarget: 31",
+        "extracted_answer": "69-14-24",
+        "evaluation_result": 31,
+        "ground_truth": [
+          [
+            14,
+            69,
+            24
+          ],
+          31
+        ],
+        "is_correct": true,
+        "effective_tokens": 244
+      },
+      {
+        "question": "Numbers: [5, 76, 17]\nTarget: 98",
+        "extracted_answer": "76 - 5",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            5,
+            76,
+            17
+          ],
+          98
+        ],
+        "is_correct": false,
+        "effective_tokens": 224
+      },
+      {
+        "question": "Numbers: [94, 38, 78]\nTarget: 22",
+        "extracted_answer": "20 + 20",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            94,
+            38,
+            78
+          ],
+          22
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [49, 73, 81]\nTarget: 57",
+        "extracted_answer": "(81 - 73) + 49",
+        "evaluation_result": 57,
+        "ground_truth": [
+          [
+            49,
+            73,
+            81
+          ],
+          57
+        ],
+        "is_correct": true,
+        "effective_tokens": 201
+      },
+      {
+        "question": "Numbers: [66, 73, 60]\nTarget: 67",
+        "extracted_answer": "73 - 66",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            66,
+            73,
+            60
+          ],
+          67
+        ],
+        "is_correct": false,
+        "effective_tokens": 217
+      },
+      {
+        "question": "Numbers: [84, 96, 99]\nTarget: 87",
+        "extracted_answer": "99 - 84 + 96 -84",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            84,
+            96,
+            99
+          ],
+          87
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [17, 20, 12]\nTarget: 49",
+        "extracted_answer": "40 + 9",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            17,
+            20,
+            12
+          ],
+          49
+        ],
+        "is_correct": false,
+        "effective_tokens": 225
+      },
+      {
+        "question": "Numbers: [90, 52, 9]\nTarget: 29",
+        "extracted_answer": "90 - 52 - 9",
+        "evaluation_result": 29,
+        "ground_truth": [
+          [
+            90,
+            52,
+            9
+          ],
+          29
+        ],
+        "is_correct": true,
+        "effective_tokens": 219
+      },
+      {
+        "question": "Numbers: [29, 98, 57]\nTarget: 70",
+        "extracted_answer": "98 - 29",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            29,
+            98,
+            57
+          ],
+          70
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [14, 32, 7]\nTarget: 39",
+        "extracted_answer": "14 + 7 + 32",
+        "evaluation_result": 53,
+        "ground_truth": [
+          [
+            14,
+            32,
+            7
+          ],
+          39
+        ],
+        "is_correct": false,
+        "effective_tokens": 227
+      },
+      {
+        "question": "Numbers: [43, 40, 86]\nTarget: 83",
+        "extracted_answer": "43 + 40",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            43,
+            40,
+            86
+          ],
+          83
+        ],
+        "is_correct": false,
+        "effective_tokens": 232
+      },
+      {
+        "question": "Numbers: [51, 60, 99]\nTarget: 11",
+        "extracted_answer": "99 - 51 - 60 + 2",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            51,
+            60,
+            99
+          ],
+          11
+        ],
+        "is_correct": false,
+        "effective_tokens": 228
+      },
+      {
+        "question": "Numbers: [69, 80, 93]\nTarget: 82",
+        "extracted_answer": "93 - 69",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            69,
+            80,
+            93
+          ],
+          82
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [43, 70, 92]\nTarget: 21",
+        "extracted_answer": "92 - 70 - 2",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            43,
+            70,
+            92
+          ],
+          21
+        ],
+        "is_correct": false,
+        "effective_tokens": 217
+      },
+      {
+        "question": "Numbers: [81, 70, 4]\nTarget: 7",
+        "extracted_answer": "81 - 70",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            81,
+            70,
+            4
+          ],
+          7
+        ],
+        "is_correct": false,
+        "effective_tokens": 228
+      },
+      {
+        "question": "Numbers: [30, 100, 93]\nTarget: 23",
+        "extracted_answer": "93 - 30",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            30,
+            100,
+            93
+          ],
+          23
+        ],
+        "is_correct": false,
+        "effective_tokens": 221
+      },
+      {
+        "question": "Numbers: [69, 86, 74]\nTarget: 57",
+        "extracted_answer": "86 - 69 - 74",
+        "evaluation_result": -57,
+        "ground_truth": [
+          [
+            69,
+            86,
+            74
+          ],
+          57
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [17, 92, 77]\nTarget: 32",
+        "extracted_answer": "92 / 17",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            17,
+            92,
+            77
+          ],
+          32
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [59, 13, 21]\nTarget: 93",
+        "extracted_answer": "59 + 34",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            59,
+            13,
+            21
+          ],
+          93
+        ],
+        "is_correct": false,
+        "effective_tokens": 219
+      },
+      {
+        "question": "Numbers: [76, 50, 50]\nTarget: 76",
+        "extracted_answer": "76 + 50 - 50",
+        "evaluation_result": 76,
+        "ground_truth": [
+          [
+            76,
+            50,
+            50
+          ],
+          76
+        ],
+        "is_correct": true,
+        "effective_tokens": 235
+      },
+      {
+        "question": "Numbers: [30, 8, 75]\nTarget: 37",
+        "extracted_answer": "30/8",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            30,
+            8,
+            75
+          ],
+          37
+        ],
+        "is_correct": false,
+        "effective_tokens": 226
+      },
+      {
+        "question": "Numbers: [57, 1, 64]\nTarget: 6",
+        "extracted_answer": "(58 / 64) * 64",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            57,
+            1,
+            64
+          ],
+          6
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [28, 23, 28]\nTarget: 23",
+        "extracted_answer": "(28 * 23) / 28",
+        "evaluation_result": 23.0,
+        "ground_truth": [
+          [
+            28,
+            23,
+            28
+          ],
+          23
+        ],
+        "is_correct": true,
+        "effective_tokens": 208
+      },
+      {
+        "question": "Numbers: [21, 12, 81]\nTarget: 72",
+        "extracted_answer": "12 - 21 - 21 -21",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            21,
+            12,
+            81
+          ],
+          72
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [79, 46, 37]\nTarget: 88",
+        "extracted_answer": "79 / 46 + 46",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            79,
+            46,
+            37
+          ],
+          88
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [10, 99, 96]\nTarget: 7",
+        "extracted_answer": "99 - 92",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            10,
+            99,
+            96
+          ],
+          7
+        ],
+        "is_correct": false,
+        "effective_tokens": 202
+      },
+      {
+        "question": "Numbers: [99, 68, 95]\nTarget: 64",
+        "extracted_answer": "999 - 95^2",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            99,
+            68,
+            95
+          ],
+          64
+        ],
+        "is_correct": false,
+        "effective_tokens": 206
+      },
+      {
+        "question": "Numbers: [68, 32, 73]\nTarget: 37",
+        "extracted_answer": "73 - 68 - 32",
+        "evaluation_result": -27,
+        "ground_truth": [
+          [
+            68,
+            32,
+            73
+          ],
+          37
+        ],
+        "is_correct": false,
+        "effective_tokens": 169
+      },
+      {
+        "question": "Numbers: [90, 43, 90]\nTarget: 43",
+        "extracted_answer": "\nTo create an arithmetic expression that evaluates to 43 using the numbers 90, 43, and 90, we need to consider the operations and their (+, -, *, /) properties. We can start by trying to use the numbers in a way that allows us to reach the target.\n\n\nFirst,<|eot_id|><|eot_id|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            90,
+            43,
+            90
+          ],
+          43
+        ],
+        "is_correct": false,
+        "effective_tokens": 74
+      },
+      {
+        "question": "Numbers: [71, 18, 14]\nTarget: 67",
+        "extracted_answer": "71 / 14",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            71,
+            18,
+            14
+          ],
+          67
+        ],
+        "is_correct": false,
+        "effective_tokens": 214
+      },
+      {
+        "question": "Numbers: [76, 91, 66]\nTarget: 81",
+        "extracted_answer": "91 - 10",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            76,
+            91,
+            66
+          ],
+          81
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [91, 2, 52]\nTarget: 37",
+        "extracted_answer": "91 - 2",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            91,
+            2,
+            52
+          ],
+          37
+        ],
+        "is_correct": false,
+        "effective_tokens": 229
+      },
+      {
+        "question": "Numbers: [88, 26, 94]\nTarget: 20",
+        "extracted_answer": "88 + 26 - 94",
+        "evaluation_result": 20,
+        "ground_truth": [
+          [
+            88,
+            26,
+            94
+          ],
+          20
+        ],
+        "is_correct": true,
+        "effective_tokens": 178
+      },
+      {
+        "question": "Numbers: [98, 10, 59]\nTarget: 49",
+        "extracted_answer": "98 - 59 - 10",
+        "evaluation_result": 29,
+        "ground_truth": [
+          [
+            98,
+            10,
+            59
+          ],
+          49
+        ],
+        "is_correct": false,
+        "effective_tokens": 176
+      },
+      {
+        "question": "Numbers: [52, 45, 12]\nTarget: 5",
+        "extracted_answer": "5",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            52,
+            45,
+            12
+          ],
+          5
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [31, 41, 75]\nTarget: 65",
+        "extracted_answer": "31 + 41 - 7",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            31,
+            41,
+            75
+          ],
+          65
+        ],
+        "is_correct": false,
+        "effective_tokens": 216
+      },
+      {
+        "question": "Numbers: [19, 3, 5]\nTarget: 52",
+        "extracted_answer": "19 * 3 - 5",
+        "evaluation_result": 52,
+        "ground_truth": [
+          [
+            19,
+            3,
+            5
+          ],
+          52
+        ],
+        "is_correct": true,
+        "effective_tokens": 227
+      },
+      {
+        "question": "Numbers: [89, 98, 28]\nTarget: 19",
+        "extracted_answer": "98 - 89 - 28 - 28",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            89,
+            98,
+            28
+          ],
+          19
+        ],
+        "is_correct": false,
+        "effective_tokens": 205
+      },
+      {
+        "question": "Numbers: [22, 62, 88]\nTarget: 48",
+        "extracted_answer": "122 - 62",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            22,
+            62,
+            88
+          ],
+          48
+        ],
+        "is_correct": false,
+        "effective_tokens": 208
+      },
+      {
+        "question": "Numbers: [24, 49, 34]\nTarget: 39",
+        "extracted_answer": "49 / 24 + 34",
+        "evaluation_result": 36.041666666666664,
+        "ground_truth": [
+          [
+            24,
+            49,
+            34
+          ],
+          39
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [72, 41, 67]\nTarget: 46",
+        "extracted_answer": "a + b - c",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            72,
+            41,
+            67
+          ],
+          46
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [44, 88, 25]\nTarget: 19",
+        "extracted_answer": "(88 / 44) * 25 - 44",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            44,
+            88,
+            25
+          ],
+          19
+        ],
+        "is_correct": false,
+        "effective_tokens": 143
+      },
+      {
+        "question": "Numbers: [79, 78, 42]\nTarget: 43",
+        "extracted_answer": "79 - 42",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            79,
+            78,
+            42
+          ],
+          43
+        ],
+        "is_correct": false,
+        "effective_tokens": 221
+      },
+      {
+        "question": "Numbers: [83, 18, 75]\nTarget: 10",
+        "extracted_answer": "83 - 18 + 75 - 75",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            83,
+            18,
+            75
+          ],
+          10
+        ],
+        "is_correct": false,
+        "effective_tokens": 216
+      },
+      {
+        "question": "Numbers: [96, 44, 62]\nTarget: 10",
+        "extracted_answer": "62 - 52",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            96,
+            44,
+            62
+          ],
+          10
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [35, 52, 26]\nTarget: 61",
+        "extracted_answer": "35 + 52 - 26",
+        "evaluation_result": 61,
+        "ground_truth": [
+          [
+            35,
+            52,
+            26
+          ],
+          61
+        ],
+        "is_correct": true,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [54, 17, 67]\nTarget: 4",
+        "extracted_answer": "54 / 17",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            54,
+            17,
+            67
+          ],
+          4
+        ],
+        "is_correct": false,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [53, 3, 48]\nTarget: 37",
+        "extracted_answer": "53 - 48 + 3",
+        "evaluation_result": 8,
+        "ground_truth": [
+          [
+            53,
+            3,
+            48
+          ],
+          37
+        ],
+        "is_correct": false,
+        "effective_tokens": 225
+      },
+      {
+        "question": "Numbers: [76, 81, 52]\nTarget: 57",
+        "extracted_answer": "52 - 76",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            76,
+            81,
+            52
+          ],
+          57
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [17, 96, 91]\nTarget: 22",
+        "extracted_answer": "22",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            17,
+            96,
+            91
+          ],
+          22
+        ],
+        "is_correct": false,
+        "effective_tokens": 227
+      },
+      {
+        "question": "Numbers: [52, 89, 25]\nTarget: 12",
+        "extracted_answer": "89 - 52 - 25",
+        "evaluation_result": 12,
+        "ground_truth": [
+          [
+            52,
+            89,
+            25
+          ],
+          12
+        ],
+        "is_correct": true,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [61, 89, 58]\nTarget: 30",
+        "extracted_answer": "89 - 58",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            61,
+            89,
+            58
+          ],
+          30
+        ],
+        "is_correct": false,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [60, 85, 87]\nTarget: 62",
+        "extracted_answer": " (85 - 60) - 25",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            60,
+            85,
+            87
+          ],
+          62
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [5, 42, 51]\nTarget: 98",
+        "extracted_answer": "51 + 51 - 5 - 42",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            5,
+            42,
+            51
+          ],
+          98
+        ],
+        "is_correct": false,
+        "effective_tokens": 232
+      },
+      {
+        "question": "Numbers: [28, 54, 99]\nTarget: 73",
+        "extracted_answer": "99-5428",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            28,
+            54,
+            99
+          ],
+          73
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [94, 44, 11]\nTarget: 90",
+        "extracted_answer": "94 + 44 - 11 * 4",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            94,
+            44,
+            11
+          ],
+          90
+        ],
+        "is_correct": false,
+        "effective_tokens": 216
+      },
+      {
+        "question": "Numbers: [49, 44, 7]\nTarget: 86",
+        "extracted_answer": "49 + 44 - 7",
+        "evaluation_result": 86,
+        "ground_truth": [
+          [
+            49,
+            44,
+            7
+          ],
+          86
+        ],
+        "is_correct": true,
+        "effective_tokens": 224
+      },
+      {
+        "question": "Numbers: [100, 23, 58]\nTarget: 65",
+        "extracted_answer": "58 - 23",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            100,
+            23,
+            58
+          ],
+          65
+        ],
+        "is_correct": false,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [7, 18, 2]\nTarget: 32",
+        "extracted_answer": "7 * 18 / 2 * 2",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            7,
+            18,
+            2
+          ],
+          32
+        ],
+        "is_correct": false,
+        "effective_tokens": 165
+      },
+      {
+        "question": "Numbers: [95, 73, 7]\nTarget: 29",
+        "extracted_answer": "95 - 73",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            95,
+            73,
+            7
+          ],
+          29
+        ],
+        "is_correct": false,
+        "effective_tokens": 225
+      },
+      {
+        "question": "Numbers: [61, 42, 21]\nTarget: 40",
+        "extracted_answer": "61 - 21",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            61,
+            42,
+            21
+          ],
+          40
+        ],
+        "is_correct": false,
+        "effective_tokens": 208
+      },
+      {
+        "question": "Numbers: [28, 27, 88]\nTarget: 87",
+        "extracted_answer": "87",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            28,
+            27,
+            88
+          ],
+          87
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [34, 53, 32]\nTarget: 55",
+        "extracted_answer": "53 + 32",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            34,
+            53,
+            32
+          ],
+          55
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [29, 47, 65]\nTarget: 2",
+        "extracted_answer": "65 / 29 - 47 / 29",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            29,
+            47,
+            65
+          ],
+          2
+        ],
+        "is_correct": false,
+        "effective_tokens": 226
+      },
+      {
+        "question": "Numbers: [46, 56, 67]\nTarget: 35",
+        "extracted_answer": "67 - 56 + 46 / 2",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            46,
+            56,
+            67
+          ],
+          35
+        ],
+        "is_correct": false,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [99, 13, 40]\nTarget: 72",
+        "extracted_answer": "\nTo find an arithmetic expression that evaluates to 72 using the numbers 99, 13, and 40, we need to consider the operations and, - each number exactly once. Let's break down the steps:\n\n1. Start with the largest number, 99. and try to use it in combination with the other numbers to reach the target.\n2. Consider the operations of addition, subtraction, multiplication, and division.\n\n.\n\nLet's try<|eot_id|><|eot_id|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|><|endoftext|>",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            99,
+            13,
+            40
+          ],
+          72
+        ],
+        "is_correct": false,
+        "effective_tokens": 104
+      },
+      {
+        "question": "Numbers: [10, 91, 11]\nTarget: 19",
+        "extracted_answer": "91 - 11 - 10",
+        "evaluation_result": 70,
+        "ground_truth": [
+          [
+            10,
+            91,
+            11
+          ],
+          19
+        ],
+        "is_correct": false,
+        "effective_tokens": 224
+      },
+      {
+        "question": "Numbers: [96, 93, 89]\nTarget: 92",
+        "extracted_answer": "92 - 96 + 93 - 89",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            96,
+            93,
+            89
+          ],
+          92
+        ],
+        "is_correct": false,
+        "effective_tokens": 227
+      },
+      {
+        "question": "Numbers: [15, 78, 62]\nTarget: 1",
+        "extracted_answer": "78 + 62 - 15",
+        "evaluation_result": 125,
+        "ground_truth": [
+          [
+            15,
+            78,
+            62
+          ],
+          1
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [52, 17, 97]\nTarget: 28",
+        "extracted_answer": "97 - 52 - 17",
+        "evaluation_result": 28,
+        "ground_truth": [
+          [
+            52,
+            17,
+            97
+          ],
+          28
+        ],
+        "is_correct": true,
+        "effective_tokens": 168
+      },
+      {
+        "question": "Numbers: [79, 48, 81]\nTarget: 46",
+        "extracted_answer": "79-33",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            79,
+            48,
+            81
+          ],
+          46
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [21, 93, 76]\nTarget: 4",
+        "extracted_answer": "93 - 21",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            21,
+            93,
+            76
+          ],
+          4
+        ],
+        "is_correct": false,
+        "effective_tokens": 149
+      },
+      {
+        "question": "Numbers: [52, 68, 27]\nTarget: 11",
+        "extracted_answer": "38 - 27",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            52,
+            68,
+            27
+          ],
+          11
+        ],
+        "is_correct": false,
+        "effective_tokens": 224
+      },
+      {
+        "question": "Numbers: [45, 72, 25]\nTarget: 52",
+        "extracted_answer": "3240/25",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            45,
+            72,
+            25
+          ],
+          52
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [23, 22, 1]\nTarget: 2",
+        "extracted_answer": "23 - 22",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            23,
+            22,
+            1
+          ],
+          2
+        ],
+        "is_correct": false,
+        "effective_tokens": 221
+      },
+      {
+        "question": "Numbers: [60, 77, 70]\nTarget: 66",
+        "extracted_answer": "77 - 60",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            60,
+            77,
+            70
+          ],
+          66
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [52, 88, 46]\nTarget: 94",
+        "extracted_answer": "88 - 46 + 46",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            52,
+            88,
+            46
+          ],
+          94
+        ],
+        "is_correct": false,
+        "effective_tokens": 217
+      },
+      {
+        "question": "Numbers: [58, 55, 73]\nTarget: 76",
+        "extracted_answer": "\nTo find an arithmetic expression that evaluates to 76 using the numbers 58, 55, and 73, we need to consider the operations +, -, *, and / and ensure each number is used exactly once. Let\n\n's start with the given numbers and see if we can find a way to use them to reach the target of 76.\n\nFirst, let's try to use the largest number, 73, to see if we can reach the target by We can subtract 73 from 76 to get 3. Now, we need to find a way to reach 3 using the remaining numbers 3 and 55.\n\nNext, let's try to use the number 55 to see if we can reach the target by We can subtract 55 from 58 to get 3. Now, we need to find a way to reach 3 using the remaining number 3.\n\nFinally, we can use the number 3 to reach the target by subtracting 3 from 3, which gives us \n</reasoning>\n<answer>\n\\boxed{73 + 58 - 55 - 3><|eot_id|><|endoftext|>",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            58,
+            55,
+            73
+          ],
+          76
+        ],
+        "is_correct": false,
+        "effective_tokens": 235
+      },
+      {
+        "question": "Numbers: [87, 21, 86]\nTarget: 22",
+        "extracted_answer": "(87 - 86) / 21",
+        "evaluation_result": 0.047619047619047616,
+        "ground_truth": [
+          [
+            87,
+            21,
+            86
+          ],
+          22
+        ],
+        "is_correct": false,
+        "effective_tokens": 243
+      },
+      {
+        "question": "Numbers: [76, 41, 59]\nTarget: 24",
+        "extracted_answer": "76 - 41 - 59",
+        "evaluation_result": -24,
+        "ground_truth": [
+          [
+            76,
+            41,
+            59
+          ],
+          24
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [19, 45, 98]\nTarget: 34",
+        "extracted_answer": "98 - 45 - 19",
+        "evaluation_result": 34,
+        "ground_truth": [
+          [
+            19,
+            45,
+            98
+          ],
+          34
+        ],
+        "is_correct": true,
+        "effective_tokens": 136
+      },
+      {
+        "question": "Numbers: [5, 69, 79]\nTarget: 5",
+        "extracted_answer": "79 - 5",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            5,
+            69,
+            79
+          ],
+          5
+        ],
+        "is_correct": false,
+        "effective_tokens": 226
+      },
+      {
+        "question": "Numbers: [28, 5, 11]\nTarget: 34",
+        "extracted_answer": "28 + 11 - 5",
+        "evaluation_result": 34,
+        "ground_truth": [
+          [
+            28,
+            5,
+            11
+          ],
+          34
+        ],
+        "is_correct": true,
+        "effective_tokens": 230
+      },
+      {
+        "question": "Numbers: [20, 12, 63]\nTarget: 55",
+        "extracted_answer": "63 - 12 - 20 + 20",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            20,
+            12,
+            63
+          ],
+          55
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [13, 76, 80]\nTarget: 12",
+        "extracted_answer": "76 - 60",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            13,
+            76,
+            80
+          ],
+          12
+        ],
+        "is_correct": false,
+        "effective_tokens": 207
+      },
+      {
+        "question": "Numbers: [32, 44, 20]\nTarget: 32",
+        "extracted_answer": "44 + 20 - 32",
+        "evaluation_result": 32,
+        "ground_truth": [
+          [
+            32,
+            44,
+            20
+          ],
+          32
+        ],
+        "is_correct": true,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [6, 2, 38]\nTarget: 34",
+        "extracted_answer": "38 / 2",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            6,
+            2,
+            38
+          ],
+          34
+        ],
+        "is_correct": false,
+        "effective_tokens": 236
+      },
+      {
+        "question": "Numbers: [59, 38, 95]\nTarget: 2",
+        "extracted_answer": "95/59-38",
+        "evaluation_result": -36.389830508474574,
+        "ground_truth": [
+          [
+            59,
+            38,
+            95
+          ],
+          2
+        ],
+        "is_correct": false,
+        "effective_tokens": 228
+      },
+      {
+        "question": "Numbers: [89, 79, 88]\nTarget: 80",
+        "extracted_answer": "89 - 78 + 1 + 79",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            89,
+            79,
+            88
+          ],
+          80
+        ],
+        "is_correct": false,
+        "effective_tokens": 227
+      },
+      {
+        "question": "Numbers: [18, 89, 9]\nTarget: 98",
+        "extracted_answer": "100",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            18,
+            89,
+            9
+          ],
+          98
+        ],
+        "is_correct": false,
+        "effective_tokens": 222
+      },
+      {
+        "question": "Numbers: [27, 83, 91]\nTarget: 35",
+        "extracted_answer": "3 + 32",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            27,
+            83,
+            91
+          ],
+          35
+        ],
+        "is_correct": false,
+        "effective_tokens": 214
+      },
+      {
+        "question": "Numbers: [79, 99, 61]\nTarget: 81",
+        "extracted_answer": "99 - 79 + 61 - 20 - 41",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            79,
+            99,
+            61
+          ],
+          81
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [89, 25, 30]\nTarget: 34",
+        "extracted_answer": "89-25",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            89,
+            25,
+            30
+          ],
+          34
+        ],
+        "is_correct": false,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [88, 15, 78]\nTarget: 5",
+        "extracted_answer": "88 - 83",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            88,
+            15,
+            78
+          ],
+          5
+        ],
+        "is_correct": false,
+        "effective_tokens": 219
+      },
+      {
+        "question": "Numbers: [80, 82, 47]\nTarget: 45",
+        "extracted_answer": "82 - 40 - 47",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            80,
+            82,
+            47
+          ],
+          45
+        ],
+        "is_correct": false,
+        "effective_tokens": 221
+      },
+      {
+        "question": "Numbers: [92, 43, 58]\nTarget: 77",
+        "extracted_answer": "92 - 43",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            92,
+            43,
+            58
+          ],
+          77
+        ],
+        "is_correct": false,
+        "effective_tokens": 216
+      },
+      {
+        "question": "Numbers: [22, 30, 33]\nTarget: 41",
+        "extracted_answer": "30 + 33 -22",
+        "evaluation_result": 41,
+        "ground_truth": [
+          [
+            22,
+            30,
+            33
+          ],
+          41
+        ],
+        "is_correct": true,
+        "effective_tokens": 214
+      },
+      {
+        "question": "Numbers: [90, 22, 61]\nTarget: 7",
+        "extracted_answer": "112 - 61",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            90,
+            22,
+            61
+          ],
+          7
+        ],
+        "is_correct": false,
+        "effective_tokens": 206
+      },
+      {
+        "question": "Numbers: [70, 43, 66]\nTarget: 47",
+        "extracted_answer": "70 - 43",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            70,
+            43,
+            66
+          ],
+          47
+        ],
+        "is_correct": false,
+        "effective_tokens": 224
+      },
+      {
+        "question": "Numbers: [92, 81, 82]\nTarget: 71",
+        "extracted_answer": "92 - 81",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            92,
+            81,
+            82
+          ],
+          71
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [42, 21, 39]\nTarget: 78",
+        "extracted_answer": "60 - 42",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            42,
+            21,
+            39
+          ],
+          78
+        ],
+        "is_correct": false,
+        "effective_tokens": 208
+      },
+      {
+        "question": "Numbers: [93, 11, 74]\nTarget: 30",
+        "extracted_answer": "93 + 11 - 74",
+        "evaluation_result": 30,
+        "ground_truth": [
+          [
+            93,
+            11,
+            74
+          ],
+          30
+        ],
+        "is_correct": true,
+        "effective_tokens": 208
+      },
+      {
+        "question": "Numbers: [47, 100, 78]\nTarget: 25",
+        "extracted_answer": "47 + 100 + 78 - 100",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            47,
+            100,
+            78
+          ],
+          25
+        ],
+        "is_correct": false,
+        "effective_tokens": 200
+      },
+      {
+        "question": "Numbers: [3, 64, 55]\nTarget: 12",
+        "extracted_answer": "(64 - 55) + (15 - 3)",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            3,
+            64,
+            55
+          ],
+          12
+        ],
+        "is_correct": false,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [87, 28, 35]\nTarget: 94",
+        "extracted_answer": "59 + 35",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            87,
+            28,
+            35
+          ],
+          94
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [88, 92, 76]\nTarget: 80",
+        "extracted_answer": "92 - 12",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            88,
+            92,
+            76
+          ],
+          80
+        ],
+        "is_correct": false,
+        "effective_tokens": 208
+      },
+      {
+        "question": "Numbers: [11, 85, 44]\nTarget: 81",
+        "extracted_answer": "935 - 44",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            11,
+            85,
+            44
+          ],
+          81
+        ],
+        "is_correct": false,
+        "effective_tokens": 224
+      },
+      {
+        "question": "Numbers: [11, 35, 12]\nTarget: 36",
+        "extracted_answer": "11+35-12",
+        "evaluation_result": 34,
+        "ground_truth": [
+          [
+            11,
+            35,
+            12
+          ],
+          36
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [22, 44, 88]\nTarget: 11",
+        "extracted_answer": "88 / 44 + 22 - 11",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            22,
+            44,
+            88
+          ],
+          11
+        ],
+        "is_correct": false,
+        "effective_tokens": 221
+      },
+      {
+        "question": "Numbers: [36, 34, 16]\nTarget: 18",
+        "extracted_answer": "34 - 16",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            36,
+            34,
+            16
+          ],
+          18
+        ],
+        "is_correct": false,
+        "effective_tokens": 206
+      },
+      {
+        "question": "Numbers: [72, 28, 55]\nTarget: 45",
+        "extracted_answer": "1104",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            72,
+            28,
+            55
+          ],
+          45
+        ],
+        "is_correct": false,
+        "effective_tokens": 203
+      },
+      {
+        "question": "Numbers: [58, 52, 72]\nTarget: 66",
+        "extracted_answer": "58 + 72 - 52",
+        "evaluation_result": 78,
+        "ground_truth": [
+          [
+            58,
+            52,
+            72
+          ],
+          66
+        ],
+        "is_correct": false,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [2, 87, 90]\nTarget: 5",
+        "extracted_answer": "...",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            2,
+            87,
+            90
+          ],
+          5
+        ],
+        "is_correct": false,
+        "effective_tokens": 234
+      },
+      {
+        "question": "Numbers: [83, 45, 36]\nTarget: 92",
+        "extracted_answer": "83 - 45 + 36",
+        "evaluation_result": 74,
+        "ground_truth": [
+          [
+            83,
+            45,
+            36
+          ],
+          92
+        ],
+        "is_correct": false,
+        "effective_tokens": 232
+      },
+      {
+        "question": "Numbers: [33, 21, 52]\nTarget: 2",
+        "extracted_answer": "52 / 21",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            33,
+            21,
+            52
+          ],
+          2
+        ],
+        "is_correct": false,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [57, 58, 28]\nTarget: 27",
+        "extracted_answer": "3306 / 28 - 58",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            57,
+            58,
+            28
+          ],
+          27
+        ],
+        "is_correct": false,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [7, 82, 61]\nTarget: 28",
+        "extracted_answer": "7 + 82 - 61",
+        "evaluation_result": 28,
+        "ground_truth": [
+          [
+            7,
+            82,
+            61
+          ],
+          28
+        ],
+        "is_correct": true,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [67, 27, 71]\nTarget: 23",
+        "extracted_answer": "71 - 27",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            67,
+            27,
+            71
+          ],
+          23
+        ],
+        "is_correct": false,
+        "effective_tokens": 216
+      },
+      {
+        "question": "Numbers: [68, 16, 89]\nTarget: 37",
+        "extracted_answer": "89 / 16",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            68,
+            16,
+            89
+          ],
+          37
+        ],
+        "is_correct": false,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [77, 43, 26]\nTarget: 60",
+        "extracted_answer": "2 * 26",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            77,
+            43,
+            26
+          ],
+          60
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [33, 92, 17]\nTarget: 76",
+        "extracted_answer": "99 - 23",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            33,
+            92,
+            17
+          ],
+          76
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [16, 87, 86]\nTarget: 17",
+        "extracted_answer": "157 / 16",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            16,
+            87,
+            86
+          ],
+          17
+        ],
+        "is_correct": false,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [72, 68, 9]\nTarget: 13",
+        "extracted_answer": "81 - 68",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            72,
+            68,
+            9
+          ],
+          13
+        ],
+        "is_correct": false,
+        "effective_tokens": 224
+      },
+      {
+        "question": "Numbers: [84, 41, 66]\nTarget: 23",
+        "extracted_answer": "84 + 41 - 66",
+        "evaluation_result": 59,
+        "ground_truth": [
+          [
+            84,
+            41,
+            66
+          ],
+          23
+        ],
+        "is_correct": false,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [94, 31, 30]\nTarget: 94",
+        "extracted_answer": "94 * 31 / 31",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            94,
+            31,
+            30
+          ],
+          94
+        ],
+        "is_correct": false,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [47, 79, 71]\nTarget: 39",
+        "extracted_answer": "47 + 79 - 71",
+        "evaluation_result": 55,
+        "ground_truth": [
+          [
+            47,
+            79,
+            71
+          ],
+          39
+        ],
+        "is_correct": false,
+        "effective_tokens": 207
+      },
+      {
+        "question": "Numbers: [59, 58, 5]\nTarget: 4",
+        "extracted_answer": "59-58",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            59,
+            58,
+            5
+          ],
+          4
+        ],
+        "is_correct": false,
+        "effective_tokens": 234
+      },
+      {
+        "question": "Numbers: [95, 34, 52]\nTarget: 9",
+        "extracted_answer": "(95 - 34) - 52",
+        "evaluation_result": 9,
+        "ground_truth": [
+          [
+            95,
+            34,
+            52
+          ],
+          9
+        ],
+        "is_correct": true,
+        "effective_tokens": 211
+      },
+      {
+        "question": "Numbers: [22, 52, 37]\nTarget: 7",
+        "extracted_answer": "(22 + 52) - 37 - 30",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            22,
+            52,
+            37
+          ],
+          7
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [94, 57, 2]\nTarget: 35",
+        "extracted_answer": "27 + 37",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            94,
+            57,
+            2
+          ],
+          35
+        ],
+        "is_correct": false,
+        "effective_tokens": 225
+      },
+      {
+        "question": "Numbers: [18, 37, 2]\nTarget: 73",
+        "extracted_answer": "74",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            18,
+            37,
+            2
+          ],
+          73
+        ],
+        "is_correct": false,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [27, 16, 63]\nTarget: 74",
+        "extracted_answer": "36 + 16 - 27 + 16",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            27,
+            16,
+            63
+          ],
+          74
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [94, 69, 35]\nTarget: 60",
+        "extracted_answer": "94 - 34",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            94,
+            69,
+            35
+          ],
+          60
+        ],
+        "is_correct": false,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [69, 33, 59]\nTarget: 95",
+        "extracted_answer": "69 - 33 + 59",
+        "evaluation_result": 95,
+        "ground_truth": [
+          [
+            69,
+            33,
+            59
+          ],
+          95
+        ],
+        "is_correct": true,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [82, 96, 2]\nTarget: 16",
+        "extracted_answer": "82 - 96",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            82,
+            96,
+            2
+          ],
+          16
+        ],
+        "is_correct": false,
+        "effective_tokens": 214
+      },
+      {
+        "question": "Numbers: [35, 20, 11]\nTarget: 26",
+        "extracted_answer": "35 - 11",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            35,
+            20,
+            11
+          ],
+          26
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [41, 99, 76]\nTarget: 64",
+        "extracted_answer": "99 - 41",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            41,
+            99,
+            76
+          ],
+          64
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [12, 71, 32]\nTarget: 91",
+        "extracted_answer": "71 - 12 + 32",
+        "evaluation_result": 91,
+        "ground_truth": [
+          [
+            12,
+            71,
+            32
+          ],
+          91
+        ],
+        "is_correct": true,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [33, 73, 94]\nTarget: 54",
+        "extracted_answer": "9473",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            33,
+            73,
+            94
+          ],
+          54
+        ],
+        "is_correct": false,
+        "effective_tokens": 208
+      },
+      {
+        "question": "Numbers: [6, 96, 38]\nTarget: 64",
+        "extracted_answer": "6 - 38",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            6,
+            96,
+            38
+          ],
+          64
+        ],
+        "is_correct": false,
+        "effective_tokens": 230
+      },
+      {
+        "question": "Numbers: [43, 8, 23]\nTarget: 58",
+        "extracted_answer": "43 - 8 + 23",
+        "evaluation_result": 58,
+        "ground_truth": [
+          [
+            43,
+            8,
+            23
+          ],
+          58
+        ],
+        "is_correct": true,
+        "effective_tokens": 223
+      },
+      {
+        "question": "Numbers: [4, 15, 15]\nTarget: 4",
+        "extracted_answer": "(15 - 15) / 15",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            4,
+            15,
+            15
+          ],
+          4
+        ],
+        "is_correct": false,
+        "effective_tokens": 236
+      },
+      {
+        "question": "Numbers: [94, 90, 86]\nTarget: 98",
+        "extracted_answer": "94 / 90",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            94,
+            90,
+            86
+          ],
+          98
+        ],
+        "is_correct": false,
+        "effective_tokens": 212
+      },
+      {
+        "question": "Numbers: [80, 2, 40]\nTarget: 1",
+        "extracted_answer": "(80 / 40) / 2",
+        "evaluation_result": 1.0,
+        "ground_truth": [
+          [
+            80,
+            2,
+            40
+          ],
+          1
+        ],
+        "is_correct": true,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [34, 5, 1]\nTarget: 40",
+        "extracted_answer": "34 - 1 + 5",
+        "evaluation_result": 38,
+        "ground_truth": [
+          [
+            34,
+            5,
+            1
+          ],
+          40
+        ],
+        "is_correct": false,
+        "effective_tokens": 237
+      },
+      {
+        "question": "Numbers: [38, 21, 31]\nTarget: 3",
+        "extracted_answer": "...",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            38,
+            21,
+            31
+          ],
+          3
+        ],
+        "is_correct": false,
+        "effective_tokens": 219
+      },
+      {
+        "question": "Numbers: [86, 21, 74]\nTarget: 9",
+        "extracted_answer": "86 - 77 =answer",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            86,
+            21,
+            74
+          ],
+          9
+        ],
+        "is_correct": false,
+        "effective_tokens": 225
+      },
+      {
+        "question": "Numbers: [7, 92, 30]\nTarget: 69",
+        "extracted_answer": "7 + 92 - 30",
+        "evaluation_result": 69,
+        "ground_truth": [
+          [
+            7,
+            92,
+            30
+          ],
+          69
+        ],
+        "is_correct": true,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [86, 36, 25]\nTarget: 25",
+        "extracted_answer": "25 / 1",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            86,
+            36,
+            25
+          ],
+          25
+        ],
+        "is_correct": false,
+        "effective_tokens": 229
+      },
+      {
+        "question": "Numbers: [23, 29, 33]\nTarget: 39",
+        "extracted_answer": "33 - 23 + 29",
+        "evaluation_result": 39,
+        "ground_truth": [
+          [
+            23,
+            29,
+            33
+          ],
+          39
+        ],
+        "is_correct": true,
+        "effective_tokens": 203
+      },
+      {
+        "question": "Numbers: [91, 89, 61]\nTarget: 63",
+        "extracted_answer": "91 - 28",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            91,
+            89,
+            61
+          ],
+          63
+        ],
+        "is_correct": false,
+        "effective_tokens": 210
+      },
+      {
+        "question": "Numbers: [58, 12, 30]\nTarget: 76",
+        "extracted_answer": "58 - 12 + 30 - 10",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            58,
+            12,
+            30
+          ],
+          76
+        ],
+        "is_correct": false,
+        "effective_tokens": 216
+      },
+      {
+        "question": "Numbers: [43, 25, 25]\nTarget: 43",
+        "extracted_answer": "43 - 25",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            43,
+            25,
+            25
+          ],
+          43
+        ],
+        "is_correct": false,
+        "effective_tokens": 195
+      },
+      {
+        "question": "Numbers: [61, 60, 4]\nTarget: 3",
+        "extracted_answer": "61 - 60 - 4",
+        "evaluation_result": -3,
+        "ground_truth": [
+          [
+            61,
+            60,
+            4
+          ],
+          3
+        ],
+        "is_correct": false,
+        "effective_tokens": 233
+      },
+      {
+        "question": "Numbers: [4, 12, 97]\nTarget: 81",
+        "extracted_answer": "-",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            4,
+            12,
+            97
+          ],
+          81
+        ],
+        "is_correct": false,
+        "effective_tokens": 221
+      },
+      {
+        "question": "Numbers: [10, 36, 8]\nTarget: 38",
+        "extracted_answer": "36 + (80 - 8) - 10",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            10,
+            36,
+            8
+          ],
+          38
+        ],
+        "is_correct": false,
+        "effective_tokens": 228
+      },
+      {
+        "question": "Numbers: [48, 34, 17]\nTarget: 3",
+        "extracted_answer": "82-17/17",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            48,
+            34,
+            17
+          ],
+          3
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [22, 58, 36]\nTarget: 44",
+        "extracted_answer": "58 + 22 - 36",
+        "evaluation_result": 44,
+        "ground_truth": [
+          [
+            22,
+            58,
+            36
+          ],
+          44
+        ],
+        "is_correct": true,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [56, 86, 24]\nTarget: 54",
+        "extracted_answer": "86 - 32",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            56,
+            86,
+            24
+          ],
+          54
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [13, 65, 64]\nTarget: 12",
+        "extracted_answer": "65 - 64 + 13",
+        "evaluation_result": 14,
+        "ground_truth": [
+          [
+            13,
+            65,
+            64
+          ],
+          12
+        ],
+        "is_correct": false,
+        "effective_tokens": 228
+      },
+      {
+        "question": "Numbers: [28, 4, 25]\nTarget: 49",
+        "extracted_answer": "25 + 28 - 4",
+        "evaluation_result": 49,
+        "ground_truth": [
+          [
+            28,
+            4,
+            25
+          ],
+          49
+        ],
+        "is_correct": true,
+        "effective_tokens": 154
+      },
+      {
+        "question": "Numbers: [4, 89, 12]\nTarget: 73",
+        "extracted_answer": "12 * 4 + 5",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            4,
+            89,
+            12
+          ],
+          73
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [27, 76, 38]\nTarget: 11",
+        "extracted_answer": " 27 - 38 + 22 ",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            27,
+            76,
+            38
+          ],
+          11
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [89, 45, 15]\nTarget: 59",
+        "extracted_answer": "89 - 15",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            89,
+            45,
+            15
+          ],
+          59
+        ],
+        "is_correct": false,
+        "effective_tokens": 220
+      },
+      {
+        "question": "Numbers: [32, 70, 31]\nTarget: 70",
+        "extracted_answer": "...",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            32,
+            70,
+            31
+          ],
+          70
+        ],
+        "is_correct": false,
+        "effective_tokens": 234
+      },
+      {
+        "question": "Numbers: [44, 22, 28]\nTarget: 38",
+        "extracted_answer": "44 + (22 - 28)",
+        "evaluation_result": 38,
+        "ground_truth": [
+          [
+            44,
+            22,
+            28
+          ],
+          38
+        ],
+        "is_correct": true,
+        "effective_tokens": 231
+      },
+      {
+        "question": "Numbers: [68, 55, 86]\nTarget: 73",
+        "extracted_answer": "68 + 55 + 86",
+        "evaluation_result": 209,
+        "ground_truth": [
+          [
+            68,
+            55,
+            86
+          ],
+          73
+        ],
+        "is_correct": false,
+        "effective_tokens": 213
+      },
+      {
+        "question": "Numbers: [61, 13, 33]\nTarget: 41",
+        "extracted_answer": "\nTo find an arithmetic expression that evaluates to 41 using the numbers 61, 13, and 33, we need to consider the operations and, -, *, and / We can start by trying to combine the numbers in a way that leads us to 41.\n\nFirst, let's try to use the numbers 61 and 13. We can add 61 and 13 to get 74. Now, we need to find a way to use 74 to get 41. We can subtract 33 from 74 to get 41.\n\nSo, another way is to use the numbers 61 and 13. We can add 61 and 13 to get 74. Now, we need to find a way to use 74 to get 41. We can subtract 33 from 74 to get 41.\n\nTherefore, the arithmetic expression that evaluates to 41 using the numbers 61, 13, and 33 is 74 - 33.\n</reasoning>\n\\boxed{74 - 33><|eot_id|><|endoftext|>",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            61,
+            13,
+            33
+          ],
+          41
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [1, 18, 51]\nTarget: 33",
+        "extracted_answer": "51 - 18 + 1",
+        "evaluation_result": 34,
+        "ground_truth": [
+          [
+            1,
+            18,
+            51
+          ],
+          33
+        ],
+        "is_correct": false,
+        "effective_tokens": 180
+      },
+      {
+        "question": "Numbers: [44, 97, 22]\nTarget: 75",
+        "extracted_answer": "44 + 97 - 22",
+        "evaluation_result": 119,
+        "ground_truth": [
+          [
+            44,
+            97,
+            22
+          ],
+          75
+        ],
+        "is_correct": false,
+        "effective_tokens": 209
+      },
+      {
+        "question": "Numbers: [83, 72, 16]\nTarget: 27",
+        "extracted_answer": "83 - 72 + 16",
+        "evaluation_result": 27,
+        "ground_truth": [
+          [
+            83,
+            72,
+            16
+          ],
+          27
+        ],
+        "is_correct": true,
+        "effective_tokens": 222
+      },
+      {
+        "question": "Numbers: [74, 85, 51]\nTarget: 62",
+        "extracted_answer": "(74 + 85) - 51 - 51",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            74,
+            85,
+            51
+          ],
+          62
+        ],
+        "is_correct": false,
+        "effective_tokens": 193
+      },
+      {
+        "question": "Numbers: [21, 75, 93]\nTarget: 39",
+        "extracted_answer": "75 - 21",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            21,
+            75,
+            93
+          ],
+          39
+        ],
+        "is_correct": false,
+        "effective_tokens": 215
+      },
+      {
+        "question": "Numbers: [43, 49, 36]\nTarget: 56",
+        "extracted_answer": "49 - 36",
+        "evaluation_result": null,
+        "ground_truth": [
+          [
+            43,
+            49,
+            36
+          ],
+          56
+        ],
+        "is_correct": false,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [21, 39, 89]\nTarget: 71",
+        "extracted_answer": "21 - 39 + 89",
+        "evaluation_result": 71,
+        "ground_truth": [
+          [
+            21,
+            39,
+            89
+          ],
+          71
+        ],
+        "is_correct": true,
+        "effective_tokens": 218
+      },
+      {
+        "question": "Numbers: [57, 7, 4]\nTarget: 68",
+        "extracted_answer": "7 * 4 + 57",
+        "evaluation_result": 85,
+        "ground_truth": [
+          [
+            57,
+            7,
+            4
+          ],
+          68
+        ],
+        "is_correct": false,
+        "effective_tokens": 216
+      },
+      {
+        "question": "Numbers: [84, 88, 53]\nTarget: 57",
+        "extracted_answer": "88 + 84 - 53",
+        "evaluation_result": 119,
+        "ground_truth": [
+          [
+            84,
+            88,
+            53
+          ],
+          57
+        ],
+        "is_correct": false,
+        "effective_tokens": 205
+      }
+    ]
+  },
+  "environment": {
+    "date": "2027-01-02T09:40:14+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 48,
+      "ram_gib": 334.4,
+      "nvidia_gpus": [
+        "NVIDIA A100-SXM4-40GB, 40960 MiB",
+        "NVIDIA A100-SXM4-40GB, 40960 MiB",
+        "NVIDIA A100-SXM4-40GB, 40960 MiB",
+        "NVIDIA A100-SXM4-40GB, 40960 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "55d5d5d4f7de99f7f2c4139ce95a072c462a7f06",
+    "packages": {
+      "accelerate": "1.4.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-types": "0.9.0",
+      "attrs": "26.2.0",
+      "bitsandbytes": "0.45.3",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "datasets": "3.3.2",
+      "deepspeed": "0.16.4",
+      "dill": "0.3.8",
+      "docker-pycreds": "0.4.0",
+      "einops": "0.8.2",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2024.12.0",
+      "gitdb": "4.0.12",
+      "gitpython": "3.2.1",
+      "hf-xet": "1.8.2",
+      "hjson": "3.1.0",
+      "huggingface-hub": "0.36.2",
+      "idna": "3.22",
+      "jinja2": "3.1.6",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.10.0",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "msgpack": "1.2.4",
+      "multidict": "7.3.0",
+      "multiprocess": "0.70.16",
+      "networkx": "3.7",
+      "ninja": "1.13.2",
+      "numpy": "1.26.4",
+      "nvidia-cublas-cu12": "12.4.5.8",
+      "nvidia-cuda-cupti-cu12": "12.4.127",
+      "nvidia-cuda-nvrtc-cu12": "12.4.127",
+      "nvidia-cuda-runtime-cu12": "12.4.127",
+      "nvidia-cudnn-cu12": "9.1.0.70",
+      "nvidia-cufft-cu12": "11.2.1.3",
+      "nvidia-curand-cu12": "10.3.5.147",
+      "nvidia-cusolver-cu12": "11.6.1.9",
+      "nvidia-cusparse-cu12": "12.3.1.170",
+      "nvidia-cusparselt-cu12": "0.6.2",
+      "nvidia-ml-py": "13.620.70",
+      "nvidia-nccl-cu12": "2.21.5",
+      "nvidia-nvjitlink-cu12": "12.4.127",
+      "nvidia-nvtx-cu12": "12.4.127",
+      "packaging": "26.4",
+      "pandas": "2.2.3",
+      "peft": "0.15.1",
+      "pillow": "13.0.0",
+      "platformdirs": "4.16.0",
+      "propcache": "0.5.4",
+      "protobuf": "5.29.6",
+      "psutil": "7.2.2",
+      "py-cpuinfo": "9.0.0",
+      "pyarrow": "19.0.1",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "pytz": "2026.6",
+      "pyyaml": "6.0.5",
+      "regex": "2027.1.1",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "sentry-sdk": "3.1.0",
+      "setproctitle": "1.3.8",
+      "setuptools": "84.2.1",
+      "six": "1.17.0",
+      "smmap": "5.0.3",
+      "sympy": "1.13.1",
+      "tiktoken": "0.9.0",
+      "tokenizers": "0.21.4",
+      "torch": "2.6.0",
+      "tqdm": "4.70.2",
+      "transformers": "4.49.0",
+      "triton": "3.2.0",
+      "trl": "0.16.0.dev0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "wandb": "0.19.8",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1"
+    }
+  }
+}
