@@ -26,6 +26,11 @@ MODULES = [
     "step7",
     "step8",
     "step9",
+    "linear",
+    "experts",
+    "own_sae",
+    "step10",
+    "step11",
 ]
 
 
