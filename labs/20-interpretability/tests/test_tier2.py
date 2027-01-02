@@ -100,7 +100,7 @@ def test_router_recorder_logs_every_layer_and_leaves_the_model_alone(tiny_moe):
     assert rec["logits"].shape == (10, 3, 8)
     assert rec["experts"].shape == (10, 3, 2)
     assert rec["inputs"][1].shape == (10, 32)
-    assert ex.topk_agreement(rec["logits"], rec["experts"]) == 1.0
+    assert ex.topk_check(rec["logits"], rec["experts"])["consistent"] == 1.0
     # The logged logits are the router's own: its weight times its input.
     gate = ex.routers(tiny_moe)[1]
     expect = rec["inputs"][1].float() @ gate.weight.detach().T
@@ -109,6 +109,15 @@ def test_router_recorder_logs_every_layer_and_leaves_the_model_alone(tiny_moe):
     with torch.no_grad():
         tiny_moe(ids)
     assert len(log["logits"][0]) == 1
+
+
+def test_topk_check_accepts_a_tie_and_rejects_a_wrong_choice():
+    ex = load("experts")
+    logits = torch.tensor([[[3.0, 1.0, 1.0, 0.0]]])
+    tie = ex.topk_check(logits, torch.tensor([[[0, 2]]]))
+    assert tie["consistent"] == 1.0 and tie["tie_at_k"] == 1.0
+    wrong = ex.topk_check(logits, torch.tensor([[[0, 3]]]))
+    assert wrong["consistent"] == 0.0 and wrong["same_set"] == 0.0
 
 
 def test_expert_mask_has_one_per_chosen_expert():

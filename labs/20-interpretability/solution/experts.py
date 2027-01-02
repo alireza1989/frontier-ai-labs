@@ -106,13 +106,27 @@ def expert_mask(experts: torch.Tensor, n_experts: int) -> torch.Tensor:
     # END SOLUTION
 
 
-def topk_agreement(logits: torch.Tensor, experts: torch.Tensor) -> float:
-    """The share of (token, layer) pairs where the k largest logits are exactly the experts
-    the router chose. The router takes the top k of softmax(logits), the same order, so this
-    is 1 unless two logits tie at the k-th place (or float16 storage rounds two together)."""
-    k = experts.shape[-1]
-    top = logits.float().topk(k, dim=-1).indices.sort(-1).values
-    return float((top == experts.long().sort(-1).values).all(-1).float().mean())
+def topk_check(logits: torch.Tensor, experts: torch.Tensor) -> dict:
+    """Whether the recorded experts are a top-k set of the recorded logits, per (token, layer).
+
+    The router takes the top k of softmax(logits), which has the same order as the logits. In
+    bf16 two logits often tie exactly at the k-th place, and then either expert is a correct
+    choice, so the test is that no unchosen expert has a strictly larger logit than a chosen
+    one. Returns the share of (token, layer) pairs that pass it ("consistent", which should be
+    1), the share where torch.topk picks exactly the same set ("same_set") and the share with a
+    tie at the k-th place ("tie_at_k").
+    """
+    lg, ch = logits.float(), experts.long()
+    k = ch.shape[-1]
+    chosen_min = lg.gather(-1, ch).min(-1).values
+    taken = torch.zeros_like(lg, dtype=torch.bool).scatter_(-1, ch, True)
+    other_max = lg.masked_fill(taken, float("-inf")).max(-1).values
+    top = lg.topk(k, dim=-1).indices.sort(-1).values
+    return {
+        "consistent": float((chosen_min >= other_max).float().mean()),
+        "same_set": float((top == ch.sort(-1).values).all(-1).float().mean()),
+        "tie_at_k": float((chosen_min == other_max).float().mean()),
+    }
 
 
 class NgramBaseline:

@@ -166,7 +166,7 @@ def main() -> int:
     distinct = bool((sorted_ids[..., 1:] != sorted_ids[..., :-1]).all())
     logged = tuple(chosen.shape) == (n_tokens, n_layers, k) and distinct
     logged = logged and int(ids.min()) >= 0 and int(ids.max()) < n_experts
-    agreement = ex.topk_agreement(logits, chosen)
+    topk = ex.topk_check(logits, chosen)
     per_domain = {d: int(windows[i].size) for i, d in enumerate(names)}
 
     # Labels and the split by window. Tokens are ordered domain, window, position.
@@ -192,6 +192,10 @@ def main() -> int:
     bi = ex.NgramBaseline(2, n_dom).fit(win["train"], win_label["train"])
     share = ex.token_domain_share(uni, win["test"])
     ambiguous = share < 0.5
+    # Where in its window each test token sits: at position 0 the model has seen only the token.
+    position = np.tile(np.arange(WINDOW), len(win["test"]))
+    edges = [0, 1, 4, 16, 64, WINDOW]
+    buckets = [(a, b) for a, b in zip(edges, edges[1:], strict=False) if a < b]
     print(f"Ambiguous test tokens (no domain holds most of the token): {ambiguous.mean():.1%}")
 
     def result(name, pred, extra=None):
@@ -203,6 +207,15 @@ def main() -> int:
             "accuracy": correct / len(y_test),
             "wilson_95": wilson(correct, len(y_test)),
             "accuracy_on_ambiguous_tokens": amb,
+            "accuracy_by_position": {
+                f"{a}-{b - 1}": float(
+                    (
+                        pred[(position >= a) & (position < b)]
+                        == y_test[(position >= a) & (position < b)]
+                    ).mean()
+                )
+                for a, b in buckets
+            },  # fmt: skip
             **(extra or {}),
         }
 
@@ -278,7 +291,7 @@ def main() -> int:
     checks = {
         "every_token_logged_k_distinct_experts_per_layer": logged,
         "equal_tokens_per_domain": len(set(per_domain.values())) == 1,
-        "router_top_k_matches_its_logits_on_99_9_percent": agreement >= 0.999,
+        "recorded_experts_are_a_top_k_of_recorded_logits": topk["consistent"] == 1.0,
         "best_router_probe_above_chance": best_layer["wilson_95"][0] > 1 / n_dom,
     }
     label_text = "not run at small size" if SMALL else None
@@ -309,7 +322,7 @@ def main() -> int:
                 "test_tokens": int(len(y_test)),
                 "ambiguous_test_tokens": int(ambiguous.sum()),
             },
-            "router_top_k_agreement": agreement,
+            "router_top_k_check": topk,
             "chance": 1 / n_dom,
             "baselines": baselines,
             "probes": rows,
