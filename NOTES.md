@@ -878,8 +878,8 @@ The brief asks for 2 to 3B tokens on one H100. Lab 02 was not on the H100 track 
 - The three models trained at once on three spot A100 40GB machines. Each machine downloaded and tokenized FineWeb-Edu itself (about 21 minutes). The SHA-256 of the training tokens, recorded in each model's result file, matched across machines.
 - The hybrid uses flash-linear-attention 0.6.2's `GatedDeltaNet` with 6 heads of 128 and `expand_v=1`, so its projections match attention's shapes. The lab also has the layer in plain PyTorch, and on the GPU the two match within 0.6%.
 - torch.compile is kept off that layer: tracing into its kernels made compiling the hybrid take more than ten minutes on the first timed run.
-- My gcloud login expired at about 05:00 UTC and gcloud refused every call until 12:26, so the three machines sat idle for 9.03 hours ($19.90) after their runs had finished. That idle time is in the cost.
-- Result: the recall gap went both ways. Full attention found 25 and 13 points more pass keys inside the training length. The hybrid scored 14 to 21 points higher on zero-shot MQAR at 64 to 256 pairs and kept working past the 2,048-token training length, where full attention's loss rose above 5. One seed and one untuned learning rate per model.
+- My gcloud login expired at about 05:00 UTC and gcloud refused every call until 12:26, so the three machines sat idle for 9.03 hours ($19.91) after their runs had finished. That idle time is in the cost.
+- Result: the recall gap went both ways. Full attention found 25 points more pass keys at 1,024 tokens (13 more at 2,048, within the sampling error of 100 prompts and one seed). The hybrid scored 14 to 21 points higher on zero-shot MQAR at 64 to 256 pairs (21 clearly, 14 borderline) and kept working past the 2,048-token training length, where full attention's loss rose above 5. One seed and one untuned learning rate per model.
 
 ## Checked against the pinned versions (2026-12-24)
 
