@@ -11,7 +11,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 - Tier 0 (steps 1 to 3) is written and ran on my Mac on 25 December 2026. Every check passed. The results are in `results/` and below.
 - One gap in Tier 0: the Llama-3.1-8B row of steps 1 and 2 has not run. Llama is gated, and Meta hasn't yet granted my Hugging Face account access, so both steps skip it and say why. The other four models ran.
 - Tier 1 (steps 4 to 7) ran on 31 December 2026 on one rented H100 (spot), after a dry run on the same machine: 1.86 billed hours, $12.26 (`results/gpu_runs.json`). Steps 4 and 6 passed their checks. Step 5's check failed for Kimi-Linear: the calculator lands within 10% of vLLM for Qwen3-8B but 41 to 58% too high for Kimi-Linear, for reasons step 5 below explains. Kimi-Linear ran with a BF16 KV cache only, because vLLM 0.36.0 can't serve it with an FP8 cache on an H100.
-- Tier 2 is not written yet.
+- Tier 2 (the stretch task) ran on 2 January 2027 on three rented A100 40GB machines, one model each: 26.68 machine-hours with the timed runs, $57.82 (`results/gpu_runs.json`). Each model trained on 2.0 B tokens, the low end of the brief's 2 to 3 B, to fit a $60 budget without an H100. The recall gap went both ways: full attention found more pass keys inside the training length, and the hybrid scored higher on MQAR and kept working past the training length, where full attention broke down.
 
 ## Hardware
 
@@ -19,7 +19,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 |---|---|---|
 | Tier 0 | Any laptop. The CPU is enough; step 3 can also run on a Mac's GPU (MPS). | $0, 6–8 h |
 | Tier 1 | One rented H100 with 80 GB. | 4–6 h, $10–25 |
-| Tier 2 | One rented H100 for 12 to 20 hours. | 12–20 h, $30–80 |
+| Tier 2 | One NVIDIA GPU. The course says one H100 for 12 to 20 hours; I used three A100 40GB machines for about 5.5 hours each. | 12–20 h, $30–80 |
 
 The time estimates are the course's, for a reader writing the code.
 
@@ -48,7 +48,7 @@ Tier 1 runs on a Linux machine with one NVIDIA H100 (80 GB). It has two parts:
 - The client: steps 4 to 7 themselves. They run in the lab's main environment (the one `uv sync` makes above) and talk to vLLM over HTTP with nothing but Python's standard library.
 - The server: vLLM 0.36.0, in its own environment in `tier1/vllm/`, because vLLM pins torch 2.14.0 and Tier 0 uses torch 2.16.0. Steps 4 and 6 install it themselves with `uv sync --locked --project tier1/vllm` (several GB of CUDA libraries the first time) and start the server from it.
 
-The course names vllm 0.35.0. I pinned 0.36.0, which came out a day after the course's list, because its transformers range includes the 5.27.1 that Tier 0 uses; labs 06 and 21 run the same version (see NOTES.md). Tier 2 (flash-linear-attention 0.6.2 in the course) is not written.
+The course names vllm 0.35.0. I pinned 0.36.0, which came out a day after the course's list, because its transformers range includes the 5.27.1 that Tier 0 uses; labs 06 and 21 run the same version (see NOTES.md). Tier 2 runs in a third environment, `tier2/`: torch 2.16.0 (the CUDA 13 build on Linux, with Triton 3.9) and flash-linear-attention 0.6.2 with fla-core 0.6.2, the version the course names. `./run.sh tier2` installs it with `uv run --project tier2`. On a Mac the same environment gets the CPU build of torch, which runs the small version of Tier 2 without flash-linear-attention's kernels.
 
 vLLM brings its own attention kernels: its wheel includes its own build of FlashAttention, and on Hopper GPUs it uses version 3 where it can (`get_flash_attn_version` in `vllm/v1/attention/backends/fa_utils.py` at v0.36.0). For MLA layers on Hopper it has FlashMLA among others. So nothing else needs installing. Which kernels vLLM actually chose is in each server's startup log, and steps 4 and 6 record them.
 
@@ -91,6 +91,12 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `longctx.py` | Step 6: RULER and NoLiMa items, fitting a prompt to a length, scoring | `ruler_score`, `nolima_score`, `effective_context` |
 | `step4.py` to `step7.py` | Run a Tier 1 step | `predict` in `step5.py` |
 | `nolima_names.py` | Counts names in NoLiMa's books, for step 6's write-up | none |
+| `tier2.py` | Tier 2's model, training and evaluation settings | `layer_types` |
+| `lm.py` | Tier 2's three models: RoPE attention with an optional output gate, Gated DeltaNet (flash-linear-attention's, or the same in plain PyTorch) | `apply_rope`, `Attention.forward`, `gated_delta_rule` |
+| `fineweb.py` | Tier 2's data: FineWeb-Edu tokenized with GPT-2's tokenizer | none |
+| `train.py` | Tier 2's resumable training loop | none |
+| `recall.py` | Tier 2's evaluations: loss by position, MQAR, pass key | `mqar_example`, `passkey_prompt` |
+| `stretch.py` | Runs Tier 2 (`./run.sh tier2`) | none |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
 
@@ -345,11 +351,93 @@ At the baselines the differences are -0.7 points on RULER (4k) and +25.9 on NoLi
 
 Where the hybrid wins and where it loses: it wins on throughput everywhere I measured, and by more the longer the context: at 128k it holds 6 times as many sessions as the dense model and decodes 10 times as many tokens per second with the cache full (less like for like than it looks: Qwen3-8B's 128k load test filled 69% of its cache and Kimi-Linear's 97%, see step 4). It loses on recall where a long context holds several things to track: on the RULER subset it falls from about even at 8k to 10 points behind at 32k and 23 points behind at 128k, all of it in the multi-value and variable-tracking tasks, while the dense model stays above 93%. On NoLiMa, where the answer needs a step of inference rather than a matching phrase, the hybrid scores higher at every length, but both models fall to a few percent by 32k to 128k, so neither has a long effective context there. Kimi-Linear is also the bigger model (48B parameters, 3B active, against 8B dense) and runs FP8 weights, so these results compare two checkpoints as served, not attention designs at equal size; Tier 2's stretch task is the equal-compute comparison.
 
-### Tier 2 · Stretch on one H100
+### Tier 2 · Stretch on one GPU
 
 #### Tier 2 stretch · Full attention against a Gated DeltaNet hybrid, trained from scratch
 
-Status: not run yet. Needs: one H100 for 12 to 20 hours. Run: `./run.sh tier2`
+Status: ran on 2 January 2027 on three A100 40GB spot machines (Google Cloud a2-highgpu-1g), one model each, after timed runs on an A100 and an L4, from commit 61aec53 (the timed runs from f21c355). It took 26.68 machine-hours and cost $57.82 (`results/gpu_runs.json`), of which 9.03 hours ($19.90) were the three machines sitting idle after they had finished, while my gcloud login had expired and I could not fetch the results or delete them. Each model trained on 2.0 B tokens, fewer than the brief's 2 to 3 B (see below). Run: `./run.sh tier2` (all of it), or one part with `--phase time|data|train|eval|report` and `--arm full|hybrid|gated`.
+
+Check: you can show the recall gap between full attention and the hybrid at equal compute, with numbers.
+
+What it does: it trains three language models of about 150 M parameters from scratch on the same FineWeb-Edu tokens, in the same order, with the same optimiser and schedule, and then tests what each one can recall.
+
+| Model (`--arm`) | Layers | Parameters | Training FLOPs per token (estimate) |
+|---|---|---|---|
+| `full` | 16 attention layers | 151.9 M | 1.06 G |
+| `hybrid` | 12 Gated DeltaNet and 4 attention layers, in groups of three and one (3:1) | 159.2 M | 0.99 G |
+| `gated` | 16 attention layers with the gated-attention output gate | 161.3 M | 1.12 G |
+
+All three are Llama-style: width 768, 16 layers, RMSNorm before each sublayer, a SwiGLU MLP of 2,048, rotary position embeddings in every attention layer (12 heads of 64), GPT-2's tokenizer (vocabulary padded to 50,304) and the token embedding reused as the output layer (`solution/lm.py`, settings in `solution/tier2.py`). They differ only in the token mixer:
+
+- The hybrid's Gated DeltaNet layer is flash-linear-attention's `fla.layers.GatedDeltaNet` (0.6.2), with 6 heads whose keys and values have 128 dimensions each (`expand_v=1`), so its query, key, value and output projections have the same shapes as an attention layer's. It adds flash-linear-attention's output gate and short convolutions. Each head keeps a 128 x 128 state instead of a cache that grows with the text. Every fourth layer stays full attention, as in Qwen3-Next.
+- The gated arm multiplies each attention head's output, element by element, by a sigmoid of a projection of the layer's input, before the output projection: the "G1" gate of Qiu et al. (2025), which Qwen3-Next also uses in its attention layers.
+
+So "equal compute" here means the same tokens, the same number of steps and nearly the same size. The hybrid and the gated arm each have about 5 to 6% more parameters than `full` (both add a 768 x 768 gate per layer), and the hybrid does about 7% fewer training FLOPs per token, because its Gated DeltaNet layers skip attention's score computation over 2,048 positions. `flops_per_token` in `solution/lm.py` leaves out the recurrence itself, which is small at this width.
+
+`solution/lm.py` also has the same Gated DeltaNet layer in plain PyTorch (`GatedDeltaNetRef`, with the recurrence written one token at a time in `gated_delta_rule`) and the same parameter names as flash-linear-attention's. The CPU tests and the small run use it. The timed run loads the same weights into both and compares them on random input on the GPU: the largest difference in the output was 0.00043 against a mean output size of 0.069 (0.6%) on both GPUs, with the same parameter names on both sides (`gdn_reference_check` in the timing files). flash-linear-attention's kernels work in chunks of 64 tokens and in a different order of operations, so the two are not bit-identical.
+
+Training (`solution/train.py`): AdamW with betas 0.9 and 0.95, weight decay 0.1 on the matrices, peak learning rate 1e-3 with 5% linear warm-up and cosine decay to a tenth, gradient clipping at 1.0, batches of 256 sequences of 2,048 tokens (524,288 tokens a step), bfloat16 autocast and torch.compile, which is kept out of flash-linear-attention's layer (with it, compiling the hybrid took more than ten minutes on the first timed run, and its kernels are fused already). I did not tune the learning rate for each arm; all three use the same one. The data is FineWeb-Edu's 10B-token sample at a pinned commit, tokenized with GPT-2's tokenizer, documents separated by `<|endoftext|>` (`solution/fineweb.py`). Every arm reads the first 2,000,610,816 tokens of the stream, cut into sequences of 2,049 and shuffled with seed 0, so each arm sees the same 976,384 sequences in the same order. The last file of the sample is held out for the evaluations.
+
+Then each model is evaluated as it is after pretraining, with nothing fine-tuned (`solution/recall.py`):
+
+1. Validation loss on 4,194,304 held-out tokens at the training length, 2,048.
+2. Loss by position in 200 held-out documents of at least 8,192 tokens, cut to 8,192: four times the training length, to see what happens past it.
+3. Multi-query associative recall (MQAR, from Zoology): a list of random word pairs, then every first word again in a random order, each followed by its partner. The score is how often the model's most likely next token after a repeated key is its value. The words are single GPT-2 tokens (" house", " river"); keys and values come from two disjoint halves of 19,383 such words (9,691 keys, 9,692 values). 100 sequences for each of 16, 64, 256, 512 and 1,024 pairs (65 to 4,097 tokens; the last is past the training length).
+4. Pass-key retrieval: a five-digit number hidden in repeated filler text ("The grass is green. The sky is blue. ..."), asked for at the end, the prompt of Mohtashami and Jaggi (2023). 20 keys at each of 5 depths, at 1,024 to 16,384 tokens. A key counts only if every one of its tokens is the model's most likely next token, which is what greedy decoding would write.
+
+The check of the step is that the comparison is fair and complete: all three arms trained on the same number of tokens, in the same order, from byte-identical token files (the SHA-256 of the tokens each arm read is in its result file), and were evaluated the same way. `./run.sh tier2 --phase report` checks those and writes the comparison.
+
+How I chose the size. The brief asks for 2 to 3 B tokens on one H100. This lab's budget was $60 of GPU time on an A100 or an L4 (no H100). So I first timed each model for 8 optimiser steps on both (`--phase time`, random tokens):
+
+| GPU (spot price per hour) | Micro-batch | `full`, tokens/s | `hybrid`, tokens/s | `gated`, tokens/s | `full`, million tokens per dollar |
+|---|---|---|---|---|---|
+| A100 40GB ($2.20) | 16 | 120,172 | 109,621 | 113,767 | 196 |
+| L4 ($0.51) | 8 (16 ran out of memory) | 26,783 | 22,114 | 25,406 | 189 |
+
+(`results/tier2/time_a100-sxm4-40gb-39gib.json` and `results/tier2/time_l4-22gib.json`; the last column is my arithmetic from the first and the price.)
+
+Both GPUs cost about the same per token, and the A100 is four to five times faster, so I used A100s. Training all three models on 2 B tokens each was estimated at 14.6 A100-hours, about $32 at the spot price; 3 B tokens, 21.9 hours or about $48, which would have left too little for the data, the evaluations and restarts after a spot machine is taken back. So each model trained on 2.0 B tokens (3,814 steps), the low end of the brief's range. To finish sooner, I trained the three models at once on three A100 40GB spot machines, one model each; each machine downloaded and tokenized the data itself.
+
+How to run it on Google Cloud (`gpu/README.md` has the general steps):
+
+```bash
+TERMINATION_ACTION=STOP MAX_RUN=9h gpu/gcp.sh create lab02t2b a2-highgpu-1g us-central1-a
+gpu/gcp.sh setup lab02t2b
+gpu/gcp.sh run lab02t2b 02-attention tier2 --arm full     # data, training, evaluation (5.3 to 5.8 h)
+gpu/gcp.sh log lab02t2b 02-attention
+# the same on two more machines with --arm hybrid and --arm gated, or all three in turn on one
+gpu/gcp.sh fetch lab02t2b 02-attention
+gpu/gcp.sh delete lab02t2b
+./run.sh tier2 --phase report                              # on a laptop, from the fetched files
+```
+
+The first `uv run --project tier2` installs torch 2.16.0 with its CUDA libraries and flash-linear-attention 0.6.2 (several GB). The data step downloads three of the sample's files (6.5 GB) and tokenizes them in about 21 minutes on the machine's 12 vCPUs; it writes `data/tier2/` (about 4 GB). Checkpoints go to `checkpoints/tier2/` every 2.5% of the steps; if Google takes the machine back, `gpu/gcp.sh start` and the same `run` command carry on from the last one. Neither folder is committed.
+
+On a laptop, `FLAB_SMALL=1 ./run.sh tier2` runs the same code on toy models (3.4 M parameters, 128-token context, 30 steps on two row groups of FineWeb-Edu read over HTTP) with the plain-PyTorch Gated DeltaNet, in under a minute on my Mac. Its numbers mean nothing; it shows the code runs from start to end. It writes to `outputs/solution-small/`.
+
+Result (`results/tier2_comparison.json`, from `results/tier2/train_*.json` and `results/tier2/eval_*.json`; the logs of the three runs are in `results/tier2/logs/`):
+
+| Model | Validation loss at 2,048 (perplexity) | Long documents, loss at positions up to 2,048 | beyond 2,048 (to 8,192) | MQAR accuracy, 16 / 64 / 256 / 512 / 1,024 pairs (%) | Pass key, 1k / 2k / 4k / 8k / 16k tokens (%) |
+|---|---|---|---|---|---|
+| Full attention | 3.135 (23.0) | 3.14 | 5.45 | 44.9 / 29.4 / 4.6 / 0.6 / 0.0 | 65 / 47 / 0 / 0 / 0 |
+| Gated DeltaNet hybrid (3:1) | 3.049 (21.1) | 3.05 | 3.20 | 44.6 / 43.2 / 26.0 / 10.2 / 1.3 | 40 / 34 / 20 / 4 / 0 |
+| Full attention + output gate | 3.114 (22.5) | 3.12 | 5.41 | 53.0 / 33.9 / 12.7 / 3.8 / 0.2 | 74 / 51 / 0 / 0 / 0 |
+
+The recall gap, hybrid minus full attention, in points: MQAR -0.3, +13.8, +21.4, +9.6 and +1.3 at 16 to 1,024 pairs; pass key -25 and -13 at 1,024 and 2,048 tokens, then +20, +4 and 0 at 4,096 to 16,384. The hybrid's validation loss is 0.086 nats lower.
+
+![Validation loss, loss by position, MQAR and pass-key accuracy for the three models](results/tier2_comparison.png)
+
+The check passed: all three models trained on the same 1,999,634,432 tokens (3,814 steps), in the same order, from token files with the same SHA-256 on the three machines, and each was evaluated the same way. Training took 4.88 hours for full attention, 5.38 for the hybrid and 5.10 for the gated model, including the validation loss every 2.5% (`seconds_total` in each train file). No machine was taken back.
+
+What this shows. The recall gap at equal compute went both ways, and not the way I expected for MQAR:
+
+- On MQAR the hybrid is ahead, not behind. At 16 pairs the two are even (44.6 and 44.9%), and from 64 pairs on, full attention falls faster: at 256 pairs (1,025 tokens) it recalls 4.6% of the values and the hybrid 26.0%. I expected full attention to win here, since it can look up any earlier key exactly, while each Gated DeltaNet head squeezes the pairs into a 128 x 128 state. The hybrid still has 4 attention layers, so it is not a fixed-state model, and at this size and token count none of the three models has learned to copy well over long distances: even at 16 pairs all are below 55%.
+- On the pass key, inside the training length, full attention is ahead: 65% against 40% at 1,024 tokens and 47% against 34% at 2,048. That is the gap the course's brief points at. By depth (`results/tier2/eval_*.json`), both kinds of model find the key mostly when it is near the end of the prompt; at 2,048 tokens none of the three finds a key placed at depth 0.05 or 0.25, so these models use only part of their context window for retrieval.
+- Past the training length, full attention breaks down and the hybrid doesn't. The loss of both full-attention models climbs from about 3.2 at 2,048 to above 5 by about 3,100 and keeps rising to about 6 at 8,192, while the hybrid's stays between 3.07 and 3.31 past 2,048. So full attention finds no pass key at 4,096 tokens or more, and the hybrid still finds 20% at 4,096 (19 of its 20 hits at the depth nearest the end). With rotary embeddings in every attention layer, full attention meets positions it never saw in training; in the hybrid, I think the Gated DeltaNet layers, which have no position embedding, carry it on, but I didn't test that separately (for example with the hybrid's attention layers without RoPE).
+- The output gate helps full attention a little everywhere inside the training length: 0.021 nats lower validation loss, 8 points more MQAR at 16 pairs, 9 and 4 more points of pass key at 1k and 2k. It does nothing for lengths past training.
+- The hybrid also has the lowest validation loss (3.049 against 3.135), with 7% fewer training FLOPs per token.
+
+What it leaves out: one seed per model and one learning rate (1e-3, untuned for each design), so small differences (the gated model's few points, the 0.3-point MQAR tie at 16 pairs) could change with another seed; 100 pass-key prompts per length (about ±5 points of sampling error at 50%) and 100 MQAR sequences per size. 2.0 B tokens is the low end of the brief's range, and about 13 tokens per parameter. The evaluations are zero-shot on pretrained models: the brief's MQAR is usually trained on directly (as in Zoology), which would measure what each design can learn rather than what pretraining on web text taught it; I did not train on MQAR. No document masking in training, so each model also learned to attend across unrelated documents, which may be why none retrieves well from far back. The FLOPs per token are an estimate that leaves out the Gated DeltaNet recurrence.
 
 ## Lab checks
 
@@ -357,18 +445,21 @@ The course's success criteria for the whole lab.
 
 - [ ] Your KV calculator lands within 10% of vLLM's reported cache capacity. Met for Qwen3-8B (6.2 to 6.9% high on all seven servers), not for Kimi-Linear (41 to 58% high). Step 5 shows the per-session formula is right and the gap is the runtime memory the calculator leaves out.
 - [x] You can say which model serves more 128k-token sessions per GPU before you measure it. Step 2 predicted Kimi-Linear, by far (53 sessions against 6 with an FP8 cache). Step 4 measured Kimi-Linear ahead: 17.60 sessions against 2.91 with a BF16 cache for both, and against 5.86 for Qwen3-8B with FP8. The direction was right; the counts were not (step 5), and Kimi-Linear's FP8 cache couldn't be measured on an H100.
-- [ ] Tier 2: you can show the recall gap between full attention and the hybrid at equal compute, with numbers.
+- [x] Tier 2: you can show the recall gap between full attention and the hybrid at equal compute, with numbers. On 2.0 B tokens, not 2 to 3 B: full attention finds 25 and 13 points more pass keys than the hybrid at 1,024 and 2,048 tokens, while the hybrid recalls 14 to 21 points more MQAR values at 64 to 256 pairs and, past the training length, still finds 20% of pass keys at 4,096 tokens where full attention finds none (Tier 2 section).
 
 ## Tests
 
-`./run.sh test` runs the 86 tests in `tests/`. All are marked `cpu`: they need no network and no GPU, and finish in seconds. CI runs the same tests on Linux.
+`./run.sh test` runs the 111 tests in `tests/`. All are marked `cpu`: they need no network and no GPU, and finish in seconds. CI runs the same tests on Linux.
 
 - `test_kv_calc.py`: the course's Qwen3-8B check (147,456 bytes), and the formulas for MLA, both hybrids and configs without `head_dim`. Its configs hold only the fields the calculator reads, copied from each model's `config.json` at the pinned commit.
 - `test_capacity.py`: the course's step 2 check for Qwen3-8B (18 GiB, 3 sessions, 6 with FP8), and that a hybrid's fixed state is counted once per session.
 - `test_attention.py`: the reference against PyTorch's `scaled_dot_product_attention`; each variant against the reference, whole, one token at a time, and in uneven chunks on a filled cache (windows of 1, 3, 5 and 8); the absorbed MLA weights give the same scores and outputs as the unabsorbed ones; cache sizes match the formulas and shrink in the order MHA, GQA, MLA; the sliding-window cache stops at the window.
 - `test_tier1.py`: Tier 1 without a GPU. Both servers get the same flags apart from the model (YaRN and its length override for Qwen3-8B, Moonshot's tokenizer for Kimi-Linear); the startup log parser reads vLLM 0.36.0's lines as the dry run printed them and takes the final cache size; step 4 counts both models as measured at the same lengths only with a cache dtype both have; the load test finds the pure-decode window, or reports none when prefill outlasts decode, and counts preemptions; the client reads streamed tokens and metrics from a fake server; RULER and NoLiMa items are the same on every run, keep their needles in depth order and open the reply with RULER's answer prefix, which the client sends with `continue_final_message`; the prompt fitter stays under the target; the scores follow RULER and NoLiMa; the effective context follows the 85% rule; step 5's calculator reproduces step 2's 6 and 53 sessions on 80 GB, its error is measured at the same memory share and dtype, and its vLLM layout reproduces the dry run's Kimi-Linear session size; step 7 compares the models only at the same cache dtype; and step 6 runs end to end against a fake server that counts words as tokens, where every item must score and every prompt must fit.
-- `test_results.py`: no committed result file names my home folder, user name or machine, and each records its environment; and the Tier 1 claims above hold in the result files (step 4's checks, the 2x of an FP8 cache, step 5's split between formula and budget, step 6's checks and effective contexts).
+- `test_tier2.py`: Tier 2 without a GPU, on tiny models with the plain-PyTorch Gated DeltaNet. The hybrid is three Gated DeltaNet layers then one attention layer; the full-size models have the parameter counts in the Tier 2 table; RoPE scores depend only on the distance; the output gate at zero halves attention's output; the delta rule recalls the value written for a key (the newer one after a key is written twice) and, with full decay, sees only the current token; every model is causal and starts near a uniform prediction; every model gets the same batches in the same order, each sequence once; the learning rate schedule; an MQAR sequence repeats every key once with its value, and a perfect copier scores 100% on it; a pass-key prompt fits its length and puts the needle at its depth.
+- `test_results.py`: no committed result file names my home folder, user name or machine, and each records its environment; the Tier 1 claims above hold in the result files (step 4's checks, the 2x of an FP8 cache, step 5's split between formula and budget, step 6's checks and effective contexts); and so do Tier 2's (the comparison's checks, the directions of the recall gap, the loss past the training length, flash-linear-attention against the reference, the cost).
 - `test_starter.py`: every starter module imports.
+
+flash-linear-attention's kernels need an NVIDIA GPU, so no test runs them; the timed run (`--phase time`) compares them with the plain-PyTorch layer on the GPU and records the result.
 
 With `FLAB_CODE=starter`, the tests of the functions left as TODO fail with `NotImplementedError` until you fill them in.
 
@@ -385,7 +476,15 @@ Tier 0 ran on 25 December 2026, on an Apple M1 Pro with 16 GB, macOS 26.7.3, Pyt
 - `results/step6_effective_context.json`, `results/step6_accuracy.png` and `results/step6/`: step 6's table, chart, one file per model, benchmark and length with every item's answer and score, and each server's startup numbers.
 - `results/step7_tradeoff.json` and `results/step7_tradeoff.png`: step 7.
 - `results/nolima_book_names.json`: how often step 6's quoted wrong answers and NoLiMa's needle characters appear in each haystack book (counts only), from `uv run python -m solution.nolima_names` on my Mac on 31 December 2026.
-- `results/gpu_runs.json`: the machine, billed hours and cost, written by hand from the billing times.
+- `results/gpu_runs.json`: the machines, billed hours and cost of Tier 1 and Tier 2, written by hand from the billing times.
+
+Tier 2 ran on 2 January 2027 on NVIDIA A100-SXM4-40GB machines (Google Cloud a2-highgpu-1g, 12 vCPUs), one also timed on an NVIDIA L4 (g2-standard-8), Linux 7.0 (Ubuntu 24.04, glibc 2.39), Python 3.12.3, torch 2.16.0, Triton 3.9.0, flash-linear-attention and fla-core 0.6.2, transformers 5.27.1, from commit 61aec53 (the timed runs from f21c355).
+
+- `results/tier2/time_a100-sxm4-40gb-39gib.json` and `results/tier2/time_l4-22gib.json`: the timed runs and the check of flash-linear-attention against the plain-PyTorch layer.
+- `results/tier2/data.json`: what the data step read and wrote, from the full-attention machine (the other two wrote the same token counts and fingerprint; their files are not committed).
+- `results/tier2/train_<model>.json` and `results/tier2/eval_<model>.json`: each model's settings, loss curve and evaluations, with every MQAR and pass-key row.
+- `results/tier2/logs/`: the three runs' logs, with my home folder replaced by `~`.
+- `results/tier2_comparison.json` and `results/tier2_comparison.png`: the comparison, written on my Mac by `./run.sh tier2 --phase report` from the files above (so its environment is my Mac's).
 
 The step 4, step 5 and step 7 charts were redrawn on my Mac from their result files after the run, to move legends and labels that overlapped; the numbers are the run's.
 
@@ -404,4 +503,8 @@ The step 4, step 5 and step 7 charts were redrawn on my Mac from their result fi
 - Kimi-Linear-48B-A3B: https://huggingface.co/moonshotai/Kimi-Linear-48B-A3B-Instruct
 - RULER: https://github.com/NVIDIA/RULER
 - NoLiMa: https://github.com/adobe-research/NoLiMa
-- flash-linear-attention: https://github.com/fla-org/flash-linear-attention
+- flash-linear-attention: https://github.com/fla-org/flash-linear-attention (Tier 2 pins 0.6.2; the layer is `fla/layers/gated_deltanet.py`)
+- Gated DeltaNet: https://arxiv.org/abs/2412.06464
+- Gated attention (the output gate): https://arxiv.org/abs/2505.06708
+- Zoology (MQAR): https://arxiv.org/abs/2312.04927
+- The pass-key prompt (Mohtashami and Jaggi, landmark attention): https://arxiv.org/abs/2305.16300
