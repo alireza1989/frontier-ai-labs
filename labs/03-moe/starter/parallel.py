@@ -97,16 +97,21 @@ MODEL = OLMOE if SMALL else MINIMAX
 
 
 def layouts(gpus: int) -> dict[str, list[str]]:
-    """The vLLM flags of each layout, for a node of `gpus` GPUs."""
-    n = str(gpus)
+    """The vLLM flags of each layout, for a node of `gpus` GPUs: the three of the whole node,
+    then tensor parallelism with and without expert parallelism on half of it (vLLM takes
+    the first GPUs), for when a whole-node layout can't run."""
+    n, half = str(gpus), str(gpus // 2)
     return {
         f"tp{n}": ["--tensor-parallel-size", n],
         f"tp{n}-ep": ["--tensor-parallel-size", n, "--enable-expert-parallel"],
         f"dp{n}-ep": ["--data-parallel-size", n, "--enable-expert-parallel"],
+        f"tp{half}": ["--tensor-parallel-size", half],
+        f"tp{half}-ep": ["--tensor-parallel-size", half, "--enable-expert-parallel"],
     }
 
 
 LAYOUTS = layouts(MODEL.gpus)
+DEFAULT_LAYOUTS = list(LAYOUTS)[:3]
 
 # Each request: a prompt of random token ids, then exactly OUT_LEN generated tokens (greedy,
 # end-of-text ignored). All requests of a batch go in at once, as in step 4.

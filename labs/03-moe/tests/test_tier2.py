@@ -20,6 +20,8 @@ def test_layouts_are_tensor_then_expert_parallel(parallel):
         "tp8": ["--tensor-parallel-size", "8"],
         "tp8-ep": ["--tensor-parallel-size", "8", "--enable-expert-parallel"],
         "dp8-ep": ["--data-parallel-size", "8", "--enable-expert-parallel"],
+        "tp4": ["--tensor-parallel-size", "4"],
+        "tp4-ep": ["--tensor-parallel-size", "4", "--enable-expert-parallel"],
     }
 
 

@@ -54,11 +54,13 @@ from flab import results_dir, write_result
 
 from .parallel import (
     CONCURRENCY,
+    DEFAULT_LAYOUTS,
     LAYOUTS,
     MAX_MODEL_LEN,
     MODEL,
     NODE_PRICE,
     OUT_LEN,
+    PATH,
     PROFILE_CONCURRENCY,
     PROFILE_OUT_LEN,
     PROFILE_STEPS,
@@ -405,16 +407,21 @@ def print_trace(name: str, trace: dict) -> None:
         print(f"  {key}: {ok}")
 
 
-def summarize() -> dict | None:
-    layouts = {}
-    for name in LAYOUTS:
+def summarize(wanted: list[str]) -> dict | None:
+    """Every measured layout (the ones asked for first), or None while one asked for is
+    neither measured nor failed."""
+    layouts, failed = {}, {}
+    for name in [*wanted, *(n for n in LAYOUTS if n not in wanted)]:
         path = layout_path(name)
-        if not path.is_file():
+        r = json.loads(path.read_text())["result"] if path.is_file() else {}
+        if r.get("complete"):
+            layouts[name] = r
+        elif r.get("failed"):
+            failed[name] = r["error"]
+        elif name in wanted:
             return None
-        r = json.loads(path.read_text())["result"]
-        if not r.get("complete"):
-            return None
-        layouts[name] = r
+    if not layouts:
+        return None
     table = []
     for c in CONCURRENCY:
         row = {"concurrency": c}
@@ -441,6 +448,7 @@ def summarize() -> dict | None:
         "startup_s": {n: r["startup_s"] for n, r in layouts.items()},
         "kv_cache_tokens": {n: r["kv_cache_tokens"] for n, r in layouts.items()},
         "by_concurrency": table,
+        "failed_layouts": failed,
         "communication_at_profiled_batch": comm,
         "settings": settings(),
     }
@@ -517,7 +525,7 @@ def download() -> None:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--plan", action="store_true", help="print what would run, start nothing")
-    p.add_argument("--layouts", nargs="+", choices=list(LAYOUTS), default=list(LAYOUTS))
+    p.add_argument("--layouts", nargs="+", choices=list(LAYOUTS), default=DEFAULT_LAYOUTS)
     p.add_argument("--no-nsys", action="store_true", help="measure without tracing")
     p.add_argument(
         "--reanalyze",
@@ -550,8 +558,22 @@ def main(argv: list[str] | None = None) -> int:
             print("nsys is missing; install it or pass --no-nsys")
             return 1
         for name in args.layouts:
-            run_layout(name, nsys)
-    summary = summarize()
+            try:
+                run_layout(name, nsys)
+            except (RuntimeError, TimeoutError) as e:
+                # Record it and go on to the next layout: the machine costs the same either way.
+                print(f"{name} FAILED: {e}", flush=True)
+                write_result(
+                    layout_path(name),
+                    {
+                        "step": "03-moe tier2",
+                        "layout": name,
+                        "flags": LAYOUTS[name],
+                        "failed": True,
+                        "error": PATH.sub("<path>", str(e))[-4000:],
+                    },
+                )
+    summary = summarize(args.layouts)
     if summary is None:
         print("A layout is not measured yet; run this step again to finish it.")
         return 1
