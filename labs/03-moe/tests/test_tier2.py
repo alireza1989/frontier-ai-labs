@@ -189,6 +189,8 @@ LOG = "\n".join(
         "/home/someone/.cache/huggingface/hub/models--x",
         "(Worker pid=7) INFO 01-01 10:00:02 [parallel.py:9] Using all2all backend "
         "allgather_reducescatter",
+        "(APIServer pid=5) INFO 01-01 10:00:03 [utils.py:1] non-default args: "
+        "{'enable_expert_parallel': True}",
     ]
 )
 
@@ -202,6 +204,7 @@ def test_notable_log_lines_keep_the_moe_choices_without_paths(parallel):
     assert any("TRITON Fp8 MoE backend" in x for x in lines)
     assert any("allgather_reducescatter" in x for x in lines)
     assert not any("/home/" in x for x in lines)
+    assert not any("non-default args" in x for x in lines)
 
 
 # Which kernels are communication, and their roles
@@ -263,6 +266,16 @@ def test_exposed_counts_only_communication_no_compute_overlaps(parallel):
     assert parallel.exposed([(0, 10)], [(2, 4), (6, 7)]) == 7
     assert parallel.exposed([(0, 10), (5, 12)], [(11, 20)]) == 11
     assert parallel.exposed([(0, 5), (10, 15)], [(4, 11)]) == 8
+
+
+def test_a_steps_first_all_reduce_is_not_the_last_steps_combine(parallel):
+    # tensor parallelism: the embedding's all-reduce opens each step, right after the last
+    # layer's experts of the step before
+    step = [ALLREDUCE, ATTN, OPROJ, ALLREDUCE, EXPERT, ALLREDUCE]
+    kernels = [(10 * i, 10 * i + 5, n) for i, n in enumerate(step * 3)]
+    g = parallel.gpu_steps(kernels, [0, 60, 120, 180], all2all=False)
+    assert g["kernels"][(ALLREDUCE, "combine")]["calls"] == pytest.approx(1)
+    assert g["kernels"][(ALLREDUCE, "other_comm")]["calls"] == pytest.approx(2)
 
 
 def test_gpu_steps_split_a_step_into_roles_and_idle_time(parallel):

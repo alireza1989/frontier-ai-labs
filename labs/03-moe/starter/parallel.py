@@ -373,8 +373,8 @@ KV_LINE = re.compile(r"GPU KV cache size: ([\d,]+) tokens")
 # Lines worth keeping from the log: which MoE kernels and which all2all backend vLLM chose,
 # and how it sharded the FP8 blocks. Paths are cut out before they are saved.
 LOG_KEEP = re.compile(
-    r"(?i)(moe|all2all|expert|fp8 .*block|block scales|deepgemm|cutlass|flashinfer"
-    r"|custom.?all.?reduce|symm)"
+    r"(?i)(all2all|all-reduce backends|moe backend|moe kernel|moe config"
+    r"|expert parallelism is enabled|block scales|complete checkpoint blocks|deepgemm)"
 )
 PATH = re.compile(r"(/[\w.\-]+){2,}")
 
@@ -495,7 +495,11 @@ def gpu_steps(kernels: list[tuple], step_starts: list[float], all2all: bool) -> 
         raise ValueError("need at least two step starts")
     lo, hi = step_starts[0], step_starts[-1]
     inside = [k for k in kernels if lo <= k[0] < hi]
-    labels = roles([k[2] for k in inside], all2all)
+    # Roles step by step, so a step's first communication (the all-reduce of a
+    # tensor-parallel embedding, say) isn't taken for the combine of the step before.
+    labels = []
+    for a, b in zip(step_starts, step_starts[1:], strict=False):
+        labels += roles([k[2] for k in inside if a <= k[0] < b], all2all)
     spans = {role: [] for role in ROLES}
     table: dict[str, dict] = {}
     for (s, e, name), role in zip(inside, labels, strict=True):
