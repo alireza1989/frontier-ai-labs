@@ -63,11 +63,11 @@ def accelerate_config(root: Path, gpus: int) -> Path:
     path = WORK / "accelerate.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text.replace("num_processes: 8", f"num_processes: {gpus}"))
-    return path
+    return path.resolve()
 
 
 def train(max_steps: int) -> None:
-    root = d1.fetch()
+    root = d1.fetch().resolve()  # the command runs in d1's folder, so every path is absolute
     gpus = gpu_count()
     model = llada_path()
     cmd = [
@@ -123,7 +123,7 @@ def evaluate(name: str, checkpoint: Path | None) -> None:
     if path.exists() and os.environ.get("FLAB_FORCE") != "1":
         print(f"{path} exists, skipping")
         return
-    root = d1.fetch()
+    root = d1.fetch().resolve()
     gpus = gpu_count()
     out_dir = (EVAL / name).resolve()
     cmd = [
