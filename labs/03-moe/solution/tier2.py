@@ -2,12 +2,15 @@
 tensor parallelism and with expert parallelism, compare their throughput and time per output
 token, and measure with Nsight Systems what share of a decode step is communication.
 
+Status: ran on 2 January 2027 on one node of 8 H100s (results/tier2_parallel.json,
+results/tier2/); README.md says what the numbers show.
+
 Run with ./run.sh tier2 on a Linux machine with 8 NVIDIA GPUs of 80 GB (an a3-highgpu-8g
 for the lab's numbers). `./run.sh tier2 --plan` prints what it would run and works on a
 laptop. FLAB_SMALL=1 runs the same code on two small GPUs with OLMoE-1B-7B, as a dry run,
 writing to outputs/.
 
-For each layout (parallel.LAYOUTS: tp8, tp8-ep, dp8-ep), one after another:
+For each layout (parallel.DEFAULT_LAYOUTS: tp8, tp8-ep, dp8-ep), one after another:
 
 1. Start `vllm serve` under Nsight Systems (nsys), which records nothing until vLLM's
    profiler is started. The server's log goes to outputs/work/tier2/<layout>.log.
@@ -365,6 +368,22 @@ def run_layout(name: str, nsys: str | None) -> None:
     print(f"Wrote {path}")
 
 
+def write_keeping_environment(path: Path, result: dict, measured: dict) -> None:
+    """Write `result` to `path` with the environment of `measured` (a result file written
+    where the numbers were measured), and this machine's under "analysis_environment".
+    flab.write_result records the machine it runs on, so a re-analysis on a laptop would
+    otherwise replace the GPU machine's record with the laptop's."""
+    write_result(path, result)
+    record = json.loads(path.read_text())
+    record["analysis_environment"] = record["environment"]
+    record["environment"] = measured["environment"]
+    # other notes on the measured file (not an older analysis_environment) stay too
+    for key, value in measured.items():
+        if key not in ("result", "environment", "analysis_environment"):
+            record[key] = value
+    path.write_text(json.dumps(record, indent=2, default=str) + "\n")
+
+
 def sweep_tpot(rows: list[dict]) -> float | None:
     """The TPOT the sweep measured, without the profiler, at the profiled batch's
     concurrency. (The profiled batch's own TPOT includes starting and stopping the
@@ -477,21 +496,29 @@ def draw(summary: dict, path: Path) -> None:
     a.legend()
     b.set_ylabel("time per output token, ms (median request)")
     b.set_title("Time per output token")
+    # Communication kernels can run while compute kernels do (in the tensor-parallel layouts
+    # vLLM's all-reduce kernels start early and wait), so their times are drawn side by side,
+    # with the time no compute kernel ran beside them, rather than stacked into the step.
     comm = summary["communication_at_profiled_batch"]
     parts = [
         ("dispatch", "dispatch"),
         ("combine", "combine"),
-        ("other_comm", "other comm."),
-        ("compute", "compute"),
-        ("idle", "idle"),
+        ("other_comm", "other communication"),
+        ("exposed_communication", "all communication, no compute running"),
     ]
-    bottoms = [0.0] * len(comm)
-    for color, (key, label) in zip(plot.COLORS, parts, strict=False):
-        ms = [v["median_span_us"] * v["median_shares"][key] / 1e3 for v in comm.values()]
-        c.bar(list(comm), ms, bottom=bottoms, color=color, label=label)
-        bottoms = [x + y for x, y in zip(bottoms, ms, strict=True)]
+    names = list(comm)
+    width = 0.2
+    for i, (color, (key, label)) in enumerate(zip(plot.COLORS, parts, strict=False)):
+        ms = [comm[n]["median_span_us"] * comm[n]["median_shares"][key] / 1e3 for n in names]
+        xs = [j + (i - 1.5) * width for j in range(len(names))]
+        c.bar(xs, ms, width=width, color=color, label=label)
+    c.set_xticks(range(len(names)))
+    c.set_xticklabels([f"{n}\n(step {comm[n]['median_span_us'] / 1e3:.1f} ms)" for n in names])
     c.set_ylabel("ms per decode step (median GPU)")
-    c.set_title(f"One decode step at {summary['settings']['profile']['concurrency']} requests")
+    c.set_title(
+        f"Communication in one decode step, {summary['settings']['profile']['concurrency']} "
+        "requests"
+    )
     c.legend(fontsize=8)
     fig.tight_layout()
     print(f"Wrote {plot.save(fig, path)}")
@@ -555,7 +582,7 @@ def main(argv: list[str] | None = None) -> int:
                 if log.is_file():
                     record["log_lines"] = notable_lines(log.read_text(errors="replace"))
                 print_trace(name, record["trace"])
-                write_result(path, record)
+                write_keeping_environment(path, record, json.loads(path.read_text()))
     else:
         if not args.no_nsys and not nsys:
             print("nsys is missing; install it or pass --no-nsys")
@@ -580,7 +607,14 @@ def main(argv: list[str] | None = None) -> int:
     if summary is None:
         print("A layout is not measured yet; run this step again to finish it.")
         return 1
-    path = write_result(OUT / "tier2_parallel.json", summary)
+    path = OUT / "tier2_parallel.json"
+    if args.reanalyze:
+        # the summary's numbers were measured where the first layout's file says
+        first = layout_path(next(iter(summary["layouts"])))
+        measured = json.loads(first.read_text())["environment"]
+        write_keeping_environment(path, summary, {"environment": measured})
+    else:
+        write_result(path, summary)
     print(f"Wrote {path}")
     draw(summary, OUT / "tier2_parallel.png")
     return 0

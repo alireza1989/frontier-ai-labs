@@ -388,3 +388,25 @@ def test_read_trace_finds_each_gpus_steps_through_the_launch_calls(parallel, tmp
     assert g["steps"] == 2 and g["span_us"] == pytest.approx(1000)
     assert g["us"]["dispatch"] == pytest.approx(100)
     assert g["us"]["compute"] == pytest.approx(395 + 5)  # the sampling kernel counts once
+
+
+def test_a_re_analysis_keeps_the_environment_the_numbers_were_measured_in(tmp_path):
+    import importlib
+
+    from conftest import CODE
+
+    tier2 = importlib.import_module(f"{CODE}.tier2")
+    path = tmp_path / "layout.json"
+    measured = {
+        "result": {"x": 1},
+        "environment": {"date": "then", "hardware": "8 H100s"},
+        "analysis_environment": {"date": "an older analysis"},
+        "environment_note": "a note",
+    }
+    path.write_text(json.dumps(measured))
+    tier2.write_keeping_environment(path, {"x": 2}, json.loads(path.read_text()))
+    record = json.loads(path.read_text())
+    assert record["result"] == {"x": 2}
+    assert record["environment"] == measured["environment"]
+    assert record["analysis_environment"]["date"] not in ("then", "an older analysis")
+    assert record["environment_note"] == "a note"
