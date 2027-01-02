@@ -164,7 +164,7 @@ class Copier(torch.nn.Module):
     the first time. It should score 1.0 on MQAR."""
 
     def hidden(self, ids):
-        out = torch.zeros(*ids.shape, 512)
+        out = torch.zeros(*ids.shape, 50304)
         for b, row in enumerate(ids.tolist()):
             first = {}
             for t, tok in enumerate(row):
@@ -201,8 +201,40 @@ def test_passkey_prompt_fits_its_length_and_puts_the_needle_at_its_depth(depth):
     assert abs(at / len(ids) - depth) < 0.1
 
 
-def test_a_copier_finds_the_passkey():
-    rows = recall.needle(
-        Copier(), "cpu", lambda s: [t % 500 for t in fake_encode(s)], (300,), (0.5,), 2
-    )
-    assert rows[0]["length"] == 300 and 0.0 <= rows[0]["accuracy"] <= 1.0
+class BigramCopier(torch.nn.Module):
+    """Predicts what followed the last earlier occurrence of the current pair of tokens, as a
+    two-token induction head would. In a pass-key prompt only the needle has "key is" followed
+    by the key, so it answers every prompt right."""
+
+    def hidden(self, ids):
+        out = torch.zeros(*ids.shape, 50304)
+        for b, row in enumerate(ids.tolist()):
+            last = {}
+            for t in range(1, len(row)):
+                pair = (row[t - 1], row[t])
+                if pair in last:
+                    out[b, t, row[last[pair] + 1]] = 1.0
+                last[pair] = t
+        return out
+
+    def logits(self, h):
+        return h
+
+
+WORDS = {}
+
+
+def word_encode(text):
+    """One token per word or punctuation mark, with ids that never collide."""
+    import re
+
+    return [WORDS.setdefault(w, 1000 + len(WORDS)) for w in re.findall(r"\w+|[^\w\s]", text)]
+
+
+def test_needle_scores_a_model_that_copies_the_key_as_right_and_one_that_doesnt_as_wrong():
+    rows = recall.needle(BigramCopier(), "cpu", word_encode, (300, 600), (0.1, 0.9), 3)
+    assert [r["accuracy"] for r in rows] == [1.0] * 4
+    # Copying what followed a token's first occurrence gives " an" after the question's " is"
+    # (from "There is an important info"), never the key.
+    rows = recall.needle(Copier(), "cpu", word_encode, (300,), (0.5,), 3)
+    assert rows[0]["accuracy"] == 0.0
