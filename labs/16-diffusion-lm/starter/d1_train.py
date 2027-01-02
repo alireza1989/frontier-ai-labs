@@ -2,7 +2,7 @@
 """Start d1's diffu-GRPO training (step 10), with a reward log, pinned data and resuming added.
 
 `accelerate launch` runs this file once per GPU; `step10.py` builds the command. It runs d1's own
-`diffu_grpo_train.main()` with d1's own arguments, after four additions that change no training
+`diffu_grpo_train.main()` with d1's own arguments, after five additions that change no training
 step:
 
 1. Every call of d1's Countdown reward function appends one line to
@@ -12,7 +12,11 @@ step:
    to `$D1_LOG_DIR/trainer_log.jsonl` as well, from rank 0.
 3. The Countdown data loads at a pinned revision (`$D1_COUNTDOWN_REVISION`); d1's data_utils
    loads the Hub's latest.
-4. If the output folder already has a checkpoint, training resumes from it. d1's script always
+4. If the output folder already has a checkpoint, training resumes from it.
+5. d1's sampler (`DiffuGRPOTrainer.generate`) runs under `torch.no_grad()`. d1 calls it without,
+   so autograd keeps every layer's activations for the 6 sequences on each of the 128 denoising
+   passes; that ran out of memory on a 40 GB A100 (d1 trained on 80 GB ones). The tokens it
+   samples are the same either way. d1's script always
    starts from scratch (it calls `trainer.train()` with no argument), which would lose a run on a
    spot machine that was stopped.
 
@@ -77,6 +81,7 @@ def main() -> None:
     reward_func.countdown_reward_func = countdown_reward_func
 
     import diffu_grpo_train
+    import torch
     from diffu_grpo_config import DiffuGRPOConfig
     from diffu_grpo_trainer import DiffuGRPOTrainer
     from transformers import TrainerCallback
@@ -105,6 +110,7 @@ def main() -> None:
         return train(self, *args, **kwargs)
 
     DiffuGRPOTrainer.train = train_with_resume
+    DiffuGRPOTrainer.generate = torch.no_grad()(DiffuGRPOTrainer.generate)
 
     parser = TrlParser((DiffuGRPOConfig, ModelConfig))
     grpo_config, model_config = parser.parse_args_and_config()

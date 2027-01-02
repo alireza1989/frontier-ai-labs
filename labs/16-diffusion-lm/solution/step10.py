@@ -105,6 +105,7 @@ def train(max_steps: int) -> None:
         "D1_GRPO_DIR": str((root / "diffu-grpo").resolve()),
         "D1_LOG_DIR": str(LOGS.resolve()),
         "D1_COUNTDOWN_REVISION": COUNTDOWN_REVISION,
+        "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",  # less fragmentation in 40 GB
     }
     print(" ".join(cmd))
     subprocess.run(cmd, check=True, env=env, cwd=root / "diffu-grpo")
