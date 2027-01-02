@@ -31,9 +31,9 @@ exports stay in outputs/work/tier2/ (they are large and hold local paths);
 `./run.sh tier2 --reanalyze` redoes step 4 from them, on any machine.
 
 What is checked: every request got exactly the tokens it asked for; the traced steps were
-all decode steps with the profiled batch; and the traced step is within 15% of the TPOT
-measured for the same batch without the profiler (tracing every kernel in CUDA graphs adds
-some time).
+all decode steps with the profiled batch; and the traced step is within 15% of the TPOT the
+sweep measured at the same concurrency without the profiler (tracing every kernel in CUDA
+graphs adds some time).
 """
 
 from __future__ import annotations
@@ -281,8 +281,8 @@ def analyze(name: str, sqlite: Path, measured_tpot_s: float | None) -> dict:
             "exposed_comm_us": g["exposed_comm_us"],
             "idle_us": g["idle_us"],
             "shares": shares(g),
-            "top_kernels": [{"name": k} | v for k, v in top[:15]],
-            "comm_kernels": [{"name": k} | v for k, v in top if v["role"] != "compute"],
+            "top_kernels": [{"name": k, "role": r} | v for (k, r), v in top[:15]],
+            "comm_kernels": [{"name": k, "role": r} | v for (k, r), v in top if r != "compute"],
         }
     if not gpus:
         raise RuntimeError(f"no GPU in {sqlite} has two traced steps")
@@ -354,12 +354,20 @@ def run_layout(name: str, nsys: str | None) -> None:
         sqlite = export_sqlite(nsys, name)
         if sqlite is None:
             raise RuntimeError(f"nsys wrote no report for {name} (see {log_path})")
-        state["trace"] = analyze(name, sqlite, state["profiled_batch"]["tpot_s"])
+        state["trace"] = analyze(name, sqlite, sweep_tpot(state["rows"]))
         state["nsys_version"] = nsys_version(nsys)
         print_trace(name, state["trace"])
     state["complete"] = True
     save()
     print(f"Wrote {path}")
+
+
+def sweep_tpot(rows: list[dict]) -> float | None:
+    """The TPOT the sweep measured, without the profiler, at the profiled batch's
+    concurrency. (The profiled batch's own TPOT includes starting and stopping the
+    profiler, which takes far longer than a step.)"""
+    row = next((r for r in rows if r["concurrency"] == PROFILE_CONCURRENCY), None)
+    return row["tpot_s"] if row else None
 
 
 def nsys_version(nsys: str) -> str:
@@ -530,7 +538,7 @@ def main(argv: list[str] | None = None) -> int:
             sqlite, path = WORK / f"{name}.sqlite", layout_path(name)
             if sqlite.is_file() and path.is_file():
                 record = json.loads(path.read_text())["result"]
-                record["trace"] = analyze(name, sqlite, record["profiled_batch"]["tpot_s"])
+                record["trace"] = analyze(name, sqlite, sweep_tpot(record["rows"]))
                 print_trace(name, record["trace"])
                 write_result(path, record)
     else:

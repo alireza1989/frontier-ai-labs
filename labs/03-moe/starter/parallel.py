@@ -486,8 +486,9 @@ def gpu_steps(kernels: list[tuple], step_starts: list[float], all2all: bool) -> 
 
     Returns per-step averages in microseconds: the step ("span_us"), each role's kernel time
     ("us" by role), the communication that no compute kernel overlapped ("exposed_comm_us"),
-    and the time no kernel ran ("idle_us"); plus each kernel's time and calls per step with
-    its role, and the number of steps.
+    and the time no kernel ran ("idle_us"); plus each kernel's time and calls per step, keyed
+    by (name, role), and the number of steps. Kernels inside a CUDA graph can run side by
+    side, so the roles' times can add up to more than the step.
     """
     steps = len(step_starts) - 1
     if steps < 1:
@@ -499,7 +500,8 @@ def gpu_steps(kernels: list[tuple], step_starts: list[float], all2all: bool) -> 
     table: dict[str, dict] = {}
     for (s, e, name), role in zip(inside, labels, strict=True):
         spans[role].append((s, min(e, hi)))
-        row = table.setdefault(name[:240], {"role": role, "us": 0.0, "calls": 0})
+        # a kernel can have two roles (vLLM's all-reduce is attention's and the experts')
+        row = table.setdefault((name[:240], role), {"us": 0.0, "calls": 0})
         row["us"] += (e - s) / 1e3 / steps
         row["calls"] += 1 / steps
     comm = spans["dispatch"] + spans["combine"] + spans["other_comm"]
@@ -536,7 +538,8 @@ def read_trace(sqlite: Path) -> dict[int, dict]:
 
     A kernel belongs to a step if the call that launched it (cudaLaunchKernel,
     cuLaunchKernel or the cudaGraphLaunch of the CUDA graph it is a node of) started inside
-    the step's range on the same thread.
+    the step's range on the same thread. The kernel and its launch call are matched by
+    correlation id and process.
     """
     con = sqlite3.connect(str(sqlite))
     try:
@@ -553,7 +556,10 @@ def read_trace(sqlite: Path) -> dict[int, dict]:
             "FROM CUPTI_ACTIVITY_KIND_KERNEL AS k "
             "LEFT JOIN StringIds AS s ON k.shortName = s.id "
             "LEFT JOIN StringIds AS d ON k.demangledName = d.id "
+            # Correlation ids are counted per process, so the launch must also come from the
+            # kernel's process (the top bits of globalTid and globalPid are the process id).
             f"LEFT JOIN ({launches}) AS l ON k.correlationId = l.cid "
+            "AND l.tid / 16777216 = k.globalPid / 16777216 "
             "ORDER BY k.deviceId, k.start"
         ).fetchall()
         ranges = con.execute(

@@ -290,7 +290,7 @@ def test_gpu_steps_split_a_step_into_roles_and_idle_time(parallel):
     assert s["dispatch"] + s["combine"] + s["other_comm"] + s["compute"] + s["idle"] == (
         pytest.approx(1.0)
     )
-    assert g["kernels"][GATHER] == {"role": "dispatch", "us": pytest.approx(0.01), "calls": 1}
+    assert g["kernels"][(GATHER, "dispatch")] == {"us": pytest.approx(0.01), "calls": 1}
 
 
 def make_export(path):
@@ -302,7 +302,7 @@ def make_export(path):
         """
         CREATE TABLE StringIds (id INTEGER PRIMARY KEY, value TEXT);
         CREATE TABLE CUPTI_ACTIVITY_KIND_KERNEL (start INT, end INT, deviceId INT,
-            correlationId INT, shortName INT, demangledName INT);
+            correlationId INT, globalPid INT, shortName INT, demangledName INT);
         CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME (start INT, end INT, globalTid INT,
             correlationId INT);
         CREATE TABLE NVTX_EVENTS (start INT, end INT, globalTid INT, text TEXT, textId INT,
@@ -311,31 +311,38 @@ def make_export(path):
     )
     names = {1: "fused_moe_kernel", 2: GATHER, 3: "cudaGraphLaunch"}
     con.executemany("INSERT INTO StringIds VALUES (?, ?)", names.items())
-    cid = 0
-    for device, tid in ((0, 1000), (1, 2000)):
+    # Each GPU has its own worker process (nsys ids: globalPid = pid << 24, and a thread's
+    # globalTid = globalPid + its thread id), and each process counts its correlation ids
+    # from 1, so the same id appears on both GPUs.
+    for device, pid in ((0, 1000), (1, 2000)):
+        gpid = pid << 24
+        tid = gpid + 7
         for i in range(3):
             t0 = 1_000_000 * i + device * 10
             con.execute(
                 "INSERT INTO NVTX_EVENTS VALUES (?, ?, ?, ?, NULL, 59)",
                 (t0, t0 + 50_000, tid, "execute_context_0(0)_generation_4(4)"),
             )
-            cid += 1
+            cid = i + 1
             con.execute(
                 "INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (?,?,?,?)",
                 (t0 + 100, t0 + 200, tid, cid),
             )
             # a CUDA graph: two kernels with the graph launch's correlation id
             con.execute(
-                "INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?,?,?,?,1,1)",
-                (t0 + 5_000, t0 + 400_000, device, cid),
+                "INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?,?,?,?,?,1,1)",
+                (t0 + 5_000, t0 + 400_000, device, cid, gpid),
             )
             con.execute(
-                "INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?,?,?,?,2,2)",
-                (t0 + 400_000, t0 + 500_000, device, cid),
+                "INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (?,?,?,?,?,2,2)",
+                (t0 + 400_000, t0 + 500_000, device, cid, gpid),
             )
     # a kernel launched outside any step range (sampling, say) belongs to no step
-    con.execute("INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (60000, 60100, 1000, 999)")
-    con.execute("INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (600000, 610000, 0, 999, 1, 1)")
+    tid0 = (1000 << 24) + 7
+    con.execute(f"INSERT INTO CUPTI_ACTIVITY_KIND_RUNTIME VALUES (60000, 60100, {tid0}, 99)")
+    con.execute(
+        f"INSERT INTO CUPTI_ACTIVITY_KIND_KERNEL VALUES (600000, 610000, 0, 99, {1000 << 24}, 1, 1)"
+    )
     con.commit()
     con.close()
 
@@ -348,6 +355,7 @@ def test_read_trace_finds_each_gpus_steps_through_the_launch_calls(parallel, tmp
     assert trace[0]["step_starts"] == [5_000, 1_005_000, 2_005_000]
     assert trace[1]["step_starts"] == [5_010, 1_005_010, 2_005_010]
     assert trace[0]["step_names"] == [(0, 0, 4, 4)] * 3
+    # every kernel once, though each correlation id exists in both processes
     assert len(trace[0]["kernels"]) == 7 and len(trace[1]["kernels"]) == 6
     g = parallel.gpu_steps(trace[0]["kernels"], trace[0]["step_starts"], all2all=True)
     assert g["steps"] == 2 and g["span_us"] == pytest.approx(1000)
