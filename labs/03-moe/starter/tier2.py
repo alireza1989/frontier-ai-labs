@@ -202,7 +202,9 @@ async def sweep(rows: list[dict], save) -> None:
     for c in CONCURRENCY:
         if c in done:
             continue
-        await timed_batch(c, 16, seed=10_000 + c)  # warm-up at this batch size
+        # A warm-up at this batch size: Triton compiles some kernels the first time it sees
+        # a new number of tokens per expert (vLLM's log warns of it), which is not a step.
+        await timed_batch(c, OUT_LEN // 4, seed=10_000 + c)
         runs = [await timed_batch(c, OUT_LEN, seed=1000 * c + r) for r in range(REPEATS)]
         row = {"concurrency": c, "runs": runs}
         for key in ("tokens_per_s", "tpot_s", "ttft_s"):
@@ -456,8 +458,11 @@ def draw(summary: dict, path: Path) -> None:
         xs = [r["concurrency"] for r in rows]
         a.plot(xs, [r[name]["tokens_per_s"] for r in rows], marker="o", color=color, label=name)
         b.plot(xs, [r[name]["tpot_s"] * 1e3 for r in rows], marker="o", color=color, label=name)
+    ticks = [r["concurrency"] for r in summary["by_concurrency"]]
     for ax in (a, b):
         ax.set_xscale("log", base=2)
+        ax.set_xticks(ticks)
+        ax.set_xticklabels([str(t) for t in ticks])
         ax.set_xlabel("concurrent requests")
     a.set_yscale("log")
     a.set_ylabel("generated tokens per second, whole node")
