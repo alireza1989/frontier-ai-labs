@@ -1,5 +1,5 @@
 {
-  "what": "The rented GPU time behind steps 5 to 8, written by hand from the coordinator's command log (gpu/gcp.sh does not log it). The cost is the hours times the spot list price for us-central1 on the Google Cloud pricing page read on 29 December 2026; the invoice may differ. The machine was stopped, not deleted, so its disk (with the downloaded models) still costs a little until it is deleted; that is not counted here.",
+  "what": "The rented GPU time behind steps 5 to 8 (Tier 1) and steps 10 and 11 (Tier 2), written by hand from the coordinator's command log (gpu/gcp.sh does not log it). The cost is the hours times the spot list price for us-central1 on the Google Cloud pricing page read on 29 December 2026; the invoice may differ. The machine was stopped, not deleted, so its disk (with the downloaded models) still costs a little until it is deleted; that is not counted here.",
   "runs": [
     {
       "date": "2026-12-31",
@@ -15,7 +15,62 @@
       "cost_usd": 9.3,
       "note": "Includes setup, installing both Tier 1 environments, downloading the models, ./run.sh smoke and steps 5 to 8, each run once. Result files are dated 16:40 to 20:38 UTC (step 5 16:40 to 16:55, step 6 16:58 to 19:30, step 7 19:36 to 20:12, step 8 20:24 to 20:38). Step 6 exited with an error after writing its summary, because its check compared the hash of the 50 batch-1 problems with that of the 200 batch-32 problems; the check is fixed, and the summaries of steps 6 to 8 were rebuilt from these files on my Mac, with no GPU.",
       "code_commit": "71d99a0"
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "machine": "a2-highgpu-4g (4 x NVIDIA A100-SXM4, 40 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot, termination action STOP",
+      "name": "lab16t2a",
+      "intervals_utc": [
+        "03:51:46-04:01:37",
+        "04:12:29-09:51:38"
+      ],
+      "timezone": "UTC",
+      "hours": 5.817,
+      "price_per_hour_usd": 8.816,
+      "cost_usd": 51.28,
+      "step": "step 10",
+      "note": "Google stopped the spot machine at 04:01:37, while the first starts were failing (a relative path, then pyarrow's NumPy requirement); I started it again at 04:12:29. Then a 16-step probe, which ran out of memory in d1's sampler until the sampler ran under no_grad and failed once on Python 3.12's random.seed, the 1,472-step run resumed from the probe's checkpoint (04:28 to about 09:35), d1's evaluation of LLaDA and of the last checkpoint, and the report. The machine was powered off from inside at 09:51:38, because my gcloud login had expired (see NOTES.md); its disk is not counted.",
+      "code_commit": "55d5d5d"
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100-SXM4, 40 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot, termination action STOP",
+      "name": "lab16t2b",
+      "intervals_utc": [
+        "03:52:16-09:57:30"
+      ],
+      "timezone": "UTC",
+      "hours": 6.087,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 13.42,
+      "step": "step 11",
+      "note": "Setup, the training data, the block-diffusion fine-tune (4.31 hours of steps, ending at about 08:35), then the evaluations of Qwen2.5-1.5B-Instruct, NVIDIA's Fast_dLLM_v2_1.5B and my checkpoints (about 08:45 to 09:57; a waiting script that matched its own command line held the start for about 10 minutes). Powered off from inside at 09:57:30; its disk is not counted.",
+      "code_commit": "88210e6 (data and training), 5d786d8 (evaluations). step11_train_bd.json records 5d786d8, because the evaluation code was copied to the machine while the training ran; the training process had loaded 88210e6."
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100-SXM4, 40 GB)",
+      "zone": "us-central1-a",
+      "provisioning": "spot, termination action STOP",
+      "name": "lab16t2c",
+      "intervals_utc": [
+        "04:28:46-06:36:09"
+      ],
+      "timezone": "UTC",
+      "hours": 2.123,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 4.68,
+      "step": "step 11, AR control",
+      "note": "Setup, the same training data, the AR control's fine-tune and its evaluations (one evaluation failed on gzip.open's missing mtime argument and was run again after the fix). Powered off from inside at 06:36:09; its disk is not counted.",
+      "code_commit": "9144214 (data and training), 5d786d8 (evaluations)"
     }
   ],
-  "total_cost_usd": 9.3
+  "total_cost_usd": 78.68
 }
