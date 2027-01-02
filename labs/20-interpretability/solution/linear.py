@@ -54,7 +54,9 @@ def fit(X, y, C: float, device: str = "cpu", max_iter: int = 300) -> Probe:
     X is (n, d), as a NumPy array or a tensor of any float dtype; y holds class ids 0 to
     n_classes - 1. Features are standardised with the training mean and standard deviation (a
     feature that never varies gets a standard deviation of 1, so it stays 0). Full-batch L-BFGS
-    with a strong-Wolfe line search, as scikit-learn's default solver does.
+    with a strong-Wolfe line search, as scikit-learn's default solver does. It stops after
+    max_iter iterations and does not report whether it converged; an unconverged fit can only
+    score lower than a converged one.
     """
     # BEGIN SOLUTION
     x = _float(X, device)

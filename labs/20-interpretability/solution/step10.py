@@ -258,7 +258,11 @@ def main() -> int:
         kind: [r for r in rows if r["name"] == kind and r["layer"] != "all"]
         for kind in ("router logits", "expert choice")
     }
-    best_layer = max(per_layer["router logits"], key=lambda r: r["accuracy"])
+    # The best single layer is chosen on the development windows, never on the test set.
+    best_layer = max(
+        per_layer["router logits"],
+        key=lambda r: (max(t["dev_accuracy"] for t in r["dev_table"]), -r["layer"]),
+    )
     print(f"\n{'probe':<28} {'test accuracy':>14} {'on ambiguous tokens':>20}")
     for r in [*[r for r in rows if r["layer"] in ("all", best_layer["layer"])], *baselines]:
         name = r["name"] + (f", layer {r['layer']}" if "layer" in r else "")

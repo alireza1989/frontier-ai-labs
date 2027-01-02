@@ -6,7 +6,8 @@ block 12, 0-based (`model.layers.12` in Hugging Face's module names, which is th
 SAELens uses for a Hugging Face model, and index 13 of `output_hidden_states`).
 
 SAELens 6.59.1, the version tier1/ pins, is checked for what this code relies on
-(sae_lens/config.py, sae_lens/load_model.py, sae_lens/llm_sae_training_runner.py):
+(config.py, load_model.py and llm_sae_training_runner.py, read in the 6.59.1 wheel; on GitHub
+at https://github.com/decoderesearch/SAELens/blob/v6.59.1/sae_lens/):
 
 - transformer-lens 4 removed HookedTransformer, so the model is a plain transformers model
   wrapped in SAELens's `HookedProxyLM`, which puts a forward hook on the named module;
@@ -29,7 +30,8 @@ MODEL_ID = "Qwen/Qwen2.5-0.5B"
 MODEL_REVISION = "060db6499f32faf8b98477b0a26969ef7d8b9987"
 DATA_REPO = "HuggingFaceFW/fineweb-edu"
 # The commit of the dataset step 11 pins. Training text comes from the first file of its
-# 10-billion-token sample and evaluation text from the last, so the two never share a document.
+# 10-billion-token sample and evaluation text from the last, so no row is read by both. FineWeb
+# deduplicates within each crawl only, so the same text may still appear in both files.
 DATA_REVISION = "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
 TRAIN_FILE = "sample/10BT/000_00000.parquet"
 EVAL_FILE = "sample/10BT/013_00000.parquet"

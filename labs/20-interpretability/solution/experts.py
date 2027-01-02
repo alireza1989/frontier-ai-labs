@@ -4,7 +4,8 @@ Qwen3-30B-A3B has 48 decoder blocks, each with a mixture-of-experts layer of 128
 which every token uses 8. In transformers 5.27.1 each such layer's router is
 `model.layers[i].mlp.gate`, a `Qwen3MoeTopKRouter`, whose forward returns
 `(router_logits, routing_weights, selected_experts)`: the 128 logits of every token, the
-weights of its top 8 and their ids (transformers/models/qwen3_moe/modeling_qwen3_moe.py).
+weights of its top 8 and their ids (modeling_qwen3_moe.py at
+https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/models/qwen3_moe/modeling_qwen3_moe.py).
 A forward hook on it therefore sees the logits, the chosen experts and, as its input, the
 hidden state the router reads (the block's residual stream after attention, normalised).
 
@@ -134,8 +135,10 @@ class NgramBaseline:
     (n=2, falling back to n=1 for a pair never seen in training): the domain in which it
     occurred most often in the training windows, with add-one smoothing.
 
-    This is what the text itself says about the domain with no model at all; a probe on the
-    routers only shows something the model adds if it beats this.
+    This is what the token itself says about the domain with no model at all. A probe on the
+    routers that beats it shows only that the routers use the context around the token; a
+    baseline with no model that reads that context (say, a bag of the window's earlier tokens)
+    might do as well.
     """
 
     def __init__(self, n: int, n_classes: int):
