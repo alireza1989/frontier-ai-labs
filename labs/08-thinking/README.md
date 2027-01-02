@@ -8,7 +8,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 ## Status
 
-Tier 0 steps 1 to 5 ran on my M1 Pro (16 GB) with the numbers below. Step 6 (the recursive loop) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`, for $0.19. Tier 1 (steps 7 to 12) ran on 31 December 2026 on one rented A100 40 GB: 4.61 machine-hours, about $10.17 on spot (`results/gpu_runs.json`). Only 2 of the 44,800 replies its GRPO runs sampled earned the format reward, so they were in effect trained on correctness alone; the Tier 1 section says why. Tier 2 is not written.
+Tier 0 steps 1 to 5 ran on my M1 Pro (16 GB) with the numbers below. Step 6 (the recursive loop) ran on 29 December 2026 on my new Mac (M5 Pro, 48 GB) with `claude-haiku-5-5`, for $0.19. Tier 1 (steps 7 to 12) ran on 31 December 2026 on one rented A100 40 GB: 4.61 machine-hours, about $10.17 on spot (`results/gpu_runs.json`). Only 2 of the 44,800 replies its GRPO runs sampled earned the format reward, so they were in effect trained on correctness alone; the Tier 1 section says why. Tier 2 (steps 13 to 15) ran on 2 January 2027 (UTC) on Qwen3-0.6B, the model of Tier 0's chart, on two rented A100 40 GB machines: 6.25 machine-hours, about $13.77 on spot, and step 13's scores were also measured on my M5 Pro with Tier 0's MLX code. In short: step 13's length penalty cut tokens on easy problems by 23% with no loss of accuracy (α = 0.2) or by 55% with a loss on those same problems (α = 0.4), so the brief's aim of a third without losing accuracy was not met cleanly; step 14's trained merge step scored 0.590 against 0.570 for self-consistency at the same token count, a gap inside the noise; and step 15's reward-guided beam search lost to best-of-N at matched compute.
 
 Where this is smaller or different from the brief:
 - The model is Qwen3-0.6B (pinned revision) run with MLX (mlx-lm 0.32.2), not PyTorch. The brief's helper package `reasoning-from-scratch` is PyTorch only, so I wrote the verifier and the loops myself (`solution/verifier.py`, `solution/loops.py`).
@@ -24,7 +24,7 @@ Where this is smaller or different from the brief:
 | Tier 1 | One rented H100 for about 15 hours. | about 15 GPU-hours, $30 to 60 |
 | Tier 2 | One H100 for 20 to 40 more hours. | one H100, 20 to 40 more GPU-hours |
 
-Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine. I ran Tier 1 on one A100 40 GB rather than an H100, with LoRA instead of full fine-tuning; the Tier 1 section says why.
+Tier 0 runs on a laptop. Tier 1 needs one rented GPU (or, for some labs, only API credit). Tier 2 is a stretch on more hardware. The estimates are the course's, not measurements of mine. I ran Tier 1 on one A100 40 GB rather than an H100, with LoRA instead of full fine-tuning; the Tier 1 section says why. Tier 2 also ran on A100 40 GB machines, on Qwen3-0.6B, in 6.25 machine-hours rather than 20 to 40 H100-hours; the Tier 2 section says why.
 
 ## Setup
 
@@ -44,7 +44,7 @@ Tier 0 needs an Apple silicon Mac, because the model runs on MLX. I did not writ
 
 Code the course points to as a reference (read or cloned, not installed by `uv sync`): rasbt/reasoning-from-scratch; alexzhang13/rlm (the RLM code); Jiayi-Pan/TinyZero (the Countdown task).
 
-Tier 1 runs on a rented Linux machine with an NVIDIA GPU, in its own environments (`tier1/` and, for Harbor, `tier1-bench/`), which `./run.sh` uses for steps 7 to 12; the Tier 1 section lists their versions. The course pins Tier 1 to trl 1.20.0, vllm 0.35.0, datasets 5.2.0 and harbor 0.31.0, and the first two and the last can't share one environment (NOTES.md). Tier 2's setup is not written.
+Tier 1 runs on a rented Linux machine with an NVIDIA GPU, in its own environments (`tier1/` and, for Harbor, `tier1-bench/`), which `./run.sh` uses for steps 7 to 12; the Tier 1 section lists their versions. The course pins Tier 1 to trl 1.20.0, vllm 0.35.0, datasets 5.2.0 and harbor 0.31.0, and the first two and the last can't share one environment (NOTES.md). Tier 2 (steps 13 to 15) runs on the same kind of machine, in the `tier1/` environment, with its settings in `tier2.toml`; step 13's `--mlx` part runs on a Mac in the main environment.
 
 Steps that call a model API read the key from the provider's environment variable, such as `OPENAI_API_KEY`. Never put a key in a file in this repo. Each result file will record the model id and what the run cost.
 
@@ -318,17 +318,147 @@ No trial errored, and every prompt Harbor's agent built matched step 11's. The t
 
 ### Tier 2 · Stretch
 
+Tier 2 ran on 2 January 2027 (UTC) on two rented A100 40 GB machines at once, one for step 13 and one for steps 14 and 15. Every number in this section comes from a file in `results/`; settings come from `tier2.toml`, and every result file records the config it ran with. Machine time and cost are in `results/gpu_runs.json`: 6.25 machine-hours on two `a2-highgpu-1g` spot machines in us-central1-b (2.20 hours for step 13, 4.05 hours for the GPU smoke run and steps 14 and 15), about $13.77 at the spot list price ($2.204 an hour), with no preemption. My estimate before the runs was 4 to 5 machine-hours in all; the merge step's training, with its long prompts, and step 15's labels took longer than I guessed. gcloud's login expired during the runs, so I copied the results back with scp and the Compute Engine ssh key and stopped each machine from inside (`sync`, then `sudo poweroff`); the hours end there.
+
+**Which model.** The brief asks for the new point of step 13 on the Tier 0 curve, and steps 14 and 15 compare with self-consistency and best-of-N, which are Tier 0's methods. Tier 0's curve is Qwen3-0.6B with a chat prompt; Tier 1's models are Qwen3-1.7B-Base with R1-Zero's prompt, and (as the Tier 1 section says) their rows don't belong on Tier 0's chart. So all of Tier 2 uses Qwen3-0.6B at Tier 0's pinned commit, with Tier 0's prompt (the chat template with thinking off), Tier 0's sampling (temperature 0.7, top-p 0.95, at most 768 new tokens) and Tier 0's verifier. What Tier 2 takes from Tier 1 is the code: TRL's GRPO trainer with vLLM in colocate mode, LoRA (rank 32 on every linear layer), the resumable checkpoints and the GPU clock (`solution/train.py`), and the Tier 1 environment (`tier1/`). Tier 1's trained models were not kept when its machine was deleted, and they are the wrong model for these comparisons anyway.
+
+**What "thinking" means here.** Step 13 shortens the visible chain of thought of the non-thinking mode, the reply Tier 0's greedy point measures. Qwen3-0.6B's thinking mode (Tier 0's step 4) mostly did not close its thoughts within 1,024 tokens, so GRPO on it would have been trained mostly on cut-off replies.
+
+**Machine and size.** The brief budgets one H100 for 20 to 40 hours. My cap for Tier 2 was $80, and I kept to A100 40 GB machines, a third of an H100's spot price (`a2-highgpu-1g`, $2.204 an hour on spot). A 0.6B model makes every run small: each GRPO run is 200 optimizer steps (50 rollouts of 32 prompts x 8 replies), as in Tier 1.
+
+**Running it.** From the repo root:
+
+```bash
+TERMINATION_ACTION=STOP MAX_RUN=8h gpu/gcp.sh create lab08t2 a2-highgpu-1g us-central1-b
+gpu/gcp.sh setup lab08t2
+gpu/gcp.sh run lab08t2 08-thinking tier2-smoke   # steps 13 to 15 on tiny random models, with vLLM
+gpu/gcp.sh run lab08t2 08-thinking tier2         # steps 13, 14 and 15 (I split them over two machines)
+gpu/gcp.sh fetch lab08t2 08-thinking
+gpu/gcp.sh delete lab08t2
+```
+
+Then, for step 13's MLX scores, copy each run's LoRA adapters (about 80 MB each) from `outputs/solution/tier2/models/step13-alpha-*/adapter` on the machine into the same place here, and run `./run.sh step13 --mlx` on a Mac. Every Tier 2 step also runs on a laptop CPU with tiny random models: `./run.sh step13 --smoke` (and `step14`, `step15`).
+
 #### Step 13 · Shorten thinking
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step13`
+Status: ran on 2 January 2027 on one A100 40 GB (training and vLLM scores), then on my M5 Pro (MLX scores). Needs: one NVIDIA GPU with 40 GB, on Linux; then a Mac for `--mlx`. Run: `./run.sh step13` on the GPU machine, then `./run.sh step13 --mlx` on a Mac after copying the adapters back (`--plot` redraws the chart from the result files).
+
+Brief's aim: cut tokens on easy problems by a third without losing accuracy, and show the new point on the Tier 0 curve.
+
+- **The penalty.** A right reply's reward is 1 − α · sigmoid((length − mean) / std), where the mean and standard deviation are over the right replies to the same prompt in the rollout; a wrong reply gets 0 whatever its length. This is the reward of [Arora and Zanette (2025)](https://arxiv.org/abs/2502.04463) (their equations 4 and 5, checked in the paper's HTML version). A right answer always beats a wrong one, and among right answers the shorter ones earn more. The paper tried α up to 0.4; I ran α = 0.2 and 0.4.
+- **A control run.** GRPO changes length on its own (Tier 1's GSM8K run, step 7, got 40% shorter with no penalty at all). So a third run, α = 0, trains on correctness alone with everything else the same, and every run uses Dr. GRPO's loss, which has no length bias of its own (Tier 1's step 9). The three runs see the same prompts in the same order.
+- **Training.** From Qwen3-0.6B, LoRA, 200 optimizer steps each, on GSM8K's and MATH's train splits (14,898 questions after dropping duplicates; MATH-500's problems are from MATH's test split, and no training question equals one of the 200).
+- **Easy problems**, fixed before training from Tier 0's own samples of this model (`results/step3_samples.json`): the 68 of the 200 where at least 12 of the 16 samples were right (38 GSM8K, 30 MATH-500). The untrained model gets 67 of them right greedily.
+- **Scoring.** Every model answers the 200 problems greedily, at most 768 tokens, scored by Tier 0's verifier, twice: with vLLM on the GPU machine (`results/step13_length.json`), and with Tier 0's own MLX code on my Mac (`results/step13_mlx.json`), so the new points sit on Tier 0's curve measured the way everything else on it was. I reran the untrained model on the Mac too, to see how far a rerun of the same code moves: 0.505 instead of Tier 0's 0.520, with the same verdict on 179 of 200 problems (the M1 Pro and the M5 Pro don't give identical greedy replies).
+
+![Tier 0's curve with step 13's greedy points](results/step13_curve.png)
+
+Results, MLX (Tier 0's harness; `results/step13_mlx.json`). "Cut" is the drop in mean tokens on the 68 easy problems against Tier 0's greedy run:
+
+| Model | Accuracy | 95% interval | Tokens per answer | Easy: tokens | Easy: cut | Easy: right | Cut off at 768 |
+|---|---|---|---|---|---|---|---|
+| Qwen3-0.6B (Tier 0's greedy point) | 0.520 | 0.451 to 0.588 | 419 | 285 | | 67 of 68 | 33 |
+| GRPO, correctness only (α = 0) | 0.515 | 0.446 to 0.583 | 448 | 282 | 1% | 65 of 68 | 44 |
+| GRPO + length penalty, α = 0.2 | 0.520 | 0.451 to 0.588 | 362 | 221 | 23% | 64 of 68 | 37 |
+| GRPO + length penalty, α = 0.4 | 0.470 | 0.402 to 0.539 | 264 | 127 | 55% | 57 of 68 | 19 |
+
+The same models scored with vLLM on the GPU machine (`results/step13_length.json`; the cut is against the untrained model scored the same way):
+
+| Model | Accuracy | 95% interval | Tokens per answer | Easy: tokens | Easy: cut | Easy: right | Cut off at 768 |
+|---|---|---|---|---|---|---|---|
+| Qwen3-0.6B | 0.495 | 0.426 to 0.564 | 426 | 297 | | 67 of 68 | 34 |
+| GRPO, correctness only (α = 0) | 0.490 | 0.422 to 0.559 | 457 | 284 | 4% | 66 of 68 | 46 |
+| GRPO + length penalty, α = 0.2 | 0.520 | 0.451 to 0.588 | 360 | 211 | 29% | 66 of 68 | 35 |
+| GRPO + length penalty, α = 0.4 | 0.500 | 0.431 to 0.569 | 254 | 128 | 57% | 56 of 68 | 15 |
+
+What it shows:
+
+- **The penalty shortens, and the control shows it is the penalty.** On correctness alone, replies did not get shorter (the right replies in a rollout averaged 322 tokens in the first three rollouts and 325 in the last three). With α = 0.2 they fell to 220 and with α = 0.4 to 157 (`runs.*.rollouts` in `step13_length.json`), and the greedy answers on easy problems shrank by 23% and 55% (MLX).
+- **The brief's aim was not met cleanly by either run.** α = 0.2 kept accuracy (0.520, the same as Tier 0's point) but cut only 23% on easy problems by MLX and 29% by vLLM, short of a third. α = 0.4 cut more than half, but it lost accuracy on the very problems it shortened most: 57 of the 68 easy problems right against 67 before (vLLM: 56 against 67). Overall it scored 0.470 against 0.520 by MLX (−5.0 points, 95% interval −11.0 to +1.0 from resampling the problems) and 0.500 against 0.495 by vLLM (+0.5, −6.0 to +7.0), because it also stopped running into the 768-token limit on harder problems (19 cut-off replies against 33). So by the step's written rule (at least a third fewer tokens on easy problems, overall accuracy not below the untrained model's) α = 0.4 passes on vLLM and fails on MLX, and in both it got worse on easy problems. I read that as "not met": somewhere between α = 0.2 and 0.4 there is probably a setting that cuts a third and keeps easy problems right, but I did not search for it on the 200 problems, which would tune on the test set.
+- **What the short answers lose.** I read four of the twelve easy problems the α = 0.4 model lost under vLLM: each reply is a third to a half as long as the untrained model's and writes out less of the working; two compute something other than what was asked, and one is a plain addition slip. The slip from GSM8K (problem 424, answer 570): "4 buses × 60 = 240 employees, 6 minibuses × 30 = 180 employees, 10 minivans × 15 = 150 employees. Total = 240 + 180 + 150 = **670 employees**" (98 tokens; the untrained model wrote 281 and got it right). The replies themselves are not committed (they are in `outputs/`, copied from the machine); the per-problem scores and lengths are in `per_problem` of the result files.
+- On the chart, α = 0.2 sits to the left of Tier 0's greedy point at the same accuracy: the cheapest way to 0.52 on this chart. Its vLLM diamond is hidden under its MLX star (0.520 at 360 and 362 tokens).
+- GPU time, inside optimizer steps (generation included): 0.65, 0.64 and 0.61 hours for α = 0, 0.2 and 0.4 (`runs.*.record.gpu_hours`). With model loading and saving, each run's process took 0.68, 0.66 and 0.63 hours.
 
 #### Step 14 · Think in parallel
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step14`
+Status: ran on 2 January 2027 on one A100 40 GB. Needs: one NVIDIA GPU with 40 GB, on Linux. Run: `./run.sh step14`
+
+Brief's task: generate four paths with a shared prompt, train a merge step that reads all four and answers, and compare with self-consistency at the same token count.
+
+- **Paths.** Qwen3-0.6B writes four paths per question with Tier 0's prompt and sampling. The four come from one vLLM request with n = 4, so the prompt is read once and its cache is shared.
+- **The merge step** is Qwen3-0.6B trained with GRPO (LoRA, 200 optimizer steps) to read the question and four paths and give a final answer; its reward is 1 for a right answer (Tier 0's verifier) and 0 otherwise. Its prompt (`MERGE` in `solution/step14.py`) says some attempts may be wrong or unfinished and asks it to compare them, explain briefly and box the answer. It trained on the paths of 2,400 training questions, generated once before training (55% of those paths were right; on 868 of the 2,400 questions the four paths disagreed on being right). Its replies were capped at 384 tokens.
+- **The comparison**, on the 200 problems: the model sampled 16 replies per problem (these are also step 15's best-of-N candidates), and the first four are the paths. The trained merge step answers greedily over them, and so does the untrained model with the same prompt, to show what the training added. Self-consistency votes over the first N of the same 16 samples, for N = 1 to 16. Cost is generated tokens, as on Tier 0's chart: the four paths plus the merge step's reply. The merge step also reads the four paths as its prompt, 1,817 tokens per problem on average; that is prompt processing, not generation, and the comparison leaves it out. "The same token count" is the smallest N whose self-consistency generates at least as many tokens.
+
+Results (`results/step14_parallel.json`):
+
+| Method | Accuracy | 95% interval | Generated tokens per problem |
+|---|---|---|---|
+| one sample (the first path) | 0.465 | 0.397 to 0.534 | 420 |
+| self-consistency, N = 4 (the same four paths) | 0.550 | 0.481 to 0.617 | 1,668 |
+| **four paths + trained merge step** | **0.590** | 0.521 to 0.656 | 1,831 (1,668 + 163) |
+| four paths + untrained merge step | 0.515 | 0.446 to 0.583 | 1,962 (1,668 + 294) |
+| self-consistency, N = 5 (the same token count) | 0.570 | 0.501 to 0.637 | 2,075 |
+| self-consistency, N = 6 | 0.585 | 0.516 to 0.651 | 2,488 |
+| self-consistency, N = 16 | 0.625 | 0.556 to 0.689 | 6,660 |
+| pass@4 over the four paths (ceiling for choosing) | 0.700 | | 1,668 |
+
+![Self-consistency for N = 1 to 16 and the merge step](results/step14_parallel.png)
+
+What it shows:
+
+- **The trained merge step beat self-consistency at the same token count, by a margin inside the noise.** 0.590 against 0.570 for self-consistency with N = 5: +2.0 points, 95% interval −3.0 to +7.0 (from resampling the problems). Against voting over the same four paths it is +4.0 (−0.5 to +8.5). It matched self-consistency with six samples (0.585) for three quarters of the tokens. One seed and 200 problems can't separate these.
+- **The training is what made it work.** Untrained, the same model reading the same four paths scored 0.515, below a plain vote over them, and 75 of its 200 replies ran into the 384-token limit (it tends to solve the problem again). Trained, it cut off 7, wrote 163 tokens on average, and on the training questions its reward rose from 0.56 to 0.76 over the run (means of the first and last three rollouts).
+- **How it differs from a vote.** Against the majority of the same four paths, the trained merge step was right on 16 problems where the vote was wrong and wrong on 8 where the vote was right. It solved one problem none of the four paths solved. pass@4 is 0.700: on 140 problems at least one path was right, and the merge step got 117 of them, so on 23 it missed a right path.
+- Self-consistency from vLLM's samples agrees with Tier 0's (MLX) at N = 4 (0.550 against 0.545) and differs by a few points elsewhere (0.625 against 0.595 at N = 16); the intervals overlap.
+- GPU time: 1.81 hours inside optimizer steps for the merge step's training, plus 82 seconds to sample the 16 replies per problem (`merge_run.record.gpu_hours`, `samples_seconds`). The merge step's prompts are about 1,800 tokens long, which makes each optimizer step slower than step 13's. 2 of the 2,400 training prompts were longer than the 3,712-token limit and were dropped.
 
 #### Step 15 · Guide a search
 
-Status: not run yet. Needs: one H100. Run: `./run.sh step15`
+Status: ran on 2 January 2027 on one A100 40 GB. Needs: one NVIDIA GPU with 40 GB, on Linux, after step 14 (it uses step 14's 16 samples per problem). Run: `./run.sh step15` (`--stage labels`, `prm` or `search` runs one part)
+
+Brief's task: train a small process reward model (PRM) on step labels from the lab's verifier, then run reward-guided beam search, and compare with best-of-N at matched compute.
+
+- **Steps.** A step is a stretch of a reply up to and including a blank line. Qwen3-0.6B writes its solutions in short paragraphs and headings, so this splits its replies into about 14 steps on average (at most 16; later ones are joined into the last).
+- **Step labels, from the verifier** (Math-Shepherd's method, `solution/prm.py`). The model answered 1,000 training questions (GSM8K and MATH train, none of step 14's), 4 replies each. From each reply cut after each of its steps, it wrote 4 completions, and the step's label is the share of them that Tier 0's verifier marks right; the last step's label is whether the reply itself is right. That made 57,771 labelled steps from 215,084 completions (57 million generated tokens, 1.04 hours on the A100; `results/step15_labels.json`). 57% of the 4,000 replies were right.
+- **The PRM** is Qwen3-0.6B with one linear output on its last hidden layer, read at the last token of each step, fully fine-tuned (not LoRA) with binary cross-entropy against the labels: 2 epochs, 224 optimizer steps, 3 minutes of GPU time, on the replies of 900 questions. On the 100 held-out questions (400 replies), its score at the last step separates right replies from wrong ones with an AUC of 0.91 (mean score 0.74 for right replies, 0.21 for wrong ones), and its score at earlier steps predicts whether any completion from there was right with an AUC of 0.86 (`results/step15_prm.json`).
+- **Best-of-N** picks, among the first N of step 14's 16 samples per problem, the reply whose last step the PRM scores highest. For reference the file also has the lowest step score as the pick, a vote weighted by the PRM's scores, and the plain majority vote, all over the same samples.
+- **Beam search** (`prm.beam_search`) grows N candidates per problem at each step: the first step is sampled N times, the PRM scores every candidate, the best N / 4 are kept, and each is extended by 4 sampled next steps (vLLM stops a step at a blank line). Finished candidates are set aside, the search ends once N / 4 have finished, and the answer is the finished candidate with the highest PRM score. Sampling is Tier 0's (temperature 0.7, top-p 0.95), and a path is at most 768 tokens.
+- **Matched compute** is generated tokens per problem, the measure of Tier 0's chart, with every pruned candidate counted. Each iteration of beam search generates N candidates per problem, as many as best-of-N has paths, so the same N is roughly the same cost; the table gives both measured. The PRM's own reading is not in that count and is much larger for beam search, which scores every prefix again at each step (about 30,000 tokens read per problem at N = 4 and 106,000 at N = 16, against 524 per sample for best-of-N).
+
+Results (`results/step15_search.json`; the best-of-N rows are the same in both runs, since they score fixed samples):
+
+| N | Best-of-N, PRM last step | Tokens | Beam search (run 2) | Tokens | Beam minus best-of-N (95% interval) | Beam search (run 1) |
+|---|---|---|---|---|---|---|
+| 4 | 0.590 | 1,668 | 0.540 | 1,583 | −5.0 (−11.5 to +1.0) | 0.520 |
+| 8 | 0.610 | 3,322 | 0.585 | 3,127 | −2.5 (−8.5 to +3.5) | 0.530 |
+| 16 | 0.590 | 6,660 | 0.535 | 6,035 | −5.5 (−12.0 to +1.0) | 0.520 |
+
+Over the same samples (`best_of_n` in the same file):
+
+| N | Majority vote | PRM-weighted vote | Best-of-N, lowest step score |
+|---|---|---|---|
+| 4 | 0.550 | 0.585 | 0.565 |
+| 8 | 0.610 | 0.645 | 0.540 |
+| 16 | 0.625 | 0.645 | 0.540 |
+
+![Beam search and best-of-N against generated tokens](results/step15_search.png)
+
+What it shows:
+
+- **Beam search lost to best-of-N at matched compute**, at every N and in both runs: by 2.5 to 5.5 points in the second run, with beam search spending 5 to 9% fewer tokens. No single difference is outside its 95% interval, but all six point the same way. More candidates did not help beam search either: N = 16 was no better than N = 4.
+- **Beam search is noisy from run to run.** I ran the search twice: the first run's comparison table came out empty because of a bug in how it matched the two methods (fixed in bc08ada; its other numbers are in `results/step15_search_first_run.json`), and the rerun with the same PRM and settings gave 0.540, 0.585 and 0.535 where the first gave 0.520, 0.530 and 0.520. vLLM's sampling in beam search was not seeded per request, so the two runs sampled different steps. Differences of 5 points between two runs of the same method mean the table above says little about any single N.
+- **The PRM is useful as a judge of finished replies, less so as a guide.** Picking by its last-step score beat the majority vote at N = 4 (0.590 against 0.550), tied it at N = 8 and fell behind it at N = 16 (0.590 against 0.625); weighting the vote by the PRM's scores was the best method here at N = 8 and 16 (0.645, against 0.610 and 0.625 for the plain vote). Picking by the lowest step score was worse than picking by the last, which suggests the early-step scores are noisier than the final one; beam search relies on exactly those early scores. I did not test that reading further.
+- About 20 iterations per problem, and in 5 to 10 problems per setting no candidate finished within the 40-iteration limit (the answer is then the best unfinished beam).
+- GPU time: 1.04 hours for the labels, 0.05 for the PRM, and about 0.24 for the search (best-of-N scoring and the three beam searches of one run, from `seconds` in the file).
+
+#### What Tier 2 doesn't do, and what isn't tested
+
+- Every Tier 2 model is Qwen3-0.6B, not Tier 1's Qwen3-1.7B-Base, and every training run is LoRA except the PRM (a full fine-tune).
+- One seed per run, and no setting tuned on the 200 problems: α, the learning rate, the merge prompt, the beam width and the step split are my choices. I did not search for a penalty weight between 0.2 and 0.4 that might meet step 13's aim.
+- The merge step and the PRM were trained on paths from the untrained model; neither was retrained on the outputs of step 13's shorter models.
+- Step 14's cost leaves out the merge step's reading of the four paths (about 1,800 prompt tokens per problem), and step 15's leaves out the PRM's reading, which is much larger for beam search than for best-of-N.
+- Beam search ran twice and moved by up to 5.5 points between runs; best-of-N was not resampled, so its run-to-run spread is not measured.
+- The replies behind steps 14 and 15 stayed on the GPU machines (I copied a few files to `outputs/`, not committed); the result files keep per-problem scores, lengths and one example each.
 
 ## Lab checks
 
@@ -341,7 +471,7 @@ The course's success criteria for the whole lab. All four are met at the sizes I
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 130 tests: the verifier, the loops with a scripted model (no model download), the problem set, the long-document task and the fairness check, and Tier 1's code (`tests/test_tier1.py`): the rewards and the hand-made reward check, the self-check counter, the pass@k estimator, the config rules, TRL's GRPO and SFT trainers on tiny random models with a stopped and resumed run, the evaluation cache and the Harbor task verifier; and checks on the committed result files (no home folder or user name, the reward check passed, at least 64 samples in step 10, the GPU cost adds up). `FLAB_CODE=starter` runs them against the starter, where the pieces marked TODO fail as intended.
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. It runs 164 tests: the verifier, the loops with a scripted model (no model download), the problem set, the long-document task and the fairness check, and Tier 1's code (`tests/test_tier1.py`): the rewards and the hand-made reward check, the self-check counter, the pass@k estimator, the config rules, TRL's GRPO and SFT trainers on tiny random models with a stopped and resumed run, the evaluation cache and the Harbor task verifier; Tier 2's code (`tests/test_tier2.py`): the length penalty, the config rules, the merge prompt and the matched-token rule, steps and their Math-Shepherd labels, the AUC, beam search with a scripted model, GRPO with the penalty on a tiny model (stopped and resumed) and the reward model's training and scoring on a tiny model; and checks on the committed result files (no home folder or user name, the reward check passed, at least 64 samples in step 10, the GPU cost adds up, step 13's easy-problem numbers follow from its per-problem table, step 14's costs add up). `FLAB_CODE=starter` runs them against the starter, where the pieces marked TODO fail as intended.
 
 ## Results
 
@@ -367,9 +497,9 @@ What I read from it, with the caveat that the intervals are wide:
 
 Tier 1's results are under its steps above. In short, on Qwen3-1.7B-Base and the same 200 problems, greedy: the base model 0.175, after 100 GRPO steps 0.645, after 200 steps 0.635, distillation alone 0.070 and distillation plus 100 GRPO steps 0.515; self-consistency on the base model reached 0.340 with 64 samples. These are not comparable with the Tier 0 table above (a different model, prompt and machine). Tier 1 ran on one A100 40 GB (Linux, Python 3.12.3, torch 2.14.0, vLLM 0.35.0, TRL 1.20.0, transformers 5.25.1, PEFT 0.22.0), except `step11_trace_lengths.json` and `step7_think_token.json`, which I measured on my M5 Pro.
 
-Not measured: Tier 2.
+Tier 2's results are under its steps above, all on Qwen3-0.6B and the same 200 problems, so they belong on Tier 0's chart. Step 13, greedy, scored with Tier 0's MLX code: GRPO on correctness alone 0.515 at 448 tokens per answer, with a length penalty of α = 0.2 0.520 at 362 tokens, and with α = 0.4 0.470 at 264 tokens (Tier 0's greedy point is 0.520 at 419). Step 14: four paths and a trained merge step 0.590 at 1,831 tokens, against 0.570 for self-consistency at 2,075. Step 15: best-of-N picked by the PRM 0.590, 0.610 and 0.590 at N = 4, 8 and 16, and PRM-guided beam search 0.540, 0.585 and 0.535 at about the same tokens. Steps 13 to 15 trained and sampled on A100 40 GB machines (Linux, Python 3.12.3, torch 2.14.0, vLLM 0.35.0, TRL 1.20.0, transformers 5.25.1, PEFT 0.22.0); `step13_mlx.json` was measured on my M5 Pro (macOS, mlx-lm 0.32.2).
 
-The result files are `step1_setup.json`, `step2_verifier.json`, `step3_loops.json`, `step3_samples.json` (raw samples), `step4_budget.json`, `step4_rows.json`, `step5_curve.json` and `step5_curve.png`, and `step6_longdoc.json`. Tier 1's are `step7_reward_check.json`, `step7_countdown.json`, `step7_gsm8k.json`, `step7_think_token.json`, `step8_curves.json` and `.png`, `step8_samples.json` (raw replies), `step9_gsm8k_fixed.json`, `step9_fixes.json` and `.png`, `step10_passk.json` and `.png`, `step11_trace_lengths.json`, `step11_traces.json`, `step11_distill.json`, `step11_distill_rl.json`, `step11_table.json`, `step12_harbor.json` and `gpu_runs.json`.
+The result files are `step1_setup.json`, `step2_verifier.json`, `step3_loops.json`, `step3_samples.json` (raw samples), `step4_budget.json`, `step4_rows.json`, `step5_curve.json` and `step5_curve.png`, and `step6_longdoc.json`. Tier 1's are `step7_reward_check.json`, `step7_countdown.json`, `step7_gsm8k.json`, `step7_think_token.json`, `step8_curves.json` and `.png`, `step8_samples.json` (raw replies), `step9_gsm8k_fixed.json`, `step9_fixes.json` and `.png`, `step10_passk.json` and `.png`, `step11_trace_lengths.json`, `step11_traces.json`, `step11_distill.json`, `step11_distill_rl.json`, `step11_table.json`, `step12_harbor.json` and `gpu_runs.json`. Tier 2's are `step13_length.json`, `step13_mlx.json`, `step13_curve.png`, `step14_parallel.json` and `.png`, `step15_labels.json`, `step15_prm.json`, `step15_search.json` and `.png`, and `step15_search_first_run.json` (the first search run, whose comparison table is empty because of the bug fixed in bc08ada).
 
 ## Links
 
