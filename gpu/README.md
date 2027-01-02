@@ -81,7 +81,6 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 01 GPU | one H100, with Nsight Systems | about 5 GPU-hours | ran on one H100: 0.31 machine-hours, about $2.03 |
 | 02 Attention | one H100 with 80 GB | 4 to 6 h | ran on one H100: 1.86 machine-hours with a dry run, $12.26 |
 | 03 MoE | one H100 (80 GB for Qwen3-30B-A3B and Qwen3-32B in FP8) | 5 to 7 h | ran on one H100: 0.94 machine-hours over three attempts, about $6.21 |
-| 08 Thinking | 13 to 15 (`./run.sh tier2-smoke`, then `./run.sh tier2`; step 13's MLX scores with `./run.sh step13 --mlx` on a Mac) | one H100 (ran on two A100 40GB, `a2-highgpu-1g`, with Qwen3-0.6B and LoRA) | 20 to 40 more GPU-hours | ran on 2 January 2027 on two spot A100 40GB machines at once: 6.25 machine-hours, including a smoke run and a rerun of step 15's search, about $13.77 (`labs/08-thinking/results/gpu_runs.json`) |
 | 04 Pretraining | one GPU | about 8 GPU-hours | ran on A100 40GB machines: 8.53 machine-hours, about $27.38 (spot, then on demand after a preemption, then spot again for a second attempt at step 8) |
 | 05 Training | a node with 2 to 4 GPUs (H100s for Float8) | 3 to 5 h | ran on 2 H100s (`a3-highgpu-2g`): 0.37 machine-hours, about $4.91 |
 | 06 Serving | one H100 | 5 to 8 h | ran on one H100: 2.70 machine-hours, $17.79, after an L4 dry run (0.45 h, $0.23) |
@@ -95,7 +94,6 @@ From the course (hardware and cost are its estimates, not measurements) and what
 | 17 World models | one A100 or H100 | about 6 GPU-hours | ran on one A100 40 GB (steps 5 to 7, at most 2.95 machine-hours, at most $6.50) and one L4 (step 8, 4.15 machine-hours, $2.12) |
 | 18 Robots | one GPU | 4 to 6 h | steps 5 and 6 ran on one L4: 1.67 machine-hours, $0.85 (step 7 needs an arm, not written) |
 | 19 Continual | one H100 | about 15 GPU-hours | ran on one L4: 4.87 machine-hours over two runs, $2.49 |
-| 16 Diffusion LM | 10 and 11 (`./run.sh step10`, `./run.sh step11`) | 2 to 8 GPUs (ran on 4 A100 40GB, `a2-highgpu-4g`, for step 10 and two single A100 40GB machines for step 11) | not given | ran on 2 January 2027: 14.03 machine-hours on three spot machines (one 10-minute preemption), $69.38 (`labs/16-diffusion-lm/results/gpu_runs.json`) |
 | 20 Interpretability | one GPU | about 8 GPU-hours | ran on L4s: 1.95 machine-hours on two machines, $1.00 |
 | 21 Safety | one GPU | 3 to 4 h | ran on L4s, two machines: 3.0 machine-hours with a reclaimed spot VM and a failed attempt, $2.42 |
 | Capstone | one H100 80 GB, with Docker | 40 to 60 GPU-hours | ran on one H100 on 1 January 2027, all four stages: 5.41 machine-hours with setup and four failed starts, $35.68 (`capstone/results/gpu_runs.json`; `gpu/gcp.sh run NAME capstone STAGE`), plus $1.39 of API calls for the baseline |
@@ -111,6 +109,8 @@ Tier 2, the stretch steps, ran from 2 January 2027 with the budget and order in 
 | Lab | Tier 2 steps | Needs | The course's estimate | What it took |
 |---|---|---|---|---|
 | 03 MoE | the stretch task (`./run.sh tier2 --download`, then `./run.sh tier2`) | 8 H100s in one node (`a3-highgpu-8g`) | 2 to 3 h, about $110 to $150 | ran on 2 January 2027: 0.80 machine-hours on a3-highgpu-8g, $42.15, plus a dry run on 2 L4s, 0.29 h, about $0.34 (`labs/03-moe/results/gpu_runs.json`) |
+| 08 Thinking | 13 to 15 (`./run.sh tier2-smoke`, then `./run.sh tier2`; step 13's MLX scores with `./run.sh step13 --mlx` on a Mac) | one H100 (ran on two A100 40GB, `a2-highgpu-1g`, with Qwen3-0.6B and LoRA) | 20 to 40 more GPU-hours | ran on 2 January 2027 on two spot A100 40GB machines at once: 6.25 machine-hours, including a smoke run and a rerun of step 15's search, about $13.77 (`labs/08-thinking/results/gpu_runs.json`) |
+| 16 Diffusion LM | 10 and 11 (`./run.sh step10`, `./run.sh step11`) | 2 to 8 GPUs (ran on 4 A100 40GB, `a2-highgpu-4g`, for step 10 and two single A100 40GB machines for step 11) | not given | ran on 2 January 2027: 14.03 machine-hours on three spot machines (one 10-minute preemption), $69.38 (`labs/16-diffusion-lm/results/gpu_runs.json`) |
 | 20 Interpretability | 10 and 11 (`./run.sh step10`, `./run.sh step11`) | step 10: 80 GB of GPU memory (ran on 2 A100 40GB, `a2-highgpu-2g`); step 11: one L4 | not given | ran on 2 January 2027: 2.3 machine-hours on three spot machines (one L4 preempted), about $4.70 (`labs/20-interpretability/results/gpu_runs.json`) |
 
 ## What the GPU runs cost
