@@ -1,5 +1,5 @@
 {
-  "what": "The rented GPU time behind steps 6 to 11, written by hand from my command log. The cost is the hours times the us-central1 spot price on the Google Cloud pricing page (read on 29 December 2026 for Tier 1; for Tier 2, the prices in gpu/README.md); the invoice may differ.",
+  "what": "The rented GPU time behind steps 6 to 11, written by hand from my command log. The cost is the hours times the us-central1 spot price on the Google Cloud pricing page (read on 29 December 2026 for Tier 1; for Tier 2, the prices in gpu/README.md, where a2-highgpu-2g is not listed: its $4.40 is twice the a2-highgpu-1g price, as Google prices A100 machines per GPU); the invoice may differ.",
   "runs": [
     {
       "date": "2026-12-31",
@@ -67,12 +67,13 @@
       "zone": "us-central1-a",
       "provisioning": "spot",
       "created": "04:32",
-      "deleted": "05:28 (stopped from inside the machine; see note)",
+      "stopped": "05:28",
+      "deleted": null,
       "timezone": "UTC",
       "hours": 0.929,
       "price_per_hour_usd": 0.51,
       "cost_usd": 0.47,
-      "note": "step 11, second try, with 60 million training tokens to shorten the time a preemption could cost (50 minutes of training). The gcloud login expired during the run, so the results were copied with plain ssh and the machine was shut down from inside; its 200 GB disk is billed until the machine is deleted, which needs a new gcloud login."
+      "note": "step 11, second try, with 60 million training tokens to shorten the time a preemption could cost (50 minutes of training). The gcloud login expired during the run, so the results were copied with plain ssh and the machine was shut down from inside at 05:28 UTC (\"stopped\"); the hours and cost run to that stop. Its 200 GB disk is billed until the machine is deleted, which needs a new gcloud login."
     }
   ],
   "total_cost_usd": 5.7,
