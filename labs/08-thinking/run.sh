@@ -12,6 +12,11 @@
 #   ./run.sh tier1          steps 7, 8, 9, 10, 11, 8 again (to add the later runs) and 12
 # ./run.sh step7 --smoke (or step8 ... step12) runs one step with tiny random models on a laptop
 # CPU, in this lab's main environment.
+# Tier 2 (steps 13 to 15) runs on the same kind of machine, in the same environment:
+#   ./run.sh tier2-smoke    steps 13 to 15 with tiny random models, on the GPU with vLLM
+#   ./run.sh tier2          steps 13, 14 and 15
+#   ./run.sh step13 --mlx   (on a Mac, after copying step 13's adapters back) scores step 13's
+#                           models with Tier 0's MLX code, for Tier 0's chart
 #   ./run.sh trace-lengths  measures the brief's trace datasets on a laptop (step 11's choice)
 #   ./run.sh think-token    checks the base model's </think> row on a laptop (why only 2 of
 #                           44,800 GRPO replies passed the format check)
@@ -33,9 +38,9 @@ STEPS=(
     "step10|1|one NVIDIA GPU with 40 GB, after step 7|Test the sharpening claim"
     "step11|1|one NVIDIA GPU with 40 GB, after step 7|Distill instead"
     "step12|1|the GPU machine with Docker, after step 11|Score it in Harbor"
-    "step13|2|one H100|Shorten thinking"
-    "step14|2|one H100|Think in parallel"
-    "step15|2|one H100|Guide a search"
+    "step13|2|one NVIDIA GPU with 40 GB (A100 40 GB), Linux; then a Mac for --mlx|Shorten thinking"
+    "step14|2|one NVIDIA GPU with 40 GB, Linux|Think in parallel"
+    "step15|2|one NVIDIA GPU with 40 GB, after step 14|Guide a search"
 )
 
 # shellcheck source-path=SCRIPTDIR
@@ -68,6 +73,7 @@ run_in_tier1() {
 }
 
 TIER1_ORDER=(step7 step8 step9 step10 step11 step8 step12)
+TIER2_ORDER=(step13 step14 step15)
 
 # A written step gets its own line above the last one, for example:
 #   step1 | step2) run_step "$1" "${@:2}" ;;
@@ -76,6 +82,17 @@ case "${1:-list}" in
     test) run_tests "${@:2}" ;;
     step1 | step2 | step3 | step4 | step5 | step6) run_step "$1" "${@:2}" ;;
     step7 | step8 | step9 | step10 | step11 | step12) run_tier1 "$1" "${@:2}" ;;
+    step13)
+        # --mlx scores the copied-back models with Tier 0's MLX code, on a Mac
+        for arg in "${@:2}"; do
+            if [ "$arg" = "--mlx" ]; then
+                run_step "$@"
+                exit
+            fi
+        done
+        run_tier1 "$1" "${@:2}"
+        ;;
+    step14 | step15) run_tier1 "$1" "${@:2}" ;;
     tier1-smoke)
         for step in "${TIER1_ORDER[@]}"; do
             run_in_tier1 "$step" --smoke
@@ -83,6 +100,16 @@ case "${1:-list}" in
         ;;
     tier1)
         for step in "${TIER1_ORDER[@]}"; do
+            run_in_tier1 "$step"
+        done
+        ;;
+    tier2-smoke)
+        for step in "${TIER2_ORDER[@]}"; do
+            run_in_tier1 "$step" --smoke
+        done
+        ;;
+    tier2)
+        for step in "${TIER2_ORDER[@]}"; do
             run_in_tier1 "$step"
         done
         ;;

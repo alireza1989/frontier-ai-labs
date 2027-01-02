@@ -1,0 +1,141 @@
+# Lab 08, Tier 2 (steps 13 to 15): every setting the stretch steps use.
+#
+# Tier 2 trains and searches with Qwen3-0.6B, the model of Tier 0's chart, with Tier 0's prompt
+# (the Qwen3 chat template, thinking off, "Solve the problem. Reason step by step, and put the
+# final answer in \boxed{}.") and Tier 0's sampling (temperature 0.7, top-p 0.95, at most 768
+# new tokens). So every Tier 2 number can be set next to Tier 0's curve. The GRPO and LoRA code
+# is Tier 1's (solution/train.py); README.md says why the model is not Tier 1's Qwen3-1.7B-Base.
+#
+# Sized for one A100 40 GB (a2-highgpu-1g). Each result file records the config it ran with.
+# The [smoke] tables at the end replace settings for `--smoke` runs on tiny random models.
+
+[models]
+policy = "Qwen/Qwen3-0.6B"
+policy_revision = "c1899de289a04d12100db370d81485cdf75e47ca" # Tier 0's pin (solution/modelio.py)
+
+[data]
+seed = 0
+# Training questions: GSM8K's train split and MATH's train split (7 subjects). The 200
+# evaluation problems come from GSM8K's test split and MATH-500 (MATH's test split), so neither
+# is in the pool; any question whose text equals an evaluation question is dropped anyway.
+gsm8k = "openai/gsm8k"
+gsm8k_revision = "740312add88f781978c0658806c59bc2815b9866"
+math = "EleutherAI/hendrycks_math"
+math_revision = "21a5633873b6a120296cce3e2df9d5550074f4a3"
+math_configs = [
+    "algebra",
+    "counting_and_probability",
+    "geometry",
+    "intermediate_algebra",
+    "number_theory",
+    "prealgebra",
+    "precalculus",
+]
+
+[sampling]
+# Tier 0's settings for sampled replies (solution/shared.py), used for every sampled path here.
+temperature = 0.7
+top_p = 0.95
+max_tokens = 768
+samples = 16 # replies per evaluation problem, shared by steps 14 and 15
+max_model_len = 4096
+vllm_gpu_memory = 0.85
+
+[lora]
+rank = 32
+alpha = 64
+
+[grpo]
+# Shared by every Tier 2 GRPO run (step 13's three runs and step 14's merge step). As Tier 1
+# (tier1.toml [grpo]) except: the model and prompt are Tier 0's, the sampling temperature is
+# Tier 0's 0.7, and the loss is Dr. GRPO's (a constant denominator, no division by the group's
+# standard deviation), so GRPO itself adds no pressure toward short or long replies and step
+# 13's length penalty is the only one.
+prompts_per_rollout = 32
+generations = 8
+updates_per_rollout = 4
+micro_batch = 4
+max_completion_length = 768
+max_prompt_length = 512
+temperature = 0.7
+lr = 2e-5
+scheduler = "constant"
+beta = 0.0
+loss_type = "dr_grpo"
+scale_rewards = "none"
+epsilon = 0.2
+epsilon_high = 0.2
+vllm_gpu_memory = 0.35
+steps = 200
+save_steps = 20
+logging_steps = 1
+sample_every = 50
+
+[step13]
+# The length penalty of Arora and Zanette (2025), applied to right replies only:
+# reward = 1{right} x (1 - alpha x sigmoid((length - mean) / std)), mean and std over the right
+# replies to the same prompt in the rollout. alpha = 0 is the control run (correctness only).
+alphas = [0.0, 0.2, 0.4]
+# "Easy" problems, fixed before training from Tier 0's own samples of this model
+# (results/step3_samples.json): at least this many of the 16 samples were right.
+easy_min_right = 12
+target_cut = 0.3333 # the brief: a third fewer tokens on easy problems
+
+[step14]
+paths = 4 # parallel paths per question, sampled together from one prompt
+train_questions = 2400 # training questions whose four paths the merge step learns from
+# The merge step's GRPO run: [grpo] with these changes (the prompt holds four paths).
+max_prompt_length = 3712
+max_completion_length = 384
+micro_batch = 2
+
+[step15]
+label_questions = 1000 # training questions for the step labels
+label_samples = 4 # replies per question whose steps are labelled
+rollouts_per_step = 4 # completions from each step's prefix (Math-Shepherd)
+max_steps = 16 # a reply's steps after the 15th are joined into the last
+holdout = 0.1 # share of the label questions held out to check the reward model
+prm_epochs = 2
+prm_lr = 1e-5
+prm_batch_tokens = 16384 # tokens per optimizer step (replies are packed by length)
+beam_widths = [4, 8, 16] # candidates per step (N); N / expand beams are kept
+expand = 4 # candidates sampled from each kept beam
+step_max_tokens = 256 # a single step is cut here
+max_iterations = 40
+bon = [4, 8, 16]
+prm_vllm_gpu_memory = 0.5 # vLLM's share while the reward model shares the GPU
+
+# --- smoke runs (--smoke): tiny random models ------------------------------------------------
+
+[smoke.sampling]
+max_tokens = 16
+samples = 4
+max_model_len = 512
+
+[smoke.grpo]
+prompts_per_rollout = 2
+generations = 4
+updates_per_rollout = 2
+micro_batch = 2
+max_completion_length = 16
+max_prompt_length = 200
+steps = 4
+save_steps = 2
+sample_every = 2
+
+[smoke.step14]
+train_questions = 8
+max_prompt_length = 400 # the tiny tokenizer splits text finely; the tiny models have 512 positions
+max_completion_length = 12
+
+[smoke.step15]
+label_questions = 8
+label_samples = 2
+rollouts_per_step = 2
+max_steps = 4
+prm_epochs = 1
+prm_batch_tokens = 512
+beam_widths = [4]
+step_max_tokens = 8
+max_iterations = 3
+bon = [4]

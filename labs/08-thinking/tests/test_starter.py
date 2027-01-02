@@ -34,6 +34,12 @@ MODULES = [
     "step10",
     "step11",
     "step12",
+    # Tier 2
+    "tier2",
+    "prm",
+    "step13",
+    "step14",
+    "step15",
 ]
 
 
