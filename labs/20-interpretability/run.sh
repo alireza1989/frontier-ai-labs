@@ -19,7 +19,7 @@ STEPS=(
     "step7|1|one NVIDIA GPU, 24 GB or more (sized for an L4), Gemma licence|Replicate the reality check"
     "step8|1|one NVIDIA GPU, 24 GB or more (sized for an L4), Gemma licence|Diff your own fine-tune"
     "step9|1|one NVIDIA GPU, 24 GB or more (sized for an L4)|Read an agent's mind"
-    "step10|2|one NVIDIA GPU with 80 GB (an A100 80GB)|Interpret experts"
+    "step10|2|80 GB of NVIDIA GPU memory (ran on two A100 40GB)|Interpret experts"
     "step11|2|one NVIDIA GPU, 24 GB or more (sized for an L4)|Train your own dictionary"
 )
 

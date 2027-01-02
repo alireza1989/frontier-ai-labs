@@ -1,9 +1,9 @@
 # Same as solution/step10.py: nothing to write in this file.
 """Step 10: does Qwen3-30B-A3B's choice of experts say which domain a token comes from?
 
-Run with ./run.sh step10 on a machine with one GPU of 80 GB (it uses the Tier 1 environment in
-tier1/). Downloads Qwen3-30B-A3B (61.1 GB, bf16) and lab 03's three datasets (MBPP, WMT14's
-news test set, MATH; a few MB). Writes step10_router_probe.json and .png.
+Run with ./run.sh step10 on a machine with 80 GB of GPU memory, one GPU or two of 40 GB (it uses
+the Tier 1 environment in tier1/). Downloads Qwen3-30B-A3B (61.1 GB, bf16) and lab 03's three
+datasets (MBPP, WMT14's news test set, MATH; a few MB). Writes step10_router_probe.json and .png.
 FLAB_SMALL=1 runs every part on a tiny random Qwen3-MoE on the CPU in a minute, writing to
 outputs/ (it still downloads Qwen3's tokenizer and lab 03's datasets).
 
@@ -74,8 +74,12 @@ def load(device: str):
             num_experts=16, num_experts_per_tok=4, max_position_embeddings=256,
         )  # fmt: skip
         return tok, Qwen3MoeForCausalLM(cfg).eval().requires_grad_(False)
+    # "auto" spreads the blocks over every GPU there is: 61 GB fit one 80 GB GPU or two of 40 GB.
     model = AutoModelForCausalLM.from_pretrained(
-        ex.MODEL_ID, revision=ex.MODEL_REVISION, dtype=torch.bfloat16, device_map=device
+        ex.MODEL_ID,
+        revision=ex.MODEL_REVISION,
+        dtype=torch.bfloat16,
+        device_map="auto" if device == "cuda" else device,
     )
     return tok, model.eval().requires_grad_(False)
 
@@ -104,7 +108,9 @@ def record(device: str, batch: int) -> dict:
             model.model(input_ids=ids, use_cache=False)  # no lm_head: the routers are all we need
     route_seconds = time.perf_counter() - t
     rec = ex.stack_log(log)
-    peak = torch.cuda.max_memory_allocated() / 1e9 if torch.cuda.is_available() else None
+    peak = None
+    if torch.cuda.is_available():
+        peak = [torch.cuda.max_memory_allocated(i) / 1e9 for i in range(torch.cuda.device_count())]
     rec.update(
         windows=torch.from_numpy(windows),
         domains=list(corpus.DOMAINS),
@@ -117,7 +123,8 @@ def record(device: str, batch: int) -> dict:
             "load_seconds": load_seconds,
             "route_seconds": route_seconds,
             "tokens_per_second": flat.size / route_seconds,
-            "peak_gpu_memory_gb": peak,
+            "peak_gpu_memory_gb_per_gpu": peak,
+            "gpus": torch.cuda.device_count() if torch.cuda.is_available() else 0,
         },
     )
     del model
