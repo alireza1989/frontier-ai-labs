@@ -220,8 +220,8 @@ def report() -> None:
     trainer = [
         json.loads(x) for x in (LOGS / "trainer_log.jsonl").read_text().splitlines() if x.strip()
     ]
-    steps = [t for t in trainer if "reward" in t]
-    final_step = max(t["step"] for t in steps)
+    steps = [t for t in trainer if "reward" in t]  # one row per rollout round (every 8 steps)
+    final_step = max(t["step"] for t in trainer if "loss" in t)
     lab08 = lab08_rollouts()
     window = 25  # rollouts of d1 in one point of the smoothed curve
     evals = {
@@ -252,9 +252,9 @@ def report() -> None:
             "reward_mean": d1.first_last(rows, "reward_mean", window),
             "correct_rate": d1.first_last(rows, "correct_rate", window),
             "answer_block_rate": d1.first_last(rows, "answer_block_rate", window),
-            "completion_length": d1.first_last(steps, "completion_length", 8 * window),
+            "completion_length": d1.first_last(steps, "completion_length", window // 2),
             "kl_last": d1.first_last([t for t in trainer if "kl" in t], "kl", 8 * window)["last"],
-            "zero_std_ratio": d1.first_last(steps, "zero_std_ratio", 8 * window),
+            "zero_std_ratio": d1.first_last(steps, "zero_std_ratio", window // 2),
             "window_rollouts": window,
         },
         "lab08": {
@@ -265,6 +265,7 @@ def report() -> None:
             "training_gpu_hours": lab08[-1]["gpu_hours"],
             "window_rollouts": 3,
         },
+        "eval_paired": paired(evals),
         "eval": {
             k: {
                 x: v[x]
@@ -293,6 +294,21 @@ def report() -> None:
     write_samples(calls, gpus)
     plot(rows, lab08, window, OUT / "step10_curves.png")
     print(json.dumps({k: summary[k] for k in ("scale", "eval")}, indent=1))
+
+
+def paired(evals: dict) -> dict | None:
+    """How the base model and the last checkpoint did on the same 256 problems."""
+    if set(evals) != {"base", "final"}:
+        return None
+    base = {i["question"]: i["is_correct"] for i in evals["base"]["items"]}
+    final = {i["question"]: i["is_correct"] for i in evals["final"]["items"]}
+    assert base.keys() == final.keys()
+    return {
+        "both_right": sum(base[q] and final[q] for q in base),
+        "only_base_right": sum(base[q] and not final[q] for q in base),
+        "only_final_right": sum(final[q] and not base[q] for q in base),
+        "both_wrong": sum(not base[q] and not final[q] for q in base),
+    }
 
 
 def write_samples(calls: list[dict], gpus: int) -> None:
@@ -327,6 +343,8 @@ def plot(rows: list[dict], lab08: list[dict], window: int, path: Path) -> None:
         )
         ax.set_ylabel("share of completions correct")
         ax.set_ylim(0, 1)
+    axes[1].set_xscale("log")
+    axes[1].set_xlabel("GPU-hours, A100 40 GB (log scale)")
     axes[0].legend()
     fig.suptitle(f"Countdown: share correct per rollout (d1: mean of {window} rollouts a point)")
     fplot.save(fig, path)

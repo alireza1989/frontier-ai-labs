@@ -406,21 +406,21 @@ def plot(rows: list[dict], train_info: dict, path: Path) -> None:
     ax.set_ylabel("training loss")
     ax.legend()
     ax = axes[1]
-    for setting in ("t1.0", "t0.9"):
+    curves = (
+        ("bd", "t1.0", "block diffusion, threshold 1.0"),
+        ("bd", "t0.9", "block diffusion, threshold 0.9"),
+        ("ar", "greedy", "AR control (same data)"),
+    )
+    for kind, setting, label in curves:
         pts = sorted(
             (r["train_tokens"], r["accuracy"])
             for r in rows
-            if r["kind"] == "bd"
+            if r["kind"] == kind
             and r["setting"] == setting
             and r["batch_size"] == 32
             and r["train_tokens"] is not None
         )
-        ax.plot(
-            [p[0] / 1e6 for p in pts],
-            [p[1] for p in pts],
-            marker="o",
-            label=f"converted, {setting}",
-        )
+        ax.plot([p[0] / 1e6 for p in pts], [p[1] for p in pts], marker="o", label=label)
     for r in rows:
         if (
             r["batch_size"] == 32
