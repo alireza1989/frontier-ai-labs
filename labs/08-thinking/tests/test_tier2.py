@@ -325,3 +325,21 @@ def test_reward_model_trains_and_scores(prm, tier2, tmp_path):
     assert all(len(s) == 3 and all(0 < x < 1 for x in s) for s in scores)
     last = scorer.last(["User: hi Assistant: 7"])
     assert len(last) == 1 and scorer.tokens_read > 0
+
+
+def test_beam_search_is_matched_with_best_of_n_by_n(step15):
+    bon = [
+        {"n": 4, "family": step15.BON_FAMILY, "mean_tokens": 1000.0, "correct": [True, False]},
+        {"n": 4, "family": "majority vote", "mean_tokens": 1000.0, "correct": [False, False]},
+    ]
+    beams = [{"n": 4, "mean_tokens": 900.0, "correct": [True, True]}]
+    rows = step15.matched_rows(bon, beams)
+    assert len(rows) == 1
+    assert rows[0]["token_ratio_beam_over_bon"] == pytest.approx(0.9)
+    assert rows[0]["beam_minus_best_of_n"][0] == pytest.approx(0.5)
+
+
+def test_best_of_n_rows_carry_the_family_the_match_looks_for(step15):
+    items = [{"gold": "1", "replies": [{"answer": "1", "correct": True, "tokens": 10}] * 4}]
+    rows = step15.best_of_n({"items": items}, [[[0.5, 0.9]] * 4], [4])
+    assert any(r["family"] == step15.BON_FAMILY for r in rows)

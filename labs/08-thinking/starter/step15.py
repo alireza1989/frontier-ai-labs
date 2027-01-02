@@ -225,7 +225,7 @@ def best_of_n(samples: dict, scores: list[list[list[float]]], ns: list[int]) -> 
                 {
                     **T.summary(f"best-of-{n}, {how}", right, toks),
                     "n": n,
-                    "family": f"best-of-N, {how}",
+                    "family": f"best-of-N, {how}",  # BON_FAMILY for the last step
                     "correct": right,
                 }
             )
@@ -253,6 +253,30 @@ def best_of_n(samples: dict, scores: list[list[list[float]]], ns: list[int]) -> 
                 "n": n,
                 "family": "majority vote",
                 "correct": mv,
+            }
+        )
+    return rows
+
+
+BON_FAMILY = "best-of-N, PRM, last step"
+
+
+def matched_rows(bon: list[dict], beams: list[dict]) -> list[dict]:
+    """Beam search with N candidates per step against best-of-N (the PRM's last-step pick) with
+    the same N: both sides' measured tokens, and the paired accuracy difference."""
+    last_step = {r["n"]: r for r in bon if r["family"] == BON_FAMILY}
+    rows = []
+    for b in beams:
+        o = last_step.get(b["n"])
+        if o is None:
+            continue
+        rows.append(
+            {
+                "n": b["n"],
+                "beam_tokens": b["mean_tokens"],
+                "best_of_n_tokens": o["mean_tokens"],
+                "token_ratio_beam_over_bon": b["mean_tokens"] / o["mean_tokens"],
+                "beam_minus_best_of_n": T.paired_diff(o["correct"], b["correct"]),
             }
         )
     return rows
@@ -335,20 +359,7 @@ def search(cfg: dict, base: Path, package: str) -> dict:
             f"{beams[-1]['mean_tokens']:.0f} tokens",
             flush=True,
         )
-    matched = []
-    last_step = {r["n"]: r for r in bon if r["family"] == "best-of-N, PRM last step"}
-    for b in beams:
-        if b["n"] in last_step:
-            o = last_step[b["n"]]
-            matched.append(
-                {
-                    "n": b["n"],
-                    "beam_tokens": b["mean_tokens"],
-                    "best_of_n_tokens": o["mean_tokens"],
-                    "token_ratio_beam_over_bon": b["mean_tokens"] / o["mean_tokens"],
-                    "beam_minus_best_of_n": T.paired_diff(o["correct"], b["correct"]),
-                }
-            )
+    matched = matched_rows(bon, beams)
     strip = lambda rows: [{k: v for k, v in r.items() if k != "correct"} for r in rows]  # noqa: E731
     return {
         "best_of_n": strip(bon),

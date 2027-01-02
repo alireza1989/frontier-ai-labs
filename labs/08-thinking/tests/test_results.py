@@ -89,3 +89,11 @@ def test_step14_merge_costs_the_paths_plus_its_reply():
         n = row["matched_self_consistency_n"]
         if n is not None:
             assert r["self_consistency"][n - 1]["mean_tokens"] >= row["mean_tokens"]
+
+
+def test_step15_compares_beam_search_with_best_of_n_at_each_n():
+    path = RESULTS / "step15_search.json"
+    if not path.exists():
+        return
+    r = json.loads(path.read_text())["result"]
+    assert {m["n"] for m in r["matched"]} == {b["n"] for b in r["beam_search"]}
