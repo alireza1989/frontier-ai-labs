@@ -10,7 +10,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 
 - Tier 0 (steps 1 to 3) is written and ran on my Mac (M1 Pro, 16 GB) on 26 December 2026, in about 29 minutes for the three steps, not counting the first download of OLMoE. Every check passed. Steps 2 and 3 used OLMoE-1B-7B-0924 instead of the brief's Qwen3-30B-A3B, which needs a Mac with 32 GB or more.
 - Tier 1 (steps 4 to 7) ran on 31 December 2026 on one rented H100 80 GB, in 0.94 machine-hours over three attempts (two stopped on missing build tools), about $6.21. Every check passed. Steps 4 and 5 used the brief's Qwen3 models (in FP8), step 6 Qwen3-30B-A3B in llama.cpp's 4-bit format, and step 7 OLMoE-1B-7B-0924 again.
-- Tier 2 is not written yet. It needs an 8×H100 node.
+- Tier 2 ran on 2 January 2027 on one rented node of 8 H100s, in 0.80 machine-hours, about $42.15, after a dry run on two L4s (about $0.29). It serves MiniMax-M2.7 (230 GB in FP8) instead of the brief's MiniMax M3, which has no FP8 checkpoint of that size (see Tier 2). Under expert parallelism with a dispatch and a combine, communication took 18.6% of a decode step at 64 concurrent requests.
 
 ## Hardware
 
@@ -18,7 +18,7 @@ The full brief, with the reasoning behind each step, is in the course. The cours
 |---|---|---|
 | Tier 0 | A Mac with Apple silicon. The brief's model for steps 2 and 3, Qwen3-30B-A3B, needs 32 GB or more; I used OLMoE-1B-7B on 16 GB, as the brief allows. | $0, 8–10 h |
 | Tier 1 | One rented GPU with 80 GB: an H100 (Qwen3-30B-A3B and Qwen3-32B need 80 GB even in FP8). Steps 6 and 7 alone fit a 24 GB GPU. I used one H100 for 0.94 hours. | 5–7 h, $15–30 |
-| Tier 2 | One 8×H100 node. | 2–3 h, about $110–150 |
+| Tier 2 | One node of 8 H100s with NVLink between them (80 GB each: the model's 230 GB of weights and its KV cache). I used one for 0.80 hours, and two L4s for a 0.29-hour dry run. | 2–3 h, about $110–150 |
 
 The time estimates are the course's, for a reader writing the code. How long my runs took, and how much memory they used, is under each step.
 
@@ -46,7 +46,7 @@ What the steps download the first time, each pinned to a commit, into the usual 
 
 Code the course points to as a reference: [wolfecameron/nanoMoE](https://github.com/wolfecameron/nanoMoE). The lab doesn't install or import it; step 1 is my own code, in the same style (a nanoGPT-like model with MoE layers), and NOTES.md lists where it differs.
 
-Tier 1 runs on rented hardware in its own environment, `tier1/`, because vLLM pins a different build of torch. The course names vllm 0.35.0 for Tier 1; I pinned 0.36.0, as labs 06 and 21 do (NOTES.md says why). Tier 2 (sglang 1.0.1 or vllm) is not written yet; [gpu/BACKLOG.md](../../gpu/BACKLOG.md) lists it.
+Tier 1 runs on rented hardware in its own environment, `tier1/`, because vLLM pins a different build of torch. The course names vllm 0.35.0 for Tier 1; I pinned 0.36.0, as labs 06 and 21 do (NOTES.md says why). Tier 2 uses the same `tier1/` environment (vLLM 0.36.0), not SGLang, and Nsight Systems 2026.5.2, which lab 01's `tier1/install_nsys.sh` installs.
 
 ## Starter and solution
 
@@ -63,8 +63,9 @@ There are two copies of the code. `solution/` is complete. `starter/` is the sam
 | `serving.py` | Tier 1: the three Qwen3 models of step 4, their shapes and parameter counts, the GPU's datasheet peaks, the roofline, throughput and cost, and running vLLM | `expected_experts_hit`, `decode_step_seconds`, `cost_per_million` |
 | `profiling.py` | Step 5: reading torch.profiler traces, sorting kernels into attention, experts, routing and other, and the cost of one decode step | `classify`, `per_step` |
 | `offload.py` | Step 6: building llama.cpp, the llama-bench command, reading its output | `falls_as_n_rises` |
+| `parallel.py` | Tier 2: the model and the three layouts, a streaming benchmark client in plain Python, reading vLLM's log, and splitting a traced decode step into dispatch, combine, other communication and compute | `summarize_batch`, `roles`, `exposed` |
 | `probe.py` | Step 7: forward hooks on OLMoE's routers in transformers, the linear probe, the baselines and top-k recall | `RouterTap` (its hook), `recall_at_k`, `popular_baseline`, `train_probe` |
-| `step1.py` to `step7.py` | Run a step: train, record or serve, print a table, check it, write the result files | none |
+| `step1.py` to `step7.py`, `tier2.py` | Run a step: train, record or serve, print a table, check it, write the result files | none |
 
 `./run.sh <step>` and `./run.sh test` use `solution/`. Put `FLAB_CODE=starter` in front to use your code in `starter/` instead:
 
@@ -424,7 +425,90 @@ What it leaves out: one model (OLMoE, not the brief's Qwen3-30B-A3B), and routin
 
 #### Stretch · Tensor against expert parallelism
 
-Status: not run yet. Needs: one 8×H100 node. Run: `./run.sh tier2`
+Status: ran on 2 January 2027 on one rented node of 8 H100 80 GB (Google Cloud `a3-highgpu-8g`, spot, us-central1-a, NVLink between every pair of GPUs): 0.80 machine-hours, about $42.15 at $52.70 an hour, after a dry run on two L4s (`g2-standard-24`, 0.29 hours, about $0.29) (`results/gpu_runs.json`). Every check passed. Needs: 8 NVIDIA GPUs of 80 GB on one Linux machine, room for the 230 GB model (in RAM or on disk), the CUDA toolkit (`nvcc`) and Nsight Systems. Run: `./run.sh tier2 --download`, then `./run.sh tier2`; `./run.sh tier2 --plan` and `--reanalyze` work on a laptop
+
+Check: The brief gives no check line for Tier 2; its success criterion is being able to say what fraction of a decode step is communication under expert parallelism. The step checks that every request got exactly the tokens it asked for, that the traced steps were all decode steps with the whole profiled batch, and that the traced step is within 15% of the time per output token measured without the profiler.
+
+The model is not the brief's. The brief names MiniMax M3 in FP8 at about 230 GB. On the Hub, MiniMax M3 is a 427B-parameter model (854 GB in bfloat16), and its only 8-bit checkpoint is in MXFP8 (444 GB), a format the H100 has no tensor cores for; vLLM 0.36.0's own recipe for it doesn't list the H100 as tested. 230 GB is the size of MiniMax's M2 series, so I used its latest release, [MiniMax-M2.7](https://huggingface.co/MiniMaxAI/MiniMax-M2.7): 229.5B parameters, about 10B of them used per token, 62 layers of 256 experts with 8 per token, in MiniMax's own block-FP8 checkpoint (like Tier 1's Qwen3 models), 230.1 GB. It fits 8 GPUs with 29 GB of weights each. NOTES.md has the details.
+
+#### Setup and running
+
+Tier 2 runs in Tier 1's environment (`tier1/`, vLLM 0.36.0), and `./run.sh tier2` first installs Nsight Systems 2026.5.2 with lab 01's script. On a machine with at least 400 GB free in `/dev/shm` (the a3-highgpu-8g has 1,842 GiB of RAM), `run.sh` keeps the Hugging Face cache there, so no disk limits the download or the loading.
+
+```bash
+./run.sh tier2 --download      # MiniMax-M2.7, 230 GB, timed (results/tier2/download.json)
+./run.sh tier2                 # the three layouts, one after another, with the trace
+FLAB_SMALL=1 ./run.sh tier2    # the same with OLMoE-1B-7B on 2 small GPUs, writing to outputs/
+./run.sh tier2 --reanalyze     # split the saved traces again (outputs/work/tier2/*.sqlite)
+```
+
+On Google Cloud, with `gpu/gcp.sh`:
+
+```bash
+MAX_RUN=3h gpu/gcp.sh create lab03t2 a3-highgpu-8g us-central1-a   # 8 H100s, spot
+gpu/gcp.sh setup lab03t2
+gpu/gcp.sh run lab03t2 03-moe tier2 --download
+gpu/gcp.sh run lab03t2 03-moe tier2              # after the download has finished
+gpu/gcp.sh log lab03t2 03-moe                    # until it says it wrote tier2_parallel.png
+gpu/gcp.sh fetch lab03t2 03-moe
+gpu/gcp.sh delete lab03t2
+```
+
+The download took 63 seconds, 3.67 GB/s (`results/tier2/download.json`), so renting a cheaper machine to download first would not have saved anything. Each layout starts its own server, and starting took 601, 1,171 and 280 seconds for the three layouts: loading the weights from RAM took 10 to 17 seconds, and most of the rest went to warming up and compiling kernels (DeepGEMM's warm-up, and for tp8-ep FlashInfer's MoE kernels compiled with `nvcc`; dp8-ep reused them). That start-up was over half of the machine time.
+
+The dry run on two L4s (`FLAB_SMALL=1`, OLMoE as tp2, tp2-ep and dp2-ep) found two bugs in my trace reading before the H100 run, described under "What surprised me".
+
+#### What it does
+
+`tier2.py` serves MiniMax-M2.7 with `vllm serve`, three ways (`parallel.py` says more):
+
+- **tp8**, tensor parallelism: every weight matrix is cut in 8, each expert too. Each layer ends attention and the MoE with an all-reduce that adds up the 8 GPUs' partial results.
+- **tp8-ep**, `--tensor-parallel-size 8 --enable-expert-parallel`: attention as in tp8, but each GPU holds 32 of the 256 experts whole. Every GPU already has every token after attention's all-reduce, so nothing is dispatched; an all-reduce adds up the experts' outputs, and that is the combine.
+- **dp8-ep**, `--data-parallel-size 8 --enable-expert-parallel`: each GPU runs attention for its own requests with a full copy of the attention weights, and holds 32 experts. Before the experts an all-gather gives every GPU every GPU's tokens (the dispatch); after them a reduce-scatter adds up the outputs and gives each GPU back its own tokens (the combine). On an H100 node vLLM 0.36.0 does dispatch and combine this way by default (its `allgather_reducescatter` backend).
+
+For each layout the server starts under Nsight Systems (`nsys`), which records nothing until vLLM's profiler starts. A client in plain Python (`parallel.stream_completion`) sends C requests at once, for C from 1 to 256, each a prompt of 128 random token ids and exactly 256 generated tokens (greedy, end-of-text ignored), streamed, three times after a warm-up at the same C. Tokens per second is all generated tokens over the time from the first request to the last token. Time per output token (TPOT) is each request's time from its first to its last token over its 255 later tokens; the table gives the median request, and each point the median of three runs. Cost is the node's $52.70 an hour over its tokens per hour.
+
+Then 64 requests go in at once, and when every one has its first token, the client asks the server to profile the next 24 engine steps. Each of the 8 GPU workers calls `cudaProfilerStart`, marks each step with an NVTX range, and calls `cudaProfilerStop`; `nsys` follows the workers and records every kernel, also inside CUDA graphs. After the server stops, `parallel.read_trace` reads the SQLite export: for each GPU its kernels, and which step launched each one. `parallel.gpu_steps` then sorts each GPU's kernels by role. In dp8-ep an all-gather is the dispatch and a reduce-scatter the combine. In tp8 and tp8-ep an all-reduce that follows the experts' kernels is the combine. Every other communication is "other": attention's all-reduce, MiniMax's q and k norm (which adds up sums of squares across GPUs), and gathering the logits. A step runs from its first kernel to the next step's. Kernels can run side by side, so next to each role's kernel time the step also measures how long communication ran while no compute kernel did.
+
+#### Result
+
+`results/tier2_parallel.json`, one file per layout in `results/tier2/` with every run, the kernels vLLM chose (from its log) and each GPU's trace; the three servers' KV caches held 1,544,192 tokens (tp8), 1,552,384 (tp8-ep) and 79,360 per GPU (dp8-ep), against 98,304 for 256 requests of 384 tokens.
+
+Throughput of the whole node and TPOT (median request), and dollars per million generated tokens at $52.70 an hour:
+
+| Concurrent requests | tp8 tokens/s | tp8-ep tokens/s | dp8-ep tokens/s | tp8 TPOT | tp8-ep TPOT | dp8-ep TPOT | tp8 $/M | tp8-ep $/M | dp8-ep $/M |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 185 | 160 | 110 | 5.35 ms | 6.20 ms | 8.93 ms | 79.28 | 91.61 | 132.59 |
+| 8 | 979 | 897 | 685 | 7.57 ms | 8.52 ms | 11.43 ms | 14.95 | 16.33 | 21.39 |
+| 32 | 2,683 | 2,512 | 2,052 | 11.39 ms | 12.26 ms | 14.94 ms | 5.46 | 5.83 | 7.13 |
+| 64 | 4,325 | 4,303 | 3,767 | 14.10 ms | 14.20 ms | 16.25 ms | 3.38 | 3.40 | 3.89 |
+| 128 | 6,431 | 6,607 | 6,236 | 18.73 ms | 18.35 ms | 19.41 ms | 2.28 | 2.22 | 2.35 |
+| 256 | 10,017 | 10,847 | 11,065 | 23.15 ms | 21.38 ms | 21.20 ms | 1.46 | 1.35 | 1.32 |
+
+One decode step at 64 concurrent requests, from the trace, on the median GPU (each role's kernel time; "no compute running" is how long any communication kernel ran while no compute kernel did):
+
+| Layout | Step | Dispatch | Combine | Other communication | All communication kernels | Communication, no compute running | No kernel running |
+|---|---|---|---|---|---|---|---|
+| tp8 | 13.87 ms | none | 0.80 ms (5.7%) | 1.33 ms (9.6%) | 2.14 ms (15.4%) | 1.09 ms (7.8%) | 0.68 ms (4.9%) |
+| tp8-ep | 14.25 ms | none | 3.03 ms (21.3%) | 1.18 ms (8.3%) | 4.22 ms (29.6%) | 1.06 ms (7.4%) | 0.71 ms (5.0%) |
+| dp8-ep | 16.11 ms | 1.17 ms (7.2%) | 1.83 ms (11.4%) | none | 3.00 ms (18.6%) | 2.99 ms (18.5%) | 0.93 ms (5.8%) |
+
+Across the 8 GPUs, all communication kernels took 14.4 to 17.5% of the step in tp8, 27.4 to 30.6% in tp8-ep and 17.9 to 19.2% in dp8-ep. The traced steps were 0.98, 1.00 and 0.99 times the TPOT the sweep measured at 64 requests without the profiler, so tracing changed the step little.
+
+![Throughput and TPOT of the three layouts by concurrency, and the communication in one decode step](results/tier2_parallel.png)
+
+What this shows: the answer to criterion 11 is about a fifth. With data-parallel attention and expert parallelism, where tokens really are dispatched to the experts' GPUs and combined back, the all-gather and the reduce-scatter took 18.6% of a decode step at 64 requests (3.00 of 16.11 ms), and nothing else ran while they did. Each is one small collective per layer: 62 all-gathers of 18.9 µs and 62 reduce-scatters of 29.5 µs per step on the median GPU. At 8 tokens per GPU, the data they move is small (a reduce-scatter of 64 tokens of 3,072 bfloat16 values is 393 KB), so I read these times as mostly the fixed cost of a collective and waiting for the slowest GPU, not bandwidth; I didn't measure that split.
+
+Throughput follows from it. At one request, tensor parallelism is fastest (5.35 ms per token against 6.20 for tp8-ep and 8.93 for dp8-ep). With data parallelism, I think the cause is that one GPU does all the attention for the one request with the whole attention weights, while the other seven wait for it at every layer's dispatch; I traced only 64 requests, so this is not measured. As the batch grows, the three come together, and at 256 requests the expert-parallel layouts are ahead: dp8-ep makes 11,065 tokens per second and tp8-ep 10,847, against 10,017 for tp8, 10% and 8% more, and the cheapest is $1.32 per million tokens. At 64 requests, where I traced, tp8 and tp8-ep are level and dp8-ep is 13% slower.
+
+What surprised me:
+
+- Pure tensor parallelism ran. vLLM's own recipe for MiniMax-M2.7 says TP8 fails, because each GPU's slice of an expert (1,536 / 8 = 192 rows) is not a whole number of the checkpoint's 128 x 128 FP8 blocks. vLLM 0.36.0 cuts the scales into 64 x 64 blocks instead and runs the experts with its Triton kernel (its log: "FP8 MoE block scales refined from [128, 128] to [64, 64]"). So tp8's experts run a different kernel from the expert-parallel layouts', which use FlashInfer's with whole experts; at 64 requests, on GPU 0, tp8's expert kernel took 7.78 ms per step, and tp8-ep's two expert matmul kernels (by their shapes) 6.72 ms. Some of the differences in the first table come from that, not from the layout.
+- In tp8-ep, the combine's kernels take 3.03 ms of a 14.25 ms step, but communication ran with no compute beside it for only 1.06 ms. The combine runs in FlashInfer's fused all-reduce kernels (`twoshotAllreduceKernel` and `rmsNormLamport`), and the trace shows them running alongside other kernels for most of their time. I haven't checked why; my guess is that they start early and wait there for their inputs and for the other GPUs. So "what share of the step is communication" has no single answer there: between 7.4% (the time nothing else ran) and 29.6% (the communication kernels' own time). In dp8-ep, NCCL's kernels overlap nothing, and both counts agree.
+- Two bugs in my first trace reading, found on the L4 dry run. nsys numbers the calls that launch kernels per process, so matching kernels to launches by that number alone mixes up the workers; the dry run counted about 8% too many steps until `read_trace` also matched the process. And MiniMax's q and k norm adds up sums of squares across GPUs at the start of attention; by position it looked like the previous layer's combine until I counted it as attention's.
+- The dp8-ep servers kept only 79,360 tokens of KV cache per GPU, 634,880 in all, against about 1.55 million for the tensor-parallel layouts: with data-parallel attention every GPU keeps all 8 KV heads of its own requests, while tensor parallelism splits the heads across GPUs. It was plenty here, but for long contexts it matters.
+
+What it leaves out: one model and one engine (vLLM, not SGLang), one prompt length and one output length, random token ids as prompts (which may route differently from text), and one trace at one concurrency. The sweep's server ran under `nsys` with nothing recorded; I didn't measure the same layout without it, but the traced step matching the measured TPOT within 2% says the cost was small. tp8's experts and tp8-ep's run different kernels (above), and vLLM warned that it had no tuned Triton settings for tp8's expert shape. I didn't try vLLM's other dispatch backends (DeepEP is not installed; `alltoall_batched` sends each token only to the GPUs that hold its experts), expert load balancing, or a dp8-ep node with two tensor-parallel GPUs per data-parallel rank. The communication times include waiting for the slowest GPU, which I didn't separate.
 
 ## Lab checks
 
@@ -433,23 +517,24 @@ The course's success criteria for the whole lab.
 - [x] 8. Bias balancing reaches similar loss with a flatter expert load than the auxiliary loss, or you can explain why it does not. Step 1: validation loss 2.0471 against 2.0587, with MaxVio 0.052 against 0.073.
 - [x] 9. Your heatmaps support a claim about specialization and include at least one result that contradicts it. Step 3: OLMoE routes by domain, more so in deeper layers; but in 15 of 16 layers the token still counts for more than the domain.
 - [x] 10. You can name the batch size where the MoE becomes cheaper per token than the dense model of equal total size, and explain it with the roofline. Step 4: there is no such batch size between 1 and 256, because the MoE is cheaper than Qwen3-32B at every one, 29% of its cost per token at batch 1 and 60% at batch 64, where the gap is narrowest. The roofline explains the narrowing: as the batch grows, a step hits more of each layer's 128 experts (by the uniform estimate, 126 at batch 64; step 5's timings allow at most about 94), so the MoE's bytes per step grow toward Qwen3-32B's. Qwen3-4B is cheaper than the MoE at every batch size. NOTES.md explains why the criterion and step 4's check don't agree.
-- [ ] 11. Tier 2: you can say what fraction of a decode step is communication under expert parallelism. Not run.
+- [x] 11. Tier 2: you can say what fraction of a decode step is communication under expert parallelism. With MiniMax-M2.7 on 8 H100s and vLLM's data-parallel attention with expert parallelism (dp8-ep), the dispatch (an all-gather) and the combine (a reduce-scatter) took 18.6% of a decode step at 64 concurrent requests: 1.17 and 1.83 ms of 16.11 ms on the median GPU, with no compute running beside them. With tensor-parallel attention and expert parallelism (tp8-ep) there is no dispatch, and communication took between 7.4% of the step (time with no compute kernel running) and 29.6% (the communication kernels' own time, which overlaps other kernels).
 
 ## Tests
 
-`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 127, and they take about 5 seconds. They download nothing and need no trained model and no GPU. Against the starter, the 70 that test the TODO functions fail until you write them. They check:
+`./run.sh test` runs the tests in `tests/` that are marked `cpu`, the same ones CI runs. There are 154, and they take about 5 seconds. They download nothing and need no trained model and no GPU. Against the starter, the 79 that test the TODO functions fail until you write them. They check:
 
 - The MoE layer (`moe.py`): SwiGLU against its formula; that top-k picks on score plus bias while the gate weights use the scores alone and add up to 1; that a balanced layer gives each expert k/E of the tokens, 2 of 8 giving a quarter; MaxVio; the balancing loss and its gradient worked out by hand, that its gradient is zero when the load is even, and that it is 1 for uniform scores and larger for skewed ones; that the bias update moves towards balance; that the layer gives the same output as one token at a time through its chosen experts, for each balancing method, with padding of 1, 4 and 128 rows and with no shared expert.
 - The course's check for step 1: with bias balancing the gradients are the same at an auxiliary-loss weight of 0.01 and of 100, and equal to those of the language-model loss alone, so no balancing loss enters them; with the auxiliary loss it does; the bias is a buffer, not a parameter, so no optimizer step touches it, and the balancing update changes the bias and nothing else; the other methods leave the bias at zero; and bias balancing flattens a router that sends most tokens to one expert, to a MaxVio below 0.3 in 300 steps. Also the model's shapes and parameter counts.
 - Data (`data.py`, `corpus.py`): that the tokenizer round-trips text and ends each story with its end token; that batch targets are the inputs shifted by one and repeat with the same seed; that validation batches are consecutive windows and refuse too few tokens; that windows hold exactly the tokens asked for, refuse a domain that is too short, and give every domain the same number of tokens (the course's check for step 3); and how each domain's documents are read.
 - The analysis (`analysis.py`): usage shares, the overlap of two usages, domain similarity, split halves, and the same-token test on made-up routing that follows the token, and on routing that follows the domain.
 - Tier 1 (`tests/test_tier1.py`): that the three Qwen3 shapes give the Hub's parameter counts and the roles the brief gives them; the expected number of experts hit against a simulation; the decode-step and cost arithmetic, the roofline and the crossovers; that the nvcc lookup follows FlashInfer's order (the cause of the first GPU run's failure); step 4's check on made-up numbers, passing and failing; the kernel classifier on names from vLLM's source and on torch.compile's fused kernels from the H100 run, reading a trace, the difference of two traces and step 5's check; reading llama-bench's output without its paths, its command and step 6's check; and for step 7, on a tiny random OLMoE from transformers, that the router hooks record the experts each layer really runs and its router's real input and leave the output unchanged, plus top-k recall, the baselines, that the probe recovers an exactly linear router, and the whole comparison.
-- The committed results: that the bias run of step 1 recorded no balancing loss in its gradient, that every layer's load adds up to k, that step 2 logged 128 expert ids per token with shares averaging 1/8 in every layer, that step 3 used the same number of tokens per domain, that every result file records its environment, and that Tier 1's files cover every model, batch size and setting and record the checks passing (step 4's two checks with no batch waiting for KV cache, step 5's two checks with CUDA graphs on, step 6's check with no file path kept, step 7's probe check).
+- Tier 2 (`tests/test_tier2.py`): the layouts' flags and the server and nsys commands; that the model fits the node; the request fields (exactly the tokens asked for, greedy, counted); the benchmark client against a fake streaming server on localhost, including events cut across two chunks, a batch sent at once and the hook that starts the profiler once every request is decoding; the TPOT, throughput and cost arithmetic; reading the KV cache sizes and the chosen kernels from a vLLM log without paths; which kernels are communication and their roles in each layout (including MiniMax's q/k norm all-reduce, and a step's first all-reduce); the time communication runs with no compute beside it; a decode step split into roles; reading a made-up nsys export with two processes whose correlation ids overlap; and that a re-analysis keeps the environment the numbers were measured in.
+- The committed results: that the bias run of step 1 recorded no balancing loss in its gradient, that every layer's load adds up to k, that step 2 logged 128 expert ids per token with shares averaging 1/8 in every layer, that step 3 used the same number of tokens per domain, that every result file records its environment, and that Tier 1's files cover every model, batch size and setting and record the checks passing (step 4's two checks with no batch waiting for KV cache, step 5's two checks with CUDA graphs on, step 6's check with no file path kept, step 7's probe check), and that Tier 2's files cover all three layouts and six concurrencies with every trace check passing, three runs per point with every token streamed, dispatch only under dp8-ep, and the H100 node recorded as the machine.
 - That no result file, in `results/` or its subfolders, contains a home folder path, or the user or machine name of the computer running the tests (names of five letters or more, as whole words), and that every starter module imports.
 
 On a Mac with Apple silicon, `uv run pytest -m mac` runs 7 more tests of the router recorders in `routing.py`, on a tiny OLMoE with random weights: that the recorders leave the model's output unchanged, that the experts they record are the ones each layer then runs (the course's "hook every router"), that they are ordered by probability and in token order, that a reference router equal to the model's agrees on every expert, and that installing them twice doesn't wrap a router twice. `scripts/run_all.sh` runs these on a Mac.
 
-Nothing in the tests runs vLLM, llama.cpp or the real OLMoE; the GPU run did, and the tests check its result files.
+Nothing in the tests runs vLLM, llama.cpp, Nsight Systems or the real OLMoE; the GPU runs did, and the tests check their result files.
 
 ## Results
 
@@ -463,9 +548,10 @@ Nothing in the tests runs vLLM, llama.cpp or the real OLMoE; the GPU run did, an
 | `step5/batch-<B>.json`, `step5_profile.json`, `step5_profile.png` | Step 5 (Tier 1) |
 | `step6_offload.json`, `step6_offload.png` | Step 6 (Tier 1) |
 | `step7_probe.json`, `step7_probe.png` | Step 7 (Tier 1) |
-| `gpu_runs.json` | The machine, hours and cost of the Tier 1 run, written by hand from the run notes (it has no `environment` part) |
+| `tier2/<layout>.json`, `tier2/download.json`, `tier2_parallel.json`, `tier2_parallel.png` | Tier 2 |
+| `gpu_runs.json` | The machines, hours and cost of the Tier 1 and Tier 2 runs, written by hand from the run notes (it has no `environment` part) |
 
-The trained models of step 1 and the converted OLMoE are not in `results/`. Step 1 doesn't save its models; step 2 saves the 4-bit OLMoE and the original routers in `outputs/work/`, which git ignores. Step 5's profiler traces (large, and full of local paths) and step 6's llama.cpp build stay in `outputs/work/` too.
+The trained models of step 1 and the converted OLMoE are not in `results/`. Step 1 doesn't save its models; step 2 saves the 4-bit OLMoE and the original routers in `outputs/work/`, which git ignores. Step 5's profiler traces (large, and full of local paths), step 6's llama.cpp build and Tier 2's Nsight Systems reports, their SQLite exports (about 200 MB each) and the server logs stay in `outputs/work/` too.
 
 Each JSON file has two parts: `result`, the numbers the step measured and its settings, and `environment`, the date, hardware, OS, Python version and package versions of the run.
 
@@ -476,6 +562,8 @@ Each JSON file has two parts: `result`, the numbers the step measured and its se
 - TinyStories: https://huggingface.co/datasets/roneneldan/TinyStories
 - OLMoE-1B-7B-0924: https://huggingface.co/allenai/OLMoE-1B-7B-0924, and the OLMoE paper: https://arxiv.org/abs/2409.02060
 - Qwen3-30B-A3B, the brief's model for steps 2 and 3: https://huggingface.co/Qwen/Qwen3-30B-A3B
+- MiniMax-M2.7, Tier 2's model: https://huggingface.co/MiniMaxAI/MiniMax-M2.7, and MiniMax M3, the brief's: https://huggingface.co/MiniMaxAI/MiniMax-M3
+- vLLM's guide to profiling with Nsight Systems, at v0.36.0: https://github.com/vllm-project/vllm/blob/v0.36.0/docs/contributing/profiling.md
 - DeepSeek-V3 technical report (the router and both balancing methods, section 2.1.2): https://arxiv.org/abs/2412.19437
 - Wang et al., "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts" (bias balancing and MaxVio): https://arxiv.org/abs/2408.15664
 - mlx-lm: https://github.com/ml-explore/mlx-lm

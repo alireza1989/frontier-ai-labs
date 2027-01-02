@@ -139,3 +139,49 @@ def test_step7_probe_trained_and_compared_with_both_baselines():
     assert r["checks"]["same_layer_probe_at_least_0_7"] is True
     for p in r["pairs"]:
         assert p["beats_popular_and_copy"] == (p["probe"] > max(p["popular"], p["copy"]))
+
+
+# Tier 2, from the run on one node of 8 H100s on 2 January 2027.
+
+
+def test_tier2_measured_every_layout_and_concurrency_with_a_passing_trace():
+    r = tier1_result("tier2_parallel.json")
+    assert r["model"] == "MiniMaxAI/MiniMax-M2.7" and not r["failed_layouts"]
+    assert set(r["layouts"]) == {"tp8", "tp8-ep", "dp8-ep"}
+    for row in r["by_concurrency"]:
+        assert set(row) == {"concurrency", "tp8", "tp8-ep", "dp8-ep"}
+    assert [row["concurrency"] for row in r["by_concurrency"]] == [1, 8, 32, 64, 128, 256]
+    for name, comm in r["communication_at_profiled_batch"].items():
+        assert comm["checks"]["decode_steps_only"] is True, name
+        assert comm["checks"]["batch_matches"] is True, name
+        assert comm["checks"]["trace_step_matches"] is True, name
+    for name in ("tp8", "tp8-ep", "dp8-ep"):
+        trace = tier1_result(f"tier2/{name}.json")["trace"]
+        assert len(trace["gpus"]) == 8, name
+        for gpu in trace["gpus"].values():
+            s = gpu["shares"]
+            assert s["communication"] == pytest.approx(
+                s["dispatch"] + s["combine"] + s["other_comm"]
+            )
+            assert s["exposed_communication"] <= s["communication"] + 1e-9
+            assert gpu["steps"] >= 20
+
+
+def test_tier2_only_data_parallel_expert_parallelism_dispatches():
+    comm = tier1_result("tier2_parallel.json")["communication_at_profiled_batch"]
+    assert comm["tp8"]["median_shares"]["dispatch"] == 0
+    assert comm["tp8-ep"]["median_shares"]["dispatch"] == 0
+    assert comm["dp8-ep"]["median_shares"]["dispatch"] > 0
+
+
+def test_tier2_every_request_got_all_its_tokens_and_the_gpu_machine_is_recorded():
+    for name in ("tp8", "tp8-ep", "dp8-ep"):
+        record = json.loads((RESULTS / "tier2" / f"{name}.json").read_text())
+        assert record["result"]["complete"] is True
+        assert record["environment"]["hardware"]["nvidia_gpus"], name  # the H100 node's
+        for row in record["result"]["rows"]:
+            assert len(row["runs"]) == 3
+            # the server's usage said 256 tokens for every request (tier2.py stops if not);
+            # one streamed token can carry no text (a piece of a multi-byte character), so
+            # a request can have one text event fewer
+            assert all(run["pieces_per_request"] >= 255 for run in row["runs"])

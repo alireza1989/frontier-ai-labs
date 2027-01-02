@@ -1,0 +1,1819 @@
+{
+  "result": {
+    "step": "03-moe tier2",
+    "layout": "tp8",
+    "flags": [
+      "--tensor-parallel-size",
+      "8"
+    ],
+    "model": "MiniMaxAI/MiniMax-M2.7",
+    "revision": "0a6536713b0b03f3be97494e5cf8d22f668a3164",
+    "rows": [
+      {
+        "concurrency": 1,
+        "runs": [
+          {
+            "tokens_per_s": 184.56163507645195,
+            "tpot_s": 0.005354480639215687,
+            "tpot_max_s": 0.005354480639215687,
+            "ttft_s": 0.021383464999985335,
+            "ttft_max_s": 0.021383464999985335,
+            "wall_s": 1.387070503000018,
+            "pieces_per_request": 256
+          },
+          {
+            "tokens_per_s": 184.6416699105594,
+            "tpot_s": 0.005350425713725724,
+            "tpot_max_s": 0.005350425713725724,
+            "ttft_s": 0.02178229100002227,
+            "ttft_max_s": 0.02178229100002227,
+            "wall_s": 1.3864692630000945,
+            "pieces_per_request": 256
+          },
+          {
+            "tokens_per_s": 184.72186056041875,
+            "tpot_s": 0.005347577968627418,
+            "tpot_max_s": 0.005347577968627418,
+            "ttft_s": 0.021920001000012235,
+            "ttft_max_s": 0.021920001000012235,
+            "wall_s": 1.385867375000089,
+            "pieces_per_request": 256
+          }
+        ],
+        "tokens_per_s": 184.6416699105594,
+        "tpot_s": 0.005350425713725724,
+        "ttft_s": 0.02178229100002227,
+        "cost_per_million_usd": 79.28269331608614
+      },
+      {
+        "concurrency": 8,
+        "runs": [
+          {
+            "tokens_per_s": 727.1298183763369,
+            "tpot_s": 0.0075749052725492295,
+            "tpot_max_s": 0.01088142435686294,
+            "ttft_s": 0.8838916939999422,
+            "ttft_max_s": 0.883914032000007,
+            "wall_s": 2.8165534519999937,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 1003.805677785766,
+            "tpot_s": 0.007468613599999964,
+            "tpot_max_s": 0.00783454245490212,
+            "ttft_s": 0.13483806399995046,
+            "ttft_max_s": 0.134869526999978,
+            "wall_s": 2.0402355209999996,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 978.8955899108834,
+            "tpot_s": 0.00765973446470601,
+            "tpot_max_s": 0.008045875615686123,
+            "ttft_s": 0.13795004299998936,
+            "ttft_max_s": 0.1379615239999339,
+            "wall_s": 2.0921536690000266,
+            "pieces_per_request": 256.0
+          }
+        ],
+        "tokens_per_s": 978.8955899108834,
+        "tpot_s": 0.0075749052725492295,
+        "ttft_s": 0.13795004299998936,
+        "cost_per_million_usd": 14.95449467723272
+      },
+      {
+        "concurrency": 32,
+        "runs": [
+          {
+            "tokens_per_s": 2682.547025457125,
+            "tpot_s": 0.011390989621568625,
+            "tpot_max_s": 0.011736530623529333,
+            "ttft_s": 0.1454455580000058,
+            "ttft_max_s": 0.14558812999996462,
+            "wall_s": 3.0538141259999065,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 2661.5554734105353,
+            "tpot_s": 0.01149364950000005,
+            "tpot_max_s": 0.01183406984705872,
+            "ttft_s": 0.1435006405000081,
+            "ttft_max_s": 0.1435355429999845,
+            "wall_s": 3.0778994019999573,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 2775.02132171309,
+            "tpot_s": 0.011001698164705868,
+            "tpot_max_s": 0.011343702062744983,
+            "ttft_s": 0.14281460099999777,
+            "ttft_max_s": 0.14286022400006004,
+            "wall_s": 2.9520493899999565,
+            "pieces_per_request": 256.0
+          }
+        ],
+        "tokens_per_s": 2682.547025457125,
+        "tpot_s": 0.011390989621568625,
+        "ttft_s": 0.1435006405000081,
+        "cost_per_million_usd": 5.457085654032223
+      },
+      {
+        "concurrency": 64,
+        "runs": [
+          {
+            "tokens_per_s": 4254.4788400826055,
+            "tpot_s": 0.014395957780392314,
+            "tpot_max_s": 0.01475769036078418,
+            "ttft_s": 0.166596281000011,
+            "ttft_max_s": 0.25992228699999487,
+            "wall_s": 3.8510004670000626,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 4324.562796203481,
+            "tpot_s": 0.014098342376470618,
+            "tpot_max_s": 0.014517735282353058,
+            "ttft_s": 0.18016815100003214,
+            "ttft_max_s": 0.19859371600000486,
+            "wall_s": 3.788591072000031,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 4498.004040768653,
+            "tpot_s": 0.013518634001960596,
+            "tpot_max_s": 0.013975835086274606,
+            "ttft_s": 0.18860402499996098,
+            "ttft_max_s": 0.1887004689999685,
+            "wall_s": 3.6425045089999912,
+            "pieces_per_request": 256.0
+          }
+        ],
+        "tokens_per_s": 4324.562796203481,
+        "tpot_s": 0.014098342376470618,
+        "ttft_s": 0.18016815100003214,
+        "cost_per_million_usd": 3.38505638113067
+      },
+      {
+        "concurrency": 128,
+        "runs": [
+          {
+            "tokens_per_s": 6430.391948908694,
+            "tpot_s": 0.01877047510980384,
+            "tpot_max_s": 0.01939158518431374,
+            "ttft_s": 0.28419293749999497,
+            "ttft_max_s": 0.40621211200004836,
+            "wall_s": 5.095801354000059,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 6480.356563140686,
+            "tpot_s": 0.018617439452940983,
+            "tpot_max_s": 0.019203383686274667,
+            "ttft_s": 0.2816305344999819,
+            "ttft_max_s": 0.4135941780000394,
+            "wall_s": 5.0565118880000455,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 6431.392179180474,
+            "tpot_s": 0.018726955054902128,
+            "tpot_max_s": 0.019383791992156736,
+            "ttft_s": 0.29310419199998705,
+            "ttft_max_s": 0.41793390199995883,
+            "wall_s": 5.095008839000002,
+            "pieces_per_request": 256.0
+          }
+        ],
+        "tokens_per_s": 6431.392179180474,
+        "tpot_s": 0.018726955054902128,
+        "ttft_s": 0.28419293749999497,
+        "cost_per_million_usd": 2.2761617517708683
+      },
+      {
+        "concurrency": 256,
+        "runs": [
+          {
+            "tokens_per_s": 9997.4319844078,
+            "tpot_s": 0.023152882154901737,
+            "tpot_max_s": 0.024472096976470917,
+            "ttft_s": 0.6031708739999999,
+            "ttft_max_s": 0.7843897389999483,
+            "wall_s": 6.555283407000047,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 10029.132783635041,
+            "tpot_s": 0.023141465296078412,
+            "tpot_max_s": 0.02445595624313754,
+            "ttft_s": 0.5920243675000165,
+            "ttft_max_s": 0.772480666999968,
+            "wall_s": 6.534562999000059,
+            "pieces_per_request": 256.0
+          },
+          {
+            "tokens_per_s": 10017.359465205102,
+            "tpot_s": 0.023194771284313756,
+            "tpot_max_s": 0.024469096360784016,
+            "ttft_s": 0.5854745965000347,
+            "ttft_max_s": 0.7672365600000148,
+            "wall_s": 6.542243016000043,
+            "pieces_per_request": 256.0
+          }
+        ],
+        "tokens_per_s": 10017.359465205102,
+        "tpot_s": 0.023152882154901737,
+        "ttft_s": 0.5920243675000165,
+        "cost_per_million_usd": 1.4613520598653251
+      }
+    ],
+    "complete": true,
+    "settings": {
+      "prompt_len": 128,
+      "out_len": 256,
+      "concurrency": [
+        1,
+        8,
+        32,
+        64,
+        128,
+        256
+      ],
+      "repeats": 3,
+      "profile": {
+        "concurrency": 64,
+        "out_len": 320,
+        "steps": 24
+      },
+      "engine": "vllm serve, max_model_len 1024, prefix caching off, seed 0, greedy, ignore_eos; everything else vLLM's default",
+      "node_price_per_hour_usd": 52.7
+    },
+    "startup_s": 600.650360454,
+    "kv_cache_tokens": [
+      1544192
+    ],
+    "profiled_batch": {
+      "tokens_per_s": 550.0432763454505,
+      "tpot_s": 0.11611323735109716,
+      "tpot_max_s": 0.11646050297178688,
+      "ttft_s": 0.18610818299998755,
+      "ttft_max_s": 0.1861871370000472
+    },
+    "log_lines": [
+      "Using ['FLASHINFER', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'] all-reduce backends (in dispatch order) for group 'tp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].",
+      "Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].",
+      "DeepGEMM PDL enabled on vllm.third_party.deep_gemm.",
+      "DeepGEMM E8M0 enabled on current platform.",
+      "FP8 MoE block scales refined from [128, 128] to [64, 64] to fit the TP-sharded intermediate size 192.",
+      "Backends selected for MiniMaxM2ForCausalLM (MiniMaxAI/MiniMax-M2.7):",
+      "linear    |     2 | unquantized [w=bfloat16]                         | model.embed_tokens, lm_head",
+      "linear    |   124 | FlashInferFp8DeepGemmDynamicBlockLinearKernel    | model.layers.[0-61].self_attn.{qkv_proj,o_proj}",
+      "linear    |    62 | unquantized [w=float32]                          | model.layers.[0-61].block_sparse_moe.gate",
+      "moe       |    62 | TritonExperts [w=float8_e4m3fn, a=float8_e4m3fn] | model.layers.[0-61].block_sparse_moe.experts.routed_experts",
+      "Using default MoE config. Performance might be sub-optimal! Config file not found at <path>=256,N=192,device_name=NVIDIA_H100_80GB_HBM3,dtype=fp8_w8a8,block_shape=[64,64].json"
+    ],
+    "trace": {
+      "gpus": {
+        "0": {
+          "steps": 23,
+          "span_us": 13872.227,
+          "us": {
+            "dispatch": 0.0,
+            "combine": 781.2583913043478,
+            "other_comm": 1396.0776956521738,
+            "compute": 12235.310913043479
+          },
+          "exposed_comm_us": 1067.3975217391305,
+          "idle_us": 642.2195652173913,
+          "shares": {
+            "dispatch": 0.0,
+            "combine": 0.05631816660038419,
+            "other_comm": 0.10063832545792206,
+            "compute": 0.8820004829104569,
+            "communication": 0.15695649205830625,
+            "exposed_communication": 0.07694492901097498,
+            "idle": 0.04629534718667675
+          },
+          "top_kernels": [
+            {
+              "name": "fused_moe_kernel",
+              "role": "compute",
+              "us": 7776.799869565211,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::",
+              "role": "compute",
+              "us": 748.8280869565216,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)1, (bool)1, (int)128>(const T1 *, void *, float *, long, float, float, float, int, int)",
+              "role": "compute",
+              "us": 733.3484782608632,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "kernel_cutlass_kernel_vllmmodel_executorlayersfused_moerouterbf16x3_router_gemm_sm90_Sm90BF16x3RouterGemm_object_at__CopyAtom_ThrID10_TVLayoutSrc1204801_TVLayoutDst1204801_Valuetypef32_te_0",
+              "role": "compute",
+              "us": 528.3916521739135,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 474.00726086956456,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 420.37800000000055,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 409.69565217391334,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 397.26978260869447,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 371.56273913043407,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)1024, (unsigned int)3072, (unsigned int)1, (unsigned int)64, (unsigned int)16, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned i",
+              "role": "compute",
+              "us": 339.5526086956526,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)0, (bool)1, float, (bool)0>(const T1 *, void *, T5 *, int, int, int, float, float, float, int, int)",
+              "role": "compute",
+              "us": 296.02021739130447,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)3072, (unsigned int)768, (unsigned int)1, (unsigned int)64, (unsigned int)32, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned in",
+              "role": "compute",
+              "us": 232.18604347826093,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::routing_kernel<vllm::moe::RoutingTrait<(int)1>, (bool)1, int>(vllm::moe::RoutingParams<T3>)",
+              "role": "compute",
+              "us": 202.41926086956565,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)",
+              "role": "compute",
+              "us": 191.40139130434736,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+              "role": "compute",
+              "us": 165.7709130434786,
+              "calls": 61.999999999998586
+            }
+          ],
+          "comm_kernels": [
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 474.00726086956456,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 420.37800000000055,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 409.69565217391334,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 397.26978260869447,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 371.56273913043407,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)",
+              "role": "other_comm",
+              "us": 104.42265217391304,
+              "calls": 0.9999999999999996
+            }
+          ]
+        },
+        "1": {
+          "steps": 23,
+          "span_us": 13872.21995652174,
+          "us": {
+            "dispatch": 0.0,
+            "combine": 817.4454347826087,
+            "other_comm": 1341.555652173913,
+            "compute": 12164.084391304348
+          },
+          "exposed_comm_us": 1087.0004347826086,
+          "idle_us": 684.0,
+          "shares": {
+            "dispatch": 0.0,
+            "combine": 0.058926793068783734,
+            "other_comm": 0.09670807241945498,
+            "compute": 0.8768664589682816,
+            "communication": 0.1556348654882387,
+            "exposed_communication": 0.07835807377546503,
+            "idle": 0.04930717665548775
+          },
+          "top_kernels": [
+            {
+              "name": "fused_moe_kernel",
+              "role": "compute",
+              "us": 7764.7828260869655,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::",
+              "role": "compute",
+              "us": 742.8603913043474,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)1, (bool)1, (int)128>(const T1 *, void *, float *, long, float, float, float, int, int)",
+              "role": "compute",
+              "us": 708.7971739130403,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "kernel_cutlass_kernel_vllmmodel_executorlayersfused_moerouterbf16x3_router_gemm_sm90_Sm90BF16x3RouterGemm_object_at__CopyAtom_ThrID10_TVLayoutSrc1204801_TVLayoutDst1204801_Valuetypef32_te_0",
+              "role": "compute",
+              "us": 523.2123913043486,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 445.3067826086944,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 427.0073913043473,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 401.9370434782611,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 390.7159999999994,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 390.4380434782609,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)1024, (unsigned int)3072, (unsigned int)1, (unsigned int)64, (unsigned int)16, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned i",
+              "role": "compute",
+              "us": 333.62208695652157,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)0, (bool)1, float, (bool)0>(const T1 *, void *, T5 *, int, int, int, float, float, float, int, int)",
+              "role": "compute",
+              "us": 293.6070434782611,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)3072, (unsigned int)768, (unsigned int)1, (unsigned int)64, (unsigned int)32, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned in",
+              "role": "compute",
+              "us": 232.5564782608697,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::routing_kernel<vllm::moe::RoutingTrait<(int)1>, (bool)1, int>(vllm::moe::RoutingParams<T3>)",
+              "role": "compute",
+              "us": 203.5541739130433,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)",
+              "role": "compute",
+              "us": 190.63452173912975,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+              "role": "compute",
+              "us": 164.75934782608738,
+              "calls": 61.999999999998586
+            }
+          ],
+          "comm_kernels": [
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 445.3067826086944,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 427.0073913043473,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 401.9370434782611,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 390.7159999999994,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 390.4380434782609,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)",
+              "role": "other_comm",
+              "us": 103.59582608695652,
+              "calls": 0.9999999999999996
+            }
+          ]
+        },
+        "2": {
+          "steps": 23,
+          "span_us": 13863.503869565217,
+          "us": {
+            "dispatch": 0.0,
+            "combine": 1087.0031739130434,
+            "other_comm": 1332.8241739130433,
+            "compute": 12264.468913043476
+          },
+          "exposed_comm_us": 993.6619130434782,
+          "idle_us": 676.2786086956521,
+          "shares": {
+            "dispatch": 0.0,
+            "combine": 0.07840753565188954,
+            "other_comm": 0.09613905593080366,
+            "compute": 0.8846586713166987,
+            "communication": 0.1745465915826932,
+            "exposed_communication": 0.0716746590466845,
+            "idle": 0.0487812183022719
+          },
+          "top_kernels": [
+            {
+              "name": "fused_moe_kernel",
+              "role": "compute",
+              "us": 7614.188782608709,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)1, (bool)1, (int)128>(const T1 *, void *, float *, long, float, float, float, int, int)",
+              "role": "compute",
+              "us": 850.0311739130382,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::",
+              "role": "compute",
+              "us": 748.4049130434788,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "kernel_cutlass_kernel_vllmmodel_executorlayersfused_moerouterbf16x3_router_gemm_sm90_Sm90BF16x3RouterGemm_object_at__CopyAtom_ThrID10_TVLayoutSrc1204801_TVLayoutDst1204801_Valuetypef32_te_0",
+              "role": "compute",
+              "us": 601.3320869565213,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 562.2809130434773,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 524.7222608695647,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 445.400826086957,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 393.4169130434776,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 388.03186956521597,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)1024, (unsigned int)3072, (unsigned int)1, (unsigned int)64, (unsigned int)16, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned i",
+              "role": "compute",
+              "us": 343.60439130434804,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)0, (bool)1, float, (bool)0>(const T1 *, void *, T5 *, int, int, int, float, float, float, int, int)",
+              "role": "compute",
+              "us": 297.6778260869566,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)3072, (unsigned int)768, (unsigned int)1, (unsigned int)64, (unsigned int)32, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned in",
+              "role": "compute",
+              "us": 233.43139130434847,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::routing_kernel<vllm::moe::RoutingTrait<(int)1>, (bool)1, int>(vllm::moe::RoutingParams<T3>)",
+              "role": "compute",
+              "us": 202.85495652173964,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)",
+              "role": "compute",
+              "us": 190.1979565217387,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+              "role": "compute",
+              "us": 165.21947826086952,
+              "calls": 61.999999999998586
+            }
+          ],
+          "comm_kernels": [
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 562.2809130434773,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 524.7222608695647,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 445.400826086957,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 393.4169130434776,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 388.03186956521597,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)",
+              "role": "other_comm",
+              "us": 105.9745652173913,
+              "calls": 0.9999999999999996
+            }
+          ]
+        },
+        "3": {
+          "steps": 23,
+          "span_us": 13872.262304347825,
+          "us": {
+            "dispatch": 0.0,
+            "combine": 814.9831304347827,
+            "other_comm": 1347.575304347826,
+            "compute": 12261.912
+          },
+          "exposed_comm_us": 1012.7511304347827,
+          "idle_us": 669.0233043478261,
+          "shares": {
+            "dispatch": 0.0,
+            "combine": 0.05874911478420876,
+            "other_comm": 0.09714171162446018,
+            "compute": 0.8839158120703131,
+            "communication": 0.15589082640866897,
+            "exposed_communication": 0.07300547727657714,
+            "idle": 0.04822741162687947
+          },
+          "top_kernels": [
+            {
+              "name": "fused_moe_kernel",
+              "role": "compute",
+              "us": 7764.472434782616,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::",
+              "role": "compute",
+              "us": 752.9509565217405,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)1, (bool)1, (int)128>(const T1 *, void *, float *, long, float, float, float, int, int)",
+              "role": "compute",
+              "us": 721.765999999998,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "kernel_cutlass_kernel_vllmmodel_executorlayersfused_moerouterbf16x3_router_gemm_sm90_Sm90BF16x3RouterGemm_object_at__CopyAtom_ThrID10_TVLayoutSrc1204801_TVLayoutDst1204801_Valuetypef32_te_0",
+              "role": "compute",
+              "us": 584.6642173913043,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 451.2001304347824,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 426.3904782608697,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 397.50178260869467,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 395.881478260869,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 388.592652173913,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)1024, (unsigned int)3072, (unsigned int)1, (unsigned int)64, (unsigned int)16, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned i",
+              "role": "compute",
+              "us": 339.6129565217392,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)0, (bool)1, float, (bool)0>(const T1 *, void *, T5 *, int, int, int, float, float, float, int, int)",
+              "role": "compute",
+              "us": 294.50134782608734,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)3072, (unsigned int)768, (unsigned int)1, (unsigned int)64, (unsigned int)32, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned in",
+              "role": "compute",
+              "us": 232.8615652173913,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::routing_kernel<vllm::moe::RoutingTrait<(int)1>, (bool)1, int>(vllm::moe::RoutingParams<T3>)",
+              "role": "compute",
+              "us": 201.33795652173978,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)",
+              "role": "compute",
+              "us": 190.38434782608527,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+              "role": "compute",
+              "us": 165.1847391304348,
+              "calls": 61.999999999998586
+            }
+          ],
+          "comm_kernels": [
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 451.2001304347824,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 426.3904782608697,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 397.50178260869467,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 395.881478260869,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 388.592652173913,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)",
+              "role": "other_comm",
+              "us": 102.99191304347829,
+              "calls": 0.9999999999999996
+            }
+          ]
+        },
+        "4": {
+          "steps": 23,
+          "span_us": 13864.332260869565,
+          "us": {
+            "dispatch": 0.0,
+            "combine": 786.2514347826087,
+            "other_comm": 1272.1065652173913,
+            "compute": 12174.300913043477
+          },
+          "exposed_comm_us": 1083.807652173913,
+          "idle_us": 679.6501304347826,
+          "shares": {
+            "dispatch": 0.0,
+            "combine": 0.05671037162039965,
+            "other_comm": 0.09175390067704604,
+            "compute": 0.8781022182657868,
+            "communication": 0.14846427229744572,
+            "exposed_communication": 0.0781723657354081,
+            "idle": 0.04902148315884022
+          },
+          "top_kernels": [
+            {
+              "name": "fused_moe_kernel",
+              "role": "compute",
+              "us": 7769.171260869564,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::",
+              "role": "compute",
+              "us": 759.5590869565216,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)1, (bool)1, (int)128>(const T1 *, void *, float *, long, float, float, float, int, int)",
+              "role": "compute",
+              "us": 690.3961304347791,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "kernel_cutlass_kernel_vllmmodel_executorlayersfused_moerouterbf16x3_router_gemm_sm90_Sm90BF16x3RouterGemm_object_at__CopyAtom_ThrID10_TVLayoutSrc1204801_TVLayoutDst1204801_Valuetypef32_te_0",
+              "role": "compute",
+              "us": 496.57591304347886,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 413.186260869565,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 411.05360869565214,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 402.23917391304366,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 375.19782608695647,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 352.8616086956518,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)1024, (unsigned int)3072, (unsigned int)1, (unsigned int)64, (unsigned int)16, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned i",
+              "role": "compute",
+              "us": 332.89069565217466,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)0, (bool)1, float, (bool)0>(const T1 *, void *, T5 *, int, int, int, float, float, float, int, int)",
+              "role": "compute",
+              "us": 297.78752173912983,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)3072, (unsigned int)768, (unsigned int)1, (unsigned int)64, (unsigned int)32, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned in",
+              "role": "compute",
+              "us": 233.50500000000008,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::routing_kernel<vllm::moe::RoutingTrait<(int)1>, (bool)1, int>(vllm::moe::RoutingParams<T3>)",
+              "role": "compute",
+              "us": 205.37986956521718,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)",
+              "role": "compute",
+              "us": 191.53617391304292,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+              "role": "compute",
+              "us": 165.82091304347855,
+              "calls": 61.999999999998586
+            }
+          ],
+          "comm_kernels": [
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 413.186260869565,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 411.05360869565214,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 402.23917391304366,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 375.19782608695647,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 352.8616086956518,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)",
+              "role": "other_comm",
+              "us": 103.81952173913044,
+              "calls": 0.9999999999999996
+            }
+          ]
+        },
+        "5": {
+          "steps": 23,
+          "span_us": 13871.160652173914,
+          "us": {
+            "dispatch": 0.0,
+            "combine": 783.6789130434784,
+            "other_comm": 1331.1898260869566,
+            "compute": 12162.284304347826
+          },
+          "exposed_comm_us": 1105.2096956521739,
+          "idle_us": 674.6048695652174,
+          "shares": {
+            "dispatch": 0.0,
+            "combine": 0.05649699637215713,
+            "other_comm": 0.09596816441444142,
+            "compute": 0.8768036510659063,
+            "communication": 0.15246516078659852,
+            "exposed_communication": 0.07967680018751447,
+            "idle": 0.04863362817872721
+          },
+          "top_kernels": [
+            {
+              "name": "fused_moe_kernel",
+              "role": "compute",
+              "us": 7775.630869565222,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::",
+              "role": "compute",
+              "us": 748.7038260869562,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)1, (bool)1, (int)128>(const T1 *, void *, float *, long, float, float, float, int, int)",
+              "role": "compute",
+              "us": 703.6988260869525,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "kernel_cutlass_kernel_vllmmodel_executorlayersfused_moerouterbf16x3_router_gemm_sm90_Sm90BF16x3RouterGemm_object_at__CopyAtom_ThrID10_TVLayoutSrc1204801_TVLayoutDst1204801_Valuetypef32_te_0",
+              "role": "compute",
+              "us": 489.84000000000043,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 444.364130434782,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 411.0567391304352,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 392.6045652173914,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 389.7166521739134,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 372.6221739130432,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)1024, (unsigned int)3072, (unsigned int)1, (unsigned int)64, (unsigned int)16, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned i",
+              "role": "compute",
+              "us": 339.8691304347827,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)0, (bool)1, float, (bool)0>(const T1 *, void *, T5 *, int, int, int, float, float, float, int, int)",
+              "role": "compute",
+              "us": 296.78499999999974,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)3072, (unsigned int)768, (unsigned int)1, (unsigned int)64, (unsigned int)32, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned in",
+              "role": "compute",
+              "us": 231.63978260869575,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::routing_kernel<vllm::moe::RoutingTrait<(int)1>, (bool)1, int>(vllm::moe::RoutingParams<T3>)",
+              "role": "compute",
+              "us": 202.40060869565295,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)",
+              "role": "compute",
+              "us": 189.840217391304,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+              "role": "compute",
+              "us": 166.15308695652175,
+              "calls": 61.999999999998586
+            }
+          ],
+          "comm_kernels": [
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 444.364130434782,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 411.0567391304352,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 392.6045652173914,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 389.7166521739134,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 372.6221739130432,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)",
+              "role": "other_comm",
+              "us": 104.50447826086956,
+              "calls": 0.9999999999999996
+            }
+          ]
+        },
+        "6": {
+          "steps": 23,
+          "span_us": 13862.748260869566,
+          "us": {
+            "dispatch": 0.0,
+            "combine": 797.2318695652174,
+            "other_comm": 1199.649695652174,
+            "compute": 12071.561565217393
+          },
+          "exposed_comm_us": 1120.4845652173913,
+          "idle_us": 735.3420434782608,
+          "shares": {
+            "dispatch": 0.0,
+            "combine": 0.057508933622892576,
+            "other_comm": 0.08653765278551799,
+            "compute": 0.8707913710942755,
+            "communication": 0.14404658640841056,
+            "exposed_communication": 0.0808270152593182,
+            "idle": 0.05304446345274218
+          },
+          "top_kernels": [
+            {
+              "name": "fused_moe_kernel",
+              "role": "compute",
+              "us": 7768.8708695651985,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::",
+              "role": "compute",
+              "us": 743.759782608694,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)1, (bool)1, (int)128>(const T1 *, void *, float *, long, float, float, float, int, int)",
+              "role": "compute",
+              "us": 632.5805217391277,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "kernel_cutlass_kernel_vllmmodel_executorlayersfused_moerouterbf16x3_router_gemm_sm90_Sm90BF16x3RouterGemm_object_at__CopyAtom_ThrID10_TVLayoutSrc1204801_TVLayoutDst1204801_Valuetypef32_te_0",
+              "role": "compute",
+              "us": 488.1472173913035,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 417.29069565217327,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 400.2543913043485,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 379.9411739130431,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 374.4733913043475,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)1024, (unsigned int)3072, (unsigned int)1, (unsigned int)64, (unsigned int)16, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned i",
+              "role": "compute",
+              "us": 335.19691304347776,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 320.56856521739144,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void per_token_group_quant_8bit_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)0, (bool)1, float, (bool)0>(const T1 *, void *, T5 *, int, int, int, float, float, float, int, int)",
+              "role": "compute",
+              "us": 294.8365652173915,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)3072, (unsigned int)768, (unsigned int)1, (unsigned int)64, (unsigned int)32, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned in",
+              "role": "compute",
+              "us": 232.91252173913037,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::routing_kernel<vllm::moe::RoutingTrait<(int)1>, (bool)1, int>(vllm::moe::RoutingParams<T3>)",
+              "role": "compute",
+              "us": 203.24982608695618,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)",
+              "role": "compute",
+              "us": 191.02317391304297,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+              "role": "compute",
+              "us": 165.32839130434795,
+              "calls": 61.999999999998586
+            }
+          ],
+          "comm_kernels": [
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 417.29069565217327,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 400.2543913043485,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 379.9411739130431,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 374.4733913043475,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 320.56856521739144,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)",
+              "role": "other_comm",
+              "us": 104.35334782608695,
+              "calls": 0.9999999999999996
+            }
+          ]
+        },
+        "7": {
+          "steps": 23,
+          "span_us": 13871.355304347828,
+          "us": {
+            "dispatch": 0.0,
+            "combine": 795.9344347826086,
+            "other_comm": 1327.851652173913,
+            "compute": 12157.373913043477
+          },
+          "exposed_comm_us": 1110.4523913043479,
+          "idle_us": 674.9546086956522,
+          "shares": {
+            "dispatch": 0.0,
+            "combine": 0.05737971649627715,
+            "other_comm": 0.09572616539911656,
+            "compute": 0.8764373521045112,
+            "communication": 0.1531058818953937,
+            "exposed_communication": 0.08005363332855359,
+            "idle": 0.04865815876579089
+          },
+          "top_kernels": [
+            {
+              "name": "fused_moe_kernel",
+              "role": "compute",
+              "us": 7772.201304347835,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::",
+              "role": "compute",
+              "us": 749.3219130434779,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_register_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)1, (bool)1, (int)128>(const T1 *, void *, float *, long, float, float, float, int, int)",
+              "role": "compute",
+              "us": 704.9366086956463,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "kernel_cutlass_kernel_vllmmodel_executorlayersfused_moerouterbf16x3_router_gemm_sm90_Sm90BF16x3RouterGemm_object_at__CopyAtom_ThrID10_TVLayoutSrc1204801_TVLayoutDst1204801_Valuetypef32_te_0",
+              "role": "compute",
+              "us": 486.2259999999998,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 441.37604347826107,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 416.8543478260869,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 395.64952173913036,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 386.15382608695603,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 379.0800869565208,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)1024, (unsigned int)3072, (unsigned int)1, (unsigned int)64, (unsigned int)16, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned i",
+              "role": "compute",
+              "us": 339.7912608695656,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void per_token_group_quant_8bit_kernel<c10::BFloat16, c10::Float8_e4m3fn, (bool)0, (bool)1, float, (bool)0>(const T1 *, void *, T5 *, int, int, int, float, float, float, int, int)",
+              "role": "compute",
+              "us": 295.251,
+              "calls": 123.99999999999507
+            },
+            {
+              "name": "void deep_gemm::sm90_fp8_gemm_1d2d_impl<(cute::UMMA::Major)0, (unsigned int)0, (unsigned int)3072, (unsigned int)768, (unsigned int)1, (unsigned int)64, (unsigned int)32, (unsigned int)128, (unsigned int)128, (unsigned int)128, (unsigned in",
+              "role": "compute",
+              "us": 230.8780434782608,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::routing_kernel<vllm::moe::RoutingTrait<(int)1>, (bool)1, int>(vllm::moe::RoutingParams<T3>)",
+              "role": "compute",
+              "us": 201.91943478260933,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)",
+              "role": "compute",
+              "us": 190.69526086956472,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)8, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)",
+              "role": "compute",
+              "us": 165.27347826086975,
+              "calls": 61.999999999998586
+            }
+          ],
+          "comm_kernels": [
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "other_comm",
+              "us": 441.37604347826107,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::rmsNormLamport<__nv_bfloat16, (flashinfer::trtllm_mnnvl_allreduce::QuantType)0, (bool)1, (int)1, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T1>)",
+              "role": "combine",
+              "us": 416.8543478260869,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void vllm::tensorrt_llm::minimax_reduce_qk_rms_kernel_lamport_float4<__nv_bfloat16, (int)8, (int)6144, (int)1024>(vllm::tensorrt_llm::MiniMaxReduceRMSParams)",
+              "role": "other_comm",
+              "us": 395.64952173913036,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "other_comm",
+              "us": 386.15382608695603,
+              "calls": 62.99999999999853
+            },
+            {
+              "name": "void flashinfer::trtllm_mnnvl_allreduce::twoshotAllreduceKernel<(unsigned char)8, __nv_bfloat16, (bool)0, float4>(flashinfer::trtllm_mnnvl_allreduce::AllReduceKernelParams<T2>)",
+              "role": "combine",
+              "us": 379.0800869565208,
+              "calls": 61.999999999998586
+            },
+            {
+              "name": "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)",
+              "role": "other_comm",
+              "us": 104.67226086956522,
+              "calls": 0.9999999999999996
+            }
+          ]
+        }
+      },
+      "median_span_us": 13871.25797826087,
+      "median_shares": {
+        "dispatch": 0.0,
+        "combine": 0.05744432505958486,
+        "other_comm": 0.09605361017262254,
+        "compute": 0.8774843386170342,
+        "communication": 0.15437037369181622,
+        "exposed_communication": 0.07826521975543657,
+        "idle": 0.0487196885340314
+      },
+      "communication_share_range": [
+        0.14404658640841056,
+        0.1745465915826932
+      ],
+      "checks": {
+        "decode_steps_only": true,
+        "batch_in_trace": 64.0,
+        "batch_matches": true,
+        "trace_step_over_measured_tpot": 0.983892829940863,
+        "trace_step_matches": true
+      }
+    },
+    "nsys_version": "NVIDIA Nsight Systems version 2026.5.2.448-265239295993v0"
+  },
+  "environment": {
+    "date": "2027-01-02T04:00:33+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+      "cpu_count": 208,
+      "ram_gib": 1842.6,
+      "nvidia_gpus": [
+        "NVIDIA H100 80GB HBM3, 81559 MiB",
+        "NVIDIA H100 80GB HBM3, 81559 MiB",
+        "NVIDIA H100 80GB HBM3, 81559 MiB",
+        "NVIDIA H100 80GB HBM3, 81559 MiB",
+        "NVIDIA H100 80GB HBM3, 81559 MiB",
+        "NVIDIA H100 80GB HBM3, 81559 MiB",
+        "NVIDIA H100 80GB HBM3, 81559 MiB",
+        "NVIDIA H100 80GB HBM3, 81559 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "f46be5850730508335c93ddde689e8b7acfdf2fe",
+    "packages": {
+      "agent-detector": "2.0.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anthropic": "2.25.0",
+      "anyio": "4.17.0",
+      "apache-tvm-ffi": "0.1.11",
+      "astor": "0.8.1",
+      "attrs": "26.2.0",
+      "blake3": "1.0.12",
+      "cachetools": "8.0.5",
+      "cbor2": "6.4.0",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "cloudpickle": "3.1.3",
+      "cmake": "4.5.1",
+      "compressed-tensors": "0.20.1",
+      "contourpy": "1.4.0",
+      "cryptography": "51.0.1",
+      "cuda-bindings": "13.5.1",
+      "cuda-core": "1.3.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-python": "13.5.1",
+      "cuda-tile": "1.9.0",
+      "cuda-toolkit": "13.0.3.0",
+      "cycler": "0.12.1",
+      "depyf": "0.20.0",
+      "detect-installer": "0.2.1",
+      "dill": "0.4.1",
+      "dnspython": "2.9.2",
+      "docstring-parser": "0.18.0",
+      "einops": "0.8.2",
+      "email-validator": "2.4.0",
+      "fastapi": "0.136.3",
+      "fastapi-cli": "0.0.35",
+      "fastapi-cloud-cli": "0.29.3",
+      "fastar": "0.12.0",
+      "fastsafetensors": "0.5.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "flashinfer-python": "0.7.6.post1",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "googleapis-common-protos": "1.76.0",
+      "grpcio": "1.86.1",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.4",
+      "httptools": "0.9.0",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.8.0",
+      "humming-kernels": "0.1.20",
+      "idna": "3.22",
+      "ijson": "3.6.0",
+      "instanttensor": "0.2.3",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "lark": "1.2.2",
+      "llguidance": "1.7.6",
+      "llvmlite": "0.47.0",
+      "loguru": "0.8.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mcp": "2.4.1",
+      "mcp-types": "2.4.1",
+      "mdurl": "0.1.2",
+      "meteorjson": "3.13.0",
+      "mistral-common": "2.0.0rc1",
+      "ml-dtypes": "0.7.0",
+      "model-hosting-container-standards": "0.1.17",
+      "mpmath": "1.3.0",
+      "msgspec": "0.23.0",
+      "multidict": "7.3.0",
+      "nccl-extensions": "0.3.0",
+      "nccl4py": "0.7.0",
+      "networkx": "3.7",
+      "ninja": "1.13.2",
+      "numba": "0.65.0",
+      "numpy": "2.4.6",
+      "nvidia-cublas": "13.1.1.3",
+      "nvidia-cuda-cccl": "13.0.85",
+      "nvidia-cuda-crt": "13.0.88",
+      "nvidia-cuda-cupti": "13.0.85",
+      "nvidia-cuda-nvcc": "13.0.88",
+      "nvidia-cuda-nvrtc": "13.0.88",
+      "nvidia-cuda-runtime": "13.0.96",
+      "nvidia-cudnn-cu13": "9.24.0.43",
+      "nvidia-cudnn-frontend": "1.35.1",
+      "nvidia-cufft": "12.0.0.61",
+      "nvidia-cufile": "1.15.1.6",
+      "nvidia-curand": "10.4.0.35",
+      "nvidia-cusolver": "12.0.4.66",
+      "nvidia-cusparse": "12.6.3.3",
+      "nvidia-cusparselt-cu13": "0.8.1",
+      "nvidia-cutlass-dsl": "4.8.0",
+      "nvidia-cutlass-dsl-libs-base": "4.8.0",
+      "nvidia-cutlass-dsl-libs-core": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu12": "4.8.0",
+      "nvidia-cutlass-dsl-libs-cu13": "4.8.0",
+      "nvidia-ml-py": "13.620.70",
+      "nvidia-nccl-cu13": "2.30.7",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.4.5",
+      "nvidia-nvtx": "13.0.85",
+      "nvidia-nvvm": "13.0.88",
+      "nvtx": "0.2.15",
+      "openai": "3.77.0",
+      "opencv-python-headless": "5.1.0.95",
+      "opentelemetry-api": "1.46.2",
+      "opentelemetry-exporter-http-transport": "0.67b2",
+      "opentelemetry-exporter-otlp": "1.46.2",
+      "opentelemetry-exporter-otlp-common": "0.67b2",
+      "opentelemetry-exporter-otlp-proto-common": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-grpc": "1.46.2",
+      "opentelemetry-exporter-otlp-proto-http": "1.46.2",
+      "opentelemetry-proto": "1.46.2",
+      "opentelemetry-sdk": "1.46.2",
+      "opentelemetry-semantic-conventions": "0.67b2",
+      "opentelemetry-semantic-conventions-ai": "0.5.1",
+      "oss-harmony": "0.0.12",
+      "outlines-core": "0.2.14",
+      "packaging": "26.4",
+      "partial-json-parser": "0.2.1.1.post7",
+      "pillow": "13.0.0",
+      "portalocker": "4.5.0",
+      "prometheus-client": "0.27.0",
+      "prometheus-fastapi-instrumentator": "8.1.1",
+      "propcache": "0.5.4",
+      "protobuf": "7.36.1",
+      "psutil": "7.2.2",
+      "py-cpuinfo": "9.0.0",
+      "pyarrow": "27.0.0",
+      "pybase64": "1.6.0",
+      "pycountry": "26.2.16",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-extra-types": "2.11.1",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyjwt": "2.15.1",
+      "pynvvideocodec": "3.0.0",
+      "pyparsing": "3.3.4",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.5",
+      "python-json-logger": "4.2.0",
+      "python-multipart": "0.0.37",
+      "pyyaml": "6.0.5",
+      "pyzmq": "27.3.0",
+      "quack-kernels": "0.6.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.32",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rich-toolkit": "0.20.6",
+      "rignore": "0.8.1",
+      "rpds-py": "2026.12.2",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "sentry-sdk": "3.1.0",
+      "setproctitle": "1.3.8",
+      "setuptools": "80.10.2",
+      "shellingham": "1.5.4",
+      "six": "1.17.0",
+      "sniffio": "1.3.1",
+      "sse-starlette": "5.0.1",
+      "starlette": "1.11.2",
+      "supervisor": "4.3.0",
+      "sympy": "1.14.0",
+      "tabulate": "0.10.0",
+      "tiktoken": "0.14.0",
+      "tilelang": "0.1.12",
+      "tokenizers": "0.23.3",
+      "tokenspeed-mla": "2.0.3",
+      "tokenspeed-triton": "3.9.10.post20261216",
+      "tomlkit": "0.15.3",
+      "torch": "2.14.0",
+      "torch-c-dlpack-ext": "0.1.5",
+      "torchaudio": "2.11.1",
+      "torchcodec": "1.0.0",
+      "torchvision": "0.29.2",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "triton": "3.8.0",
+      "truststore": "0.10.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "uvicorn": "0.58.0",
+      "uvloop": "0.24.0",
+      "vllm": "0.36.0",
+      "watchfiles": "1.3.0",
+      "websockets": "17.4",
+      "xgrammar": "0.2.9",
+      "yarl": "1.25.1",
+      "z3-solver": "4.15.4.0"
+    }
+  },
+  "analysis_environment": {
+    "date": "2027-01-02T04:47:17+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "70d8a68d57377714f53530be820e32ecf29ebc79-dirty",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.2",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.33.0",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "protobuf": "7.37.1",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2026.12.23",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.29.5",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  },
+  "environment_note": "Copied from results/tier2/download.json, which the same run wrote on the same machine (same code, packages and GPUs) at 04:00:33 UTC. This file's own block was overwritten when I first re-ran the trace analysis on a laptop; tier2.py now keeps it (write_keeping_environment). The server log of this layout runs from 2027-01-02 04:01:18 to 04:12:49 UTC."
+}
