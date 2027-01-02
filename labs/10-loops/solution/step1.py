@@ -1,7 +1,7 @@
 """Step 1: the loop, and a trivial task run by hand ("create hello.txt").
 
 Run with ./run.sh step1           the loop with a scripted model in a Docker container (free)
-         ./run.sh step1 --live     the same task with a real model (paid, a few cents); set
+         ./run.sh step1 --live     the same task with a real model (paid, a fraction of a cent); set
                                    FLAB_PRICE_IN and FLAB_PRICE_OUT to record its cost
 
 The scripted model plays back two replies (a bash call that writes the file, then "done"). It
@@ -38,12 +38,17 @@ class Script:
 def main() -> None:
     live = "--live" in sys.argv
     if live:
-        # The prices (dollars per million input and output tokens) are only for the cost record.
-        prices = os.environ.get("FLAB_PRICE_IN"), os.environ.get("FLAB_PRICE_OUT")
+        # The prices (dollars per million input and output tokens) are only for the cost record,
+        # read the way step 5 reads them.
+        prices = None
+        if "FLAB_PRICE_IN" in os.environ and "FLAB_PRICE_OUT" in os.environ:
+            prices = float(os.environ["FLAB_PRICE_IN"]), float(os.environ["FLAB_PRICE_OUT"])
+        else:
+            print("FLAB_PRICE_IN and FLAB_PRICE_OUT are not both set: the cost is recorded as 0")
         model = OpenAIModel(
             os.environ["FLAB_API_MODEL"].split("/", 1)[-1],
             base_url=os.environ.get("OPENAI_BASE_URL"),
-            price_per_mtok=tuple(map(float, prices)) if all(prices) else None,
+            price_per_mtok=prices,
         )
     else:
         model = Script()
