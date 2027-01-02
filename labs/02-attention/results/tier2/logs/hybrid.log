@@ -1,0 +1,139 @@
+== 02-attention tier2 (solution, tier2 environment)
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: tier2/.venv
+   Building flab @ file://~/frontier-ai-labs/common
+Downloading nvidia-nccl-cu13 (291.0MiB)
+Downloading triton (272.4MiB)
+Downloading nvidia-cuda-runtime (2.2MiB)
+Downloading networkx (2.0MiB)
+Downloading sympy (6.0MiB)
+Downloading transformers (13.4MiB)
+Downloading pygments (1.2MiB)
+Downloading pillow (6.8MiB)
+Downloading hf-xet (4.2MiB)
+Downloading tokenizers (3.2MiB)
+Downloading nvidia-cusparse (144.0MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading nvidia-cufile (1.3MiB)
+Downloading nvidia-cuda-cupti (11.4MiB)
+Downloading kernels (2.5MiB)
+Downloading pyarrow (59.8MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading numpy (15.0MiB)
+Downloading nvidia-cuda-cccl (3.9MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading matplotlib (9.4MiB)
+Downloading fonttools (6.4MiB)
+Downloading nvidia-cudnn-cu13 (492.9MiB)
+Downloading nvidia-cusolver (217.4MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading nvidia-cufft (208.1MiB)
+Downloading nvidia-cublas (386.1MiB)
+Downloading nvidia-cuda-nvrtc (44.8MiB)
+Downloading nvidia-nvshmem-cu13 (173.7MiB)
+Downloading nvidia-nvjitlink (45.1MiB)
+Downloading fla-core (1.3MiB)
+Downloading torch (521.8MiB)
+ Downloaded pygments
+ Downloaded nvidia-cufile
+ Downloaded fla-core
+ Downloaded kiwisolver
+ Downloaded networkx
+ Downloaded nvidia-cuda-runtime
+ Downloaded pydantic-core
+ Downloaded kernels
+ Downloaded tokenizers
+ Downloaded hf-xet
+ Downloaded nvidia-cuda-cccl
+      Built flab @ file://~/frontier-ai-labs/common
+ Downloaded sympy
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded cuda-bindings
+ Downloaded matplotlib
+ Downloaded nvidia-cuda-cupti
+ Downloaded transformers
+ Downloaded numpy
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded nvidia-nvjitlink
+ Downloaded pyarrow
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded nvidia-cufft
+ Downloaded nvidia-cusolver
+ Downloaded triton
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cublas
+ Downloaded nvidia-cudnn-cu13
+ Downloaded torch
+Installed 76 packages in 958ms
+Tokenizing FineWeb-Edu for 2,000,610,816 training tokens
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  sample/10BT/000_00000.parquet: 752,097,492 tokens so far
+  sample/10BT/001_00000.parquet: 1,503,320,099 tokens so far
+  sample/10BT/002_00000.parquet: 2,001,391,855 tokens so far
+Tokenizing the held-out file
+~/frontier-ai-labs/labs/02-attention/tier2/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+Wrote results/tier2/data.json
+hybrid: 159,205,776 parameters, untrained loss 10.983 (ln vocab 10.826), 3814 steps
+hybrid step 95/3814  train 7.428  val 5.708  lr 5.00e-04  69,835 tok/s
+hybrid step 190/3814  train 5.297  val 4.755  lr 1.00e-03  84,793 tok/s
+hybrid step 285/3814  train 4.595  val 4.289  lr 9.99e-04  90,485 tok/s
+hybrid step 380/3814  train 4.222  val 3.996  lr 9.94e-04  93,617 tok/s
+hybrid step 475/3814  train 3.966  val 3.805  lr 9.86e-04  95,615 tok/s
+hybrid step 570/3814  train 3.800  val 3.672  lr 9.76e-04  96,981 tok/s
+hybrid step 665/3814  train 3.692  val 3.583  lr 9.63e-04  97,982 tok/s
+hybrid step 760/3814  train 3.607  val 3.514  lr 9.46e-04  98,754 tok/s
+hybrid step 855/3814  train 3.549  val 3.464  lr 9.27e-04  99,350 tok/s
+hybrid step 950/3814  train 3.502  val 3.424  lr 9.06e-04  99,838 tok/s
+hybrid step 1045/3814  train 3.461  val 3.389  lr 8.82e-04  100,244 tok/s
+hybrid step 1140/3814  train 3.423  val 3.356  lr 8.56e-04  100,579 tok/s
+hybrid step 1235/3814  train 3.393  val 3.333  lr 8.28e-04  100,871 tok/s
+hybrid step 1330/3814  train 3.367  val 3.306  lr 7.98e-04  101,117 tok/s
+hybrid step 1425/3814  train 3.349  val 3.284  lr 7.66e-04  101,326 tok/s
+hybrid step 1520/3814  train 3.321  val 3.264  lr 7.33e-04  101,518 tok/s
+hybrid step 1615/3814  train 3.304  val 3.245  lr 6.99e-04  101,686 tok/s
+hybrid step 1710/3814  train 3.285  val 3.228  lr 6.63e-04  101,837 tok/s
+hybrid step 1805/3814  train 3.265  val 3.212  lr 6.27e-04  101,971 tok/s
+hybrid step 1900/3814  train 3.248  val 3.196  lr 5.90e-04  102,090 tok/s
+hybrid step 1995/3814  train 3.237  val 3.182  lr 5.53e-04  102,202 tok/s
+hybrid step 2090/3814  train 3.216  val 3.169  lr 5.16e-04  102,303 tok/s
+hybrid step 2185/3814  train 3.204  val 3.156  lr 4.79e-04  102,394 tok/s
+hybrid step 2280/3814  train 3.193  val 3.144  lr 4.43e-04  102,480 tok/s
+hybrid step 2375/3814  train 3.180  val 3.132  lr 4.07e-04  102,557 tok/s
+hybrid step 2470/3814  train 3.167  val 3.121  lr 3.73e-04  102,628 tok/s
+hybrid step 2565/3814  train 3.157  val 3.111  lr 3.39e-04  102,695 tok/s
+hybrid step 2660/3814  train 3.146  val 3.102  lr 3.07e-04  102,756 tok/s
+hybrid step 2755/3814  train 3.137  val 3.093  lr 2.77e-04  102,815 tok/s
+hybrid step 2850/3814  train 3.130  val 3.085  lr 2.48e-04  102,869 tok/s
+hybrid step 2945/3814  train 3.118  val 3.077  lr 2.22e-04  102,920 tok/s
+hybrid step 3040/3814  train 3.111  val 3.070  lr 1.98e-04  102,966 tok/s
+hybrid step 3135/3814  train 3.104  val 3.063  lr 1.76e-04  103,009 tok/s
+hybrid step 3230/3814  train 3.097  val 3.058  lr 1.57e-04  103,051 tok/s
+hybrid step 3325/3814  train 3.090  val 3.052  lr 1.40e-04  103,088 tok/s
+hybrid step 3420/3814  train 3.088  val 3.047  lr 1.26e-04  103,125 tok/s
+hybrid step 3515/3814  train 3.080  val 3.044  lr 1.15e-04  103,159 tok/s
+hybrid step 3610/3814  train 3.075  val 3.041  lr 1.07e-04  103,191 tok/s
+hybrid step 3705/3814  train 3.078  val 3.038  lr 1.02e-04  103,223 tok/s
+hybrid step 3800/3814  train 3.067  val 3.035  lr 1.00e-04  103,250 tok/s
+hybrid step 3814/3814  train 3.070  val 3.035  lr 1.00e-04  103,161 tok/s
+Wrote results/tier2/train_hybrid.json
+hybrid: evaluating the checkpoint of step 3814
+    validation loss 3.0492 (perplexity 21.10)
+    MQAR    16 pairs (65 tokens): 0.446
+    MQAR    64 pairs (257 tokens): 0.432
+    MQAR   256 pairs (1,025 tokens): 0.260
+    MQAR   512 pairs (2,049 tokens): 0.102
+    MQAR  1024 pairs (4,097 tokens): 0.013
+    needle  1,024 tokens: 0.400
+    needle  2,048 tokens: 0.340
+    needle  4,096 tokens: 0.200
+    needle  8,192 tokens: 0.040
+    needle 16,384 tokens: 0.000
+Wrote results/tier2/eval_hybrid.json
+hybrid  params  159.2M  val loss 3.0492  MQAR {16: 0.445625, 64: 0.4321875, 256: 0.2596484375, 512: 0.1018359375, 1024: 0.012958984375}  needle {1024: 0.4, 2048: 0.34, 4096: 0.2, 8192: 0.04, 16384: 0.0}
+Recall gap: None
+Checks: {'all_three_arms_trained_and_evaluated': False, 'same_training_tokens_for_every_arm': True, 'same_data_order_for_every_arm': True, 'same_token_fingerprint_for_every_arm': True}
+Wrote results/tier2_comparison.json and results/tier2_comparison.png

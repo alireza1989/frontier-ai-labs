@@ -1,0 +1,173 @@
+{
+  "result": {
+    "rows": [
+      {
+        "arm": "full",
+        "parameters": 151905024,
+        "flops_per_token_estimate": 1062273024,
+        "tokens": 1999634432,
+        "validation_loss": 3.1354415379464626,
+        "validation_perplexity": 22.99878843830979,
+        "long_doc_loss_within_training_length": 3.139066845401634,
+        "long_doc_loss_beyond_training_length": 5.45085440888036,
+        "mqar_accuracy": {
+          "16": 0.44875,
+          "64": 0.29421875,
+          "256": 0.04578125,
+          "512": 0.00603515625,
+          "1024": 0.0004296875
+        },
+        "needle_accuracy": {
+          "1024": 0.65,
+          "2048": 0.4699999999999999,
+          "4096": 0.0,
+          "8192": 0.0,
+          "16384": 0.0
+        }
+      },
+      {
+        "arm": "hybrid",
+        "parameters": 159205776,
+        "flops_per_token_estimate": 992157696,
+        "tokens": 1999634432,
+        "validation_loss": 3.0491617172956467,
+        "validation_perplexity": 21.09765121150724,
+        "long_doc_loss_within_training_length": 3.051373491970204,
+        "long_doc_loss_beyond_training_length": 3.1955154714516216,
+        "mqar_accuracy": {
+          "16": 0.445625,
+          "64": 0.4321875,
+          "256": 0.2596484375,
+          "512": 0.1018359375,
+          "1024": 0.012958984375
+        },
+        "needle_accuracy": {
+          "1024": 0.4,
+          "2048": 0.34,
+          "4096": 0.2,
+          "8192": 0.04,
+          "16384": 0.0
+        }
+      },
+      {
+        "arm": "gated",
+        "parameters": 161342208,
+        "flops_per_token_estimate": 1118896128,
+        "tokens": 1999634432,
+        "validation_loss": 3.1143343839794397,
+        "validation_perplexity": 22.51843673180415,
+        "long_doc_loss_within_training_length": 3.1158184508309192,
+        "long_doc_loss_beyond_training_length": 5.40863454506118,
+        "mqar_accuracy": {
+          "16": 0.53,
+          "64": 0.33921875,
+          "256": 0.12734375,
+          "512": 0.03775390625,
+          "1024": 0.001982421875
+        },
+        "needle_accuracy": {
+          "1024": 0.74,
+          "2048": 0.51,
+          "4096": 0.0,
+          "8192": 0.0,
+          "16384": 0.0
+        }
+      }
+    ],
+    "recall_gap_full_vs_hybrid": {
+      "mqar_points_hybrid_minus_full": {
+        "16": -0.3,
+        "64": 13.8,
+        "256": 21.4,
+        "512": 9.6,
+        "1024": 1.3
+      },
+      "needle_points_hybrid_minus_full": {
+        "1024": -25.0,
+        "2048": -13.0,
+        "4096": 20.0,
+        "8192": 4.0,
+        "16384": 0.0
+      },
+      "validation_loss_hybrid_minus_full": -0.08627982065081596
+    },
+    "checks": {
+      "all_three_arms_trained_and_evaluated": true,
+      "same_training_tokens_for_every_arm": true,
+      "same_data_order_for_every_arm": true,
+      "same_token_fingerprint_for_every_arm": true
+    }
+  },
+  "environment": {
+    "date": "2027-01-02T12:29:03+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "2fd033b0109226da2f231ad1b240a7cbb0851fb8",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anyio": "4.17.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "einops": "0.8.2",
+      "filelock": "4.7.0",
+      "fla-core": "0.6.2",
+      "flab": "0.1.0",
+      "flash-linear-attention": "0.6.2",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.4",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2027.1.1",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "truststore": "0.10.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

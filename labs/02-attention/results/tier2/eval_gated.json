@@ -1,0 +1,375 @@
+{
+  "result": {
+    "arm": "gated",
+    "checkpoint_step": 3814,
+    "validation": {
+      "loss": 3.1143343839794397,
+      "perplexity": 22.51843673180415,
+      "context": 2048,
+      "tokens": 4194304
+    },
+    "loss_by_position": {
+      "documents": 200,
+      "document_tokens": 8192,
+      "bin_size": 256,
+      "mean_loss_per_bin": [
+        3.195893600029312,
+        3.034663148565608,
+        3.053697736489585,
+        3.1286000832860177,
+        3.1137196406375702,
+        3.135457731467426,
+        3.1212809304094336,
+        3.143234735762401,
+        3.209503801408106,
+        3.974116348065628,
+        4.561334156002247,
+        4.990778249633857,
+        5.2878287908855715,
+        5.441860827523257,
+        5.504715464404303,
+        5.512498263004618,
+        5.541638037744423,
+        5.590269029295782,
+        5.613151220034171,
+        5.6222343276901485,
+        5.6385698109741735,
+        5.62031978230223,
+        5.666645527530563,
+        5.673826434999364,
+        5.72639371797064,
+        5.746237941650043,
+        5.762864734138657,
+        5.77283422887689,
+        5.820317073610431,
+        5.837050309743244,
+        5.836139845094399,
+        5.856101158885605
+      ]
+    },
+    "mqar": {
+      "key_words": 9691,
+      "value_words": 9692,
+      "rows": [
+        {
+          "pairs": 16,
+          "sequence_tokens": 65,
+          "examples": 100,
+          "queries": 1600,
+          "accuracy": 0.53,
+          "accuracy_first_half_of_queries": 0.46125,
+          "accuracy_second_half_of_queries": 0.59875
+        },
+        {
+          "pairs": 64,
+          "sequence_tokens": 257,
+          "examples": 100,
+          "queries": 6400,
+          "accuracy": 0.33921875,
+          "accuracy_first_half_of_queries": 0.3225,
+          "accuracy_second_half_of_queries": 0.3559375
+        },
+        {
+          "pairs": 256,
+          "sequence_tokens": 1025,
+          "examples": 100,
+          "queries": 25600,
+          "accuracy": 0.12734375,
+          "accuracy_first_half_of_queries": 0.13765625,
+          "accuracy_second_half_of_queries": 0.11703125
+        },
+        {
+          "pairs": 512,
+          "sequence_tokens": 2049,
+          "examples": 100,
+          "queries": 51200,
+          "accuracy": 0.03775390625,
+          "accuracy_first_half_of_queries": 0.0593359375,
+          "accuracy_second_half_of_queries": 0.016171875
+        },
+        {
+          "pairs": 1024,
+          "sequence_tokens": 4097,
+          "examples": 100,
+          "queries": 102400,
+          "accuracy": 0.001982421875,
+          "accuracy_first_half_of_queries": 0.00396484375,
+          "accuracy_second_half_of_queries": 0.0
+        }
+      ]
+    },
+    "needle": {
+      "rows": [
+        {
+          "length": 1024,
+          "prompt_tokens_max": 1023,
+          "depth": 0.05,
+          "keys": 20,
+          "accuracy": 0.35
+        },
+        {
+          "length": 1024,
+          "prompt_tokens_max": 1023,
+          "depth": 0.25,
+          "keys": 20,
+          "accuracy": 0.9
+        },
+        {
+          "length": 1024,
+          "prompt_tokens_max": 1023,
+          "depth": 0.5,
+          "keys": 20,
+          "accuracy": 0.65
+        },
+        {
+          "length": 1024,
+          "prompt_tokens_max": 1023,
+          "depth": 0.75,
+          "keys": 20,
+          "accuracy": 0.9
+        },
+        {
+          "length": 1024,
+          "prompt_tokens_max": 1023,
+          "depth": 0.95,
+          "keys": 20,
+          "accuracy": 0.9
+        },
+        {
+          "length": 2048,
+          "prompt_tokens_max": 2031,
+          "depth": 0.05,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 2048,
+          "prompt_tokens_max": 2031,
+          "depth": 0.25,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 2048,
+          "prompt_tokens_max": 2031,
+          "depth": 0.5,
+          "keys": 20,
+          "accuracy": 0.6
+        },
+        {
+          "length": 2048,
+          "prompt_tokens_max": 2031,
+          "depth": 0.75,
+          "keys": 20,
+          "accuracy": 1.0
+        },
+        {
+          "length": 2048,
+          "prompt_tokens_max": 2031,
+          "depth": 0.95,
+          "keys": 20,
+          "accuracy": 0.95
+        },
+        {
+          "length": 4096,
+          "prompt_tokens_max": 4095,
+          "depth": 0.05,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 4096,
+          "prompt_tokens_max": 4095,
+          "depth": 0.25,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 4096,
+          "prompt_tokens_max": 4095,
+          "depth": 0.5,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 4096,
+          "prompt_tokens_max": 4095,
+          "depth": 0.75,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 4096,
+          "prompt_tokens_max": 4095,
+          "depth": 0.95,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 8192,
+          "prompt_tokens_max": 8175,
+          "depth": 0.05,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 8192,
+          "prompt_tokens_max": 8175,
+          "depth": 0.25,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 8192,
+          "prompt_tokens_max": 8175,
+          "depth": 0.5,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 8192,
+          "prompt_tokens_max": 8175,
+          "depth": 0.75,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 8192,
+          "prompt_tokens_max": 8175,
+          "depth": 0.95,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 16384,
+          "prompt_tokens_max": 16383,
+          "depth": 0.05,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 16384,
+          "prompt_tokens_max": 16383,
+          "depth": 0.25,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 16384,
+          "prompt_tokens_max": 16383,
+          "depth": 0.5,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 16384,
+          "prompt_tokens_max": 16383,
+          "depth": 0.75,
+          "keys": 20,
+          "accuracy": 0.0
+        },
+        {
+          "length": 16384,
+          "prompt_tokens_max": 16383,
+          "depth": 0.95,
+          "keys": 20,
+          "accuracy": 0.0
+        }
+      ]
+    },
+    "seconds": 47.6
+  },
+  "environment": {
+    "date": "2027-01-02T09:25:01+00:00",
+    "hardware": {
+      "machine": "x86_64",
+      "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_count": 12,
+      "ram_gib": 83.5,
+      "nvidia_gpus": [
+        "NVIDIA A100-SXM4-40GB, 40960 MiB"
+      ]
+    },
+    "os": "Linux-7.0.0-1021-gcp-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "git_commit": "61aec53c2cbee65553279072ec81f8c3a6237ce2",
+    "packages": {
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.9.0",
+      "anyio": "4.17.0",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cuda-bindings": "13.5.1",
+      "cuda-pathfinder": "1.10.2",
+      "cuda-toolkit": "13.2.2",
+      "cycler": "0.12.1",
+      "einops": "0.8.2",
+      "filelock": "4.7.0",
+      "fla-core": "0.6.2",
+      "flab": "0.1.0",
+      "flash-linear-attention": "0.6.2",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "hf-xet": "1.8.2",
+      "httpcore2": "2.18.4",
+      "httpx2": "2.18.4",
+      "huggingface-hub": "2.8.0",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "nvidia-cublas": "13.4.3.11",
+      "nvidia-cuda-cccl": "13.3.5.0.6",
+      "nvidia-cuda-cupti": "13.2.86",
+      "nvidia-cuda-nvrtc": "13.2.86",
+      "nvidia-cuda-runtime": "13.2.86",
+      "nvidia-cudnn-cu13": "9.28.1.4",
+      "nvidia-cufft": "12.2.0.57",
+      "nvidia-cufile": "1.17.1.22",
+      "nvidia-cusolver": "12.2.0.11",
+      "nvidia-cusparse": "12.7.10.12",
+      "nvidia-cusparselt-cu13": "0.8.1.post1",
+      "nvidia-nccl-cu13": "2.32.3",
+      "nvidia-nvjitlink": "13.5.79",
+      "nvidia-nvshmem-cu13": "3.8.0",
+      "nvidia-nvtx": "13.2.86",
+      "packaging": "26.4",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pyarrow": "27.0.0",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "pyyaml": "6.0.5",
+      "regex": "2027.1.1",
+      "rich": "15.0.0",
+      "safetensors": "0.8.0",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sympy": "1.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "triton": "3.9.0",
+      "truststore": "0.10.5",
+      "typer": "0.35.0",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6"
+    }
+  }
+}

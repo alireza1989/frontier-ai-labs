@@ -83,3 +83,33 @@ def test_step6_checks_passed_and_the_effective_contexts():
     assert eff[("kimi-linear", "ruler")]["effective"] == 32768
     assert eff[("qwen3-8b", "nolima")]["effective"] is None
     assert eff[("kimi-linear", "nolima")]["effective"] is None
+
+
+def test_tier2_arms_are_comparable_and_the_recall_gap_is_as_the_readme_says():
+    r = result("tier2_comparison.json")
+    assert all(r["checks"].values())
+    rows = {x["arm"]: x for x in r["rows"]}
+    assert {x["tokens"] for x in rows.values()} == {1_999_634_432}
+    gap = r["recall_gap_full_vs_hybrid"]
+    mqar, needle = gap["mqar_points_hybrid_minus_full"], gap["needle_points_hybrid_minus_full"]
+    # MQAR: even at 16 pairs, the hybrid ahead from 64 pairs on.
+    assert abs(mqar["16"]) < 1 and all(mqar[n] > 9 for n in ("64", "256", "512"))
+    # Pass key: full attention ahead inside the training length, the hybrid past it.
+    assert needle["1024"] < -20 and needle["2048"] < -10 and needle["4096"] == 20.0
+    assert rows["full"]["needle_accuracy"]["4096"] == 0 == rows["gated"]["needle_accuracy"]["4096"]
+    # Past 2,048 tokens full attention's loss blows up; the hybrid's does not.
+    assert rows["full"]["long_doc_loss_beyond_training_length"] > 5
+    assert rows["hybrid"]["long_doc_loss_beyond_training_length"] < 3.4
+    assert rows["hybrid"]["validation_loss"] < rows["gated"]["validation_loss"]
+    assert rows["gated"]["validation_loss"] < rows["full"]["validation_loss"]
+
+
+def test_tier2_flash_linear_attention_matches_the_reference_and_the_cost_adds_up():
+    for name in ("time_a100-sxm4-40gb-39gib.json", "time_l4-22gib.json"):
+        check = result(f"tier2/{name}")["gdn_reference_check"]
+        assert check["state_dict_keys_match"] and check["max_diff_over_mean_output"] < 0.01
+    runs = json.loads((RESULTS / "gpu_runs.json").read_text())
+    tier2 = [x for x in runs["runs"] if x.get("tier") == 2]
+    assert len(tier2) == 5
+    assert round(sum(x["cost_usd"] for x in tier2), 2) == runs["tier2_cost_usd"] == 57.82
+    assert runs["total_cost_usd"] == round(sum(x["cost_usd"] for x in runs["runs"]), 2)

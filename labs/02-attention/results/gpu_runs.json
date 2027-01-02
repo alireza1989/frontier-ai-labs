@@ -1,5 +1,5 @@
 {
-  "what": "The rented GPU time behind Tier 1 (steps 4 to 7), written by hand from the billing times the run's operator gave me (gpu/gcp.sh does not log them). The cost is the hours times Google Cloud's spot price for one H100 (a3-highgpu-1g) in gpu/README.md, read on 29 December 2026; the invoice may differ, and the disk of the stopped VM between the two segments is not included.",
+  "what": "The rented GPU time behind Tier 1 (steps 4 to 7) and Tier 2 (the stretch task), written by hand from the billing times (gpu/gcp.sh does not log them): Tier 1 from the times the run's operator gave me, Tier 2 from each machine's creation time (gcloud) and the times I deleted them. The cost is the hours times Google Cloud's spot price in gpu/README.md (one H100 $6.59, one A100 40GB $2.204, one L4 $0.51 an hour), read on 29 December 2026; the invoice may differ, and disks of stopped machines are not included.",
   "runs": [
     {
       "date": "2026-12-31",
@@ -25,7 +25,104 @@
       "cost_usd": 12.26,
       "note": "Billed time is 0.518 h for the first segment and 1.343 h for the second. The VM was deleted after the results were fetched.",
       "code_commit": "c16b895"
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "zone": "us-central1-a",
+      "tier": 2,
+      "timezone": "UTC",
+      "name": "lab02t2l4",
+      "machine": "g2-standard-8 (1 x NVIDIA L4, 24 GB)",
+      "provisioning": "spot, TERMINATION_ACTION=STOP, MAX_RUN=3h",
+      "intervals_utc": [
+        "03:34:11-03:54:32",
+        "about 03:55-04:08:51"
+      ],
+      "hours": 0.575,
+      "price_per_hour_usd": 0.51,
+      "cost_usd": 0.29,
+      "step": "tier 2, --phase time",
+      "note": "The timed run on an L4 (results/tier2/time_l4-22gib.json). Google took the spot machine back at 03:54:32, after its first attempt had timed full attention; I started it again a minute or two later (the restart time was not recorded, so the hours are an upper bound) and the rerun timed all three models. Deleted at 04:08:51.",
+      "code_commit": "f21c355"
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "zone": "us-central1-a",
+      "tier": 2,
+      "timezone": "UTC",
+      "name": "lab02t2a",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100-SXM4, 40 GB)",
+      "provisioning": "spot, TERMINATION_ACTION=STOP, MAX_RUN=3h",
+      "intervals_utc": [
+        "03:34:28-03:53:36"
+      ],
+      "hours": 0.319,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 0.7,
+      "step": "tier 2, --phase time",
+      "note": "The timed run on an A100 40GB (results/tier2/time_a100-sxm4-40gb-39gib.json). The first attempt spent over ten minutes compiling the hybrid, because torch.compile traced into flash-linear-attention's kernels; I stopped it, kept torch.compile out of that layer (commit f21c355) and ran it again. No preemption.",
+      "code_commit": "f21c355"
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "zone": "us-central1-a",
+      "tier": 2,
+      "timezone": "UTC",
+      "name": "lab02t2b",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100-SXM4, 40 GB)",
+      "provisioning": "spot, TERMINATION_ACTION=STOP, MAX_RUN=9h",
+      "intervals_utc": [
+        "03:51:54-12:27:36"
+      ],
+      "hours": 8.595,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 18.94,
+      "step": "tier 2, ./run.sh tier2 --arm full",
+      "note": "Data (about 21 minutes), training of the full model on 2.0 B tokens, its evaluation and the report, finished at 09:12:58; no preemption. The machine then sat idle until I deleted it at 12:27:36: my gcloud login expired at about 05:00 and gcloud refused every call until it was renewed at 12:26 (see NOTES.md), so I could neither fetch the results nor delete the machine. 3.24 of its 8.595 hours were that idle time.",
+      "code_commit": "61aec53"
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "zone": "us-central1-a",
+      "tier": 2,
+      "timezone": "UTC",
+      "name": "lab02t2c",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100-SXM4, 40 GB)",
+      "provisioning": "spot, TERMINATION_ACTION=STOP, MAX_RUN=9h",
+      "intervals_utc": [
+        "03:52:09-12:27:58"
+      ],
+      "hours": 8.597,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 18.95,
+      "step": "tier 2, ./run.sh tier2 --arm hybrid",
+      "note": "Data (about 21 minutes), training of the hybrid model on 2.0 B tokens, its evaluation and the report, finished at 09:44:01; no preemption. The machine then sat idle until I deleted it at 12:27:58: my gcloud login expired at about 05:00 and gcloud refused every call until it was renewed at 12:26 (see NOTES.md), so I could neither fetch the results nor delete the machine. 2.73 of its 8.597 hours were that idle time.",
+      "code_commit": "61aec53"
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "zone": "us-central1-a",
+      "tier": 2,
+      "timezone": "UTC",
+      "name": "lab02t2d",
+      "machine": "a2-highgpu-1g (1 x NVIDIA A100-SXM4, 40 GB)",
+      "provisioning": "spot, TERMINATION_ACTION=STOP, MAX_RUN=9h",
+      "intervals_utc": [
+        "03:52:55-12:28:28"
+      ],
+      "hours": 8.593,
+      "price_per_hour_usd": 2.204,
+      "cost_usd": 18.94,
+      "step": "tier 2, ./run.sh tier2 --arm gated",
+      "note": "Data (about 21 minutes), training of the gated model on 2.0 B tokens, its evaluation and the report, finished at 09:25:01; no preemption. The machine then sat idle until I deleted it at 12:28:28: my gcloud login expired at about 05:00 and gcloud refused every call until it was renewed at 12:26 (see NOTES.md), so I could neither fetch the results nor delete the machine. 3.06 of its 8.593 hours were that idle time.",
+      "code_commit": "61aec53"
     }
   ],
-  "total_cost_usd": 12.26
+  "total_cost_usd": 70.08,
+  "tier2_cost_usd": 57.82
 }

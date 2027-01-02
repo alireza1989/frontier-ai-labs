@@ -1,0 +1,139 @@
+== 02-attention tier2 (solution, tier2 environment)
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: tier2/.venv
+   Building flab @ file://~/frontier-ai-labs/common
+Downloading networkx (2.0MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading tokenizers (3.2MiB)
+Downloading nvidia-cuda-runtime (2.2MiB)
+Downloading nvidia-cufile (1.3MiB)
+Downloading kernels (2.5MiB)
+Downloading kiwisolver (1.4MiB)
+Downloading pygments (1.2MiB)
+Downloading sympy (6.0MiB)
+Downloading hf-xet (4.2MiB)
+Downloading nvidia-cudnn-cu13 (492.9MiB)
+Downloading nvidia-nccl-cu13 (291.0MiB)
+Downloading fonttools (6.4MiB)
+Downloading triton (272.4MiB)
+Downloading numpy (15.0MiB)
+Downloading transformers (13.4MiB)
+Downloading pillow (6.8MiB)
+Downloading torch (521.8MiB)
+Downloading nvidia-nvshmem-cu13 (173.7MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading nvidia-cusparse (144.0MiB)
+Downloading pyarrow (59.8MiB)
+Downloading nvidia-nvjitlink (45.1MiB)
+Downloading matplotlib (9.4MiB)
+Downloading nvidia-cusolver (217.4MiB)
+Downloading nvidia-cuda-cupti (11.4MiB)
+Downloading nvidia-cuda-cccl (3.9MiB)
+Downloading nvidia-cuda-nvrtc (44.8MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading nvidia-cufft (208.1MiB)
+Downloading nvidia-cublas (386.1MiB)
+Downloading fla-core (1.3MiB)
+ Downloaded pygments
+ Downloaded nvidia-cufile
+ Downloaded fla-core
+ Downloaded kiwisolver
+ Downloaded networkx
+ Downloaded pydantic-core
+ Downloaded nvidia-cuda-runtime
+ Downloaded kernels
+ Downloaded tokenizers
+ Downloaded nvidia-cuda-cccl
+ Downloaded hf-xet
+      Built flab @ file://~/frontier-ai-labs/common
+ Downloaded sympy
+ Downloaded fonttools
+ Downloaded pillow
+ Downloaded cuda-bindings
+ Downloaded matplotlib
+ Downloaded nvidia-cuda-cupti
+ Downloaded transformers
+ Downloaded numpy
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded nvidia-nvjitlink
+ Downloaded pyarrow
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded nvidia-cufft
+ Downloaded nvidia-cusolver
+ Downloaded triton
+ Downloaded nvidia-nccl-cu13
+ Downloaded nvidia-cublas
+ Downloaded nvidia-cudnn-cu13
+ Downloaded torch
+Installed 76 packages in 897ms
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Tokenizing FineWeb-Edu for 2,000,610,816 training tokens
+  sample/10BT/000_00000.parquet: 752,097,492 tokens so far
+  sample/10BT/001_00000.parquet: 1,503,320,099 tokens so far
+  sample/10BT/002_00000.parquet: 2,001,391,855 tokens so far
+Tokenizing the held-out file
+~/frontier-ai-labs/labs/02-attention/tier2/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+Wrote results/tier2/data.json
+gated: 161,342,208 parameters, untrained loss 10.999 (ln vocab 10.826), 3814 steps
+gated step 95/3814  train 7.275  val 5.801  lr 5.00e-04  103,445 tok/s
+gated step 190/3814  train 5.528  val 5.070  lr 1.00e-03  108,082 tok/s
+gated step 285/3814  train 4.856  val 4.524  lr 9.99e-04  108,504 tok/s
+gated step 380/3814  train 4.460  val 4.209  lr 9.94e-04  108,718 tok/s
+gated step 475/3814  train 4.166  val 3.970  lr 9.86e-04  108,816 tok/s
+gated step 570/3814  train 3.974  val 3.828  lr 9.76e-04  108,900 tok/s
+gated step 665/3814  train 3.850  val 3.730  lr 9.63e-04  108,956 tok/s
+gated step 760/3814  train 3.755  val 3.651  lr 9.46e-04  108,997 tok/s
+gated step 855/3814  train 3.688  val 3.596  lr 9.27e-04  109,013 tok/s
+gated step 950/3814  train 3.633  val 3.547  lr 9.06e-04  109,023 tok/s
+gated step 1045/3814  train 3.585  val 3.506  lr 8.82e-04  109,043 tok/s
+gated step 1140/3814  train 3.542  val 3.468  lr 8.56e-04  109,053 tok/s
+gated step 1235/3814  train 3.507  val 3.438  lr 8.28e-04  109,070 tok/s
+gated step 1330/3814  train 3.476  val 3.409  lr 7.98e-04  109,087 tok/s
+gated step 1425/3814  train 3.455  val 3.382  lr 7.66e-04  109,093 tok/s
+gated step 1520/3814  train 3.422  val 3.359  lr 7.33e-04  109,106 tok/s
+gated step 1615/3814  train 3.402  val 3.339  lr 6.99e-04  109,117 tok/s
+gated step 1710/3814  train 3.381  val 3.319  lr 6.63e-04  109,126 tok/s
+gated step 1805/3814  train 3.358  val 3.301  lr 6.27e-04  109,119 tok/s
+gated step 1900/3814  train 3.339  val 3.282  lr 5.90e-04  109,102 tok/s
+gated step 1995/3814  train 3.326  val 3.265  lr 5.53e-04  109,092 tok/s
+gated step 2090/3814  train 3.303  val 3.249  lr 5.16e-04  109,081 tok/s
+gated step 2185/3814  train 3.289  val 3.236  lr 4.79e-04  109,072 tok/s
+gated step 2280/3814  train 3.276  val 3.223  lr 4.43e-04  109,069 tok/s
+gated step 2375/3814  train 3.260  val 3.209  lr 4.07e-04  109,061 tok/s
+gated step 2470/3814  train 3.246  val 3.197  lr 3.73e-04  109,053 tok/s
+gated step 2565/3814  train 3.234  val 3.185  lr 3.39e-04  109,047 tok/s
+gated step 2660/3814  train 3.222  val 3.174  lr 3.07e-04  109,039 tok/s
+gated step 2755/3814  train 3.212  val 3.163  lr 2.77e-04  109,036 tok/s
+gated step 2850/3814  train 3.204  val 3.154  lr 2.48e-04  109,027 tok/s
+gated step 2945/3814  train 3.190  val 3.146  lr 2.22e-04  109,024 tok/s
+gated step 3040/3814  train 3.182  val 3.138  lr 1.98e-04  109,020 tok/s
+gated step 3135/3814  train 3.175  val 3.131  lr 1.76e-04  109,014 tok/s
+gated step 3230/3814  train 3.167  val 3.125  lr 1.57e-04  109,008 tok/s
+gated step 3325/3814  train 3.159  val 3.119  lr 1.40e-04  109,002 tok/s
+gated step 3420/3814  train 3.157  val 3.113  lr 1.26e-04  109,000 tok/s
+gated step 3515/3814  train 3.148  val 3.109  lr 1.15e-04  108,996 tok/s
+gated step 3610/3814  train 3.143  val 3.105  lr 1.07e-04  108,992 tok/s
+gated step 3705/3814  train 3.145  val 3.102  lr 1.02e-04  108,991 tok/s
+gated step 3800/3814  train 3.134  val 3.099  lr 1.00e-04  108,985 tok/s
+gated step 3814/3814  train 3.137  val 3.099  lr 1.00e-04  108,880 tok/s
+Wrote results/tier2/train_gated.json
+gated: evaluating the checkpoint of step 3814
+    validation loss 3.1143 (perplexity 22.52)
+    MQAR    16 pairs (65 tokens): 0.530
+    MQAR    64 pairs (257 tokens): 0.339
+    MQAR   256 pairs (1,025 tokens): 0.127
+    MQAR   512 pairs (2,049 tokens): 0.038
+    MQAR  1024 pairs (4,097 tokens): 0.002
+    needle  1,024 tokens: 0.740
+    needle  2,048 tokens: 0.510
+    needle  4,096 tokens: 0.000
+    needle  8,192 tokens: 0.000
+    needle 16,384 tokens: 0.000
+Wrote results/tier2/eval_gated.json
+gated   params  161.3M  val loss 3.1143  MQAR {16: 0.53, 64: 0.33921875, 256: 0.12734375, 512: 0.03775390625, 1024: 0.001982421875}  needle {1024: 0.74, 2048: 0.51, 4096: 0.0, 8192: 0.0, 16384: 0.0}
+Recall gap: None
+Checks: {'all_three_arms_trained_and_evaluated': False, 'same_training_tokens_for_every_arm': True, 'same_data_order_for_every_arm': True, 'same_token_fingerprint_for_every_arm': True}
+Wrote results/tier2_comparison.json and results/tier2_comparison.png
