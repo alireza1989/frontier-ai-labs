@@ -1,5 +1,5 @@
 {
-  "what": "The rented GPU time behind Tier 1 (steps 4 to 7), written by hand from the run notes (gpu/gcp.sh does not log it). The cost is the running hours times the H100 spot price per GPU (the a3-highgpu-8g spot list price divided by 8, us-central1) on the Google Cloud pricing page read on 29 December 2026; the invoice may differ, and the disk of the stopped machine is billed too (a few minutes here).",
+  "what": "The rented GPU time behind Tier 1 (steps 4 to 7) and Tier 2, written by hand from the run notes (gpu/gcp.sh does not log it). The cost is the running hours times the spot price per hour in gpu/README.md (Google Cloud's pricing page, read on 29 December 2026): for Tier 1 the a3-highgpu-8g spot price divided by 8, for Tier 2 the whole a3-highgpu-8g. The invoice may differ, and disks are billed too.",
   "runs": [
     {
       "date": "2026-12-31",
@@ -18,7 +18,39 @@
       "cost_usd": 6.21,
       "note": "Three attempts of ./run.sh tier1 on one machine, no preemption. Attempt 1 (after setup and the downloads) stopped while vLLM warmed up Qwen3-30B-A3B in step 4: FlashInfer's FP8 GEMM compiles kernels with nvcc and found none (the CUDA toolkit is in /usr/local/cuda, not on PATH). The machine was stopped, and started again with the fix (commit 8cecba4: run.sh sets CUDA_HOME). Attempt 2 ran steps 4 and 5 and stopped in step 6, because CMake found no build program (the image has no make). make was installed on the machine with apt-get, and attempt 3 skipped steps 4 and 5 (rewriting their summary files from the saved per-model and per-batch files) and ran steps 6 and 7. All result files record commit 8cecba4. Result files were written at 16:38 to 16:53 (step 4's three models), 16:54 (step 5's four batch sizes), 17:05 (step 6) and 17:07 (step 7), UTC-5.",
       "code_commit": "8cecba4"
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "tier": 2,
+      "machine": "g2-standard-24 (2 x NVIDIA L4 24GB)",
+      "zone": "us-east4-c",
+      "provisioning": "spot, TERMINATION_ACTION=DELETE, MAX_RUN=2h",
+      "created": "03:38:04",
+      "deleted": "03:55:18",
+      "timezone": "UTC",
+      "hours": 0.2872,
+      "price_per_hour_usd": 1.2,
+      "cost_usd": 0.34,
+      "note": "The dry run, FLAB_SMALL=1 ./run.sh tier2 (OLMoE-1B-7B in bfloat16 as tp2, tp2-ep and dp2-ep, writing to outputs/ only), then a test of --download and a timed download into /dev/shm. gpu/README.md gives about $1.20 an hour for g2-standard-24 spot, worked out from the list for lab 09 (its pricing cell did not come through), so this cost is an estimate. us-central1-a/b/c, us-east1-b/c/d and us-east4-a had no capacity.",
+      "code_commit": "69b9961 (the dry run), 7c9617f (the --download test)"
+    },
+    {
+      "date": "2027-01-02",
+      "provider": "Google Cloud",
+      "tier": 2,
+      "machine": "a3-highgpu-8g (8 x NVIDIA H100 80GB HBM3, NVLink NV18 between every pair)",
+      "zone": "us-central1-a",
+      "provisioning": "spot, TERMINATION_ACTION=DELETE, MAX_RUN=3h",
+      "created": "03:56:28",
+      "deleted": "04:44:27",
+      "timezone": "UTC",
+      "hours": 0.7997,
+      "price_per_hour_usd": 52.7,
+      "cost_usd": 42.15,
+      "note": "One run, no preemption: setup, ./run.sh tier2 --download (230.2 GB in 63 s), then ./run.sh tier2 (tp8 04:01 to 04:13, tp8-ep 04:13 to 04:35, dp8-ep 04:35 to 04:42, by the server logs). Results, traces and logs were copied back and the machine deleted. Server start-up took 601, 1,171 and 280 s; most of tp8-ep's went to compiling FlashInfer's MoE kernels with nvcc.",
+      "code_commit": "f46be58"
     }
   ],
-  "total_cost_usd": 6.21
+  "total_cost_usd": 48.7
 }

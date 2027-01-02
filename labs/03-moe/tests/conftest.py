@@ -60,3 +60,8 @@ def offload():
 @pytest.fixture(scope="session")
 def probe():
     return load("probe")
+
+
+@pytest.fixture(scope="session")
+def parallel():
+    return load("parallel")

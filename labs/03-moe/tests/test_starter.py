@@ -15,7 +15,9 @@ MODULES = [
     "profiling",
     "offload",
     "probe",
+    "parallel",
     *(f"step{i}" for i in range(1, 8)),
+    "tier2",
 ]
 
 
