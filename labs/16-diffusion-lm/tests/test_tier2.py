@@ -70,7 +70,7 @@ def test_lab08_rollouts_read(d1):
     rows = step10.lab08_rollouts()
     assert len(rows) == 50 and rows[-1]["completions_so_far"] == 50 * 256
     assert rows[0]["correct_rate"] < 0.05 < rows[-1]["correct_rate"]
-    hours = [r["hours"] for r in rows]
+    hours = [r["gpu_hours"] for r in rows]
     assert hours == sorted(hours) and 0.5 < hours[-1] < 1.0
 
 

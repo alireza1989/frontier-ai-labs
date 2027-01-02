@@ -199,7 +199,7 @@ def lab08_rollouts() -> list[dict]:
             {
                 "step": r["step"],
                 "completions_so_far": so_far,
-                "hours": sum(t for s, t in step_time.items() if s <= r["step"] + 1) / 3600,
+                "gpu_hours": sum(t for s, t in step_time.items() if s <= r["step"] + 1) / 3600,
                 "reward_mean": r["reward_mean"],
                 "correct_rate": r["correct_rate"],
                 "length_mean": r["length_mean"],
@@ -214,6 +214,8 @@ def report() -> None:
         raise SystemExit(f"no reward log in {LOGS}: run ./run.sh step10 train first")
     gpus = len({c["rank"] for c in calls})
     rows = d1.rollouts(calls)
+    for r in rows:
+        r["gpu_hours"] = r["hours"] * gpus
     trainer = [
         json.loads(x) for x in (LOGS / "trainer_log.jsonl").read_text().splitlines() if x.strip()
     ]
@@ -242,6 +244,7 @@ def report() -> None:
             // d1.NUM_ITERATIONS
             * d1.completions_per_step(d1.PAPER_GPUS),
             "training_hours": rows[-1]["hours"],
+            "training_gpu_hours": rows[-1]["gpu_hours"],
         },
         "d1": {
             "rollouts": len(rows),
@@ -258,7 +261,7 @@ def report() -> None:
             "reward_mean": d1.first_last(lab08, "reward_mean", 3),
             "correct_rate": d1.first_last(lab08, "correct_rate", 3),
             "completions_sampled": lab08[-1]["completions_so_far"],
-            "training_hours": lab08[-1]["hours"],
+            "training_gpu_hours": lab08[-1]["gpu_hours"],
             "window_rollouts": 3,
         },
         "eval": {
@@ -308,7 +311,7 @@ def plot(rows: list[dict], lab08: list[dict], window: int, path: Path) -> None:
 
     fplot.use_style()
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    for ax, x in zip(axes, ("completions_so_far", "hours"), strict=True):
+    for ax, x in zip(axes, ("completions_so_far", "gpu_hours"), strict=True):
         dx = d1.window_means(rows, x, window)
         ax.plot(
             dx, d1.window_means(rows, "correct_rate", window), label="LLaDA-8B, diffu-GRPO (d1)"
@@ -319,7 +322,7 @@ def plot(rows: list[dict], lab08: list[dict], window: int, path: Path) -> None:
             label="Qwen3-1.7B-Base, GRPO (lab 08)",
         )
         ax.set_xlabel(
-            "completions sampled" if x == "completions_so_far" else "training hours (wall clock)"
+            "completions sampled" if x == "completions_so_far" else "GPU-hours (A100 40 GB)"
         )
         ax.set_ylabel("share of completions correct")
         ax.set_ylim(0, 1)
