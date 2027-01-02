@@ -857,18 +857,18 @@ Tier 2 (steps 13 to 15) ran on 2 January 2027 (UTC) on two spot `a2-highgpu-1g` 
 
 Tier 2 (steps 10 and 11) ran on 2 January 2027 (UTC) on three spot A100 40 GB machines (14.03 machine-hours, $69.38; `labs/16-diffusion-lm/results/gpu_runs.json`).
 
-- Step 10 runs d1 (github.com/dllm-reasoning/d1 at faf85d6, Apache-2.0) unchanged, through `solution/d1_train.py`, in `tier2-d1/` with d1's env.yml pins, with these changes:
+- Step 10 runs d1's trainer and config (github.com/dllm-reasoning/d1 at faf85d6, Apache-2.0) through `solution/d1_train.py`, in `tier2-d1/` with d1's env.yml pins, with these changes:
   - Two pins changed for Python 3.12: wandb 0.19.8 instead of 0.15.3 (0.15.3's dependency pathtools needs the removed `imp` module to build), and pyarrow 19.0.1 (newer ones need NumPy 2, which d1's pins exclude).
   - d1's sampler (`DiffuGRPOTrainer.generate`) has no `torch.no_grad()`, so autograd keeps activations for every denoising pass. That ran out of memory on a 40 GB A100, so I wrap it in `no_grad`; the sampled tokens are the same.
-  - d1 passes a one-element tensor to accelerate's `set_seed`, which Python 3.12's `random.seed` refuses; it is now cast to int.
-  - d1's script never resumes (`trainer.train()` has no argument); `d1_train.py` resumes from the last checkpoint.
+  - d1 passes a one-element tensor to accelerate's `set_seed`. Python 3.10 accepted it in `random.seed` by hashing the object (a tensor hashes by identity, not by value); Python 3.12 refuses it. It is now cast to int; the masks come only from `torch.rand`, and `torch.manual_seed` reads the value either way.
+  - d1's script never resumes (`trainer.train()` has no argument); `d1_train.py` resumes from the last checkpoint. The reported run is a 16-step probe resumed to 1,472 steps. d1 does not save its micro-step counter `self._step` in checkpoints, so after the resume it restarted at 0 and the logged `trainer_step` is 32 too low (the last rollout is logged as 2896/2897 but is optimizer step 1464). That is harmless here: d1 uses the counter only modulo μ = 8 (mask seed) and modulo the gradient accumulation of 2 (buffered batch), and the resume point, 16 (like every checkpoint, a multiple of SAVE_STEPS = 64), is a multiple of 8. `results/step10_samples.json` shows the logged and the corrected counter.
   - d1's data loader takes the Countdown data at the Hub's latest revision; it is now pinned to lab 08's revision.
   - d1's Countdown evaluation prompt asks for `\boxed{}` while its training prompt and reward use `<answer>` tags. I kept both as d1 has them.
   - Scale: 4 A100 40 GB (the 80 GB quota is 0 in every region I checked), 1,472 steps at half d1's batch against d1's 5,000 on 8 A100 80 GB, chosen for a budget of about $50.
 - Step 11:
   - The Fast-dLLM v2 repository's training script (`v2/train_scripts/finetune_alpaca.sh`) starts from the already-converted Fast_dLLM_v2_7B. The recipe itself (block-diffusion masks, complementary masks, token shift) lives in the Hub checkpoint's `modeling.py`. So I load Qwen2.5-1.5B-Instruct's weights into that class and train with my own loop instead of LMFlow.
   - The paper's abstract says about 1B tokens, but its appendix A.1 gives 3.15B for the 1.5B model (1.31B for 7B). I trained on 40M.
-  - Model choices: Qwen2.5-1.5B-Instruct so NVIDIA's Fast_dLLM_v2_1.5B is a same-weights reference; the Nemotron math (70%) and chat (30%) rows with thinking off; an AR control on the same data, which is the paper's Nemo-FT baseline.
+  - Model choices: Qwen2.5-1.5B-Instruct so NVIDIA's Fast_dLLM_v2_1.5B is a same-weights reference; the Nemotron math (70%) and chat (30%) rows with thinking off; an AR control on the same data source, rows and steps (not the same samples: without mask padding its rows hold 29,212 math and 11,659 chat samples against 28,774 and 11,482), which is the paper's Nemo-FT baseline.
 - gcloud's login expired during the run. I finished over direct ssh and powered the machines off from inside (`sync; sudo poweroff`); the hours end at those stops, and the stopped disks' charge until deletion is not counted.
 
 ## Checked against the pinned versions (2026-12-24)
