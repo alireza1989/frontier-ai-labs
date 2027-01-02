@@ -379,6 +379,7 @@ def draw(trains: dict, evals: dict, path: Path) -> None:
                 label=NAMES[a],
             )
     ax.set_xscale("log", base=2)
+    ax.set_xticks(list(EVAL.mqar_pairs), labels=[f"{n:,}" for n in EVAL.mqar_pairs])
     ax.set(
         title="Multi-query associative recall",
         xlabel="key-value pairs in the sequence",
@@ -396,6 +397,7 @@ def draw(trains: dict, evals: dict, path: Path) -> None:
             ax.plot(Ls, [100 * np.mean(by_len[L]) for L in Ls], "o-", label=NAMES[a])
     ax.axvline(MODEL.context, color=plot.INK_SECONDARY, lw=1, ls="--")
     ax.set_xscale("log", base=2)
+    ax.set_xticks(list(EVAL.needle_lengths), labels=[f"{n:,}" for n in EVAL.needle_lengths])
     ax.set(
         title="Pass-key retrieval",
         xlabel="prompt length (tokens)",
