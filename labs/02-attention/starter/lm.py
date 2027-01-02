@@ -16,8 +16,8 @@ flash-linear-attention's layer.
 
 Gated DeltaNet: Yang, Kautz and Hatamizadeh, https://arxiv.org/abs/2412.06464
 Gated attention: Qiu et al., https://arxiv.org/abs/2505.06708
-flash-linear-attention's layer (0.6.2): fla/layers/gated_deltanet.py in
-https://github.com/fla-org/flash-linear-attention
+flash-linear-attention's layer (0.6.2):
+https://github.com/fla-org/flash-linear-attention/blob/v0.6.2/fla/layers/gated_deltanet.py
 """
 
 from __future__ import annotations
@@ -257,8 +257,9 @@ class LM(nn.Module):
         (every parameter but the norms, the decay parameters and the embedding lookup; the
         output layer counts, since it is a matrix multiply), plus attention's scores and
         weighted sum, 6 * 2 * d * T / 2 per attention layer on average under the causal mask.
-        Gated DeltaNet's recurrence itself is left out: per token it is a few multiply-adds per
-        state entry (K x V per head), small next to the layer's projections at this width."""
+        Gated DeltaNet's recurrence itself is left out, so the hybrid's count is too low: a rough
+        hand count puts the recurrence at about 4% of the hybrid's total at this width and
+        context. The README compares the measured speeds instead."""
         matmul = sum(p.numel() for n, p in self.named_parameters() if p.dim() == 2)
         attn_layers = self.kinds.count("attn")
         return 6 * matmul + attn_layers * 6 * self.cfg.d_model * T

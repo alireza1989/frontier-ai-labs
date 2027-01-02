@@ -113,7 +113,9 @@ def save(path: Path, model: LM, opt, step: int, history: list[dict], seconds: fl
 
 
 def build(cfg: ModelConfig, arm: str, device: str) -> LM:
-    torch.manual_seed(0)  # the same initial weights for the parts the arms share
+    # The same seed for every arm. The arms draw different amounts of random numbers while they
+    # are built, so even the layers they share (embedding, MLPs) start from different weights.
+    torch.manual_seed(0)
     backend = "fla" if device == "cuda" else "torch"
     return LM(cfg, arm, backend).to(device)
 
