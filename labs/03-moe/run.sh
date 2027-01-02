@@ -15,6 +15,13 @@
 #   ./run.sh step5 --reclassify   sort step 5's saved kernels into categories again
 #   ./run.sh step7 --smoke        step 7 on a tiny random OLMoE, on the CPU
 #   ./run.sh step7 --device mps   step 7 on a Mac with enough memory for OLMoE (not tried)
+#
+# Tier 2 runs on a Linux machine with 8 NVIDIA GPUs of 80 GB, in the tier1 environment:
+#   ./run.sh tier2 --download   download MiniMax-M2.7 (230 GB) and time it
+#   ./run.sh tier2              the three layouts, traced with Nsight Systems
+#   FLAB_SMALL=1 ./run.sh tier2 the same with OLMoE on 2 small GPUs, as a dry run
+#   ./run.sh tier2 --plan       what it would run; works on a laptop
+#   ./run.sh tier2 --reanalyze  split the saved traces again; works on a laptop
 set -euo pipefail
 cd "$(dirname "$0")"
 LAB="03-moe"
@@ -28,7 +35,7 @@ STEPS=(
     "step5|1|one NVIDIA GPU with 80 GB (an H100), Linux|Profile"
     "step6|1|one NVIDIA GPU with 24 GB or more and the CUDA toolkit, Linux|Offloading"
     "step7|1|one NVIDIA GPU with 24 GB or more, Linux (or --device mps on a large Mac)|Is routing predictable?"
-    "tier2|2|one 8×H100 node|Serve a large MoE with tensor and expert parallelism"
+    "tier2|2|one 8×H100 node (Linux) and Nsight Systems; 2 small GPUs for a FLAB_SMALL=1 dry run|Serve a large MoE with tensor and expert parallelism"
 )
 
 # shellcheck source-path=SCRIPTDIR
@@ -69,6 +76,38 @@ run_tier1() {
     uv run --project tier1 python -m "$pkg.$1" "${@:2}"
 }
 
+# Tier 2 needs the 230 GB model in the Hugging Face cache. A machine with much more RAM than
+# that (the a3-highgpu-8g has 1,842.6 GiB, by results/tier2/download.json) keeps the cache's
+# files in /dev/shm: no disk limits the download or the loading, and they are gone with the
+# machine. (The token file stays where huggingface_hub looks for it.) Elsewhere the usual
+# cache is used.
+run_tier2() {
+    local pkg arg free
+    for arg in "$@"; do
+        case "$arg" in
+            --plan | --reanalyze)
+                run_step tier2 "$@"
+                return
+                ;;
+        esac
+    done
+    if [ -z "${HF_HUB_CACHE:-}" ] && [ -d /dev/shm ]; then
+        free=$(df -BG --output=avail /dev/shm 2> /dev/null | tail -1 | tr -dc 0-9)
+        if [ "${free:-0}" -ge 400 ]; then
+            export HF_HUB_CACHE=/dev/shm/hf/hub HF_XET_CACHE=/dev/shm/hf/xet
+        fi
+    fi
+    export HF_XET_HIGH_PERFORMANCE=1
+    echo "Hugging Face cache: ${HF_HUB_CACHE:-the default}"
+    case " $* " in
+        *" --no-nsys "* | *" --download "*) ;;
+        *) bash ../01-gpu/tier1/install_nsys.sh ;;
+    esac
+    pkg=$(code_package)
+    echo "== $LAB tier2 ($pkg, tier1 environment)"
+    uv run --project tier1 python -m "$pkg.tier2" "$@"
+}
+
 # A written step gets its own line above the last one, for example:
 #   step1 | step2) run_step "$1" "${@:2}" ;;
 case "${1:-list}" in
@@ -81,5 +120,6 @@ case "${1:-list}" in
             run_tier1 "$step" "${@:2}"
         done
         ;;
+    tier2) run_tier2 "${@:2}" ;;
     *) not_written "$1" ;;
 esac

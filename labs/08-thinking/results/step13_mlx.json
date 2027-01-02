@@ -1,0 +1,7500 @@
+{
+  "result": {
+    "what": "Greedy answers of step 13's models with Tier 0's MLX code and settings. 'base' is Tier 0's own greedy run (results/step3_samples.json, on the M1 Pro); 'base (rerun on this Mac)' is the same code rerun here, to show how far a rerun moves.",
+    "easy_problems": [
+      "gsm8k-10",
+      "gsm8k-1111",
+      "gsm8k-1112",
+      "gsm8k-1162",
+      "gsm8k-117",
+      "gsm8k-1172",
+      "gsm8k-1254",
+      "gsm8k-126",
+      "gsm8k-1268",
+      "gsm8k-155",
+      "gsm8k-213",
+      "gsm8k-22",
+      "gsm8k-289",
+      "gsm8k-290",
+      "gsm8k-291",
+      "gsm8k-319",
+      "gsm8k-348",
+      "gsm8k-400",
+      "gsm8k-42",
+      "gsm8k-424",
+      "gsm8k-471",
+      "gsm8k-558",
+      "gsm8k-631",
+      "gsm8k-637",
+      "gsm8k-69",
+      "gsm8k-713",
+      "gsm8k-741",
+      "gsm8k-748",
+      "gsm8k-772",
+      "gsm8k-82",
+      "gsm8k-820",
+      "gsm8k-822",
+      "gsm8k-83",
+      "gsm8k-872",
+      "gsm8k-887",
+      "gsm8k-895",
+      "gsm8k-910",
+      "gsm8k-964",
+      "math500-test/algebra/1098.json",
+      "math500-test/algebra/1214.json",
+      "math500-test/algebra/1303.json",
+      "math500-test/algebra/170.json",
+      "math500-test/algebra/187.json",
+      "math500-test/algebra/2023.json",
+      "math500-test/algebra/2253.json",
+      "math500-test/algebra/425.json",
+      "math500-test/algebra/478.json",
+      "math500-test/algebra/524.json",
+      "math500-test/algebra/567.json",
+      "math500-test/algebra/841.json",
+      "math500-test/algebra/849.json",
+      "math500-test/algebra/907.json",
+      "math500-test/counting_and_probability/14.json",
+      "math500-test/counting_and_probability/230.json",
+      "math500-test/intermediate_algebra/1168.json",
+      "math500-test/intermediate_algebra/1572.json",
+      "math500-test/intermediate_algebra/515.json",
+      "math500-test/number_theory/1201.json",
+      "math500-test/number_theory/255.json",
+      "math500-test/number_theory/46.json",
+      "math500-test/number_theory/691.json",
+      "math500-test/prealgebra/1233.json",
+      "math500-test/prealgebra/1247.json",
+      "math500-test/prealgebra/1742.json",
+      "math500-test/prealgebra/1924.json",
+      "math500-test/prealgebra/2037.json",
+      "math500-test/prealgebra/846.json",
+      "math500-test/prealgebra/951.json"
+    ],
+    "models": {
+      "base": {
+        "method": "base",
+        "accuracy": 0.52,
+        "ci95": [
+          0.4510366005581654,
+          0.5882095592051018
+        ],
+        "mean_tokens": 419.035,
+        "problems": 200,
+        "easy": {
+          "problems": 68,
+          "accuracy": 0.9852941176470589,
+          "mean_tokens": 285.3382352941176
+        },
+        "by_source": {
+          "gsm8k": {
+            "accuracy": 0.59,
+            "mean_tokens": 311.49
+          },
+          "math500": {
+            "accuracy": 0.45,
+            "mean_tokens": 526.58
+          }
+        },
+        "cut_off_at_limit": 33
+      },
+      "base (rerun on this Mac)": {
+        "method": "base (rerun on this Mac)",
+        "accuracy": 0.505,
+        "ci95": [
+          0.4362687594824017,
+          0.5735427804584151
+        ],
+        "mean_tokens": 427.23,
+        "problems": 200,
+        "easy": {
+          "problems": 68,
+          "accuracy": 0.9852941176470589,
+          "mean_tokens": 293.9852941176471
+        },
+        "by_source": {
+          "gsm8k": {
+            "accuracy": 0.55,
+            "mean_tokens": 328.48
+          },
+          "math500": {
+            "accuracy": 0.46,
+            "mean_tokens": 525.98
+          }
+        },
+        "cut_off_at_limit": 34,
+        "easy_token_cut_vs_base": -0.030304592073390868,
+        "accuracy_minus_base": [
+          -0.015,
+          -0.06,
+          0.03
+        ],
+        "same_verdict_as_tier0": 179
+      },
+      "step13-alpha-0.0": {
+        "method": "step13-alpha-0.0",
+        "accuracy": 0.515,
+        "ci95": [
+          0.44610724474630287,
+          0.5833273750761476
+        ],
+        "mean_tokens": 448.16,
+        "problems": 200,
+        "easy": {
+          "problems": 68,
+          "accuracy": 0.9558823529411765,
+          "mean_tokens": 281.7647058823529
+        },
+        "by_source": {
+          "gsm8k": {
+            "accuracy": 0.58,
+            "mean_tokens": 352.21
+          },
+          "math500": {
+            "accuracy": 0.45,
+            "mean_tokens": 544.11
+          }
+        },
+        "cut_off_at_limit": 44,
+        "easy_token_cut_vs_base": 0.012523836520125675,
+        "accuracy_minus_base": [
+          -0.005,
+          -0.065,
+          0.055
+        ],
+        "check": {
+          "easy_cut_at_least_target": false,
+          "accuracy_not_below_base": false
+        }
+      },
+      "step13-alpha-0.2": {
+        "method": "step13-alpha-0.2",
+        "accuracy": 0.52,
+        "ci95": [
+          0.4510366005581654,
+          0.5882095592051018
+        ],
+        "mean_tokens": 361.925,
+        "problems": 200,
+        "easy": {
+          "problems": 68,
+          "accuracy": 0.9411764705882353,
+          "mean_tokens": 220.55882352941177
+        },
+        "by_source": {
+          "gsm8k": {
+            "accuracy": 0.57,
+            "mean_tokens": 259.64
+          },
+          "math500": {
+            "accuracy": 0.47,
+            "mean_tokens": 464.21
+          }
+        },
+        "cut_off_at_limit": 37,
+        "easy_token_cut_vs_base": 0.2270267484409627,
+        "accuracy_minus_base": [
+          0.0,
+          -0.065,
+          0.065
+        ],
+        "accuracy_minus_control": [
+          0.005,
+          -0.055,
+          0.07
+        ],
+        "easy_token_cut_vs_control": 0.21722338204592895,
+        "check": {
+          "easy_cut_at_least_target": false,
+          "accuracy_not_below_base": true
+        }
+      },
+      "step13-alpha-0.4": {
+        "method": "step13-alpha-0.4",
+        "accuracy": 0.47,
+        "ci95": [
+          0.4020463337087108,
+          0.5390844266463886
+        ],
+        "mean_tokens": 263.985,
+        "problems": 200,
+        "easy": {
+          "problems": 68,
+          "accuracy": 0.8382352941176471,
+          "mean_tokens": 127.33823529411765
+        },
+        "by_source": {
+          "gsm8k": {
+            "accuracy": 0.55,
+            "mean_tokens": 155.48
+          },
+          "math500": {
+            "accuracy": 0.39,
+            "mean_tokens": 372.49
+          }
+        },
+        "cut_off_at_limit": 19,
+        "easy_token_cut_vs_base": 0.5537288048239962,
+        "accuracy_minus_base": [
+          -0.05,
+          -0.11,
+          0.01
+        ],
+        "accuracy_minus_control": [
+          -0.045,
+          -0.105,
+          0.015
+        ],
+        "easy_token_cut_vs_control": 0.5480688935281837,
+        "check": {
+          "easy_cut_at_least_target": true,
+          "accuracy_not_below_base": false
+        }
+      }
+    },
+    "per_problem": {
+      "base": [
+        {
+          "id": "gsm8k-10",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 283,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1022",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 407,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1058",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 253,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1069",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 360,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1071",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 311,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1111",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 268,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1112",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 230,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1124",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 408,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1133",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 335,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1145",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 483,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1162",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 176,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1165",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 408,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1166",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 384,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-117",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 197,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1172",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 290,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-118",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 254,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1183",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 316,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1199",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 277,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1227",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 307,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1237",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 267,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1254",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 275,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1255",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 290,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-126",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 177,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1268",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 250,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1273",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 655,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-15",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 443,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-155",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 377,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-16",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 262,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-163",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-186",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 502,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-188",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 325,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-213",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 302,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-22",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 185,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-250",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 518,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-257",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 317,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-260",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 240,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-273",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 532,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-289",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 285,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-290",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 235,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-291",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 305,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-319",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 265,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-330",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 392,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-341",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 534,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-346",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 390,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-348",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 284,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-367",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 474,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-370",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 213,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-383",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 258,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-394",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 265,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-396",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 274,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-400",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 166,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-410",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 337,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-42",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 226,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-424",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 302,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-425",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 278,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-463",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 326,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-471",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 325,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-520",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 283,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-532",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 369,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-546",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 245,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-558",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 202,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-587",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 467,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-611",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 364,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-627",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 235,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-631",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 473,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-637",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 234,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-681",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 419,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-69",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 233,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-690",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 264,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-707",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 207,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-713",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 214,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-720",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 200,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-741",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 220,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-748",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 333,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-754",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 329,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-772",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 324,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-779",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 347,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-793",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 358,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-807",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 314,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-808",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 342,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-812",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 355,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-82",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 226,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-820",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 275,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-822",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 165,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-827",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 350,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-83",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 193,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-843",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 270,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-858",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 226,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-872",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 272,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-887",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 257,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-895",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 226,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-910",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 191,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-920",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 349,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-923",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 381,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-938",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 364,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-94",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 364,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-940",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 189,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-951",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 304,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-964",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 276,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-992",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 174,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1098.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 123,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1184.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 596,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1214.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 182,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1303.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 227,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1349.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 630,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/170.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 351,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1837.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 671,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1842.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 415,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/187.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 674,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2023.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 403,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2058.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 656,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2159.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 435,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2253.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 350,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2264.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 427,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2391.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 380,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2570.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 582,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/291.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 747,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/425.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 224,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/478.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 196,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/518.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 395,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/524.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 274,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/567.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 407,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/733.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/791.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 689,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/841.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 526,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/849.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 204,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/907.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 271,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/10.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/counting_and_probability/14.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 333,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/199.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 632,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/230.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 417,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/731.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/172.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 437,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/226.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/229.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/465.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/483.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 503,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/686.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 511,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/702.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/947.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 519,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1168.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 392,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/121.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1210.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 706,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/128.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1405.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1572.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 456,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1791.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/2152.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/362.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/515.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 352,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/955.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/956.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/964.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1000.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 610,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/1002.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1172.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 474,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/1201.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 319,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/13.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 490,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/255.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 233,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/357.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 566,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/368.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 289,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/427.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 554,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/46.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 290,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/533.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 287,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/691.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 340,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/72.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 312,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/911.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/914.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 382,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/978.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 613,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1128.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1233.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 401,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1247.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 369,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1742.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 295,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1804.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 377,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1840.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 286,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1924.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 173,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1930.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1961.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 378,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1973.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 212,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2037.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 324,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2086.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 378,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/260.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 421,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/631.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 331,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/805.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 704,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/846.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 216,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/874.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 387,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/914.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 414,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/951.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 364,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/1252.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/1281.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/1300.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/190.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/263.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/398.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/499.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/675.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/768.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/902.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        }
+      ],
+      "step13-alpha-0.0": [
+        {
+          "id": "gsm8k-10",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 294,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1022",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 724,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1058",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 275,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1069",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 465,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1071",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 315,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1111",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 230,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1112",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 281,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1124",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-1133",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 515,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1145",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 595,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1162",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 180,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1165",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 316,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1166",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 467,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-117",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 174,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1172",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 256,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-118",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 283,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1183",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 409,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1199",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 262,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1227",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 356,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1237",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 162,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1254",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 292,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1255",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 229,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-126",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 180,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1268",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 250,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1273",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 248,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-15",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 449,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-155",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 418,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-16",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 277,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-163",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 371,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-186",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-188",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-213",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 268,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-22",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 199,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-250",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 463,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-257",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 314,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-260",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 264,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-273",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-289",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 267,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-290",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 260,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-291",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 302,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-319",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 185,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-330",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 472,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-341",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 427,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-346",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 358,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-348",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 296,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-367",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 430,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-370",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 232,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-383",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 511,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-394",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 212,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-396",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 338,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-400",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 165,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-410",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 449,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-42",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 218,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-424",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 252,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-425",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 387,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-463",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 559,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-471",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 354,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-520",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 252,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-532",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 361,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-546",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 330,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-558",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 205,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-587",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 447,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-611",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 667,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-627",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 211,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-631",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 372,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-637",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 258,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-681",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 449,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-69",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 291,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-690",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 344,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-707",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 207,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-713",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 236,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-720",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 406,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-741",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 266,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-748",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 355,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-754",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 432,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-772",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 506,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-779",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 417,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-793",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 268,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-807",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 325,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-808",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 413,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-812",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 411,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-82",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 206,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-820",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 216,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-822",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 214,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-827",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 366,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-83",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 198,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-843",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 296,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-858",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 332,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-872",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 311,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-887",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 272,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-895",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 253,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-910",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 204,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-920",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 346,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-923",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 728,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-938",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 421,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-94",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 391,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-940",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 182,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-951",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-964",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 278,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-992",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 283,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1098.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 119,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1184.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/1214.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 157,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1303.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 202,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1349.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 617,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/170.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 483,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1837.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/1842.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 309,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/187.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 257,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2023.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 325,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2058.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 657,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2159.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 276,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2253.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 342,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2264.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 648,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2391.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 375,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2570.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 440,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/291.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/425.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 201,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/478.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 215,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/518.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 405,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/524.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 236,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/567.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 499,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/733.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/791.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/841.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 476,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/849.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 199,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/907.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 430,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/10.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/counting_and_probability/14.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 472,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/199.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/counting_and_probability/230.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 467,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/731.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/172.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/226.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/229.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/465.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/483.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 386,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/686.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 591,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/702.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/947.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1168.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 262,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/121.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1210.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/128.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 558,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1405.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1572.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 417,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1791.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/2152.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/362.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/515.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 265,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/955.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 742,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/956.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/964.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1000.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 632,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/1002.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1172.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1201.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 298,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/13.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 665,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 467,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/255.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 153,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/357.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 699,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/368.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 201,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/427.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 471,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/46.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 265,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/533.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/691.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 434,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/72.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 454,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/911.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 677,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/914.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 587,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/978.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 429,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1128.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1233.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 329,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1247.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 356,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1742.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 368,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1804.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 503,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1840.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 266,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1924.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 108,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1930.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1961.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1973.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 163,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2037.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 330,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2086.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 300,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/260.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 404,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/631.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 354,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/805.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/846.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 235,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/874.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 487,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/914.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 732,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/951.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 298,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/1252.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 766,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/1281.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/1300.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/190.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/263.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/398.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/499.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/675.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/768.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/902.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        }
+      ],
+      "step13-alpha-0.2": [
+        {
+          "id": "gsm8k-10",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 134,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1022",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 583,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1058",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 213,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1069",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 419,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1071",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 203,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1111",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 165,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1112",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 110,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1124",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 338,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1133",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 335,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1145",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 236,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1162",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 96,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1165",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 256,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1166",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 232,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-117",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 73,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1172",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 197,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-118",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 205,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1183",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 277,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1199",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 286,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1227",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 169,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1237",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 100,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1254",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 207,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1255",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 322,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-126",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 82,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1268",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 162,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1273",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 317,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-15",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 280,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-155",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 324,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-16",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 290,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-163",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-186",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-188",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 203,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-213",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-22",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 116,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-250",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 711,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-257",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 274,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-260",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 159,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-273",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 243,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-289",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 184,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-290",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 119,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-291",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 213,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-319",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 156,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-330",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 273,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-341",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 391,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-346",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 166,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-348",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 235,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-367",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-370",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 111,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-383",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 405,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-394",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 247,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-396",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 148,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-400",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 164,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-410",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 209,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-42",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 164,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-424",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 177,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-425",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 145,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-463",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-471",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 303,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-520",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 156,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-532",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 295,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-546",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 91,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-558",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 110,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-587",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 382,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-611",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 293,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-627",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 207,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-631",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 345,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-637",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 173,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-681",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 426,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-69",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 185,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-690",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 148,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-707",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 170,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-713",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 123,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-720",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 110,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-741",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 137,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-748",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 309,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-754",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 404,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-772",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 277,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-779",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 392,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-793",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 173,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-807",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 298,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-808",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 186,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-812",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 225,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-82",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 101,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-820",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 257,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-822",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 188,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-827",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 278,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-83",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 154,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-843",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 101,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-858",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 302,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-872",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 282,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-887",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 82,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-895",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 173,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-910",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 102,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-920",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 170,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-923",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 306,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-938",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 188,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-94",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 314,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-940",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 166,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-951",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 259,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-964",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-992",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 191,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1098.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 123,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1184.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 226,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1214.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 125,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1303.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 120,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1349.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 350,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/170.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 225,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1837.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/1842.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 266,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/187.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 302,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2023.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 213,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2058.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 391,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2159.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 248,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2253.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 234,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2264.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 458,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2391.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 456,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2570.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 260,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/291.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/425.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 184,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/478.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 177,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/518.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 245,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/524.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 214,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/567.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 515,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/733.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/791.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/841.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 401,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/849.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 134,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/907.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 224,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/10.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/counting_and_probability/14.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 298,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/199.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 406,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/230.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 352,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/731.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/172.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 649,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/226.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 752,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/229.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/465.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/483.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 335,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/686.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/702.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/947.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1168.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 213,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/121.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1210.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/128.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 459,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1405.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1572.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 291,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1791.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/2152.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 326,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/362.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/515.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 253,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/955.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/956.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/964.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1000.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 596,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/1002.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1172.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 528,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/1201.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 224,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/13.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 551,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 745,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/255.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 283,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/357.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 266,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/368.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 152,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/427.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 428,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/46.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 172,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/533.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 636,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/691.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 193,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/72.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 251,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/911.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 436,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/914.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 256,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/978.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 736,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1128.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 338,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1233.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 390,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1247.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 324,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1742.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 199,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1804.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 223,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1840.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 171,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1924.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 76,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1930.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1961.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1973.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 145,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2037.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 250,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2086.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 355,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/260.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 195,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/631.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 366,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/805.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 287,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/846.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 173,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/874.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 489,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/914.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 232,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/951.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 201,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/1252.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/1281.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/1300.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/190.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/263.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 590,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/398.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 731,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/499.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/675.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/768.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/902.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        }
+      ],
+      "step13-alpha-0.4": [
+        {
+          "id": "gsm8k-10",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 113,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1022",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 144,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1058",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 108,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1069",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 142,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1071",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 143,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1111",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 82,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1112",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 95,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1124",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 155,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1133",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 156,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1145",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 127,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1162",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 83,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1165",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 151,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1166",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 258,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-117",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 72,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1172",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 112,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-118",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 121,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1183",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 255,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1199",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 102,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1227",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 133,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1237",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 60,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1254",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 106,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1255",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 132,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-126",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 75,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1268",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 148,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1273",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 140,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-15",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 176,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-155",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 154,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-16",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 185,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-163",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-186",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-188",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 125,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-213",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 127,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-22",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 85,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-250",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 189,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-257",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 169,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-260",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 150,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-273",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 168,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-289",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 141,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-290",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 110,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-291",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 144,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-319",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 79,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-330",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 190,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-341",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 357,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-346",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 165,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-348",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 116,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-367",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 503,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-370",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 119,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-383",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 217,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-394",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 103,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-396",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 114,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-400",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 66,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-410",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 205,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-42",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 62,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-424",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 98,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-425",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 150,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-463",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 223,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-471",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 151,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-520",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 114,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-532",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 220,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-546",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 140,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-558",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 92,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-587",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 244,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-611",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 258,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-627",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 102,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-631",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 162,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-637",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 164,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-681",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 171,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-69",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 93,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-690",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 140,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-707",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 111,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-713",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 94,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-720",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 78,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-741",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 120,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-748",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 126,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-754",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 263,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-772",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 176,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-779",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 136,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-793",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 145,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-807",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 136,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-808",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 146,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-812",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 207,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-82",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 79,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-820",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 195,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-822",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 98,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-827",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 211,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-83",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 64,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-843",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 88,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-858",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 96,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-872",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 152,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-887",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 78,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-895",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 91,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-910",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 77,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-920",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 202,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-923",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 128,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-938",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 151,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-94",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 122,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-940",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 62,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-951",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 141,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-964",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 146,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-992",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 139,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1098.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 111,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1184.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 268,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1214.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 101,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1303.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 86,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1349.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 325,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/170.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 176,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1837.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/1842.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 162,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/187.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 133,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2023.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 100,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2058.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 434,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2159.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 94,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2253.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 149,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2264.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 287,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2391.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 272,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2570.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 341,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/291.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 345,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/425.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 143,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/478.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 116,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/518.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 148,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/524.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 162,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/567.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 260,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/733.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/791.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/841.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 285,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/849.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 84,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/907.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 191,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/10.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/counting_and_probability/14.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 131,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/199.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 233,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/230.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 336,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/731.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 739,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/172.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 251,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/226.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 581,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/229.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 704,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/465.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/483.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 228,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/686.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 358,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/702.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/947.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 731,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1168.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 103,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/121.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 508,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1210.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 372,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/128.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 400,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1405.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 534,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1572.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 154,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1791.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 630,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/2152.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 221,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/362.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/515.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 131,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/955.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 477,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/956.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/964.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1000.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 558,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/1002.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1172.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 638,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/1201.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 135,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/13.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 486,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 251,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/255.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 91,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/357.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 357,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/368.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 111,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/427.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 201,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/46.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 143,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/533.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 251,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/691.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 71,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/72.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 314,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/911.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 458,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/914.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 271,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/978.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 295,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1128.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 175,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1233.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 246,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1247.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 162,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1742.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 134,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1804.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 178,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1840.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 132,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1924.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 80,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1930.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1961.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 129,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1973.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 85,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2037.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 144,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2086.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 196,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/260.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/631.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 243,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/805.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 162,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/846.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 106,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/874.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 675,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/914.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 276,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/951.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 169,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/1252.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 590,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/1281.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/1300.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/190.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 603,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/263.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 625,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/398.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/499.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 763,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/675.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/768.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 451,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/902.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 643,
+          "finish": "eos"
+        }
+      ],
+      "base (rerun on this Mac)": [
+        {
+          "id": "gsm8k-10",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 281,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1022",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 502,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1058",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 299,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1069",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 479,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1071",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 314,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1111",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 268,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1112",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 241,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1124",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 666,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1133",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 516,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1145",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 361,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1162",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 178,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1165",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 400,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1166",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-117",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 197,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1172",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 298,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-118",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 266,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1183",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 394,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1199",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 277,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1227",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 307,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1237",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 288,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1254",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 275,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1255",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 296,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-126",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 177,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1268",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 250,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-1273",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 384,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-15",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 443,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-155",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 416,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-16",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 262,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-163",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 722,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-186",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 334,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-188",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 323,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-213",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 253,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-22",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 189,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-250",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 564,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-257",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 317,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-260",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 228,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-273",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 416,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-289",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 287,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-290",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 234,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-291",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 313,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-319",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 255,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-330",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 411,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-341",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 366,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-346",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 390,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-348",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 297,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-367",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 413,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-370",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 214,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-383",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 254,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-394",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 312,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-396",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 222,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-400",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 168,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-410",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 360,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-42",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 226,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-424",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 281,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-425",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 276,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-463",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 309,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-471",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 325,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-520",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 296,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-532",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 393,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-546",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 245,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-558",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 215,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-587",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 467,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-611",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 641,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-627",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 233,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-631",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 471,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-637",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 224,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-681",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 398,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-69",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 233,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-690",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 254,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-707",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 207,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-713",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 214,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-720",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 207,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-741",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 220,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-748",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 346,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-754",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 353,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-772",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 332,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-779",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 347,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-793",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 420,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-807",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 314,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-808",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 359,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-812",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 332,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-82",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 226,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-820",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 275,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-822",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 231,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-827",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 259,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-83",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 191,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-843",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 286,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-858",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 226,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-872",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 321,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-887",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 257,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-895",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 226,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-910",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 247,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-920",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 349,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-923",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 400,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-938",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 368,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-94",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-940",
+          "source": "gsm8k",
+          "correct": true,
+          "tokens": 194,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-951",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 304,
+          "finish": "eos"
+        },
+        {
+          "id": "gsm8k-964",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "gsm8k-992",
+          "source": "gsm8k",
+          "correct": false,
+          "tokens": 169,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1098.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 123,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1184.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 650,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1214.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 159,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1303.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 225,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1349.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 630,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/170.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 352,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/1837.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/1842.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 422,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/187.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 408,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2023.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 392,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2058.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 740,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2159.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 434,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2253.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 305,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2264.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 427,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2391.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 367,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/2570.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 422,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/291.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 648,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/425.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 224,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/478.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 196,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/518.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 395,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/524.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 274,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/567.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 436,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/733.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/791.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/algebra/841.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 522,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/849.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 209,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/algebra/907.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 271,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/10.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/counting_and_probability/14.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 394,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/199.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 670,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/230.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 386,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/counting_and_probability/731.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/172.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/226.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 597,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/229.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/465.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/483.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 503,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/686.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 507,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/geometry/702.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/geometry/947.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1168.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 394,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/121.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1210.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 706,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/128.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 619,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1405.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1572.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 456,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/1791.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/2152.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 454,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/362.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 627,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/515.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 339,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/955.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/956.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 461,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/intermediate_algebra/964.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1000.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 737,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/1002.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/1172.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 619,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/1201.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 477,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/13.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 601,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/183.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 481,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/255.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 223,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/357.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 534,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/368.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 289,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/427.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/46.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 290,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/533.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/691.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 340,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/72.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 279,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/911.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/number_theory/914.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 555,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/number_theory/978.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 366,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1128.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1233.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 400,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1247.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 369,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1742.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 341,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1804.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 373,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1840.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 169,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1924.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 173,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1930.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/prealgebra/1961.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 367,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/1973.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 212,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2037.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 324,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/2086.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 363,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/260.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 337,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/631.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 357,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/805.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 574,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/846.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 219,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/874.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 599,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/914.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 395,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/prealgebra/951.json",
+          "source": "math500",
+          "correct": true,
+          "tokens": 364,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/1252.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/1281.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/1300.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/190.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/263.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/398.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/499.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 719,
+          "finish": "eos"
+        },
+        {
+          "id": "math500-test/precalculus/675.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/768.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        },
+        {
+          "id": "math500-test/precalculus/902.json",
+          "source": "math500",
+          "correct": false,
+          "tokens": 768,
+          "finish": "length"
+        }
+      ]
+    },
+    "config": {
+      "models": {
+        "policy": "Qwen/Qwen3-0.6B",
+        "policy_revision": "c1899de289a04d12100db370d81485cdf75e47ca"
+      },
+      "data": {
+        "seed": 0,
+        "gsm8k": "openai/gsm8k",
+        "gsm8k_revision": "740312add88f781978c0658806c59bc2815b9866",
+        "math": "EleutherAI/hendrycks_math",
+        "math_revision": "21a5633873b6a120296cce3e2df9d5550074f4a3",
+        "math_configs": [
+          "algebra",
+          "counting_and_probability",
+          "geometry",
+          "intermediate_algebra",
+          "number_theory",
+          "prealgebra",
+          "precalculus"
+        ]
+      },
+      "sampling": {
+        "temperature": 0.7,
+        "top_p": 0.95,
+        "max_tokens": 768,
+        "samples": 16,
+        "max_model_len": 4096,
+        "vllm_gpu_memory": 0.85
+      },
+      "lora": {
+        "rank": 32,
+        "alpha": 64
+      },
+      "grpo": {
+        "prompts_per_rollout": 32,
+        "generations": 8,
+        "updates_per_rollout": 4,
+        "micro_batch": 4,
+        "max_completion_length": 768,
+        "max_prompt_length": 512,
+        "temperature": 0.7,
+        "lr": 2e-05,
+        "scheduler": "constant",
+        "beta": 0.0,
+        "loss_type": "dr_grpo",
+        "scale_rewards": "none",
+        "epsilon": 0.2,
+        "epsilon_high": 0.2,
+        "vllm_gpu_memory": 0.35,
+        "steps": 200,
+        "save_steps": 20,
+        "logging_steps": 1,
+        "sample_every": 50
+      },
+      "step13": {
+        "alphas": [
+          0.0,
+          0.2,
+          0.4
+        ],
+        "easy_min_right": 12,
+        "target_cut": 0.3333
+      },
+      "step14": {
+        "paths": 4,
+        "train_questions": 2400,
+        "max_prompt_length": 3712,
+        "max_completion_length": 384,
+        "micro_batch": 2
+      },
+      "step15": {
+        "label_questions": 1000,
+        "label_samples": 4,
+        "rollouts_per_step": 4,
+        "max_steps": 16,
+        "holdout": 0.1,
+        "prm_epochs": 2,
+        "prm_lr": 1e-05,
+        "prm_batch_tokens": 16384,
+        "beam_widths": [
+          4,
+          8,
+          16
+        ],
+        "expand": 4,
+        "step_max_tokens": 256,
+        "max_iterations": 40,
+        "bon": [
+          4,
+          8,
+          16
+        ],
+        "prm_vllm_gpu_memory": 0.5
+      },
+      "smoke": false
+    }
+  },
+  "environment": {
+    "date": "2027-01-02T05:54:14+00:00",
+    "hardware": {
+      "machine": "arm64",
+      "cpu": "Apple M5 Pro",
+      "cpu_count": 18,
+      "ram_gib": 48.0,
+      "nvidia_gpus": []
+    },
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.13",
+    "git_commit": "6306cbb20d9f8fa61bc33456d9d8cfca3b568e8b-dirty",
+    "packages": {
+      "accelerate": "1.16.0",
+      "aiohappyeyeballs": "2.7.1",
+      "aiohttp": "3.14.5",
+      "aiosignal": "1.4.0",
+      "annotated-doc": "0.0.7",
+      "annotated-types": "0.8.0",
+      "anthropic": "2.25.0",
+      "anyio": "4.16.0",
+      "attrs": "26.1.0",
+      "boto3": "1.45.8",
+      "botocore": "1.45.8",
+      "cached-property": "2.0.1",
+      "cachetools": "7.3.6",
+      "certifi": "2026.11.20",
+      "cffi": "2.1.1",
+      "charset-normalizer": "3.5.3",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cryptography": "51.0.1",
+      "cycler": "0.12.1",
+      "datasets": "5.2.0",
+      "dill": "0.4.1",
+      "distro": "1.9.0",
+      "docstring-parser": "0.18.0",
+      "fastuuid": "0.14.0",
+      "filelock": "4.7.0",
+      "flab": "0.1.0",
+      "fonttools": "4.69.1",
+      "frozenlist": "1.8.0",
+      "fsspec": "2026.9.0",
+      "google-auth": "2.63.7",
+      "google-genai": "3.12.0",
+      "h11": "0.16.0",
+      "h2": "4.4.1",
+      "hf-xet": "1.8.2",
+      "hpack": "4.2.0",
+      "httpcore": "1.0.9",
+      "httpcore2": "2.18.2",
+      "httpx": "0.29.0",
+      "httpx2": "2.18.2",
+      "huggingface-hub": "2.8.0",
+      "hyperframe": "6.2.1",
+      "idna": "3.22",
+      "importlib-metadata": "8.9.0",
+      "iniconfig": "2.3.1",
+      "jinja2": "3.1.6",
+      "jiter": "0.21.0",
+      "jmespath": "1.1.0",
+      "jsonschema": "4.26.0",
+      "jsonschema-specifications": "2025.9.1",
+      "kernels": "0.19.3",
+      "kiwisolver": "1.5.1",
+      "litellm": "1.115.0",
+      "markdown-it-py": "4.4.0",
+      "markupsafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mdurl": "0.1.2",
+      "mlx": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "mlx-metal": "0.33.0",
+      "mpmath": "1.3.0",
+      "multidict": "7.3.0",
+      "multiprocess": "0.70.19",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "openai": "3.76.1",
+      "opentelemetry-api": "1.46.2",
+      "packaging": "26.4",
+      "pandas": "3.1.2",
+      "peft": "0.22.0",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "portkey-ai": "2.3.4",
+      "propcache": "0.5.4",
+      "protobuf": "7.37.1",
+      "psutil": "7.2.2",
+      "pyarrow": "27.0.0",
+      "pyasn1": "0.6.5",
+      "pyasn1-modules": "0.4.2",
+      "pycparser": "3.12",
+      "pydantic": "2.14.4",
+      "pydantic-core": "2.50.5",
+      "pydantic-settings": "2.16.4",
+      "pygments": "2.21.1",
+      "pyparsing": "3.3.4",
+      "pytest": "9.2.0",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pyyaml": "6.0.5",
+      "referencing": "0.37.0",
+      "regex": "2026.12.23",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "rlms": "0.1.4",
+      "rpds-py": "2026.12.2",
+      "s3transfer": "0.19.5",
+      "safetensors": "0.8.0",
+      "sentencepiece": "0.2.3",
+      "setuptools": "84.2.1",
+      "shellingham": "1.5.4",
+      "sniffio": "1.3.1",
+      "sympy": "1.14.0",
+      "tenacity": "9.1.4",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.23.3",
+      "tomlkit": "0.15.3",
+      "torch": "2.16.0",
+      "tqdm": "4.70.2",
+      "transformers": "5.27.1",
+      "trl": "1.20.0",
+      "truststore": "0.10.5",
+      "typer": "0.30.1",
+      "types-requests": "2.33.0.20261030",
+      "typing-extensions": "4.16.0",
+      "typing-inspection": "0.4.5",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1",
+      "websockets": "17.4",
+      "xxhash": "4.1.0",
+      "yarl": "1.25.1",
+      "zipp": "4.1.2"
+    }
+  }
+}

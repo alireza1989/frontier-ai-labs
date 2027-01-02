@@ -38,3 +38,11 @@ evaluate = fixture_for("evaluate")
 harbor_math = fixture_for("harbor_math")
 step7 = fixture_for("step7")
 step12 = fixture_for("step12")
+
+# Tier 2
+tier2 = fixture_for("tier2")
+shared = fixture_for("shared")
+prm = fixture_for("prm")
+step13 = fixture_for("step13")
+step14 = fixture_for("step14")
+step15 = fixture_for("step15")
