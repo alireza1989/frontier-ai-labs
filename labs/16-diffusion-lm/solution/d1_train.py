@@ -1,7 +1,7 @@
 """Start d1's diffu-GRPO training (step 10), with a reward log, pinned data and resuming added.
 
 `accelerate launch` runs this file once per GPU; `step10.py` builds the command. It runs d1's own
-`diffu_grpo_train.main()` with d1's own arguments, after five additions that change no training
+`diffu_grpo_train.main()` with d1's own arguments, after six additions that change no training
 step:
 
 1. Every call of d1's Countdown reward function appends one line to
@@ -11,13 +11,16 @@ step:
    to `$D1_LOG_DIR/trainer_log.jsonl` as well, from rank 0.
 3. The Countdown data loads at a pinned revision (`$D1_COUNTDOWN_REVISION`); d1's data_utils
    loads the Hub's latest.
-4. If the output folder already has a checkpoint, training resumes from it.
+4. If the output folder already has a checkpoint, training resumes from it. d1's script always
+   starts from scratch (it calls `trainer.train()` with no argument), which would lose a run on a
+   spot machine that was stopped.
 5. d1's sampler (`DiffuGRPOTrainer.generate`) runs under `torch.no_grad()`. d1 calls it without,
    so autograd keeps every layer's activations for the 6 sequences on each of the 128 denoising
    passes; that ran out of memory on a 40 GB A100 (d1 trained on 80 GB ones). The tokens it
-   samples are the same either way. d1's script always
-   starts from scratch (it calls `trainer.train()` with no argument), which would lose a run on a
-   spot machine that was stopped.
+   samples are the same either way.
+6. The mask seed that d1 passes to accelerate's `set_seed` is turned into an int first. d1 passes
+   a one-element tensor, which Python 3.10 (d1's version) accepted in `random.seed` and Python
+   3.12 refuses; torch and NumPy, which draw the masks, read the same number either way.
 
 `$D1_GRPO_DIR` is d1's `diffu-grpo/` folder, which must be on the import path.
 """
@@ -110,6 +113,13 @@ def main() -> None:
 
     DiffuGRPOTrainer.train = train_with_resume
     DiffuGRPOTrainer.generate = torch.no_grad()(DiffuGRPOTrainer.generate)
+    forward_process = DiffuGRPOTrainer.forward_process
+
+    def forward_process_int_seed(self, batch, prompt_index, mask_id, seed=None):
+        seed = int(seed) if seed is not None else None
+        return forward_process(self, batch, prompt_index, mask_id, seed=seed)
+
+    DiffuGRPOTrainer.forward_process = forward_process_int_seed
 
     parser = TrlParser((DiffuGRPOConfig, ModelConfig))
     grpo_config, model_config = parser.parse_args_and_config()
