@@ -165,6 +165,21 @@ def prepare(tokens_needed: int, val_tokens: int, long_len: int, long_docs: int) 
     return meta
 
 
+def sha256(path: Path, n_bytes: int) -> str:
+    """The SHA-256 of the first n_bytes of a file."""
+    import hashlib
+
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while n_bytes > 0:
+            chunk = f.read(min(n_bytes, 1 << 24))
+            if not chunk:
+                break
+            h.update(chunk)
+            n_bytes -= len(chunk)
+    return h.hexdigest()
+
+
 def load(name: str) -> np.ndarray:
     return np.memmap(DATA / name, dtype=np.uint16, mode="r")
 

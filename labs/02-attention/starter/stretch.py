@@ -175,6 +175,9 @@ def phase_data(args) -> int:
     meta = fineweb.prepare(stream, EVAL.val_tokens, EVAL.long_context, EVAL.long_docs)
     meta["seconds"] = round(time.perf_counter() - t0, 1)
     meta["tokens_needed"] = stream
+    # A fingerprint of the tokens training reads, so runs on different machines can show they
+    # trained on the same data.
+    meta["sha256_of_training_tokens"] = fineweb.sha256(fineweb.DATA / "train.bin", 2 * stream)
     path = write_result(T2 / "data.json", meta)
     print(f"Wrote {path}")
     return 0
@@ -199,10 +202,13 @@ def phase_train(args, arm: str) -> int:
         default_device(),
     )
     r["model_config"] = asdict(MODEL)
+    _, stream = plan(MODEL, tc)
     r["data"] = {
         "repo": fineweb.REPO,
         "revision": fineweb.REVISION,
         "tokenizer": fineweb.TOKENIZER_REPO,
+        "stream_tokens_read": stream,
+        "sha256_of_training_tokens": fineweb.sha256(fineweb.DATA / "train.bin", 2 * stream),
     }
     path = write_result(out, r)
     print(f"Wrote {path}")
@@ -321,6 +327,11 @@ def summarize(trains: dict, evals: dict) -> dict:
         "all_three_arms_trained_and_evaluated": set(by) == set(ARMS),
         "same_training_tokens_for_every_arm": len(tokens) == 1,
         "same_data_order_for_every_arm": len({trains[a]["training"]["seed"] for a in by}) == 1,
+        # The arms may train on different machines; the tokens they read must be the same bytes.
+        "same_token_fingerprint_for_every_arm": len(
+            {trains[a]["data"].get("sha256_of_training_tokens") for a in by}
+        )
+        == 1,
     }
     return {"rows": rows, "recall_gap_full_vs_hybrid": gap, "checks": checks}
 
