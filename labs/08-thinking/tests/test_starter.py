@@ -36,6 +36,7 @@ MODULES = [
     "step12",
     # Tier 2
     "tier2",
+    "tier2_compare",
     "prm",
     "step13",
     "step14",

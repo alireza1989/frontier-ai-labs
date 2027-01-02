@@ -98,10 +98,14 @@ def test_config_needs_a_control_run_and_whole_beams(tier2, tmp_path):
         tier2.load(path=bad)
 
 
-def test_the_policy_and_prompt_are_tier0s(tier2, modelio):
+def test_the_policy_and_prompt_are_tier0s(tier2, modelio, shared):
     cfg = tier2.load()
     assert cfg["models"]["policy_revision"] == modelio.MODEL_REVISION
-    assert cfg["sampling"]["max_tokens"] == 768  # shared.MAX_TOKENS
+    s = cfg["sampling"]
+    assert s["max_tokens"] == shared.MAX_TOKENS
+    assert s["temperature"] == shared.TEMP
+    assert s["top_p"] == shared.TOP_P
+    assert cfg["grpo"]["max_completion_length"] == shared.MAX_TOKENS
 
 
 def test_paired_difference(tier2):
@@ -343,3 +347,21 @@ def test_best_of_n_rows_carry_the_family_the_match_looks_for(step15):
     items = [{"gold": "1", "replies": [{"answer": "1", "correct": True, "tokens": 10}] * 4}]
     rows = step15.best_of_n({"items": items}, [[[0.5, 0.9]] * 4], [4])
     assert any(r["family"] == step15.BON_FAMILY for r in rows)
+
+
+def test_best_of_n_picks_the_highest_last_step_score(step15):
+    """Reply 2 has the highest last-step score and is the only right one; reply 0 has the highest
+    lowest-step score. Only the samples within N count."""
+    replies = [
+        {"answer": "5", "correct": False, "tokens": 10},
+        {"answer": "6", "correct": False, "tokens": 10},
+        {"answer": "7", "correct": True, "tokens": 10},
+        {"answer": "7", "correct": True, "tokens": 10},
+        {"answer": "9", "correct": False, "tokens": 10},
+    ]
+    scores = [[0.9, 0.5], [0.2, 0.6], [0.1, 0.8], [0.1, 0.7], [0.9, 0.99]]
+    rows = step15.best_of_n({"items": [{"gold": "7", "replies": replies}]}, [scores], [4])
+    by = {r["family"]: r for r in rows}
+    assert by[step15.BON_FAMILY]["correct"] == [True]  # reply 2, not reply 4 (outside N = 4)
+    assert by["best-of-N, PRM, lowest step"]["correct"] == [False]  # reply 0
+    assert by[step15.BON_FAMILY]["mean_tokens"] == 40
